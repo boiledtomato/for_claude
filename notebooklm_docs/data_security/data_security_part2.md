@@ -1,7 +1,7 @@
 # Zscaler Help — Data Security — DSPM (part 2)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-11-23 11:12 UTC
+Generated: 2026-11-30 12:14 UTC
 Articles in this file: 24
 
 ---
@@ -10,8 +10,8 @@ Articles in this file: 24
 ## Viewing the Data Discovery Dashboard
 
 - Source: https://help.zscaler.com/dspm/viewing-data-discovery-dashboard
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Dashboards > Viewing the Data Discovery Dashboard
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Dashboards > Viewing the Data Discovery Dashboard
 - Last modified: 2026-10-20T09:12Z
 - Summary: Information about the aggregated scan results displayed on the DSPM Data Discovery dashboard in the Zscaler Admin Console.
 
@@ -823,8 +823,8 @@ View the service accounts that can access the primary resource.
 ## Viewing the Investigation Results
 
 - Source: https://help.zscaler.com/dspm/viewing-investigation-results
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Investigation > Viewing the Investigation Results
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Investigation > Viewing the Investigation Results
 - Last modified: 2026-10-04T22:15Z
 - Summary: Information about the investigation queries created in the Zscaler Admin Console.
 
@@ -987,13 +987,13 @@ If an issue is detected in the target accounts, or projects, the status of the t
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/viewing-onboarding-status","lastmod":"2026-10-07T09:06Z","nid":"1520571"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/viewing-onboarding-status","lastmod":"2026-11-27T06:06Z","nid":"1520571"} -->
 ## Viewing the Onboarding Status
 
 - Source: https://help.zscaler.com/dspm/viewing-onboarding-status
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Cloud Accounts Onboarding > Cloud Account Management > Viewing the Onboarding Status
-- Last modified: 2026-10-07T09:06Z
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Cloud Accounts Onboarding > Cloud Account Management > Viewing the Onboarding Status
+- Last modified: 2026-11-27T06:06Z
 - Summary: How to view the onboarding status for a cloud account in the Zscaler Admin Console.
 
 DSPM runs a health validation service to check if the onboarding templates are deployed successfully and roles and permissions are configured for each [cloud account](https://help.zscaler.com/dspm/about-cloud-accounts). After the validation is completed, the onboarding status of the target accounts and [orchestrator accounts](https://help.zscaler.com/dspm/understanding-orchestrator) are displayed on the Overview tab.
@@ -1049,8 +1049,8 @@ To view the onboarding status:
 ## Viewing Orchestrator Status
 
 - Source: https://help.zscaler.com/dspm/viewing-orchestrator-status
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Cloud Accounts Onboarding > Cloud Account Management > Viewing Orchestrator Status
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Cloud Accounts Onboarding > Cloud Account Management > Viewing Orchestrator Status
 - Last modified: 2026-10-07T09:07Z
 - Summary: Information about the orchestrator status in the Zscaler Admin Console.
 
@@ -1207,8 +1207,8 @@ The resources are publicly exposed in the following ways:
 ## Viewing Remediation Details
 
 - Source: https://help.zscaler.com/dspm/viewing-remediation-details
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Alerts > Alert Details > Viewing Remediation Details
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Alerts > Alert Details > Viewing Remediation Details
 - Last modified: 2026-10-07T09:15Z
 - Summary: Information on DSPM alert remediation details.
 
@@ -1525,8 +1525,8 @@ To view the sensitive data:
 ## Viewing the Timeline Details for Resources
 
 - Source: https://help.zscaler.com/dspm/viewing-timeline-details-resources
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Resource Inventory > Resource Details > Viewing the Timeline Details for Resources
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Resource Inventory > Resource Details > Viewing the Timeline Details for Resources
 - Last modified: 2026-09-30T02:19Z
 - Summary: Information on the resource timeline, which provides a consolidated view of events related to configuration and management changes made to a resource for a given period of time.
 

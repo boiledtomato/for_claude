@@ -1,7 +1,7 @@
 # Zscaler Help — ZIA — Internet & SaaS (part 8)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-11-23 11:12 UTC
+Generated: 2026-11-30 12:14 UTC
 Articles in this file: 14
 
 ---
@@ -4573,8 +4573,8 @@ return "PROXY ${SECONDARY_GATEWAY_FX}:9400; PROXY ${GATEWAY_FX}:9400; DIRECT";
 ## Internet & SaaS Error Codes for Kerberos Authentication
 
 - Source: https://help.zscaler.com/zia/zia-error-codes-kerberos-authentication
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > User Management & Authentication Settings > Kerberos Authentication > Internet & SaaS Error Codes for Kerberos Authentication
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > Kerberos Authentication > Internet & SaaS Error Codes for Kerberos Authentication
 - Last modified: 2026-11-13T20:06Z
 - Summary: Information on the cause and solutions to several Public Service Edge for Internet & SaaS error codes for Kerberos authentication.
 

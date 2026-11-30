@@ -1,7 +1,7 @@
 # Zscaler Help — API / SDK (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-11-23 11:12 UTC
+Generated: 2026-11-30 12:14 UTC
 Articles in this file: 89
 
 ---
@@ -3559,16 +3559,16 @@ The following table outlines the HTTP status codes returned by the API.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/api-response-codes-error-messages-workflow-automation-api","lastmod":"2026-06-10T03:12Z","nid":"1452111"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/api-response-codes-error-messages-workflow-automation-api","lastmod":"2026-11-26T02:07Z","nid":"1452111"} -->
 ## API Response Codes and Error Messages
 
 - Source: https://help.zscaler.com/legacy-apis/api-response-codes-error-messages-workflow-automation-api
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > Workflow Automation API > API Developer & Reference Guide > API Response Codes and Error Messages
-- Last modified: 2026-06-10T03:12Z
+- Last modified: 2026-11-26T02:07Z
 - Summary: Information on HTTP status codes for Workflow Automation API.
 
-The following HTTP status codes are returned by the API:
+The API returns following HTTP status codes:
 
 | Code | Description |
 | --- | --- |
@@ -3577,8 +3577,9 @@ The following HTTP status codes are returned by the API:
 | 202 | Request accepted. The request has been received, but not completed yet. |
 | 400 | Bad request |
 | 401 | Authorization failure |
-| 403 | Forbidden This code is returned for one of the following reasons: The API key was disabled by your service provider.; The user's role has no access permissions.; A required SKU subscription is missing.Contact Zscaler Support or your Zscaler Account team for assistance. |
+| 403 | Forbidden This code is returned for one of the following reasons: Your service provider disabled tThe API key.; The user's role has no access permissions.; A required SKU subscription is missing.Contact Zscaler Support or your Zscaler Account team for assistance. |
 | 404 | Resource does not exist |
+| 409 | Conflict Requests could not be processed because a possible edit conflict occurred. Another admin might be saving a configuration change at the same time. The client should retry after a short time period. |
 | 500 | Failed to process the request |
 <!-- /ZS-ARTICLE -->
 
@@ -10077,13 +10078,13 @@ Gets all configured Cloud Connector groups for the specified customer.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/cloud-nanolog-streaming-service-nss","lastmod":"2026-11-22T06:06Z","nid":"1510451"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/cloud-nanolog-streaming-service-nss","lastmod":"2026-11-29T06:06Z","nid":"1510451"} -->
 ## Cloud Nanolog Streaming Service (NSS)
 
 - Source: https://help.zscaler.com/legacy-apis/cloud-nanolog-streaming-service-nss
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZIA API > API Developer & Reference Guide > Reference Guide > Cloud Nanolog Streaming Service (NSS)
-- Last modified: 2026-11-22T06:06Z
+- Last modified: 2026-11-29T06:06Z
 
 API Reference Guide for the ZIA Cloud Service and Sandbox Submission APIs
 
@@ -10461,13 +10462,13 @@ Validates the cloud NSS feed format and returns the validation result
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-access-policies-using-api","lastmod":"2026-10-09T12:10Z","nid":"1484771"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-access-policies-using-api","lastmod":"2026-11-27T06:06Z","nid":"1484771"} -->
 ## Configuring Access Policies Using API
 
 - Source: https://help.zscaler.com/legacy-apis/configuring-access-policies-using-api
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Configuring Access Policies Using API
-- Last modified: 2026-10-09T12:10Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: Information on access policy use cases applicable to the Zscaler Private Access (ZPA) cloud service API.
 
 This article provides information on managing Zscaler Private Access (ZPA) access policy use cases using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).
@@ -21428,13 +21429,13 @@ A successful response returns code 200. To learn more, see [API Response Codes a
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-policy-group-rules-using-api","lastmod":"2026-10-09T11:55Z","nid":"1542935"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-policy-group-rules-using-api","lastmod":"2026-11-27T06:06Z","nid":"1542935"} -->
 ## Configuring Policy Group Rules Using API
 
 - Source: https://help.zscaler.com/legacy-apis/configuring-policy-group-rules-using-api
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Configuring Policy Group Rules Using API
-- Last modified: 2026-10-09T11:55Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: Information on configuring policy group rules using Zscaler Private Access (ZPA) cloud service API.
 
 This article provides information on configuring ZPA policy group rules using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).
@@ -21826,13 +21827,13 @@ A successful response returns code 200. To learn more, see [API Response Codes a
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-policy-groups-using-api","lastmod":"2026-10-15T13:22Z","nid":"1541529"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-policy-groups-using-api","lastmod":"2026-11-27T06:06Z","nid":"1541529"} -->
 ## Configuring Policy Groups Using API
 
 - Source: https://help.zscaler.com/legacy-apis/configuring-policy-groups-using-api
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Configuring Policy Groups Using API
-- Last modified: 2026-10-15T13:22Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: Information on configuring policy groups using Zscaler Private Access (ZPA) cloud service API.
 
 This article provides information on configuring ZPA policy groups using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).

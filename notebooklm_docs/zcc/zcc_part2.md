@@ -1,7 +1,7 @@
 # Zscaler Help — ZCC — Zscaler Client Connector (part 2)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-11-23 11:12 UTC
+Generated: 2026-11-30 12:14 UTC
 Articles in this file: 67
 
 ---
@@ -1093,13 +1093,13 @@ To upload the custom certificate:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/using-fiddler-zscaler-client-connector","lastmod":"2026-11-17T17:07Z","nid":"1333356"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/using-fiddler-zscaler-client-connector","lastmod":"2026-11-24T16:27Z","nid":"1333356"} -->
 ## Using Fiddler with Zscaler Client Connector
 
 - Source: https://help.zscaler.com/zscaler-client-connector/using-fiddler-zscaler-client-connector
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Interoperability > Using Fiddler with Zscaler Client Connector
-- Last modified: 2026-11-17T17:07Z
+- Last modified: 2026-11-24T16:27Z
 - Summary: How to configure Zscaler Client Connector to use the Telerik Fiddler application.
 
 To use the Telerik Fiddler application with Zscaler Client Connector, you must configure Zscaler Client Connector to use a PAC file to point to a specific port. Then, you must ensure that Fiddler is listening to that port.
@@ -1162,9 +1162,8 @@ The forwarding profile in this example is Fiddler.
 
 You must configure the app profile with the following settings:
 
-- The **Rule Order** must be **1**.
-- The app profile must be enabled. [Image: Enter the rule order and enable the rule]
-- The **Disabled Loopback Restriction** switch must be enabled. [Image: Select the Disable Loopback Restriction option]
+- In the **General** section, the **Rule Order** must be **1**, and the app profile must be enabled by selecting **Enabled** for **Status**. [Image: Enter the rule order and enable the rule]
+- In the **Traffic Steering** section, on the **PAC and Proxy** tab, under **Proxy Configuration**, the **Disable Loopback Restriction** option must be enabled. [Image: Select the Disable Loopback Restriction option]
 
 To configure Fiddler:
 
@@ -1534,13 +1533,13 @@ Press and hold the icon to display the following options:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/using-zscaler-client-connector-modern-ui","lastmod":"2026-10-07T10:20Z","nid":"1546617"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/using-zscaler-client-connector-modern-ui","lastmod":"2026-11-27T06:06Z","nid":"1546617"} -->
 ## Using Zscaler Client Connector in the Modern UI
 
 - Source: https://help.zscaler.com/zscaler-client-connector/using-zscaler-client-connector-modern-ui
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > End User Guide for the Modern UI > Using Zscaler Client Connector in the Modern UI
-- Last modified: 2026-10-07T10:20Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: Information on Zscaler Client Connector and its features for the supported versions of OS using the Modern UI.
 
 ## Overview
@@ -2067,13 +2066,13 @@ When viewing device fingerprint information for a partner device, you can also f
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/viewing-information-about-data-protection-zscaler-client-connector-modern-ui","lastmod":"2026-10-07T10:24Z","nid":"1546662"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/viewing-information-about-data-protection-zscaler-client-connector-modern-ui","lastmod":"2026-11-27T06:06Z","nid":"1546662"} -->
 ## Viewing Information About Data Protection on Zscaler Client Connector in the Modern UI
 
 - Source: https://help.zscaler.com/zscaler-client-connector/viewing-information-about-data-protection-zscaler-client-connector-modern-ui
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > End User Guide for the Modern UI > Viewing Information About Data Protection on Zscaler Client Connector in the Modern UI
-- Last modified: 2026-10-07T10:24Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: Information on the Data Protection window on Zscaler Client Connector.
 
 This article provides an overview of the Data Protection window on Zscaler Client Connector. This window features connectivity information and troubleshooting steps for the [Zscaler Endpoint Data Loss Prevention (DLP)](https://help.zscaler.com/zia/about-endpoint-dlp) feature on Windows and macOS devices.
@@ -2935,13 +2934,13 @@ For information about other Zscaler Client Connector features, see [Using Zscale
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/viewing-information-about-zscaler-client-connector-modern-ui","lastmod":"2026-10-07T10:22Z","nid":"1546636"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/viewing-information-about-zscaler-client-connector-modern-ui","lastmod":"2026-11-27T06:06Z","nid":"1546636"} -->
 ## Viewing Information About Zscaler Client Connector in the Modern UI
 
 - Source: https://help.zscaler.com/zscaler-client-connector/viewing-information-about-zscaler-client-connector-modern-ui
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > End User Guide for the Modern UI > Viewing Information About Zscaler Client Connector in the Modern UI
-- Last modified: 2026-10-07T10:22Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: Information about the Application window on Zscaler Client Connector in the Modern UI.
 
 In the **Application** window in Zscaler Client Connector, you can view information about the app and also update the app or internet security policies on your device using the following fields:
@@ -3457,13 +3456,13 @@ This article provides a summary of all new features and enhancements released pe
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/zdx-module-release-summary-2026","lastmod":"2026-11-19T03:40Z","nid":"1534304"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/zdx-module-release-summary-2026","lastmod":"2026-11-27T13:20Z","nid":"1534304"} -->
 ## ZDX Module Release Summary (2026)
 
 - Source: https://help.zscaler.com/zscaler-client-connector/zdx-module-release-summary-2026
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Release Notes > Zscaler Client Connector - ZDX Module Release Notes (per OS) > ZDX Module Release Summary (2026)
-- Last modified: 2026-11-19T03:40Z
+- Last modified: 2026-11-27T13:20Z
 - Summary: Zscaler Client Connector ZDX module summary for updates deployed, per OS and version, in 2026.
 
 This article provides a summary of all new features and enhancements released per operating system (OS) for the Zscaler Digital Experience (ZDX) Module in the Zscaler Client Connector app.
@@ -3983,13 +3982,13 @@ The table below provides a list of error messages your users might see for Zscal
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/zscaler-client-connector-processes-allowlist","lastmod":"2026-11-22T06:06Z","nid":"1285511"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/zscaler-client-connector-processes-allowlist","lastmod":"2026-11-29T06:06Z","nid":"1285511"} -->
 ## Zscaler Client Connector Processes to Allowlist
 
 - Source: https://help.zscaler.com/zscaler-client-connector/zscaler-client-connector-processes-allowlist
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Interoperability > Zscaler Client Connector Processes to Allowlist
-- Last modified: 2026-11-22T06:06Z
+- Last modified: 2026-11-29T06:06Z
 - Summary: Information on Zscaler Client Connector binaries and processes that the users' devices should allowlist.
 
 Zscaler recommends that your users' devices have inbound rules that allow the Zscaler Client Connector binaries and processes.

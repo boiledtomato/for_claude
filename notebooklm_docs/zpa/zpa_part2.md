@@ -1,7 +1,7 @@
 # Zscaler Help — ZPA — Private Access (part 2)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-11-23 11:12 UTC
+Generated: 2026-11-30 12:14 UTC
 Articles in this file: 190
 
 ---
@@ -2171,13 +2171,13 @@ In this scenario, you would define the following two application segments:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-chrome-enterprise-browser-connector-settings","lastmod":"2026-11-11T03:33Z","nid":"1526401"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-chrome-enterprise-browser-connector-settings","lastmod":"2026-11-25T20:06Z","nid":"1526401"} -->
 ## Configuring Chrome Enterprise Browser Connector Settings
 
 - Source: https://help.zscaler.com/zpa/configuring-chrome-enterprise-browser-connector-settings
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Browser Access > Configuring Chrome Enterprise Browser Connector Settings
-- Last modified: 2026-11-11T03:33Z
+- Last modified: 2026-11-25T20:06Z
 - Summary: How to configure Chrome Enterprise Browser Connector settings.
 
 Within the Zscaler Admin Console, you can configure Chrome Enterprise Browser Connector settings to allow Private Access (ZPA) to create access policies to verify if a user is accessing private applications via the Chrome Enterprise browser.
@@ -2234,13 +2234,13 @@ To learn more, refer to the [Chrome Enterprise documentation](https://support.go
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-chrome-posture-profiles","lastmod":"2026-11-11T03:33Z","nid":"1529371"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-chrome-posture-profiles","lastmod":"2026-11-25T20:06Z","nid":"1529371"} -->
 ## Configuring Chrome Posture Profiles
 
 - Source: https://help.zscaler.com/zpa/configuring-chrome-posture-profiles
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Browser Access > Configuring Chrome Posture Profiles
-- Last modified: 2026-11-11T03:33Z
+- Last modified: 2026-11-25T20:06Z
 - Summary: How to configure Chrome posture profiles.
 
 Chrome posture profiles are device posture profiles configured specifically for devices that use the Chrome Enterprise browser. They are a set of criteria that are evaluated on the device depending on the configured posture type.
@@ -3003,13 +3003,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-defined-application-segments","lastmod":"2026-10-14T11:57Z","nid":"1483606"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-defined-application-segments","lastmod":"2026-11-27T06:06Z","nid":"1483606"} -->
 ## Configuring Defined Application Segments
 
 - Source: https://help.zscaler.com/zpa/configuring-defined-application-segments
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Application Management > Application Segments > Configuring Defined Application Segments
-- Last modified: 2026-10-14T11:57Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: How to configure defined application segments and manage applications within the Zscaler Admin Console.
 
 When defining a new application within an application segment, you can:
@@ -3866,13 +3866,13 @@ An IPv6 endpoint through Zscaler Client Connector to access an IPv4 application 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-log-receiver","lastmod":"2026-11-11T10:10Z","nid":"1483946"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-log-receiver","lastmod":"2026-11-25T20:06Z","nid":"1483946"} -->
 ## Configuring a Log Receiver
 
 - Source: https://help.zscaler.com/zpa/configuring-log-receiver
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Log Streaming Service > Configuring a Log Receiver
-- Last modified: 2026-11-11T10:10Z
+- Last modified: 2026-11-25T20:06Z
 - Summary: How to add log receivers and configure log stream policies for the Private Access (ZPA) Log Streaming Service (LSS).
 
 A log receiver is a storage location that can receive information about App Connectors and users. Your App Connectors must be deployed prior to configuring a log receiver. To learn more, see the [App Connector Deployment Guides for Supported Platforms](https://help.zscaler.com/zpa/app-connector-management/app-connector-deployment-guides-supported-platforms).
@@ -4253,13 +4253,13 @@ The**Add** **Network Segment**drawer opens.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-notifications","lastmod":"2026-10-22T12:17Z","nid":"1485441"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-notifications","lastmod":"2026-11-27T06:06Z","nid":"1485441"} -->
 ## Configuring Notifications
 
 - Source: https://help.zscaler.com/zpa/configuring-notifications
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Notification Management > Configuring Notifications
-- Last modified: 2026-10-22T12:17Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: How to add and configure a new notification within the Zscaler Admin Console.
 
 You can create notifications in the Zscaler Admin Console.
@@ -6193,14 +6193,14 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-version-profile","lastmod":"2026-09-24T21:06Z","nid":"1485026"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-version-profile","lastmod":"2026-11-24T11:07Z","nid":"1485026"} -->
 ## Configuring a Version Profile
 
 - Source: https://help.zscaler.com/zpa/configuring-version-profile
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Private Access Software Components > Private Access Software Component Updates > Configuring a Version Profile
-- Last modified: 2026-09-24T21:06Z
-- Summary: Information on how to configure a version profile to select the App Connector group, Private Cloud Controller group, Private Service Edge for Private Access (ZPA) group, or Network Connector group build.
+- Last modified: 2026-11-24T11:07Z
+- Summary: Information on how to configure a version profile for the App Connector group, Private Cloud Controller group, Private Service Edge for Private Access (ZPA) group, or Network Connector group build.
 
 A version profile can be used to tie an App Connector group, Private Service Edge for Private Access (ZPA) group, Private Cloud Controller group, or Network Connector to a specific build. Configuring a version profile allows you to select a desired build for that profile; the version profile can then be assigned to one or more software component groups. This allows you to upgrade all software component groups to a specific build, or take a controlled approach to upgrade select software component groups to a specific build. Software components refer to App Connectors, Private Service Edges, Private Cloud Controllers, and Network Connectors.
 
@@ -6552,13 +6552,13 @@ Choose a specific SCIM group name from the drop-down menu to apply the rule acti
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-websocket-controls","lastmod":"2026-11-22T06:06Z","nid":"1485211"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-websocket-controls","lastmod":"2026-11-29T06:06Z","nid":"1485211"} -->
 ## Configuring WebSocket Controls
 
 - Source: https://help.zscaler.com/zpa/configuring-websocket-controls
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > AppProtection for Private Application Traffic > WebSocket Controls > Configuring WebSocket Controls
-- Last modified: 2026-11-22T06:06Z
+- Last modified: 2026-11-29T06:06Z
 - Summary: How to add and configure a new set of WebSocket custom controls for AppProtection profiles within the Zscaler Admin Console.
 
 You can add WebSocket Controls to use as part of your [AppProtection profiles](https://help.zscaler.com/zpa/about-appprotection-profiles) in the Zscaler Admin Console. To learn more, see [About WebSocket Controls](https://help.zscaler.com/zpa/about-websocket-controls).
@@ -8575,13 +8575,13 @@ Add a Network Connector and enter the OAuth enrollment token on the **Add Networ
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/connector-deployment-prerequisites","lastmod":"2026-11-16T12:45Z","nid":"1484111"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/connector-deployment-prerequisites","lastmod":"2026-11-24T15:45Z","nid":"1484111"} -->
 ## App Connector Deployment Prerequisites
 
 - Source: https://help.zscaler.com/zpa/connector-deployment-prerequisites
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > App Connector Management > App Connector Deployment Guides for Supported Platforms > App Connector Deployment Prerequisites
-- Last modified: 2026-11-16T12:45Z
+- Last modified: 2026-11-24T15:45Z
 - Summary: Detailed specifications and sizing information, platform prerequisites, and best practices for App Connectors, including information on various operating system (OS) security features, firewall requirements, and interoperability guidelines that must be addressed prior to App Connector deployment.
 
 Before deploying an App Connector on any supported platform, Zscaler highly recommends reading the following information and making the necessary changes to your organization's environment, where applicable.
@@ -8617,7 +8617,7 @@ Using the [PassMark Software Pty Ltd](https://www.cpubenchmark.net/cpu_list.php)
 
 To learn more, see the [App Connector Deployment Guide](https://help.zscaler.com/zpa/app-connector-management/app-connector-deployment-guides-supported-platforms) for your platform.
 
-- Disk Space: 64 GB (thin provisioned) for all deployment platforms
+- Disk Space: 80 GB (thin provisioned) for all deployment platforms
 - Network Card: 1 NIC (minimum)
 
 For VMware platform deployment, the default configuration to allow the host to dynamically allocate VM resources is not recommended. Configure the VM setting to reserve the following memory and CPU allocations:
@@ -8668,7 +8668,7 @@ Throughput numbers are aggregate (i.e., total inbound and outbound). The followi
 - App Connectors communicate over the provided (default) gateway, which is most likely your ISP WAN broadband connection.
 - Using double encryption affects throughput. However, the effect varies based on the number of applications that are enabled for double encryption.
 
-If you have a 1 Gbps connection (aggregate) in your data center, you can use the throughput guidelines in the following table to make sure that you have enough App Connectors to support the connection and room for failover (N+1). For example, with a 1 Gbps connection, you would need to deploy 2 to 3 App Connectors if your applications are not using double encryption, but 4 to 6 App Connectors if they are. To learn more, see [Understanding Double Encryption](https://help.zscaler.com/zpa/understanding-double-encryption).
+If you have a 1 Gbps connection (aggregate) in your service location, you can use the throughput guidelines in the following table to make sure that you have enough App Connectors to support the connection and room for failover (N+1). For example, with a 1 Gbps connection, you would need to deploy 2 to 3 App Connectors if your applications are not using double encryption, but 4 to 6 App Connectors if they are. To learn more, see [Understanding Double Encryption](https://help.zscaler.com/zpa/understanding-double-encryption).
 
 The following throughput guidelines apply based upon the recommended App Connector specifications:
 
@@ -8680,7 +8680,7 @@ The following throughput guidelines apply based upon the recommended App Connect
 | 75% | 312.5 Mbps |
 | 100% | 250 Mbps |
 
-It is possible to increase App Connector throughput up to 1 Gbps per App Connector by running the App Connector on hardware with more memory and CPUs along with increased network link speed. If you have a 10 Gbps connection (aggregate) in your data center, and you want to increase the App Connector throughput up to 1 Gbps per App Connector, you can increase the underlying VM spec as follows:
+It is possible to increase App Connector throughput up to 1 Gbps per App Connector by running the App Connector on hardware with more memory and CPUs along with increased network link speed. If you have a 10 Gbps connection (aggregate) in your service location, and you want to increase the App Connector throughput up to 1 Gbps per App Connector, you can increase the underlying VM spec as follows:
 
 - 8 vCPU cores for virtual machines or 4 CPU cores for physical machines
 - 8 GB RAM
@@ -8724,11 +8724,11 @@ Private Access provides Security Technical Implementation Guide (STIG) VM images
 
 Because vulnerabilities are regularly found in core open-source components such as DNS resolvers and the Linux Kernel, Zscaler recommends either patching or using new Zscaler-distributed VM images on a regular basis, or protecting App Connectors using firewall policies. Additionally, if you've installed the App Connector as a package, Zscaler recommends that you take similar precautions.
 
-Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the data center. It is possible to deploy an App Connector in such an environment as long as the App Connector is able to reach all Zscaler data centers containing Public Service Edges for Private Access. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
+Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the service location. It is possible to deploy an App Connector in such an environment as long as the App Connector is able to reach all Zscaler service locations containing Public Service Edges for Private Access. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
 
 ## Firewall Requirements and Interoperability Guidelines
 
-All Zscaler data centers containing Public Service Edges for Private Access must be allowed. A partial firewall configuration can result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
+All Zscaler service locations containing Public Service Edges for Private Access must be allowed. A partial firewall configuration can result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
 
 Because the service enforces TLS certificate pinning for both client and server certificates, all forms of inline or man-in-the-middle TLS interception or inspection must be disabled. App Connectors do not function if the TLS certificates presented by the Public Service Edges or Private Service Edges do not cryptographically verify against Zscaler-trusted public keys.
 
@@ -9034,13 +9034,13 @@ To create a scheduled backup configuration:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/defining-browser-access-application-different-external-vs-internal-domains","lastmod":"2026-11-11T03:30Z","nid":"1484231"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/defining-browser-access-application-different-external-vs-internal-domains","lastmod":"2026-11-25T20:06Z","nid":"1484231"} -->
 ## Defining a Browser Access Application with Different External vs. Internal Domains
 
 - Source: https://help.zscaler.com/zpa/defining-browser-access-application-different-external-vs-internal-domains
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Browser Access > Defining a Browser Access Application with Different External vs. Internal Domains
-- Last modified: 2026-11-11T03:30Z
+- Last modified: 2026-11-25T20:06Z
 - Summary: How to define a Browser Access-enabled web application for Private Access (ZPA) when it uses a different external DNS hostname than its internal hostname.
 
 The following guide provides the methods and requirements to define a Browser Access application that utilizes different external and internal domains.
@@ -9146,13 +9146,13 @@ Your users should now be able to access the [applications you defined](https://h
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/defining-browser-access-application-multiple-ports-same-domain","lastmod":"2026-11-11T03:30Z","nid":"1484161"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/defining-browser-access-application-multiple-ports-same-domain","lastmod":"2026-11-25T20:06Z","nid":"1484161"} -->
 ## Defining a Browser Access Application with Multiple Ports on the Same Domain
 
 - Source: https://help.zscaler.com/zpa/defining-browser-access-application-multiple-ports-same-domain
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Browser Access > Defining a Browser Access Application with Multiple Ports on the Same Domain
-- Last modified: 2026-11-11T03:30Z
+- Last modified: 2026-11-25T20:06Z
 - Summary: How to define a Browser Access-enabled web application with multiple ports on the same domain for Private Access.
 
 In many cases, the applications you want to make available via Browser Access are running on a single web server. Because it's not necessary for the externally advertised DNS hostnames to match the internal ones, unmatched hostnames can be used to handle scenarios where one host is serving web applications on multiple ports.
@@ -9234,13 +9234,13 @@ To learn more, see [Explicitly Defining Servers](https://help.zscaler.com/zpa/ex
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/defining-browser-access-application-within-existing-application-segment","lastmod":"2026-11-11T03:29Z","nid":"1484091"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/defining-browser-access-application-within-existing-application-segment","lastmod":"2026-11-25T20:06Z","nid":"1484091"} -->
 ## Defining a Browser Access Application within an Existing Application Segment
 
 - Source: https://help.zscaler.com/zpa/defining-browser-access-application-within-existing-application-segment
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Browser Access > Defining a Browser Access Application within an Existing Application Segment
-- Last modified: 2026-11-11T03:29Z
+- Last modified: 2026-11-25T20:06Z
 - Summary: How to define a Browser Access-enabled web application within an existing application segment for Private Access.
 
 You can define applications for Browser Access when [configuring a new application segment](https://help.zscaler.com/zpa/configuring-defined-application-segments). You can also modify existing application segments to enable Browser Access for an application. To learn more, see [About Browser Access](https://help.zscaler.com/zpa/about-browser-access).
@@ -10021,13 +10021,13 @@ If you only want to change an access policy rule's place in the **Rule Order**, 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-address-book-objects","lastmod":"2026-11-12T12:31Z","nid":"1533893"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-address-book-objects","lastmod":"2026-11-26T20:06Z","nid":"1533893"} -->
 ## Editing IP Address Book Objects
 
 - Source: https://help.zscaler.com/zpa/editing-address-book-objects
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > VPN (for Legacy Apps) > VPN Access Policy > Editing IP Address Book Objects
-- Last modified: 2026-11-12T12:31Z
+- Last modified: 2026-11-26T20:06Z
 - Summary: How to edit an IP address object.
 
 To edit an IP address object:
@@ -11579,13 +11579,13 @@ To replace an expired certificate, you must upload a new one. To learn more, see
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-websocket-controls","lastmod":"2026-11-22T06:06Z","nid":"1485206"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-websocket-controls","lastmod":"2026-11-29T06:06Z","nid":"1485206"} -->
 ## Editing WebSocket Controls
 
 - Source: https://help.zscaler.com/zpa/editing-websocket-controls
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > AppProtection for Private Application Traffic > WebSocket Controls > Editing WebSocket Controls
-- Last modified: 2026-11-22T06:06Z
+- Last modified: 2026-11-29T06:06Z
 - Summary: How to edit a WebSocket custom control within the Zscaler Admin Console.
 
 All [WebSocket custom controls](https://help.zscaler.com/zpa/about-websocket-controls) can be edited, even ones currently in use by an [AppProtection profile](https://help.zscaler.com/zpa/about-inspection-profiles).
@@ -12129,13 +12129,13 @@ To learn more about using SAML attributes for defining policies, see [About Poli
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/locating-browser-access-error-codes","lastmod":"2026-11-11T03:32Z","nid":"1484186"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/locating-browser-access-error-codes","lastmod":"2026-11-25T20:06Z","nid":"1484186"} -->
 ## Locating Browser Access Error Codes
 
 - Source: https://help.zscaler.com/zpa/locating-browser-access-error-codes
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Browser Access > Locating Browser Access Error Codes
-- Last modified: 2026-11-11T03:32Z
+- Last modified: 2026-11-25T20:06Z
 - Summary: Information about Browser Access-enabled web application end user notifications (EUNs) and error codes that are displayed for Private Access.
 
 If you encounter an issue when attempting to access a Browser Access-enabled application, the end user notification (EUN) includes the error code. For example:
@@ -12149,13 +12149,13 @@ To learn more about Private Access error and policy block codes, including possi
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/managing-chrome-posture-profiles","lastmod":"2026-11-11T03:34Z","nid":"1529369"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/managing-chrome-posture-profiles","lastmod":"2026-11-25T20:06Z","nid":"1529369"} -->
 ## Managing Chrome Posture Profiles
 
 - Source: https://help.zscaler.com/zpa/managing-chrome-posture-profiles
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Browser Access > Managing Chrome Posture Profiles
-- Last modified: 2026-11-11T03:34Z
+- Last modified: 2026-11-25T20:06Z
 - Summary: How to edit or delete your Chrome posture profiles.
 
 Zscaler recommends reviewing your Chrome posture profiles periodically to ensure security evaluation is required for your devices using the Chrome Enterprise browser.
@@ -13317,13 +13317,13 @@ In certain scenarios, AD FS caches the expired certificate. Zscaler recommends d
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/managing-zpa-use-china","lastmod":"2026-11-13T16:06Z","nid":"1516656"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/managing-zpa-use-china","lastmod":"2026-11-27T20:06Z","nid":"1516656"} -->
 ## Managing Private Access Use in China
 
 - Source: https://help.zscaler.com/zpa/managing-zpa-use-china
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Private Service Edge Management > Private Service Edge Managing & Troubleshooting > Managing Private Access Use in China
-- Last modified: 2026-11-13T16:06Z
+- Last modified: 2026-11-27T20:06Z
 - Summary: Information on how to manage Private Access (ZPA) in some use cases for China.
 
 Zscaler's China Premium Service for Private Access (ZPA) feature provides a way for users residing in mainland China to access private applications both inside and outside of mainland China. If you are looking for China Premium Internet Access for Internet & SaaS, see [Managing Internet & SaaS Use in China](https://help.zscaler.com/zia/managing-zia-use-china).

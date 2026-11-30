@@ -1,18 +1,18 @@
 # Zscaler Help — Deployment / Operations / Terms (part 2)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-11-23 11:12 UTC
+Generated: 2026-11-30 12:14 UTC
 Articles in this file: 61
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-incidents","lastmod":"2026-11-22T06:06Z","nid":"1420341"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-incidents","lastmod":"2026-11-29T06:06Z","nid":"1420341"} -->
 ## Managing Incidents
 
 - Source: https://help.zscaler.com/workflow-automation/managing-incidents
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Incident Management > Managing Incidents
-- Last modified: 2026-11-22T06:06Z
+- Last modified: 2026-11-29T06:06Z
 - Summary: Information about the Incidents page in the Zscaler Admin Console.
 
 The Incidents page in Workflow Automation captures and displays a list of the transactions that have violated the Data Protection policies (Inline DLP, Endpoint DLP, Email DLP, and SaaS Security DLP) that your organization has configured in the Zscaler Admin Console. Each such recorded transaction is known as an incident. This page enables you to review and remediate Data Loss Prevention (DLP) incidents.
@@ -823,16 +823,16 @@ To view incident group priorities:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-privacy-settings-end-users-managers-and-approvers","lastmod":"2026-11-19T01:34Z","nid":"1546081"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-privacy-settings-end-users-managers-and-approvers","lastmod":"2026-11-26T01:54Z","nid":"1546081"} -->
 ## Managing Privacy Settings for End Users, Managers, and Approvers
 
 - Source: https://help.zscaler.com/workflow-automation/managing-privacy-settings-end-users-managers-and-approvers
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Alerts and Settings > Managing Privacy Settings for End Users, Managers, and Approvers
-- Last modified: 2026-11-19T01:34Z
+- Last modified: 2026-11-26T01:54Z
 - Summary: How to manage privacy settings for end users, managers, and approvers in Workflow Automation.
 
-On the Privacy Settings page, you can override the privacy settings for the different data types for the end users, as well as the managers and approvers that were set during the configuration of all the DLP application integrations for your organization. These privacy settings control which types of incident data are visible to the end users, managers, and approvers when they are responding to end user notifications or escalation notifications they receive for an incident. If you override the privacy settings, the system uses these privacy settings to determine the types of incident data that are visible for the incidents, and it ignores the privacy settings configured for the data types for all the DLP application integrations for your organization.
+On the User Portal page, you can override the privacy settings for the different data types for the end users, as well as the managers and approvers that were set during the configuration of all the DLP application integrations for your organization. These privacy settings control which types of incident data are visible to the end users, managers, and approvers when they are responding to end user notifications or escalation notifications they receive for an incident. If you override the privacy settings, the system uses these privacy settings to determine the types of incident data that are visible for the incidents, and it ignores the privacy settings configured for the data types for all the DLP application integrations for your organization.
 
 To learn more about configuring privacy settings for the different data types for the DLP application integrations, see [Configuring the DLP Application Integration Using Amazon Web Services](https://help.zscaler.com/workflow-automation/configuring-dlp-application-integration-using-amazon-web-services), [Configuring the DLP Application Using Azure](https://help.zscaler.com/workflow-automation/configuring-dlp-application-integration-using-azure), and [Configuring the DLP Application Using Google Cloud Platform](https://help.zscaler.com/workflow-automation/configuring-dlp-application-integration-using-google-cloud-platform).
 
@@ -840,7 +840,7 @@ To learn more about configuring privacy settings for the different data types fo
 
 To override privacy settings:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **Workflow Automation**> **Privacy Settings**. The **Privacy Settings** page appears, displaying the different data types (**Evidence Data**, **Trigger Data**, **Policy Details**, and **Policy Details - Non-Triggered Matches**) without any privacy settings configured for those data types for the end user, or the manager and approver. See image.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **Workflow Automation**> **User Portal**. The **User Portal** page appears, displaying the different data types (**Evidence Data**, **Trigger Data**, **Policy Details**, and **Policy Details - Non-Triggered Matches**) without any privacy settings configured for those data types for the end user, or the manager and approver. See image.
 2. Click the **Override** link at the top of the page. The **Override Data Privacy Settings** dialog window appears, displaying a message that states that changing this setting overrides integration-level data privacy, allowing both global and granular data access definition, and asking whether you want to continue.
 3. Click **Yes**.
 4. Select the privacy settings for all the different data types that are displayed for the end user and the manager and approver by selecting one of the following options: You cannot select the privacy settings for the **Policy Details - Non-Triggered Matches**data type, unless the privacy setting for the **Policy Details** data type is set to **Show** or **Custom**. See image. If you do not configure a privacy setting for a data type, the system uses the DLP application integration setting by default for that data type.
@@ -856,17 +856,17 @@ If you have previously overridden the privacy settings, you can choose to reset 
 
 To reset privacy settings:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **Workflow Automation**> **Privacy Settings**. The **Privacy Settings** page appears, displaying the overridden privacy settings for the different data types (i.e., **Evidence Data**, **Trigger Data**, **Policy Details**, and **Policy Details - Non-Triggered Matches**) for the end user, and the manager and approver. See image.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **Workflow Automation**> **User Portal**. The **User Portal** page appears, displaying the overridden privacy settings for the different data types (i.e., **Evidence Data**, **Trigger Data**, **Policy Details**, and **Policy Details - Non-Triggered Matches**) for the end user, and the manager and approver. See image.
 2. Click the **Reset** link at the top of the page. The **Reset Settings?** dialog window appears, displaying a message that states that resetting will restore settings to their original integration-level defaults, and asking whether you want to continue. The **Reset** link is only available on the page if you have previously overridden the DLP application integration privacy settings.
-3. Click **Yes**. The privacy settings for the different data types are reset. The **Privacy Settings** page reappears, with no privacy settings configured for any of the data types.
+3. Click **Yes**. The privacy settings for the different data types are reset. The **User Portal** page reappears, with no privacy settings configured for any of the data types.
 
-[Image: Viewing the Privacy Settings page before any privacy settings have been overridden for the different data types. No privacy settings are selected for any of the data types.]
+[Image: Viewing the User Portal page before any privacy settings have been overridden for the different data types. No privacy settings are selected for any of the data types.]
 
-[Image: Viewing the Privacy Settings page with the Evidence Data data type set to custom for the end user. The privacy settings fields are highlighted. The Custom setting appears in blue and the incident groups are displayed.]
+[Image: Viewing the User Portal page with the Evidence Data data type set to custom for the end user. The privacy settings fields are highlighted. The Custom setting appears in blue and the incident groups are displayed.]
 
-[Image: Viewing the Privacy Settings page with all the different privacy settings configured for the different data types. A few of the privacy settings are set to Hide, a few are set to Show, and a few are set to Custom.]
+[Image: Viewing the User Portal page with all the different privacy settings configured for the different data types. A few of the privacy settings are set to Hide, a few are set to Show, and a few are set to Custom.]
 
-[Image: Viewing the Privacy Settings page with all the different privacy settings configured for the different data types]
+[Image: Viewing the User Portal page with all the different privacy settings configured for the different data types]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -2853,13 +2853,13 @@ This article provides a summary of all new features and enhancements for Workflo
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/release-upgrade-summary-2026","lastmod":"2026-11-19T08:49Z","nid":"1534330"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/release-upgrade-summary-2026","lastmod":"2026-11-28T12:30Z","nid":"1534330"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/workflow-automation/release-upgrade-summary-2026
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-11-19T08:49Z
+- Last modified: 2026-11-28T12:30Z
 - Summary: Workflow Automation Release Upgrade Summary for service updates deployed in 2026.
 
 This article provides a summary of all new features and enhancements for Workflow Automation.
@@ -2933,13 +2933,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/responding-end-user-notification","lastmod":"2026-11-22T06:06Z","nid":"1421056"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/responding-end-user-notification","lastmod":"2026-11-29T06:06Z","nid":"1421056"} -->
 ## Responding to an End User Notification
 
 - Source: https://help.zscaler.com/workflow-automation/responding-end-user-notification
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Incident Management > Responding to an End User Notification
-- Last modified: 2026-11-22T06:06Z
+- Last modified: 2026-11-29T06:06Z
 - Summary: Information on how to review and respond to an end user notification from the Zscaler Admin Console.
 
 The format of the notification and survey might not be the same as illustrated in this article. It depends upon the notification and the survey template that your organization configured in Workflow Automation.
@@ -4264,13 +4264,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/viewing-managing-incident-details","lastmod":"2026-11-22T06:06Z","nid":"1420336"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/viewing-managing-incident-details","lastmod":"2026-11-29T06:06Z","nid":"1420336"} -->
 ## Viewing & Managing Incident Details
 
 - Source: https://help.zscaler.com/workflow-automation/viewing-managing-incident-details
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Incident Management > Viewing & Managing Incident Details
-- Last modified: 2026-11-22T06:06Z
+- Last modified: 2026-11-29T06:06Z
 - Summary: Information about the Incidents Details drawer and how to manage incidents in the Zscaler Admin Console.
 
 Workflow Automation provides access to the Incident Details drawer, which displays detailed information about an incident, such as an overview of the incident, violation details, violation content, and the state changes for the incident. This drawer also allows you to manage and take action on an incident.
@@ -6145,8 +6145,8 @@ For more Isolation information and troubleshooting instructions, see the [Zscale
 ## Firewall Deployment and Operations Guide
 
 - Source: https://help.zscaler.com/zscaler-deployments-operations/cloud-firewall-deployment-and-operations-guide
-- Product: Zscaler Deployments & Operations
-- Path: Zscaler Deployments & Operations > ZIA Deployments & Operations > Firewall Deployment and Operations Guide
+- Product: Deployments & Operations
+- Path: Deployments & Operations > ZIA Deployments & Operations > Firewall Deployment and Operations Guide
 - Last modified: 2025-08-06T23:32Z
 - Summary: Describes the benefits of and the steps necessary to enable Zscaler Internet Access (ZIA) Firewall.
 
@@ -6830,8 +6830,8 @@ For more SIEM integration information and troubleshooting instructions, see the 
 ## SSL Inspection Deployment and Operations Guide
 
 - Source: https://help.zscaler.com/zscaler-deployments-operations/ssl-inspection-deployment-and-operations-guide
-- Product: Zscaler Deployments & Operations
-- Path: Zscaler Deployments & Operations > ZIA Deployments & Operations > SSL Inspection Deployment and Operations Guide
+- Product: Deployments & Operations
+- Path: Deployments & Operations > ZIA Deployments & Operations > SSL Inspection Deployment and Operations Guide
 - Last modified: 2025-08-06T23:32Z
 - Summary: Describes the benefits of and the steps necessary to enable Zscaler Internet Access (ZIA) SSL Inspection.
 
@@ -7850,8 +7850,8 @@ Alternatively, Zscaler encourages you to enable the policy for Unauthenticated T
 ## Internet & SaaS TLS and SSL Inspection Leading Practices Guide
 
 - Source: https://help.zscaler.com/zscaler-deployments-operations/zia-ssl-inspection-leading-practices-guide
-- Product: Zscaler Deployments & Operations
-- Path: Zscaler Deployments & Operations > ZIA Deployments & Operations > Internet & SaaS TLS and SSL Inspection Leading Practices Guide
+- Product: Deployments & Operations
+- Path: Deployments & Operations > ZIA Deployments & Operations > Internet & SaaS TLS and SSL Inspection Leading Practices Guide
 - Last modified: 2026-07-31T07:06Z
 - Summary: The Internet & SaaS SSL Inspection Leading Practices Guide provides a set of best practices for configuring and deploying Internet & SaaS Secure Sockets Layer (SSL) and Transport Layer Security (TSL) inspection in an organization's environment.
 

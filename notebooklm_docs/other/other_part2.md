@@ -1,8 +1,8 @@
 # Zscaler Help — Other (part 2)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-11-23 11:12 UTC
-Articles in this file: 52
+Generated: 2026-11-30 12:14 UTC
+Articles in this file: 53
 
 ---
 
@@ -1205,13 +1205,13 @@ For Cloud & Branch Connector, consider only the NSS for Firewall configurations 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/step-step-configuration-guide-zscaler-branch-connector","lastmod":"2026-11-13T14:15Z","nid":"1420916"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/step-step-configuration-guide-zscaler-branch-connector","lastmod":"2026-11-27T20:06Z","nid":"1420916"} -->
 ## Step-by-Step Configuration Guide for Zscaler Branch Connector
 
 - Source: https://help.zscaler.com/zero-trust-cloud/step-step-configuration-guide-zscaler-branch-connector
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Branch Connector Management > Step-by-Step Configuration Guide for Zscaler Branch Connector
-- Last modified: 2026-11-13T14:15Z
+- Last modified: 2026-11-27T20:06Z
 - Summary: This guide takes you step-by-step through the configuration tasks you must complete for Zscaler Branch Connector.
 
 This guide takes you through the configuration steps you need to complete before using Zscaler Branch Connector for your organization.
@@ -1289,13 +1289,13 @@ The Zscaler service provides real-time log consolidation across the globe, so yo
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/step-step-configuration-guide-zscaler-client-connector-vdi","lastmod":"2026-11-11T09:49Z","nid":"1472246"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/step-step-configuration-guide-zscaler-client-connector-vdi","lastmod":"2026-11-25T20:06Z","nid":"1472246"} -->
 ## Step-by-Step Configuration Guide for Zscaler Client Connector for VDI
 
 - Source: https://help.zscaler.com/zero-trust-cloud/step-step-configuration-guide-zscaler-client-connector-vdi
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Client Connector for VDI Management > Step-by-Step Configuration Guide for Zscaler Client Connector for VDI
-- Last modified: 2026-11-11T09:49Z
+- Last modified: 2026-11-25T20:06Z
 - Summary: Information on the configuration tasks an organization must complete to begin using Zscaler Client Connector for VDI.
 
 This guide takes you step-by-step through the configuration tasks you must complete to begin using Zscaler Client Connector for Virtual Desktop Infrastructure (VDI) for your organization.
@@ -1436,13 +1436,13 @@ To learn more about bypasses, see [Configuring VDI Forwarding Profiles](https://
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/step-step-configuration-guide-zscaler-cloud-connector","lastmod":"2026-11-17T15:34Z","nid":"1420756"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/step-step-configuration-guide-zscaler-cloud-connector","lastmod":"2026-11-23T14:51Z","nid":"1420756"} -->
 ## Step-by-Step Configuration Guide for Zscaler Cloud Connector
 
 - Source: https://help.zscaler.com/zero-trust-cloud/step-step-configuration-guide-zscaler-cloud-connector
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Step-by-Step Configuration Guide for Zscaler Cloud Connector
-- Last modified: 2026-11-17T15:34Z
+- Last modified: 2026-11-23T14:51Z
 - Summary: This guide takes you step-by-step through the configuration tasks you must complete for Zscaler Cloud Connector.
 
 This guide takes you through the configuration steps you need to complete before using Zscaler Cloud Connector for your organization.
@@ -1728,13 +1728,13 @@ If you are interested in support for a region that is currently unavailable, con
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/troubleshooting-cloud-connector-amazon-web-services","lastmod":"2026-11-09T17:08Z","nid":"1420646"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/troubleshooting-cloud-connector-amazon-web-services","lastmod":"2026-11-23T14:57Z","nid":"1420646"} -->
 ## Troubleshooting Cloud Connector with Amazon Web Services
 
 - Source: https://help.zscaler.com/zero-trust-cloud/troubleshooting-cloud-connector-amazon-web-services
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Troubleshooting > Troubleshooting Cloud Connector with Amazon Web Services
-- Last modified: 2026-11-09T17:08Z
+- Last modified: 2026-11-23T14:57Z
 - Summary: Information on various issue that may occur in the Zscaler Cloud Connector and their solutions.
 
 This article provides troubleshooting information and guidelines for [Cloud Connector deployment in Amazon Web Services (AWS)](https://help.zscaler.com/cloud-branch-connector/deploying-cloud-connector-amazon-web-services). You can review issues and corresponding solutions for Zscaler Cloud Connector.
@@ -1950,13 +1950,13 @@ To access the appliance management interface remotely:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/troubleshooting-cloud-connector-google-cloud-platform","lastmod":"2026-11-10T08:32Z","nid":"1462141"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/troubleshooting-cloud-connector-google-cloud-platform","lastmod":"2026-11-23T15:23Z","nid":"1462141"} -->
 ## Troubleshooting Cloud Connector with Google Cloud Platform
 
 - Source: https://help.zscaler.com/zero-trust-cloud/troubleshooting-cloud-connector-google-cloud-platform
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Troubleshooting > Troubleshooting Cloud Connector with Google Cloud Platform
-- Last modified: 2026-11-10T08:32Z
+- Last modified: 2026-11-23T15:23Z
 - Summary: Troubleshooting information and guidelines for deploying Zscaler Cloud Connector with Google Cloud Platform.
 
 This article provides troubleshooting information and guidelines about [Cloud Connector deployment in Google Cloud Platform (GCP)](https://help.zscaler.com/cloud-branch-connector/deploying-zscaler-cloud-connector-google-cloud-platform). You can learn about different issues, potential causes, and corresponding solutions for the deployed Zscaler Cloud Connector.
@@ -2047,13 +2047,13 @@ If GCP reports high CPU usage, check the SMEDGE utilization metric to assess the
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/troubleshooting-cloud-connector-hashicorp-vault-google-cloud-platform","lastmod":"2026-11-10T08:54Z","nid":"1515891"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/troubleshooting-cloud-connector-hashicorp-vault-google-cloud-platform","lastmod":"2026-11-23T15:23Z","nid":"1515891"} -->
 ## Troubleshooting Cloud Connector with HashiCorp Vault for Google Cloud Platform
 
 - Source: https://help.zscaler.com/zero-trust-cloud/troubleshooting-cloud-connector-hashicorp-vault-google-cloud-platform
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Troubleshooting > Troubleshooting Cloud Connector with HashiCorp Vault for Google Cloud Platform
-- Last modified: 2026-11-10T08:54Z
+- Last modified: 2026-11-23T15:23Z
 - Summary: Troubleshooting Cloud Connector with HashiCorp Vault for Google Cloud Platform.
 
 This article provides troubleshooting information and guidelines about Cloud Connector deployment in Google Cloud Platform (GCP) with HashiCorp Vault, described in [Storing Your Secret Credentials in HashiCorp Vault for Google Cloud Platform-Based Cloud Connectors](https://help.zscaler.com/cloud-branch-connector/storing-your-secret-credentials-hashicorp-vault) and [Deploying Zscaler Cloud Connector on the Google Cloud Platform](https://help.zscaler.com/cloud-branch-connector/deploying-zscaler-cloud-connector-google-cloud-platform). You can learn about different issues, potential causes, and corresponding solutions for the deployed Zscaler Cloud Connectors.
@@ -2149,13 +2149,13 @@ To test your network connectivity:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/troubleshooting-cloud-connector-microsoft-azure","lastmod":"2026-11-10T08:26Z","nid":"1420786"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/troubleshooting-cloud-connector-microsoft-azure","lastmod":"2026-11-23T15:22Z","nid":"1420786"} -->
 ## Troubleshooting Cloud Connector with Microsoft Azure
 
 - Source: https://help.zscaler.com/zero-trust-cloud/troubleshooting-cloud-connector-microsoft-azure
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Troubleshooting > Troubleshooting Cloud Connector with Microsoft Azure
-- Last modified: 2026-11-10T08:26Z
+- Last modified: 2026-11-23T15:22Z
 - Summary: Troubleshooting information and guidelines for deploying Cloud Connector with Microsoft Azure.
 
 This article provides troubleshooting information and guidelines about Cloud Connector deployment in Microsoft Azure. You can learn about different issues, potential causes, and corresponding solutions for the deployed Cloud Connector.
@@ -2666,13 +2666,46 @@ From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admi
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/understanding-cloud-connector-deployments-amazon-web-services-auto-scaling-groups","lastmod":"2026-11-20T13:29Z","nid":"1529197"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/understanding-cloud-branch-connector-software-updates","lastmod":"2026-11-25T00:58Z","nid":"1547178"} -->
+## Understanding Cloud & Branch Connector Software Updates
+
+- Source: https://help.zscaler.com/zero-trust-cloud/understanding-cloud-branch-connector-software-updates
+- Product: Zero Trust Cloud
+- Path: Zero Trust Cloud Help > Deployment Management for Virtual Devices > Understanding Cloud & Branch Connector Software Updates
+- Last modified: 2026-11-25T00:58Z
+- Summary: Information on Cloud & Branch Connector software updates within the Zscaler Admin Console.
+
+When you deploy Cloud & Branch Connectors, they automatically update to the [latest software versions](https://help.zscaler.com/zero-trust-cloud/about-cloud-connector-groups) based on the schedule. Cloud & Branch Connectors check for new software versions every week, and if one is available, they upgrade automatically. By default, the upgrade window starts every Sunday at midnight (local time of the deployed Cloud or Branch Connector). When a new version is available, connectors in a Cloud Connector group or Branch Connector group are updated in a sequence, one at a time, so the group keeps forwarding traffic. While updating, the connector restarts and becomes temporarily unavailable, and the traffic is handled by other connectors in the group.
+
+After deployment, you can view the release channel and upgrade status of virtual machines (VMs) on the [Upgrade Manager page](https://help.zscaler.com/zero-trust-cloud/about-upgrade-manager).
+
+## Package Updates vs. Full Image Refresh or Redeployment
+
+The weekly upgrade delivers most new software as package or repo updates. However, kernel, OS-level, or platform changes are not a part of the package repo and require a full image refresh by redeploying the connector from the latest image. The method of the image refresh depends on how the connector is deployed:
+
+- Autoscaling group (AWS) / Scale sets (Azure) / Managed Instance Group (MIG) autoscaling (GCP)
+- Individually deployed connectors (single virtual machine)
+
+This is an easy and effectively automatic method. Instances are launched from a template or image, and you can choose the latest image by recycling instances. For example, an instance refresh in AWS or rolling the scale set includes the latest image with no manual rebuild. By default, the deployment templates pull the latest Cloud Connector image from the marketplace.
+
+Images are refreshed only when deployed, and there is no automatic recycling. Zscaler recommends that you redeploy individually deployed Cloud Connectors at least once a year with the latest image to align with operating system (OS) or platform changes.
+
+## About Cloud & Branch Connector OS Management
+
+Zscaler delivers the Cloud & Branch Connector as a managed appliance image and is responsible for maintaining and upgrading both the connector software and the underlying OS. You are not responsible for patching the connector OS. However, deployments on your own cloud or hypervisor infrastructure for the host (e.g., networking and access to upgrade endpoints) is your organization's responsibility.
+
+Service level agreement commitments for critical OS security patches are governed by Zscaler's agreement. To learn more, see [Zscaler SLA & Support](https://www.zscaler.com/legal/sla-support).
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/understanding-cloud-connector-deployments-amazon-web-services-auto-scaling-groups","lastmod":"2026-11-24T14:22Z","nid":"1529197"} -->
 ## Understanding Cloud Connector Deployments with Amazon Web Services Autoscaling Groups
 
 - Source: https://help.zscaler.com/zero-trust-cloud/understanding-cloud-connector-deployments-amazon-web-services-auto-scaling-groups
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Deployment Management for Virtual Devices > Cloud Connector Deployment Management > Cloud Connector Deployment Management for AWS > Understanding Cloud Connector Deployments with Amazon Web Services Autoscaling Groups
-- Last modified: 2026-11-20T13:29Z
+- Last modified: 2026-11-24T14:22Z
 - Summary: Information about Autoscaling Groups with Zscaler Cloud Connector.
 
 An AWS Elastic Compute Cloud (EC2) Autoscaling deployment dynamically adds Cloud Connector virtual machines (VMs), which are EC2 instances, to an Autoscaling group to meet the current load, and removes Cloud Connector VMs from the group when the load decreases. You define the desired capacity and the minimum and maximum number of VMs in the group.
@@ -2955,7 +2988,7 @@ The autoscaling group name and instance IDs in the Amazon EC2 Console map to the
 To view the status:
 
 1. Go to **Zero Trust Cloud** > **Cloud Connector** > **Cloud Connector Groups.** The value of the **Auto Scaling** column is **true**if the Cloud Connector Group maps to an AWS autoscaling group.
-2. Go to **Zero Trust Cloud** > **Cloud Connector** > **Cloud Connector Overview**and scroll to the **Geo View** section. Active VMs in the group are displayed in green. Inactive VMs in the group are displayed in orange. You can watch the status of the VMs change as they are added to or removed from an autoscaling group. Click a VM to see its details. See image. [Image: The Geo View section of the Monitoring page in the Admin Portal, where inactive VMs are red and active VMs are green. This gives a visual display of VMs in an Auto Scaling group as their status changes due to Auto Scaling events. A pop-up window shows details about a VM whose image is hovered over.]
+2. Go to **Zero Trust Cloud** > **Cloud Connector** > **Cloud Connector Overview**and scroll to the **Geo View** section. Active VMs in the group are displayed in green. Inactive VMs in the group are displayed in orange. You can watch the status of the VMs change as they are added to or removed from an autoscaling group. Click a VM to see its details. See image. [Image: The Geo View section of the Monitoring page in the Zscaler Admin Console.]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -4021,13 +4054,13 @@ The Zero Trust Gateway service shares [Zscaler Cloud Connector features and bene
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/what-zscaler-branch-connector","lastmod":"2026-11-13T14:07Z","nid":"1420881"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/what-zscaler-branch-connector","lastmod":"2026-11-23T14:49Z","nid":"1420881"} -->
 ## What Is Zscaler Branch Connector?
 
 - Source: https://help.zscaler.com/zero-trust-cloud/what-zscaler-branch-connector
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Branch Connector Management > What Is Zscaler Branch Connector?
-- Last modified: 2026-11-13T14:07Z
+- Last modified: 2026-11-23T14:49Z
 - Summary: Introductory information about Zscaler Branch Connector.
 
 Enabled by the Zscaler Zero Trust Exchange (ZTE), Zscaler Branch Connector is a virtual machine (VM) that simplifies traffic forwarding to Zscaler services. The Zero Trust Software-Defined Wide Area Network (SD-WAN) is deployed as a Branch Connector VM. This supplies branches and data centers with fast and reliable access to the internet and private applications with a direct-to-cloud architecture. Branch Connector works similarly to [Zscaler Cloud Connector](https://help.zscaler.com/cloud-branch-connector/what-zscaler-cloud-connector).
@@ -4069,13 +4102,13 @@ The Zero Trust SD-WAN and Branch Connector capabilities are as follows:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/what-zscaler-client-connector-vdi","lastmod":"2026-11-11T08:37Z","nid":"1472116"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/what-zscaler-client-connector-vdi","lastmod":"2026-11-25T20:06Z","nid":"1472116"} -->
 ## What Is Zscaler Client Connector for VDI?
 
 - Source: https://help.zscaler.com/zero-trust-cloud/what-zscaler-client-connector-vdi
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Client Connector for VDI Management > What Is Zscaler Client Connector for VDI?
-- Last modified: 2026-11-11T08:37Z
+- Last modified: 2026-11-25T20:06Z
 - Summary: Information on Zscaler Client Connector for VDI, its key features, and how it works.
 
 Zscaler Client Connector for Virtual Desktop Infrastructure (VDI) is a lightweight Windows application that runs in the user space of the VDI session host to authenticate multiple concurrent users, forward traffic to Zscaler Cloud Connector or Zscaler Branch Connector, and exchange user context within the Cloud Connector or Branch Connector. Using Zscaler Client Connector for VDI, users can get all the benefits of the Zscaler service through granular, policy-based access to internet resources from a single point.
@@ -4116,13 +4149,13 @@ Zscaler Client Connector for VDI has multiple ways in which to establish tunnels
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/what-zscaler-cloud-connector","lastmod":"2026-11-09T15:23Z","nid":"1420636"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/what-zscaler-cloud-connector","lastmod":"2026-11-23T14:45Z","nid":"1420636"} -->
 ## What Is Zscaler Cloud Connector?
 
 - Source: https://help.zscaler.com/zero-trust-cloud/what-zscaler-cloud-connector
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > What Is Zscaler Cloud Connector?
-- Last modified: 2026-11-09T15:23Z
+- Last modified: 2026-11-23T14:45Z
 - Summary: Introductory information about Zscaler Cloud Connector.
 
 Enabled by the Zero Trust Exchange (ZTE), Zscaler Cloud Connector is a virtual machine (VM) that simplifies traffic forwarding to Zscaler services. It extends the capabilities of Internet & SaaS (ZIA) and Private Access (ZPA) to cloud-native workloads, which allows enterprises to secure cloud workload communications over any network.
@@ -4508,13 +4541,13 @@ This article provides a summary of all new features and enhancements released pe
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/zscaler-client-connector-vdi-release-summary-2026","lastmod":"2026-11-20T09:15Z","nid":"1534300"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/zscaler-client-connector-vdi-release-summary-2026","lastmod":"2026-11-27T17:45Z","nid":"1534300"} -->
 ## Zscaler Client Connector for VDI Release Summary (2026)
 
 - Source: https://help.zscaler.com/zero-trust-cloud/zscaler-client-connector-vdi-release-summary-2026
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Release Notes > Zscaler Client Connector for VDI Release Notes > Zscaler Client Connector for VDI Release Summary (2026)
-- Last modified: 2026-11-20T09:15Z
+- Last modified: 2026-11-27T17:45Z
 - Summary: Zscaler Client Connector for VDI release summary for updates deployed, per OS and version, in 2026 on Zscaler Cloud & Branch Connector.
 
 This article provides a summary of all new features and enhancements released per operating system (OS) for the Zscaler Client Connector for VDI on Zscaler Cloud & Branch Connector.

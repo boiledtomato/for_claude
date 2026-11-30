@@ -1,8 +1,8 @@
 # Zscaler Help — Risk & Exposure Management (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-11-23 11:12 UTC
-Articles in this file: 198
+Generated: 2026-11-30 12:14 UTC
+Articles in this file: 192
 
 ---
 
@@ -317,7 +317,7 @@ In the **Policy Violation Findings**section, set the title and description of th
 ## Configuring Discovery Settings
 
 - Source: https://help.zscaler.com/aem/configuring-discovery-settings
-- Product: Asset Exposure Management
+- Product: Asset Exposure Management (AEM)
 - Path: Asset Exposure Management (AEM) Help > External Attack Surface Management for AEM > Configuring Discovery Settings
 - Last modified: 2026-05-17T07:06Z
 - Summary: How to configure asset discovery settings in Zscaler's AEM and UVM apps to identify and manage your internet-exposed assets using Zscaler's External Attack Surface Management (EASM) capabilities.
@@ -1122,13 +1122,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/aem/release-upgrade-summary-2025","lastmod":"2026-07-22T10:45Z","nid":"1532347"} -->
+<!-- ZS-ARTICLE {"url":"/aem/release-upgrade-summary-2025","lastmod":"2026-11-25T06:27Z","nid":"1532347"} -->
 ## Release Upgrade Summary (2025)
 
 - Source: https://help.zscaler.com/aem/release-upgrade-summary-2025
 - Product: Asset Exposure Management (AEM)
 - Path: Asset Exposure Management (AEM) Help > 	Release Notes > Release Upgrade Summary (2025)
-- Last modified: 2026-07-22T10:45Z
+- Last modified: 2026-11-25T06:27Z
 - Summary: Asset Exposure Management Release Upgrade Summary for service updates deployed in 2025.
 
 This article provides a summary of all new features and enhancements for Asset Exposure Management.
@@ -1285,7 +1285,7 @@ The CMDB update process time might vary, especially during bulk updates.
 ## Using the CMDB Hygiene Policy
 
 - Source: https://help.zscaler.com/aem/using-cmdb-hygiene-policy
-- Product: Asset Exposure Management
+- Product: Asset Exposure Management (AEM)
 - Path: Asset Exposure Management (AEM) Help > Settings for AEM > Using the CMDB Hygiene Policy
 - Last modified: 2025-11-11T14:15Z
 - Summary: How to use the CMDB hygiene asset compliance policy for the AEM app in the SecOps platform.
@@ -1580,7 +1580,7 @@ To view the activity log:
 ## Viewing the OS End of Life Dashboard
 
 - Source: https://help.zscaler.com/aem/viewing-os-end-life-dashboard
-- Product: Asset Exposure Management
+- Product: Asset Exposure Management (AEM)
 - Path: Asset Exposure Management (AEM) Help > Analyze for AEM > Viewing the OS End of Life Dashboard
 - Last modified: 2026-08-07T05:17Z
 - Summary: How to view the OS End of Life dashboard in the Zscaler Security Operations (SecOps) platform.
@@ -4210,6 +4210,79 @@ Update and run the template in the gcloud using the CLI app:
 
 ---
 
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/completing-configuration-zscaler","lastmod":"2026-11-26T20:23Z","nid":"1546989"} -->
+## Completing Configuration in Zscaler
+
+- Source: https://help.zscaler.com/ai-asset-mgmt/completing-configuration-zscaler
+- Product: AI Asset Management
+- Path: AI Asset Management Help > Account Onboarding > Zscaler Hosted Cloud Accounts Onboarding > AWS Organization > Completing Configuration in Zscaler
+- Last modified: 2026-11-26T20:23Z
+- Summary: Information about completing the configuration steps in Zscaler.
+
+After [Configuring Tree Discovery in Zscaler and Deploying to AWS](https://help.zscaler.com/ai-asset-mgmt/configuring-tree-discovery-zscalerand-deploying-aws), do the following steps to complete the configuration:
+
+- 1. Select Accounts
+- 2. Map Business Units
+- 3. Select Services
+- 4. Configure Settings
+
+In the **Add to Monitoring Scope** section, select the OUs or individual AWS accounts to monitor and click **Next**.
+
+1. Click **Select All**to select all accounts, specific OUs, or individual accounts as required.
+2. Enable the **Autodetection**toggle on for any OU to automatically discover and include new accounts added to that OU in the future.
+
+In the **Business Unit Mapping** section, select the AWS accounts and assign them to a business unit and click **Next**.
+
+1. Use the column header checkbox to select all accounts at once.
+2. Select **Default**if no custom business units are configured.
+
+[Image: Map the AWS accounts and assign them to a business unit in the Business Unit Mapping page.]
+
+In the **Service Selection** section, select the scanning services to enable and click **Next**. Metadata Scanning is enabled by default and is required. Select the following additional services as required:
+
+- **Data Scanning:** To enable scanning of data in cloud storage resources
+- **Repository Scanning:** To enable scanning of code repositories
+- **Workload Scanning:** To enable scanning of virtual machines and workloads
+- **Enable Scanning of Encrypted Resources** is enabled by default. Disable this option if you do not want Zscaler to scan encrypted resources.
+
+In the **Configuration** section, enter the following details and click **Next**.
+
+- **For Automated Role Creation:**
+  - **IAM Role Names:** These role names are created across all monitored AWS accounts:
+    - **Asset Discovery Role Name:** The name of the IAM role Zscaler creates for asset discovery.
+    - **Asset Scanning Role Name:** The name of the IAM role Zscaler creates for asset scanning.
+  - **Role Tags (Optional):** Add AWS tag key-value pairs to the IAM roles and policies, if required.
+  - **Manage CloudTrail Integration (Optional)**
+    - **Trail S3 Bucket ARN:** The ARN of the S3 bucket associated with your organization-level CloudTrail
+    - **Log Archive Account ID:** The AWS Account ID where the CloudTrail S3 bucket resides
+  - **Evidence Storage (Optional)** See image.
+    - **Evidence S3 Bucket ARN:**The ARN of the S3 bucket where evidence is stored.
+    - **Evidence Role Name:** The name of the IAM role Zscaler creates to access the evidence S3 bucket.
+    - **Bucket Account ID:**The AWS Account ID where the evidence S3 bucket resides.
+- **For Manual Role Creation:**
+  1. **Provide pre-created IAM Role names:**Enter the role names you've already created in each member account. Using the account IDs selected in **Account Selection**, the ARN is automatically constructed in the format `arn:aws:iam::<memberAccountId>:role/<name>`. Each role's trust policy must permit `sts:AssumeRole` from Zscaler, scoped to the provided External ID.
+  2. **Asset Discovery Role Name:** Enter the Asset Discovery Role Name.
+    1. Create the IAM role in the AWS console with the same name you entered for **Asset Discovery Role Name**.
+    2. Copy policy details available in the **View Example Asset Discovery Role Configuration**section in AI Security Console and paste them in the corresponding fields in the AWS Console while creating the IAM Role. To learn more, see [Creating IAM Roles](https://help.zscaler.com/ai-asset-mgmt/creating-iam-roles-tree-discovery-asset-discovery-scanning). See image.
+  3. **Scanning Role Name:** Enter the scanning role name.
+    1. Create the IAM role in the AWS console with the same name you entered for **Asset Discovery Role Name**.
+    2. Copy policy details available in the **View Example Scanning Role Configuration**section in AI Security Console and paste them in the corresponding fields in the AWS Console while creating the IAM Role. To learn more, see [Creating IAM Roles](https://help.zscaler.com/ai-asset-mgmt/creating-iam-roles-tree-discovery-asset-discovery-scanning).
+  4. **Role Tags (Optional):** Custom AWS tags applied to every generated IAM role. To add custom tags, do the following:
+    1. Click **Add Tag** to enter a key and value pair for the tag.
+    2. Ensure to follow the [guidelines](https://help.zscaler.com/ai-asset-mgmt/managing-custom-tags) while entering key-value pairs for custom tags.
+    3. Click **Add Tag**, and enter key-value pairs to add more tags.
+  5. **Manage CloudTrail Integration (Optional but Recommended)**: Select the checkbox to enable this section. Enter the following information:
+    1. **Organization Trail S3 Bucket ARN:** Enter the S3 Bucket ARN used for Cloudtrail. See image.
+    2. **Log Archive Account ID:**Enter the Log Archive Account ID.
+    3. Create the IAM role in the AWS console with the same name you entered for **Asset Discovery Role Name**.
+    4. Copy policy details available in the **View Example CloudTrail Role Configuration**section in AI Security Console and paste them in the corresponding fields in the AWS Console while creating the IAM Role. To learn more, see [Creating IAM Roles](https://help.zscaler.com/ai-asset-mgmt/creating-iam-roles-tree-discovery-asset-discovery-scanning). See image.
+  6. Click **Next**. See image.
+
+After completing these steps, you are redirected to [Deploying CloudFormation Templates in AWS & Validating in Zscaler](https://help.zscaler.com/ai-asset-mgmt/deploying-cloudformation-templates-aws-validating-zscaler).
+<!-- /ZS-ARTICLE -->
+
+---
+
 <!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/configuring-aws-network","lastmod":"2026-06-25T09:45Z","nid":"1540256"} -->
 ## Configuring the AWS Network
 
@@ -6834,6 +6907,111 @@ You can apply the scan scope while configuring the scan settings.
 
 ---
 
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/configuring-tree-discovery-zscalerand-deploying-aws","lastmod":"2026-11-23T07:15Z","nid":"1546986"} -->
+## Configuring Tree Discovery in Zscaler and Deploying to AWS
+
+- Source: https://help.zscaler.com/ai-asset-mgmt/configuring-tree-discovery-zscalerand-deploying-aws
+- Product: AI Asset Management
+- Path: AI Asset Management Help > Account Onboarding > Zscaler Hosted Cloud Accounts Onboarding > AWS Organization > Configuring Tree Discovery in Zscaler and Deploying to AWS
+- Last modified: 2026-11-23T07:15Z
+- Summary: Information about configuring Tree Discovery in Zscaler and deploying to AWS using the Zscaler hosted method of deployment.
+
+The first step in [Onboarding an AWS Organization](https://help.zscaler.com/ai-asset-mgmt/onboarding-zscaler-hosted-aws-organization), is to configure and deploy a Tree Discovery template that allows Zscaler to discover all the organizational units (OUs) and accounts in your AWS Organization.
+
+To configure and deploy a Tree Discovery template, do the following:
+
+- 1. Define the discovery scope and settings in Zscaler.
+- 2. Deploy the generated template to the target AWS accounts (for automated role creation).
+- 3. Confirm the deployed accounts appear and are discovered in Zscaler.
+
+To define the discovery scope and settings in Zscaler, do the following:
+
+1. In the **AI Security Admin Portal**, go to **Administration > Account Onboarding**.
+2. Click **+ Add New**.
+3. In the **Start Onboarding** window, select **Cloud Providers**.
+4. In the **Select Cloud Provider**window, select the**AWS**tile and click **Next**.
+5. In the **Select Deployment Mode**section, select **Zscaler Hosted** **(Recommended)** and click**Next**. See image.
+6. In the **Select Onboarding Type**window, select **AWS Organization** and click **Next**.
+7. In the **Configuration Creation Mode**, select **Automated Role Creation (Recommended)**and click**Next**. Select **Manual Role Creation** if your environment requires your team to create the IAM roles and policies manually. See image.
+8. In the **Tree Discovery** section, enter the following details from your **AWS Management Account**:
+  1. **Integration Alias:** Enter a user-friendly name for the AWS Organization.
+  2. **Organization ID:** Enter the AWS Organization ID, for example, o-abc1234567
+  3. **External ID:**Enter any alphanumeric value between 2 and 1224 characcters.
+  4. **Management Account ID:** Enter the AWS Account ID of the organization’s root or management account
+  5. **Tree Discovery Role Name:** Enter the name of the IAM role Zscaler creates in the management account.
+  6. **Email IDs (Optional):** Enter the email addresses of the recipients who must be notified of any configuration or permissions issues encountered with the onboarded tenant. You can add up to 30 email addresses to receive notifications about the issues. You can also add email addresses after completing the onboarding process.
+  7. Click **Save Integration**. The next steps vary depending on the type of role creation you choose during **Configuration Creation Mode.**
+    - For Automated Role Creation
+    - For Manual Role Creation
+
+1. A prompt appears to download the Tree Discovery template. See image.
+2. In the**Deploy Tree Discovery** section, select one of the following:
+  - **Download Template:** To download the CloudFormation (CFT) or Terraform template to your local machine.
+  - **Quick Deploy:**You are redirected to the **AWS Portal**. Ensure you have logged into the correct **Management Account**.
+    1. Copy the **External ID** that is generated in the AI Security console. See image.
+    2. Paste the copied text into the **External ID** field in the **AWS Portal**, under **CloudFormation** > **Stacks** > **Quick create stack**. See image.
+    3. Click **Save**.
+
+Before creating the Tree Discovery IAM role in AWS, you need the exact trust policy and permissions policy JSON provided by the AI Security Console that define what the role trusts (the AssumeRolePolicyDocument) and what it is permitted to do (both the managed and inline permissions policies). In the**Tree Discovery** **Role Reference** section, do the following:
+
+1. Click **Copy**next to the **Trust Policy** (AssumeRolePolicyDocument) to copy its JSON text, then paste it into the corresponding field in the AWS Console. To learn more, see [Creating IAM Roles for Tree Discovery](https://help.zscaler.com/ai-asset-mgmt/creating-iam-roles-tree-discovery-and-scanning-aws-zscaler-hosted-deployment).
+2. Click **Copy** next to the **Permissions Policy (managed)** to copy the JSON text, then paste it into the corresponding field in the AWS Console. To learn more, see [Creating IAM Roles for Tree Discovery](https://help.zscaler.com/ai-asset-mgmt/creating-iam-roles-tree-discovery-and-scanning-aws-zscaler-hosted-deployment).
+3. Click **Copy** next to the **Permissions Policy (inline)** to copy the JSON text, then paste it into the corresponding field in the AWS Console. To learn more, see [Creating IAM Roles for Tree Discovery](https://help.zscaler.com/ai-asset-mgmt/creating-iam-roles-tree-discovery-and-scanning-aws-zscaler-hosted-deployment).
+4. Click **Next**.
+
+[Image: Set the Tree Discovery Role Reference for the manual role creation option.]
+
+To deploy the tree discovery template, do the following:
+
+- Deploy the CloudFormation template in AWS.
+- Deploy the Terraform template in AWS.
+
+AI Security validates the template deployment every hour by checking the IAM roles and permissions.
+
+1. Sign in to the [AWS Management Console](https://aws.amazon.com/console/) and go to **CloudFormation**.
+2. In the left-side navigation, select **Stacks**.
+3. Click **Create stack**.
+4. On the **Create stack** page:
+  1. **Prepare template**: Select **Template is ready**.
+  2. **Specify template**: Select **Upload a template file**to upload the template you downloaded from the AI Security Admin Portal
+  3. **Upload a template file**: Click **Choose file**, browse and select template, then click **Open**.
+5. Click **Next**.
+6. On the **Specify stack details**page, under **Stack name**, enter a unique stack name.
+7. Click **Next**.
+8. On the **Configure stack options** page, click **Next**.
+9. On the **Review and create** page, under **Capabilities**, select the **I acknowledge** checkbox to acknowledge AWS CloudFormation's creation of IAM resources with custom names.
+10. Click **Submit**.
+
+1. Update the `backend.tf` file with the name of the storage services where you want to store the Terraform state files. For example:
+  1. **bucket**: Enter the name of the S3 bucket.
+  2. **region**: Enter the region.
+  3. **dynamodb_table**: Enter the name of the dynamoDB table.
+2. Open the **Command Prompt**or any other CLI app in your local system.
+3. Switch to the directory that contains the Terraform template.
+4. Copy and paste the access keys of the target account and press `Enter`.
+5. Run the following commands:
+  1. To initialize the Terraform working directory: `terraform init`
+  2. To verify the changes in the Terraform configuration: `terraform plan`
+  3. To run the Terraform script: `terraform apply`For **Do you want to perform these actions?**, enter `yes`and press `Enter`.
+
+To discover accounts in Zscaler, do the following:
+
+1. Return to the AI Security console, and in the **Discover Member Accounts** section, click **Discover Accounts**. Zscaler uses the cross-account role deployed in the previous step to discover all AWS accounts in the organization. The total number of discovered accounts is displayed.
+2. Click **Next**.
+
+After configuring and deploying the tree template and discovering accounts, you are directed to [Complete the Configuration in Zscaler](https://help.zscaler.com/ai-asset-mgmt/completing-configuration-zscaler).
+
+[Image: Select Configuration Creation Mode]
+
+[Image: Enter the External ID in the AWS Portal.]
+
+[Image: Click the Quick Deploy Option in the Deploy Tree Discovery Template section.]
+
+[Image: Select Deployment Mode as Zscaler Hosted]
+<!-- /ZS-ARTICLE -->
+
+---
+
 <!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/creating-custom-policies","lastmod":"2026-06-10T21:06Z","nid":"1540891"} -->
 ## Creating Custom Policies
 
@@ -6883,6 +7061,74 @@ You can now view the policy listed on the **Policy**page.
 [Image: Query result]
 
 [Image: Add the remediation steps]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/creating-iam-roles-tree-discovery-asset-discovery-scanning","lastmod":"2026-11-23T07:16Z","nid":"1547784"} -->
+## Creating IAM Roles for AWS: Tree Discovery, Asset Discovery, and Scanning
+
+- Source: https://help.zscaler.com/ai-asset-mgmt/creating-iam-roles-tree-discovery-asset-discovery-scanning
+- Product: AI Asset Management
+- Path: AI Asset Management Help > Account Onboarding > Zscaler Hosted Cloud Accounts Onboarding > AWS Organization > Creating IAM Roles for AWS: Tree Discovery, Asset Discovery, and Scanning
+- Last modified: 2026-11-23T07:16Z
+- Summary: Information about how to create IAM Roles for Tree Discovery and Scanning in AWS.
+
+To enable Tree Discovery, asset discovery, and scanning for your AWS accounts, you must create dedicated IAM roles that grant the necessary read-only and discovery permissions. This section explains how to set up these roles from the AWS Portal, defining the trust policy, attaching the required inline policy, and assigning a consistent role name, so each role is correctly recognized during configuration.
+
+If you are onboarding multiple AWS accounts, repeat the full procedure manually for each one.
+
+## Prerequisites
+
+Ensure you have the following information before you start creating roles:
+
+- Have access to the AWS Portal with permissions to create IAM roles and policies.
+- Keep the trust policy and inline policy JSON ready to copy and paste (provided separately per role type).
+- Know which target accounts you are configuring. If you are configuring multiple accounts, this entire procedure must be repeated manually in each one.
+
+To create IAM Role in AWS IAM Console, do the following:
+
+- 1. Create the IAM Role with a Custom Trust Policy.
+- 2. Attach the Policy.
+- 3. Create the Role.
+- 4. Add the Inline Permissions Policy.
+
+To create IAM roles in the AWS IAM console, do the following:
+
+1. Sign in to the [**AWS IAM Console**](https://aws.amazon.com/console/).
+2. In the left navigation pane, go to **IAM**> **Roles**>**Create role**.
+3. Under **Select trusted entity**, choose **Custom trust policy**.
+4. Paste the **Trust Policy** JSON text copied from your AI Security Console into the **Policy Editor**and click **Next**. See image.
+
+To attach the policy, do the following:
+
+1. On the **Add permissions** page, look under **Permissions policies**.
+2. Use the **Filter by Type** drop-down menu and select the required policy type, e.g., AWS managed - job function.
+3. Search for and select the checkbox next to the **Policy Name**, e.g., ReadOnlyAccess, and then click **Next**.
+
+[Image: Select Policy Name based on the type.]
+
+To create a role, do the following:
+
+1. On the **Name, review, and create** page, do the following:
+  - **Role Name:** Enter the exact role name required by your AI Security Console. Ensure there are no trailing spaces or typos, as this name must match your discovery configuration later.
+  - **Description:** Add a brief description for the role.
+2. Click **Create role**.
+
+To add the inline permissions policy, do the following:
+
+1. Click **View role** in the confirmation banner (or search for the role name in **Roles** and click it).
+2. Copy the**Inline Permissions Policy JSON** from your AI Security Console.
+3. Under the **Permissions policies**tab, click the **Add permissions** drop-down menu on the right and select **Create inline policy**. See image.
+4. In the **Policy editor**, switch to the **JSON** tab.
+5. Paste the copied inline policy JSON (replacing any default placeholder text) and click **Next**. See image.
+6. On the **Review and create** page, enter a descriptive Policy name (e.g., AISecurityDiscoveryInlinePolicy) and click **Create policy.** See image.
+
+[Image: Create the IAM Role with a Custom Trust Policy]
+
+[Image: Review and create policy in the AWS IAM console.]
+
+[Image: Specify Permissions in the Policy Editor.]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -8405,6 +8651,76 @@ The custom role is required to collect data from AI services. Assign this role t
 
 ---
 
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/iam-roles-and-permissions-zscaler-hosted-deployment-aws","lastmod":"2026-11-23T07:14Z","nid":"1547856"} -->
+## IAM Roles and Permissions for Zscaler-Hosted Deployment on AWS
+
+- Source: https://help.zscaler.com/ai-asset-mgmt/iam-roles-and-permissions-zscaler-hosted-deployment-aws
+- Product: AI Asset Management
+- Path: AI Asset Management Help > Account Onboarding > Zscaler Hosted Cloud Accounts Onboarding > AWS Organization > IAM Roles and Permissions for Zscaler-Hosted Deployment on AWS
+- Last modified: 2026-11-23T07:14Z
+- Summary: Information about the roles created and permissions assigned while onboarding AWS organizations via the Zscaler-Hosted deployment method.
+
+As part of the onboarding process, you must deploy the AI Security templates in AWS. These templates create custom roles in AWS. AI Security requires these roles to connect to the AWS, discover resources, and collect metadata.
+
+AI Security creates the following IAM roles to access the AWS accounts:
+
+- Scanning
+- Metadatascan
+- Tree Discovery
+- CloudTrail
+- Evidence
+
+The scanning role is used to initiate and manage data scanning operations across AWS resources and has the following permissions:
+
+| Services | Effect | Action | Resource | Purpose |
+| --- | --- | --- | --- | --- |
+| ECR | Allow | `ecr:GetAuthorizationToken`; `ecr:DescribeRepositories`; `ecr:ListImages`; `ecr:DescribeImages`; `ecr:BatchGetImage`; `ecr:GetDownloadUrlForLayer`; `ecr:BatchCheckLayerAvailability`; `ecr:GetRepositoryPolicy` | * | To authenticate to ECR and read and pull image metadata and layers, so scanners can access container images for inspection (read-only, pull, no push). |
+| S3 | Allow | `s3:GetObject`; `s3:GetObjectVersion`; `s3:GetObjectVersionForReplication`; `s3:GetBucketLocation`; `s3:GetBucketAcl`; `s3:GetBucketPolicys3:ListBucket` | * | To discover buckets and read S3 objects/versions for scanning, and to inspect bucket policy or ACL and determine region during assessment. |
+| DYNAMODB | Allow | `dynamodb:ExportTableToPointInTime`; `dynamodb:DescribeExport` | * | To export DynamoDB table data to S3 (PITR export) so it can be scanned without direct table reads. |
+| DYNAMODB | Allow | `s3:AbortMultipartUpload`; `s3:PutObjectAc`; `s3:PutObject` | `arn:aws:s3:::z-ais-export-*`; `arn:aws:s3:::z-ais-export-*/*` | To write DynamoDB export output into the designated export bucket(s) (including multipart upload handling). |
+| RDS | Allow | `rds:CreateDBClusterSnapshot,` `rds:CreateDBSnapshot`; `rds:CopyDBSnapsho`t; `rds:CopyDBClusterSnapshot`; `rds:RestoreDBInstanceFromDBSnapshot`; `rds:AddTagsToResource`; `rds:List*`; `rds:Describe*` | * | To create, copy, or restore from RDS snapshots for scanning, plus list or describe RDS inventory and tag resources used by the workflow. |
+| RDS | Allow | `rds:ModifyDBClusterSnapshotAttribute`; `rds:ModifyDBSnapshotAttribute`; `rds:DeleteDBClusterSnapshot`; `rds:DeleteDBSnapshot`; `rds:DeleteDBInstance` | `"Condition": {` `"StringEquals": {` `"aws:ResourceTag/z-aisecurity-resource": "true"` `}` `},` `"Resource": "*"` | To modify sharing attributes and clean up only the scanner-created (tagged) snapshots or instances, preventing deletion of customer resources. |
+| EC2 | Allow | `ec2:CreateSnapshot*`; `ec2:CreateTags`; `ec2:List*`; `ec2:Describe*`; `ec2:Get*`; `ec2:CopySnapshot` | * | To discover EBS volumes/instances and create/copy snapshots used for scanning, and tag scanner-created artifacts. |
+| EC2 |  | `ec2:ModifySnapshotAttribute`; `ec2:DeleteSnapshot` | `"Condition": {` `"StringEquals": {` `"aws:ResourceTag/z-aisecurity-resource": "true"` `}` `},` `"Resource": "*"` | To set snapshot attributes and delete snapshots created by the scanner (tag-scoped cleanup). |
+| Required for Encrypted Resources |  | `kms:List*`; `kms:Get*`; `kms:Describe*`; `kms:Decrypt`; `kms:Encrypt`; `kms:ReEncrypt*`; `kms:CreateGrant`; `kms:RetireGrant`; `kms:GenerateDataKeyWithoutPlaintext`; `kms:GenerateDataKey` | * | To access encrypted data during scanning: decrypt/encrypt as needed, and create grants/data keys so services (RDS/EC2/S3 exports) can use KMS-protected data. |
+| Required for RDS Encrypted Resources |  | `kms:CreateKey` | `"Condition": {` `"StringEquals": {` `"aws:RequestTag/z-aisecurity-resource": "true"` `}` `},` `"Resource": "*"` | To create KMS keys specifically for scanner-created (tagged) resources when required by the RDS encrypted snapshot/restore workflow. |
+| Required for RDS Encrypted Resources |  | `kms:TagResource` | `"Condition": {` `"StringEquals": {` `"aws:RequestTag/z-aisecurity-resource": "true"` `}` `},` `"Resource": "*"` | To tag newly created KMS keys so they’re identifiable/manageable and restricted to scanner workflow resources. |
+
+The Tree Discovery role is used to discover and map the structure of AWS resources — such as accounts, S3 buckets, and folder/prefix hierarchies — within the organization and has the following permissions:
+
+| Effect | Action | Resource | Purpose |
+| --- | --- | --- | --- |
+| Allow | `logs:ListLogDeliveries` | * | To list the log delivery settings for a specific log group. |
+| Allow | `ReadOnlyAccess` | Managed Policy | To retrieve resource configuration and status across AWS services in console/CLI without allowing changes. |
+| Deny | `s3:GetObject` | "NotResource": [ "*" ]" | To prevent downloading/reading any objects (files) from S3 buckets (blocks access to state files, templates, artifacts). |
+| Deny | `"dynamodb:BatchGetItem"`; `"dynamodb:GetItem"`; `"dynamodb:Query"`; `"dynamodb:Scan"` |  | To prevent reading any records from DynamoDB tables (blocks data reads, including common backend or locking reads if DynamoDB is used). |
+
+The CloudTrail role is used to access and read AWS CloudTrail activity logs for auditing data access and usage and has the following permissions:
+
+| Effect | Action | Resource | Purpose |
+| --- | --- | --- | --- |
+| Allow | `kms:Decrypt` | `arn:aws:kms:*:<bucket-account>:key*` | To decrypt KMS-encrypted objects (SSE-KMS) stored in the S3 bucket so the user/service can read the file contents. |
+| `Allow` | `s3:GetObject`; `s3:GetObjectAcl`; `s3:ListBucket`; `s3:GetBucketLocation` | `arn:aws:s3:::cloudtrail-bucket` `arn:aws:s3:::cloudtrail-bucket/*"` | To download/read CloudTrail log files from the bucket and (if needed) read the object ACL metadata.; To list objects under the CloudTrail bucke or prefix and to determine the bucket’s region (used by console/SDKs before fetching objects) |
+
+The metadata scan role is used to retrieve object and bucket metadata, such as size, creation date, encryption status, and tags without accessing actual file content and has the following permissions:
+
+| Effect | Action | Resource | Purpose |
+| --- | --- | --- | --- |
+| Allow | `logs:ListLogDeliveries`; `bedrock:List*`; `bedrock:Get*`; `bedrock-agentcore:List*`; `bedrock-agentcore:Get*`; `s3:GetReplicationConfiguration*` | * | To list the log delivery settings for a specific log group.; To view Amazon Bedrock resources and configuration (list or get only; no create or update).; To view Bedrock AgentCore resources and configuration (list or get only; no create or update).; To view an S3 bucket’s replication configuration (needed for inventory/assessment of replication settings). |
+| Allow | `ReadOnlyAccess` | Managed Policy | To retrieve resource configuration and status across AWS services in console/CLI without allowing changes. |
+| Deny | `s3:GetObject` | `"NotResource": [` `"*"` `]"` | To explicitly block reading/downloading S3 objects (prevents access to any file contents in S3). |
+| Deny | `dynamodb:BatchGetItem`; `dynamodb:GetItem`; `dynamodb:Query`; `dynamodb:Scan` |  | To explicitly block reading data from DynamoDB tables (prevents item reads/queries/scans). |
+
+The evidence role is used to store, retrieve, and manage scan findings (evidence) generated during data scanning and has the following permissions:
+
+| Effect | Action | Resource | Purpose |
+| --- | --- | --- | --- |
+| Allow | `s3:GetObject`; `s3:GetObjectAcl`; `s3:GetBucketAcl`; `s3:GetBucketLocation`; `s3:ListBucket`; `s3:PutObject`; `s3:PutObjectAcl`; `s3:DeleteObject` | `"arn:aws:s3:::evidence-bucket" "arn:aws:s3:::evidence-bucket"/*"` | To manage evidence files in the evidence bucket: list the bucket, read/download objects, upload/write objects, update object ACLs (if required), and delete objects; also to read bucket/object ACL and determine bucket region for correct access. |
+|  | `iam:GetRole`; `iam:GetPolicy`; `iam:GetRolePolicy`; `iam:ListRolePolicies`; `iam:ListAttachedRolePolicies` | * | To read IAM role and policy configuration: retrieve role details and inspect inline/attached policies for validation/auditing/troubleshooting (read-only; no IAM modifications). |
+<!-- /ZS-ARTICLE -->
+
+---
+
 <!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/integrating-ai-security-cloud-storage-services","lastmod":"2026-06-05T21:06Z","nid":"1540165"} -->
 ## Integrating AI Security with Cloud Storage Services
 
@@ -9039,6 +9355,114 @@ A client secret expires based on the expiry date set during service principal cr
 
 1. Regenerate the secret in the **Azure portal** under **Certificates & secrets > New client secret**. To learn more, see [Onboarding Azure DevOps Organization](https://help.zscaler.com/ai-asset-mgmt/onboarding-azure-devops-organization).
 2. Copy the new secret value and enter it in the **Rotate Secret** window.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/managing-custom-tags","lastmod":"2026-11-23T07:17Z","nid":"1543019"} -->
+## Managing Custom Tags
+
+- Source: https://help.zscaler.com/ai-asset-mgmt/managing-custom-tags
+- Product: AI Asset Management
+- Path: AI Asset Management Help > Account Onboarding > Cloud Accounts Onboarding > Cloud Account Management > Managing Custom Tags
+- Last modified: 2026-11-23T07:17Z
+- Summary: Information about how to manage custom tags in the AI Security Admin Portal.
+
+Custom tags are key-value pairs that allow you to organize, identify, and distinguish the resources created and deployed by AI Security in your cloud environment. Custom tags are created and applied to the AI Security resources while deploying the templates.
+
+You can add, edit, or delete the custom tags, as required.
+
+You must be assigned either an [Administrator role](https://help.zscaler.com/ai-asset-mgmt/predefined-ai-security-roles-and-permissions) or a custom role with the Configure Monitoring Scope permission in the AI Security Admin Portal.
+
+Custom tags must match the syntax used by cloud service providers to prevent errors while reading the tags. Follow these guidelines while adding custom tags:
+
+- AWS
+- Azure
+- GCP
+
+- Keys and values are case-sensitive.
+- Custom tags can start with any supported character, including lowercase letters, uppercase letters, numbers, spaces, or special characters (`+ = @ _ / : . -`).
+- Custom tags shouldn't start with `aws`.
+- Keys must have a minimum of 1 character and not exceed 127 characters, and values must not exceed 256 characters.
+- The values field can be empty.
+
+- Keys are case-insensitive.
+- Keys can include lowercase letters, uppercase letters, numbers, spaces, or special characters (`! @ # ^ * () _ {} : ; ' | . , [] ` ~ + = @ _ -`).
+- Keys must have a minimum of 1 character and not exceed 128 characters.
+- Values cannot exceed 256 characters.
+- Values can include lowercase letters, uppercase letters, numbers, spaces, or special characters (`% & ? / > <`)
+
+- Keys and values must include only lowercase letters, numbers, or special characters (`_ or -)`.
+- Keys must start with a lowercase letter.
+- Keys must have a minimum of 1 character and not exceed 63 characters.
+- The values field can be empty.
+
+Do not use the following predefined tags that are automatically assigned to the AI Security resources:
+
+- z-ai-security-tenant-id
+- z-ai-security-tenant-name
+- z-ai-security-resource
+- z-lp-resource-type
+- z-ai-security-integration-id
+- z-ai-security-scanner-resource
+- z-ai-security-scan-id
+- azure
+- aws
+- microsoft
+- windows
+
+## Adding Custom Tags
+
+To add custom tags:
+
+1. Go to **Administration**> **Account Onboarding**.
+2. Select the cloud account.
+3. Click **Manage**, and then select **Manage Custom Tags** from the drop-down menu. See image.
+4. On the **Manage Custom Tags** page, enter the key and value for the tag. See image.
+5. Click **Add More**, and enter key-value pairs to add more tags.
+6. Click **Next**.
+7. On the **Apply Changes** page, download and deploy the template.
+8. Click **Done**. See image. You can see the number of custom tags added on the [Overview](https://help.zscaler.com/ai-asset-mgmt/viewing-onboarding-status)page.
+
+## Editing Custom Tags
+
+When you modify a custom tag and deploy the templates, the new custom tag overrides the existing custom tag, and the resources are updated with the modified tags.
+
+To edit custom tags:
+
+1. Go to **Administration**> **Account Onboarding**.
+2. Select the cloud account.
+3. Click **Manage**, and then select **Manage Custom Tags** from the drop-down menu. See image.
+4. On the **Manage Custom Tags** page, modify the key and value for the required tag. See image.
+5. Click **Next**.
+6. On the **Apply Changes** page, download and deploy the templates.
+7. Click **Done**.
+
+## Deleting Custom Tags
+
+When you delete custom tags, the tags are removed from the resources after you deploy the templates.
+
+To delete custom tags:
+
+1. Go to **Administration**> **Account Onboarding**.
+2. Select the cloud account.
+3. Click **Manage**, and then select **Manage Custom Tags** from the drop-down menu.
+4. On the **Manage Custom Tags** page, click the **Delete** icon for the custom tag that you want to delete. See image.
+5. Click **Next**.
+6. On the **Apply Changes** page, download and deploy the templates.
+7. Click **Done**.
+
+[Image: Manage Custom Tags]
+
+[Image: Manage Custom Tags page]
+
+[Image: Modify custom tags]
+
+[Image: Manage Custom Tags]
+
+[Image: Delete custom tags]
+
+[Image: The Apply Changes page with the template that must be deployed.]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -11350,6 +11774,132 @@ To onboard an AWS account:
 
 ---
 
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/onboarding-zscaler-hosted-aws-organization","lastmod":"2026-11-23T07:19Z","nid":"1546984"} -->
+## Onboarding a Zscaler-Hosted AWS Organization
+
+- Source: https://help.zscaler.com/ai-asset-mgmt/onboarding-zscaler-hosted-aws-organization
+- Product: AI Asset Management
+- Path: AI Asset Management Help > Account Onboarding > Zscaler Hosted Cloud Accounts Onboarding > AWS Organization > Onboarding a Zscaler-Hosted AWS Organization
+- Last modified: 2026-11-23T07:19Z
+- Summary: Information about how to onboard an AWS Organization through the Zscaler Hosted method of integration.
+
+Onboarding an AWS Organization into Zscaler's AI Security by using the Zscaler Hosted deployment mode requires you to configure and deploy a Tree Discovery template in the AWS management account, and then deploy the Discovery and Scanning roles across child accounts by using CloudFormation or Terraform StackSets.
+
+## Prerequisites
+
+Before onboarding an AWS account, ensure you have the following information ready:
+
+- **AWS Organization details:**
+  - AWS Organization ID in the format o-XXXXXXXXXX, is available in the AWS Organizations service console
+  - AWS Account ID of the organization’s root or management account.
+- **CloudTrail (Recommended):** Ensure you have an existing organization-level CloudTrail with Management Events enabled. You must have:
+  - CloudTrail S3 bucket ARN
+  - AWS Account ID where the CloudTrail S3 bucket resides.
+- **Evidence Storage (Optional):** If you are storing data protection evidence in your AWS account, you must have:
+  - Evidence S3 bucket ARN
+  - AWS Account ID where the S3 bucket resides.
+- To execute the template, the user must be assigned either an Administrator role or a role with the minimum required permissions
+  - `IAMFullAccess`
+  - `AccessAnalyzerFullAccess`
+  - `AmazonS3ReadOnlyAccess`
+- Additional permissions based on the templates you choose:
+  - **CloudFormation (CFT):** `AWSCloudFormationFullAccess`
+  - **Terraform:**
+    - `AmazonS3FullAccess`
+    - `AmazonDynamoDBFullAccess`
+- Identify the template type you want to use:
+  - CloudFormation Template
+  - Terraform Template
+
+## Onboarding an AWS Organization
+
+To onboard an AWS organization:
+
+1. [Configure Tree Discovery in Zscaler and Deploy it to AWS.](https://help.zscaler.com/ai-asset-mgmt/configuring-tree-discovery-zscalerand-deploying-aws)
+2. [Complete Configuration in Zscaler](https://help.zscaler.com/ai-asset-mgmt/completing-configuration-zscaler).
+3. [Reviewing & Deploying the AWS Tree Discovery Templates in AWS.](https://help.zscaler.com/ai-asset-mgmt/reviewing-deploying-tree-discovery-templates-aws)
+
+To use the CloudFormation template:
+
+- Understand the following AWS concepts:
+  - **Stacks**: A collection of AWS resources that can be managed as a single unit. They are required to run the AI Security templates. To learn more, refer to the [AWS documentation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacks.html).
+  - **StackSets**: An entity that allows you to create, update, or delete stacks across multiple AWS accounts and regions using a CloudFormation template. StackSets are required to run the AI Security templates. It also allows you to add a new region to an existing StackSet (e.g., add secondary regions for management setup). To learn more, refer to the [AWS documentation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stackinstances-create.html).
+  - **Identity and Access Management (IAM) Roles**: IAM roles are entities that assign specific permissions to allow trusted identities to perform actions in AWS. To learn more, refer to the [AWS documentation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html).
+- Create the following IAM roles in the management account to establish a trust relationship between the management account and target accounts. The IAM roles are required to create stacks and StackSets that are used to deploy the AI Security template in the AWS organization.
+  - AWSCloudFormationStackSetAdministrationRole
+  - AWSCloudFormationStackSetExecutionRole
+- Create the AWSCloudFormationStackSetExecutionRole IAM role on all the target accounts with a trust relationship with the root account and the AWSCloudFormationStackSetAdministrationRole role. This is required to deploy the AI Security templates on the target accounts via the root account.
+
+To use the Terraform template:
+
+- Install the following on your local system:
+  - Terraform CLI to run the Terraform templates.
+  - AWS CLI 2.22 version or later to connect to the AWS organization. For instructions on installing or updating AWS CLI, refer to the [AWS documentation](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html).
+- Identify the storage services in the primary region of the management or target account to store the Terraform state files. You can use an existing storage service or create a new one. For example:
+  - AWS S3 Bucket
+  - DynamoDB Table
+
+To create an AWS S3 bucket:
+
+1. Sign in to the [AWS Management Console](https://aws.amazon.com/console/) and go to **S3**.
+2. Click **Create bucket**.
+3. Under **Bucket name**, enter a unique name to the S3 bucket.
+4. Click **Create bucket**.
+
+To create a DynamoDB table:
+
+1. Sign in to the [AWS Management Console](https://aws.amazon.com/console/) and go to **DynamoDB**.
+2. Click **Create table**.
+3. On the **Table details** page:
+  - **Table name**: Enter a unique name to the table.
+  - **Partition key**: Enter **LockID**.
+4. Click **Create table**.
+
+This IAM role with admin permissions creates a trust relationship with the CloudFormation service.
+
+To create the AWSCloudFormationStackSetAdministrationRole role:
+
+1. Sign in to the [AWS Management Console](https://aws.amazon.com/console/) and go to **IAM**.
+2. In the left-side navigation, select **Roles**.
+3. Click **Create Role**.
+4. In the **Select trusted entity** page:
+  - **Trusted entity type**: Select the **AWS account** tile.
+  - **An AWS account**: Select **This account (<root account ID>).**
+5. Click **Next**.
+6. In the **Add permissions**page, select the **AdministratorAccess** policy from the table and click **Next**.
+7. In the **Name, review, and create**page, under **Role name**, enter the role name as **AWSCloudFormationStackSetAdministrationRole**.
+8. Click **Create role**.
+9. On the **Permissions** tab, click **Add permissions** and then select **Create inline policy** from the drop-down menu.
+  1. On the **Specify permissions** page, under **Policy editor**, select **JSON**.
+  2. Copy the following JSON text and paste it in the **Policy editor** text box. `{ "Version": "2012-10-17", "Statement": [ { "Action": [ "sts:AssumeRole" ], "Resource": [ "arn:aws:iam::*:role/AWSCloudFormationStackSetExecutionRole" ], "Effect": "Allow" } ] }`
+10. Click **Next**.
+11. On the **Review and create** page, under **Policy name**, enter `AWSCloudFormationStackSetAdministrationPolicy`.
+12. Click **Create policy**.
+
+This IAM role creates a trust relationship with the administrator account and the AWSCloudFormationStackSetAdministrationRole IAM role.
+
+To create the AWSCloudFormationStackSetExecutionRole role:
+
+1. Sign in to the [AWS Management Console](https://aws.amazon.com/console/) and go to **IAM**.
+2. In the left-side navigation, select **Roles**.
+3. Click **Create Role**.
+4. In the **Select trusted entity** page:
+  - **Trusted entity type**: Select the **AWS account** tile.
+  - **An AWS account**: Select **This account (<root account ID>)**.
+5. Click **Next**.
+6. In the **Add permissions**page, select **AdministratorAccess**and **SystemAdministrator** policy from the table and click **Next**.
+7. In the **Name, review, and create**page, under **Role name**, enter the role name as **AWSCloudFormationStackSetExecutionRole**.
+8. Click **Create role**.
+9. On the **Permissions** tab, click **Add permissions** and then select **Create inline policy**to provide additional permissions from the drop-down menu.
+  1. On the **Specify permissions** page, under **Policy editor**, select **JSON**.
+  2. Copy the following JSON text and paste it in the **Policy editor** text box. `{ "Version": "2012-10-17", "Statement": [ { "Effect": "Allow", "Action": [ "cloudformation:*" ], "Resource": "*" } ] }`
+  3. Click **Next**.
+  4. On the **Review and create** page, under **Policy name**, enter `ScannerCFT`.
+  5. Click **Create policy**.
+<!-- /ZS-ARTICLE -->
+
+---
+
 <!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/onboarding-zscaler-hosted-azure-tenant-or-management-group","lastmod":"2026-11-12T23:37Z","nid":"1546645"} -->
 ## Onboarding Zscaler Hosted Azure Tenant or Management Group
 
@@ -11966,6 +12516,86 @@ You might encounter any of the following error messages while onboarding:
 | In the CLI app: ``Error: Resource type mismatch \|\| This statement declares a move from null_resource.management_reader to terraform_data.management_reader, which is a resource of a different type.`` | Upgrade Terraform to the latest version. |
 | In the CLI app: ``Error: Could not create service principal \| with azuread_service_principal, \| on azure_tf_basic.tf line 232, in resource "azuread_service_principal" "service_principal": \| 232: resource "azuread_service_principal" "service_principal" { \| Post "https://graph.microsoft.com/v1.0/servicePrincipals": HTTP response was nil; connection may have been reset.`` | Rerun the template. |
 | In the CLI app: `│ Error: creating Disk Encryption Set (Subscription: "e4c726c0-395e-4c36-9a98-bbabc0f69c46" │ Resource Group Name: "z-ais-6baa90f1-3dee-4e9a-ab5e-0217b34514ef-worker-plane-rg" │ Disk Encryption Set Name: "z-ais-6baa90f1-worker-encset-eastus2"): performing CreateOrUpdate: unexpected status 400 (400 Bad Request) with error: KeyVaultAccessForbidden: Unable to access key vault resource 'https://z-ais-eaus26baa90f1zsc.vault.azure.net/keys/worker-plane-cmk/eb7171311c1444fbbbf2fcfc49de0c54' to enable encryption at rest. Please grant get, wrap and unwrap key permissions to user-assigned identity '/subscriptions/e4c726c0-395e-4c36-9a98-bbabc0f69c46/resourceGroups/z-ais-6baa90f1-3dee-4e9a-ab5e-0217b34514ef-auth-plane-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/z-ais-6baa90f1-3dee-4e9a-ab5e-0217b34514ef-encryption-managed-identity'. Please visit https://aka.ms/keyvaultaccessssecmk for more information. │ │ with module.worker_plane["eastus2"].azurerm_disk_encryption_set.worker_plane, │ on modules/worker-plane/worker_plane.tf line 142, in resource "azurerm_disk_encryption_set" "worker_plane": │ 142: resource "azurerm_disk_encryption_set" "worker_plane" {` | Rerun the template. |
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/reviewing-deploying-tree-discovery-templates-aws","lastmod":"2026-11-23T07:20Z","nid":"1546999"} -->
+## Reviewing & Deploying the AWS Tree Discovery Templates in AWS
+
+- Source: https://help.zscaler.com/ai-asset-mgmt/reviewing-deploying-tree-discovery-templates-aws
+- Product: AI Asset Management
+- Path: AI Asset Management Help > Account Onboarding > Zscaler Hosted Cloud Accounts Onboarding > AWS Organization > Reviewing & Deploying the AWS Tree Discovery Templates in AWS
+- Last modified: 2026-11-23T07:20Z
+- Summary: Information about deploying the Tree Discovery templates in AWS and validating them in Zscaler.
+
+After [Completing Configuration in Zscaler](https://help.zscaler.com/ai-asset-mgmt/completing-configuration-zscaler), you must do the following to successfully integrate your accounts:
+
+- 1. Review & Deploy the Tree Discovery templates in AWS
+- 2. Validate the integration in Zscaler
+
+The deployment mode varies based on the type of role creation chosen during Configuration Creation Mode:
+
+- Automated Role Creation
+- Manual Role Creation
+
+In the **Review & Deploy** page, select one of the following:
+
+- Download Template
+- Quick Deploy See image. Click **Save & Complete Onboarding** to complete the onboarding.
+
+To download all displayed templates to your local machine. The templates displayed vary based on the selected options.
+
+- Deploy the CloudFormation template in AWS.
+- Deploy the Terraform template in AWS.
+
+You are redirected to the **AWS Portal**. Ensure you have logged into the correct **Management Account**.
+
+1. Copy the **External ID** that is generated in the AI Security console.
+2. Paste the copied text into the **External ID** field in the **AWS Portal**, under **CloudFormation** > **Stacks** > **Quick create stack**. See image.
+3. Click **Save**.
+
+The **Validate Manual Configuration** page displays the Tree Discovery Role and Asset Discovery Role details.
+
+See image.
+
+After you have reviewed and validated the details, click **Save & Complete Onboarding**. If validation fails, you can update the role names, External ID, or trust policy and re-validate
+
+1. Sign in to the [AWS Management Console](https://aws.amazon.com/console/) and go to **CloudFormation**.
+2. In the left-side navigation, select **Stacks**.
+3. Click **Create stack**.
+4. On the **Create stack** page:
+  1. **Prepare template**: Select **Template is ready**.
+  2. **Specify template**: Select **Upload a template file**to upload the template you downloaded from the AI Security Admin Portal
+  3. **Upload a template file**: Click **Choose file**, browse and select template, then click **Open**.
+5. Click **Next**.
+6. On the **Specify stack details**page, under **Stack name**, enter a unique stack name.
+7. Click **Next**.
+8. On the **Configure stack options** page, click **Next**.
+9. On the **Review and create** page, under **Capabilities**, select the **I acknowledge** checkbox to acknowledge AWS CloudFormation's creation of IAM resources with custom names.
+10. Click **Submit**.
+
+1. Update the `backend.tf` file with the name of the storage services where you want to store the Terraform state files. For example:
+  1. **bucket**: Enter the name of the S3 bucket.
+  2. **region**: Enter the region.
+  3. **dynamodb_table**: Enter the name of the dynamoDB table.
+2. Open the **Command Prompt** or any other CLI app in your local system.
+3. Switch to the directory that contains the Terraform template.
+4. Copy and paste the access keys of the target account and press `Enter`.
+5. Run the following commands:
+  1. To initialize the Terraform working directory: `terraform init`
+  2. To verify the changes in the Terraform configuration: `terraform plan`
+  3. To run the Terraform script: `terraform apply`For **Do you want to perform these actions?**, enter `yes`and press `Enter`.
+
+After deploying all CloudFormation templates, validate the integration in the Zscaler console.
+
+1. Log back into the AI Security Admin Portal.
+2. Go to **Administration > Account Onboarding**.
+3. Locate the AWS Organization integration in the list. If the Health shows Healthy (green), the integration is validated and no further action is required.
+4. If the status has not yet been updated, click on the integration to open the **Overview**page.
+5. Click **Manage**(top-right) and select **On-Demand Validation**. To validate individual accounts within the organization, navigate to the **Accounts** tab and run **On-Demand Validation** for each account.
+
+[Image: Enter the External ID in the AWS Portal.]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -15856,522 +16486,4 @@ Admins can create Jira tickets and the ticket records are synchronized between J
 [Image: Adding Jira ticket in the EASM Admin Portal]
 
 [Image: Jira ticket listing in EASM for associated finding]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/easm/creating-managing-discovery-profiles","lastmod":"2024-11-29T06:06Z","nid":"1503561"} -->
-## Creating & Managing Discovery Profiles
-
-- Source: https://help.zscaler.com/easm/creating-managing-discovery-profiles
-- Product: External Attack Surface Management
-- Path: External Attack Surface Management Help > Asset Discovery > Creating & Managing Discovery Profiles
-- Last modified: 2024-11-29T06:06Z
-- Summary: Information on how to create and manage discovery profiles in Zscaler EASM Admin Portal.
-
-While setting up asset discovery, EASM allows you to configure seeds by creating a discovery profile. A discovery profile adds a layer of granular control to build the attack surface by including specific seeds. For each custom organization that you add, you can configure discovery profiles by adding seeds. To learn more, see [About Discovery Profiles](https://help.zscaler.com/easm/about-discovery-profiles).
-
-Only admins with full access permissions can create and manage discovery profiles. To learn more, see [Creating and Managing Roles](https://help.zscaler.com/easm/creating-and-managing-roles).
-
-The following sections explain how you can create and manage discovery profiles in the EASM Admin Portal. To learn how to configure and initiate asset discovery in EASM, see [Setting Up Asset Discovery](https://help.zscaler.com/easm/setting-up-asset-discovery).
-
-## Creating a Discovery Profile
-
-1. Go to **Administration** > **Organizations**. The **Organization** window appears.
-2. In the **Organization**window:
-  1. Locate and click the organization for which you want to create a discovery profile on the left pane.
-  2. Click the **Add Discovery Profile** button. See image. The **Profile Details** window appears.
-3. In the **Profile Details** window:
-  1. **Name**: Enter a name for the discovery profile.
-  2. **Description**: Enter a brief description for the profile.
-  3. The **Scan Frequency** is automatically set to **Weekly** and is non-editable.
-  4. Under **Manage Seeds** section:
-    - Select the type of the seed asset by clicking the respective tab. Currently, you can configure domains, IP addresses, and IP blocks as seed assets.
-    - When you are in the respective tab for adding seeds of a specific asset type, you can add seeds for that particular asset type. To add the list of seeds that must be included in the discovery profile, enter the seed name in the text box provided under the **Include** section. To add multiple seeds manually, press `Enter` or click **Add** after specifying each item. Alternatively, you can import a list of seeds from a CSV file by using the **Upload File** option. When you add the seeds manually, the seeds are displayed in a list under the **Include** section. To remove any seeds from the list, use the **Delete** icon that appears next to the seed name.
-4. Click **Save**. See image.
-
-The discovery profile is saved and displayed under a new **Discovery Profile** tab created for the organization. Additionally, an **Included Seeds**tab, appears for the organization where you can view the list of seeds configured for the entire organization. You can view the list of seeds along with their name, domain type, and the discovery profile to which they are mapped.
-
-See image.
-
-When you submit the discovery profile, EASM starts scanning the internet for asset connections using the seeds to map your organization’s attack surface and build an inventory of the internet-exposed assets. This process typically takes 24–48 hours and then you can view the asset inventory and the associated risks identified for the assets within the EASM Admin Portal.
-
-## Managing a Discovery Profile
-
-You can perform actions such as editing, disabling or enabling, and deleting discovery profiles within an organization. You can disable a discovery profile if you no longer want to monitor the inventoried assets or continue mapping the attack surface for a specific set of seeds. When a discovery profile is disabled, periodic scans for the inventoried assets are discontinued and the asset data and the associated risk information are no longer updated. Also, the asset discovery process using the seeds and their connections is suspended and no new asset links in the attack surface are identified.
-
-After disabling a discovery profile, you can still view the asset and findings data reported henceforth via the discovery profile in the EASM Admin Portal. However, you cannot perform any actions on the data (e.g., changing asset status) or modify the discovery profile configuration, including the seeds.
-
-If you no longer require the assets and findings data reported via a disabled discovery profile, you can take a further step to delete the discovery profile if needed. However, this action of deleting a discovery profile requires careful consideration about data backup and restoration before implementation. EASM allows you to download the list of assets and findings for an organization on the respective [Assets](https://help.zscaler.com/easm/about-asset-inventory) and [Findings](https://help.zscaler.com/easm/about-findings) page.
-
-Zscaler recommends exercising great caution when disabling or deleting a discovery profile for the following reasons:
-
-- If you disable a discovery profile, all scans defined within the profile are disabled. Only an admin user can re-enable the discovery profile.
-- If you delete a discovery profile, all associated assets and findings data are permanently removed. This action cannot be reversed and the deleted data cannot be restored.
-
-### Editing a Discovery Profile
-
-To edit a discovery profile:
-
-1. Go to **Administration** > **Organizations**. The **Organization** window appears.
-2. In the **Organization** window, under the **Discovery Profile** tab:
-  1. Locate the discovery profile that you want to modify and click the **Edit** icon displayed under the **Actions** column.
-  2. Under **Profile Details**, you can make changes to the **Name** and **Description** fields as needed.
-  3. Under **Manage Seeds**, you can select the respective tab for the seeds that you want to modify to add or remove seeds. To learn more about how to perform these actions, see Creating a Discovery Profile.
-3. Click **Save**.
-
-### Deleting a Discovery Profile
-
-Exercise caution when deleting a discovery profile because this permanently deletes all associated components, including the historical assets and findings discovered and inventoried via the discovery profile. This action cannot be reversed and the deleted data cannot be restored.
-
-You can delete only discovery profiles that have been disabled.
-
-To delete a discovery profile:
-
-1. Go to **Administration** > **Organizations**. The **Organization** window appears.
-2. In the **Organization** window under the **Discovery Profile** tab, locate the discovery profile that you want to delete and click the **Delete** icon displayed under the **Actions** column.
-
-[Image: The Add Discovery Profile button is annotated in EASM Admin Portal]
-
-[Image: The discovery profile configuration details in EASM Admin Portal]
-
-[Image: The discovery profile list view with discovery profile configuration details in EASM]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/easm/creating-managing-organizations","lastmod":"2024-11-29T06:06Z","nid":"1503551"} -->
-## Creating & Managing Organizations
-
-- Source: https://help.zscaler.com/easm/creating-managing-organizations
-- Product: External Attack Surface Management
-- Path: External Attack Surface Management Help > Asset Discovery > Creating & Managing Organizations
-- Last modified: 2024-11-29T06:06Z
-- Summary: Information on how to create and manage organizations in Zscaler EASM Admin Portal.
-
-EASM allows you to add custom organizations to help keep your attack surface discovery and inventory management separate for distinct entities, subsidiaries, or business verticals that are part of your company. For each custom organization, you can configure distinct discovery profiles by adding seeds, which are known legitimate assets belonging to that specific organization. A discovery profile adds a layer of granular control to build the attack surface by including specific seeds. To learn more, see [Understanding Asset Discovery](https://help.zscaler.com/easm/understanding-asset-discovery).
-
-EASM provides a default organization out of the box, which you can configure to set up your discovery profile. Additionally, if your organization uses Zscaler's Risk Management platform, Risk360, and if you have a Risk360 tenant, an organization is created for you in the EASM Admin Portal through the seamless integration between Risk360 and EASM. To learn more, see [What is Risk360?](https://help.zscaler.com/risk360/what-risk360)
-
-Only super admins can create and manage organization-specific configurations.
-
-The following sections explain how you can add and manage organizations in the EASM Admin Portal. To learn more about how to configure asset discovery in EASM, see [Setting Up Asset Discovery](https://help.zscaler.com/easm/setting-up-asset-discovery).
-
-## Adding an Organization
-
-To add a new organization:
-
-1. Go to **Administration** > **Organizations**. The **Organization** window appears.
-2. In the **Organization** window: A new organization is added with options to configure the discovery profile and other details for the organization shown on the right side. By default, the organization is enabled and this is required to initiate the asset discovery scan. To learn about discovery profiles, see [About Discovery Profiles](https://help.zscaler.com/easm/about-discovery-profiles). See image.
-  1. Click the **Add** icon on the left pane. If this is your first organization, you can alternatively use the **Add Organization** button. A text box to enter the name for the organization appears on the left pane.
-  2. Enter a name for the organization in the text box and click the **Tick** icon. See image.
-
-## Managing an Organization
-
-You can perform actions such as editing, disabling or enabling, and deleting the organizations added to the EASM Admin Portal. You can disable an organization if you no longer want to monitor the inventoried assets or continue mapping the organization's attack surface. When an organization is disabled:
-
-- all discovery profiles configured for the organization are disabled.
-- periodic scans for the inventoried assets performed via the discovery profiles are also discontinued and the asset data and the associated risk information are no longer updated.
-- the asset discovery process using the seeds within the discovery profiles and their connections is suspended, and no new asset links in the organization’s attack surface are identified.
-
-After disabling an organization, you can still view the assets and findings data reported henceforth for the organization in the EASM Admin Portal. However, you cannot perform any actions on the data (e.g., changing asset status) or modify any organization details. If you want to disable scans performed through specific discovery profiles, you can disable that discovery profile instead. To learn more, see [Creating & Managing Discovery Profiles](https://help.zscaler.com/easm/creating-managing-discovery-profiles).
-
-If you no longer require the historical assets and findings data reported for a disabled organization, you can take a further step to delete the organization if needed. However, this action of deleting an organization requires careful consideration about data backup and restoration before implementation. EASM allows you to download the list of assets and findings for an organization on the respective [Assets](https://help.zscaler.com/easm/about-asset-inventory) and [Findings](https://help.zscaler.com/easm/about-findings) pages.
-
-Zscaler recommends exercising great caution when disabling or deleting an organization for the following reasons:
-
-- If you disable an organization, all associated discovery profile scans are disabled and the admins are locked out of the organization.
-- If you delete an organization, all associated components, including the historical assets and findings that were discovered and inventoried for that organization, are permanently removed. This action cannot be reversed and the deleted data cannot be restored.
-
-### Editing an Organization
-
-To modify the name or the status of an organization:
-
-1. Go to **Administration** > **Organizations**. The **Organization** window appears.
-2. In the Organization window, locate and click the organization for which you want to make changes.
-3. You can make the following changes to the organization:
-  - To modify the name of the organization, click the **Edit** icon, modify the name in the text box, and click the **Tick** icon to save the changes.
-  - To disable or re-enable the organization, use the **Enabled** slider provided and confirm your action in the confirmation pop-up window.
-
-### Deleting an Organization
-
-Exercise caution when deleting an organization because this would permanently delete all associated components, including historical assets and findings discovered and inventoried for the organization. This action cannot be reversed and the data deleted cannot be restored.
-
-You can only delete organizations that have been disabled. To delete an organization:
-
-1. Go to **Administration** > **Organizations**. The **Organization** window appears.
-2. In the Organization window, locate and click the organization for which you want to make changes.
-3. Click the **More** icon on the top-right corner of the page and click **Delete**. A confirmation window appears.
-4. In the confirmation window, click **Delete**.
-
-[Image: Add EASM organization for attack surface discovery and management]
-
-[Image: EASM organization added for attack surface discovery and management]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/easm/downloading-assets","lastmod":"2024-12-02T06:06Z","nid":"1503581"} -->
-## Downloading Assets
-
-- Source: https://help.zscaler.com/easm/downloading-assets
-- Product: External Attack Surface Management
-- Path: External Attack Surface Management Help > Asset Inventory > Downloading Assets
-- Last modified: 2024-12-02T06:06Z
-- Summary: How to download the list of assets from the Assets page in Zscaler EASM Admin Portal.
-
-You can download the list of all assets that are part of your organization's external attack surface from the [Assets page](https://help.zscaler.com/easm/about-asset-inventory) as a CSV file. The data captured in the file directly replicates the table as it is displayed on the Assets page, reflecting any customization made through sorting, filtering, and selecting columns. This ensures that the downloaded file precisely mirrors the current view of the assets as seen on the page.
-
-To download a list of assets in the CSV format:
-
-1. Go to the **Assets** page.
-2. To customize the asset list:
-  - Apply filters to display the assets that must be downloaded.
-  - Select the required columns from the **Column Chooser** to include the respective data of the assets in the downloaded file.
-  - Sort the list of asset records by a specific column using the **Sorting** icon in the column header.
-3. Click the **Download** icon on the top-right corner of the page. The assets are downloaded as a CSV file.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/easm/downloading-findings","lastmod":"2024-12-02T06:06Z","nid":"1503606"} -->
-## Downloading Findings
-
-- Source: https://help.zscaler.com/easm/downloading-findings
-- Product: External Attack Surface Management
-- Path: External Attack Surface Management Help > Insights > Findings > Downloading Findings
-- Last modified: 2024-12-02T06:06Z
-- Summary: Information on how to download the list of findings from the Findings page in Zscaler EASM Admin Portal.
-
-You can download the list of all findings that are tracked in the discovered assets as part of your organization's external attack surface from the [Findings page](https://help.zscaler.com/easm/about-findings) as a CSV file. The data captured in the file directly replicates the table as it is displayed on the Findings page, reflecting any customization made through sorting, filtering, and selecting columns. This ensures that the downloaded file precisely mirrors the current view of the findings as seen on the page.
-
-To download a list of findings in the CSV format:
-
-1. Go to **Insights**> **Findings**.
-2. Customize the list as required using the following options:
-  - Apply filters to display the findings that must be downloaded.
-  - Select the required columns from the **Column Chooser** to include the respective data of the findings in the downloaded file.
-  - Sort the list of finding records by a specific column using the **Sorting** icon in the column header.
-3. Click the **Download**icon on the top-right corner of the page. The findings are downloaded as a CSV file.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/easm/downloading-lookalike-domains","lastmod":"2024-12-19T06:06Z","nid":"1508156"} -->
-## Downloading Lookalike Domains
-
-- Source: https://help.zscaler.com/easm/downloading-lookalike-domains
-- Product: External Attack Surface Management
-- Path: External Attack Surface Management Help > Insights > Lookalike Domains > Downloading Lookalike Domains
-- Last modified: 2024-12-19T06:06Z
-- Summary: Information on how to download lookalike domains detected for an organization as a CSV file in the EASM Admin Portal.
-
-You can download the list of all lookalike domains that are tracked for your seed domains as a CSV file from the [Lookalike Domains](https://help.zscaler.com/easm/about-lookalike-domains) page. The data captured in the file directly replicates the table as it is displayed on the Lookalike Domains page, reflecting any customization made through sorting, filtering, and selecting columns. This ensures that the downloaded file precisely mirrors the current view of the lookalike domains as seen on the page.
-
-To download a list of lookalike domains in the CSV format:
-
-1. Go to **Insights** > **Lookalike Domains**.
-2. Customize the list as required using the following options:
-  - Apply filters to display the lookalike domains that must be downloaded.
-  - Select the required columns from the **Column Chooser** to include the respective data of the lookalike domains in the downloaded file.
-  - Sort the list of lookalike domain records by a specific column using the **Sorting** icon in the column header.
-3. Click the **Download** icon on the top-right corner of the page. The lookalike domains are downloaded as a CSV file.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/easm/filtering-customizing-assets-page","lastmod":"2024-11-29T06:06Z","nid":"1503586"} -->
-## Filtering & Customizing the Assets Page
-
-- Source: https://help.zscaler.com/easm/filtering-customizing-assets-page
-- Product: External Attack Surface Management
-- Path: External Attack Surface Management Help > Asset Inventory > Filtering & Customizing the Assets Page
-- Last modified: 2024-11-29T06:06Z
-- Summary: Information on how to download the list of inventoried assets from the Assets page in Zscaler EASM Admin Portal.
-
-The [Assets page](https://help.zscaler.com/easm/about-asset-inventory) includes a set of filtering options that allows you to view a subset of data that matches specified criteria. You can set the criteria based on specific parameters of assets such as risk level, last seen, and type. These parameters can be applied individually or together to the Assets table to filter the data. After building a search query using the filters, you can optionally save the query as a custom filter to reuse it in the future for routine tasks. In addition, you can customize the table columns by choosing to show or hide specific columns from the table and by reordering and sorting the columns.
-
-The following sections describe how to apply filters on assets and how to customize the Assets table columns.
-
-The data on the Assets page corresponds to your organization selected on the top-right corner. Before you begin, ensure that the desired organization is selected.
-
-## Applying Filters
-
-On the Assets page, you can select the required filters and select appropriate values to apply the filters. The mode of selection varies across the filters with some filters using a single select drop-down, while other filters support multiple select drop-downs from a predefined set of options. Some filters also support the use of logical operators to build more specific queries by manually entering the required values for match criteria.
-
-The following filters are available:
-
-- **Status**: Filters the assets based on their status. This filter allows you to select multiple values simultaneously by using the respective checkboxes. The following statuses are available for assets: Approved, Candidate, and Archived.
-- **Risk Level**: Filters the assets based on their criticality into Minimal, Low, Medium, High, and Critical risk levels, depending on the values chosen. This filter allows you to select multiple values simultaneously by using the respective checkboxes. The risk level assigned to an asset is based on the dynamic risk score generated for the asset. Mapping between Risk Level and Risk Score
-- **Last Seen**: Filters the assets based on when they were last detected in the EASM asset scan. This filter allows you to obtain the list of exposed assets that were observed in the most recent scans (within the last 7 days or 30 days) to a much greater range of timeline of 1 year. This filter supports single value selection using a drop-down menu and comes with the following options: Within 7 Days, Within 30 Days, Within 90 Days, and Within 1 Year.
-- **Type**: Filters the assets based on the type into which the asset is classified by EASM. The assets are classified into one or more of the following types: This filter allows you to select multiple values simultaneously by using the respective checkboxes.
-  - Domains
-  - Hosts
-  - Web Pages
-  - Certificates
-  - ASNs
-  - IP Addresses
-  - IP Blocks
-
-See image.
-
-## Customizing Table Columns
-
-You can customize the columns that appear within the Assets table by using the following options on the Assets page:
-
-- Select the columns that must be shown within the table by clicking the **Settings** icon in the top-right corner. In the **Column Chooser** window that appears, you can select or deselect columns by clicking on them to add or remove them from the table respectively. The table refreshes and displays the new column set. The **Name** column is always shown and cannot be modified.
-- Sort the list by a specific column in an alphabetical or numerical order by using the **Sort** icon shown in the column header. The sorting option is available only for specific columns, indicated by the **Sort** icon displayed next to the column name. To appropriately sort the columns, ensure that only one column is sorted at a time and deselect the Sort icon for other columns which use the functionality simultaneously.
-
-| Risk Level | Risk Score Range |
-| --- | --- |
-| Minimal | 0 |
-| Low | 1–39 |
-| Medium | 40–69 |
-| High | 70–89 |
-| Critical | 90–100 |
-
-[Image: Asset filters in EASM to view a subset of the asset data]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/easm/filtering-customizing-findings-page","lastmod":"2024-11-29T06:06Z","nid":"1503611"} -->
-## Filtering & Customizing the Findings Page
-
-- Source: https://help.zscaler.com/easm/filtering-customizing-findings-page
-- Product: External Attack Surface Management
-- Path: External Attack Surface Management Help > Insights > Findings > Filtering & Customizing the Findings Page
-- Last modified: 2024-11-29T06:06Z
-- Summary: Information on how to filter findings data and customize the Findings page in Zscaler EASM Admin Portal.
-
-The [Findings page](https://help.zscaler.com/easm/about-findings) includes a set of filtering options that allows you to view a subset of data that match a specified criteria. You can set the criteria based on specific parameters of findings such as risk level, last seen, category, and type. These parameters can be applied individually or together to the Findings table to filter the data. After building a search query using the filters, you can optionally save the query as a custom filter to reuse it in the future for routine tasks. In addition, you can customize the table columns by choosing to show or hide specific columns in the table and by reordering and sorting the columns.
-
-The following sections describe how to apply filters on findings and how to customize the Findings table columns.
-
-The data on the Findings page corresponds to your organization selected on the top-right corner. Before you begin, ensure that the desired organization is selected.
-
-## Applying Filters
-
-On the Findings page (Insights > Findings), you can select the required filters and select appropriate values to apply the filters. The mode of selection varies across the filters with some filters using single select drop-down, while other filters support multiple select drop-down from a predefined set of options. Some filters also support the use of logical operators to build more specific queries by manually entering the required values for match criteria.
-
-The following filters are available:
-
-- **Status**: Filters the findings based on their status. This filter allows you to select multiple values simultaneously by using the respective checkboxes. The following statuses are available for findings: Not Verified, Verified, and Risk Accepted, Resolved, and Disputed.
-- **Risk Level**: Filters the findings based on their criticality into Low, Medium, High, and Critical risk levels, depending on the values chosen. This filter allows you to select multiple values simultaneously by using the respective checkboxes. The risk level assigned to a finding is based on the dynamic risk score generated for the finding. Mapping between Risk Level and Risk Score
-- **Last Seen**: Filters the findings based on when they were last detected in the EASM asset scan. This filter allows you to obtain the list of findings that were observed in the most recent scans (within the last 7 days or 30 days) to a much greater range of timeline of 1 year. This filter supports single value selection using a drop-down menu and comes with the following options: Within 7 Days, Within 30 Days, Within 90 Days, and Within 1 Year.
-- **Category**: Filters the findings based on the category assigned to them by EASM, allowing you to view the findings based on context. For example, you can get a list of all findings classified as vulnerabilities or misconfigurations using this filter. The categories available are: This filter supports single value selection using a drop-down menu.
-  - **Exposure**: Shows the percentage of business-critical services, such as SSH, FTP, Telnet, and VPN services, MySQL data stores, revealing hostnames, etc.
-  - **Misconfiguration**: Shows the percentage of outdated SSL/TLS versions, SSL/TLS certificate expirations, domain registration expiration, usage of self-signed certificates, absence of common security headers in HTTP requests including but not limited to HTTP Strict Transport Security (HSTS), X-XSS-Protection, Set-Cookie, Cross-Origin-Opener-Policy (COOP), Permissions-Policy, etc.
-  - **Vulnerability**: Shows the percentage of vulnerabilities that are part of the CVE database.
-- **Type**: Filters the findings based on the type into which the finding is classified by EASM. While Categories are broader classifications of findings, Types are sub-classifications of findings within specific Categories which enables a more specific categorization of findings. For example, if you want to view misconfigurations of a specific kind, such as expired SSL/TLS certificate, you can simply choose the type filter as Expired SSL/TLS Certificate. Zscaler uses a number of types to classify the findings, and this list is constantly updated based on new vulnerability and exploit discoveries and threat intelligence information. You can view the current list of filtering options available within Type by clicking this filter on the Findings page of the EASM Admin Portal.
-
-See image.
-
-## Customizing Table Columns
-
-You can customize the columns that appear within the Findings table by using the following options:
-
-- Choose the columns that must be shown within the table by clicking the **Settings** icon in the top-right corner. In the **Column Chooser** window that appears, you can click on the columns to add or remove them from the table. The table refreshes and displays the new column set. The **Name** column is always shown and cannot be modified.
-- Sort the list by a specific column in an alphabetical or numerical order by using the **Sort** icon shown in the column header. The sorting option is available only for specific columns, indicated by the **Sort** icon displayed next to the column name. To appropriately sort the columns, ensure that only one column is sorted at a time and deselect the **Sort** icon for other columns which use the functionality simultaneously.
-
-| Risk Level | Risk Score |
-| --- | --- |
-| Low | 1–39 |
-| Medium | 40–69 |
-| High | 70–89 |
-| Critical | 90–100 |
-
-[Image: Finding filters to view a subset of findings data in the EASM Admin Portal]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/easm/filtering-customizing-lookalike-domains-page","lastmod":"2024-11-29T06:06Z","nid":"1508161"} -->
-## Filtering & Customizing the Lookalike Domains Page
-
-- Source: https://help.zscaler.com/easm/filtering-customizing-lookalike-domains-page
-- Product: External Attack Surface Management
-- Path: External Attack Surface Management Help > Insights > Lookalike Domains > Filtering & Customizing the Lookalike Domains Page
-- Last modified: 2024-11-29T06:06Z
-- Summary: Information on how to filter lookalike domain data and customize the Lookalike Domains page in Zscaler EASM Admin Portal.
-
-The [Lookalike Domains](https://help.zscaler.com/easm/about-lookalike-domains) page includes a set of filtering options that allows you to view a subset of data that matches specified criteria. You can set the criteria based on specific parameters of lookalike domains such as status, exposure score, risk category, and deception method. These parameters can be applied individually or together to the Lookalike Domains table to filter the data. You can customize the table columns by choosing to show or hide specific columns in the table and by reordering and sorting the columns.
-
-The following sections describe how to apply filters on lookalike domains and how to customize the Lookalike Domains table columns.
-
-The data on the Lookalike Domains page corresponds to your organization selected on the top-right corner.
-
-## Applying Filters
-
-On the Lookalike Domains page (Insights > Lookalike Domains), you can select one or more filters along with appropriate values and apply the filters.
-
-The following filters are available:
-
-- **Status**: Filters the lookalike domains based on their [status](https://help.zscaler.com/easm/modifying-lookalike-domain-status). This filter allows you to select multiple values simultaneously by using the respective checkboxes. The following statuses are available for lookalike domains: Not Verified, Verified, and Risk Accepted, Resolved, and Disputed.
-- **Exposure Score**: Filters the lookalike domains based on their exposure score and categorization into Low, Medium, High, and Critical, depending on the values chosen. This filter allows you to select multiple values simultaneously by using the respective checkboxes.
-- **Risk Category**: Filters the lookalike domains based on the risk category assigned. This filter allows you to select multiple values simultaneously by using the respective checkboxes. Available Risk Categories
-- **Deception Method**: Filters the lookalike domains based on the deception tactic used in the domain name. Examples of deception techniques include the use of homograph (i.e., by exploiting similar-looking characters or homoglyphs), substituting letters with numbers, hyphenation, intentional typos, adding, removing, or transposing letters, etc. This filter allows you to select multiple values simultaneously by using the respective checkboxes.
-
-See image.
-
-## Customizing Table Columns
-
-You can customize the columns that appear within the Lookalike Domains table by using the following options:
-
-- Choose the columns that must be shown within the table by clicking the **Settings** icon on the top-right corner. In the **Column Chooser** window that appears, you can select or deselect the columns by clicking on them to add or remove them from the table respectively. The table refreshes and displays the new column set. The **Lookalike Domain** column is always shown and cannot be modified.
-- Sort the list by a specific column in an alphabetical or numerical order by using the **Sort** icon shown in the column header. The sorting option is available only for specific columns, indicated by the **Sort** icon displayed next to the column name. To appropriately sort the columns, ensure that only one column is sorted at a time and deselect the **Sort** icon for other columns which use the functionality simultaneously.
-
-- **Verified Phishing**: Indicates that the domain is verified to be a phishing site by Zscaler's web risk analyzer service.
-- **Registered Lookalike**: Indicates that the domain is registered through an internet company that provides domain registration services (i.e., registrar).
-- **Preventative Lookalike**: Indicates that the domain is not registered with a registrar.
-
-[Image: Applying filters on the lookalike domains list to view a subset of data in EASM Admin Portal]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/easm/generating-reports","lastmod":"2026-02-17T06:06Z","nid":"1534364"} -->
-## Generating Reports
-
-- Source: https://help.zscaler.com/easm/generating-reports
-- Product: External Attack Surface Management
-- Path: External Attack Surface Management Help > Dashboards & Analytics > Generating Reports
-- Last modified: 2026-02-17T06:06Z
-- Summary: Information on how to generate reports for EASM organizations, presenting key aggregated data and insights into the organization's external security posture.
-
-EASM allows you to generate reports aggregating key analytic data and insights into an organization's exposure to cyber risk. You can generate reports for individual EASM organizations in the PPTX format, translating real-time technical security data from automated discovery findings into actionable strategic insights for diverse stakeholders. These reports consolidate critical asset findings along with their mitigation strategies, which helps organizations assess the resulting business and financial impact and focus on high-impact risk remediation. The report data varies across EASM organizations depending on the available discoveries, and some key metrics included are known vulnerabilities, exposed servers and public cloud instances, outdated SSL/TLS, domain expiration, and registered lookalike domains, emphasizing phishing domains for virtual takedown.
-
-These presentations can be used in executive- and board-level communication to report on the organization's external posture across dimensions, such as vulnerabilities, exposures, and compliance, aiding in key business decision-making and strategic management and governance. They can also be used in mergers and acquisitions to summarize the inherited risks of a target company, providing visibility into vulnerabilities and misconfigurations without requiring invasive internal scans. These reports also serve auditing purposes to demonstrate continuous monitoring and adherence to regulatory frameworks.
-
-Admins require full permission to an EASM organization to generate reports.
-
-To generate a report:
-
-1. Go to **Administration** > **Organization**.
-2. Select the required organization from the left pane. The organization page appears.
-3. On the organization page, click **Generate Report** displayed in the top-right corner. See image. The report is generated and downloaded to your system as a PPTX file.
-
-[Image: Generating reports for EASM organizations]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/easm/modifying-asset-status","lastmod":"2025-10-23T03:52Z","nid":"1503576"} -->
-## Modifying Asset Status
-
-- Source: https://help.zscaler.com/easm/modifying-asset-status
-- Product: External Attack Surface Management
-- Path: External Attack Surface Management Help > Asset Inventory > Modifying Asset Status
-- Last modified: 2025-10-23T03:52Z
-- Summary: Information on how to change the asset status in Zscaler EASM Admin Portal.
-
-When your organization's assets are discovered, EASM maps them to your external attack surface by assigning the Approved status to the assets. The asset status allows you to manage your external attack surface by reviewing whether the assets should be included as part of the particular organization's external attack surface. Additionally, EASM offers a distinct advantage by uniquely monitoring and processing assets across various statuses. This enables your organization to maintain clear visibility into the most critical assets that are directly under your responsibility. The following three statuses are supported for assets, and assets can be transitioned from one status to any other status depending on the requirements:
-
-- Approved
-- Candidate
-- Archived
-
-You can view and manage all assets across all statuses from the Assets page. By default, the assets page is filtered to show only the approved assets. You can use the Status filter to include Candidate and Archived assets. To learn more, see [Filtering & Customizing the Assets Page](https://help.zscaler.com/easm/filtering-customizing-assets-page). You can modify the status of individual assets from the Asset Details drawer or the Asset Details page.
-
-To modify the status of an asset:
-
-The data on the Assets page corresponds to your organization selected on the top-right corner. Before you begin, ensure that the desired organization is selected.
-
-1. Go to the **Assets** page.
-2. Click the asset record for which you want to modify the status. The Asset Details drawer opens on the right side.
-3. In the Asset Details drawer, under the **Asset Details** tab, you can modify the asset's status by using the **Status** drop-down menu. Alternatively, you can click the **View More Details** button to go to the asset details page and modify the status from there. See image. A **Status Update Confirmation** window appears.
-4. In the **Status Update Confirmation** window, enter the reason for modifying the asset's status which can be useful for auditing trails and general tracking purposes.
-5. Click **Accept**.
-
-**Approved**: Indicates that the asset comes under the responsibility or management of your organization. Assets in this state are periodically scanned to update their inventory details and their connections are also scanned. After assets are attributed to your organization through the discovery process, they are validated by EASM and the verified assets are marked with this status. Approved assets that are identified as forming your external attack surface are closely monitored and are given higher visibility in the EASM Admin Portal to help you easily identify, prioritize, and manage them. This is reflected in the [Assets Overview dashboard](https://help.zscaler.com/easm/accessing-interacting-assets-overview-dashboard), which provides insights into critical assets on the attack surface by highlighting key metrics on approved assets and the [Assets page](https://help.zscaler.com/easm/about-asset-inventory) that lists the approved assets by default.
-
-All seed assets are marked as approved by default.
-
-**Candidate**: Indicates that the asset needs further review and investigation into whether it comes under your organization's responsibility. This is the default status for all attributed assets before they are validated and marked as approved. Attributed assets are automatically validated by EASM after discovery. However, specific assets that are not validated by EASM need to be manually verified by admins. Additionally, you can review approved assets and manually change the status to Candidate if you want to investigate the asset's link to your organization or if the asset is not established to have a strong connection with your organization. Candidate assets are not included in periodic scans and are no longer part of the discovery chain that's established by its initial connection to the seed. Scanning of assets in this state is temporarily suspended, and the asset's successive connections are also not scanned.
-
-**Archived**: Assets that are reviewed confirmed to have no relationship with your organization or that no longer require monitoring can be marked as Archived. Assets in this state and their successive connections are removed from the scanning process. Archived assets are also not included in scanning and are not part of the discovery chain established by their original connection to the seed. Archived assets and their successive connections are permanently removed from the scanning process.
-
-[Image: Asset status change from Asset Details drawer and Asset Details page in EASM]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/easm/modifying-finding-status","lastmod":"2024-11-29T06:06Z","nid":"1503601"} -->
-## Modifying Finding Status
-
-- Source: https://help.zscaler.com/easm/modifying-finding-status
-- Product: External Attack Surface Management
-- Path: External Attack Surface Management Help > Insights > Findings > Modifying Finding Status
-- Last modified: 2024-11-29T06:06Z
-- Summary: Information on how to change the finding status in Zscaler EASM Admin Portal.
-
-[Findings](https://help.zscaler.com/easm/about-findings) offer deeper insights into your external attack surface, enabling you to identify, prioritize, and remediate business-critical risks and vulnerabilities. EASM supports various statuses for findings to help you effectively manage findings from discovery to closure, with different types of processing and management options based on the findings' statuses. For example, only findings in specific statuses relevant to the management of risks are highlighted on the [Insights Overview dashboard](https://help.zscaler.com/accessing-interacting-insights-overview-dashboard).
-
-When the risk parameters are initially detected in assets, they are populated in the EASM Admin Portal, automatically tagged with the label "Not Verified". You can validate the findings reported by EASM individually and mark them as "Verified" if they need to be managed as risks. The available finding statuses are:
-
-- **Not Verified**: All the risk findings identified by EASM in your organization's attack surface are tagged with the label "Not Verified".
-- **Verified**: Risk findings are investigated manually and it's verified that the risk is present (e.g., verifying an open port flagged on a host).
-- **Risk Accepted**: Represents risk findings that are deemed acceptable. For example, a jump server with port 22 open and exposed to the internet might be for intended use.
-- **Resolved**: Risk findings for which remediation steps are taken or are planned can be marked as resolved. With the previous example, if the server is decided to be moved behind Zscaler Private Access (ZPA) for example, then it could be marked as resolved. However, if the finding is discovered again in a subsequent scan, then it is marked as "Not Verified".
-- **Disputed**: If the manual verification of the finding turns out differently from the risk finding, the finding can be moved to the Disputed status, indicating that it might be a false positive.
-
-The Insights Overview dashboard focuses on findings that are in Not Verified and Verified statuses, highlighting risks that need immediate attention to prevent threats and penetration by bad actors into your network. Findings that are in Risk Accepted, Resolved, or Disputed statuses are excluded from the dashboard, as these risks are considered as not requiring any further actions from your security team. However, risks in these statuses can be moved to Not Verified or Verified if they require further examination.
-
-To modify the status of a finding:
-
-The data on the Findings page is specific to the organization selected on the top-right corner. Before you begin, ensure that the desired organization is selected.
-
-1. Go to the **Findings** page.
-2. Click the finding record for which you want to modify the status. The **Finding Details** drawer opens on the right side.
-3. In the **Finding Details** drawer, under the **Finding Details** tab, you can modify the finding's status by using the **Status** drop-down menu. Alternatively, you can click the **View More Details** button to go to the finding details page and modify the status from there. See image. A **Status Update Confirmation** window appears.
-4. In the **Status Update Confirmation** window, enter the reason for modifying the finding's status which can be useful for auditing trails and general tracking purposes.
-5. Click **Accept**.
-
-[Image: Changing finding status from Finding Details drawer and Finding Details page in EASM Admin Portal]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/easm/modifying-lookalike-domain-status","lastmod":"2024-11-29T06:06Z","nid":"1508151"} -->
-## Modifying Lookalike Domain Status
-
-- Source: https://help.zscaler.com/easm/modifying-lookalike-domain-status
-- Product: External Attack Surface Management
-- Path: External Attack Surface Management Help > Insights > Lookalike Domains > Modifying Lookalike Domain Status
-- Last modified: 2024-11-29T06:06Z
-- Summary: Information on how to change the status of lookalike domains in the EASM Admin Portal.
-
-EASM supports various statuses for [lookalike domains](https://help.zscaler.com/easm/about-lookalike-domains) to help you effectively track and manage these domains and gain visibility into the threats posed by phishing domains detected for your legitimate domains. The following statuses are supported for lookalike domains:
-
-- **Not Verified**: All lookalike domains initially detected by EASM for your legitimate seed domains are automatically tagged with the label "Not Verified".
-- **Verified**: Lookalike domains are manually investigated and verified for risks. An example could be a high-risk domain that is verified to be a phishing site.
-- **Risk Accepted**: Represents that the risk is deemed acceptable. An example could be a domain that is not registered yet and can be put on the watchlist.
-- **Resolved**: Lookalike domains for which remediation steps are taken or are planned can be marked as resolved. For example, if a fake domain is taken offline or suspended by the registrar after reporting and the threat is eliminated, it can be marked as resolved. However, if the lookalike domain is discovered again in a subsequent scan, then it is marked as "Not Verified".
-- **Disputed**: If the manual verification of a lookalike domain turns out differently from the original detection, the lookalike domain can be moved to the Disputed status, indicating that it might be a false positive.
-
-To modify the status of a lookalike domain:
-
-The data on the Lookalike Domains page is specific to the organization selected on the top-right corner. Before you begin, ensure that the desired organization is selected.
-
-1. Go to the Lookalike Domains page.
-2. Click the lookalike domain record for which you want to modify the status. The **Lookalike Domain Details** drawer opens on the right side.
-3. In the **Lookalike Domain Details** drawer, you can modify the domain's status by using the **Status** drop-down menu. See image. A **Status Update Confirmation** window appears.
-4. In the **Status Update Confirmation** window, enter the reason for modifying the lookalike domain's status which can be useful for auditing trails and general tracking purposes.
-5. Click **Accept**.
-
-[Image: Changing lookalike domain status in the EASM Admin Portal]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/easm/release-upgrade-summary-2025","lastmod":"2026-01-04T00:33Z","nid":"1516016"} -->
-## Release Upgrade Summary (2025)
-
-- Source: https://help.zscaler.com/easm/release-upgrade-summary-2025
-- Product: External Attack Surface Management
-- Path: External Attack Surface Management Help > Release Notes > Release Upgrade Summary (2025)
-- Last modified: 2026-01-04T00:33Z
-- Summary: EASM Release Upgrade Summary for service updates deployed in 2025.
-
-This article provides a summary of all new features and enhancements for EASM.
 <!-- /ZS-ARTICLE -->

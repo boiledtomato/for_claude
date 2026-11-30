@@ -1,18 +1,18 @@
 # Zscaler Help — Technology Partners (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-11-23 11:12 UTC
+Generated: 2026-11-30 12:14 UTC
 Articles in this file: 146
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-technology-partners/zscaler-and-1password-deployment-guide","lastmod":"2026-01-30T20:06Z","nid":"1531210"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-technology-partners/zscaler-and-1password-deployment-guide","lastmod":"2026-11-25T16:47Z","nid":"1531210"} -->
 ## Zscaler and 1Password Deployment Guide
 
 - Source: https://help.zscaler.com/zscaler-technology-partners/zscaler-and-1password-deployment-guide
 - Product: Technology Partners
 - Path: Technology Partners > A – B > Zscaler and 1Password Deployment Guide
-- Last modified: 2026-01-30T20:06Z
+- Last modified: 2026-11-25T16:47Z
 - Summary: The Zscaler and 1Password Deployment Guide provides instructions on how to configure Zscaler Internet Access (ZIA) and Zscaler Private Access (ZPA) to work with 1Password-Kolide.
 
 The Zscaler and 1Password Deployment Guide provides instructions on using Zscaler Internet Access (ZIA) and Zscaler Private Access (ZPA) features with 1Password-Kolide.
@@ -44,8 +44,8 @@ If you continue to experience issues after applying these changes, contact [1Pas
 ## Zscaler and Adaptiva Deployment Guide
 
 - Source: https://help.zscaler.com/zscaler-technology-partners/zscaler-and-adaptiva-deployment-guide
-- Product: Zscaler Technology Partners
-- Path: Zscaler Technology Partners > A – B > Zscaler and Adaptiva Deployment Guide
+- Product: Technology Partners
+- Path: Technology Partners > A – B > Zscaler and Adaptiva Deployment Guide
 - Last modified: 2025-07-13T17:18Z
 - Summary: The Zscaler and Adaptiva Deployment Guide provides instructions on how to configure Zscaler Internet Access (ZIA) to work with the Adaptiva Cloud and On-Prem Solutions.
 
@@ -103,8 +103,8 @@ The integration of Zscaler and Anomali allows ThreatStream to forward IP address
 ## Zscaler and Arctic Wolf Deployment Guide
 
 - Source: https://help.zscaler.com/zscaler-technology-partners/zscaler-and-arctic-wolf-deployment-guide
-- Product: Zscaler Technology Partners
-- Path: Zscaler Technology Partners > A – B > Zscaler and Arctic Wolf Deployment Guide
+- Product: Technology Partners
+- Path: Technology Partners > A – B > Zscaler and Arctic Wolf Deployment Guide
 - Last modified: 2025-07-13T16:40Z
 - Summary: The Zscaler and Arctic Wolf Deployment Guide provides instructions on how to configure Zscaler Internet Access (ZIA) and Zscaler Private Access (ZPA) to work with Arctic Wolf sensors.
 
@@ -194,8 +194,8 @@ UVM ingests, normalizes, and unifies data across enterprise security and busines
 ## Zscaler and Aruba EdgeConnect (Silver Peak) Deployment Guide
 
 - Source: https://help.zscaler.com/zscaler-technology-partners/zscaler-and-aruba-edgeconnect-silver-peak-deployment-guide
-- Product: Zscaler Technology Partners
-- Path: Zscaler Technology Partners > A – B > Zscaler and Aruba EdgeConnect (Silver Peak) Deployment Guide
+- Product: Technology Partners
+- Path: Technology Partners > A – B > Zscaler and Aruba EdgeConnect (Silver Peak) Deployment Guide
 - Last modified: 2025-07-13T16:45Z
 - Summary: The Zscaler and Aruba EdgeConnect (Silver Peak) Deployment Guide provides instructions on how to configure Zscaler Internet Access (ZIA) to work with Aruba (Silver Peak) SD-WAN.
 
@@ -248,8 +248,8 @@ For more information on Aruba as a Zscaler partner, see the [Aruba partner page]
 ## Zscaler and Aryaka Deployment Guide
 
 - Source: https://help.zscaler.com/zscaler-technology-partners/zscaler-and-aryaka-deployment-guide
-- Product: Zscaler Technology Partners
-- Path: Zscaler Technology Partners > A – B > Zscaler and Aryaka Deployment Guide
+- Product: Technology Partners
+- Path: Technology Partners > A – B > Zscaler and Aryaka Deployment Guide
 - Last modified: 2025-07-13T16:49Z
 - Summary: The Zscaler and Aryaka Deployment Guide provides instructions on how to configure Zscaler Internet Access (ZIA) and Zscaler Private Access (ZPA) and to work with the Aryaka platform.
 
@@ -464,13 +464,13 @@ ZIA provides SaaS security using Zscaler's SaaS Security API to scan the Box dat
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-technology-partners/zscaler-and-cimcor-deployment-guide","lastmod":"2026-11-22T06:06Z","nid":"1506551"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-technology-partners/zscaler-and-cimcor-deployment-guide","lastmod":"2026-11-29T06:06Z","nid":"1506551"} -->
 ## Zscaler and Cimcor Deployment Guide
 
 - Source: https://help.zscaler.com/zscaler-technology-partners/zscaler-and-cimcor-deployment-guide
 - Product: Technology Partners
 - Path: Technology Partners > C – E > Zscaler and Cimcor Deployment Guide
-- Last modified: 2026-11-22T06:06Z
+- Last modified: 2026-11-29T06:06Z
 - Summary: The Zscaler and Cimcor Deployment Guide provides instructions on how to configure Zscaler Internet Access (ZIA) and Zscaler Private Access (ZPA) to work with CimTrak.
 
 The Zscaler and Cimcor Deployment Guide provides instructions on integrating Zscaler Internet Access (ZIA) and Zscaler Private Access (ZPA) to work with CimTrak.
@@ -649,13 +649,13 @@ Cloud NSS is an optional service managed by Zscaler and uses HTTP and HTTPS to s
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-technology-partners/zscaler-and-crowdstrike-deployment-guide","lastmod":"2026-11-22T06:06Z","nid":"1389181"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-technology-partners/zscaler-and-crowdstrike-deployment-guide","lastmod":"2026-11-29T06:06Z","nid":"1389181"} -->
 ## Zscaler and CrowdStrike Deployment Guide
 
 - Source: https://help.zscaler.com/zscaler-technology-partners/zscaler-and-crowdstrike-deployment-guide
 - Product: Technology Partners
 - Path: Technology Partners > C – E > Zscaler and CrowdStrike Deployment Guide
-- Last modified: 2026-11-22T06:06Z
+- Last modified: 2026-11-29T06:06Z
 - Summary: The Zscaler and CrowdStrike Deployment Guide provides instructions on how to configure Zscaler Internet Access (ZIA) and Zscaler Private Access (ZPA) to work with the CrowdStrike platform.
 
 The Zscaler and CrowdStrike Deployment Guide provides instructions on how to configure Zscaler Internet Access (ZIA) and Zscaler Private Access (ZPA) to work with the CrowdStrike platform.
@@ -847,8 +847,8 @@ Datadog readily ingests ZIA and ZPA telemetry and has an app that visualizes thi
 ## Zscaler and Devo Deployment Guide
 
 - Source: https://help.zscaler.com/zscaler-technology-partners/zscaler-and-devo-deployment-guide
-- Product: Zscaler Technology Partners
-- Path: Zscaler Technology Partners > C – E > Zscaler and Devo Deployment Guide
+- Product: Technology Partners
+- Path: Technology Partners > C – E > Zscaler and Devo Deployment Guide
 - Last modified: 2026-03-30T15:39Z
 - Summary: The Zscaler and Devo Deployment Guide provides instructions on how to configure Nanolog Streaming Service (NSS) to work with the Devo platform.
 
@@ -887,8 +887,8 @@ The EclecticIQ platform delivers intelligence to the network and provides threat
 ## Zscaler and Egnyte Deployment Guide
 
 - Source: https://help.zscaler.com/zscaler-technology-partners/zscaler-and-egnyte-deployment-guide
-- Product: Zscaler Technology Partners
-- Path: Zscaler Technology Partners > C – E > Zscaler and Egnyte Deployment Guide
+- Product: Technology Partners
+- Path: Technology Partners > C – E > Zscaler and Egnyte Deployment Guide
 - Last modified: 2026-03-30T15:42Z
 - Summary: The Zscaler and Egnyte Deployment Guide provides instructions on how to configure Zscaler Internet Access (ZIA) to work with the Egnyte Secure and Govern platform.
 
@@ -951,8 +951,8 @@ The integration between Zscaler and Elevate Security leverages the Zscaler cloud
 ## Zscaler and Exabeam Deployment Guide
 
 - Source: https://help.zscaler.com/zscaler-technology-partners/zscaler-and-exabeam-deployment-guide
-- Product: Zscaler Technology Partners
-- Path: Zscaler Technology Partners > C – E > Zscaler and Exabeam Deployment Guide
+- Product: Technology Partners
+- Path: Technology Partners > C – E > Zscaler and Exabeam Deployment Guide
 - Last modified: 2026-03-30T15:47Z
 - Summary: The Zscaler and Exabeam Deployment Guide provides instructions on how to configure Zscaler Internet Access (ZIA) to work with the Exabeam platform.
 
@@ -991,8 +991,8 @@ The guide helps you with configuring API roles, registering API clients, connect
 ## Zscaler and Expel Deployment Guide
 
 - Source: https://help.zscaler.com/zscaler-technology-partners/zscaler-and-expel-deployment-guide
-- Product: Zscaler Technology Partners
-- Path: Zscaler Technology Partners > C – E > Zscaler and Expel Deployment Guide
+- Product: Technology Partners
+- Path: Technology Partners > C – E > Zscaler and Expel Deployment Guide
 - Last modified: 2026-03-30T15:49Z
 - Summary: The Zscaler and Expel Deployment Guide provides instructions on how to configure Zscaler Internet Access (ZIA) to work with the Expel Managed Detection and Response platform.
 
@@ -1007,13 +1007,13 @@ You must configure Zscaler to send logs via the Nanolog Streaming Service (NSS) 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-technology-partners/zscaler-and-extrahop-deployment-guide","lastmod":"2026-09-22T14:22Z","nid":"1529231"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-technology-partners/zscaler-and-extrahop-deployment-guide","lastmod":"2026-11-25T16:48Z","nid":"1529231"} -->
 ## Zscaler and ExtraHop Deployment Guide
 
 - Source: https://help.zscaler.com/zscaler-technology-partners/zscaler-and-extrahop-deployment-guide
-- Product: Zscaler Technology Partners
-- Path: Zscaler Technology Partners > C – E > Zscaler and ExtraHop Deployment Guide
-- Last modified: 2026-09-22T14:22Z
+- Product: Technology Partners
+- Path: Technology Partners > C – E > Zscaler and ExtraHop Deployment Guide
+- Last modified: 2026-11-25T16:48Z
 - Summary: The Zscaler and ExtraHop Deployment Guide provides instructions on how to configure Internet & SaaS (ZIA) and Private Access (ZPA) to work with ExtraHop Reveal(x) 360.
 
 The Zscaler and ExtraHop Deployment Guide provides instructions on using Internet & SaaS (ZIA) and Private Access (ZPA) features with ExtraHop Reveal(x) 360.
@@ -1038,8 +1038,8 @@ View a Zscaler and ExtraHop integration demonstrations:
 ## Zscaler and Extreme Networks Deployment Guide
 
 - Source: https://help.zscaler.com/zscaler-technology-partners/zscaler-and-extreme-networks-deployment-guide
-- Product: Zscaler Technology Partners
-- Path: Zscaler Technology Partners > C – E > Zscaler and Extreme Networks Deployment Guide
+- Product: Technology Partners
+- Path: Technology Partners > C – E > Zscaler and Extreme Networks Deployment Guide
 - Last modified: 2026-03-30T15:50Z
 - Summary: The Zscaler and Extreme Networks Deployment Guide provides instructions on how to configure Zscaler Internet Access (ZIA) to work with the Extreme Networks ExtremeCloud SD-WAN platform.
 
@@ -1092,8 +1092,8 @@ The integration allows Fidelis Network to ingest and analyze all generated ZIA d
 ## Zscaler and FireMon Deployment Guide
 
 - Source: https://help.zscaler.com/zscaler-technology-partners/zscaler-and-firemon-sip-deployment-guide
-- Product: Zscaler Technology Partners
-- Path: Zscaler Technology Partners > F – K > Zscaler and FireMon Deployment Guide
+- Product: Technology Partners
+- Path: Technology Partners > F – K > Zscaler and FireMon Deployment Guide
 - Last modified: 2026-03-31T15:49Z
 - Summary: The Zscaler and FireMon Deployment Guide provides instructions on how to configure Zscaler Internet Access (ZIA) to work with FireMon Security Intelligence Platform (SIP).
 
@@ -1106,13 +1106,13 @@ The FireMon SIP helps organizations gain visibility into and control over their 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-technology-partners/zscaler-and-firewall-technology-partner-deployment-guides","lastmod":"2026-11-22T06:06Z","nid":"1508636"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-technology-partners/zscaler-and-firewall-technology-partner-deployment-guides","lastmod":"2026-11-29T06:06Z","nid":"1508636"} -->
 ## Zscaler and Firewall Technology Partner Deployment Guides
 
 - Source: https://help.zscaler.com/zscaler-technology-partners/zscaler-and-firewall-technology-partner-deployment-guides
 - Product: Technology Partners
 - Path: Technology Partners > Zscaler and Firewall Technology Partner Deployment Guides
-- Last modified: 2026-11-22T06:06Z
+- Last modified: 2026-11-29T06:06Z
 - Summary: The list in this article contains the available Zscaler Firewall technology partner deployment guides.
 
 The following list shows Zscaler's available Firewall technology partner deployment guides:
@@ -1150,8 +1150,8 @@ In this integration, ForgeRock is the IdP and Zscaler is the SP.
 ## Zscaler and Fortinet Deployment Guide
 
 - Source: https://help.zscaler.com/zscaler-technology-partners/zscaler-and-fortinet-deployment-guide
-- Product: Zscaler Technology Partners
-- Path: Zscaler Technology Partners > F – K > Zscaler and Fortinet Deployment Guide
+- Product: Technology Partners
+- Path: Technology Partners > F – K > Zscaler and Fortinet Deployment Guide
 - Last modified: 2026-07-01T21:06Z
 - Summary: The Zscaler and Fortinet Deployment Guide provides instructions on how to configure Internet & SaaS (ZIA) and Unified Vulnerability Management (UVM) to work with the Fortinet platform.
 
@@ -1176,8 +1176,8 @@ UVM offers the following preconfigured Fortinet Lacework connectors:
 ## Zscaler and Gen AI Data Protection Deployment Guide
 
 - Source: https://help.zscaler.com/zscaler-technology-partners/zscaler-and-gen-ai-data-protection-deployment-guide
-- Product: Zscaler Technology Partners
-- Path: Zscaler Technology Partners > F – K > Zscaler and Gen AI Data Protection Deployment Guide
+- Product: Technology Partners
+- Path: Technology Partners > F – K > Zscaler and Gen AI Data Protection Deployment Guide
 - Last modified: 2026-03-31T16:18Z
 - Summary: The Zscaler and Gen AI Data Protection Deployment Guide provides instructions on how to configure Zscaler Internet Access (ZIA) and Zscaler Private Access (ZPA) to work with data protection on AI platforms for public and private AI solutions.
 
@@ -1399,13 +1399,13 @@ Authentication is the process of verifying a user’s identity through the use o
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-technology-partners/zscaler-and-igel-deployment-guide","lastmod":"2026-11-22T06:06Z","nid":"1509981"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-technology-partners/zscaler-and-igel-deployment-guide","lastmod":"2026-11-29T06:06Z","nid":"1509981"} -->
 ## Zscaler and IGEL Deployment Guide
 
 - Source: https://help.zscaler.com/zscaler-technology-partners/zscaler-and-igel-deployment-guide
 - Product: Technology Partners
 - Path: Technology Partners > F – K > Zscaler and IGEL Deployment Guide
-- Last modified: 2026-11-22T06:06Z
+- Last modified: 2026-11-29T06:06Z
 - Summary: The Zscaler and IGEL Deployment Guide provides instructions on how to configure Zscaler Internet Access (ZIA) and Zscaler Private Access (ZPA) to work with the IGEL OS.
 
 The Zscaler and IGEL Deployment Guide provides instructions on using clientless Zscaler Internet Access (ZIA) and Zscaler Private Access (ZPA) features with the IGEL OS.
@@ -1463,8 +1463,8 @@ By combining Zscaler with Ivanti, organizations can provide users with seamless,
 ## Zscaler and Jamf Deployment Guide
 
 - Source: https://help.zscaler.com/zscaler-technology-partners/zscaler-and-jamf-deployment-guide
-- Product: Zscaler Technology Partners
-- Path: Zscaler Technology Partners > F – K > Zscaler and Jamf Deployment Guide
+- Product: Technology Partners
+- Path: Technology Partners > F – K > Zscaler and Jamf Deployment Guide
 - Last modified: 2026-03-31T16:34Z
 - Summary: The Zscaler and Jamf Deployment Guide provides instructions on how to configure Zscaler Client Connector to work with Jamf Trust.
 
@@ -1891,13 +1891,13 @@ You can configure Zscaler to send logs via the Nanolog Streaming Service (NSS) t
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-technology-partners/zscaler-and-nile-secure-deployment-guide","lastmod":"2026-11-22T06:06Z","nid":"1509971"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-technology-partners/zscaler-and-nile-secure-deployment-guide","lastmod":"2026-11-29T06:06Z","nid":"1509971"} -->
 ## Zscaler and Nile Deployment Guide
 
 - Source: https://help.zscaler.com/zscaler-technology-partners/zscaler-and-nile-secure-deployment-guide
 - Product: Technology Partners
 - Path: Technology Partners > L – P > Zscaler and Nile Deployment Guide
-- Last modified: 2026-11-22T06:06Z
+- Last modified: 2026-11-29T06:06Z
 - Summary: The Zscaler and Nile Deployment Guide provides instructions on how to configure Zscaler Internet Access (ZIA) to work with Nile Copilot.
 
 The Zscaler and Nile Deployment Guide provides instructions on integrating Zscaler Internet Access (ZIA) to work with Nile Copilot.
@@ -1963,13 +1963,13 @@ View Zscaler and Okta integration demonstrations in the following videos:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-technology-partners/zscaler-and-openai-chatgpt-enterprise-deployment-guide","lastmod":"2026-10-20T21:06Z","nid":"1532840"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-technology-partners/zscaler-and-openai-chatgpt-enterprise-deployment-guide","lastmod":"2026-11-27T06:06Z","nid":"1532840"} -->
 ## Zscaler and OpenAI ChatGPT Enterprise Deployment Guide
 
 - Source: https://help.zscaler.com/zscaler-technology-partners/zscaler-and-openai-chatgpt-enterprise-deployment-guide
 - Product: Technology Partners
 - Path: Technology Partners > L – P > Zscaler and OpenAI ChatGPT Enterprise Deployment Guide
-- Last modified: 2026-10-20T21:06Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: The Zscaler and OpenAI ChatGPT Enterprise Deployment Guide provides instructions on how to configure Internet & SaaS (ZIA) to work with the OpenAI ChatGPT Enterprise platform.
 
 The Zscaler and OpenAI ChatGPT Enterprise Deployment Guide provides instructions on using Internet & SaaS (ZIA) features with the OpenAI ChatGPT Enterprise platform.
@@ -2020,13 +2020,13 @@ The steps in this guide outline how to start ingesting data from these sources, 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-technology-partners/zscaler-and-panther-deployment-guide","lastmod":"2026-11-22T06:06Z","nid":"1510336"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-technology-partners/zscaler-and-panther-deployment-guide","lastmod":"2026-11-29T06:06Z","nid":"1510336"} -->
 ## Zscaler and Panther Deployment Guide
 
 - Source: https://help.zscaler.com/zscaler-technology-partners/zscaler-and-panther-deployment-guide
 - Product: Technology Partners
 - Path: Technology Partners > L – P > Zscaler and Panther Deployment Guide
-- Last modified: 2026-11-22T06:06Z
+- Last modified: 2026-11-29T06:06Z
 - Summary: The Zscaler and Panther Deployment Guide provides instructions on how to configure Zscaler Internet Access (ZIA) and Zscaler Private Access (ZPA) to work with the Panther OS.
 
 The Zscaler and Panther Deployment Guide provides instructions on using Zscaler Internet Access (ZIA) and Zscaler Private Access (ZPA) features with the Panther OS.
@@ -2088,8 +2088,8 @@ When a ZPA log ingestion is configured and enabled, Plixer Scrutinizer can run b
 ## Zscaler and Portal26 Deployment Guide
 
 - Source: https://help.zscaler.com/zscaler-technology-partners/zscaler-and-portal-26-deployment-guide
-- Product: Zscaler Technology Partners
-- Path: Zscaler Technology Partners > L – P > Zscaler and Portal26 Deployment Guide
+- Product: Technology Partners
+- Path: Technology Partners > L – P > Zscaler and Portal26 Deployment Guide
 - Last modified: 2026-04-01T12:32Z
 - Summary: The Zscaler and Portal26 Deployment Guide provides instructions on how to configure Zscaler Internet Access (ZIA) and Zscaler Private Access (ZPA) to work with Portal26.
 
@@ -2128,13 +2128,13 @@ The integration enables connectivity between your workplace environment and the 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-technology-partners/zscaler-and-qualys-deployment-guide","lastmod":"2026-06-29T21:06Z","nid":"1515541"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-technology-partners/zscaler-and-qualys-deployment-guide","lastmod":"2026-11-25T17:04Z","nid":"1515541"} -->
 ## Zscaler UVM and Qualys Deployment Guide
 
 - Source: https://help.zscaler.com/zscaler-technology-partners/zscaler-and-qualys-deployment-guide
 - Product: Technology Partners
 - Path: Technology Partners > Q – S > Zscaler UVM and Qualys Deployment Guide
-- Last modified: 2026-06-29T21:06Z
+- Last modified: 2026-11-25T17:04Z
 - Summary: The Zscaler UVM and Qualys Deployment Guide provides instructions on how to configure Zscaler UVM to work with the Qualys Vulnerability Management, Detection, and Response platform.
 
 The Zscaler UVM and Qualys Deployment Guide provides instructions on integrating Unified Vulnerability Management (UVM) to work with the Qualys Vulnerability Management, Detection, and Response platform.
@@ -2223,8 +2223,8 @@ The Recorded Future and Zscaler integration works by updating the blocklists on 
 ## Zscaler and RedSeal Deployment Guide
 
 - Source: https://help.zscaler.com/zscaler-technology-partners/zscaler-and-redseal-deployment-guide
-- Product: Zscaler Technology Partners
-- Path: Zscaler Technology Partners > Q – S > Zscaler and RedSeal Deployment Guide
+- Product: Technology Partners
+- Path: Technology Partners > Q – S > Zscaler and RedSeal Deployment Guide
 - Last modified: 2026-04-01T14:20Z
 - Summary: The Zscaler and RedSeal Deployment Guide provides instructions on how to integrate Zscaler Internet Access (ZIA) with RedSeal Network.
 
@@ -2297,13 +2297,13 @@ View a Zscaler and Rubrik integration demonstration by watching the following vi
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-technology-partners/zscaler-and-saas-application-tenant-technology-partner-deployment-guides","lastmod":"2026-11-22T06:06Z","nid":"1508691"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-technology-partners/zscaler-and-saas-application-tenant-technology-partner-deployment-guides","lastmod":"2026-11-29T06:06Z","nid":"1508691"} -->
 ## Zscaler and SaaS Application Tenant Technology Partner Deployment Guides
 
 - Source: https://help.zscaler.com/zscaler-technology-partners/zscaler-and-saas-application-tenant-technology-partner-deployment-guides
 - Product: Technology Partners
 - Path: Technology Partners > Zscaler and SaaS Application Tenant Technology Partner Deployment Guides
-- Last modified: 2026-11-22T06:06Z
+- Last modified: 2026-11-29T06:06Z
 - Summary: The list in this article contains the available Zscaler SaaS application tenant technology partner deployment guides.
 
 The following list shows Zscaler's available SaaS application tenant technology partner deployment guides:
@@ -2421,13 +2421,13 @@ This deployment guide explains how to integrate the EIC and the collaboration pl
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-technology-partners/zscaler-and-sd-wan-technology-partner-deployment-guides","lastmod":"2026-11-22T06:06Z","nid":"1508631"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-technology-partners/zscaler-and-sd-wan-technology-partner-deployment-guides","lastmod":"2026-11-29T06:06Z","nid":"1508631"} -->
 ## Zscaler and SD-WAN Technology Partner Deployment Guides
 
 - Source: https://help.zscaler.com/zscaler-technology-partners/zscaler-and-sd-wan-technology-partner-deployment-guides
 - Product: Technology Partners
 - Path: Technology Partners > Zscaler and SD-WAN Technology Partner Deployment Guides
-- Last modified: 2026-11-22T06:06Z
+- Last modified: 2026-11-29T06:06Z
 - Summary: The list in this article contains the available Zscaler SD-WAN technology partner deployment guides.
 
 The following list shows Zscaler's available SD-WAN technology partner deployment guides:
@@ -2452,8 +2452,8 @@ The following list shows Zscaler's available SD-WAN technology partner deploymen
 ## Zscaler and SecLytics Deployment Guide
 
 - Source: https://help.zscaler.com/zscaler-technology-partners/zscaler-and-seclytics-deployment-guide
-- Product: Zscaler Technology Partners
-- Path: Zscaler Technology Partners > Q – S > Zscaler and SecLytics Deployment Guide
+- Product: Technology Partners
+- Path: Technology Partners > Q – S > Zscaler and SecLytics Deployment Guide
 - Last modified: 2026-04-01T15:04Z
 - Summary: The Zscaler and SecLytics Deployment Guide provides instructions on how to configure Zscaler Internet Access (ZIA) to work with the SecLytics Augur platform.
 
@@ -2492,8 +2492,8 @@ Zscaler is configured to send logs via Nanolog Streaming Service (NSS) and Cloud
 ## Zscaler and Securonix Deployment Guide
 
 - Source: https://help.zscaler.com/zscaler-technology-partners/zscaler-and-securonix-deployment-guide
-- Product: Zscaler Technology Partners
-- Path: Zscaler Technology Partners > Q – S > Zscaler and Securonix Deployment Guide
+- Product: Technology Partners
+- Path: Technology Partners > Q – S > Zscaler and Securonix Deployment Guide
 - Last modified: 2026-04-01T15:06Z
 - Summary: The Zscaler and Securonix Deployment Guide provides instructions on how to configure Zscaler features for the Securonix SNYPR application.
 
@@ -2510,8 +2510,8 @@ A connector is used to establish communication between the SNYPR application and
 ## Zscaler and Sekoia Deployment Guide
 
 - Source: https://help.zscaler.com/zscaler-technology-partners/zscaler-and-sekoia-deployment-guide
-- Product: Zscaler Technology Partners
-- Path: Zscaler Technology Partners > Q – S > Zscaler and Sekoia Deployment Guide
+- Product: Technology Partners
+- Path: Technology Partners > Q – S > Zscaler and Sekoia Deployment Guide
 - Last modified: 2026-09-04T13:55Z
 - Summary: The Zscaler and Sekioa Deployment Guide provides instructions on how to configure Internet & SaaS and Private Access to work with Sekoia Defend.
 
@@ -2526,13 +2526,13 @@ This document describes how to integrate Sekoia Defend with Internet & SaaS and 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-technology-partners/zscaler-and-sentinelone-deployment-guide","lastmod":"2026-11-22T06:06Z","nid":"1389191"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-technology-partners/zscaler-and-sentinelone-deployment-guide","lastmod":"2026-11-29T06:06Z","nid":"1389191"} -->
 ## Zscaler and SentinelOne Deployment Guide
 
 - Source: https://help.zscaler.com/zscaler-technology-partners/zscaler-and-sentinelone-deployment-guide
 - Product: Technology Partners
 - Path: Technology Partners > Q – S > Zscaler and SentinelOne Deployment Guide
-- Last modified: 2026-11-22T06:06Z
+- Last modified: 2026-11-29T06:06Z
 - Summary: The Zscaler and SentinelOne Deployment Guide provides instructions on how to configure Zscaler Internet Access (ZIA) and Zscaler Private Access (ZPA) to work with the SentinelOne Singularity XDR platform.
 
 The Zscaler and SentinelOne Deployment Guide provides instructions on how to configure integrations between the Zscaler Zero Trust Exchange (ZTE) and the SentinelOne Singularity Platform to deliver end-to-end visibility, threat detection, and automated response across endpoint, network, and cloud environments.
@@ -2797,8 +2797,8 @@ This deployment guide explains how to deploy Zscaler App Connectors on SUSE Ente
 ## Zscaler and Swimlane Deployment Guide
 
 - Source: https://help.zscaler.com/zscaler-technology-partners/zscaler-and-swimlane-deployment-guide
-- Product: Zscaler Technology Partners
-- Path: Zscaler Technology Partners > Q – S > Zscaler and Swimlane Deployment Guide
+- Product: Technology Partners
+- Path: Technology Partners > Q – S > Zscaler and Swimlane Deployment Guide
 - Last modified: 2026-04-01T15:21Z
 - Summary: The Zscaler and Swimlane Deployment Guide provides instructions on how to configure Zscaler Internet Access (ZIA) features for the Swimlane platform.
 
@@ -2899,13 +2899,13 @@ This document describes how a ThreatQ admin can export FQDNs and URLs from a Thr
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-technology-partners/zscaler-and-tines-deployment-guide","lastmod":"2026-11-22T06:06Z","nid":"1509986"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-technology-partners/zscaler-and-tines-deployment-guide","lastmod":"2026-11-29T06:06Z","nid":"1509986"} -->
 ## Zscaler and Tines Deployment Guide
 
 - Source: https://help.zscaler.com/zscaler-technology-partners/zscaler-and-tines-deployment-guide
 - Product: Technology Partners
 - Path: Technology Partners > T – Z > Zscaler and Tines Deployment Guide
-- Last modified: 2026-11-22T06:06Z
+- Last modified: 2026-11-29T06:06Z
 - Summary: The Zscaler and Tines Deployment Guide provides instructions on how to configure Zscaler Internet Access (ZIA) and Zscaler Private Access (ZPA) to work with the Tines SOAR solutions.
 
 The Zscaler and Tines Deployment Guide provides instructions on integrating Zscaler Internet Access (ZIA) and Zscaler Private Access (ZPA) with the Tines SOAR solutions.
@@ -3257,8 +3257,8 @@ The UVM solution ingests, normalizes, and unifies data across enterprise securit
 ## Zscaler UVM and Horizon3.ai Deployment Guide
 
 - Source: https://help.zscaler.com/zscaler-technology-partners/zscaler-uvm-and-horizon3-ai-deployment-guide
-- Product: Zscaler Technology Partners
-- Path: Zscaler Technology Partners > F – K > Zscaler UVM and Horizon3.ai Deployment Guide
+- Product: Technology Partners
+- Path: Technology Partners > F – K > Zscaler UVM and Horizon3.ai Deployment Guide
 - Last modified: 2026-06-30T21:06Z
 - Summary: The Zscaler UVM and Horizon3.ai Deployment Guide provides instructions on how to configure Unified Vulnerability Management (UVM) to work with Horizon3.ai NodeZero platform.
 
@@ -3304,8 +3304,8 @@ UVM offers the following preconfigured SecurityScorecard connectors:
 ## Zscaler and Tanium Deployment Guide
 
 - Source: https://help.zscaler.com/zscaler-technology-partners/zscaler-uvm-and-tanium-deployment-guide
-- Product: Zscaler Technology Partners
-- Path: Zscaler Technology Partners > T – Z > Zscaler and Tanium Deployment Guide
+- Product: Technology Partners
+- Path: Technology Partners > T – Z > Zscaler and Tanium Deployment Guide
 - Last modified: 2026-06-30T21:06Z
 - Summary: The Zscaler and Tanium Deployment Guide provides instructions on how to configure Zscaler Client Connector and Unified Vulnerability Management (UVM) to work with Tanium Deploy and Autonomous Endpoint Management (AEM).
 

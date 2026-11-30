@@ -1,8 +1,8 @@
 # Zscaler Help — ZIA — Internet & SaaS (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-11-23 11:12 UTC
-Articles in this file: 174
+Generated: 2026-11-30 12:14 UTC
+Articles in this file: 173
 
 ---
 
@@ -235,25 +235,25 @@ The **Users** widget displays a list of users. Use the drop-down menu to display
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-activities-report","lastmod":"2026-10-30T04:47Z","nid":"1402126"} -->
-## About the Activities Report
+<!-- ZS-ARTICLE {"url":"/zia/about-activities-report","lastmod":"2026-11-23T21:52Z","nid":"1402126"} -->
+## About the SaaS Activities Report
 
 - Source: https://help.zscaler.com/zia/about-activities-report
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Dashboard & Analytics > Reports > SaaS Security > About the Activities Report
-- Last modified: 2026-10-30T04:47Z
-- Summary: Information about the SaaS Security Activities Report, which shows the audit trail of all SaaS application activities.
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > SaaS Security > About the SaaS Activities Report
+- Last modified: 2026-11-23T21:52Z
+- Summary: Information about the SaaS Activities Report, which shows the audit trail of all SaaS application activities.
 
-The Activities page within the SaaS Security Report page shows the data for all the activities performed in various SaaS applications. This data helps in tracking specific activities and view the users who performed the activities for further analysis and action.
+The SaaS Activities page within the SaaS Security Report page shows the data for all the activities performed in various SaaS applications. This data helps in tracking specific activities and view the users who performed the activities for further analysis and action.
 
-The Activities page provides the following benefits and enables you to:
+The SaaS Activities page provides the following benefits and enables you to:
 
 - View an audit trail of all the activities end users and admins perform in SaaS applications. Activities include uploading, downloading, sharing documents, downloading a report, etc.
 - View granular activities for both the user and administrator, filtered by activity types, SaaS tenants, etc.
 
 ## About the Activities Page
 
-On the Activities page (Data Security > DSPM > Activities), you can do the following:
+On the SaaS Activities page (Data Security > DSPM > Activities), you can do the following:
 
 1. Filter SaaS Activities using the following filters and click **Apply** to update the page with your selections. You can click **Reset** at any time:
   - **Tenant**: Filter by the name of the SaaS application tenant.
@@ -292,7 +292,7 @@ On the Activities page (Data Security > DSPM > Activities), you can do the follo
 - Collaboration Change
 - Collaboration Revoked
 - Create
-- Delete
+- Delete The Delete activity is not recorded for ServiceNow, Box, GitHub, Confluence, Smartsheet, GitLab, and Bitbucket.
 - Deny Access
 - Detected
 - Disable
@@ -647,8 +647,8 @@ On the Details page (Administration > Alerts > Security & UEBA Alerts > Alerts >
 ## About Alert Rules
 
 - Source: https://help.zscaler.com/zia/about-alert-rules
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Security & UEBA Alerts > About Alert Rules
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Security & UEBA Alerts > About Alert Rules
 - Last modified: 2026-11-12T20:06Z
 - Summary: Information about the overview of the alert rules page in the Zscaler Admin Console.
 
@@ -2148,13 +2148,13 @@ On the Authentication Profiles page (Administration > Internet & SaaS Authentica
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-backup-and-restore","lastmod":"2026-11-22T06:06Z","nid":"1398956"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-backup-and-restore","lastmod":"2026-11-29T06:06Z","nid":"1398956"} -->
 ## About Backup and Restore
 
 - Source: https://help.zscaler.com/zia/about-backup-and-restore
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Authentication & Administration > Backup & Restore > About Backup and Restore
-- Last modified: 2026-11-22T06:06Z
+- Last modified: 2026-11-29T06:06Z
 - Summary: Information about backing up and restoring policies and configuration settings in the Zscaler Admin Console.
 
 [Watch a video about Backup & Restore.](https://fast.wistia.net/embed/iframe/t0q87g3oly)
@@ -4448,14 +4448,15 @@ The IP Addresses page provides the following benefits and enables you to:
 
 On the IP Addresses page (Infrastructure > Internet & SaaS > Dedicated IP > IP Addresses), you can do the following:
 
-1. Search for a data center.
-2. Download all available data center details to a CSV file.
+1. Download all available data center details to a CSV file.
+2. Search for a data center.
 3. [Modify the table and its columns](https://help.zscaler.com/unified/using-tables).
 4. View the list of all data centers and their IP addresses. For each data center, you can view:
   - **Data Center**: The location of the data center.
   - **IPv4**: The IPv4 address of the data center.
 5. View the individual data center details.
 6. [Go to the Dedicated IP Gateways page](https://help.zscaler.com/zia/about-dedicated-ip-gateways).
+7. [Go to the Dedicated Geolocalized IP page](https://help.zscaler.com/zia/about-dedicated-geolocalized-ip).
 
 [Image: The IP Addresses page that displays the list of assigned dedicated IP addresses]
 <!-- /ZS-ARTICLE -->
@@ -4511,17 +4512,18 @@ The Gateways page provides the following benefits and enables you to:
 
 On the Gateways page (Infrastructure > Internet & SaaS > Dedicated IP > Gateways), you can do the following:
 
-1. Search for a gateway.
-2. [Add a dedicated IP gateway](https://help.zscaler.com/zia/configuring-dedicated-ip-gateways).
+1. [Add a dedicated IP gateway](https://help.zscaler.com/zia/configuring-dedicated-ip-gateways).
+2. Search for a gateway.
 3. [Modify the table and its columns.](https://help.zscaler.com/unified/using-tables)
 4. View the list of all configured gateways. For each gateway, you can view:
   - **Name**: The name of the gateway.
   - **Primary DC**: The location of the primary data center for the gateway.
   - **Secondary DC**: The location of the secondary data center for the gateway. If you have selected **Auto**, the Zscaler service automatically selects a data center based on geographical proximity to the Public Service Edge servicing the traffic. The secondary data center location is used when the dedicated IP addresses at the primary data center are unreachable.
   - **Description**: Additional notes or information about the gateway.
-5. Edit or delete a configured gateway.
-6. View the default gateway data center details.
-7. [Go to the Dedicated IP Addresses page](https://help.zscaler.com/zia/about-dedicated-ip-addresses).
+5. Edit a configured gateway.
+6. Delete a configured gateway.
+7. View the default gateway data center details.
+8. Go to the [Dedicated IP Addresses](https://help.zscaler.com/zia/about-dedicated-ip-addresses) and [Dedicated Geolocalized IP](https://help.zscaler.com/zia/about-dedicated-geolocalized-ip) pages.
 
 [Image: The Gateways page displaying the list of configured gateways with assigned dedicated IPs and the Default gateway]
 <!-- /ZS-ARTICLE -->
@@ -4951,8 +4953,8 @@ On the DLP Dictionaries page (Data Security > Common Resources > Dictionaries & 
 ## About DLP & Endpoint Resources
 
 - Source: https://help.zscaler.com/zia/about-dlp-endpoint-resources
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Endpoint Data Loss Prevention > About DLP & Endpoint Resources
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Endpoint Data Loss Prevention > About DLP & Endpoint Resources
 - Last modified: 2026-11-03T11:06Z
 - Summary: Information on how Zscaler Endpoint & Data Loss Prevention (DLP) resources help your organization monitor different channels to prevent data loss on endpoints.
 
@@ -5953,8 +5955,8 @@ On the DLP Engines page (Data Security > Common Resources > Dictionaries & Engin
 ## About DLP Notification Templates
 
 - Source: https://help.zscaler.com/zia/about-dlp-notification-templates
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Data Loss Prevention > Notification Templates > About DLP Notification Templates
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > Notification Templates > About DLP Notification Templates
 - Last modified: 2026-11-05T08:24Z
 - Summary: Information on Data Loss Prevention (DLP) notification templates. These are sent to your organization’s auditors when a DLP policy triggers in the Zscaler service.
 
@@ -5990,8 +5992,8 @@ On the DLP Notification Templates page (Administration > End User Notification >
 ## About DLP Operational
 
 - Source: https://help.zscaler.com/zia/about-dlp-operational
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > About DLP Operational
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > About DLP Operational
 - Last modified: 2026-11-02T20:56Z
 - Summary: Information about the DLP Operational page of the Endpoint Data Scan page in the Zscaler Admin Console.
 
@@ -6444,13 +6446,13 @@ On the EDNS Client Subnet page (Internet Access > Resources > EDNS Client Subnet
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-email-labels","lastmod":"2026-11-22T06:06Z","nid":"1444161"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-email-labels","lastmod":"2026-11-29T06:06Z","nid":"1444161"} -->
 ## About Email Labels
 
 - Source: https://help.zscaler.com/zia/about-email-labels
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > Labels and Tags > About Email Labels
-- Last modified: 2026-11-22T06:06Z
+- Last modified: 2026-11-29T06:06Z
 - Summary: Information on how to create email labels for Gmail and Microsoft Exchange clients.
 
 Email labels provide the option of adding response actions to Gmail and Microsoft Exchange clients based on the email content. Applying email labels creates categories in the users' email accounts automatically. These labels serve as indications to the users about the type of email content and the level of sensitivity.
@@ -7124,13 +7126,13 @@ On the File Type Control page (Internet Access > Policy > File Type Control), yo
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-firewall-filtering","lastmod":"2026-10-28T15:57Z","nid":"1399861"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-firewall-filtering","lastmod":"2026-11-29T06:06Z","nid":"1399861"} -->
 ## About Firewall Filtering
 
 - Source: https://help.zscaler.com/zia/about-firewall-filtering
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Firewall > Firewall Control > Firewall Filtering > About Firewall Filtering
-- Last modified: 2026-10-28T15:57Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Firewall > Firewall Control > Firewall Filtering > About Firewall Filtering
+- Last modified: 2026-11-29T06:06Z
 - Summary: Information on Firewall Filtering policy that provides granular control over your organization's outbound TCP, UDP and ICMP traffic.
 
 Firewall Filtering allows you to configure policies that define which types of your network traffic are allowed from specific sources and to reach specific destinations. It allows you to safeguard your network traffic by creating granular policies and enforcing condition-based actions on the traffic. Firewall Filtering rules can also be extended to traffic managed by the web proxy in specific cases when the rules contain Layer 3 or Layer 4 or FQDN conditions or when non-web traffic appears in flows managed by the web proxy. Zscaler's Firewall offerings come in Standard and Advanced Firewall. To learn more about the capabilities supported in each offering, see [Understanding Firewall Capabilities](https://help.zscaler.com/zia/understanding-firewall-capabilities).
@@ -7842,13 +7844,13 @@ On the Identity Proxy Settings page (Administration > Internet & SaaS Authentica
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-index-tool","lastmod":"2026-11-22T06:06Z","nid":"1400641"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-index-tool","lastmod":"2026-11-29T06:06Z","nid":"1400641"} -->
 ## About the Index Tool
 
 - Source: https://help.zscaler.com/zia/about-index-tool
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Index Tool > About the Index Tool
-- Last modified: 2026-11-22T06:06Z
+- Last modified: 2026-11-29T06:06Z
 - Summary: Information on Index Tool Configurations and the Index Tool virtual machine (VM), which are used to create index templates that can be applied to custom Data Loss Prevention (DLP) dictionaries and engines for the Zscaler service.
 
 The Index Tool allows you to configure index templates that can be applied when creating custom Data Loss Prevention (DLP) dictionaries and engines for the Zscaler service.
@@ -8078,13 +8080,13 @@ On the Insights Logs pages(Data Explorer > Internet & SaaS > [choose the Insight
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-instance-discovery-report","lastmod":"2026-11-12T18:47Z","nid":"1506326"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-instance-discovery-report","lastmod":"2026-11-26T20:06Z","nid":"1506326"} -->
 ## About the Instance Discovery Report
 
 - Source: https://help.zscaler.com/zia/about-instance-discovery-report
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > About the Instance Discovery Report
-- Last modified: 2026-11-12T18:47Z
+- Last modified: 2026-11-26T20:06Z
 - Summary: Information about the Instance Discovery report, which enables organizations to monitor and review application instances accessed by users at the organization, project, and resource hierarchical levels.
 
 The Instance Discovery Report provides visibility into the instances accessed by the users at the various levels of hierarchy for the SaaS applications.
@@ -10119,8 +10121,8 @@ On the Private Access GW page (Infrastructure > Internet & SaaS > Private Access
 ## About Quarantine Tombstone Templates
 
 - Source: https://help.zscaler.com/zia/about-quarantine-tombstone-templates
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Data Loss Prevention > Notification Templates > About Quarantine Tombstone Templates
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > Notification Templates > About Quarantine Tombstone Templates
 - Last modified: 2026-11-05T08:22Z
 - Summary: About quarantine notification template options within the Zscaler Admin Console.
 
@@ -10227,8 +10229,8 @@ On the Redaction page (Data Security > DSPM > Rights Management > Redaction), yo
 ## About Resources
 
 - Source: https://help.zscaler.com/zia/about-resources
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > Resources > About Resources
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > Resources > About Resources
 - Last modified: 2026-11-04T07:58Z
 - Summary: Information about Resources in Endpoint DLP.
 
@@ -11292,13 +11294,13 @@ When you select this data type, the **Application Category** section automatical
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-saas-security-insights-logs","lastmod":"2026-10-29T02:39Z","nid":"1401431"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-saas-security-insights-logs","lastmod":"2026-11-24T02:04Z","nid":"1401431"} -->
 ## About SaaS Security Insights Logs
 
 - Source: https://help.zscaler.com/zia/about-saas-security-insights-logs
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Dashboard & Analytics > Insights > Logs > About SaaS Security Insights Logs
-- Last modified: 2026-10-29T02:39Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Insights > Logs > About SaaS Security Insights Logs
+- Last modified: 2026-11-24T02:04Z
 - Summary: Information on Zscaler's SaaS Security Insights Logs page and the different sections and filters on the page.
 
 The Zscaler service provides real-time log consolidation across the globe, so you can view every scan performed by the Zscaler SaaS Connector of data based on your SaaS application tenant.
@@ -11313,6 +11315,10 @@ The SaaS Security Insights Logs page provides the following benefits and enables
 - Quickly access the desired logs with the help of multiple filters and operators when troubleshooting.
 
 Interactive reports support UTF-8 characters enabling the display of special characters.
+
+Consider the following behavior in the SaaS Security Insights Logs when a delete action is performed within SaaS applications:
+
+- Delete Behavior Table
 
 ## About the SaaS Security Insights Logs Page
 
@@ -11478,6 +11484,7 @@ On the SaaS Security Insights Logs page(Data Explorer > Internet & SaaS > SaaS S
 - **Event**: Use this filter to view records associated with the type of event. The default option for this filter is **All**. The following events appear under this filter:
   - **Incidents**: Violations against either a DLP or Malware policy. This is caused when a file is scanned for the first time or when a change in the file violates the policy.
   - **Scans**: Inspections of a file.
+- **Is Deleted**: Use this filter to view records associated with deleted files. In the **File Name**column, deleted file names appear with a strikethrough.
 - **Non-Provisioned Owner**:Use this filter to view records associated with file owners (inside or outside your organization) that are not provisioned to the Internet & SaaS (ZIA) service. The default option for this filter is **None**. You can search for specific non-provisioned owners.
 - **External Recipients**: Use this filter to view records associated with specific recipients outside your organization. The default option for this filter is **None**. You can search for specific external recipients.
 - **File ID**: Use this filter to view records associated with a file ID. For example, if a file was scanned multiple times, an admin can use the file ID to view the scan trail.
@@ -11588,6 +11595,7 @@ On the SaaS Security Insights Logs page(Data Explorer > Internet & SaaS > SaaS S
   - Web Spam
   - Worm
 - **User Group**: Use this filter to view records associated with a specific user group. You can choose to include or exclude the selected groups. The default option for this filter is **None**. You can search for specific user groups.
+- **Is Deleted**:Use this filter to view records associated with deleted files. In the **File Name**column, deleted file names appear with a strikethrough.
 
 - **Accessibility Flag:**A multivalue flag that provides the accessibility information of the asset.
   - **Accessible by MS Copilot**: Indicates if the asset is accessible by Microsoft Copilot.
@@ -11679,6 +11687,7 @@ On the SaaS Security Insights Logs page(Data Explorer > Internet & SaaS > SaaS S
   - **Scans**: Inspections of a file.
 - **External Recipients**: Use this filter to view records associated with specific email recipients outside your organization. The default option for this filter is **None**. You can search for specific external recipients.
 - **Internal Recipients**: Use this filter to view records associated with specific email recipients within your organization. The default option for this filter is **None**. You can search for specific internal recipients.
+- **Is Deleted**:Use this filter to view records associated with deleted files. In the **File Name**column, deleted file names appear with a strikethrough.
 - **Label**: The Microsoft Purview Information Protection (MIP) label applied to the asset.
 - **Message ID**: Use this filter to view records associated with the email message identifier. Every email message has a unique ID. An Exchange or Gmail administrator can log in to their admin portals and search and pull a specific message with this ID if needed.
 - **Message Size**: Use this filter to view records associated with the size of the email message. The default option for this filter is **All Sizes**. The following size ranges appear under this filter:
@@ -11856,6 +11865,7 @@ On the SaaS Security Insights Logs page(Data Explorer > Internet & SaaS > SaaS S
   - **Scans**: Inspections of a file.
 - **External Collaborators**: Use this filter to view records associated with specific collaborators outside your organization. The default option for this filter is **None**. You can search for specific external collaborators.
 - **External Collaborator Group**: Use this filter to view records associated with specific collaborator groups outside your organization. You can search for specific external collaborators. You can filter by **Contains**, **Starts With**, **Ends With**, **Exact Match**, **Does Not Contain**, **Does Not End With**, **Not Null**, or **Is Null**.
+- **Is Deleted**:Use this filter to view records associated with deleted files. In the **File Name**column, deleted file names appear with a strikethrough.
 - **Non-Provisioned Owner**: Use this filter to view records associated with file owners (inside or outside your organization) that are not provisioned to the Internet & SaaS service. The default option for this filter is **None**. You can search for specific non-provisioned owners.
 - **File ID**: Use this filter to view records associated with a file ID. For example, if a file was scanned multiple times, an admin can use the file ID to view the scan trail.
 - **File MD5**: Use this filter to view records associated with the MD5 hash of a file.
@@ -12032,6 +12042,7 @@ On the SaaS Security Insights Logs page(Data Explorer > Internet & SaaS > SaaS S
 - **File Name**: Use this filter to view records associated with the file name. Enter all or part of the file name in the text field, and choose **Contains**, **Starts With**, **Ends With**, **Exact Match**, **Does Not Contain**, **Does Not End With**, **Not Null**, or **Is Null**.
 - **File Size**: Use this filter to view records associated with a file's size. You can type in a file size range.
 - **File Type**: The type of file that was either uploaded or downloaded.
+- **Is Deleted**:Use this filter to view records associated with deleted files. In the **File Name**column, deleted file names appear with a strikethrough.
 - **Message ID**: Use this filter to view records associated with the email message identifier. Every email message has a unique ID. An Exchange or Gmail administrator can log in to their admin portals and search and pull a specific message with this ID if needed.
 - **Non-Provisioned Owner**:Use this filter to view records associated with file owners (inside or outside your organization) that are not provisioned to the Internet & SaaS service. The default option for this filter is **None**. You can search for specific non-provisioned owners.
 - **Policy Type and Rule Name**: Use this filter to view records associated with the policy and rule that took action. The following policy types appear under this filter:
@@ -12193,6 +12204,7 @@ On the SaaS Security Insights Logs page(Data Explorer > Internet & SaaS > SaaS S
   - **Incidents**: Violations against either a DLP or Malware policy. This is caused when a file is scanned for the first time or when a change in the file violates the policy.
   - **Scans**: Inspections of a file.
 - **External Collaborators**: Use this filter to view records associated with specific collaborators outside your organization. The default option for this filter is **None**. You can search for specific external collaborators.
+- **Is Deleted**:Use this filter to view records associated with deleted files. In the **File Name**column, deleted file names appear with a strikethrough.
 - **Non-Provisioned Owner**: Use this filter to view records associated with file owners (inside or outside your organization) that are not provisioned to the Internet & SaaS service. The default option for this filter is **None**. You can search for specific non-provisioned owners.
 - **File MD5**: Use this filter to view records associated with the MD5 hash of a file.
 - **File Message ID**: Use this filter to view records associated with the file's message ID. Enter all or part of the file message ID in the text field, and choose **Contains**, **Starts With**, **Ends With**, **Exact Match**, **Does Not Contain**, **Does Not End With**, **Not Null**, or **Is Null**.
@@ -12358,6 +12370,7 @@ To enable Amazon S3, Google Cloud Platform, and Microsoft Azure for your organiz
 - **Event**: Use this filter to view records associated with the type of event. The default option for this filter is **All**. The following events appear under this filter:
   - **Incidents**: Violations against either a DLP or Malware policy. This is caused when a file is scanned for the first time or when a change in the file violates the policy.
   - **Scans**: Inspections of a file.
+- **Is Deleted**:Use this filter to view records associated with deleted files. In the **File Name**column, deleted file names appear with a strikethrough.
 - **Non-Provisioned Owner**: Use this filter to view records associated with file owners (inside or outside your organization) that are not provisioned to the Internet & SaaS service. The default option for this filter is **None**. You can search for specific non-provisioned owners.
 - **File ID**: Use this filter to view records associated with a file ID. For example, if a file was scanned multiple times, an admin can use the file ID to view the scan trail.
 - **File MD5**: Use this filter to view records associated with the MD5 hash of a file.
@@ -12519,6 +12532,7 @@ To enable Amazon S3, Google Cloud Platform, and Microsoft Azure for your organiz
   - **Incidents**: Violations against either a DLP or Malware policy. This is caused when a file is scanned for the first time or when a change in the file violates the policy.
   - **Scans**: Inspections of a file.
 - **External Collaborators**: Use this filter to view records associated with specific collaborators outside your organization. The default option for this filter is **None**. You can search for specific external collaborators.
+- **Is Deleted**:Use this filter to view records associated with deleted files. In the **File Name**column, deleted file names appear with a strikethrough.
 - **Non-Provisioned Owner**: Use this filter to view records associated with file owners (inside or outside your organization) that are not provisioned to the Internet & SaaS service. The default option for this filter is **None**. You can search for specific non-provisioned owners.
 - **File ID**: Use this filter to view records associated with a file ID. For example, if a file was scanned multiple times, an admin can use the file ID to view the scan trail.
 - **File MD5**: Use this filter to view records associated with the MD5 hash of a file.
@@ -12923,6 +12937,16 @@ When a non-provisioned file owner within your organization is later provisioned 
 - **Threat Name**:If the service detected a threat in the record, it displays the name of the threat. Click to read more information about the threat in the Zscaler Threat Library.
 - **Threat Super Category**:If the service detected a threat in the record, it displays the Virus and Spyware super category, if applicable.
 - **User**:The email address of the user who performed the record. If an internet gateway location is specified and authentication is not required, this field displays the name of the gateway location. You can sort and search through this column.
+
+| Application Name | Delete Transaction Behavior |
+| --- | --- |
+| Dropbox | Logs deleted files by file name. If a folder is deleted, only the folder-deletion event is logged; individual file deletions within the folder are not logged. |
+| Confluence | Logs only page archive events. Attachment deletions and space deletions are not logged. |
+| Smartsheet | Logs delete events only at the sheet level. Attachment deletions and comment deletions are not logged. |
+| GitHub | Logs deleted repository files. |
+| GitLab and Bitbucket | Logs deleted repository files. When a file is deleted, the original asset entry remains on the Assets with Incidents page. The delete event is logged as a separate transaction and is not linked to the original asset because the File ID and File Source Location differ from the original file. |
+| Box, SharePoint, ShareFile, and OneDrive | Logs deleted files by file name. |
+| ServiceNow | Logs deleted files, but uses the file message ID instead of the file name. |
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -13441,8 +13465,8 @@ On the SCIM Event Logs page (Administration > Internet & SaaS Authentication > S
 ## About Security & UEBA Alerts
 
 - Source: https://help.zscaler.com/zia/about-security-ueba-alerts
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Security & UEBA Alerts > About Security & UEBA Alerts
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Security & UEBA Alerts > About Security & UEBA Alerts
 - Last modified: 2026-11-12T20:06Z
 - Summary: Information on the Security & UEBA Alerts page in the Zscaler Admin Console.
 
@@ -14690,8 +14714,8 @@ On the Traffic Capture page (Internet Access > Traffic Capture > Policy), you ca
 ## About URL Categories
 
 - Source: https://help.zscaler.com/zia/about-url-categories
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > URL Filtering > About URL Categories
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > URL Filtering > About URL Categories
 - Last modified: 2026-11-13T20:06Z
 - Summary: Information on URL categories in the Zscaler service, including details about custom categories and examples of URL categorization.
 
@@ -15349,46 +15373,4 @@ On the VDI Devices page (Administration > Internet & SaaS Authentication > Inter
 7. [Go to the VDI Device Groups page](https://help.zscaler.com/zia/about-vdi-device-groups).
 
 [Image: The VDI Devices tab on the  Internet & SaaS Device Management page in the Zscaler Admin Console]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/about-virtual-service-edge-clusters-internet-saas","lastmod":"2026-11-12T01:29Z","nid":"1401231"} -->
-## About Virtual Service Edge Clusters for Internet & SaaS
-
-- Source: https://help.zscaler.com/zia/about-virtual-service-edge-clusters-internet-saas
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Traffic Forwarding > Service Edges > Virtual Service Edge > About Virtual Service Edge Clusters for Internet & SaaS
-- Last modified: 2026-11-12T01:29Z
-- Summary: Information on Virtual Service Edge clusters for Internet & SaaS (ZIA), which provide active-active redundancy and load balancing for the Zscaler service.
-
-For production environments, [Virtual Service Edge](https://help.zscaler.com/zia/about-virtual-service-edge) is deployed in a cluster. A cluster requires at least two Virtual Service Edges for active-active redundancy and load balancing. Each Virtual Service Edge cluster can contain a maximum of 16 Virtual Service Edge instances. Each Virtual Service Edge in a cluster requires a separate Virtual Service Edge subscription.
-
-As shown in the diagram below, each Virtual Service Edge has a load balancer (LB) bundled in. The load balancer is specifically designed to distribute user traffic evenly across the Virtual Service Edges.
-
-Zscaler does not recommend using external load balancers. However, if your organization must use an external load balancer, see [Using an External Load Balancer with Virtual Service Edges](https://help.zscaler.com/zia/using-external-load-balancer-virtual-service-edge-clusters).
-
-To ensure high availability, the Zscaler load balancers use the Common Address Redundancy Protocol (CARP) for active-passive fault tolerance. As shown in the diagram, all Virtual Service Edge instances in the cluster are active, and one load balancer instance is active at a time. The active load balancer receives ingress traffic through the cluster IP address and directs the traffic to the appropriate Virtual Service Edge. If the active load balancer fails, then the passive load balancer automatically takes over, ensuring no disruption in service. Virtual Service Edges also run in Direct Server Return (DSR) mode. DSR allows the requests to go through the load balancer to the Virtual Service Edge, but the response flows from the Virtual Service Edge to the user, skipping the load balancer on the return.
-
-[[Image: Virtual Service Edge Cluster for Internet & SaaS with Load Balancing]](https://help.zscaler.com/downloads/zia/documentation-knowledgebase/traffic-forwarding/zscaler-enforcement-nodes/virtual-service-edge/about-virtual-service-edge-clusters/ZIA-Virtual-Service-Edge-Traffic.png)
-
-For evaluation purposes with test traffic, you can configure a Virtual Service Edge in standalone mode, which does not support failover. Zscaler does not support standalone Virtual Service Edges for production environments with live user traffic.
-
-## About the Virtual Service Edge Clusters Page
-
-On the Virtual Service Edge Clusters page (Infrastructure > Internet & SaaS > Virtual Service Edges> Virtual Service EdgeClusters), you can:
-
-1. Search for a Virtual Service Edge cluster.
-2. [Add a Virtual Service Edge Cluster](https://help.zscaler.com/zia/adding-virtual-service-edge-clusters).
-3. [Modify the column options to view the Virtual Service Edge clusters accordingly](https://help.zscaler.com/unified/using-tables).
-4. View a list of all Virtual Service Edge clusters that were configured for your organization. For each Virtual Service Edge cluster, you can see the following information:
-  - **Name**: The name of the Virtual Service Edge cluster. You can sort this column.
-  - **Status**: Displays whether the Virtual Service Edge cluster is enabled or disabled. You can sort this column.
-  - **Virtual Service Edges**: The Virtual Service Edge instances that are included in the cluster. You can sort this column.
-  - **Cluster IP**: The cluster IP address. You can sort this column.
-  - **IPSec Local Termination**: The status of IPSec local termination for the Virtual Service Edge cluster. You can sort this column.
-5. [Edit or delete a Virtual Service Edge Cluster.](https://help.zscaler.com/zia/editing-deleting-duplicating-items)
-6. [View the Virtual Service Edges page](https://help.zscaler.com/zia/about-virtual-service-edges-internet-saas).
-
-[[Image: Different features on the Virtual Service Edge Clusters page.]](https://help.zscaler.com/downloads/zia/documentation-knowledgebase/traffic-forwarding/zscaler-enforcement-nodes/virtual-service-edge/about-virtual-service-edge-clusters/ZIA-Virtual-Service-Edge-Clusters-Page.png)
 <!-- /ZS-ARTICLE -->

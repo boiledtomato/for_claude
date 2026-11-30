@@ -1,7 +1,7 @@
 # Zscaler Help — API / SDK (part 3)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-11-23 11:12 UTC
+Generated: 2026-11-30 12:14 UTC
 Articles in this file: 116
 
 ---
@@ -224,13 +224,13 @@ A successful response returns code 200. To learn more, see [API Response Codes a
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/obtaining-external-iam-idp-details-using-api","lastmod":"2026-10-09T14:51Z","nid":"1546147"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/obtaining-external-iam-idp-details-using-api","lastmod":"2026-11-27T06:06Z","nid":"1546147"} -->
 ## Obtaining External IAM IdP Details Using API
 
 - Source: https://help.zscaler.com/legacy-apis/obtaining-external-iam-idp-details-using-api
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Obtaining External IAM IdP Details Using API
-- Last modified: 2026-10-09T14:51Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: Information on external IdP attributes configured in Authentication Service that are applicable to Zscaler Private Access (ZPA) cloud service API.
 
 This article provides information for obtaining Zscaler Private Access (ZPA) external IAM identity provider (IdP) details using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).
@@ -816,13 +816,13 @@ A successful response returns code 200. To learn more, see [API Response Codes a
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/obtaining-policy-group-set-details-using-api","lastmod":"2026-10-09T11:57Z","nid":"1542936"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/obtaining-policy-group-set-details-using-api","lastmod":"2026-11-27T06:06Z","nid":"1542936"} -->
 ## Obtaining Policy Group Set Details Using API
 
 - Source: https://help.zscaler.com/legacy-apis/obtaining-policy-group-set-details-using-api
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Obtaining Policy Group Set Details Using API
-- Last modified: 2026-10-09T11:57Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: Information on obtaining policy group set details using Zscaler Private Access (ZPA) cloud service API.
 
 This article provides information on obtaining ZPA policy group set details using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).
@@ -7366,13 +7366,13 @@ The API response is one ZIP file containing JSON representation of the exported 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/policy-group-management","lastmod":"2026-10-09T11:59Z","nid":"1546126"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/policy-group-management","lastmod":"2026-11-27T06:06Z","nid":"1546126"} -->
 ## Policy Group Management
 
 - Source: https://help.zscaler.com/legacy-apis/policy-group-management
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Reference Guide > Policy Group Management
-- Last modified: 2026-10-09T11:59Z
+- Last modified: 2026-11-27T06:06Z
 
 To access detailed ZPA API documentation, including references and use cases, refer to the [Zscaler Help Portal](/zpa/about-zpa-api).
 
@@ -8313,13 +8313,13 @@ To access detailed ZPA API documentation, including references and use cases, re
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/policy-group-rule-management","lastmod":"2026-10-09T12:00Z","nid":"1546127"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/policy-group-rule-management","lastmod":"2026-11-27T06:06Z","nid":"1546127"} -->
 ## Policy Group Rule Management
 
 - Source: https://help.zscaler.com/legacy-apis/policy-group-rule-management
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Reference Guide > Policy Group Rule Management
-- Last modified: 2026-10-09T12:00Z
+- Last modified: 2026-11-27T06:06Z
 
 To access detailed ZPA API documentation, including references and use cases, refer to the [Zscaler Help Portal](/zpa/about-zpa-api).
 
@@ -9123,13 +9123,13 @@ To access detailed ZPA API documentation, including references and use cases, re
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/policy-group-sets","lastmod":"2026-10-09T12:00Z","nid":"1546128"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/policy-group-sets","lastmod":"2026-11-27T06:06Z","nid":"1546128"} -->
 ## Policy Group Sets
 
 - Source: https://help.zscaler.com/legacy-apis/policy-group-sets
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Reference Guide > Policy Group Sets
-- Last modified: 2026-10-09T12:00Z
+- Last modified: 2026-11-27T06:06Z
 
 To access detailed ZPA API documentation, including references and use cases, refer to the [Zscaler Help Portal](/zpa/about-zpa-api).
 
@@ -15157,13 +15157,13 @@ Creates a new process-based application with specified configuration.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/process-based-macos-application-controller","lastmod":"2026-10-14T00:35Z","nid":"1546787"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/process-based-macos-application-controller","lastmod":"2026-11-27T06:06Z","nid":"1546787"} -->
 ## Process Based macOS Application Controller
 
 - Source: https://help.zscaler.com/legacy-apis/process-based-macos-application-controller
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > Zscaler Client Connector API > API Developer & Reference Guide > Reference Guide > Process Based macOS Application Controller
-- Last modified: 2026-10-14T00:35Z
+- Last modified: 2026-11-27T06:06Z
 
 Api Documentation
 
@@ -23831,13 +23831,13 @@ Deletes the Traffic Capture policy rule based on the specified rule ID
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/traffic-capture-settings","lastmod":"2026-10-22T22:49Z","nid":"1546949"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/traffic-capture-settings","lastmod":"2026-11-23T06:06Z","nid":"1546949"} -->
 ## Traffic Capture Settings
 
 - Source: https://help.zscaler.com/legacy-apis/traffic-capture-settings
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZIA API > API Developer & Reference Guide > Reference Guide > Traffic Capture Settings
-- Last modified: 2026-10-22T22:49Z
+- Last modified: 2026-11-23T06:06Z
 
 API Reference Guide for the ZIA Cloud Service and Sandbox Submission APIs
 
@@ -23927,13 +23927,13 @@ Updates the Traffic Capture settings for an organization
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/traffic-forwarding-0","lastmod":"2026-11-18T22:34Z","nid":"1402501"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/traffic-forwarding-0","lastmod":"2026-11-22T21:20Z","nid":"1402501"} -->
 ## Traffic Forwarding
 
 - Source: https://help.zscaler.com/legacy-apis/traffic-forwarding-0
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZIA API > API Developer & Reference Guide > Reference Guide > Traffic Forwarding
-- Last modified: 2026-11-18T22:34Z
+- Last modified: 2026-11-22T21:20Z
 
 API Reference Guide for the ZIA Cloud Service and Sandbox Submission APIs
 
@@ -26467,13 +26467,13 @@ To learn more, see:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/understanding-zpa-api","lastmod":"2026-10-09T15:10Z","nid":"1484766"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/understanding-zpa-api","lastmod":"2026-11-27T06:06Z","nid":"1484766"} -->
 ## Understanding the ZPA API
 
 - Source: https://help.zscaler.com/legacy-apis/understanding-zpa-api
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZPA API > Understanding the ZPA API
-- Last modified: 2026-10-09T15:10Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: Introductory information about the Zscaler Private Access (ZPA) API, which gives programmatic access to various ZPA features.
 
 The Zscaler Private Access (ZPA) API gives you programmatic access to manage the following ZPA features:

@@ -1,7 +1,7 @@
 # Zscaler Help — Data Security — DSPM (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-11-23 11:12 UTC
+Generated: 2026-11-30 12:14 UTC
 Articles in this file: 177
 
 ---
@@ -154,13 +154,13 @@ On the Alert Notifications page (Data Security > DSPM > Alert Notifications), yo
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/about-alerts","lastmod":"2026-10-07T08:50Z","nid":"1477776"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/about-alerts","lastmod":"2026-11-27T06:06Z","nid":"1477776"} -->
 ## About Alerts
 
 - Source: https://help.zscaler.com/dspm/about-alerts
 - Product: Data Security Posture Management
 - Path: Data Security Posture Management Help > Alerts > About Alerts
-- Last modified: 2026-10-07T08:50Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: Information about DSPM alerts.
 
 DSPM continuously scans your cloud resources against the [policies](https://help.zscaler.com/dspm/about-data-posture-policies) enabled in your cloud accounts to identify vulnerabilities and generate alerts. When a policy violation is detected, DSPM generates alerts and sends notifications to recipients to take action and prevent any potential breaches.
@@ -651,8 +651,8 @@ On the Integrations page (Data Security > DSPM > DSPM Integrations), you can vie
 ## About Evidence Settings
 
 - Source: https://help.zscaler.com/dspm/about-evidence-settings
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > On-Premises Data Centers and Scanners > Evidence > About Evidence Settings
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > On-Premises Data Centers and Scanners > Evidence > About Evidence Settings
 - Last modified: 2026-09-17T21:14Z
 - Summary: Information about evidence configuration for on-premises scanning in the Zscaler Admin Console.
 
@@ -2075,8 +2075,8 @@ To add an action rule:
 ## Adding an Alert Rule
 
 - Source: https://help.zscaler.com/dspm/adding-alert-rule
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Alerts > Alert Notification Rules > Adding an Alert Rule
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Alerts > Alert Notification Rules > Adding an Alert Rule
 - Last modified: 2026-10-07T09:17Z
 - Summary: How to add a DSPM alert rule in the Zscaler Admin Console.
 
@@ -2264,13 +2264,13 @@ To delete a custom role:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/adding-azure-target-subscriptions","lastmod":"2026-10-07T09:03Z","nid":"1542652"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/adding-azure-target-subscriptions","lastmod":"2026-11-27T06:06Z","nid":"1542652"} -->
 ## Adding Azure Target Subscriptions
 
 - Source: https://help.zscaler.com/dspm/adding-azure-target-subscriptions
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Cloud Accounts Onboarding > Microsoft Azure Cloud Accounts > Microsoft Azure Subscription > Adding Azure Target Subscriptions
-- Last modified: 2026-10-07T09:03Z
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Cloud Accounts Onboarding > Microsoft Azure Cloud Accounts > Microsoft Azure Subscription > Adding Azure Target Subscriptions
+- Last modified: 2026-11-27T06:06Z
 - Summary: Information on how to add Azure target subscriptions.
 
 The target subscriptions in DSPM refer to the Azure subscriptions that DSPM must monitor. You can add new target subscriptions to the existing onboarded Azure account. DSPM monitors and scans the data stores within the onboarded subscriptions to identify sensitive data, misconfigurations, and vulnerabilities.
@@ -2614,8 +2614,8 @@ After this process is complete, you can [configure the scan rules for the Databr
 ## Adding an Evidence Rule
 
 - Source: https://help.zscaler.com/dspm/adding-evidence-rule
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > On-Premises Data Centers and Scanners > Evidence > Adding an Evidence Rule
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > On-Premises Data Centers and Scanners > Evidence > Adding an Evidence Rule
 - Last modified: 2026-09-17T21:14Z
 - Summary: Information on how to add an evidence rule to define the samples of sensitive data storage discovered during on-premises scans.
 
@@ -2690,13 +2690,13 @@ On the **Apply Changes** tab:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/adding-gcp-target-projects","lastmod":"2026-10-07T09:05Z","nid":"1543193"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/adding-gcp-target-projects","lastmod":"2026-11-27T06:06Z","nid":"1543193"} -->
 ## Adding GCP Target Projects
 
 - Source: https://help.zscaler.com/dspm/adding-gcp-target-projects
 - Product: Data Security Posture Management
 - Path: Data Security Posture Management Help > Cloud Accounts Onboarding > GCP Cloud Accounts > GCP Project > Adding GCP Target Projects
-- Last modified: 2026-10-07T09:05Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: Information on how to add GCP target projects.
 
 The target projects in DSPM refer to the GCP projects that DSPM must monitor. You can add new target projects to the existing onboarded GCP account. DSPM monitors and scans the data stores within the onboarded projects to identify sensitive data, misconfigurations, and vulnerabilities.
@@ -2864,8 +2864,8 @@ The LDAP server is displayed on the **LDAP Servers** tab on the [Service Registr
 ## Adding Microsoft Entra Tenant or Management Group
 
 - Source: https://help.zscaler.com/dspm/adding-microsoft-entra-tenant-or-management-group
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Cloud Accounts Onboarding > Microsoft Azure Cloud Accounts > Microsoft Entra Tenant > Adding Microsoft Entra Tenant or Management Group
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Cloud Accounts Onboarding > Microsoft Azure Cloud Accounts > Microsoft Entra Tenant > Adding Microsoft Entra Tenant or Management Group
 - Last modified: 2026-10-07T08:58Z
 - Summary: Information about adding Microsoft Entra tenant or management group details in the Zscaler Admin Console.
 
@@ -3201,8 +3201,8 @@ To configure the scan settings, see [Configuring Scan Rule for](https://help.zsc
 ## Adding a Snowflake Database Account
 
 - Source: https://help.zscaler.com/dspm/adding-snowflake-database-account
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Service Registration > Snowflake > Adding a Snowflake Database Account
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Service Registration > Snowflake > Adding a Snowflake Database Account
 - Last modified: 2026-09-17T01:55Z
 - Summary: Information on how to add a Snowflake account in the Zscaler Admin Console.
 
@@ -3657,8 +3657,8 @@ See image.
 ## Alert Status
 
 - Source: https://help.zscaler.com/dspm/alert-status
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Alerts > Alert Details > Alert Status
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Alerts > Alert Details > Alert Status
 - Last modified: 2026-04-15T00:38Z
 - Summary: Information about DSPM alert statuses in the Zscaler Admin Console.
 
@@ -4051,13 +4051,13 @@ In this article, changing business unit for an AWS account is shown as an exampl
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/changing-client-secret-azure-application","lastmod":"2026-10-07T09:03Z","nid":"1542654"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/changing-client-secret-azure-application","lastmod":"2026-11-27T06:06Z","nid":"1542654"} -->
 ## Changing Client Secret for Azure Application
 
 - Source: https://help.zscaler.com/dspm/changing-client-secret-azure-application
 - Product: Data Security Posture Management
 - Path: Data Security Posture Management Help > Cloud Accounts Onboarding > Microsoft Azure Cloud Accounts > Microsoft Azure Subscription > Changing Client Secret for Azure Application
-- Last modified: 2026-10-07T09:03Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: Information on how to change the client secret ID for an Azure application.
 
 You can update the client secret for the application you created while [onboarding an Azure subscription](https://help.zscaler.com/dspm/onboarding-azure-subscription). The client secret ID in Microsoft Azure is a confidential string that is used as a password for the application. It comes with an expiration date and must be renewed for the application to retain DSPM's access.
@@ -4189,8 +4189,8 @@ Update and run the template in the gcloud using the CLI app:
 ## Changing an Azure Orchestrator Subscription
 
 - Source: https://help.zscaler.com/dspm/changing-orchestrator-subscription
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Cloud Accounts Onboarding > Microsoft Azure Cloud Accounts > Microsoft Entra Tenant > Changing an Azure Orchestrator Subscription
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Cloud Accounts Onboarding > Microsoft Azure Cloud Accounts > Microsoft Entra Tenant > Changing an Azure Orchestrator Subscription
 - Last modified: 2026-10-07T09:00Z
 - Summary: Information on how to change an orchestrator subscription to a different one for Azure in the Zscaler Admin Console.
 
@@ -5330,8 +5330,8 @@ Add the following inbound and outbound security rules for the worker plane netwo
 ## Configuring the GCP Network
 
 - Source: https://help.zscaler.com/dspm/configuring-gcp-network
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Cloud Accounts Onboarding > Custom Network Configuration > Configuring the GCP Network
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Cloud Accounts Onboarding > Custom Network Configuration > Configuring the GCP Network
 - Last modified: 2026-05-07T21:06Z
 - Summary: How to configure the GCP network and allow DSPM to scan data in the GCP resources.
 
@@ -5821,8 +5821,8 @@ Enable the scan rule on the [Scan Settings](https://help.zscaler.com/dspm/about-
 ## Configuring Scan Rule for AWS-Managed Databases
 
 - Source: https://help.zscaler.com/dspm/configuring-scan-rule-aws-managed-databases
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Scan Rules > Scan Rules for AWS > Configuring Scan Rule for AWS-Managed Databases
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Scan Rules > Scan Rules for AWS > Configuring Scan Rule for AWS-Managed Databases
 - Last modified: 2026-09-30T21:49Z
 - Summary: How to configure the scan rule for AWS databases in the Zscaler Admin Console.
 
@@ -6326,8 +6326,8 @@ If a full scan is already initiated or completed, the bucket or folder is exclud
 ## Configuring Scan Rule for Azure Databricks
 
 - Source: https://help.zscaler.com/dspm/configuring-scan-rule-azure-databricks-workspace
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Scan Rules > Scan Rules for Azure > Configuring Scan Rule for Azure Databricks
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Scan Rules > Scan Rules for Azure > Configuring Scan Rule for Azure Databricks
 - Last modified: 2026-09-30T21:56Z
 - Summary: How to configure the scan rule for Azure Databricks workspaces in the Zscaler Admin Console.
 
@@ -7211,8 +7211,8 @@ If a full scan is already initiated or completed, the databases are excluded in 
 ## Configuring Scan Rule for GCP Virtual Machines
 
 - Source: https://help.zscaler.com/dspm/configuring-scan-rule-gcp-virtual-machines
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Scan Rules > Scan Rules for GCP > Configuring Scan Rule for GCP Virtual Machines
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Scan Rules > Scan Rules for GCP > Configuring Scan Rule for GCP Virtual Machines
 - Last modified: 2026-09-30T21:49Z
 - Summary: How to configure the scan rules for GCP virtual machines in the Zscaler Admin Console.
 
@@ -8319,13 +8319,13 @@ The Has Data predicate can be used to check if the resource contains sensitive d
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/creating-new-investigation","lastmod":"2026-10-20T09:24Z","nid":"1477771"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/creating-new-investigation","lastmod":"2026-11-27T06:06Z","nid":"1477771"} -->
 ## Creating a New Investigation
 
 - Source: https://help.zscaler.com/dspm/creating-new-investigation
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Investigation > Creating a New Investigation
-- Last modified: 2026-10-20T09:24Z
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Investigation > Creating a New Investigation
+- Last modified: 2026-11-27T06:06Z
 - Summary: How to create a new investigation in the Zscaler Admin Console.
 
 You can choose to investigate a resource when required. For example, you might want to investigate publicly accessible virtual machines that have admin permissions or EC2 instances that contain sensitive data. To learn more, see [About Investigation](https://help.zscaler.com/dspm/about-investigation).
@@ -9624,8 +9624,8 @@ The Databricks workspace or account is deleted from the Zscaler Admin Console.
 ## Editing or Deleting DSPM Integrations
 
 - Source: https://help.zscaler.com/dspm/editing-or-deleting-dspm-integrations
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > DSPM Integrations > Editing or Deleting DSPM Integrations
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > DSPM Integrations > Editing or Deleting DSPM Integrations
 - Last modified: 2026-09-17T02:11Z
 - Summary: How to edit or delete DSPM integrations in the Zscaler Admin Console.
 
@@ -9724,8 +9724,8 @@ To delete an investigation:
 ## Editing or Deleting LDAP Servers
 
 - Source: https://help.zscaler.com/dspm/editing-or-deleting-ldap-servers
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Service Registration > LDAP Servers > Editing or Deleting LDAP Servers
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Service Registration > LDAP Servers > Editing or Deleting LDAP Servers
 - Last modified: 2026-09-28T00:40Z
 - Summary: Information on how to edit or delete LDAP Servers in the Zscaler Admin Console.
 
@@ -9789,8 +9789,8 @@ The LDAP server is deleted from the Zscaler Admin Console.
 ## Editing or Deleting an On-Premises File Server
 
 - Source: https://help.zscaler.com/dspm/editing-or-deleting-premises-file-servers
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Service Registration > On-Premises File Servers > Editing or Deleting an On-Premises File Server
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Service Registration > On-Premises File Servers > Editing or Deleting an On-Premises File Server
 - Last modified: 2026-09-28T00:40Z
 - Summary: Information on how to edit or delete an On-Premises File Servers in the Zscaler Admin Console.
 
@@ -10755,8 +10755,8 @@ The custom role is required to collect data from AI services. Assign this role t
 ## Initializing the On-Premises Scanner VM
 
 - Source: https://help.zscaler.com/dspm/initializing-premises-scanner-vm
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > On-Premises Data Centers and Scanners > On-Premises Scanners > Initializing the On-Premises Scanner VM
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > On-Premises Data Centers and Scanners > On-Premises Scanners > Initializing the On-Premises Scanner VM
 - Last modified: 2026-09-17T01:55Z
 - Summary: Information about how to initialize the on-premises scanner virtual machine.
 
@@ -10810,8 +10810,8 @@ After the initialization completes, the scanner VM registers with the DSPM tenan
 ## Integrating with Amazon S3
 
 - Source: https://help.zscaler.com/dspm/integrating-amazon-s3
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > DSPM Integrations > Cloud Storage Services > Integrating with Amazon S3
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > DSPM Integrations > Cloud Storage Services > Integrating with Amazon S3
 - Last modified: 2026-09-17T02:11Z
 - Summary: How to integrate DSPM with Amazon S3 to send alert details to the cloud storage service.
 
@@ -11465,8 +11465,8 @@ To enable or disable the alert rule:
 ## Managing Alerts
 
 - Source: https://help.zscaler.com/dspm/managing-alerts
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Alerts > Managing Alerts
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Alerts > Managing Alerts
 - Last modified: 2026-10-07T09:16Z
 - Summary: Information on how to manage DSPM alerts in the Zscaler Admin Console.
 
@@ -11575,8 +11575,8 @@ Click the **Alert ID** of the resolved alert to view that individual alert's pag
 ## Managing Application Details and Client Secret
 
 - Source: https://help.zscaler.com/dspm/managing-application-details-and-client-secret
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Cloud Accounts Onboarding > Microsoft Azure Cloud Accounts > Microsoft Entra Tenant > Managing Application Details and Client Secret
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Cloud Accounts Onboarding > Microsoft Azure Cloud Accounts > Microsoft Entra Tenant > Managing Application Details and Client Secret
 - Last modified: 2026-10-07T09:00Z
 - Summary: How to update application details and client secret for Microsoft Azure.
 
@@ -12103,8 +12103,8 @@ DSPM creates a bucket in the orchestrator project to upload the evidence data.
 ## Managing Evidence Rules
 
 - Source: https://help.zscaler.com/dspm/managing-evidence-rules
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > On-Premises Data Centers and Scanners > Evidence > Managing Evidence Rules
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > On-Premises Data Centers and Scanners > Evidence > Managing Evidence Rules
 - Last modified: 2026-09-17T21:14Z
 - Summary: Information on how to edit, delete, enable, disable, or validate evidence rules.
 
@@ -12512,8 +12512,8 @@ Review the list of management groups that you selected for autodetection.
 ## Managing Orchestrator Network
 
 - Source: https://help.zscaler.com/dspm/managing-orchestrator-network
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Cloud Accounts Onboarding > Custom Network Configuration > Managing Orchestrator Network
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Cloud Accounts Onboarding > Custom Network Configuration > Managing Orchestrator Network
 - Last modified: 2026-10-07T09:06Z
 - Summary: Information on how to update the orchestrator and network details in the Zscaler Admin Console.
 
@@ -12885,8 +12885,8 @@ Select the checkbox for the regions where you want to deploy the resources. This
 ## Managing SaaS Tenants
 
 - Source: https://help.zscaler.com/dspm/managing-saas-tenants
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > SaaS Applications > Managing SaaS Tenants
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > SaaS Applications > Managing SaaS Tenants
 - Last modified: 2026-09-24T20:43Z
 - Summary: Information on how to manage SaaS tenants in the Zscaler Admin Console.
 
@@ -13031,8 +13031,8 @@ DSPM supports the vulnerability scanning of Azure accounts located in the follow
 ## Onboarding an AWS Organization
 
 - Source: https://help.zscaler.com/dspm/onboarding-aws-organization
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Cloud Accounts Onboarding > AWS Cloud Accounts > AWS Organization > Onboarding an AWS Organization
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Cloud Accounts Onboarding > AWS Cloud Accounts > AWS Organization > Onboarding an AWS Organization
 - Last modified: 2026-10-20T09:26Z
 - Summary: Information on how to onboard an AWS organization in the Zscaler Admin Console.
 
@@ -13157,13 +13157,13 @@ To create the AWSCloudFormationStackSetExecutionRole role:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/onboarding-azure-subscription","lastmod":"2026-10-07T08:51Z","nid":"1541173"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/onboarding-azure-subscription","lastmod":"2026-11-27T06:06Z","nid":"1541173"} -->
 ## Onboarding an Azure Subscription
 
 - Source: https://help.zscaler.com/dspm/onboarding-azure-subscription
 - Product: Data Security Posture Management
 - Path: Data Security Posture Management Help > Cloud Accounts Onboarding > Microsoft Azure Cloud Accounts > Microsoft Azure Subscription > Onboarding an Azure Subscription
-- Last modified: 2026-10-07T08:51Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: Information on how to onboard a single Azure subscription.
 
 You can onboard a single Azure subscription for DSPM to monitor and scan the data stores to identify sensitive data, misconfigurations, and vulnerabilities.
@@ -13561,13 +13561,13 @@ If the templates are successfully deployed, you are directed to the [Overview](h
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/onboarding-gcp-organization","lastmod":"2026-10-07T09:03Z","nid":"1498091"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/onboarding-gcp-organization","lastmod":"2026-11-27T06:06Z","nid":"1498091"} -->
 ## Onboarding a GCP Organization
 
 - Source: https://help.zscaler.com/dspm/onboarding-gcp-organization
 - Product: Data Security Posture Management
 - Path: Data Security Posture Management Help > Cloud Accounts Onboarding > GCP Cloud Accounts > GCP Organization > Onboarding a GCP Organization
-- Last modified: 2026-10-07T09:03Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: Information about how to onboard a GCP organization in the Zscaler Admin Console.
 
 You can onboard a Google Cloud Platform (GCP) account and its associated projects to DSPM. DSPM monitors and scans the Cloud Storage buckets in the onboarded projects to identify sensitive data, misconfigurations, vulnerabilities, and more.
@@ -14000,13 +14000,13 @@ Run the following commands to initialize the template. This is required to manag
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/onboarding-gcp-project","lastmod":"2026-10-07T09:04Z","nid":"1543017"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/onboarding-gcp-project","lastmod":"2026-11-27T06:06Z","nid":"1543017"} -->
 ## Onboarding a GCP Project
 
 - Source: https://help.zscaler.com/dspm/onboarding-gcp-project
 - Product: Data Security Posture Management
 - Path: Data Security Posture Management Help > Cloud Accounts Onboarding > GCP Cloud Accounts > GCP Project > Onboarding a GCP Project
-- Last modified: 2026-10-07T09:04Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: Information on how to onboard a GCP project.
 
 You can onboard a single Google Cloud Platform (GCP) project for DSPM to monitor and scan the data stores to identify sensitive data, misconfigurations, and vulnerabilities.
@@ -14271,8 +14271,8 @@ After the onboarding template is successfully deployed, copy the generated JSON 
 ## Onboarding a Microsoft 365 Tenant
 
 - Source: https://help.zscaler.com/dspm/onboarding-microsoft-365-tenant
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > SaaS Applications > Onboarding a Microsoft 365 Tenant
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > SaaS Applications > Onboarding a Microsoft 365 Tenant
 - Last modified: 2026-09-24T20:42Z
 - Summary: Information on how to onboard a Microsoft 365 tenant in the Zscaler Admin Console.
 
@@ -14867,8 +14867,8 @@ Users with a View-Only Administrator role cannot perform any create, update, and
 ## Registering Cosmos DB Accounts
 
 - Source: https://help.zscaler.com/dspm/registering-cosmos-db-accounts
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Service Registration > Azure Cosmos DB > Registering Cosmos DB Accounts
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Service Registration > Azure Cosmos DB > Registering Cosmos DB Accounts
 - Last modified: 2026-09-17T01:55Z
 - Summary: Information on how to add an Azure Cosmos DB account in the Zscaler Admin Console.
 
@@ -15099,8 +15099,8 @@ The scan is initiated, and the results are displayed on the [Resource Inventory]
 ## Selecting the AWS Orchestrator and Monitoring Scope
 
 - Source: https://help.zscaler.com/dspm/selecting-aws-orchestrator-and-monitoring-scope
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Cloud Accounts Onboarding > AWS Cloud Accounts > AWS Organization > Selecting the AWS Orchestrator and Monitoring Scope
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Cloud Accounts Onboarding > AWS Cloud Accounts > AWS Organization > Selecting the AWS Orchestrator and Monitoring Scope
 - Last modified: 2026-10-07T08:54Z
 - Summary: Information about how to select the network configuration, AWS orchestrator account, and AWS target accounts that must be monitored.
 
@@ -16077,8 +16077,8 @@ The following CIS and compliance frameworks are supported:
 ## Supported Systems for Vulnerability Scanning
 
 - Source: https://help.zscaler.com/dspm/supported-systems-vulnerability-scanning
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Scan Rules > Vulnerability Scanning > Supported Systems for Vulnerability Scanning
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Scan Rules > Vulnerability Scanning > Supported Systems for Vulnerability Scanning
 - Last modified: 2026-06-26T00:09Z
 - Summary: Information on the supported operating systems, file systems, and applications for vulnerability scanning.
 
@@ -16218,8 +16218,8 @@ To learn more, refer to the [AWS CloudTrail documentation](https://docs.aws.amaz
 ## Understanding Data Classification
 
 - Source: https://help.zscaler.com/dspm/understanding-data-classification
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Resource Inventory > Understanding Data Classification
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Resource Inventory > Understanding Data Classification
 - Last modified: 2026-04-15T21:06Z
 - Summary: Information about how sensitive data is defined and classified in the Zscaler Admin Console.
 
@@ -16319,8 +16319,8 @@ DSPM supports malware scanning for the following resource types:
 ## Understanding Orchestrator
 
 - Source: https://help.zscaler.com/dspm/understanding-orchestrator
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Cloud Accounts Onboarding > Understanding Orchestrator
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Cloud Accounts Onboarding > Understanding Orchestrator
 - Last modified: 2026-10-07T08:49Z
 - Summary: Information about an orchestrator in the Zscaler Admin Console.
 
@@ -16380,8 +16380,8 @@ The supported orchestrator instance types and configurations are as follows:
 ## Understanding Predefined DLP Engines and Dictionaries
 
 - Source: https://help.zscaler.com/dspm/understanding-predefined-dlp-engines-and-dictionaries
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Resource Inventory > Understanding Predefined DLP Engines and Dictionaries
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Resource Inventory > Understanding Predefined DLP Engines and Dictionaries
 - Last modified: 2026-09-13T07:06Z
 - Summary: Understanding predefined DLP engines and dictionaries.
 
@@ -16485,8 +16485,8 @@ The following statuses are supported:
 ## Understanding Scanner Instances
 
 - Source: https://help.zscaler.com/dspm/understanding-scanner-instances
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Cloud Accounts Onboarding > Understanding Scanner Instances
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Cloud Accounts Onboarding > Understanding Scanner Instances
 - Last modified: 2026-07-02T07:06Z
 - Summary: Information about the DSPM scanner instance that is used to scan data and display the scan results in the Zscaler Admin Console.
 
@@ -16552,8 +16552,8 @@ The following are cloud types with their default scanner instances:
 ## Understanding the Security Posture State
 
 - Source: https://help.zscaler.com/dspm/understanding-security-posture-state
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Resource Inventory > Understanding the Security Posture State
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Resource Inventory > Understanding the Security Posture State
 - Last modified: 2026-04-27T21:06Z
 - Summary: Information about the security posture labels assigned to the resources in the Zscaler Admin Console.
 
@@ -16637,8 +16637,8 @@ DSPM identifies the following posture states:
 ## Understanding Security Risk
 
 - Source: https://help.zscaler.com/dspm/understanding-security-risk
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Resource Inventory > Understanding Security Risk
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Resource Inventory > Understanding Security Risk
 - Last modified: 2026-07-28T05:22Z
 - Summary: Information on how DSPM calculates the security risk level for each of the scanned resources.
 
@@ -17229,13 +17229,13 @@ On the Grouped by Policy tab (Data Security > DSPM > Alerts > Grouped by Policy)
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/viewing-alerts-grouped-resource","lastmod":"2026-10-07T09:15Z","nid":"1478176"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/viewing-alerts-grouped-resource","lastmod":"2026-11-27T06:06Z","nid":"1478176"} -->
 ## Viewing Alerts Grouped by Resource
 
 - Source: https://help.zscaler.com/dspm/viewing-alerts-grouped-resource
 - Product: Data Security Posture Management
 - Path: Data Security Posture Management Help > Alerts > Alert Details > Viewing Alerts Grouped by Resource
-- Last modified: 2026-10-07T09:15Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: Information about DSPM alerts grouped by resource.
 
 DSPM scans the cloud resources against the [policies](https://help.zscaler.com/dspm/about-data-posture-policies) enabled in your cloud infrastructure to identify vulnerabilities and generate alerts.

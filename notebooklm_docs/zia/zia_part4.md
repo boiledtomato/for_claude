@@ -1,8 +1,96 @@
 # Zscaler Help — ZIA — Internet & SaaS (part 4)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-11-23 11:12 UTC
+Generated: 2026-11-30 12:14 UTC
 Articles in this file: 116
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/configuring-euns-cloud-app-control","lastmod":"2026-09-15T12:36Z","nid":"1486501"} -->
+## Configuring EUNs for Cloud App Control
+
+- Source: https://help.zscaler.com/zia/configuring-euns-cloud-app-control
+- Product: Internet & SaaS
+- Path: Internet & SaaS Help > Authentication & Administration > End User Notifications (EUNs) > Zscaler Client Connector EUNs > Configuring EUNs for Cloud App Control
+- Last modified: 2026-09-15T12:36Z
+- Summary: How to customize notification messages for Zscaler Client Connector-based EUNs triggered by Cloud App Control policy in the Zscaler Admin Console.
+
+You can customize the Zscaler Client Connector-based notifications displayed to end users when a [Cloud App Control policy](https://help.zscaler.com/zia/about-cloud-app-control) is triggered by their activity. For example, if your policy blocks users from interacting with or uploading files to AI and ML applications, you can display a notification to users explaining the policy violation when the block occurs. The end user notifications (EUN) are supported only for Block rules under specific conditions where application access is allowed, but certain interactions with the application are blocked (for example, viewing a social networking site is allowed, but posting content is blocked).
+
+These EUNs are triggered by Zscaler service based on your policy configuration and are delivered by Zscaler Client Connector installed on users' endpoints. The Zscaler service provides a default notification for the Cloud App Control policy. You can also create custom messages and associate distinct notifications with individual Cloud App Control rules based on context. To learn more, see [About Zscaler Client Connector-Based End User Notifications](https://help.zscaler.com/zia/about-zscaler-client-connector-based-end-user-notifications).
+
+To create a custom notification message:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **End User Notification** > **End User Notifications**.
+2. Select the **Client Connector** tab.
+3. Click **Add Custom Message**. The **Add Custom Message** drawer appears.
+4. In the **Add Custom Message** drawer: See image.
+  1. Under **General**:
+    - **Name**: Enter a unique name for the custom message.
+    - **Channel**: Select **Cloud Application**.
+  2. Under **Message**, select the language in which you want to customize the notification message from the drop-down menu. A preconfigured message appears for the **Block** policy action in the selected language. In the **Block** field, you can customize the notification message that appears when an end user's activity triggers a Cloud App Control rule and the service blocks the activity. The EUN is supported only for Block rules of the Cloud App Control policy under specific conditions. To learn more, see [Adding Rules to the Cloud App Control Policy](https://help.zscaler.com/zia/adding-rules-cloud-app-control-policy). You can embed links in the message content by using the following format: `__url[Link text | example.com]` (note the double underscore at the beginning). For example, `__url[Learn more | https://acme.com/policy]`. You can also introduce line breaks in the message content by using the `//n` character. When the preconfigured message is modified, a **Reset All** option that allows you to restore the original message appears.
+  3. Under **Additional Information**, select the matched rule details that you want to display in the notification:
+    - **Destination**: Include the destination IP address or domain name that triggered the rule.
+    - **Rule Name**: Include the name of the triggered rule.
+    - **App Activity**: Include the user activity performed in the cloud application that triggered the rule.
+    - **URL**: Include the URL that triggered the rule.
+    - **App Category**: Include the cloud application's category that triggered the rule.
+  4. Under **Preview**, you can view your configured notification message. You can view the full notification by clicking **Show more**. The notification preview also includes the customization made under [Settings](https://help.zscaler.com/zia/configuring-settings-zscaler-client-connector-based-euns), which are general settings applicable to all Zscaler Client Connector-based EUNs.
+5. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
+
+You can edit custom notification messages, but the **Channel** field cannot be modified.
+
+After customizing the notification message, you must enable the EUN for a [Cloud App Control rule](https://help.zscaler.com/zia/adding-rules-cloud-app-control-policy) and associate the appropriate notification message. To learn more, see the [Step-by-Step Configuration Guide for Zscaler Client Connector-Based EUNs](https://help.zscaler.com/zia/step-step-configuration-guide-zscaler-client-connector-based-euns).
+
+[Image: Custom Zscaler Client Connector-based EUN for Cloud Application]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/configuring-euns-dns-control","lastmod":"2026-09-15T12:38Z","nid":"1532833"} -->
+## Configuring EUNs for DNS Control
+
+- Source: https://help.zscaler.com/zia/configuring-euns-dns-control
+- Product: Internet & SaaS
+- Path: Internet & SaaS Help > Authentication & Administration > End User Notifications (EUNs) > Zscaler Client Connector EUNs > Configuring EUNs for DNS Control
+- Last modified: 2026-09-15T12:38Z
+- Summary: How to customize notification messages for Zscaler Client Connector-based EUNs triggered by the DNS Control policy in the Zscaler Admin Console.
+
+When network traffic from your users' devices is blocked by the [DNS Control policy](https://help.zscaler.com/zia/configuring-dns-control-policy) or a DNS redirect is performed, the Zscaler service can notify users of the policy action through Zscaler Client Connector installed on users' endpoints. The Zscaler service provides a default notification message that can be readily associated with policy rules. Additionally, you can create custom messages and associate distinct notification messages with individual DNS Control rules, depending on your requirements. To learn more, see [About Zscaler Client Connector-Based End User Notifications](https://help.zscaler.com/zia/about-zscaler-client-connector-based-end-user-notifications).
+
+- This feature configuration requires Advanced DNS which is provided by the Advanced Firewall.
+- The EUN is supported on Windows devices running Zscaler Client Connector version 4.8 or later over Z-Tunnel 2.0. You must also have configured the required settings in Zscaler Client Connector in the Zscaler Admin Console to display these EUNs for DNS Control. To learn more, see [Configuring Zscaler Client Connector App Profiles](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles).
+
+To add a custom notification message:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **End User Notification** > **End User Notifications**.
+2. Select the **Client Connector** tab.
+3. Click **Add Custom Message**. The **Add Custom Message** drawer appears.
+4. In the **Add Custom Message** drawer: See image.
+  1. Under **General**:
+    - **Name**: Enter a unique name for the custom message.
+    - **Channel**: Select **DNS**.
+  2. Under **Message**, select the language in which you want to customize the notification message from the drop-down menu. Preconfigured messages appear for supported policy actions in the selected language. You can customize this message for each policy action as needed: You can embed links in the message content by using the following format: `__url[``Link text``|``example.com``]` (note the double underscore at the beginning). For example, `__url[Learn more | https://acme.com/policy]`. You can also introduce line breaks in the message content by using the `//n` character. When you modify one or more preconfigured messages, a **Reset All** option appears. Clicking this option restores the original messages for all available actions.
+    - **Block**: Customize the notification message that appears when the service blocks the user activity. The **Block** message applies to both **Block** and **Block with Response Code** actions of the DNS Control policy.
+    - **Redirect Response**: Customize the notification message that appears when a DNS redirect is performed.
+  3. Under **Additional Information**, select the matched rule details that you want to display in the notification:
+    - **Request Category**: The URL category of the DNS request.
+    - **Response Category**: The URL category of the DNS response.
+    - **Resolved IP**: The IP address to which the DNS request was resolved.
+    - **DNS Tunnel**: DNS tunnels and network applications identified in the DNS traffic.
+    - **Requested Domain**: The domain name for which DNS resolution was requested.
+    - **Server IP**: The DNS server IP address.
+    - **Protocol**: The protocol used by the DNS request.
+    - **Resolved IP-Based Country**: The country where the destination server is located.
+  4. Under **Preview**, you can view your configured notification messages by clicking the respective message tabs. You can view the full message by clicking **Show more**. The notification preview also includes the customization made under [Settings](https://help.zscaler.com/zia/configuring-settings-zscaler-client-connector-based-euns), which are general settings applicable to all Zscaler Client Connector-based EUNs.
+5. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
+
+You can edit custom notification messages, but the **Channel** field cannot be modified.
+
+After customizing the notification message, you must enable the EUN for a [DNS Control rule](https://help.zscaler.com/zia/configuring-dns-control-policy) and associate an appropriate notification message. To learn more, see the [Step-by-Step Configuration Guide for Zscaler Client Connector-Based EUNs](https://help.zscaler.com/zia/step-step-configuration-guide-zscaler-client-connector-based-euns).
+
+[Image: Add custom message for DNS channel of Zscaler Client Connector EUN]
+<!-- /ZS-ARTICLE -->
 
 ---
 
@@ -323,8 +411,8 @@ To assign an extranet to a location:
 ## Configuring the File Type Control Policy
 
 - Source: https://help.zscaler.com/zia/configuring-file-type-control-policy
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > File Type Control > Configuring the File Type Control Policy
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > File Type Control > Configuring the File Type Control Policy
 - Last modified: 2026-11-03T13:03Z
 - Summary: How to configure the Zscaler File Type Control policy by adding rules to restrict the upload and download of various types of files.
 
@@ -1269,8 +1357,8 @@ If you do not select specific network services, the field remains set to **Any**
 ## Configuring the FTP Control Policy
 
 - Source: https://help.zscaler.com/zia/configuring-ftp-control-policy
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Firewall > FTP Control > Configuring the FTP Control Policy
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Firewall > FTP Control > Configuring the FTP Control Policy
 - Last modified: 2026-11-09T11:03Z
 - Summary: How to configure the FTP Control and Malware Protection policy for FTP traffic.
 
@@ -1819,13 +1907,13 @@ It is also recommended that you create a minimal set of root CA certificates for
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-index-tool-amazon-web-services","lastmod":"2026-11-22T06:06Z","nid":"1443226"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-index-tool-amazon-web-services","lastmod":"2026-11-29T06:06Z","nid":"1443226"} -->
 ## Configuring the Index Tool with Amazon Web Services
 
 - Source: https://help.zscaler.com/zia/configuring-index-tool-amazon-web-services
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Index Tool > Configuring the Index Tool with Amazon Web Services
-- Last modified: 2026-11-22T06:06Z
+- Last modified: 2026-11-29T06:06Z
 - Summary: Instructions on how to install, configure, and access the Zscaler Index Tool virtual machine for Data Loss Prevention (DLP), which is used to create index templates that can be applied to custom DLP dictionaries and engines for the Zscaler service.
 
 Before you can create index templates for DLP dictionaries (i.e.,[Exact Data Match (EDM)](https://help.zscaler.com/zia/about-exact-data-match) and [Indexed Document Match (IDM)](https://help.zscaler.com/zia/about-indexed-document-match) templates), you must configure the virtual machine (VM) image for the Index Tool with Amazon Web Services (AWS), Azure, or VMware.
@@ -2063,13 +2151,13 @@ sudo zadp start
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-index-tool-azure-vms","lastmod":"2026-11-22T06:06Z","nid":"1467486"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-index-tool-azure-vms","lastmod":"2026-11-29T06:06Z","nid":"1467486"} -->
 ## Configuring the Index Tool with Azure
 
 - Source: https://help.zscaler.com/zia/configuring-index-tool-azure-vms
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Index Tool > Configuring the Index Tool with Azure
-- Last modified: 2026-11-22T06:06Z
+- Last modified: 2026-11-29T06:06Z
 - Summary: Instructions on how to install, configure, and access the Zscaler Index Tool VM in Azure. The Index Tool is used to create index templates that can be applied to custom Data Loss Prevention (DLP) dictionaries and engines for the Zscaler service.
 
 To create index templates for DLP dictionaries (i.e., [Exact Data Match (EDM)](https://help.zscaler.com/zia/about-exact-data-match) and [Indexed Document Match (IDM)](https://help.zscaler.com/zia/about-indexed-document-match) templates), you must configure the virtual machine (VM) image for the Index Tool with Azure, Amazon Web Services (AWS), or VMware.
@@ -2444,13 +2532,13 @@ sudo zadp start
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-index-tool-vmware","lastmod":"2026-11-22T06:06Z","nid":"1400651"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-index-tool-vmware","lastmod":"2026-11-29T06:06Z","nid":"1400651"} -->
 ## Configuring the Index Tool with VMware
 
 - Source: https://help.zscaler.com/zia/configuring-index-tool-vmware
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Index Tool > Configuring the Index Tool with VMware
-- Last modified: 2026-11-22T06:06Z
+- Last modified: 2026-11-29T06:06Z
 - Summary: Instructions on how to install, configure, and access the Zscaler Index Tool virtual machine for Data Loss Prevention (DLP), which is used to create index templates that can be applied to custom DLP dictionaries and engines for the Zscaler service.
 
 New or clean deployment of Index Tool requires VM image running on Zscaler OS version 24.
@@ -3320,13 +3408,13 @@ To edit or delete a manual location group:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-microsoft-exchange-zscaler-outbound-email-dlp","lastmod":"2026-11-22T06:06Z","nid":"1492736"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-microsoft-exchange-zscaler-outbound-email-dlp","lastmod":"2026-11-29T06:06Z","nid":"1492736"} -->
 ## Configuring Microsoft Exchange for Zscaler Outbound Email DLP
 
 - Source: https://help.zscaler.com/zia/configuring-microsoft-exchange-zscaler-outbound-email-dlp
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Outbound Email Data Loss Prevention > Configuring Microsoft Exchange for Zscaler Outbound Email DLP
-- Last modified: 2026-11-22T06:06Z
+- Last modified: 2026-11-29T06:06Z
 - Summary: Information on how to configure Microsoft Excchange for Zscaler Outbound Email Data Loss Prevention (DLP).
 
 Zscaler Outbound Email Data Loss Prevention (DLP) allows you to establish a connection between your Exchange server and Zscaler's cutting-edge Data Loss Prevention (DLP) tools to prevent the exfiltration of sensitive data in outbound emails sent to external domains. To do so, you must configure connectors to allow bidirectional communication between your Exchange server and the Zscaler smart host, and you must configure mail flow rules (also known as transport rules) to determine how mail flows from your Exchange server to the Zscaler service, and vice versa.
@@ -5232,8 +5320,8 @@ For more information about getting started on the Zscaler service, see [Getting 
 ## Configuring SAML
 
 - Source: https://help.zscaler.com/zia/configuring-saml
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > User Management & Authentication Settings > SAML & SCIM > Configuring SAML
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > SAML & SCIM > Configuring SAML
 - Last modified: 2026-11-13T20:06Z
 - Summary: How to configure the Zscaler service as the service provider and use SAML SSO for provisioning and authenticating users.
 
@@ -5677,8 +5765,8 @@ To ensure that your SEG is properly configured to use Zscaler Outbound Email DLP
 ## Configuring Sensitive Information: Indexed Documents Match (IDM) Settings
 
 - Source: https://help.zscaler.com/zia/configuring-sensitive-information-indexed-documents-match-idm-settings
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > Sensitive Information > Configuring Sensitive Information: Indexed Documents Match (IDM) Settings
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > Sensitive Information > Configuring Sensitive Information: Indexed Documents Match (IDM) Settings
 - Last modified: 2026-11-04T08:10Z
 - Summary: This article provides information about configuring and assigning templates to users on the Sensitive Information Settings page in Endpoint Data Scan.
 
@@ -5917,8 +6005,8 @@ To enable the changes, you must [activate the change](https://help.zscaler.com/z
 ## Configuring Single Sign-On for the Index Tool
 
 - Source: https://help.zscaler.com/zia/configuring-single-sign-index-tool
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Data Loss Prevention > DLP Index Tool > Configuring Single Sign-On for the Index Tool
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Index Tool > Configuring Single Sign-On for the Index Tool
 - Last modified: 2026-11-06T06:12Z
 - Summary: Information on how to configure single sign-on (SSO) for the Zscaler Index Tool.
 
@@ -11764,13 +11852,13 @@ When you copy a report, it’s added to the **Custom Reports** tab. You can do t
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/creating-exact-data-match-template","lastmod":"2026-11-22T06:14Z","nid":"1400656"} -->
+<!-- ZS-ARTICLE {"url":"/zia/creating-exact-data-match-template","lastmod":"2026-11-29T06:06Z","nid":"1400656"} -->
 ## Creating an Exact Data Match Template
 
 - Source: https://help.zscaler.com/zia/creating-exact-data-match-template
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Exact Data Match > Creating an Exact Data Match Template
-- Last modified: 2026-11-22T06:14Z
+- Last modified: 2026-11-29T06:06Z
 - Summary: How to create, modify, or delete an Exact Data Match index template using the Zscaler Index Tool for Data Loss Prevention (DLP).
 
 Using the [Index Tool,](https://help.zscaler.com/zia/about-index-tool) you can create, modify, or delete an Exact Data Match (EDM) index template.
@@ -12342,8 +12430,8 @@ In the **Scheduled Indexed Document Match Template** window:
 ## Creating Scheduled Backup Configuration
 
 - Source: https://help.zscaler.com/zia/creating-scheduled-backup-configuration
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > Backup & Restore > Creating Scheduled Backup Configuration
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > Backup & Restore > Creating Scheduled Backup Configuration
 - Last modified: 2026-11-05T14:29Z
 - Summary: Information related to creating a scheduled backup configuration to back up policies and configuration settings in a fixed interval.
 
@@ -12711,13 +12799,13 @@ The following section explains the steps and process of verifying and securing y
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/defining-exact-data-match-fields-custom-dlp-dictionaries","lastmod":"2026-10-09T14:42Z","nid":"1400736"} -->
+<!-- ZS-ARTICLE {"url":"/zia/defining-exact-data-match-fields-custom-dlp-dictionaries","lastmod":"2026-11-23T22:09Z","nid":"1400736"} -->
 ## Defining Exact Data Match Fields for Custom DLP Dictionaries
 
 - Source: https://help.zscaler.com/zia/defining-exact-data-match-fields-custom-dlp-dictionaries
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Exact Data Match > Defining Exact Data Match Fields for Custom DLP Dictionaries
-- Last modified: 2026-10-09T14:42Z
+- Last modified: 2026-11-23T22:09Z
 - Summary: How to add Exact Data Match index templates and fields to custom DLP dictionaries within the Zscaler Admin Console.
 
 You can add Exact Data Match (EDM) index templates and fields to custom DLP dictionaries that represent content you want to protect in your organization. To learn more, see [Adding Custom DLP Dictionaries](https://help.zscaler.com/zia/adding-custom-dlp-dictionary).
@@ -12729,34 +12817,20 @@ You can configure EDM to function without primary or secondary fields, without p
 To add Exact Data Match templates and fields:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Security**> **Common Resources**>**Dictionaries & Engines**.
-2. On the **DLP Dictionaries** tab, click **Add DLP Dictionary** or click the **Edit**icon for an existing dictionary.
-
-The **Add/Edit DLP Dictionary**window appears.
-
-1. In the **Add/Edit DLP Dictionary** window:
-  1. From the **Data Template** drop-down menu, select the EDM template you want to use for the dictionary.
-
-See image.
-
-1. Select a **Primary Field** you want the dictionary to match against when scanning content.
-
-See image.
-
-1. Select any **Secondary Fields** you want the dictionary to match against when scanning content, if the dictionary detects a valid match for the Primary Field.
-
-See image.
-
-The drop-down menu lists all of the other data fields that were defined for the EDM template. If more than one Primary Field was defined, but was not selected in the previous step, it will appear as a Secondary Field option.
-
-See image.
-
-1. Select one of the following options for the **Secondary Match On** drop-down menu: See image.
-  - **None**: The dictionary only needs to match against the Primary Field, no Secondary Fields will be validated
-  - **Match at Least 1 from Secondary Fields**: The dictionary needs to match against the Primary Field and at least one Secondary Field
-  - **Match at Least 2 from Secondary Fields**: The dictionary needs to match against the Primary Field and at least two Secondary Fields
-  - **All Fields**: The dictionary needs to match against the Primary Fields and all Secondary Fields
-2. (Optional) If you want to apply fields from another EDM template to this dictionary, click **Add Template** and repeat steps a through e.
-3. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
+2. Select the **DLP Dictionaries** tab.
+3. On the **DLP Dictionaries** tab, click **Add DLP Dictionary** or click the **Edit**icon for an existing dictionary. The **Add/Edit DLP Dictionary**pageappears.
+4. On the **Add/Edit DLP Dictionary** page:
+  1. **Dictionary Type**: Select **Exact Data Match**.
+  2. **Data Template**: From the drop-down menu, select the EDM template you want to use for the dictionary. See image.
+  3. **Primary Field**: Select a primary field you want the dictionary to match against when scanning content. See image.
+  4. **Secondary Fields**: Select any secondary fields you want the dictionary to match against when scanning content, if the dictionary detects a valid match for the primary field. See image. The drop-down menu lists all the other data fields that were defined for the EDM template. If more than one primary field was defined, but was not selected in the previous step, it will appear as a secondary field option. See image.
+  5. **Secondary Match On**: Select one of the following options from the drop-down menu: See image.
+    - **None**: The dictionary only needs to match against the primary field; no secondary fields are validated.
+    - **At Least 1 Field**: The dictionary needs to match against the primary field and at least one secondary field.
+    - **At Least 2 Fields**: The dictionary needs to match against the primary field and at least two secondary fields.
+    - **All Fields**: The dictionary needs to match against the primary field and all secondary fields.
+  6. (Optional) If you want to apply fields from another EDM template to this dictionary, click **Add Template** and repeat the previous steps.
+5. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
 
 [Image: The Data Template field for Zscaler DLP dictionaries]
 
@@ -12811,8 +12885,8 @@ To add an IDM template:
 ## Defining Microsoft Information Protection Labels for Custom DLP Dictionaries
 
 - Source: https://help.zscaler.com/zia/defining-microsoft-information-protection-labels-custom-dlp-dictionaries
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Data Loss Prevention > DLP Dictionaries & Engines > Defining Microsoft Information Protection Labels for Custom DLP Dictionaries
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Dictionaries & Engines > Defining Microsoft Information Protection Labels for Custom DLP Dictionaries
 - Last modified: 2026-11-12T01:21Z
 - Summary: How to define Microsoft Information Protection (MIP) labels for custom Data Loss Prevention (DLP).
 
@@ -13578,443 +13652,4 @@ In general, client certificate authentication is part of the mutual TLS authenti
 - Certain client applications, like Dropbox, use a technique called [certificate pinning](https://help.zscaler.com/zia/public-key-pinning-and-zscaler), where the client application is hard coded to accept only one specific client certificate. Apps that use certificate pinning might not work with SSL/TLS Inspection. They should be included in the list of URL categories for which SSL/TLS transactions will not be decrypted.
 - Enable user authentication as well, to allow the service to apply user policies.
 - To learn how SSL/TLS Inspection impacts what policies are enforced by the service, see [About Policy Enforcement](https://help.zscaler.com/zia/about-policy-enforcement).
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/deploying-zscaler-authentication-bridge","lastmod":"2026-11-03T10:50Z","nid":"1399636"} -->
-## Deploying a Zscaler Authentication Bridge
-
-- Source: https://help.zscaler.com/zia/deploying-zscaler-authentication-bridge
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > Zscaler Authentication Bridge > Deploying a Zscaler Authentication Bridge
-- Last modified: 2026-11-03T10:50Z
-- Summary: How to deploy a Zscaler Authentication Bridge (ZAB).
-
-The Zscaler Authentication Bridge (ZAB) is a virtual machine (VM) that you can use to [provision and authenticate users](https://help.zscaler.com/zia/about-provisioning-authenticating-users). To learn more, see [About the Zscaler Authentication Bridge](https://help.zscaler.com/zia/about-zscaler-authentication-bridge).
-
-If you're subscribed to multiple ZABs, only one ZAB can synchronize your users. For example, you can deploy two ZABs, and the Zscaler service automatically uses the healthy one to sync users. If you also want to use the ZAB for authentication, ensure the configured ZAB URL can address both ZABs. During deployment, you can create a DNS entry for the ZAB. The user is redirected to the URL during the password authentication phase. You can implement a round-robin DNS or put the ZABs behind a load balancer to achieve an active deployment.
-
-New or clean deployment of ZAB requires VM image running on Zscaler OS version 24.
-
-## Requirements
-
-Ensure you have the following to deploy the ZAB:
-
-- Hypervisor VMware ESX/ESXi version 6.0 and later.
-- A VM with:
-  - 2 GB of RAM minimum. This increases with the number of users.
-  - 64-bit Xeon CPU. Two cores assigned to the VM.
-  - 1 network interface with a static IP address. This IP address is used for control and data connections to the Zscaler cloud and to connect to the directory server. Your administrator can also use it to make an SSH connection to the VM.
-- A ZAB subscription.
-- Super admin access for the Zscaler Admin Console.
-- Log in information for your directory server.
-
-## Prerequisites
-
-Ensure your outbound firewall is configured to allow the necessary connections. The ZAB requires outbound connections to the Zscaler service. To view the firewall requirements, go to:
-
-```
-https://config.zscaler.com/
-<Zscaler Cloud Name>
-/zab
-```
-
-The <Zscaler Cloud> depends on the URL you use to log in to the Zscaler service. For example, if you log in to admin.zscalerbeta.net, then go to https://config.zscaler.com/zscalerbeta.net/zab. To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/zia/what-my-cloud-name-zia).
-
-## Deploying a ZAB
-
-Only super admins can deploy a ZAB.
-
-To deploy a ZAB:
-
-- 1. Verify the ZAB subscription.
-- [2. Add the ZAB using the Zscaler Admin Console.](https://help.zscaler.com/zia/adding-zscaler-authentication-bridge)
-- [3. Download the ZAB virtual machine (VM).](https://help.zscaler.com/zia/downloading-zscaler-authentication-bridge-vm)
-- 4. Download the ZAB SSL certificate.
-- 5. Configure the ZAB network settings.
-- 6. Install the ZAB client SSL certificate.
-- 7. Install the server SSL certificate.
-- 8. Install and start the ZAB software.
-- 9. (Optional) Configure nested groups on the ZAB.
-- 10. Configure the user synchronization settings.
-- 11. (Optional) Configure the local NTP server to synchronize time with the ZAB.
-
-## Troubleshooting
-
-You can use the following commands to troubleshoot your ZAB configuration:
-
-- Enter the following command to view a ​​list of the ZAB commands:
-
-```
-zab -h
-```
-
-- Enter the following command to run a script to test access to the outbound firewall:
-
-```
-zab test-firewall
-```
-
-- Enter the following command to collect all the relevant ZAB log files and configuration files. You can then compress the files into a ZIP file and send it to Zscaler Support for troubleshooting.
-
-```
-zab collect-diagnostics
-```
-
-- Enter the following command to allow Zscaler Support remote access to examine and diagnose configuration errors. This feature is disabled by default.
-
-```
-zab enable-remote-debugging
-```
-
-- Enter the following command to allow Zscaler Support remote access to log in to your ZAB via SSH. An interactive shell is useful when additional troubleshooting assistance is required. This feature is disabled by default.
-
-```
-zab support-access-start
-```
-
-To verify your organization's ZAB subscription:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Subscription**> **Internet & SaaS**.
-2. Verify that your organization is subscribed to **Zscaler Auth Bridge**. See image.
-
-[Image: ZAB subscription on the Subscriptions page]
-
-The ZAB uses an SSL certificate to authenticate itself to the Zscaler service.
-
-To download the ZAB SSL certificate:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Internet & SaaS Authentication**>**Internet Authentication Settings**> **Authentication Bridges**.
-2. In the **SSL Certificate** column of the ZAB, click **Download**. See image.
-
-[Image: Download button for the authentication bridge]
-
-To configure the network settings of the ZAB:
-
-1. On the ZAB, log in with the following default credentials:
-  - **Username**: zsroot
-  - **Password**: zsroot See image.
-2. Switch to a superuser, by entering the following command:
-
-```
-sudo su -
-```
-
-1. Enter the password. In this example, it's `zsroot`. See image.
-2. Enter the following command to configure the ZAB network settings:
-
-```
-zab configure
-```
-
-1. Enter the the following information for the network settings:
-
-- Name server IP address
-- ZAB IP address and netmask See image.
-
-1. Enter the following command to verify your configuration:
-
-```
-zab dump-config
-```
-
-See image.
-
-Zscaler strongly recommends that you change the default password by entering the following command:
-
-```
-passwd
-<Username>
-```
-
-For example, if you're using the default username, enter `passwd zsroot`.
-See image.
-
-[Image: Screenshot logging in to the ZAB VM console]
-
-[Image: Screenshot changing the password in the ZAB VM console]
-
-[Image: Screenshot switching to a superuser in the ZAB VM console]
-
-[Image: Screenshot of the ZAB configuration in the ZAB VM console]
-
-[Image: Screenshot of the zab dump-config command in the ZAB VM console]
-
-Install the [ZAB SSL certificate you downloaded from the Zscaler Admin Console](https://help.zscaler.com/zia/deploying-zscaler-authentication-bridge#downloadzabssl). The certificate authenticates the ZAB to the Zscaler service.
-
-To install the ZAB SSL certificate:
-
-1. Copy the client certificate securely to the ZAB VM. Zscaler recommends that you use SCP or SFTP instead of FTP.
-2. On the ZAB, enter the following command to install the ZAB:
-
-```
-zab install-client-cert ZabCert.zip
-```
-
-See image.
-
-1. Enter the following command to verify that the ZAB is associated with the Zscaler cloud and your organization:
-
-```
-zab dump-config
-```
-
-See image.
-
-[Image: Screenshot of the zab install-client-cert ZabCert.zip command in the ZAB VM console]
-
-[Image: Screenshot of the zab dump-config command in the ZAB VM console]
-
-In order for the ZAB to authenticate a user against the AD, it needs to present the user with an authentication form, where the user enters their credentials to be validated against the AD. To be able to serve the form over a webpage, the ZAB has an HTTPS server component running on it.
-
-You can either install your own certificate signed by a trusted Certificate Authority or install a self-signed certificate. A server certificate from an issuing authority must be used if you're using the ZAB for user authentication. This prevents the user from seeing a server certificate warning in the browser. However, if you're using ZAB only to provision users but not to authenticate them, you can allow the system to generate a self-signed certificate.
-
-Configure one of the following options:
-
-- Install A Certificate Signed by a Trusted Certificate Authority
-- Install a Self-Signed Certificate
-
-To install a certificate signed by a trusted Certificate Authority:
-
-1. Copy the server certificate and the private key on to the ZAB.
-2. Copy the full path of the certificate and the private key.
-3. Enter the following command:
-
-```
-zab install-server-cert
-```
-
-1. Enter the full path of the server certificate in PEM format.
-2. Enter the full path of the server private key.
-3. (Optional) Enter a passphrase to decrypt the private key. There are no restrictions for the passphrase.
-4. Enter `y` when it asks if you have a separate host CA certificate file.
-5. Enter the full path of the host CA certificate in PEM format.
-
-```
-root@ZAB:/usr/home/zsroot/servercerts # zab install-server-cert
-Please enter full path of the server certificate in PEM format (Empty to generate self-signed cert): /var/test_servercert.pem
-Please enter full path of the server key in PEM format: /usr/home/zsroot/servercerts/zscaler.encrypted.key
-Please enter passphrase for decrypting the server key:
-REPEAT: Please enter passphrase for decrypting the server key:
-Validating pass_phrase with /usr/home/zsroot/servercerts/zscaler.encrypted.key...
-Pass phrase works!
-Do you have a separate host CA certificate file? <y/n> : [y]: y
-Please enter complete path of the host CA certificate file:/usr/home/zsroot/servercerts/chain.pem
-Copying files to /sc/conf...
-Finished server certificate installation.
-```
-
-To install a self-signed certificate:
-
-1. Enter the command:
-
-```
-zab install-server-cert
-```
-
-See image.
-
-1. Press `Enter` on your keyboard.
-2. Under **Self signed certificate generation**, enter your domain name.
-3. Enter a passphrase for generating the certificate. There are no restrictions for the passphrase. See image.
-
-[Image: Screenshot of the command to generate server certificate]
-
-[Image: Screenshot of the commands issued to generate a self signed certificate]
-
-To install and start the ZAB software:
-
-1. Enter the following command to install and update the ZAB software:
-
-```
-zab update-now
-```
-
-See image.
-
-1. Enter the following command to start the ZAB:
-
-```
-zab start
-```
-
-See image.
-
-1. Enter the following command to enable ZAB automatic startup:
-
-```
-zab enable-autostart
-```
-
-See image.
-
-1. Enter the following command to display the process running:
-
-```
-zab status
-```
-
-See image.
-
-1. Enter the following command to verify the ZAB is making outbound connections:
-
-```
-sockstat -4
-```
-
-See image.
-
-[Image: Screenshot of the zab update-now command in the ZAB VM console]
-
-[Image: Screenshot of the zab start command in the ZAB VM console]
-
-[Image: Screenshot of the zab enable-autostart command in the ZAB VM console]
-
-[Image: Screenshot of the zab status command in the ZAB VM console]
-
-[Image: Screenshot of the sockstat -4 command in the ZAB VM console]
-
-Nesting groups is adding a group as a member of another group in order to consolidate member accounts and reduce replicated traffic. Enabling nested groups on the ZAB allows the Zscaler service to flatten and sync user group membership for nested groups.
-
-To enable nested groups on the ZAB:
-
-1. Enter the following command to enable nested groups:
-
-```
-zab enable-nested-groups
-```
-
-See image.
-
-1. Restart the ZAB
-
-To disable nested groups on the ZAB:
-
-1. Enter the following command to disable nested groups:
-
-```
-zab disable-nested-groups
-```
-
-See image.
-
-1. Restarts the ZAB
-
-[Image: Screenshot of the ZAB CLI commands for enabling nested groups.]
-
-[Image: Screenshot of the ZAB CLI commands for disabling nested groups.]
-
-After you configure the ZAB, you must use the Zscaler Authentication Wizard to synchronize users with the ZAB. You optionally can configure the service to use the ZAB for authentication as well. To learn more about the steps in the Authentication Wizard, see [Synchronizing User Data with an Active Directory or OpenLDAP](https://help.zscaler.com/zia/synchronizing-user-data-active-directory-openldap#setupwizard).
-
-To configure the Zscaler service to synchronize users with the ZAB:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Internet & SaaS Authentication**>**Internet Authentication Settings**.
-2. On the **Default Settings** tab, for **Directory Type**, choose **Active Directory**.
-
-See image.
-
-1. Click **Authentication Wizard**.
-
-See image.
-
-1. In **Directory Server**:
-  1. **Authentication Agent Hosting**: Choose **Enterprise**.
-  2. **Directory Server IP Address**: Enter the IP address of the directory server that the ZAB connects to.
-  3. **Authentication Agent Address**: Enter the ZAB URL if your organization is using the ZAB for user authentication. If your organization is using another authentication mechanism (e.g., SAML or OpenLDAP), then you can enter any IP address.
-  4. Click **Next**.
-
-See image.
-
-1. In **Authentication**:
-  1. **Use Anonymous Authentication**: Enable if the directory server allows anonymous access. Ensure that this option is also enabled on your directory server.
-  2. **Bind DN**: Enter the DN of any user account to query the directory server. The user doesn't have to be an administrator.
-  3. **Bind Password**: Enter the password of the entered user account.
-  4. Click **Next**.
-
-See image.
-
-1. In **Detected Settings**:
-  1. **Base DN**: The Zscaler service connects to the directory server and automatically populates this field.
-  2. **Pagination**: Choose **Auto (Recommended)**.
-  3. Click **Next**.
-
-See image.
-
-1. In **Lookup & Attributes**:
-  1. **Lookup Parameters**: Choose **Auto**.
-  2. **Lookup User Entry**: Enter an email address, login name, DN, or LDAP attribute., and click **Look Up User**. The Zscaler service queries the directory server for the user entry and attributes.
-  3. **Lookup Results**: Displays the user's attributes that were retrieved from the directory server. The Zscaler service uses this information to populate the **Attributes Field** section below.
-  4. Click **Next**.
-
-See image.
-
-1. In **Synchronization**, click **Start Synchronization** to start synchronizing the Zscaler service with the directory server. The wizard displays the synchronization status and results. Click **Next**.
-
-See image.
-
-1. In **Authentication Parameters**:
-  1. **Test User Login**: Enter a test user's login ID.
-  2. **Test User Password**: Enter a test user's password.
-  3. **Check Authentication**: Click to verify the user's credentials, and ensure the information was synchronized correctly.
-  4. Click **Next**.
-
-See image.
-
-1. In **Review**, click **Finish**.
-
-[Image: Active Directory option under the Directory Type.]
-
-[Image: Authentication Wizard option for Active Directory.]
-
-[Image: The configured Directory Server step in the Authentication Wizard.]
-
-[Image: The configured Authentication step in the Authentication Wizard.]
-
-[Image: The configured Detected Settings step in the Authentication Wizard.]
-
-[Image: The configured Lookup & Attributes step in the Authentication Wizard.]
-
-[Image: The configured Synchronization step in the Authentication Wizard.]
-
-[Image: The configured Authentication Parameters step in the Authentication Wizard.]
-
-Optionally, if you have a local NTP server, you can configure the ZAB to synchronize time with the server.
-
-To configure the ZAB to synchronize time with the NTP server:
-
-1. On the ZAB, enter the following command:
-
-```
-crontab -e
-```
-
-1. Add the following line with your local NTP server name:
-
-```
-*/10 * * * * ntpdate
-<NTP Server Name>
-```
-
-1. Save and exit.
-
-The time synchronization command runs every 10 minutes.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/deploying-zscaler-internet-access-china","lastmod":"2023-10-31T09:47Z","nid":"1414841"} -->
-## Deploying Zscaler Internet Access in China
-
-- Source: https://help.zscaler.com/zia/deploying-zscaler-internet-access-china
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Reference Architecture > Deploying Zscaler Internet Access in China
-- Last modified: 2023-10-31T09:47Z
-- Summary: The Deploying Zscaler Internet Access (ZIA) in China reference architecture guide that steers you through the architecture process, and provides technical deep dives into specific platform functionality and integrations.
-
-The Zscaler Reference Architecture series delivers best practices based on real-world deployments. The recommendations in this series were developed by Zscaler's transformation experts from across the company. This guide will steer you through the architecture process and provide technical deep dives into specific platform functionality and integrations. The Zscaler Reference Architecture series is designed to be modular, so this guide will show you how to configure a different aspect of the platform in order to allow you meet your specific policy goals.
-
-Accessing the internet from China is a well-known issue for many organizations. Where in most of the world you can expect consistent and unregulated access, China is unique in its complexity as both the technical and regulatory environments change rapidly. To successfully operate within this environment requires a new approach to network operations. To help you navigate this difficult environment, Zscaler has developed solutions with service providers inside of China. Zscaler's partnership includes deploying ZIA Public Service Edge data centers within China, and ZIA Private Service Edge devices within the service providers themselves.
-
-[Deploying Zscaler Internet Access in China](https://help.zscaler.com/downloads/zia/reference-architecture/deploying-zscaler-internet-access-china/Deploying-Zscaler-Internet-Access-in-China-Reference-Architecture.pdf) [Download PDF](https://help.zscaler.com/downloads/zia/reference-architecture/deploying-zscaler-internet-access-china/Deploying-Zscaler-Internet-Access-in-China-Reference-Architecture.pdf)
 <!-- /ZS-ARTICLE -->

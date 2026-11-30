@@ -1,18 +1,18 @@
 # Zscaler Help — ZCC — Zscaler Client Connector (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-11-23 11:12 UTC
+Generated: 2026-11-30 12:14 UTC
 Articles in this file: 200
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/client-connector/implementing-zscaler-client-connector-no-default-route-environments","lastmod":"2026-11-02T22:07Z","nid":"1506796"} -->
+<!-- ZS-ARTICLE {"url":"/client-connector/implementing-zscaler-client-connector-no-default-route-environments","lastmod":"2026-11-23T21:59Z","nid":"1506796"} -->
 ## Implementing Zscaler Client Connector in No-Default Route Environments
 
 - Source: https://help.zscaler.com/client-connector/implementing-zscaler-client-connector-no-default-route-environments
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Interoperability > Implementing Zscaler Client Connector in No-Default Route Environments
-- Last modified: 2026-11-02T22:07Z
+- Last modified: 2026-11-23T21:59Z
 - Summary: Steps on how to implement Zscaler Client Connector in a no-default route environment.
 
 You can deploy Zscaler Client Connector in a no-default route environment to provide a greater level of protection for end users connecting to the internet with minimal changes to the environment. In a typical network, the default route determines how traffic is forwarded to a specific destination when a route for that destination isn't available. The default route usually points to the edge router, and eventually out to the internet.
@@ -151,7 +151,7 @@ A System PAC file is required for initial discovery, enrollment, authentication,
 
 To create a hosted PAC file in Internet & SaaS, see [About Hosted PAC Files](https://help.zscaler.com/zia/about-hosted-pac-files).
 
-The following hosted System PAC file references the Zscaler GVIP [previously mentioned](https://help.zscaler.com/client-connector/implementing-zscaler-client-connector-no-default-route-environments#determine-gvip) and is specific to the Zscaler Two cloud.
+The following hosted System PAC file references the Zscaler GVIP [previously mentioned](https://help.zscaler.com/client-connector/implementing-zscaler-client-connector-no-default-route-environments#determine-gvip)and is specific to the Zscaler Two cloud.
 
 See PAC file.
 
@@ -298,26 +298,23 @@ See the following table for forwarding PAC file details.
 To create a forwarding profile for On-Trusted and Off-Trusted networks:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector** > **Forwarding Profile**.
-2. Click **Add Forwarding Profile**. The **Add Forwarding Profile** window appears.
-3. Enter a name for the profile.
+2. Click **Add Forwarding Profile**.
+3. In the **Add Forwarding Profile** drawer, for **Profile Name**, enter a name for the profile.
 4. In the **Trusted Network Criteria** section, for **Add Condition**, select a condition, then select **Add Condition**. The **Predefined Trusted Networks** condition cannot be added with any other conditions. If you select **Predefined Trusted Networks** as the condition, for **Predefined Trusted Networks**, choose the **Selected** option. This allows Zscaler Client Connector to detect when it is in a no-default-route environment. To learn more about trusted networks, see [Configuring Trusted Networks for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-trusted-networks-zscaler-client-connector). See image.
+5. In the **Forwarding Profile Action for ZIA** section, for **On-Trusted Network**, select **Tunnel with Local Proxy**.
+6. Expand **Configure System Proxy Settings**, then for **Proxy Action Type**, select **Enforce**.
+7. Select **PAC URL**.
+8. For **Custom PAC URL**, enter the PAC URL for the forwarding profile. See image.
+9. For **Off-Trusted Network**, select the forwarding mechanisms as per your organization's requirements. Zscaler supports all forwarding mechanism for off-trusted network users. The following example uses Z-Tunnel 2.0.
+10. For **Off-Trusted Network**, unselect **Same as "On-Trusted Network"**, then select **Tunnel**.
+11. For **Tunnel version selection**, select **Z-Tunnel 2.0**. See image.
+12. Expand **Advanced Z-Tunnel 2.0 Configuration**, then enable **Redirect Web Traffic to Zscaler Client Connector Listening Proxy**. A PAC URL is not required for an Off-Trusted Network. See image.
 
-[Image: forwarding profile section]
-
-1. For **On-Trusted Network**, select **Tunnel with Local Proxy**.
-2. Under **Configure System Proxy Settings**, for **Proxy Action Type**, select **Enforce**.
-3. Select **PAC URL Location** and choose **PAC URL**.
-4. For **Custom PAC URL**, enter the PAC URL for the forwarding profile. See image.
+[Image: Add Forwarding Profile]
 
 [Image: Forwarding Profile Action for ZIA, Tunnel with Local Proxy]
 
-1. For **Off-Trusted Network**, select the forwarding mechanisms as per your organization's requirements. Zscaler supports all forwarding mechanism for off-trusted network users. The following example uses Z-Tunnel 2.0.
-2. For **Off-Trusted Network**, choose **Tunnel**.
-3. For **Tunnel version selection**, select **Z-Tunnel 2.0**. See image.
-
 [Image: Off-Trusted Network]
-
-1. Under **Advanced Z-Tunnel 2.0 Configuration**, enable **Redirect Web Traffic to Zscaler Client Connector Listening Proxy**. A PAC URL is not required for an Off-Trusted Network. See image.
 
 [Image: Off-Trusted Network Advanced Z-Tunnel 2.0 Configuration]
 
@@ -379,15 +376,17 @@ Use the following PAC file code details:
 
 Create an App Profileand associate it to the [previously created Forwarding Profile](https://help.zscaler.com/client-connector/implementing-zscaler-client-connector-no-default-route-environments#scenario-1-forwarding-profile-on-off-trusted):
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector** > ***<OS>***. The following example continues using Windows.
-2. On the **App Profiles** tab, click **Add Windows Policy**. The **Add Windows Policy** window appears.
-3. In the **General** section, for**Forwarding Profile**, choose the [previously created forwarding profile](https://help.zscaler.com/client-connector/implementing-zscaler-client-connector-no-default-route-environments#scenario-1-forwarding-profile-on-off-trusted). See image.
-4. On the **PAC and Proxy** tab, for **Custom PAC URL**, enter the URL.
-5. In **Proxy Configuration** section, enable **Disable Loopback Restriction**.
-6. Enable the **Cache System Proxy on Startup**. When enabled, this option restores the System PAC after the user exits Zscaler Client Connector.
-7. **Override WPAD**:(Optional) Enable this option if WPAD is in use.
-8. **Restart WinHTTP Service**:(Optional) Enable this option if WPAD is in use. See image.
-9. On the **Advanced** tab, enable **Tunnel Internal Client Connector Traffic**. See image.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector** > **<OS>**. The following example uses Windows.
+2. On the **App Profiles** tab, click **Add Windows Policy**.
+3. In the **Add Windows Policy** drawer, in the **General** section, for **Name**, enter a name for the policy.
+4. For**Forwarding Profile**, choose the [previously created forwarding profile](https://help.zscaler.com/client-connector/implementing-zscaler-client-connector-no-default-route-environments#scenario-1-forwarding-profile-on-off-trusted). See image.
+5. In the **Traffic Steering** section, on the **PAC and Proxy** tab, for **PAC URL Location**, select **PAC URL.**
+6. Enter the PAC URL in the **Custom PAC URL** field.
+7. Under **Proxy Configuration**, enable **Disable Loopback Restriction**.
+8. Enable **Cache System Proxy on Startup**. When enabled, this option restores the System PAC after the user exits Zscaler Client Connector.
+9. **Override WPAD**:(Optional) Enable this option if WPAD is in use.
+10. **Restart WinHTTP Service**:(Optional) Enable this option if WPAD is in use. See image.
+11. In the **Traffic Steering** section, on the **Advanced** tab, enable **Tunnel Internal Client Connector Traffic**. See image.
 
 [Image: Add Windows Policy]
 
@@ -434,27 +433,24 @@ Refer to the following table for forwarding PAC file details.
 Create a [Trusted Network Criteria](https://help.zscaler.com/zscaler-client-connector/configuring-forwarding-profiles-zscaler-client-connector)so Zscaler Client Connector can detect when it is on an On-Trusted Network (no-default route environment). Follow these steps to create forwarding profile:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector** > **Forwarding Profile**.
-2. Click **Add Forwarding Profile**. The **Add Forwarding Profile** window appears.
-3. Enter a name for the profile.
+2. Click **Add Forwarding Profile**.
+3. In the **Add Forwarding Profile** drawer, for **Profile Name**, enter a name for the profile.
 4. In the **Trusted Network Criteria** section, for **Add Condition**, select a condition, then select **Add Condition**. The **Predefined Trusted Networks** condition cannot be added with any other conditions. If you select **Predefined Trusted Networks** as the condition, for **Predefined Trusted Networks**, choose the **Selected** option. This allows Zscaler Client Connector to detect when it is in a no-default-route environment. To learn more about trusted networks, see [Configuring Trusted Networks for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-trusted-networks-zscaler-client-connector). See image.
+5. In the **Forwarding Profile Action for ZIA** section, for **On-Trusted Network**, select **Tunnel**.
+6. For **Tunnel version selection**, select **Z-Tunnel 1.0**.
+7. Expand **Configure System Proxy Settings**, then for **Proxy Action Type**, select **Enforce** from the drop-down menu.
+8. Select **PAC URL Location**, then select **PAC URL**.
+9. For **Custom PAC URL**, enter the PAC URL for the forwarding profile. See image.
+10. For **Off-Trusted Network** section, select the forwarding mechanisms as per your organization's requirements. Zscaler supports all forwarding mechanism for Off-Trusted network users. The following example uses Z-Tunnel 2.0.
+11. For **Off-Trusted Network**, unselect **Same as "On-Trusted Network"**, then select **Tunnel**.
+12. For **Tunnel version selection**, select **Z-Tunnel 2.0**. See image.
+13. Expand **Advanced Z-Tunnel 2.0 Configuration**, then enable **Redirect Web Traffic to Zscaler Client Connector Listening Proxy**. A PAC URL is not required for an Off-Trusted Network. See image.
 
 [Image: Edit forwarding profile]
 
-1. For **On-Trusted Network**, select **Tunnel**.
-2. For **Tunnel version selection**, select **Z-Tunnel 1.0**.
-3. Under **Configure System Proxy Settings**, for **Proxy Action Type**, select **Enforce** from the dropdown menu.
-4. Select **PAC URL Location** and choose **PAC URL**.
-5. For **Custom PAC URL**, enter the PAC URL for the forwarding profile. See image.
-
 [Image: Forwarding Profile Action for ZIA]
 
-1. In the **Off-Trusted Network** section, select the forwarding mechanisms as per your organization's requirements. Zscaler supports all forwarding mechanism for Off-Trusted network users. The following example uses Z-Tunnel 2.0.
-2. For **Off-Trusted Network**, select **Tunnel**.
-3. For **Tunnel version selection**, select **Z-Tunnel 2.0**. See image.
-
 [Image: Off-Trusted Network]
-
-1. Under **Advanced Z-Tunnel 2.0 Configuration**, enable **Redirect Web Traffic to Zscaler Client Connector Listening Proxy**. A PAC URL is not required for an Off-Trusted Network. See image.
 
 [Image: Off-Trusted Network, Z-Tunnel 2.0 section]
 
@@ -522,16 +518,17 @@ Refer to the following table for forwarding PAC file details.
 
 Create an App Profileand associate it to the [previously created Forwarding Profile](https://help.zscaler.com/client-connector/implementing-zscaler-client-connector-no-default-route-environments):
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector**> ***<OS>***. The following example continues using Windows.
-2. On the **App Profiles** tab, click **Add Windows Policy**. The **Add Windows Policy** window appears.
-3. For**Forwarding Profile**, choose the [previously created forwarding profile](https://help.zscaler.com/client-connector/implementing-zscaler-client-connector-no-default-route-environments). See image.
-4. On the **PAC and Proxy** tab, for **PAC URL Location**, choose **PAC URL**.
-5. Enter the PAC URL in the **Custom PAC URL** field.
-6. In the **Proxy Configuration** section, enable **Disable Loopback Restriction**.
-7. Enable the **Cache System Proxy**option. When enabled, this option restores the System PAC after the user exits Zscaler Client Connector.
-8. **Override WPAD**: (Optional) Enable this option if WPAD is in use.
-9. **Restart WinHTTP Service**:(Optional) Enable this option if WPAD is in use. See image.
-10. On the **Advanced** tab, enable **Tunnel Internal Client Connector Traffic**. See image.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector**> **<OS>**. The following example uses Windows.
+2. On the **App Profiles** tab, click **Add Windows Policy**.
+3. In the **Add Windows Policy** drawer, in the **General** section, for **Name**, enter a name for the policy.
+4. For**Forwarding Profile**, choose the [previously created forwarding profile](https://help.zscaler.com/client-connector/implementing-zscaler-client-connector-no-default-route-environments). See image.
+5. In the **Traffic Steering** section, on the **PAC and Proxy** tab, for **PAC URL Location**, select **PAC URL**.
+6. Enter the PAC URL in the **Custom PAC URL** field.
+7. Under **Proxy Configuration**, enable **Disable Loopback Restriction**.
+8. Enable **Cache System Proxy on Startup**. When enabled, this option restores the System PAC after the user exits Zscaler Client Connector.
+9. **Override WPAD**: (Optional) Enable this option if WPAD is in use.
+10. **Restart WinHTTP Service**:(Optional) Enable this option if WPAD is in use. See image.
+11. On the **Advanced** tab, enable **Tunnel Internal Client Connector Traffic**. See image.
 
 [Image: Add Windows Policy]
 
@@ -552,7 +549,7 @@ You must configure the following high-level steps to forward traffic on all port
 - 5. Create an App Profile
 - 6. Deploy a Private Service Edge for Internet & SaaS Cluster and Associate with a New Internet & SaaS Location with Force Authentication Enabled
 
-Ensure that all [configuration requirements](https://help.zscaler.com/client-connector/implementing-zscaler-client-connector-no-default-route-environments#config-requirements) have been met before continuing with the following steps.
+Ensure that all[configuration requirements](https://help.zscaler.com/client-connector/implementing-zscaler-client-connector-no-default-route-environments#config-requirements)have been met before continuing with the following steps.
 
 Follow the steps for [Using Custom PAC Files to Forward Traffic to ZIA](https://help.zscaler.com/zia/using-custom-pac-file-forward-traffic-zia) to add a custom PAC file. Use the following PAC file:
 
@@ -586,7 +583,7 @@ Refer to the following table for forwarding PAC file details.
 | **PAC File Code Details** | **Notes** |
 | --- | --- |
 | `if ((dnsDomainIs(host, "1.2.3.4")) \|\| (shExpMatch(host, "*.zscaler.net")) \|\|` | Special URL checked by Zscaler Client Connector to enroll using an Explicit proxy, in this case the Zscaler GVIP (185.46.212.88). |
-| `(shExpMatch(host, "*``.zscalertwo.net``")) \|\| //Service Discovery, Enrollment, Login` | Replace the wildcard domain with the one that matches the cloud. |
+| `(shExpMatch(host, "*``.zscalertwo.net``")) \|\| //Service Discovery, Enrollment, Login` | Replace the wildcard domain with theone that matches the cloud. |
 | `(shExpMatch(host, "mobilesupport.zscaler.com")) \|\| //Support` `(shExpMatch(host, "*.zdxcloud.net")) \|\| //ZDX` `(shExpMatch(host, "*.digicert.com")) \|\| //Cert validation` | Required for Support access, Digital Experience (ZDX), and certificate validation during discovery and enrollment. |
 | `(localHostOrDomainIs(host, "d32a6ru7mhaq0c.cloudfront.net")) \|\| (localHostOrDomainIs(host, "d3l44rcogcb7iv.cloudfront.net")) \|\|` `(localHostOrDomainIs(host, "dwv281inkfqg3.cloudfront.net")) \|\|` | Required for Zscaler Client Connector software and module updates during discovery and enrollment. |
 | `(shExpMatch(host, "*``.msauth.net``")) \|\| (shExpMatch(host, "*``.msauthimages.net``")) \|\|` `(shExpMatch(host, "*``.msftauthimages.net``")) \|\| (localHostOrDomainIs(host, "``login.microsoftonline.com``")) \|\|` `(localHostOrDomainIs(host, "``autologon.microsoftazuread-sso.com``")) \|\| (localHostOrDomainIs(host, "``login.windows.net``")) \|\|` | Required for authentication during enrollment. The example shows domains required by Entra. Use domains required for your IdP. |
@@ -597,32 +594,27 @@ Create a [Trusted Network Criteria](https://help.zscaler.com/zscaler-client-conn
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector** > **Forwarding Profile**.
 2. Click **Add Forwarding Profile**. The **Add Forwarding Profile** window appears.
-3. Enter a name for the profile.
-4. In the **Trusted Network Criteria** section, for **Add Condition**, select a condition, then select **Add Condition**. The **Predefined Trusted Networks** condition cannot be added with any other conditions. If you select **Predefined Trusted Networks** as the condition, for **Predefined Trusted Networks**, choose the **Selected** option. This allows Zscaler Client Connector to detect when it is in a no-default route environment. To learn more about trusted networks, see [Configuring Trusted Networks for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-trusted-networks-zscaler-client-connector).
-
-See image.
+3. For **Profile Name**, enter a name for the profile.
+4. In the **Trusted Network Criteria** section, for **Add Condition**, select a condition, then select **Add Condition**. The **Predefined Trusted Networks** condition cannot be added with any other conditions. If you select **Predefined Trusted Networks** as the condition, for **Predefined Trusted Networks**, choose the **Selected** option. This allows Zscaler Client Connector to detect when it is in a no-default route environment. To learn more about trusted networks, see [Configuring Trusted Networks for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-trusted-networks-zscaler-client-connector). See image.
+5. In the **Forwarding Profile Action for ZIA** section, for **On-Trusted Network**, select **Tunnel**.
+6. For Tunnel version selection, select **Z-Tunnel 2.0**. See image.
+7. Expand **Advanced Z-Tunnel 2.0 Configuration**, then disable **Redirect Web Traffic to Zscaler Client Connector Listening Proxy**.
+8. For **Use Z-Tunnel 2.0 for Proxied Web Traffic**, unselect **All Proxied Web Traffic**.
+9. Expand **Configure System Proxy Settings**, then for **Proxy Action Type**, select **Apply on Trusted Network Type Change**.
+10. Select the **PAC URL Location**, then select **PAC URL**.
+11. In the **Custom PAC URL** section, enter the PAC URL for the forwarding profile. See image.
+12. For **Off-Trusted Network**, select the forwarding mechanisms as per your organization's requirements. Zscaler supports all forwarding mechanism for Off-Trusted network users. The following example uses Tunnel.
+13. For **Off-Trusted Network**, unselect **Same as "On-Trusted Network"**, then select **Tunnel**.
+14. For **Tunnel version selection**, select **Z-Tunnel 2.0**. See image.
+15. Expand **Advanced Z-Tunnel 2.0 Configuration**, then enable **Redirect Web Traffic to Zscaler Client Connector Listening Proxy**. A PAC URL is not required for an Off-Trusted Network. See image.
 
 [Image: General settings]
 
-1. For **On-Trusted Network**, select **Tunnel**.
-2. For Tunnel version selection, select **Z-Tunnel 2.0**. See image.
-
 [Image: On-Trusted Network and Tunnel Version section]
-
-1. Under **Advanced Z-Tunnel 2.0 Configuration**, disable **Redirect Web Traffic to Zscaler Client Connector Listening Proxy**.
-2. For **Use Z-Tunnel 2.0 for Proxied Web Traffic**, unselect **All Proxied Web Traffic**.
-3. For **Proxy Action Type**, select **Apply on Trusted Network Type Change**.
-4. Select the **PAC URL Location** and choose **PAC URL**.
-5. In the **Custom PAC URL** section, enter the PAC URL for the forwarding profile. See image.
 
 [Image: Advanced Z-Tunnel 2.0 Configuration]
 
-1. For **Off-Trusted Network**, select the forwarding mechanisms as per your organization's requirements. Zscaler supports all forwarding mechanism for Off-Trusted network users. The following example uses Tunnel.
-2. For **Off-Trusted Network**, select **Tunnel**. For **Tunnel version selection**, select **Z-Tunnel 2.0**. See image.
-
 [Image: Off-Trusted Network]
-
-1. Enable **Redirect Web Traffic to Zscaler Client Connector Listening Proxy**. A PAC URL is not required for an Off-Trusted Network. See image.
 
 [Image: Off-Trusted Network, Z-Tunnel 2.0 section]
 
@@ -669,26 +661,25 @@ function FindProxyForURL(url, host) {
 
 Create an App Profileand associate the [previously created Forwarding Profile](https://help.zscaler.com/client-connector/implementing-zscaler-client-connector-no-default-route-environments#scenario-3-forwarding-profile-on-off-trusted) with it.
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector** > ***<OS>***. The following example continues using Windows.
-2. On the **App Profiles** tab, click **Add Windows Policy**. The **Add Windows Policy** window appears.
-3. For**Forwarding Profile**, choose the [forwarding profile created previously](https://help.zscaler.com/client-connector/implementing-zscaler-client-connector-no-default-route-environments#scenario-3-forwarding-profile-on-off-trusted). See image.
-4. In the **PAC and Proxy** section, for **PAC URL Location**, choose **PAC URL**.
-5. Enter the PAC URL in the **Custom PAC URL** section.
-6. In the **Proxy Configuration** section, enable **Disable Loopback Restriction**.
-7. Enable the **Cache System Proxy on Startup**option. When enabled, this option restores the System PAC when the user exits Zscaler Client Connector.
-8. **Override WPAD**:(Optional) Enable this option if WPAD is in use.
-9. **Restart WinHTTP Service**:(Optional) Enable this option if WPAD is in use. See image.
-10. On the **Advanced** tab, enable the **Tunnel Internal Client Connector Traffic**. See image.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector** > **<OS>**. The following example uses Windows.
+2. On the **App Profiles** tab, click **Add Windows Policy**.
+3. In the **Add Windows Policy** drawer, in the **General** section, for **Name**, enter a name for the policy.
+4. For**Forwarding Profile**, choose the [forwarding profile created previously](https://help.zscaler.com/client-connector/implementing-zscaler-client-connector-no-default-route-environments#scenario-3-forwarding-profile-on-off-trusted). See image.
+5. In the **Traffic Steering** section, on the **PAC and Proxy** tab, for **PAC URL Location**, select **PAC URL**.
+6. Enter the PAC URL in the **Custom PAC URL** field.
+7. Under **Proxy Configuration**, enable **Disable Loopback Restriction**.
+8. Enable **Cache System Proxy on Startup**. When enabled, this option restores the System PAC when the user exits Zscaler Client Connector.
+9. **Override WPAD**:(Optional) Enable this option if WPAD is in use.
+10. **Restart WinHTTP Service**:(Optional) Enable this option if WPAD is in use. See image.
 11. On the **App and IP Bypass** tab, in the **IP Bypasses** section, for **IPv4 Exclusion**, ensure that all internal IP subnets are added to ensure the internal traffic is not tunneled to Internet & SaaS. See image.
-12. For **IPv4 Inclusion**, ensure that `0.0.0.0/0` is present in the dropdown list. See image.
-13. **For Domain Exclusion**, add a list of all internal domains in the Domain Exclusion field for which DNS requests are sent to internal DNS servers and not Internet & SaaS. See image.
-14. **For Domain Inclusion**, ensure `*` is added to the Domain Inclusion field, so all external DNS requests are tunneled via Internet & SaaS. See image.
+12. For **IPv4 Inclusion**, ensure that `0.0.0.0/0` is present in the drop-down list. See image.
+13. On the **DNS** tab, for**Domain Exclusion**, add a list of all internal domains in the Domain Exclusion field for which DNS requests are sent to internal DNS servers and not Internet & SaaS. See image.
+14. For **Domain Inclusion**, ensure `*` is added to the Domain Inclusion field so that all external DNS requests are tunneled via Internet & SaaS. See image.
+15. On the **Advanced** tab, enable **Tunnel Internal Client Connector Traffic**. See image.
 
 [Image: Add Windows Policy window]
 
 [Image: PAC and Proxy]
-
-[Image: Advanced configuration, Tunnel Internal Client Connector Traffic option selected]
 
 [Image: App and IP Bypass section, IPv4 Exclusion]
 
@@ -697,6 +688,8 @@ Create an App Profileand associate the [previously created Forwarding Profile](h
 [Image: Domain Exclusion]
 
 [Image: DNS, Domain Inclusion]
+
+[Image: Advanced configuration, Tunnel Internal Client Connector Traffic option selected]
 
 The detailed steps to deploy a Private Service Edge for Internet & SaaS cluster are not covered in this article because they are well documented in the Zscaler Help Portal.
 
@@ -825,101 +818,57 @@ On the Application Bypass page (Infrastructure > Client Connector > IP Bypass), 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-audit-logs","lastmod":"2026-11-10T10:37Z","nid":"1345601"} -->
-## Understanding Audit Logs
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-audit-logs","lastmod":"2026-11-22T21:53Z","nid":"1345601"} -->
+## About Audit Logs
 
 - Source: https://help.zscaler.com/zscaler-client-connector/about-audit-logs
 - Product: Client Connector
-- Path: Zscaler Client Connector Help > Administration > Understanding Audit Logs
-- Last modified: 2026-11-10T10:37Z
+- Path: Zscaler Client Connector Help > Administration > About Audit Logs
+- Last modified: 2026-11-22T21:53Z
 - Summary: Information on audit logs, including policy and configuration change logs, within the Zscaler Admin Console.
 
-[Watch a video about Audit Logs.](https://fast.wistia.net/embed/iframe/0woqdyg8oj)
+[Watch a video about Audit Logs](https://fast.wistia.net/embed/iframe/0woqdyg8oj) (shows legacy UI).
 
-Zscaler records the login name and IP address of every admin who logs in to the Zscaler Admin Console and changes policies or configuration settings. Audit logs display an admin's login and logout record (i.e., timestamps, actions, IP, etc.) and any configuration changes they completed. Audit logs are stored for up to 6 months.
+Zscaler records the login name and IP address of every admin who logs in to the Zscaler Admin Console and changes policies or configuration settings. Audit logs display an admin's login and logout record and any actions (change configuration or policy) they performed. Audit logs are stored for up to 6 months.
 
-To view and filter admin audit log records, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Data Explorer** > **Audit Logs** > **Mobile Administration**.
+Audit logs provide the following benefits and enable you to:
 
-For each admin audit record, the following information is displayed:
+- Monitor administrator activity in the Zscaler Admin Console.
+- Audit the log records and admin activities.
 
-- **Timestamp**: The local time of the admin’s last login or last logout.
-- **Action**: The action performed by the admin.
-  - List of all potential actions
-  - You can also see configuration changes for each action
-- **Category**: A location in the Zscaler Admin Console where the action was performed.
-  - List of all potential categories
-- **Sub-Category**: The specific location within a category.
-  - List of all potential subcategories
-- **Resource**: The specific location within a subcategory.
-- **Admin ID**: The admin’s login ID.
-- **Client IP**: The source IP address for the admin.
-- **Result**: The outcome of an action.
-  - If the action was a success, it will show as a green circle with a check mark inside.
-  - If the action was a failure, it will show as a red circle with an X inside.
+## About the Audit Logs Page
 
-In the **Audit Logs** page:
+On the Audit Logs page (Data Explorer > Audit Logs > Mobile Administration), you can do the following:
 
-- You can filter the table by time range, action, category, subcategory, and result by selecting the appropriate option from the drop-down menus.
-- You can use the Search option to search for audit entries based on Client IP, Resource, or Admin ID.
-- You can also use the Export option to export the audit entries.
+1. Search for audit log records by resource, admin ID, or client IP address.
+2. Export audit log records.
+3. [Show or hide columns in the table](https://help.zscaler.com/unified/managing-table-columns).
+4. View and manage the filters applied to audit log records. The number displayed next to the filter icon indicates the number of active filters.
+5. Apply filters to view specific information. After selecting the filter criteria, select the apply filters button to display the matching audit log records.
+6. Clear all applied filters and reset to the default page view. The reset button appears after you apply filters.
+7. View the audit logs. For each record, you can see:
+  - **Timestamp:** The local time of the admin's last login or last logout.
+  - **Action:** The action (create, delete, sign in, sign out, and update) performed by the admin.
+  - **Category:** The module in which the action was performed.
+  - **Subcategory:** The specific section in the module.
+  - **Resource:** The specific configuration item associated with the action performed by the admin.
+  - **Admin ID:** The admin's login ID.
+  - **Client IP:** The source IP address of the client.
+  - **Result:** The outcome of the action performed by the admin.
+  - View the configuration changes for each action.
 
-[Image: Audit Logs page]
+[Image: The filters for the Audit Log page]
 
-- Create
-- Delete
-- Sign In
-- Sign Out
-- Update
+Compare the configuration before and after a change:
 
-You can view visual differences between pre- and post-configuration changes:
+[Image: The types of pre-configuration and post-configuration changes you can view.]
 
-- View additions and deletions by clicking the [Image: The view additions and deletions icon] icon. See an example of an addition. See image.
-- View updates by clicking the [Image: The view updates icon] icon. See an example of modifications to a policy. See image.
+- View updates: Displays modifications to existing configurations. See image.
+- View additions and deletions: Displays configuration items that were added or deleted. See image.
 
 [Image: An example of an addition configuration change]
 
 [Image: An example of a modification configuration change]
-
-- Activate Policy
-- App Profiles
-- Device Overview
-- Device Posture
-- Forwarding Profile
-- IdP User Agent
-- Login
-- Trusted Networks
-- Zscaler Client Connector IdP
-- Zscaler Client Connector Notifications
-- Zscaler Client Connector Store
-- Zscaler Client Connector Support
-- Zscaler Service Entitlement
-
-- Activate Policy
-- Advanced Configuration
-- Android App Profiles
-- App Fail Open
-- App Supportability
-- AUP Settings
-- Device Cleanup
-- Device Posture
-- End Point Integration
-- Export Enrolled Devices
-- Force Remove Device
-- Forwarding Profile
-- IdP User Agent
-- iOS App Profiles
-- Login
-- macOS App Profiles
-- Reminder Notification Settings
-- Soft Remove Device
-- System Tray Notification Settings
-- Traceroute Policy
-- Trusted Networks
-- Update Applications
-- User Privacy
-- Windows App Profiles
-- ZPA Service Entitlement
-- Zscaler Client Connector IdP
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -2709,18 +2658,18 @@ To allow non-admin users access to the Zscaler program data folder to access log
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/allowing-traffic-id-federation-url-bypassing-zscaler-client-connector","lastmod":"2026-11-17T16:43Z","nid":"1285516"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/allowing-traffic-id-federation-url-bypassing-zscaler-client-connector","lastmod":"2026-11-24T16:19Z","nid":"1285516"} -->
 ## Allowing Traffic to the ID Federation URL by Bypassing Zscaler Client Connector
 
 - Source: https://help.zscaler.com/zscaler-client-connector/allowing-traffic-id-federation-url-bypassing-zscaler-client-connector
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Interoperability > Allowing Traffic to the ID Federation URL by Bypassing Zscaler Client Connector
-- Last modified: 2026-11-17T16:43Z
+- Last modified: 2026-11-24T16:19Z
 - Summary: How to allow users to bypass Zscaler Client Connector when they browse to the identity federation URL for authentication.
 
 To allow users to bypass Zscaler Client Connector when they browse to your organization’s identity federation URL for authentication, add a custom PAC file to their [app profile](https://help.zscaler.com/zscaler-client-connector/about-zscaler-app-profiles):
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector** > ***<OS>***.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector** > **<OS>**.
 2. On the **App Profiles** tab, either:
   - On the row of an existing policy, click **Edit** (✎).
   - Click **Add <OS> Policy** to create a new policy.
@@ -4314,13 +4263,13 @@ This article provides a summary of all new features and enhancements released pe
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/client-connector-app-release-summary-2026","lastmod":"2026-11-20T14:35Z","nid":"1535130"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/client-connector-app-release-summary-2026","lastmod":"2026-11-29T01:00Z","nid":"1535130"} -->
 ## Client Connector App Release Summary (2026)
 
 - Source: https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Release Notes > Zscaler Client Connector Release Notes (per OS) > Client Connector App Release Summary (2026)
-- Last modified: 2026-11-20T14:35Z
+- Last modified: 2026-11-29T01:00Z
 - Summary: Zscaler Client Connector app release summary for updates deployed, per OS and version, in 2026.
 
 This article provides a summary of all new features and enhancements released per operating system (OS) for the Zscaler Client Connector app. To successfully update to the latest version of Zscaler Client Connector, see [Best Practices for Updating Latest Versions of Zscaler Client Connector Application](https://help.zscaler.com/zscaler-client-connector/best-practices-updating-latest-version-zscaler-client-connector-application).
@@ -4918,13 +4867,13 @@ You can use and manage dedicated proxy ports in the Zscaler Admin Console. To le
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-default-ui-experience","lastmod":"2026-10-07T10:28Z","nid":"1546619"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-default-ui-experience","lastmod":"2026-11-27T06:06Z","nid":"1546619"} -->
 ## Configuring the Default UI Experience
 
 - Source: https://help.zscaler.com/zscaler-client-connector/configuring-default-ui-experience
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Platform and Authentication Management > Configuring the Default UI Experience
-- Last modified: 2026-10-07T10:28Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: How to configure the default UI experience for end users of Zscaler Client Connector
 
 Zscaler Client Connector version 5.0 introduced a modernized version of the app that provides users with clear status and actionable, natural-language guidance, while keeping technical details within easy reach if they need to engage Zscaler Support. You can use this setting to determine which version of the app is the default for users. The default value is enabled.
@@ -12904,27 +12853,34 @@ To enable **Use Device Groups in Service Entitlement**for iOS:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/enabling-digital-experience-all-users","lastmod":"2026-11-06T20:06Z","nid":"1497836"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/enabling-digital-experience-all-users","lastmod":"2026-11-24T13:59Z","nid":"1497836"} -->
 ## Enabling Digital Experience for All Users
 
 - Source: https://help.zscaler.com/zscaler-client-connector/enabling-digital-experience-all-users
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Service Entitlement > Enabling Digital Experience for All Users
-- Last modified: 2026-11-06T20:06Z
-- Summary: Information on the Zscaler Service Entitlement feature and how to enable Digital Experience for all users.
+- Last modified: 2026-11-24T13:59Z
+- Summary: Information on the Zscaler Service Entitlement feature and how to enable Digital Experience (ZDX) for all users.
 
-You can use Zscaler Service Entitlement to enable Digital Experience for all users. To learn more, see [Creating Device Groups](https://help.zscaler.com/zscaler-client-connector/create-device-groups).
+You can use Zscaler Service Entitlement to enable Digital Experience (ZDX) for all users. To learn more, see [Creating Device Groups](https://help.zscaler.com/zscaler-client-connector/create-device-groups).
 
 ## Enabling Digital Experience for All Users
 
-To enable Digital Experience for all users:
+To enable ZDX for all users:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **Client Connector Entitlement**> **Digital Experience**.
 2. Click **Edit**.
-3. To enable Digital Experience for all users, ensure that **ZDX Enabled by Default** is enabled. If this setting is disabled and posture based service feature is enabled, you can enable [Digital Experience Device Groups](https://help.zscaler.com/zscaler-client-connector/enabling-zdx-device-groups).
+3. Select **ZDX Enabled by Default**. If this setting is disabled and posture-based service feature is enabled, you can enable [Digital Experience Device Groups](https://help.zscaler.com/zscaler-client-connector/enabling-zdx-device-groups).
 4. Click **Save**.
 
 This updates your users' devices the next time they connect. If they are already connected, the devices automatically update in 60 minutes. To manually update their devices, users can go into Zscaler Client Connector and click **Update Policy** from the **More** window. After manually refreshing, they must reauthenticate on the **Digital Experience** window.
+
+If you're deploying both ZDX and Private Access App Connector, Zscaler recommends an App Connector to have the following:
+
+- 8 GB RAM
+- 4 CPU cores
+
+To learn more, see [App Connector Deployment Prerequisites](https://help.zscaler.com/zpa/connector-deployment-prerequisites).
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -14125,13 +14081,13 @@ This article provides a summary of all new features and enhancements per Zscaler
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/release-upgrade-summary-2026","lastmod":"2026-11-20T08:24Z","nid":"1534303"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/release-upgrade-summary-2026","lastmod":"2026-11-25T20:55Z","nid":"1534303"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/zscaler-client-connector/release-upgrade-summary-2026
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Release Notes > Zscaler Client Connector Portal Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-11-20T08:24Z
+- Last modified: 2026-11-25T20:55Z
 - Summary: Zscaler Client Connector Portal Release Upgrade Summary for service updates deployed per cloud in 2026.
 
 This article provides a summary of all new features and enhancements per Zscaler cloud for the Zscaler Client Connector service. Zscaler will email a notification to your organization's registered support contacts approximately one week before your cloud is upgraded. To see scheduled maintenance updates for your cloud, visit the [Trust Portal](https://trust.zscaler.com).

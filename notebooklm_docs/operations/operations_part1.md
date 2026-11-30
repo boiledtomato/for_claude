@@ -1,7 +1,7 @@
 # Zscaler Help — Deployment / Operations / Terms (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-11-23 11:12 UTC
+Generated: 2026-11-30 12:14 UTC
 Articles in this file: 94
 
 ---
@@ -434,13 +434,13 @@ Announcement date: Jun 11, 2026
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/product-usage-terms/end-support-cloud-connector-repository-certificate","lastmod":"2026-10-21T21:06Z","nid":"1546096"} -->
+<!-- ZS-ARTICLE {"url":"/product-usage-terms/end-support-cloud-connector-repository-certificate","lastmod":"2026-11-27T06:06Z","nid":"1546096"} -->
 ## End-of-Support for Cloud Connector Repository Certificate
 
 - Source: https://help.zscaler.com/product-usage-terms/end-support-cloud-connector-repository-certificate
 - Product: Product Usage Terms & Policies
 - Path: Product Usage Terms & Policies > EOS & EOL Announcements > End-of-Support for Cloud Connector Repository Certificate
-- Last modified: 2026-10-21T21:06Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: End-of-Support (EOS) for Cloud Connector TLS repository certificate.
 
 The TLS certificate for the Zscaler Cloud Connector software update repository will expire on March 18, 2027. To preserve software update functionality and avoid deployment failures, customers must update their virtual machines or use the latest marketplace images. Zscaler recommends that all customers complete these updates by December 31, 2026:
@@ -663,22 +663,22 @@ Announcement date: August 30, 2026
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/product-usage-terms/eos-and-eol-policy","lastmod":"2025-02-03T07:01Z","nid":"1269766"} -->
+<!-- ZS-ARTICLE {"url":"/product-usage-terms/eos-and-eol-policy","lastmod":"2026-11-25T09:13Z","nid":"1269766"} -->
 ## EOS and EOL Policy
 
 - Source: https://help.zscaler.com/product-usage-terms/eos-and-eol-policy
 - Product: Product Usage Terms & Policies
 - Path: Product Usage Terms & Policies > Product Policy & Support > EOS and EOL Policy
-- Last modified: 2025-02-03T07:01Z
+- Last modified: 2026-11-25T09:13Z
 - Summary: Description of the Zscaler End-of-Sale (EOS) and End-of-Life (EOL) policies.
 
-This policy is effective as of August 1st, 2017.
+This policy is effective as of November 25th, 2026.
 
 Zscaler services and products (collectively the “Products”) are continuously improved and earlier versions of the Products may reach their End-of-Life (EOL) as new versions of the Products supersede them. This policy is a guide for customers and partners regarding the milestones and timeframes for when a Product reaches EOL. This policy is provided to assist customers and partners in planning and successfully transitioning to current versions of the Products or new Products, and covers the following three areas:
 
 1. Zscaler SaaS Products
 2. Zscaler Software Products
-3. Zscaler Hardware
+3. Zscaler Hardware Products
 
 ## Zscaler SaaS Products
 
@@ -686,7 +686,7 @@ Zscaler SaaS Products are upgraded regularly with the current version replacing 
 
 | SaaS Products Milestones | Timeframe | Description |
 | --- | --- | --- |
-| End-of-Sale (EOS) | Zscaler notification at least 90 days before EOS | SaaS Product is no longer available for new orders. However, the SaaS Product may be renewed to extend an existing contract or to add more users through its EOL date. Zscaler will continue to provide support for the Product until the EOL for the Product. |
+| End-of-Sale (EOS) | Zscaler notification at least 90 days before EOS date | SaaS Product is no longer available for new orders. However, the SaaS Product may be renewed to extend an existing contract or to add more users through its EOL date. Zscaler will continue to provide support for the Product until the EOL for the Product. |
 | End-of-Life (EOL) | EOL at least 1 year after the EOS date | After EOL, the SaaS Product will no longer be available and customers with existing contracts that extend beyond the EOL date will be offered either an upgrade path or replacement or Zscaler will support the current Product until the end of the then-current contract term without renewal. |
 
 ## Zscaler Software Products
@@ -703,20 +703,22 @@ In some cases, an organization may elect to use a Software Product version that 
 
 | Software Products Milestones | Timeframe | Description |
 | --- | --- | --- |
-| End-of-Sale (EOS) | Zscaler notification at least 60 days before EOS | EOS Software Products are no longer available for purchase or download by customers or partners. Supported Versions of EOS Software Products are eligible for patch and maintenance upgrades until the EOL of the Product. |
+| End-of-Sale (EOS) | Zscaler notification at least 60 days before EOS date | EOS Software Products are no longer available for purchase or download by customers or partners. Supported Versions of EOS Software Products are eligible for patch and maintenance upgrades until the EOL of the Product. |
 | End-of-Life (EOL) | EOL at least 6 months after the EOS date | After EOL, the Software Product is no longer eligible for patch or maintenance upgrades or support, and no longer has any supported versions. Existing contracts for Software Products that extend beyond the EOL date will be offered either an upgrade path to a replacement Software Product or Zscaler will support the EOL Software Product through the end of the then-current contract term without renewal. |
 
-## Zscaler Hardware
+## Zscaler Hardware Products
 
-To maintain cloud standards and support new technologies for customers and partners that lease hardware as part of the Zscaler solution, Zscaler initiates the replacement of Zscaler-owned hardware, whether it is in a third party datacenter or on-premises at a customer or partner site. This is called Hardware Refresh. Hardware Refresh is a necessary component of maintaining the operation of Zscaler Products and is done in coordination with customers and partners as part of the Zscaler Hardware Refresh Lifecycle described below. Customers and partners are notified of hardware refresh dates according the following table.
+To maintain cloud standards and support new technologies for customers and partners that use hardware as part of the Zscaler solution, Zscaler may, at its discretion, replace Zscaler-owned hardware, whether it is in a third party datacenter or on-premises at a customer or partner site. Hardware replacement is done in coordination with customers and partners as part of the Zscaler Hardware Replacement Lifecycle described below. Customers and partners are notified of hardware lifecycle dates according to the following table:
 
-| Hardware Refresh Cycle | Timeframe | Description |
+| Hardware Replacement Lifecycle | Timeframe | Description |
 | --- | --- | --- |
-| Refresh Date | In most cases, about 5 years from the subscription start date for the Zscaler-owned hardware | The Refresh Date is the date by which Zscaler-owned hardware is to be replaced. Usually this is about 5 years from the subscription start date; however, Zscaler may refresh hardware at any time to support new innovations. |
-| Refresh Notification | Zscaler notification at least 90 days before Refresh Date | Refresh Notification is a communication from Zscaler to customers and partners with the recommended Zscaler-owned new hardware shipment date and prior hardware return date. The specific shipment and return dates are then determined in consultation with the customer or partners. In some cases, upgrades may be expedited in order to support new functionality. |
-| Refresh Shipment Date | Date new Zscaler-owned hardware is shipped | Date new Zscaler-owned equipment is shipped. It is recommended that the Refresh Shipment Date be prior to the Refresh Date of the hardware to be replaced. |
-| Hardware Return Date | Unless otherwise agreed to by Zscaler, a maximum of 90 days after the Refresh Shipment Date | The Hardware Return Date is the date by which the replaced hardware is due to be received by Zscaler. Zscaler Service Level Agreements (SLAs) will not be available to Products running on hardware being used after its Hardware Return Date. At Zscaler’s option, hardware not returned to Zscaler within 90 days from the Hardware Return Date may be subject to additional asset recovery mitigation. |
-| End-of-Life (EOL) | EOL 1 year after Refresh Date | Specific hardware may have an EOL date, which is the latest date the hardware can be used in production. SLAs are not available to Products running on hardware being used after its EOL date. Unless there is an urgent reason to refresh sooner, the EOL date will be 1 year after the Refresh Date. |
+| End-of-Sale (EOS) | Zscaler notification at least 90 days before EOS date | Zscaler no longer produces the hardware, and it is no longer available for new orders. Zscaler will provide a comparable product for future orders and expansions. The EOS notification will identify the affected hardware, the EOS date, and the comparable product. |
+| End-of-Support | Determined by Zscaler; Zscaler notification at least 6 months before the End-of-Support date | Zscaler can no longer support the hardware in accordance with Zscaler’s support obligations. Zscaler determines End-of-Support dates based on hardware supportability, operational requirements, and the availability of current technologies. Zscaler will continue to support hardware throughout its useful life during the applicable subscription term. Provided the customer maintains a current subscription for the applicable hardware, Zscaler will provide a supported replacement product for existing deployments to maintain the functional equivalency and performance specifications of the applicable Products. In its sole discretion, Zscaler may also replace hardware at any time to support new innovations. The End-of-Support notification will identify the End-of-Support date, the replacement product, the recommended shipment date for the replacement hardware, and the Hardware Return Date (described below). |
+| End-of-Life (EOL) | Determined by Zscaler; Zscaler notification at least 6 months before the End-of-Life (EOL) date | Zscaler no longer produces and no longer supports the hardware, and is the latest date the hardware can be used in production. Zscaler Service Level Agreements (SLAs) are not available for products running on hardware being used after its EOL date. Provided the customer maintains a current subscription for the applicable hardware, Zscaler will provide a replacement product for existing deployments. The replacement product is provided solely to maintain the functional equivalency and performance specifications of the applicable Products and is selected by Zscaler in its sole discretion. A comparable product will be available for future orders and expansions. |
+
+### Replacement and Return of Hardware
+
+The specific shipment date for replacement hardware and the Hardware Return Date are determined in consultation with the customer or partner. Unless otherwise agreed to by Zscaler, the Hardware Return Date is a maximum of 90 days after the replacement hardware is shipped. The Hardware Return Date is the date by which the replaced hardware is due to be received by Zscaler. Zscaler SLAs will not be available to Products running on hardware being used after its Hardware Return Date. At Zscaler’s option, hardware not returned to Zscaler within 90 days from the Hardware Return Date may be subject to additional asset recovery mitigation.
 
 ## General Disclaimer for All Products
 
@@ -1382,8 +1384,8 @@ If none of the above steps help, submit a case to [Zscaler Support](https://help
 ## Allow Due to Insufficient App Data
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/allow-due-insufficient-app-data
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Firewall Issues > Allow Due to Insufficient App Data
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Firewall Issues > Allow Due to Insufficient App Data
 - Last modified: 2026-10-13T07:06Z
 - Summary: This action is logged by the Service Edge when its Deep Packet Inspection (DPI) engine could not identify the network application. This typically happens when the connection gets terminated before enough packets can be processed to extract the required data.
 
@@ -1719,8 +1721,8 @@ The following is a list of troubleshooting options:
 ## How to Analyze HTTP Headers
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/how-analyze-http-headers
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Debugging Tools > How to Analyze HTTP Headers
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Debugging Tools > How to Analyze HTTP Headers
 - Last modified: 2026-10-13T07:06Z
 - Summary: Although most browsers allow exporting HTTP headers with or without data to a .har file, Fiddler typically saves them to a .saz file.
 
@@ -1839,8 +1841,8 @@ For instructions on what to do if Zscaler Client Connector is enabled on the sys
 ## How to Determine Whether a Website Is Using QUIC
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/how-determine-if-website-using-quic
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Debugging Tools > How to Determine Whether a Website Is Using QUIC
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Debugging Tools > How to Determine Whether a Website Is Using QUIC
 - Last modified: 2026-10-13T07:06Z
 - Summary: You can use any of the following approaches to determine if a website is using QUIC: Browser Developer tools, Firewall Insights logs, and Client packet capture.
 
@@ -1894,8 +1896,8 @@ To use a client packet capture to verify QUIC:
 ## How to Resolve User-Defined Category Conflicts
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/how-resolve-user-defined-category-conflicts
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Debugging Tools > How to Resolve User-Defined Category Conflicts
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Debugging Tools > How to Resolve User-Defined Category Conflicts
 - Last modified: 2026-10-13T07:06Z
 - Summary: Sometimes you might notice that you have configured a URL or a keyword under a specific category but the expected category does not show up in the Web Insights logs for the URL even though the URL matches.
 
@@ -2174,8 +2176,8 @@ If none of the above steps help, please submit a case to [Zscaler Support](https
 ## Internet & SaaS Access Control Policies Support Troubleshooting Runbook
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/internet-saas-access-control-policies-support-troubleshooting-runbook-0
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Internet & SaaS Access Control Policies Support Troubleshooting Runbook
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Internet & SaaS Access Control Policies Support Troubleshooting Runbook
 - Last modified: 2026-10-21T07:06Z
 - Summary: This Zscaler runbook outlines troubleshooting steps for Internet & SaaS access control policies.
 
@@ -5336,8 +5338,8 @@ If none of the above steps help, submit a case to [Zscaler Support](https://help
 ## Private Access App Connector Support Troubleshooting Runbook
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/private-access-app-connector-support-troubleshooting-runbook
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Private Access App Connector Support Troubleshooting Runbook
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Private Access App Connector Support Troubleshooting Runbook
 - Last modified: 2026-09-20T07:06Z
 - Summary: The Private Access App Connector Support Troubleshooting Runbook is designed to assist in troubleshooting issues with the Private Access App Connector to maintain seamless connectivity and service. It offers clear, actionable steps for diagnosing and resolving problems while highlighting the importance of following Zscaler best practices.
 
@@ -7284,8 +7286,8 @@ You can add a new SSL Inspection rule with the action **Inspect**and more specif
 ## Unable to Access Specific Websites or Applications
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/unable-access-specific-websites-or-applications
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Web Access Issues > Unable to Access Specific Websites or Applications
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Web Access Issues > Unable to Access Specific Websites or Applications
 - Last modified: 2026-10-13T07:06Z
 - Summary: This runbook article describes how to determine if a URL was blocked because the Zscaler service was unable to access specific websites or applications.
 
@@ -7415,8 +7417,8 @@ Possible solutions include:
 ## Untrusted Server Certificate Gets Allowed
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/untrusted-server-certificate-gets-allowed
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > SSL Inspection Issues > Untrusted Server Certificate Gets Allowed
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > SSL Inspection Issues > Untrusted Server Certificate Gets Allowed
 - Last modified: 2026-10-13T07:06Z
 - Summary: This article describes how to determine if URLs weren't inspected due to an untrusted server certificate that was allowed.
 
@@ -8118,13 +8120,13 @@ On the API Keys page (Administration > API > Workflow Automation API), you can d
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/about-audit-logs","lastmod":"2026-09-24T11:28Z","nid":"1455406"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/about-audit-logs","lastmod":"2026-11-26T02:18Z","nid":"1455406"} -->
 ## About Audit Logs
 
 - Source: https://help.zscaler.com/workflow-automation/about-audit-logs
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Alerts and Settings > About Audit Logs
-- Last modified: 2026-09-24T11:28Z
+- Last modified: 2026-11-26T02:18Z
 - Summary: Information regarding audit logs within Workflow Automation.
 
 The Audit Logs page records and displays the actions that every admin performs in Workflow Automation and the actions that occur through the Workflow Automation APIs.
@@ -8172,7 +8174,7 @@ On the Audit Logs page (Data Explorer > Audit Logs > Workflow Automation), you c
     - Template Mapping
     - Workflow Definition
     - Workflow Definition Mapping
-  - **Admin ID**: The login ID of the admin who performed the actions in Workflow Automation. If the admin has a shared login ID, this field displays no value.
+  - **Admin**: The login ID of the admin who performed the actions in Workflow Automation. This field records the admin ID as **System** for actions performed by the Zscaler service (e.g., product update-related changes). See image.
   - **Change Notes**: The metadata of the configuration changes that occurred in Workflow Automation.
 6. View configuration changes.
 
@@ -8183,6 +8185,8 @@ There are three types of actions you can view:
 - Insert. The following image displays an example of a CSV upload insert: See image.
 - Update. The following image displays an example of an update to an incident group: See image.
 - Delete. The following image displays an example of a deleted API key: See image.
+
+[Image: The Audit Logs table displaying System as the Admin ID for actions performed by the Zscaler service]
 
 [Image: Audit Logs page]
 
@@ -8195,13 +8199,13 @@ There are three types of actions you can view:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/adding-email-notification-templates","lastmod":"2026-10-16T08:09Z","nid":"1495191"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/adding-email-notification-templates","lastmod":"2026-11-27T06:06Z","nid":"1495191"} -->
 ## Adding Email Notification Templates
 
 - Source: https://help.zscaler.com/workflow-automation/adding-email-notification-templates
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Notifications > Adding Email Notification Templates
-- Last modified: 2026-10-16T08:09Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: Information on how to configure various email notification templates on the Notification Template page in Workflow Automation.
 
 Workflow Automation allows you to create various email notification templates using the email template builder to send notifications to the DLP admins, managers, approvers, and end users. The email template builder ensures that the email notification template displays properly to all email clients.
@@ -9463,13 +9467,13 @@ To add a Slack notification template:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/configuring-amazon-web-services-dlp-application-integration-using-cloud-cloud-incident-forwarding","lastmod":"2026-10-14T12:35Z","nid":"1531125"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/configuring-amazon-web-services-dlp-application-integration-using-cloud-cloud-incident-forwarding","lastmod":"2026-11-27T06:06Z","nid":"1531125"} -->
 ## Configuring the Amazon Web Services DLP Application Integration Using Cloud-to-Cloud Incident Forwarding
 
 - Source: https://help.zscaler.com/workflow-automation/configuring-amazon-web-services-dlp-application-integration-using-cloud-cloud-incident-forwarding
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Incident Management > Integrations > Configuring the Amazon Web Services DLP Application Integration Using Cloud-to-Cloud Incident Forwarding
-- Last modified: 2026-10-14T12:35Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: Information on integrating Workflow Automation DLP Application with AWS using Zscaler Cloud-to-Cloud Incident Forwarding.
 
 Workflow Automation DLP application integration with an Amazon Web Services (AWS) EC2 instance using Zscaler Cloud-to-Cloud Incident Forwarding enables your organization to send Data Loss Prevention (DLP) incident metadata and evidence files to your organization's AWS Simple Storage Service (S3) buckets in your AWS account without deploying appliances.
@@ -10403,13 +10407,13 @@ To learn more about configuring the ZIR in AWS, see [Configuring the Zscaler Inc
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/configuring-azure-dlp-application-integration-using-cloud-cloud-incident-forwarding","lastmod":"2026-10-20T21:06Z","nid":"1531120"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/configuring-azure-dlp-application-integration-using-cloud-cloud-incident-forwarding","lastmod":"2026-11-27T06:06Z","nid":"1531120"} -->
 ## Configuring the Azure DLP Application Integration Using Cloud-to-Cloud Incident Forwarding
 
 - Source: https://help.zscaler.com/workflow-automation/configuring-azure-dlp-application-integration-using-cloud-cloud-incident-forwarding
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Incident Management > Integrations > Configuring the Azure DLP Application Integration Using Cloud-to-Cloud Incident Forwarding
-- Last modified: 2026-10-20T21:06Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: Information on how to configure Workflow Automation Azure DLP application integration using Cloud-to-Cloud Incident Forwarding.
 
 Workflow Automation DLP application integration with an Azure instance using Zscaler Cloud-to-Cloud Incident Forwarding enables your organization to send Data Loss Prevention (DLP) incident metadata and evidence files to your organization's Azure storage containers in your Azure account without deploying appliances.
@@ -11558,13 +11562,13 @@ After you configure the DLP application integration, the DLP incidents that occu
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/configuring-dlp-application-integration-using-google-cloud-platform","lastmod":"2026-10-14T12:59Z","nid":"1532057"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/configuring-dlp-application-integration-using-google-cloud-platform","lastmod":"2026-11-27T06:06Z","nid":"1532057"} -->
 ## Configuring the DLP Application Integration Using Google Cloud Platform
 
 - Source: https://help.zscaler.com/workflow-automation/configuring-dlp-application-integration-using-google-cloud-platform
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Incident Management > Integrations > Configuring the DLP Application Integration Using Google Cloud Platform
-- Last modified: 2026-10-14T12:59Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: How to configure DLP application integration using Google Cloud Platform.
 
 Google Cloud Platform (GCP) only supports the Cloud-to-Cloud Incident Forwarding method for DLP application integration in Workflow Automation.
@@ -12690,13 +12694,13 @@ To view the details for a custom email domain:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-dlp-aws-application-integrations-workflow-automation","lastmod":"2026-11-21T06:06Z","nid":"1417866"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-dlp-aws-application-integrations-workflow-automation","lastmod":"2026-11-26T01:56Z","nid":"1417866"} -->
 ## Managing DLP Amazon Web Services Application Integrations in Workflow Automation
 
 - Source: https://help.zscaler.com/workflow-automation/managing-dlp-aws-application-integrations-workflow-automation
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Incident Management > Integrations > Managing DLP Amazon Web Services Application Integrations in Workflow Automation
-- Last modified: 2026-11-21T06:06Z
+- Last modified: 2026-11-26T01:56Z
 - Summary: How to manage Data Loss Prevention (DLP) Amazon Web Services application integrations in Workflow Automation.
 
 Application integration is the step required to connect the source of the DLP incidents (i.e., Internet & SaaS (ZIA)) to Workflow Automation. Super admins or admins with Full or Restricted access to Workflow Automation can configure the DLP application integration. Before your organization's DLP incidents are available for review and remediation on the Incidents page in the Zscaler Admin Console, the DLP Amazon Web Services (AWS) application integration must be configured. To learn more, see [Configuring the DLP Application Integration Using Amazon Web Services](https://help.zscaler.com/workflow-automation/configuring-dlp-application-integration-using-amazon-web-services).
@@ -12758,7 +12762,7 @@ To edit a DLP AWS application integration in Workflow Automation:
   - In the tile view, under **Connected Apps,**click anywhere on the **DLP** AWS tile.
   - In the list view, in the **Connected Apps** section, click **View Details**next to the DLP AWS app integration.
 5. On the **Zscaler DLP Integration** details page, click the **Edit** icon next to the connected account you want to edit. The edit **Zscaler DLP Integration** page appears. See image.
-6. On the edit **Zscaler DLP Integration** page, edit any of the fields that are displayed except for the **IAM-Cross-Account Role External ID** field. For integrations with a Deleted status, you can only edit the data privacy field settings. If you have overridden privacy settings for end users, managers, and approvers on the **Privacy Settings** page, a banner appears at the top of the **Privacy Settings** section stating that the privacy setting override is currently active. You cannot edit those privacy settings on this page. You can edit or reset those privacy settings on the [Privacy Settings](https://help.zscaler.com/workflow-automation/managing-privacy-settings-end-users-managers-and-approvers) page. See image.
+6. On the edit **Zscaler DLP Integration** page, edit any of the fields that are displayed except for the **IAM-Cross-Account Role External ID** field. For integrations with a Deleted status, you can only edit the data privacy field settings. If you have overridden privacy settings for end users, managers, and approvers on the **User Portal** page, a banner appears at the top of the **Privacy Settings** section stating that the privacy setting override is currently active. You cannot edit those privacy settings on this page. You can edit or reset those privacy settings on the [User Portal](https://help.zscaler.com/workflow-automation/managing-privacy-settings-end-users-managers-and-approvers) page. See image.
 7. Click **Validate**.The system validates the account credentials that are entered with the AWS integration. It verifies that the IAM Cross-Account Role ARN entry is valid, and it also checks if the format is correct for the SNS Topic ARN. The integration can only be changed if it passes validation. If the validation fails for any reason or if the configuration has been created or updated with the wrong values, the admin must disable and re-enable the integration after they have corrected the values for the integration.
 8. Click **Save Changes**.
 
@@ -12851,13 +12855,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-dlp-azure-application-integrations-workflow-automation","lastmod":"2026-11-21T06:06Z","nid":"1452631"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-dlp-azure-application-integrations-workflow-automation","lastmod":"2026-11-26T02:00Z","nid":"1452631"} -->
 ## Managing DLP Azure Application Integrations in Workflow Automation
 
 - Source: https://help.zscaler.com/workflow-automation/managing-dlp-azure-application-integrations-workflow-automation
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Incident Management > Integrations > Managing DLP Azure Application Integrations in Workflow Automation
-- Last modified: 2026-11-21T06:06Z
+- Last modified: 2026-11-26T02:00Z
 - Summary: How to manage Data Loss Prevention (DLP) Azure application integrations in Workflow Automation.
 
 Application integration is the step required to connect the source of the DLP incidents (i.e., Internet & SaaS (ZIA)) to Workflow Automation. Super admins or admins with Full or Restricted access to Workflow Automation can configure the DLP Azure application integration. Before your organization's DLP incidents are available for review and remediation on the Incidents page in the Zscaler Admin Console, the DLP Azure application integration must be configured. To learn more, see [Configuring the DLP Application Integration Using Azure](https://help.zscaler.com/workflow-automation/configuring-dlp-application-integration-using-azure).
@@ -12920,7 +12924,7 @@ To edit a DLP Azure application integration in Workflow Automation:
   - In the tile view, under **Connected Apps,**click anywhere on the **DLP Azure** tile.
   - In the list view, in the **Connected Apps** section, click **View Details**next to the DLP Azure app integration.
 5. On the **Zscaler DLP Azure Integration** details page, click the **Edit** icon next to the connected account you want to edit. The edit **Zscaler DLP Azure Integration** page appears. See image.
-6. On the edit **Zscaler DLP Azure Integration** page, edit any of the fields that are displayed. For integrations with a Deleted status, you can only edit the data privacy field settings. If you have overridden privacy settings for end users, managers, and approvers on the **Privacy Settings** page, a banner appears at the top of the **Privacy Settings** section stating that the privacy setting override is currently active. You cannot edit those privacy settings on this page. You can edit or reset those privacy settings on the [Privacy Settings](https://help.zscaler.com/workflow-automation/managing-privacy-settings-end-users-managers-and-approvers) page. See image.
+6. On the edit **Zscaler DLP Azure Integration** page, edit any of the fields that are displayed. For integrations with a Deleted status, you can only edit the data privacy field settings. If you have overridden privacy settings for end users, managers, and approvers on the **User Portal** page, a banner appears at the top of the **Privacy Settings** section stating that the privacy setting override is currently active. You cannot edit those privacy settings on this page. You can edit or reset those privacy settings on the [User Portal](https://help.zscaler.com/workflow-automation/managing-privacy-settings-end-users-managers-and-approvers) page. See image.
 7. Click **Validate**. The system validates the account credentials that are entered with the Azure integration. It also checks whether the format is correct for the **Event Grid System Topic Resource ID** You can only add the integration if it passes validation. If the validation fails for any reason, or if the configuration has been created or updated with the wrong values, you must disable and re-enable the integration after you correct the values for the integration.
 8. Click **Save Changes**.
 
@@ -13013,13 +13017,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-dlp-gcp-application-integrations-workflow-automation","lastmod":"2026-11-20T06:06Z","nid":"1532120"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-dlp-gcp-application-integrations-workflow-automation","lastmod":"2026-11-26T01:57Z","nid":"1532120"} -->
 ## Managing DLP GCP Application Integrations in Workflow Automation
 
 - Source: https://help.zscaler.com/workflow-automation/managing-dlp-gcp-application-integrations-workflow-automation
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Incident Management > Integrations > Managing DLP GCP Application Integrations in Workflow Automation
-- Last modified: 2026-11-20T06:06Z
+- Last modified: 2026-11-26T01:57Z
 - Summary: How to manage Data Loss Prevention (DLP) GCP application integrations in Workflow Automation.
 
 Application integration connects the source of Data Loss Prevention (DLP) incidents (i.e., Internet & SaaS (ZIA)) to Workflow Automation. Super admins or admins with Full or Restricted access to Workflow Automation can configure the DLP Google Cloud Platform (GCP) application integration. Before your organization's DLP incidents are available for review and remediation on the Incidents page in the Zscaler Admin Console, you must configure DLP GCP application integration. To learn more, see [Configuring the DLP Application Integration Using Google Cloud Platform](https://help.zscaler.com/workflow-automation/configuring-dlp-application-integration-using-google-cloud-platform).
@@ -13079,7 +13083,7 @@ To edit a DLP GCP application integration in Workflow Automation:
   - In the tile view, click anywhere on the **DLP GCP** tile under **Connected Apps**.
   - In the list view, click **View Details**next to the DLP GCP app integration in the **Connected Apps** section.
 5. On the **Zscaler DLP GCP Integration** details page, click the **Edit** icon next to the connected account you want to edit. The edit **Zscaler DLP GCP Integration** page appears. See image.
-6. On the edit **Zscaler DLP GCP Integration** page, edit any of the fields. For integrations with a Deleted status, you can only edit the data privacy field settings. If you have overridden privacy settings for end users, managers, and approvers on the **Privacy Settings** page, a banner appears at the top of the **Privacy Settings** section stating that the privacy setting override is currently active. You cannot edit those privacy settings on this page. You can edit or reset those privacy settings on the [Privacy Settings](https://help.zscaler.com/workflow-automation/managing-privacy-settings-end-users-managers-and-approvers) page. See image.
+6. On the edit **Zscaler DLP GCP Integration** page, edit any of the fields. For integrations with a Deleted status, you can only edit the data privacy field settings. If you have overridden privacy settings for end users, managers, and approvers on the **User Portal** page, a banner appears at the top of the **Privacy Settings** section stating that the privacy setting override is currently active. You cannot edit those privacy settings on this page. You can edit or reset those privacy settings on the [User Portal](https://help.zscaler.com/workflow-automation/managing-privacy-settings-end-users-managers-and-approvers) page. See image.
 7. Click **Validate**. The system validates the account credentials that are entered with the GCP integration. You can only add the integration if it passes validation. If the validation fails for any reason, or if the configuration has been created or updated with the wrong values, you must disable and re-enable the integration after you correct the values for the integration.
 8. Click **Save Changes**.
 
@@ -13383,13 +13387,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-incident-group-mappings","lastmod":"2026-11-22T06:06Z","nid":"1418161"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-incident-group-mappings","lastmod":"2026-11-29T06:06Z","nid":"1418161"} -->
 ## Managing Incident Group Mappings
 
 - Source: https://help.zscaler.com/workflow-automation/managing-incident-group-mappings
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Incident Management > Managing Incident Group Mappings
-- Last modified: 2026-11-22T06:06Z
+- Last modified: 2026-11-29T06:06Z
 - Summary: How to manage incident group mappings in Workflow Automation.
 
 An incident group mapping specifies the incidents that are associated with the incident group. Only admins with full access to Workflow Automation can map the incident groups. Incident groups are mapped to one or more of the attributes available in an incident transaction. These mappings can be simple or more complex to meet your requirements. After incident groups are configured, admins with full access can then assign these incident groups to the admins with restricted access who will be responsible for them. They do these assignments in the Zscaler Admin Console, on the Admin Assignment page. To learn more, see [Managing Admin Assignments](https://help.zscaler.com/workflow-automation/managing-admin-assignments).

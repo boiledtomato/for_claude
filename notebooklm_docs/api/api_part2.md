@@ -1,8 +1,8 @@
 # Zscaler Help — API / SDK (part 2)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-11-23 11:12 UTC
-Articles in this file: 95
+Generated: 2026-11-30 12:14 UTC
+Articles in this file: 96
 
 ---
 
@@ -6502,131 +6502,17 @@ Retrieves information about the registered device based on the device ID
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/dlp-incidents-workflow-automation-api","lastmod":"2026-10-05T07:37Z","nid":"1451946"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/dlp-incidents-workflow-automation-api","lastmod":"2026-11-26T02:27Z","nid":"1451946"} -->
 ## DLP Incidents
 
 - Source: https://help.zscaler.com/legacy-apis/dlp-incidents-workflow-automation-api
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > Workflow Automation API > API Developer & Reference Guide > Reference Guide > DLP Incidents
-- Last modified: 2026-10-05T07:37Z
+- Last modified: 2026-11-26T02:27Z
 
 Zscaler Workflow Automation - DLP Incident Management API.
 
 **Servers:** `https://api.us1.zsworkflow.net`
-
-### `POST /dlp/v1/incidents/{dlpIncidentId}/quarantine/release`
-
-Releases quarantined emails to specified recipients or all recipients for the DLP incident. This endpoint accepts a release request and processes it asynchronously and can mark an incident as a false positive if applicable.
-
-- Operation ID: `releaseQuarantinedEmail`
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-| --- | --- | --- | --- | --- |
-| `dlpIncidentId` | path | yes | string | The DLP incident ID for which the quarantined email is released |
-
-**Request body:** `application/json` → ZSDLPIncidentQuarantineReleaseRequest
-
-**Responses:**
-
-| Code | Description |
-| --- | --- |
-| 200 | Successful operation |
-| 400 | Bad Request |
-| 401 | Authorization failure |
-| 404 | Resource does not exist |
-| 500 | Failed to process the request |
-
-### `GET /dlp/v1/incidents/{dlpIncidentId}/quarantine/status`
-
-Fetches the status of quarantined email release process for the recipients of the DLP incident. Returns detailed information about each recipient's quarantined email status.
-
-- Operation ID: `getRecipientStatus`
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-| --- | --- | --- | --- | --- |
-| `dlpIncidentId` | path | yes | string | The ID of the DLP incident |
-| `operationType` | query | yes | string (enum: RELEASE) | The operation type for getting the status |
-
-**Responses:**
-
-| Code | Description |
-| --- | --- |
-| 200 | Successful operation |
-| 400 | Bad Request |
-| 401 | Authorization failure |
-| 404 | Resource does not exist |
-| 500 | Failed to process the request |
-
-### `GET /dlp/v1/csv-user-data/{csv_user_data_uuid}/download`
-
-Fetches a pre-signed AWS S3 bucket link to download your previously uploaded CSV file and the validation error file, depending on the parameter type.
-
-- Operation ID: `getCsvUserDataDownloadUrl`
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-| --- | --- | --- | --- | --- |
-| `csv_user_data_uuid` | path | yes | string(uuid) | The unique identifier (UUID) used to identify a specific user in the CSV file. |
-| `type` | query | no | string | The type of the file that is downloaded |
-
-**Responses:**
-
-| Code | Description |
-| --- | --- |
-| 200 | Successful operation |
-| 400 | Bad request |
-| 401 | Authorization failure |
-| 404 | Resource does not exist |
-| 500 | Failed to process the request |
-
-### `POST /dlp/v1/csv-user-data/import`
-
-Imports the end user attributes as a CSV file. Only a valid CSV file that is constructed based on one of the CSV template versions and the CSV template instructions can be imported.
-
-- Operation ID: `importCsvUserData`
-
-**Request body:** `multipart/form-data` → object
-
-**Responses:**
-
-| Code | Description |
-| --- | --- |
-| 202 | Request accepted. The request has been received and processing. |
-| 400 | Bad request |
-| 401 | Authorization failure |
-| 500 | Failed to process the request |
-
-### `POST /v1/auth/api-key/token`
-
-Authenticate using the
-
-`key_id`
-
-and the
-
-`key_secret`
-
-. The response returns a session token in the header called
-
-`Bearer Token`
-
-that must be used in subsequent requests.
-
-- Operation ID: `getPublicAPISessionTokenForAPIKey`
-
-**Request body:** `application/json` → ZSDLPGetSessionTokenRequest
-
-**Responses:**
-
-| Code | Description |
-| --- | --- |
-| 201 | Successful operation. A new authorization token is created. |
-| 401 | Authorization failure |
 
 ### `GET /dlp/v1/incidents/transactions/{transactionId}`
 
@@ -6775,9 +6661,12 @@ Updates the status of the incident to resolved and closes the incident with a re
 | Code | Description |
 | --- | --- |
 | 200 | Successful operation |
-| 400 | Bad request |
+| 400 | Invalid request |
 | 401 | Authorization failure |
+| 403 | Access forbidden |
 | 404 | Resource does not exist |
+| 409 | Conflict - Request could not be processed |
+| 500 | Failed to process the request |
 
 ### `POST /dlp/v1/incidents/{dlpIncidentId}/notes`
 
@@ -6849,7 +6738,7 @@ The supported time range values are:
 
 | Name | In | Required | Type | Description |
 | --- | --- | --- | --- | --- |
-| `page` | query | no | integer | Specifies the page number of the incident in a multi-paginated response. This field is not required if page ID field is used. |
+| `page` | query | no | integer | Specifies the page number of the incident in a multi-paginated response. Because the page numbering starts from 0, the maximum page number is the total number of pages minus 1 (i.e., total pages - 1). This field is optional if the page ID field is used. |
 | `pageSize` | query | no | integer | Specifies the page size (i.e., number of incidents per page). The maximum page size is 100. |
 | `pageId` | query | no | string | Specifies the page ID of the incident in a multi-paginated response. It is a unique identifier returned in the first search request. You can use the page ID instead of the page number in subsequent search requests for faster and more efficient results. |
 
@@ -6926,182 +6815,7 @@ Gets the evidence URL of the incident. You can use the evidence link to view and
 | 401 | Authorization failure |
 | 404 | Resource does not exist |
 
-### `POST /dlp/v1/customer/audit`
-
-Filters audit logs based on the specified time period and field values. The result includes audit information for every action made by the admins in the Workflow Automation Admin Portal and the actions made through APIs. The supported field values are:
-
-- Action
-- Resource
-- Admin
-- Module
-
-The supported time range values are:
-
-- Start date and time
-- End date and time
-
-- Operation ID: `searchAuditLogs`
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-| --- | --- | --- | --- | --- |
-| `page` | query | no | integer | Specifies the page number of the incident in a multi-paginated response. This field is not required if page ID field is used. |
-| `pageSize` | query | no | integer | Specifies the page size (i.e., number of incidents per page). |
-| `pageId` | query | no | string | Specifies the page ID of the incident in a multi-paginated response. It is a unique identifier returned in the first search request. You can use the page ID instead of the page number in subsequent search requests for faster and more efficient results. |
-
-**Request body:** `application/json` → SearchRequestFilters
-
-**Responses:**
-
-| Code | Description |
-| --- | --- |
-| 200 | Successful operation |
-| 400 | Bad request |
-| 401 | Authorization failure |
-| 500 | Failed to process the request |
-
 ### Schemas
-
-**`ZSDLPIncidentQuarantineReleaseRequest`**
-
-| Property | Type | Required |
-| --- | --- | --- |
-| `recipients` | array<string(email)> | no |
-| `releaseToAll` | boolean | yes |
-| `justificationReason` | string | no |
-| `markAsFalsePositive` | boolean | no |
-
-**`ZSRecipientStatusResponse`**
-
-| Property | Type | Required |
-| --- | --- | --- |
-| `incidentId` | string | yes |
-| `status` | string (enum: In Progress, Success, Failed, Partial) | yes |
-| `releaseToAll` | boolean | yes |
-| `message` | string | yes |
-| `recipients` | array<string(email)> | no |
-
-**`ZSDLPIncidentQuarantineReleaseResponse`**
-
-| Property | Type | Required |
-| --- | --- | --- |
-| `incidentId` | string | yes |
-| `status` | string (enum: success, partial, failed, pending) | yes |
-| `message` | string | yes |
-| `totalRecipients` | integer | yes |
-| `successCount` | integer | yes |
-| `failedCount` | integer | yes |
-| `inProgressCount` | integer | yes |
-| `releaseToAll` | boolean | yes |
-| `recipientStatuses` | array<ZSEmailRecipientStatus> | no |
-
-**`ZSEmailRecipientStatus`**
-
-| Property | Type | Required |
-| --- | --- | --- |
-| `emailId` | string(email) | yes |
-| `status` | string (enum: SUCCESS, FAILED, IN_PROGRESS, PENDING) | yes |
-| `message` | string | no |
-
-**`ErrorResponse`**
-
-| Property | Type | Required |
-| --- | --- | --- |
-| `internalMessage` | string | no |
-
-**`DownloadUrlResponse`**
-
-| Property | Type | Required |
-| --- | --- | --- |
-| `url` | string | no |
-
-**`MessageResponse`**
-
-| Property | Type | Required |
-| --- | --- | --- |
-| `message` | string | no |
-
-**`ImportCsvUserDataAcceptedResponse`**
-
-| Property | Type | Required |
-| --- | --- | --- |
-| `message` | string | no |
-| `csvUserDataActivityId` | string(uuid) | no |
-
-**`CsvValidationDetails`**
-
-| Property | Type | Required |
-| --- | --- | --- |
-| `csvUserDataActivityId` | string | no |
-| `csvFileName` | string | no |
-| `csvFileSize` | string | no |
-| `totalRecords` | integer | no |
-| `globalError` | boolean | no |
-| `errorMessage` | string | no |
-
-**`ZSDLPIncidentChangeHistory`**
-
-| Property | Type | Required |
-| --- | --- | --- |
-| `incidentId` | string | no |
-| `startDate` | string(date-time) | no |
-| `endDate` | string(date-time) | no |
-| `changeHistory` | array<ZSDLPIncidentChange> | no |
-
-**`ZSDLPIncidentChange`**
-
-| Property | Type | Required |
-| --- | --- | --- |
-| `changeType` | ZSDLPIncidentChangeType | yes |
-| `changedAt` | string(date-time) | yes |
-| `changedByName` | string | yes |
-| `changeData` | ZSDLPIncidentChangeData | yes |
-| `comment` | string | yes |
-
-- `ZSDLPIncidentSearchableFields`: string (enum: severity, priority, transactionId, status, sourceDLPType, labels, incidentGroupIds, engine)
-
-**`ZSDLPIncidentChangeData`**
-
-| Property | Type | Required |
-| --- | --- | --- |
-| `before` | string | yes |
-| `after` | string | yes |
-
-**`ZSDLPIncidentTicketList`**
-
-| Property | Type | Required |
-| --- | --- | --- |
-| `cursor` | Cursor | no |
-| `tickets` | array<ZSDLPIncidentTicket> | no |
-
-**`ZSDLPIncidentTicket`**
-
-| Property | Type | Required |
-| --- | --- | --- |
-| `ticketType` | ZSDLPTicketType | yes |
-| `ticketingSystemName` | string | yes |
-| `projectId` | string | no |
-| `projectName` | string | no |
-| `ticketInfo` | ZSDLPTicketInfo | yes |
-
-**`ZSDLPTicketInfo`**
-
-| Property | Type | Required |
-| --- | --- | --- |
-| `ticketId` | string | yes |
-| `ticketUrl` | string | yes |
-| `state` | string | yes |
-
-**`Cursor`**
-
-| Property | Type | Required |
-| --- | --- | --- |
-| `totalPages` | integer | yes |
-| `currentPageNumber` | integer | yes |
-| `currentPageSize` | integer | yes |
-| `pageId` | string | yes |
-| `totalElements` | integer | no |
 
 **`ZSDLPIncidentList`**
 
@@ -7144,50 +6858,81 @@ The supported time range values are:
 | `dlpIncidentTickets` | array<ZSDLPIncidentTicket> | no |
 | `labels` | array<ZSDLPIncidentLabel> | no |
 
-**`ZSDLPIncidentNote`**
+**`ZSDLPIncidentChangeHistory`**
 
 | Property | Type | Required |
 | --- | --- | --- |
-| `body` | string | yes |
-| `createdAt` | ZSDLPIncidentDate | yes |
-| `lastUpdatedAt` | ZSDLPIncidentDate | yes |
-| `createdBy` | integer | yes |
-| `lastUpdatedBy` | integer | yes |
+| `incidentId` | string | no |
+| `startDate` | string(date-time) | no |
+| `endDate` | string(date-time) | no |
+| `changeHistory` | array<ZSDLPIncidentChange> | no |
 
-**`ZSDLPIncidentLabel`**
-
-| Property | Type | Required |
-| --- | --- | --- |
-| `key` | string | yes |
-| `value` | string | no |
-
-**`ZSAuditLogResponseList`**
+**`ZSDLPIncidentTicketList`**
 
 | Property | Type | Required |
 | --- | --- | --- |
 | `cursor` | Cursor | no |
-| `logs` | array<ZSAuditLogResponse> | no |
+| `tickets` | array<ZSDLPIncidentTicket> | no |
 
-**`ZSAuditLogResponse`**
-
-| Property | Type | Required |
-| --- | --- | --- |
-| `action` | ZSAuditAction | yes |
-| `module` | string | yes |
-| `resource` | string | yes |
-| `changedAt` | ZSDLPIncidentDate | yes |
-| `changedBy` | string | no |
-| `oldRowJson` | object | no |
-| `newRowJson` | object | no |
-| `changeNote` | string | no |
-
-**`ZSAuditAction`**
+**`ZSDLPIncidentGroupInfoRequest`**
 
 | Property | Type | Required |
 | --- | --- | --- |
-| `action` | string (enum: INSERT, UPDATE, DELETE, CHECKPOINT, UNDEFINED) | no |
+| `incidentGroupIds` | array<integer> | no |
 
-- `ZSDLPTicketType`: string (enum: JIRA, SERVICE_NOW)
+**`ZSDLPIncidentGroupInfoList`**
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `incidentGroups` | array<ZSDLPIncidentGroupInfo> | yes |
+
+**`ZSDLPIncidentCloseRequest`**
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `resolutionLabel` | ZSDLPIncidentLabel | no |
+| `resolutionCode` | ZSDLPIncidentResolution | no |
+| `notes` | string | no |
+
+**`ZSDLPIncidentAddNoteRequest`**
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `notes` | string | no |
+
+**`ZSDLPIncidentAddLabelsRequest`**
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `labels` | array<ZSDLPIncidentLabel> | no |
+
+**`SearchRequestFilters`**
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `fields` | array<ZSDLPIncidentSearchFieldValue> | no |
+| `timeRange` | ZSDLPIncidentSearchTimeRange | no |
+
+- `ZSDLPIncidentTriggerData`: object
+
+**`ZSDLPIncidentEvidenceInfo`**
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `fileName` | string | yes |
+| `fileType` | string | no |
+| `additionalInfo` | object | no |
+| `evidenceURL` | string | no |
+
+**`Cursor`**
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `totalPages` | integer | yes |
+| `currentPageNumber` | integer | yes |
+| `currentPageSize` | integer | yes |
+| `pageId` | string | yes |
+| `totalElements` | integer | no |
 
 - `ZSDLPIncidentSeverity`: string (enum: HIGH, MEDIUM, LOW)
 
@@ -7261,90 +7006,17 @@ The supported time range values are:
 
 - `ZSDLPIncidentResolution`: string (enum: FALSE_POSITIVE)
 
-**`ZSDLPIncidentCloseRequest`**
+**`ZSDLPIncidentNote`**
 
 | Property | Type | Required |
 | --- | --- | --- |
-| `resolutionLabel` | ZSDLPIncidentLabel | no |
-| `resolutionCode` | ZSDLPIncidentResolution | no |
-| `notes` | string | no |
-
-**`ZSDLPIncidentAddNoteRequest`**
-
-| Property | Type | Required |
-| --- | --- | --- |
-| `notes` | string | no |
-
-**`ZSDLPIncidentAddLabelsRequest`**
-
-| Property | Type | Required |
-| --- | --- | --- |
-| `labels` | array<ZSDLPIncidentLabel> | no |
-
-- `ZSDLPIncidentTriggerData`: object
-
-- `ZSDLPIncidentTriggersResponse`: object
-
-**`ZSDLPIncidentEvidenceInfo`**
-
-| Property | Type | Required |
-| --- | --- | --- |
-| `fileName` | string | yes |
-| `fileType` | string | no |
-| `additionalInfo` | object | no |
-| `evidenceURL` | string | no |
+| `body` | string | yes |
+| `createdAt` | ZSDLPIncidentDate | yes |
+| `lastUpdatedAt` | ZSDLPIncidentDate | yes |
+| `createdBy` | integer | yes |
+| `lastUpdatedBy` | integer | yes |
 
 - `ZSDLPIncidentDate`: string(date-time)
-
-**`ZSDLPIncidentSearchTimeRange`**
-
-| Property | Type | Required |
-| --- | --- | --- |
-| `startTime` | ZSDLPIncidentDate | no |
-| `endTime` | ZSDLPIncidentDate | no |
-
-**`SearchRequestFilters`**
-
-| Property | Type | Required |
-| --- | --- | --- |
-| `fields` | array<ZSDLPIncidentSearchFieldValue> | no |
-| `timeRange` | ZSDLPIncidentSearchTimeRange | no |
-
-**`ZSDLPIncidentSearchFieldValue`**
-
-| Property | Type | Required |
-| --- | --- | --- |
-| `name` | ZSDLPIncidentSearchableFields | no |
-| `value` | array<string> | no |
-
-- `ZSDLPIncidentChangeType`: string (enum: CHANGE_STATUS, CHANGE_PRIORITY, CHANGE_ASSIGNED_ADMIN, CHANGE_USER, JUSTIFICATION_SUBMITTED, NOTIFY_USER, NEW_COMMENT, CHANGE_APPROVER)
-
-**`ZSDLPGetSessionTokenRequest`**
-
-| Property | Type | Required |
-| --- | --- | --- |
-| `key_id` | string | no |
-| `key_secret` | string | no |
-
-**`ZSDLPGetSessionTokenResponse`**
-
-| Property | Type | Required |
-| --- | --- | --- |
-| `token` | string | no |
-| `token_type` | string | no |
-| `expires_in` | integer | no |
-
-**`ZSDLPIncidentGroupInfoRequest`**
-
-| Property | Type | Required |
-| --- | --- | --- |
-| `incidentGroupIds` | array<integer> | no |
-
-**`ZSDLPIncidentGroupInfoList`**
-
-| Property | Type | Required |
-| --- | --- | --- |
-| `incidentGroups` | array<ZSDLPIncidentGroupInfo> | yes |
 
 **`ZSDLPIncidentGroupInfoShort`**
 
@@ -7353,6 +7025,52 @@ The supported time range values are:
 | `id` | integer | yes |
 | `name` | string | yes |
 | `description` | string | no |
+
+**`ZSDLPIncidentTicket`**
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `ticketType` | ZSDLPTicketType | yes |
+| `ticketingSystemName` | string | yes |
+| `projectId` | string | no |
+| `projectName` | string | no |
+| `ticketInfo` | ZSDLPTicketInfo | yes |
+
+- `ZSDLPTicketType`: string (enum: JIRA, SERVICE_NOW)
+
+**`ZSDLPTicketInfo`**
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `ticketId` | string | yes |
+| `ticketUrl` | string | yes |
+| `state` | string | yes |
+
+**`ZSDLPIncidentLabel`**
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `key` | string | yes |
+| `value` | string | no |
+
+**`ZSDLPIncidentChange`**
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `changeType` | ZSDLPIncidentChangeType | yes |
+| `changedAt` | string(date-time) | yes |
+| `changedByName` | string | yes |
+| `changeData` | ZSDLPIncidentChangeData | yes |
+| `comment` | string | yes |
+
+- `ZSDLPIncidentChangeType`: string (enum: CHANGE_STATUS, CHANGE_PRIORITY, CHANGE_ASSIGNED_ADMIN, CHANGE_USER, JUSTIFICATION_SUBMITTED, NOTIFY_USER, NEW_COMMENT, CHANGE_APPROVER)
+
+**`ZSDLPIncidentChangeData`**
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `before` | string | yes |
+| `after` | string | yes |
 
 **`ZSDLPIncidentGroupInfo`**
 
@@ -7365,6 +7083,22 @@ The supported time range values are:
 | `incidentGroupType` | string | yes |
 | `isDLPIncidentGroupAlreadyMapped` | boolean | yes |
 | `isDLPAdminConfigAlreadyMapped` | boolean | yes |
+
+**`ZSDLPIncidentSearchFieldValue`**
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `name` | ZSDLPIncidentSearchableFields | no |
+| `value` | array<string> | no |
+
+- `ZSDLPIncidentSearchableFields`: string (enum: severity, priority, transactionId, status, sourceDLPType, labels, incidentGroupIds, engine)
+
+**`ZSDLPIncidentSearchTimeRange`**
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `startTime` | ZSDLPIncidentDate | no |
+| `endTime` | ZSDLPIncidentDate | no |
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -9617,13 +9351,13 @@ Before sending this request, ensure that you generate a report using `POST /even
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/external-iam-idp-mapping","lastmod":"2026-10-09T14:51Z","nid":"1546149"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/external-iam-idp-mapping","lastmod":"2026-11-27T06:06Z","nid":"1546149"} -->
 ## External IAM IdP Mapping
 
 - Source: https://help.zscaler.com/legacy-apis/external-iam-idp-mapping
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Reference Guide > External IAM IdP Mapping
-- Last modified: 2026-10-09T14:51Z
+- Last modified: 2026-11-27T06:06Z
 
 To access detailed ZPA API documentation, including references and use cases, refer to the [Zscaler Help Portal](/zpa/about-zpa-api).
 
@@ -22711,6 +22445,197 @@ The following table includes descriptions of available fields you can use for th
 | weight | The weight of the load balancing configuration. Weights with a lower value indicate that a lesser number of requests are served by the App Connectors linked to the server group. Weights with a higher value than other server groups indicate that the App Connectors linked to the server group serve a greater number of requests. Server groups with weights set to 0 do not route requests. | Yes | Integer Supported values are [0–1,000] |
 | passive | Indicates if the server groups are in an active state and can load balance (`false`), or if the server groups stay passive (`true`) | Yes | Boolean Supported values: `true`; `false` |
 | microtenantId | The unique identifier of the Microtenant for the ZPA tenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained in the [API Keys](https://help.zscaler.com/zpa/about-api-keys) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations are limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. Pass `microtenantId` as null to retrieve data from all customers associated with the tenant. If the `microtenantId` is not passed in the request endpoint when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api). | No | Integer |
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/legacy-apis/managing-business-continuity-settings-using-api","lastmod":"2026-11-23T16:45Z","nid":"1546888"} -->
+## Managing Business Continuity Settings Using API
+
+- Source: https://help.zscaler.com/legacy-apis/managing-business-continuity-settings-using-api
+- Product: Legacy Zscaler APIs
+- Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Managing Business Continuity Settings Using API
+- Last modified: 2026-11-23T16:45Z
+- Summary: Information on Business Continuity settings use cases applicable to the Private Access (ZPA) API.
+
+This article provides information for managing Private Access (ZPA) Business Continuity settings using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).
+
+## Getting Details of Business Continuity Settings
+
+To get details of client settings for a given customer:
+
+1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/businessContinuitySettings`.
+2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint. For example: `/mgmtconfig/v1/admin/customers/144118148382064640/businessContinuitySettings`.
+  - View the example response.
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+```
+{
+  "modifiedTime": "1770222064",
+  "creationTime": "1746245289",
+  "modifiedBy": "72057594038640698",
+  "id": "72057594038887670",
+  "offlineDomain": "encryption1235.com",
+  "newUserSupport": true,
+  "maxAllowedDownTime": "3",
+  "maxAllowedDownTimeUnit": "MINUTES",
+  "maxAllowedSwitchTime": "24",
+  "maxAllowedSwitchTimeUnit": "HOURS",
+  "idpLoginUrl": "https://bcpsp.offline.kkmqa.com:443/auth/72070293182483326/sso",
+  "idpCert": "-----BEGIN CERTIFICATE-----\nMIIDGjCCAgKgAwIBAgIQHRgN/7KFhEgV/LSzG7j81DANBgkqhkiG9w0BAQsFADBJ\nMRAwDgYDVQQKEwdac2NhbGVyMRcwFQYDVQQLEw5Qcml2YXRlIEFjY2VzczEcMBoG\nA1UEAxMTc2l0ZXNwIHNpZ25pbmcgY2VydDAeFw0yNDEwMTQxNDU0MzFaFw0zOTEw\nMTIxNDU0MzFaMEkxEDAOBgNVBAoTB1pzY2FsZXIxFzAVBgNVBAsTDlByaXZhdGUg\nQWNjZXNzMRwwGgYDVQQDExNzaXRlc3Agc2lnbmluZyBjZXJ0MIIBIjANBgkqhkiG\n9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2s4WTuxnDGgkhAs/6fZ3ccq6exjRg78ore9t\nam9qnqpO+8zeQ4wPlK2mrF54932wYE8LCm6nHTHTgVToUx1uLaV+IoIOS6KWkBSj\n+iLou6u9fAwfxrDtFUuHujAYi3I1PiiIXOJyq/ruxST9sCwWo+Myjh/1za8CIyt2\nplYrxgavZ/YzjR26yv0p/7nAm0ShS6Aw9TfKbwe1+XeynDywpDruIGGVMLDfoQ0M\n5mswB4j+OQFN1yS6G3LRB8uLKElhdZAf0eWzwtuCX8Hr5Th/+NQ+sWzNs8Oqmrbw\nYohrYYQ1u8bn/EcU2wpwf1xgfKi1OBsN17jN1XmfyEA/7Y9vCwIDAQABMA0GCSqG\nSIb3DQEBCwUAA4IBAQBpAmUZjAIUi9KJLa2DS0Ute44h0ET6tUIFxfI9rZRFE98/\njKDwy6etI01u954bLgxYHyVBovnQvQDn11j0SQ8cYyk6fQcOopT0gUCBJdjacvex\nf5HzzA//sVwYotnPsfVCBhKOhircmnwngc5BxHC8EPL0zWMCzTLMwkNXzVaaom2o\nLS5PDelk2rda8aulbNfUc+TF3mOUocO9YzpgpcUN1H/kpui812UP3mCIRL1jOf0B\nOSjm/6TdaBdM6poBNLB58GMeE8KzYcelEy430Nke2uzZJXu4niRdBLMrgMK0Q74B\nZZjfJjUElR4wBJt0NM+j323xX7nehquI30C9CG0q\n-----END CERTIFICATE-----\n",
+  "idpEntityId": "https://bcpsp.offline.kkmqa.com:443/auth/metadata/72070293182483326",
+  "switchTimeEnabled": false,
+  "useExistingIdp": false,
+  "backupEnabled": false,
+  "siteSPCertId": "72057594038907388",
+  "siteSPCertName": "ba_arb_cert",
+  "baAuthDomainCertId": "72057594038907388",
+  "baAuthDomainCertName": "ba_arb_cert",
+  "encryptSamlResponse": false,
+  "zscalerManaged": false,
+  "serviceProviderMetadata": {
+    "spEntityId": "https://bcpsp.encryption1235.com:443/auth/metadata/72057594038887670",
+    "spPostUrl": "https://bcpsp.encryption1235.com:443/auth/72057594038887670/sso"
+  }
+}
+```
+
+## Creating or Updating the Business Continuity Settings
+
+To create client settings:
+
+1. Send a `POST` or `PUT` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/businessContinuitySettings`.
+2. Provide the following:
+  - Required Fields
+  - Optional Fields
+3. Use the following JSON payload to provide the following information:
+  - View the JSON payload.
+  - View an example JSON payload.
+
+A successful response returns code 201, meaning the client settings are created or updated. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+To create or update Business Continuity settings, the following fields are required:
+
+- `customerId`: The ZPA tenant ID of the customer in the request endpoint. For example: `/mgmtconfig/v1/admin/customers/145256180497776640/businessContinuitySettings`.
+- `idpEntityId`: The identity provider (IdP) Entity ID for SAML configuration.
+- `idpLoginUrl`: The IdP login URL.
+- `offlineDomain`: The offline domain URL for Disaster Recovery fallback.
+
+You can add or update these fields:
+
+- `idpCert`: The IdP certificate for SAML validation.
+- `encryptSamlResponse`: Enable to encrypt SAML responses.
+- `useExistingIdp`: Enable to use the existing IdP configuration.
+- `baAuthDomainCertId`: The certificate ID for the Browser Access authentication domain.
+- `siteSPCertId`: The certificate ID for the service provider.
+- `restrictionType`: The type of access restriction.
+- `newUserSupport`: Enable to allow enrolling new users in Business Continuity.
+- `sitecPreferred`: Enable to prefer public cloud for connections.
+- `switchTimeEnabled`: Enable to switch users to the public cloud after maximum downtime.
+- `maxAllowedDownTime`: The maximum allowed downtime.
+- `maxAllowedDownTimeUnit`: The unit for the maximum amount of downtime in seconds (`SECONDS`), minutes (`MINUTES`), hours (`HOURS`), or days (`DAYS`).
+- `maxAllowedSwitchTime`: The maximum amount of time to switch users to public cloud.
+- `maxAllowedSwitchTimeUnit`: The unit of the maximum amount of switch time in seconds (`SECONDS`), minutes (`MINUTES`), hours (`HOURS`), or days (`DAYS`).
+- `backupEnabled`: Enable backup functionality.
+- `backupBasedir`: The base directory for backups.
+- `backupScheduleType`: The schedule type for backups.
+- `backupScheduleValue`: The schedule value.
+- `backupMaxAllowedNum`: The maximum number of backups to retain.
+- `zscalerManaged`: Indicates a [Zscaler-managed Business Continuity configuration](https://help.zscaler.com/zia/understanding-zscaler-managed-business-continuity-cloud).
+- `readOnly`: Indicate if the configuration is read-only.
+- `metaData`: The service provider metadata.
+
+```
+{
+  "idpEntityId": "https://idp.example.com/saml2/metadata",
+  "idpLoginUrl": "https://idp.example.com/login",
+  "offlineDomain": "bc.example.com",
+  "idpCert": "-----BEGIN CERTIFICATE-----\nMIICljCCAX4CCQCKz...(certificate content)...-----END CERTIFICATE-----",
+  "encryptSamlResponse": true,
+  "useExistingIdp": false,
+  "baAuthDomainCertId": "cert-ba-001",
+  "siteSPCertId": "cert-sitesp-001",
+  "restrictionType": "IP_BASED",
+  "newUserSupport": true,
+  "sitecPreferred": true,
+  "switchTimeEnabled": true,
+  "maxAllowedDownTime": 120,
+  "maxAllowedDownTimeUnit": "SECONDS",
+  "maxAllowedSwitchTime": 30,
+  "maxAllowedSwitchTimeUnit": "MINUTES",
+  "backupEnabled": true,
+  "backupBasedir": "/backup/bc",
+  "backupScheduleType": "DAILY",
+  "backupScheduleValue": "02:00",
+  "backupMaxAllowedNum": 10,
+  "zscalerManaged": true,
+  "readOnly": false,
+  "metaData": {
+    "spEntityId": "https://sp.example.com/saml2/metadata",
+    "spPostUrl": "https://sp.example.com/saml2/acs",
+    "spBaseUrl": "https://sp.example.com",
+    "spMetadataUrl": "https://sp.example.com/saml2/metadata",
+    "certificateUrl": "https://sp.example.com/certificates"
+  }
+}
+```
+
+```
+{
+  "backupBasedir": "string",
+  "backupEnabled": true,
+  "backupMaxAllowedNum": 0,
+  "backupScheduleType": "string",
+  "backupScheduleValue": "string",
+  "encryptSamlResponse": true,
+  "id": "string",
+  "idpCert": "string",
+  "idpEntityId": "string",
+  "idpLoginUrl": "string",
+  "maxAllowedDownTime": 0,
+  "maxAllowedDownTimeUnit": "SECONDS",
+  "maxAllowedSwitchTime": 0,
+  "maxAllowedSwitchTimeUnit": "SECONDS",
+  "newUserSupport": true,
+  "offlineDomain": "string",
+  "readOnly": true,
+  "restrictionType": "string",
+  "sitecPreferred": true,
+  "siteSPCertId": "string",
+  "switchTimeEnabled": true,
+  "useExistingIdp": true,
+  "zscalerManaged": true,
+  "baAuthDomainCertId": "string",
+  "metaData": {
+    "certificateUrl": "string",
+    "spBaseUrl": "string",
+    "spEntityId": "string",
+    "spMetadataUrl": "string",
+    "spPostUrl": "string"
+  },
+  "userIdpsMetaData": [
+    {
+      "certificateUrl": "string",
+      "spBaseUrl": "string",
+      "spEntityId": "string",
+      "spMetadataUrl": "string",
+      "spPostUrl": "string"
+    }
+  ]
+}
+```
+
+## Deleting Business Continuity Settings
+
+To delete client settings:
+
+1. Send a `DELETE` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/businessContinuitySettings/{id}`.
+2. Provide the following:
+  - `customerId`: The ZPA tenant ID of the customer in the request endpoint. For example: `/mgmtconfig/v1/admin/customers/145256180497776640/businessContinuitySettings`.
+  - `id`: The unique identifier of the Business Continuity settings.
+
+A successful response returns code 204, meaning the client settings are deleted. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
 <!-- /ZS-ARTICLE -->
 
 ---

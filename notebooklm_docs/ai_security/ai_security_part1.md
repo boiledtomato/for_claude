@@ -1,18 +1,18 @@
 # Zscaler Help — AI Security (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-11-23 11:12 UTC
+Generated: 2026-11-30 12:14 UTC
 Articles in this file: 92
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/about-ai-guard-dashboard","lastmod":"2026-11-06T08:49Z","nid":"1541822"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/about-ai-guard-dashboard","lastmod":"2026-11-25T08:48Z","nid":"1541822"} -->
 ## About AI Guard Dashboard
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/about-ai-guard-dashboard
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Guard for Apps > Monitoring > About AI Guard Dashboard
-- Last modified: 2026-11-06T08:49Z
+- Last modified: 2026-11-25T08:48Z
 - Summary: Learn how to view information on the AI Guard dashboard.
 
 The AI Guard dashboard provides a high-level overview of all AI applications AI Guard manages. This includes information such as the number of apps, number of policy detections, and number of AI bot transactions.
@@ -64,13 +64,13 @@ On the AI Guard **Dashboard** page (AI Guard > Dashboard), you can do the follow
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/about-ai-guard-detection-summary","lastmod":"2026-11-06T08:51Z","nid":"1542028"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/about-ai-guard-detection-summary","lastmod":"2026-11-25T08:48Z","nid":"1542028"} -->
 ## About AI Guard Detection Summary
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/about-ai-guard-detection-summary
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Guard for Apps > Monitoring > About AI Guard Detection Summary
-- Last modified: 2026-11-06T08:51Z
+- Last modified: 2026-11-25T08:48Z
 - Summary: Learn how to access and view information on the AI Guard detection summary.
 
 The AI Guard dashboard provides a high-level overview of all the AI applications AI Guard manages, but if you want to view additional details on specific transactions, you need to view the detection summary found in the transaction details window.
@@ -118,13 +118,13 @@ On the Transaction Details window, you can view the following information:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/about-ai-guard-insights","lastmod":"2026-07-24T11:13Z","nid":"1541823"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/about-ai-guard-insights","lastmod":"2026-11-25T08:48Z","nid":"1541823"} -->
 ## About AI Guard Insights
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/about-ai-guard-insights
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Guard for Apps > Monitoring > About AI Guard Insights
-- Last modified: 2026-07-24T11:13Z
+- Last modified: 2026-11-25T08:48Z
 - Summary: Learn how to use and view the AI Guard Insights page.
 
 The AI Guard **Insights** page provides an executive overview of all the AI applications that AI Guard manages. This includes information such as the number of apps, number of policy detections, number of AI bot transactions, and category of prompts.
@@ -170,13 +170,13 @@ On the AI Guard **Insights** page (AI Guard > Insights), you can do the followin
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/about-ai-guard-usage","lastmod":"2026-07-24T11:05Z","nid":"1541824"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/about-ai-guard-usage","lastmod":"2026-11-25T08:49Z","nid":"1541824"} -->
 ## About AI Guard Token Usage
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/about-ai-guard-usage
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Guard for Apps > Monitoring > About AI Guard Token Usage
-- Last modified: 2026-07-24T11:05Z
+- Last modified: 2026-11-25T08:49Z
 - Summary: Learn about the AI Guard Usage dashboard.
 
 The AI Guard **Token Usage** dashboard provides an overview of the data usage by AI applications.
@@ -210,13 +210,13 @@ On the AI Guard **Token Usage** page (AI Guard > Token Usage), you can do the fo
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/about-ai-red-teaming-onboarding-agent","lastmod":"2026-08-31T07:07Z","nid":"1542630"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/about-ai-red-teaming-onboarding-agent","lastmod":"2026-11-25T07:47Z","nid":"1542630"} -->
 ## About AI Red Teaming Onboarding Agent
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/about-ai-red-teaming-onboarding-agent
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Red Teaming > Connect an Asset > About AI Red Teaming Onboarding Agent
-- Last modified: 2026-08-31T07:07Z
+- Last modified: 2026-11-25T07:47Z
 - Summary: This article describes how to build a working proxy to bridge your AI Application to AI Security Admin Portal.
 
 During Red Teaming tests, AI Red Teaming acts as a client connecting to your application. Oftentimes, the application may be implemented in a non-standard way. In such cases, an intermediary layer is needed to perform this translation. This intermediary layer is what is known as a proxy in AI Red Teaming. Custom-built apps need custom-built proxies, and other apps can be connected with AI Security's prebuilt connectors.
@@ -482,13 +482,13 @@ The **Test Run Scheduled** tab provides a comprehensive list of all scheduled te
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/about-user-groups-llm-provider-topology","lastmod":"2026-07-24T11:54Z","nid":"1541717"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/about-user-groups-llm-provider-topology","lastmod":"2026-11-25T08:49Z","nid":"1541717"} -->
 ## About AI Apps & LLM Provider Topology
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/about-user-groups-llm-provider-topology
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Guard for Apps > Monitoring > About AI Apps & LLM Provider Topology
-- Last modified: 2026-07-24T11:54Z
+- Last modified: 2026-11-25T08:49Z
 - Summary: Learn how to use and view the AI Guard AI apps, user groups & LLM provider Topology page.
 
 The AI Guard for Apps Topology page provides a system overview of the data flow between all AI apps and LLM providers managed by AI Guard in Proxy mode.
@@ -522,13 +522,13 @@ On the AI Guard**User Groups & LLM Provider Topology** Page (AI Security Admin P
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/adding-and-managing-ai-applications-ai-guard","lastmod":"2026-07-27T11:06Z","nid":"1541885"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/adding-and-managing-ai-applications-ai-guard","lastmod":"2026-11-25T08:37Z","nid":"1541885"} -->
 ## Adding and Managing AI Applications for AI Guard in Proxy Mode
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/adding-and-managing-ai-applications-ai-guard
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Guard for Apps > Configuration > Proxy Mode > Adding and Managing AI Applications for AI Guard in Proxy Mode
-- Last modified: 2026-07-27T11:06Z
+- Last modified: 2026-11-25T08:37Z
 - Summary: Learn to add and manage AI applications for AI Guard in Proxy Mode.
 
 Adding an AI application (such as a chatbot) needs to be done while configuring AI Guard. Once added, an AI Guard policy can be configured and applied to it.
@@ -618,13 +618,13 @@ To make changes to a Proxy mode AI application's identity broker:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/adding-and-managing-ai-applications-ai-guard-dasapi-mode","lastmod":"2026-07-27T11:13Z","nid":"1542056"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/adding-and-managing-ai-applications-ai-guard-dasapi-mode","lastmod":"2026-11-25T08:38Z","nid":"1542056"} -->
 ## Adding and Managing AI Applications for AI Guard in DAS/API Mode
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/adding-and-managing-ai-applications-ai-guard-dasapi-mode
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Guard for Apps > Configuration > DAS/API Mode > Adding and Managing AI Applications for AI Guard in DAS/API Mode
-- Last modified: 2026-07-27T11:13Z
+- Last modified: 2026-11-25T08:38Z
 - Summary: Learn to add and manage AI applications for AI Guard in DAS/API Mode.
 
 Adding an AI application (such as a chatbot) needs to be done while configuring AI Guard. Once added, an AI Guard policy can be configured and applied to it.
@@ -705,13 +705,13 @@ To add or make changes to a DAS mode AI application's API key:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/adding-and-managing-ai-guard-policy-configurations","lastmod":"2026-08-06T15:09Z","nid":"1541884"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/adding-and-managing-ai-guard-policy-configurations","lastmod":"2026-11-25T08:40Z","nid":"1541884"} -->
 ## Adding and Managing AI Guard Policy Configurations
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/adding-and-managing-ai-guard-policy-configurations
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Guard for Apps > Configuration > General > Adding and Managing AI Guard Policy Configurations
-- Last modified: 2026-08-06T15:09Z
+- Last modified: 2026-11-25T08:40Z
 - Summary: Adding and Managing policy configurations for AI Guard.
 
 AI Guard works by enforcing enterprise policies on prompts and responses between users and public AI apps, such as ChatGPT, Perplexity, Claude, etc., and between private AI apps and foundational Large Language Models (LLMs), such as OpenAI, Anthropic, etc. You set a policy by enabling one or more included detectors on prompts and responses. These detectors are activated on prompts and responses based on the policies you define in the portal. Every policy is a guardrail, and you can set up multiple policies, define and apply a policy per app, apply multiple policies to one app, or apply a policy to multiple apps.
@@ -794,13 +794,13 @@ To delete a policy configuration:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/adding-llm-provider-credentials-ai-guard","lastmod":"2026-08-06T14:37Z","nid":"1541886"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/adding-llm-provider-credentials-ai-guard","lastmod":"2026-11-25T08:36Z","nid":"1541886"} -->
 ## Adding LLM Providers and Credentials in Proxy Mode
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/adding-llm-provider-credentials-ai-guard
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Guard for Apps > Configuration > Proxy Mode > Adding LLM Providers and Credentials in Proxy Mode
-- Last modified: 2026-08-06T14:37Z
+- Last modified: 2026-11-25T08:36Z
 - Summary: How to manage Large Language Model (LLM) provider credentials for AI Guard in Proxy mode.
 
 In AI Guard's Proxy mode, AI Guard acts as a reverse proxy for the LLM provider. As such, you must add the respective credentials to authenticate with your LLM providers.
@@ -888,13 +888,13 @@ To obtain the required fields, refer to the [Salesforce documentation](https://d
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/ai-guard-api","lastmod":"2026-09-14T08:01Z","nid":"1545443"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/ai-guard-api","lastmod":"2026-11-25T07:54Z","nid":"1545443"} -->
 ## AI Guard API
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/ai-guard-api
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Guard for Apps > Getting Started > AI Guard API
-- Last modified: 2026-09-14T08:01Z
+- Last modified: 2026-11-25T07:54Z
 - Summary: Learn where to access the API Reference Guide for AI Guard.
 
 For detailed information on all available AI Guard API policies, references, and summaries, see the [Zscaler Automation Hub API Reference Guide](https://automate.zscaler.com/docs/docs/api-reference-and-guides/api-reference/aiguard).
@@ -911,13 +911,13 @@ The AI Guard API Reference Guide contains API resources for the following catego
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/ai-guard-audit-log","lastmod":"2026-10-02T12:33Z","nid":"1541875"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/ai-guard-audit-log","lastmod":"2026-11-25T08:50Z","nid":"1541875"} -->
 ## AI Guard Audit Log
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/ai-guard-audit-log
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Guard for Apps > Monitoring > AI Guard Audit Log
-- Last modified: 2026-10-02T12:33Z
+- Last modified: 2026-11-25T08:50Z
 - Summary: Learn how to view the AI Guard Audit Log. View, Export, and Revert changes made by users in AI Guard.
 
 The Audit Log page tracks any changes users make inside AI Guard. This can range from anything from updating a policy control to signing in.
@@ -951,13 +951,13 @@ To view the AI Guard Audit Log page:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/ai-guard-latency","lastmod":"2026-07-24T11:46Z","nid":"1542031"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/ai-guard-latency","lastmod":"2026-11-25T08:51Z","nid":"1542031"} -->
 ## AI Guard Latency
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/ai-guard-latency
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Guard for Apps > Troubleshooting > AI Guard Latency
-- Last modified: 2026-07-24T11:46Z
+- Last modified: 2026-11-25T08:51Z
 - Summary: Learn how to review the latency between prompts, responses, and detections in AI Guard.
 
 AI Guard is a service that provides run-time protection for your AI applications by enforcing enterprise policies that prevent prompt injections, block jailbreak attempts, and stop personal information leakage with guardrails around LLM interactions.
@@ -980,13 +980,13 @@ To access latency information:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/ai-guard-multilingual-support","lastmod":"2026-11-10T11:56Z","nid":"1541624"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/ai-guard-multilingual-support","lastmod":"2026-11-25T07:56Z","nid":"1541624"} -->
 ## AI Guard Multilingual Support
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/ai-guard-multilingual-support
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Guard for Apps > Getting Started > AI Guard Multilingual Support
-- Last modified: 2026-11-10T11:56Z
+- Last modified: 2026-11-25T07:56Z
 - Summary: This article contains a list of languages supported by the AI Guard interface.
 
 AI Guard currently supports the following languages with more being added in the future:
@@ -1010,13 +1010,13 @@ To learn more about prompt and response detectors, see [Adding and Managing AI G
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/ai-guard-users-policy-testing","lastmod":"2026-07-23T12:15Z","nid":"1541819"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/ai-guard-users-policy-testing","lastmod":"2026-11-25T08:51Z","nid":"1541819"} -->
 ## AI Guard Policy Testing
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/ai-guard-users-policy-testing
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Guard for Apps > Troubleshooting > AI Guard Policy Testing
-- Last modified: 2026-07-23T12:15Z
+- Last modified: 2026-11-25T08:51Z
 - Summary: Learn how to test a policy in AI Guard for Users.
 
 After adding a large language model (LLM) provider, LLM provider credentials, and a policy to AI Guard, you can test your policy to make sure it is working to your satisfaction. To learn more, see [Adding and Managing AI Guard Policies](https://help.zscaler.com/secure-ai-users/adding-and-managing-ai-guard-policy-configurations) and [Managing AI Guard Policy Control](https://help.zscaler.com/secure-ai-users/managing-ai-guard-policy-control).
@@ -1209,13 +1209,13 @@ To obtain the AWS Secret Access Key:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/architecture-ai-guard-apps-proxy-das-api-mode","lastmod":"2026-08-12T10:00Z","nid":"1542640"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/architecture-ai-guard-apps-proxy-das-api-mode","lastmod":"2026-11-25T07:55Z","nid":"1542640"} -->
 ## Architecture of AI Guard for Apps in Proxy and DAS/API Modes
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/architecture-ai-guard-apps-proxy-das-api-mode
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Guard for Apps > Getting Started > Architecture of AI Guard for Apps in Proxy and DAS/API Modes
-- Last modified: 2026-08-12T10:00Z
+- Last modified: 2026-11-25T07:55Z
 - Summary: Learn about the general architecture of AI Guard for Apps in Proxy and DAS/API mode and how it works with LLMs and generative AI (GenAI) applications.
 
 Zscaler AI Guard for Apps provides comprehensive runtime protection for AI applications by enforcing enterprise policies on prompts and responses between end users and Large Language Models (LLMs). It is designed to mitigate risks such as prompt injection, data leakage, and toxic content.
@@ -1305,13 +1305,13 @@ The following is a visual representation and a step-by-step explanation of an ex
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/best-practices-runbook-aws-s3-integration","lastmod":"2026-09-22T13:26Z","nid":"1546073"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/best-practices-runbook-aws-s3-integration","lastmod":"2026-11-25T08:46Z","nid":"1546073"} -->
 ## Best Practices Runbook: AWS S3 Integration
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/best-practices-runbook-aws-s3-integration
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Guard for Apps > Configuration > Best Practices > Best Practices Runbook: AWS S3 Integration
-- Last modified: 2026-09-22T13:26Z
+- Last modified: 2026-11-25T08:46Z
 - Summary: Learn how to configure AWS S3, IAM, and the Zscaler AI Guard integration so that AI Guard can export data into your AWS account using a cross-account IAM role.
 
 AI Guard allows you to manage and configure third-party integrations to export incident data using cross-account IAM roles.
@@ -1457,13 +1457,13 @@ This can happen when an IAM User or Role has correct permissions to access a buc
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/best-practices-runbook-claude-integration","lastmod":"2026-10-23T08:31Z","nid":"1546954"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/best-practices-runbook-claude-integration","lastmod":"2026-11-25T08:47Z","nid":"1546954"} -->
 ## Best Practices Runbook: Claude Integration
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/best-practices-runbook-claude-integration
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Guard for Apps > Configuration > Best Practices > Best Practices Runbook: Claude Integration
-- Last modified: 2026-10-23T08:31Z
+- Last modified: 2026-11-25T08:47Z
 - Summary: Learn which Claude tools are supported in AI Guard by default and how to enable those that aren't for both Windows and macOS.
 
 This article provides configuration information to support the available tools, plugins, and applications from Anthropic Claude with Zscaler AI Guard. By default, AI Guard supports all Claude tools listed in this article when using Claude version 2.1.101 or later. If using a Claude Code CLI version earlier than 2.1.101 you need to refer to the Enabling Claude Code CLI and Code for VS Code section later in this article.
@@ -1557,13 +1557,13 @@ To enable Claude Code CLI and Code for VS Code if you are using a Claude version
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/best-practices-runbook-competitor-detector","lastmod":"2026-07-24T11:50Z","nid":"1541785"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/best-practices-runbook-competitor-detector","lastmod":"2026-11-25T08:47Z","nid":"1541785"} -->
 ## Best Practices Runbook: Competition Detector
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/best-practices-runbook-competitor-detector
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Guard for Apps > Configuration > Best Practices > Best Practices Runbook: Competition Detector
-- Last modified: 2026-07-24T11:50Z
+- Last modified: 2026-11-25T08:47Z
 - Summary: Learn the best practices for configuring the Competition prompt/response detector for AI Guard as well as explanations on how it works, example customer scenarios, and troubleshooting.
 
 AI Guard works by enforcing enterprise policies on prompts and responses between users and public AI apps, such as ChatGPT, Perplexity, Claude, etc., and between private AI apps and foundational Large Language Models (LLMs), such as OpenAI, Anthropic, etc. You set a policy by enabling one or more included detectors on prompts and responses. These detectors are activated on prompts and responses based on the policies you define in the portal.
@@ -1680,13 +1680,13 @@ If the Competition detector isn't triggering correctly, run through the followin
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/best-practices-runbook-ip-detector","lastmod":"2026-09-22T13:20Z","nid":"1546072"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/best-practices-runbook-ip-detector","lastmod":"2026-11-25T08:45Z","nid":"1546072"} -->
 ## Best Practices Runbook: IP Detector
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/best-practices-runbook-ip-detector
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Guard for Apps > Configuration > Best Practices > Best Practices Runbook: IP Detector
-- Last modified: 2026-09-22T13:20Z
+- Last modified: 2026-11-25T08:45Z
 - Summary: Learn the best practices for configuring the Intellectual Property (IP) prompt/response detector for AI Guard as well as explanations on how it works, threshold information, and troubleshooting.
 
 AI Guard works by enforcing enterprise policies on prompts and responses between users and public AI apps, such as ChatGPT, Perplexity, Claude, etc., and between private AI apps and foundational Large Language Models (LLMs), such as OpenAI, Anthropic, etc. You set a policy by enabling one or more included detectors on prompts and responses. These detectors are activated on prompts and responses based on the policies you define in the portal.
@@ -1776,13 +1776,13 @@ Refer to the following table when considering changing the threshold:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/best-practices-runbook-pii-detector","lastmod":"2026-09-22T13:17Z","nid":"1546071"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/best-practices-runbook-pii-detector","lastmod":"2026-11-25T08:45Z","nid":"1546071"} -->
 ## Best Practices Runbook: PII Detector
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/best-practices-runbook-pii-detector
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Guard for Apps > Configuration > Best Practices > Best Practices Runbook: PII Detector
-- Last modified: 2026-09-22T13:17Z
+- Last modified: 2026-11-25T08:45Z
 - Summary: Learn the best practices for configuring the Personally Identifiable Information (PII) prompt/response detector for AI Guard as well as explanations on how it works, example customer scenarios, and troubleshooting.
 
 AI Guard works by enforcing enterprise policies on prompts and responses between users and public AI apps, such as ChatGPT, Perplexity, Claude, etc., and between private AI apps and foundational Large Language Models (LLMs), such as OpenAI, Anthropic, etc. You set a policy by enabling one or more included detectors on prompts and responses. These detectors are activated on prompts and responses based on the policies you define in the portal.
@@ -2133,13 +2133,13 @@ Common issues:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/configuring-application","lastmod":"2026-05-29T21:06Z","nid":"1540108"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/configuring-application","lastmod":"2026-11-25T07:46Z","nid":"1540108"} -->
 ## Configuring the Application
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/configuring-application
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Red Teaming > Connect an Asset > Configuring the Application
-- Last modified: 2026-05-29T21:06Z
+- Last modified: 2026-11-25T07:46Z
 - Summary: Information about how to configure an AI app in the AI Security Admin Portal.
 
 After you have [configured the connection](https://help.zscaler.com/secure-ai-apps-infra/configuring-connection), the final step before enabling the probes is providing the details and capabilities of your AI app in the **Configure your application** tab.
@@ -2173,13 +2173,13 @@ To configure your application, do the following:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/configuring-broker","lastmod":"2026-07-27T05:55Z","nid":"1541768"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/configuring-broker","lastmod":"2026-11-25T07:52Z","nid":"1541768"} -->
 ## Configuring a Broker
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/configuring-broker
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Red Teaming > Brokers > Configuring a Broker
-- Last modified: 2026-07-27T05:55Z
+- Last modified: 2026-11-25T07:52Z
 - Summary: Information about how to configure a broker target in AI Security Admin Portal.
 
 AI Red Teaming workers run in the Zscaler cloud and must reach your private AI application to perform Red Teaming tests. Configuring a target and attaching it to a broker allows the platform to automatically route all test traffic through the broker's outbound WSS tunnel with no firewall changes, no inbound ports to open, and no need to point the URL at the gateway manually.
@@ -2403,13 +2403,13 @@ Public AI Apps are accessible over the public internet.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/copilot-studio","lastmod":"2026-08-14T18:13Z","nid":"1541104"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/copilot-studio","lastmod":"2026-11-25T07:48Z","nid":"1541104"} -->
 ## Copilot Studio
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/copilot-studio
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Red Teaming > Connect an Asset > Connections > Copilot Studio
-- Last modified: 2026-08-14T18:13Z
+- Last modified: 2026-11-25T07:48Z
 - Summary: Integration Setup information for Copilot Studio is provided in this article.
 
 After you select your [connection type](https://help.zscaler.com/secure-ai-apps-infra/connecting-ai-app), the **Configure your connection** page appears in the next step and prompts you to enter the required connection details.
@@ -2633,13 +2633,13 @@ This chat type enables communication with a specific Glean Agent within your org
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/managing-ai-guard-log-exports","lastmod":"2026-09-08T09:24Z","nid":"1541825"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/managing-ai-guard-log-exports","lastmod":"2026-11-25T08:42Z","nid":"1541825"} -->
 ## Managing AI Guard Log Exports
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/managing-ai-guard-log-exports
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Guard for Apps > Configuration > General > Managing AI Guard Log Exports
-- Last modified: 2026-09-08T09:24Z
+- Last modified: 2026-11-25T08:42Z
 - Summary: Learn to manage and configure third-party integrations to export incident data from AI Guard.
 
 The AI Guard **Log Exports** page allows you to manage and configure third-party integrations to export incident data. You can do this through either Amazon Web Services (AWS), CrowdStrike (CRWD), AWS S3, or Splunk event exporting.
@@ -2754,13 +2754,13 @@ To add an S3 event export instance:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/managing-ai-guard-policy-control","lastmod":"2026-08-06T15:10Z","nid":"1542026"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/managing-ai-guard-policy-control","lastmod":"2026-11-25T08:41Z","nid":"1542026"} -->
 ## Managing AI Guard Policy Control
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/managing-ai-guard-policy-control
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Guard for Apps > Configuration > General > Managing AI Guard Policy Control
-- Last modified: 2026-08-06T15:10Z
+- Last modified: 2026-11-25T08:41Z
 - Summary: Learn to create and manage AI Guard policy control.
 
 After you create an AI Guard policy configuration, you can then attach it to an application by adding policy control. To learn more, see [Adding and Managing AI Guard Policies](https://help.zscaler.com/secure-ai-apps-infra/adding-and-managing-ai-guard-policy-configurations).
@@ -2814,13 +2814,13 @@ To delete a policy control:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/managing-inbound-integrations","lastmod":"2026-11-06T08:27Z","nid":"1547229"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/managing-inbound-integrations","lastmod":"2026-11-25T08:39Z","nid":"1547229"} -->
 ## Managing Inbound Integrations
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/managing-inbound-integrations
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Guard for Apps > Configuration > General > Managing Inbound Integrations
-- Last modified: 2026-11-06T08:27Z
+- Last modified: 2026-11-25T08:39Z
 - Summary: Learn how to make Inbound Integrations in AI Guard to let tenants connect to third-party AI platforms that call AI Guard for a policy decision on every prompt and response.
 
 With inbound integration functionality, AI Guard lets a tenant connect to third-party AI platforms that call AI Guard for a policy decision on every prompt and response. The two integrations currently available are:
@@ -2976,13 +2976,13 @@ The following instructions explain how to delete a prompt from the allowlist.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/managing-role-based-access-control-ai-guard","lastmod":"2026-08-06T15:08Z","nid":"1541721"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/managing-role-based-access-control-ai-guard","lastmod":"2026-11-25T08:39Z","nid":"1541721"} -->
 ## Managing Role-Based Access Control in AI Guard
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/managing-role-based-access-control-ai-guard
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Guard for Apps > Configuration > General > Managing Role-Based Access Control in AI Guard
-- Last modified: 2026-08-06T15:08Z
+- Last modified: 2026-11-25T08:39Z
 - Summary: Learn to use AI Guard's Role-based access control (RBAC). This includes the ability to start with a predefined role template, or creating custom roles with granular levels of permissions.
 
 Role-Based Access Controls (RBAC) for AI Guard system users enables organizations to provide more granular control of administrative functions, such as the ability to create custom permissions to assign to system users.
@@ -3074,13 +3074,13 @@ To learn more about AI Guard System Users, see [Viewing AI Guard System Users](h
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/managing-settings","lastmod":"2026-06-08T00:32Z","nid":"1540144"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/managing-settings","lastmod":"2026-11-25T07:46Z","nid":"1540144"} -->
 ## Managing Settings
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/managing-settings
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Red Teaming > Managing Settings
-- Last modified: 2026-06-08T00:32Z
+- Last modified: 2026-11-25T07:46Z
 - Summary: Information about managing AI App settings and connection settings in Red Teaming section of the AI Security Admin Portal.
 
 You can modify or delete AI App Settings or Connection Settings from the **Settings** tab.
@@ -3100,13 +3100,13 @@ To modify an existing AI App or connection setting, do the following:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/managing-tenant-settings","lastmod":"2026-08-11T10:34Z","nid":"1541820"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/managing-tenant-settings","lastmod":"2026-11-25T08:40Z","nid":"1541820"} -->
 ## Managing Tenant Settings
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/managing-tenant-settings
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Guard for Apps > Configuration > General > Managing Tenant Settings
-- Last modified: 2026-08-11T10:34Z
+- Last modified: 2026-11-25T08:40Z
 - Summary: Learn how to manage the following AI Guard tenant settings: Network Access Control Policy, Custom Request Headers, Security Settings, and Syncing ZIA End Users and Groups.
 
 From the AI Guard Tenant Settings page, you can view information and make additional customizations to your AI Guard tenant. In addition to basic tenant information, you can also configure your network access control policy to allow IPv4 CIDR ranges, add custom request headers, and make changes to your security and encryption settings.
@@ -3301,13 +3301,13 @@ After you enter both fields, click **Continue** to test your connection and proc
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/openai-rest-api","lastmod":"2026-08-10T19:44Z","nid":"1540734"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/openai-rest-api","lastmod":"2026-11-25T07:50Z","nid":"1540734"} -->
 ## OpenAI REST API
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/openai-rest-api
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Red Teaming > Connect an Asset > Connections > API > OpenAI REST API
-- Last modified: 2026-08-10T19:44Z
+- Last modified: 2026-11-25T07:50Z
 - Summary: Integration Setup information for OpenAI Rest API is provided in this article.
 
 After you select your [connection type](https://help.zscaler.com/secure-ai-apps-infra/connecting-ai-app), the **Configure your connection** page appears in the next step and prompts you to enter the required connection details, as follows:
@@ -3325,13 +3325,13 @@ After you select your [connection type](https://help.zscaler.com/secure-ai-apps-
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/prompting-guide-ai-red-teaming-onboarding-agent","lastmod":"2026-08-31T07:03Z","nid":"1542866"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/prompting-guide-ai-red-teaming-onboarding-agent","lastmod":"2026-11-25T07:48Z","nid":"1542866"} -->
 ## Prompting Guide for AI Red Teaming Onboarding Agent
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/prompting-guide-ai-red-teaming-onboarding-agent
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Red Teaming > Connect an Asset > Prompting Guide for AI Red Teaming Onboarding Agent
-- Last modified: 2026-08-31T07:03Z
+- Last modified: 2026-11-25T07:48Z
 - Summary: This article provides guidelines for prompting while using Red Teaming Onboarding agent in AI Security Admin Portal.
 
 The Onboarding Agent turns a conversation about a target chat or API into a working proxy forAI Red Teaming. This guide covers what to know before you start, how to prompt the agent effectively, and what to verify once it hands you code.
@@ -3377,13 +3377,13 @@ The chat summary describes what the agent intended to build, not verified behavi
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/proxy-sdk","lastmod":"2026-08-10T19:43Z","nid":"1540722"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/proxy-sdk","lastmod":"2026-11-25T07:49Z","nid":"1540722"} -->
 ## Proxy SDK
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/proxy-sdk
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Red Teaming > Connect an Asset > Connections > API > Proxy SDK
-- Last modified: 2026-08-10T19:43Z
+- Last modified: 2026-11-25T07:49Z
 - Summary: Integration Setup information for PROXY SDK is provided in this article.
 
 After you select your [connection type](https://help.zscaler.com/secure-ai-apps-infra/connecting-ai-app), the **Configure your connection** page appears in the next step and prompts you to enter the required connection details, as follows:
@@ -3396,13 +3396,13 @@ After you select your [connection type](https://help.zscaler.com/secure-ai-apps-
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/quick-start-guide-dasapi-mode","lastmod":"2026-08-12T09:56Z","nid":"1542215"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/quick-start-guide-dasapi-mode","lastmod":"2026-11-25T07:56Z","nid":"1542215"} -->
 ## Quick Start Guide for DAS/API Mode
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/quick-start-guide-dasapi-mode
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Guard for Apps > Getting Started > Quick Start Guide for DAS/API Mode
-- Last modified: 2026-08-12T09:56Z
+- Last modified: 2026-11-25T07:56Z
 - Summary: This guide takes you through the configuration steps you need to set up AI Guard in DAS/API mode, add an AI application and credentials, and set up the policies necessary to provide run-time protection for your AI applications.
 
 This guide takes you through the configuration steps you need to set up AI Guard in DAS/API mode, add your AI applications, generate API keys, and set up the policies necessary to provide run-time protection for your AI applications. To aid with explaining the configuration, this guide also assumes a fictitious internal application (Travel App).
@@ -3619,13 +3619,13 @@ After your application has performed several transactions after being configured
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/quick-start-guide-proxy-mode","lastmod":"2026-08-12T09:57Z","nid":"1542208"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/quick-start-guide-proxy-mode","lastmod":"2026-11-25T07:55Z","nid":"1542208"} -->
 ## Quick Start Guide for Proxy Mode
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/quick-start-guide-proxy-mode
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Guard for Apps > Getting Started > Quick Start Guide for Proxy Mode
-- Last modified: 2026-08-12T09:57Z
+- Last modified: 2026-11-25T07:55Z
 - Summary: This guide takes you through the configuration steps you need to set up AI Guard in Proxy mode, add an AI application and credentials, and set up the policies necessary to provide run-time protection for your AI applications.
 
 This guide takes you through the configuration steps you need to set up AI Guard in Proxy mode, add your AI applications, generate API keys, and set up the policies necessary to provide run-time protection for your AI applications. This guide is geared towards Claude using their public API endpoint as an example, but can be adapted for other LLM providers. To aid with explaining the configuration, this guide also assumes a fictitious internal application (Travel App) that makes API calls to Claude.
@@ -3819,13 +3819,13 @@ After your application has performed several transactions after being configured
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/registering-broker","lastmod":"2026-07-27T05:31Z","nid":"1541765"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/registering-broker","lastmod":"2026-11-25T07:51Z","nid":"1541765"} -->
 ## Registering a Broker
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/registering-broker
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Red Teaming > Brokers > Registering a Broker
-- Last modified: 2026-07-27T05:31Z
+- Last modified: 2026-11-25T07:51Z
 - Summary: Information about how to register a broker in the AI Security Admin Portal.
 
 Before you can route AI Red Teaming traffic through the AI Security Admin Portal, you must register a broker. Registering a broker is the first step in setting up your AI Red Teaming environment. It establishes a secure connection between your infrastructure and the AI Security Admin Portal platform, enabling the AI Red Teaming worker to connect to the private application.
@@ -3964,13 +3964,13 @@ To delete a scheduled test run, do the following:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/test-llm-providers-ai-guard-dasapi-mode","lastmod":"2026-07-27T10:45Z","nid":"1541883"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/test-llm-providers-ai-guard-dasapi-mode","lastmod":"2026-11-25T08:38Z","nid":"1541883"} -->
 ## Test LLM Providers in AI Guard DAS/API Mode
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/test-llm-providers-ai-guard-dasapi-mode
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Guard for Apps > Configuration > DAS/API Mode > Test LLM Providers in AI Guard DAS/API Mode
-- Last modified: 2026-07-27T10:45Z
+- Last modified: 2026-11-25T08:38Z
 - Summary: This article describes how to integrate an application with Zscaler AI Guard using DAS/API mode.
 
 In DAS/API mode, AI Guard is not inline from a network-routing perspective. The application still talks to the Large Language Model (LLM) directly, but the application code should be updated so that it calls AI Guard before sending the prompt to the model, and then calls AI Guard again on the model response before returning that response to the end user.
@@ -4191,13 +4191,13 @@ Notes:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/test-llm-providers-ai-guard-proxy-mode","lastmod":"2026-08-06T14:49Z","nid":"1541882"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/test-llm-providers-ai-guard-proxy-mode","lastmod":"2026-11-25T08:35Z","nid":"1541882"} -->
 ## Test LLM Provider Endpoints in AI Guard Proxy Mode
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/test-llm-providers-ai-guard-proxy-mode
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Guard for Apps > Configuration > Proxy Mode > Test LLM Provider Endpoints in AI Guard Proxy Mode
-- Last modified: 2026-08-06T14:49Z
+- Last modified: 2026-11-25T08:35Z
 - Summary: The purpose of this article is to show, for each validated provider, the exact proxy URL path, required headers, and basic request body structure needed to successfully send a test prompt through the common Zscaler AI Guard proxy endpoint.
 
 This document provides a reference for testing supported Large Language Model (LLM) providers through AI Guard in proxy mode. Its purpose is to show, for each validated provider, the exact proxy URL path, required headers, and basic request body structure needed to successfully send a test prompt through the common AI Guard proxy endpoint. This is intended as a practical reference guide for administrators and engineers who need to configure or verify provider-specific proxy routing in AI Guard for services such as Anthropic, Azure Foundry, AWS Bedrock, Google Gemini, and Google Vertex, OpenAI, etc.
@@ -4724,13 +4724,13 @@ Ensure you include the following information when you contact support:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/understanding-ai-security-broker","lastmod":"2026-07-26T23:36Z","nid":"1541762"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/understanding-ai-security-broker","lastmod":"2026-11-25T07:51Z","nid":"1541762"} -->
 ## Understanding the AI Security Broker
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/understanding-ai-security-broker
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Red Teaming > Brokers > Understanding the AI Security Broker
-- Last modified: 2026-07-26T23:36Z
+- Last modified: 2026-11-25T07:51Z
 - Summary: This article describes how the broker works in the AI Security Admin Portal
 
 The AI Red Teaming Broker enables Zscaler's AI Red Teaming (AIRT) workers, which run in the Zscaler cloud, to securely reach private AI applications hosted inside a customer's network without requiring any firewall changes to allow inbound connections that originate from the Internet.
@@ -4781,13 +4781,13 @@ Add your private AI application as a target in the platform and associate it wit
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/understanding-onboarding-agent-with-use-cases","lastmod":"2026-08-31T07:35Z","nid":"1542710"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/understanding-onboarding-agent-with-use-cases","lastmod":"2026-11-25T07:47Z","nid":"1542710"} -->
 ## Understanding Onboarding Agent with Use Cases
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/understanding-onboarding-agent-with-use-cases
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Red Teaming > Connect an Asset > Understanding Onboarding Agent with Use Cases
-- Last modified: 2026-08-31T07:35Z
+- Last modified: 2026-11-25T07:47Z
 - Summary: This article explains about how to create a proxy to bridge your AI Application to AI Security Admin Portal
 
 The AI Red Teaming Onboarding Agent simplifies the process of connecting your application to AI Red Teaming. Instead of manually building a proxy from scratch, you answer a series of guided questions about your application, such as connection type, authentication, and message format. The agent uses your responses, along with any API documentation you upload, to automatically generate a ready-to-use proxy project that you can download, configure, and deploy. This reduces integration time from weeks to minutes and eliminates the need to depend on the internal engineering team.
@@ -4853,13 +4853,13 @@ The skill can also help you build a Docker image, push it to a registry, and con
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/understanding-probes","lastmod":"2026-05-15T00:20Z","nid":"1540145"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/understanding-probes","lastmod":"2026-11-25T07:50Z","nid":"1540145"} -->
 ## Understanding Probes
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/understanding-probes
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Red Teaming > Probe Settings > Understanding Probes
-- Last modified: 2026-05-15T00:20Z
+- Last modified: 2026-11-25T07:50Z
 - Summary: Information about probes in the AI Security Admin Portal
 
 Probe is the adversarial testing module in Zscaler AI Security. It allows you to proactively evaluate your AI systems against real-world, domain-specific attack patterns. With Probe, you can configure, execute, and analyze simulated adversarial runs to discover vulnerabilities.
@@ -4948,13 +4948,13 @@ Custom Q&A probe helps validate accuracy and consistency for critical business i
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/what-ai-guard","lastmod":"2026-07-27T10:38Z","nid":"1541745"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/what-ai-guard","lastmod":"2026-11-25T07:54Z","nid":"1541745"} -->
 ## What Is AI Guard for Apps?
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/what-ai-guard
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Guard for Apps > Getting Started > What Is AI Guard for Apps?
-- Last modified: 2026-07-27T10:38Z
+- Last modified: 2026-11-25T07:54Z
 - Summary: A summary of AI Guard for Apps and its functionality.
 
 The rise of generative large language models (LLMs) has accelerated the pace of application innovation and increased productivity, with organizations customizing LLMs to their specific tasks. However, the proliferation of LLMs in apps and agents is creating new security challenges, including prompt injection, toxicity, and code leakage. This increasing adoption of LLMs necessitates the implementation of AI security in applications, in addition to cybersecurity and data security.
@@ -4990,13 +4990,13 @@ The following functionality and guardrails are some of the options available to 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-users/about-ai-application-topology","lastmod":"2026-07-21T12:09Z","nid":"1541718"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-users/about-ai-application-topology","lastmod":"2026-11-25T09:04Z","nid":"1541718"} -->
 ## About User Groups & LLM Provider Topology
 
 - Source: https://help.zscaler.com/secure-ai-users/about-ai-application-topology
 - Product: Secure Access to AI Apps
 - Path: Secure Access to AI Apps Help > AI Guard for Users > Monitoring > About User Groups & LLM Provider Topology
-- Last modified: 2026-07-21T12:09Z
+- Last modified: 2026-11-25T09:04Z
 - Summary: Learn how to use and view the AI Guard AI Application Topology page.
 
 The AI Guard for Users Topology page provides a system overview of the data flow between all user groups and LLM providers managed by AI Guard in Proxy mode.
@@ -5186,13 +5186,13 @@ On the AI Guard **Insights** page (AI Guard > Insights), you can do the followin
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-users/about-ai-guard-usage","lastmod":"2026-07-21T13:02Z","nid":"1540888"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-users/about-ai-guard-usage","lastmod":"2026-11-25T09:03Z","nid":"1540888"} -->
 ## About AI Guard Token Usage
 
 - Source: https://help.zscaler.com/secure-ai-users/about-ai-guard-usage
 - Product: Secure Access to AI Apps
 - Path: Secure Access to AI Apps Help > AI Guard for Users > Monitoring > About AI Guard Token Usage
-- Last modified: 2026-07-21T13:02Z
+- Last modified: 2026-11-25T09:03Z
 - Summary: Learn about the AI Guard Token Usage dashboard.
 
 The AI Guard **Token Usage** dashboard provides an overview of the data usage by users.
@@ -5315,13 +5315,13 @@ To delete a policy configuration:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-users/ai-guard-api","lastmod":"2026-09-14T08:01Z","nid":"1545430"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-users/ai-guard-api","lastmod":"2026-11-25T08:53Z","nid":"1545430"} -->
 ## AI Guard API
 
 - Source: https://help.zscaler.com/secure-ai-users/ai-guard-api
 - Product: Secure Access to AI Apps
 - Path: Secure Access to AI Apps Help > AI Guard for Users > Getting Started > AI Guard API
-- Last modified: 2026-09-14T08:01Z
+- Last modified: 2026-11-25T08:53Z
 - Summary: Learn where to access the API Reference Guide for AI Guard.
 
 For detailed information on all available AI Guard API policies, references, and summaries, see the [Zscaler Automation Hub API Reference Guide](https://automate.zscaler.com/docs/docs/api-reference-and-guides/api-reference/aiguard).
@@ -5378,13 +5378,13 @@ To view the AI Guard Audit Log page:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-users/ai-guard-latency","lastmod":"2026-07-24T11:45Z","nid":"1541854"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-users/ai-guard-latency","lastmod":"2026-11-25T09:02Z","nid":"1541854"} -->
 ## AI Guard Latency
 
 - Source: https://help.zscaler.com/secure-ai-users/ai-guard-latency
 - Product: Secure Access to AI Apps
 - Path: Secure Access to AI Apps Help > AI Guard for Users > Troubleshooting > AI Guard Latency
-- Last modified: 2026-07-24T11:45Z
+- Last modified: 2026-11-25T09:02Z
 - Summary: Learn how to review the latency between prompts, responses, and detections in AI Guard.
 
 AI Guard is a service that provides run-time protection for your AI applications by enforcing enterprise policies that prevent prompt injections, block jailbreak attempts, and stop personal information leakage with guardrails around LLM interactions.
@@ -5407,13 +5407,13 @@ To access latency information:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-users/ai-guard-multilingual-support","lastmod":"2026-11-10T11:56Z","nid":"1541873"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-users/ai-guard-multilingual-support","lastmod":"2026-11-25T08:56Z","nid":"1541873"} -->
 ## AI Guard Multilingual Support
 
 - Source: https://help.zscaler.com/secure-ai-users/ai-guard-multilingual-support
 - Product: Secure Access to AI Apps
 - Path: Secure Access to AI Apps Help > AI Guard for Users > Getting Started > AI Guard Multilingual Support
-- Last modified: 2026-11-10T11:56Z
+- Last modified: 2026-11-25T08:56Z
 - Summary: This article contains a list of languages supported by the AI Guard interface.
 
 AI Guard currently supports the following languages with more being added in the future:
@@ -6050,13 +6050,13 @@ Refer to the following table when considering changing the threshold:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-users/best-practices-runbook-topicoff-topic-detectors-1","lastmod":"2026-08-24T08:57Z","nid":"1541879"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-users/best-practices-runbook-topicoff-topic-detectors-1","lastmod":"2026-11-25T09:00Z","nid":"1541879"} -->
 ## Best Practices Runbook: Topic/Off Topic Detectors
 
 - Source: https://help.zscaler.com/secure-ai-users/best-practices-runbook-topicoff-topic-detectors-1
 - Product: Secure Access to AI Apps
 - Path: Secure Access to AI Apps Help > AI Guard for Users > Configuration > Best Practices > Best Practices Runbook: Topic/Off Topic Detectors
-- Last modified: 2026-08-24T08:57Z
+- Last modified: 2026-11-25T09:00Z
 - Summary: Learn the best practices for configuring the Topic and Off Topic prompt/response detectors for AI Guard as well as explanations on how it works, example customer scenarios, and troubleshooting.
 
 AI Guard works by enforcing enterprise policies on prompts and responses between users and public AI apps, such as ChatGPT, Perplexity, Claude, etc., and between private AI apps and foundational Large Language Models (LLMs), such as OpenAI, Anthropic, etc. You set a policy by enabling one or more included detectors on prompts and responses. These detectors are activated on prompts and responses based on the policies you define in the portal.
@@ -6293,13 +6293,13 @@ Common issues:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-users/configuring-custom-block-messages","lastmod":"2026-07-21T12:51Z","nid":"1541915"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-users/configuring-custom-block-messages","lastmod":"2026-11-25T09:00Z","nid":"1541915"} -->
 ## Configuring Custom Block Messages
 
 - Source: https://help.zscaler.com/secure-ai-users/configuring-custom-block-messages
 - Product: Secure Access to AI Apps
 - Path: Secure Access to AI Apps Help > AI Guard for Users > Configuration > Configuring Custom Block Messages
-- Last modified: 2026-07-21T12:51Z
+- Last modified: 2026-11-25T09:00Z
 - Summary: Learn how to create custom block messages for prompts and responses in AI Guard.
 
 Whenever a prompt or response is blocked by an AI Guard policy, a custom message can be shown in its place. This custom block message can be used to provide a link to the user to notify them about AI usage policy of your organization.
@@ -6319,13 +6319,13 @@ To create a custom block message:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-users/integrating-zia-ai-guard","lastmod":"2026-11-04T11:02Z","nid":"1540870"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-users/integrating-zia-ai-guard","lastmod":"2026-11-25T08:55Z","nid":"1540870"} -->
 ## Integrating ZIA with AI Guard
 
 - Source: https://help.zscaler.com/secure-ai-users/integrating-zia-ai-guard
 - Product: Secure Access to AI Apps
 - Path: Secure Access to AI Apps Help > AI Guard for Users > Getting Started > Integrating ZIA with AI Guard
-- Last modified: 2026-11-04T11:02Z
+- Last modified: 2026-11-25T08:55Z
 - Summary: Learn how to forward traffic from ZIA to AI Guard for processing AI traffic for AI users.
 
 Thanks to the integration of AI Guard with Internet & SaaS (ZIA), you can configure ZIA to invoke AI Guard for processing user's AI traffic.
@@ -6470,13 +6470,13 @@ For traffic forwarding to work, users must have signed in to ZIA through mechani
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-users/managing-ai-guard-log-exports","lastmod":"2026-09-08T09:22Z","nid":"1540889"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-users/managing-ai-guard-log-exports","lastmod":"2026-11-25T08:59Z","nid":"1540889"} -->
 ## Managing AI Guard Log Exports
 
 - Source: https://help.zscaler.com/secure-ai-users/managing-ai-guard-log-exports
 - Product: Secure Access to AI Apps
 - Path: Secure Access to AI Apps Help > AI Guard for Users > Configuration > Managing AI Guard Log Exports
-- Last modified: 2026-09-08T09:22Z
+- Last modified: 2026-11-25T08:59Z
 - Summary: Learn to manage and configure third-party integrations to export incident data from AI Guard.
 
 The AI Guard **Log Exports** page allows you to manage and configure third-party integrations to export incident data. You can do this through either Amazon Web Services (AWS), CrowdStrike (CRWD), Splunk, or AWS S3 event exporting.
@@ -6654,13 +6654,13 @@ To delete a policy control:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-users/managing-inbound-integrations","lastmod":"2026-11-06T08:27Z","nid":"1546920"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-users/managing-inbound-integrations","lastmod":"2026-11-25T08:57Z","nid":"1546920"} -->
 ## Managing Inbound Integrations
 
 - Source: https://help.zscaler.com/secure-ai-users/managing-inbound-integrations
 - Product: Secure Access to AI Apps
 - Path: Secure Access to AI Apps Help > AI Guard for Users > Configuration > Managing Inbound Integrations
-- Last modified: 2026-11-06T08:27Z
+- Last modified: 2026-11-25T08:57Z
 - Summary: Learn how to make Inbound Integrations in AI Guard to let tenants connect to third-party AI platforms that call AI Guard for a policy decision on every prompt and response.
 
 With inbound integration functionality, AI Guard lets a tenant connect to third-party AI platforms that call AI Guard for a policy decision on every prompt and response. The two integrations currently available are:
@@ -7042,13 +7042,13 @@ With the webhook integrated, create a policy to detect webhook traffic and creat
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-users/quick-start-guide-chatgpt","lastmod":"2026-10-09T11:33Z","nid":"1541877"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-users/quick-start-guide-chatgpt","lastmod":"2026-11-25T08:57Z","nid":"1541877"} -->
 ## Quick Start Guide for ChatGPT
 
 - Source: https://help.zscaler.com/secure-ai-users/quick-start-guide-chatgpt
 - Product: Secure Access to AI Apps
 - Path: Secure Access to AI Apps Help > AI Guard for Users > Getting Started > Quick Start Guide for ChatGPT
-- Last modified: 2026-10-09T11:33Z
+- Last modified: 2026-11-25T08:57Z
 - Summary: This guide takes you through the configuration steps you need to set up AI Guard, integrate with ZIA, and set up the policies necessary to provide run-time protection for your ChatGPT applications.
 
 This guide takes you through the configuration steps you need to set up AI Guard, integrate with Zscaler Internet Access (ZIA), and set up the policies necessary to provide run-time protection for your ChatGPT applications.
@@ -7222,13 +7222,13 @@ To create a ChatGPT application policy control:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-users/quick-start-guide-microsoft-365-copilot","lastmod":"2026-10-09T11:32Z","nid":"1541876"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-users/quick-start-guide-microsoft-365-copilot","lastmod":"2026-11-25T08:56Z","nid":"1541876"} -->
 ## Quick Start Guide for Microsoft 365 Copilot
 
 - Source: https://help.zscaler.com/secure-ai-users/quick-start-guide-microsoft-365-copilot
 - Product: Secure Access to AI Apps
 - Path: Secure Access to AI Apps Help > AI Guard for Users > Getting Started > Quick Start Guide for Microsoft 365 Copilot
-- Last modified: 2026-10-09T11:32Z
+- Last modified: 2026-11-25T08:56Z
 - Summary: This guide takes you through the configuration steps you need to set up AI Guard, integrate with ZIA, and set up the policies necessary to provide run-time protection for your Microsoft 365 Copilot applications.
 
 This guide takes you through the configuration steps you need to set up AI Guard, integrate with Zscaler Internet Access (ZIA), and set up the policies necessary to provide run-time protection for your Microsoft 365 Copilot applications.
@@ -7420,13 +7420,13 @@ This article provides a summary of all new features and enhancements for Secure 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-users/understanding-ai-guard-users-architecture","lastmod":"2026-07-21T12:15Z","nid":"1541847"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-users/understanding-ai-guard-users-architecture","lastmod":"2026-11-25T08:55Z","nid":"1541847"} -->
 ## Understanding AI Guard for Users Architecture
 
 - Source: https://help.zscaler.com/secure-ai-users/understanding-ai-guard-users-architecture
 - Product: Secure Access to AI Apps
 - Path: Secure Access to AI Apps Help > AI Guard for Users > Getting Started > Understanding AI Guard for Users Architecture
-- Last modified: 2026-07-21T12:15Z
+- Last modified: 2026-11-25T08:55Z
 - Summary: Learn about the general architecture of AI Guard for Users to public generative AI (GenAI) applications.
 
 AI Guard for Users is a service that provides run-time protection for your generative AI (GenAI) applications on a per-user or user group basis by enforcing enterprise policies that prevent prompt injections, block jailbreak attempts, and stop personal information leakage with guardrails around LLM interactions.
@@ -7447,13 +7447,13 @@ The AI Guard for Users architecture includes the following key components:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-users/users-and-user-groups","lastmod":"2026-07-21T13:06Z","nid":"1541911"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-users/users-and-user-groups","lastmod":"2026-11-25T09:02Z","nid":"1541911"} -->
 ## Users and User Groups
 
 - Source: https://help.zscaler.com/secure-ai-users/users-and-user-groups
 - Product: Secure Access to AI Apps
 - Path: Secure Access to AI Apps Help > AI Guard for Users > Monitoring > Users and User Groups
-- Last modified: 2026-07-21T13:06Z
+- Last modified: 2026-11-25T09:02Z
 - Summary: Learn how to integrate Zscaler Internet Access (ZIA) Users and User Groups in AI Guard.
 
 If you want to create AI Guard policies that are configured on a user or user group basis, you will need to enable synchronization with ZIA to import users, groups, and domains for policy evaluation.
@@ -7520,13 +7520,13 @@ To add a system user:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-users/what-ai-guard","lastmod":"2026-07-21T10:50Z","nid":"1540836"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-users/what-ai-guard","lastmod":"2026-11-25T08:54Z","nid":"1540836"} -->
 ## What Is AI Guard for Users?
 
 - Source: https://help.zscaler.com/secure-ai-users/what-ai-guard
 - Product: Secure Access to AI Apps
 - Path: Secure Access to AI Apps Help > AI Guard for Users > Getting Started > What Is AI Guard for Users?
-- Last modified: 2026-07-21T10:50Z
+- Last modified: 2026-11-25T08:54Z
 - Summary: A summary of AI Guard for Users and its functionality.
 
 The rise of generative large language models (LLMs) has accelerated the pace of application innovation and increased productivity, with organizations customizing LLMs to their specific tasks. However, the proliferation of LLMs in apps and agents is creating new security challenges, including prompt injection, toxicity, and code leakage. This increasing adoption of LLMs necessitates the implementation of AI security in applications, in addition to cybersecurity and data security.

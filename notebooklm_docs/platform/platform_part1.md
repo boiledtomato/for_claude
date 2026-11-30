@@ -1,7 +1,7 @@
 # Zscaler Help — Unified Platform / Admin / Logs (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-11-23 11:12 UTC
+Generated: 2026-11-30 12:14 UTC
 Articles in this file: 254
 
 ---
@@ -488,13 +488,57 @@ On the Departments page (Administration > Authentication > Departments), you can
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/about-external-identity-providers","lastmod":"2026-11-13T03:21Z","nid":"1499361"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/about-domains","lastmod":"2026-11-25T08:23Z","nid":"1546724"} -->
+## About Domains
+
+- Source: https://help.zscaler.com/authentication-service/about-domains
+- Product: Authentication Service
+- Path: Authentication Service Help > Administration > About Domains
+- Last modified: 2026-11-25T08:23Z
+- Summary: Information on the Domains page in Authentication Service.
+
+You can view registered domains with Zscaler Authentication Service and [add guest domains](https://help.zscaler.com/authentication-service/adding-guest-domains) to allow third-party users (guest users) to access the Zscaler service.
+
+For example, if `@vibelift.com` is a registered domain and `@partnerfirm.com` is a guest domain, the user login flow is as follows:
+
+- **Registered Domain**: If a user with the `@vibelift.com` domain in their email address logs in, the Authentication Service recognizes the domain and redirects them to the identity provider (IdP) associated with that domain for authentication.
+- **Guest Domain**: If a user with the `@partnerfirm.com` domain in their email address logs in, the Authentication Service redirects them to their own company's sign-in page for authentication. On successful authentication, guest domain users can access Zscaler services shared with registered domains without requiring a VibeLift account.
+- **Arbitrary Guest Domain**: If a user with any other domain (e.g., `@dbhelper.net`) in their email address tries to log in:
+  - If the Arbitrary Guest Domain toggle is enabled, the Authentication Service allows them to authenticate through a one-time passcode (OTP) sent to their email without requiring an administrator to manually pre-register their domain first.
+  - If the Arbitrary Guest Domain toggle is disabled, the login request is immediately denied.
+
+- Registered domain users must have the Zscaler Client Connector app installed on their devices to log in.
+- Guest domains can be assigned to users who do not have Zscaler Client Connector. They log in via web browser.
+- Arbitrary Guest Domains are supported only with [Privileged Remote Access (PRA)](https://help.zscaler.com/zpa/understanding-privileged-remote-access). The Zscaler Client Connector app is not supported for these domains.
+
+The domains provide the following benefits and enable you to:
+
+- View registered domains and their associated IdPs.
+- Redirect users to the IdP or tenant based on the domain used in their login email.
+
+## About the Domains Page
+
+On the Domains page (Administration > Authentication > Domains), you can do the following:
+
+1. Click **Edit**to [add guest domains](https://help.zscaler.com/authentication-service/adding-guest-domains).
+2. Refresh the **Domains List**table to sync new data.
+3. Modify the columns displayed in the table.
+4. View registered domain list and associated IdP.
+5. View the list of guest domains.
+6. View the status of Arbitrary Guest Domains (**Enabled**or **Disabled**).
+
+[Image: Domains page]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/authentication-service/about-external-identity-providers","lastmod":"2026-11-27T20:06Z","nid":"1499361"} -->
 ## About External Identity Providers
 
 - Source: https://help.zscaler.com/authentication-service/about-external-identity-providers
 - Product: Authentication Service
 - Path: Authentication Service Help > Integration > External IdP Configuration > About External Identity Providers
-- Last modified: 2026-11-13T03:21Z
+- Last modified: 2026-11-27T20:06Z
 - Summary: Information about adding primary and secondary external identity providers in the Zscaler Admin Console.
 
 You can configure primary and secondary external identity providers (IdPs) in the Zscaler Admin Console based on your organization's requirements. Authentication Service redirects users to different IdPs based on the configured IdP criteria for authenticating users. Authentication Service supports both [OpenID Connect (OIDC)](https://help.zscaler.com/authentication-service/adding-openid-providers) and [Security Assertion Markup Language (SAML)](https://help.zscaler.com/authentication-service/adding-saml-identity-providers) configurations.
@@ -6506,13 +6550,13 @@ This article provides a summary of all new features and enhancements for Authent
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/release-upgrade-summary-2026","lastmod":"2026-11-16T23:45Z","nid":"1534313"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/release-upgrade-summary-2026","lastmod":"2026-11-23T10:55Z","nid":"1534313"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/authentication-service/release-upgrade-summary-2026
 - Product: Authentication Service
 - Path: Authentication Service Help > Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-11-16T23:45Z
+- Last modified: 2026-11-23T10:55Z
 - Summary: Authentication Service Release Upgrade Summary for service updates deployed in 2026.
 
 This article provides a summary of all new features and enhancements for Authentication Service.
@@ -11936,13 +11980,13 @@ If your usage exceeds the acceptable amount, contact Zscaler Sales or your Chann
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/logs-fair-use/zscaler-agentic-soc-logs","lastmod":"2026-11-20T09:41Z","nid":"1547838"} -->
+<!-- ZS-ARTICLE {"url":"/logs-fair-use/zscaler-agentic-soc-logs","lastmod":"2026-11-23T10:58Z","nid":"1547838"} -->
 ## Zscaler Agentic SOC Logs
 
 - Source: https://help.zscaler.com/logs-fair-use/zscaler-agentic-soc-logs
 - Product: Logs & Fair Use
 - Path: Logs & Fair Use > Logs & Data > Zscaler Agentic SOC Logs
-- Last modified: 2026-11-20T09:41Z
+- Last modified: 2026-11-23T10:58Z
 - Summary: Information about Zscaler Agentic SOC Logs.
 
 In order to provide the Zscaler Agentic Security Operations Platform (Agentic SecOps Platform) and the Agentic SOC service, Zscaler has the right to process, use, reproduce, store, modify, and display the information from logs as defined in this article.
@@ -11954,7 +11998,7 @@ In order to provide the Zscaler Agentic Security Operations Platform (Agentic Se
 ## Platform-Specific Information
 
 - **Mapping Copilot:** For the Mapping Copilot feature, prompts and responses are stored by Zscaler for 90 days as part of the session history. Mapping Copilot is not trained using any customer data.
-- **Configuration Audit Logs:** Configuration Audit Logs are available in the Agentic SecOps Platform Admin Portal and by subscribing to export to S3/GCP on an hourly basis. Audit logs are retained on the platform for 180 days with the preceding 90 days available in the Admin Portal.
+- **Configuration Audit Logs:** Configuration Audit Logs are available in the Agentic SecOps Platform Admin Portal and by subscribing to export to Amazon S3 or Google Cloud Platform (GCP) on an hourly basis. Audit logs are retained on the platform for 180 days with the preceding 90 days available in the Admin Portal.
 - **Entity Data:** Information related to entities is retained for the duration of your subscription. When the subscription term ends or expires, this data is deleted within 45 days.
 - **Agentic Historical Investigation Widgets:** User prompts and conversation metadata are stored by Zscaler for 90 days. The agent is not trained using any customer data.
 
@@ -14320,13 +14364,13 @@ On the Custom Dashboards page (Analytics> Custom Dashboards), you can do the fol
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/about-dashboards","lastmod":"2026-10-23T21:06Z","nid":"1545219"} -->
+<!-- ZS-ARTICLE {"url":"/unified/about-dashboards","lastmod":"2026-11-27T06:06Z","nid":"1545219"} -->
 ## About Dashboards
 
 - Source: https://help.zscaler.com/unified/about-dashboards
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Agentic Security Operations Platform Analytics > Dashboards > About Dashboards
-- Last modified: 2026-10-23T21:06Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: Information about the My Dashboards page in the Agentic Security Operations Platform.
 
 You can create, manage, and monitor custom dashboards in the Agentic Security Operations Platform (Agentic SecOps Platform). These dashboards provide visibility into identity findings, risks, and MITRE ATT&CK techniques across tenants.
@@ -14743,13 +14787,13 @@ On the Playbooks page (Agentic SOC orIdentities > Automations > Playbooks), you 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/about-reports","lastmod":"2026-10-23T21:06Z","nid":"1545510"} -->
+<!-- ZS-ARTICLE {"url":"/unified/about-reports","lastmod":"2026-11-24T06:06Z","nid":"1545510"} -->
 ## About Reports
 
 - Source: https://help.zscaler.com/unified/about-reports
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Agentic Security Operations Platform Analytics > Reports > About Reports
-- Last modified: 2026-10-23T21:06Z
+- Last modified: 2026-11-24T06:06Z
 - Summary: Information on the Reports page in the Agentic Security Operations Platform.
 
 Reports provide information about security data for key entities such as users, tenants, identity findings, tickets, and assets. You can customize reports with dimensions and measurements to analyze the data and identify trends. Reports can be created manually or scheduled for automatic delivery, helping you track progress, support audits, and keep stakeholders informed.
@@ -14959,13 +15003,13 @@ On the Subscriptions page (Administration > Subscription > Internet & SaaS), you
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/about-users-agentic-security-operations-platform","lastmod":"2026-10-28T21:06Z","nid":"1545320"} -->
+<!-- ZS-ARTICLE {"url":"/unified/about-users-agentic-security-operations-platform","lastmod":"2026-11-29T06:06Z","nid":"1545320"} -->
 ## About Users in the Agentic Security Operations Platform
 
 - Source: https://help.zscaler.com/unified/about-users-agentic-security-operations-platform
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Agentic Security Operations Platform Analytics > Users > About Users in the Agentic Security Operations Platform
-- Last modified: 2026-10-28T21:06Z
+- Last modified: 2026-11-29T06:06Z
 - Summary: Information on the Users page in the Agentic Security Operations Platform.
 
 You can view a consolidated list of user accounts and their identity types, and review the identity findings and total number of critical or high-severity findings to take the necessary action. Only users in an active state are displayed on the Users page.
@@ -15427,13 +15471,13 @@ If you need to edit the logo later, you can go to **Administration** > **Account
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/agentic-security-operations-platform-configurations-data-source","lastmod":"2026-10-27T11:53Z","nid":"1545237"} -->
+<!-- ZS-ARTICLE {"url":"/unified/agentic-security-operations-platform-configurations-data-source","lastmod":"2026-11-28T06:06Z","nid":"1545237"} -->
 ## Agentic Security Operations Platform Configurations by Data Source
 
 - Source: https://help.zscaler.com/unified/agentic-security-operations-platform-configurations-data-source
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Data Sources, Outegrations, & Data Management > Data Source Configuration > Agentic Security Operations Platform Configurations by Data Source
-- Last modified: 2026-10-27T11:53Z
+- Last modified: 2026-11-28T06:06Z
 - Summary: The current Agentic Security Operations Platform data sources by vendor.
 
 The Agentic Security Operations Platform (Agentic SecOps Platform) supports a wide range of third-party data sources that ingest security, asset, identity, cloud, and operational data into the platform. Use this article to identify the available data sources, the streams each one supports, and the types of data each stream retrieves. For deployment prerequisites and setup steps, see [Deploying Data Source Configurations](https://help.zscaler.com/unified/deploying-data-source-configurations). To configure a specific source, see [Source Configuration Guides](https://help.zscaler.com/uvm/administration/connectors/sources/source-configuration-guides).
@@ -15470,6 +15514,7 @@ The following table lists the supported Agentic SecOps Platform data sources by 
 | GitHub | [GitHub Advanced Security](https://help.zscaler.com/uvm/configuring-github-advanced-security-connector) | **GitHub Advanced Security - Code Scanning:** Retrieves code scanning data from GitHub repositories, including security vulnerabilities and misconfigurations.; **GitHub Advanced Security - Secret Scanning:** Retrieves secret scanning data, including exposed sensitive information such as API keys, credentials, and tokens. |
 | GitHub | [GitHub Repositories](https://help.zscaler.com/uvm/configuring-github-repositories-connector) | **GitHub Repositories:** Retrieves repository metadata, including name, owner, organization, visibility, URL, and timestamps. |
 | Google Cloud Platform | [Google Cloud Platform](https://help.zscaler.com/uvm/configuring-google-cloud-platform-connector) | **Google Cloud Platform Assets:** Retrieves inventory and metadata for Google Cloud assets.; **Google Cloud Platform Misconfigurations:** Retrieves misconfigurations and compliance risks.; **Google Cloud Platform Vulnerabilities:** Retrieves vulnerability occurrences for resources and container images. |
+| Google Threat Intelligence | [Google Threat Intelligence](https://help.zscaler.com/uvm/configuring-google-threat-intelligence-connector) | **Google Threat Intelligence**: Retrieves CVE vulnerability records from VirusTotal, including the CVE identifier and the date each vulnerability was last modified. |
 | Google Sheets | [Google Sheets](https://help.zscaler.com/uvm/configuring-google-sheets-connector) | **Google Sheets:** Retrieves data from a specified Google Sheets spreadsheet and can optionally filter by specific sheets. |
 | Halo | [Halo Assets](https://help.zscaler.com/uvm/configuring-halo-assets-connector) | **Halo Assets:** Retrieves asset data, including detailed asset records, optional site and asset group information, and CAB owner names. |
 | HCL BigFix | [HCL BigFix Computers](https://help.zscaler.com/uvm/configuring-hcl-bigfix-computers-connector) | **HCL BigFix - Computers:** Retrieves lists of computers and core properties such as IDs, names, operating systems, system statuses, and IP addresses. |
@@ -15497,13 +15542,13 @@ The following table lists the supported Agentic SecOps Platform data sources by 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/agentic-security-operations-platform-configurations-outegration","lastmod":"2026-10-27T12:11Z","nid":"1545238"} -->
+<!-- ZS-ARTICLE {"url":"/unified/agentic-security-operations-platform-configurations-outegration","lastmod":"2026-11-28T06:06Z","nid":"1545238"} -->
 ## Agentic Security Operations Platform Configurations by Outegration
 
 - Source: https://help.zscaler.com/unified/agentic-security-operations-platform-configurations-outegration
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Data Sources, Outegrations, & Data Management > Outegration Configuration > Agentic Security Operations Platform Configurations by Outegration
-- Last modified: 2026-10-27T12:11Z
+- Last modified: 2026-11-28T06:06Z
 - Summary: The current Agentic Security Operations Platform outegrations by vendor.
 
 The Agentic Security Operations Platform (Agentic SecOps Platform) supports outegrations from third parties and from Zscaler. These outegrations dispatch tickets, trigger scans, update CMDB records, export reports to external platforms, and send email notifications. Use this article to identify the available outegrations, the category each one belongs to, the actions each one performs, and whether it supports webhook configuration for bidirectional sync. For deployment prerequisites and setup steps, see [Deploying Outegration Configurations](https://help.zscaler.com/unified/deploying-outegration-configurations). To configure a specific outegration, see [Outegration Configuration Guides](https://help.zscaler.com/uvm/administration/connectors/outegrations/outegration-configuration-guides).
@@ -15592,76 +15637,4 @@ To configure an asset aging rule:
 ## Rule Order in Asset Aging
 
 The rules' order of appearance doesn't affect the order of their application. Each data point is evaluated against all rules, even if one rule has already been satisfied.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/unified/assigning-content-permissions","lastmod":"2026-11-04T13:19Z","nid":"1545213"} -->
-## Assigning Content Permissions
-
-- Source: https://help.zscaler.com/unified/assigning-content-permissions
-- Product: Getting Started with Zscaler
-- Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Agentic Security Operations Platform Administration > Account Management > User Management > Assigning Content Permissions
-- Last modified: 2026-11-04T13:19Z
-- Summary: How to assign content permissions to users in the Agentic Security Operations Platform (Agentic SecOps Platform).
-
-Content permissions control access to data within the Agentic Security Operations Platform (Agentic SecOps Platform). To create content permission sets, see [Creating & Managing Content Permissions](https://help.zscaler.com/unified/creating-managing-content-permissions). After [creating users](https://help.zscaler.com/unified/creating-managing-users) in your account, you can assign content permissions to define the data they can access.
-
-Content permissions can only be assigned after a user is created and saved.
-
-## Assigning Content Permissions to Users
-
-To assign content permission sets to a single user:
-
-1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform%20), click the **Profile** menu in the top navigation bar, and click **Account Settings**. See image.
-2. In the left-side navigation, go to **User Management**. See image.
-3. Hover over the user and click the **Edit** icon, or select the checkbox next to the user and click **Edit**at the top of the page. See image.
-4. In the **Content Permissions** section, select the role permission sets you want to assign from the drop-down menu. To learn more, see [Creating & Managing Content Permissions](https://help.zscaler.com/unified/creating-managing-content-permissions). See image.
-5. Click **Save**. Assigned permission sets are applied on the user's next browser refresh.
-
-To assign content permissions to multiple users:
-
-1. Select the checkboxes next to the users you want to assign content permission to.
-2. Click the **Edit Permission Sets** drop-down menu, and select **Add Permission Set/s**. See image.
-3. In the **Add Permission Set/s**window, select the permission sets you want to assign to the selected users. See image.
-4. Click **Apply**. Assigned permission sets are applied on the user's next browser refresh.
-
-## Removing Content Permission Sets
-
-Removing content permission sets from users removes their access limit from the defined data. This means they'll no longer be limited to viewing only the data configured in the permission set.
-
-To remove a single user's content permissions:
-
-1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform%20), click the **Profile** menu in the top navigation bar, and click **Account Settings**. See image.
-2. In the left-side navigation, go to **User Management**. See image.
-3. Hover over the user and click the **Edit** icon, or select the checkbox next to the user and click**Edit**at the top of the page. The **Edit User** page appears.
-4. In the **Content Permissions** section, from the **Applied Permission Sets** drop-down menu, select the permission sets you want to remove.
-5. Click **Save**. Selected permission sets are removed on the user's next browser refresh.
-
-To remove multiple users' content permissions:
-
-1. Select the checkboxes next to the users you want to remove content permission from.
-2. Click the **Edit Permission Sets** drop-down menu, and select **Remove Permission Set/s**. See image.
-3. In the **Remove Permission Set/s**window, select the permission sets you want to remove from the selected users. See image.
-4. Click**Apply**. Assigned permission sets are applied on the user's next browser refresh.
-
-[Image: The Profile menu in the SecOps Platform Admin Portal]
-
-[Image: The Profile menu in the SecOps Platform Admin Portal]
-
-[Image: The User Management page]
-
-[Image: The User Management page]
-
-[Image: Editing a user from the User Management page]
-
-[Image: Adding permission sets to multiple users from the User Management page]
-
-[Image: The Add Permission Set/s window]
-
-[Image: The Remove Permission Set/s window]
-
-[Image: Select Permission Set/s to Remove]
-
-[Image: Select the role permission sets]
 <!-- /ZS-ARTICLE -->

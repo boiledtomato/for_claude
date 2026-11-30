@@ -1,23 +1,23 @@
 # Zscaler Help — ZIA — Internet & SaaS (part 7)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-11-23 11:12 UTC
+Generated: 2026-11-30 12:14 UTC
 Articles in this file: 95
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/understanding-assets-report-assets-with-incidents","lastmod":"2026-10-30T05:07Z","nid":"1401971"} -->
+<!-- ZS-ARTICLE {"url":"/zia/understanding-assets-report-assets-with-incidents","lastmod":"2026-11-23T20:08Z","nid":"1401971"} -->
 ## Understanding the Assets Report: Assets with Incidents
 
 - Source: https://help.zscaler.com/zia/understanding-assets-report-assets-with-incidents
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > SaaS Security > Understanding the Assets Report: Assets with Incidents
-- Last modified: 2026-10-30T05:07Z
+- Last modified: 2026-11-23T20:08Z
 - Summary: Information about the Assets with Incidents page, which is part of the Assets Report. It provides a comprehensive view for each selected application and tenant in the main report page.
 
 When you click to further analyze an application or tenant in the main [Assets Report](https://help.zscaler.com/zia/saas-assets-report) page, you are redirected to the Assets with Incidents page, which provides a comprehensive view of each selected application and tenant. The filters are preset to the application or tenant, and time frame you choose to further analyze, but you can click **Clear** to reset the filtersat any time. You can also go back to the main Assets Report page by clicking the **SaaS Security Assets**link next to the page's title.
 
-For GitLab and Bitbucket, file deletion behavior differs from other apps. Deleting a file from the repository does not remove the file from the Assets with Incidents page. The original asset entry remains visible. The delete event is logged as a new transaction in [SaaS Security Insights Logs](https://help.zscaler.com/zia/about-saas-security-insights-logs). The delete transaction is not linked to the original asset because its File ID and File Source Location differ from the original file.
+For GitLab and Bitbucket, file-deletion behavior differs from other apps. Deleting a file from the repository does not remove the file from the Assets with Incidents page. The original asset entry remains visible, and the delete event is logged as a new transaction in [SaaS Security Insights Logs](https://help.zscaler.com/zia/about-saas-security-insights-logs). The delete transaction is not linked to the original asset because its File ID and File Source Location differ from the original file.
 
 To view your assets with incidents:
 
@@ -683,7 +683,8 @@ Each tile has the following columns:
   - **Restore Most Recent Redacted Version**: You can restore the most recent file to which redaction characters were applied via a redaction profile. Zscaler stores both the original file version and the redacted file version for possible recovery by administrators in the event of any inadvertent file deletions. To learn more, see [About Redaction](https://help.zscaler.com/zia/about-redaction) and [Adding and Editing Redaction Profiles](https://help.zscaler.com/zia/adding-editing-redaction-profiles).
   - **Admin Quarantine**: An admin can quarantine sensitive files to a specific file location. Users must refer to the Tombstone template for admin contact details to request access to the file. This option is currently available only for Google Drive, Microsoft OneDrive, and Microsoft SharePoint.
   - **Restore Admin Quarantine**: You can restore a file that was previously quarantined to the admin-specified location.
-  - **Apply MIP Label**: You can apply a Microsoft Information Protection (MIP) label to Excel, Word, PPT, and PDF files within MIP onboarded OneDrive and SharePoint tenants. This action is not applicable to files that have had quarantine, redaction, or watermark actions applied previously.
+  - **Apply MIP Label (SDK)**: You can apply a Microsoft Information Protection (MIP) label to Excel, Word, PPT, and PDF files within MIP onboarded OneDrive and SharePoint tenants. This action is not applicable to files that have had quarantine, redaction, or watermark actions applied previously.
+  - **Apply MIP Label (Metered API)**: You can apply a Microsoft Information Protection (MIP) label to Excel, Word, PPT, and PDF files or override an existing privileged label for OneDrive and SharePoint tenants onboarded with MIP Metered API Labeling. This action is not applicable to files that have had quarantine, redaction, or watermark actions applied previously.
   - **Remove Internal Sharing Links After Expiry**: You can set a manual expiration period to remove access to a file’s internal shareable links after expiration. This option is currently available only for Google Drive.
   - **Remove External Sharing Links After Expiry**: You can set a manual expiration period to remove access to a file’s external shareable links after expiration. This option is currently available only for Google Drive.
   - **Remove Collaborators After Expiry**: You can set a manual expiration period to remove a file’s collaborators after expiration, including collaborator groups after expiration. This option is currently available only for Google Drive.
@@ -1608,8 +1609,8 @@ When you define a DLP or Malware Detection rule for public cloud storage applica
 ## Understanding DLP Engines
 
 - Source: https://help.zscaler.com/zia/understanding-dlp-engines
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Data Loss Prevention > DLP Dictionaries & Engines > Understanding DLP Engines
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Dictionaries & Engines > Understanding DLP Engines
 - Last modified: 2026-11-12T01:34Z
 - Summary: Information on Data Loss Prevention (DLP) engines, including how to build expressions and how to configure the match count for DLP dictionaries in an engine.
 
@@ -3674,13 +3675,13 @@ This feature rollout follows the monthly infrastructure upgrade schedule as per 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/understanding-nanolog-streaming-service","lastmod":"2026-10-27T09:42Z","nid":"1399061"} -->
+<!-- ZS-ARTICLE {"url":"/zia/understanding-nanolog-streaming-service","lastmod":"2026-11-28T06:06Z","nid":"1399061"} -->
 ## Understanding Nanolog Streaming Service (NSS)
 
 - Source: https://help.zscaler.com/zia/understanding-nanolog-streaming-service
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Nanolog Streaming Service > Understanding Nanolog Streaming Service (NSS)
-- Last modified: 2026-10-27T09:42Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > Understanding Nanolog Streaming Service (NSS)
+- Last modified: 2026-11-28T06:06Z
 - Summary: Information on Nanolog Streaming Service (NSS).
 
 Zscaler's Nanolog Streaming Service (NSS) is a family of products that enable Zscaler cloud communication with third-party security solution devices for exchanging event logs.
@@ -4296,13 +4297,13 @@ To learn more about how to view and analyze the Post-Quantum Visibility Report, 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/understanding-predefined-dlp-dictionaries","lastmod":"2026-11-22T06:06Z","nid":"1447026"} -->
+<!-- ZS-ARTICLE {"url":"/zia/understanding-predefined-dlp-dictionaries","lastmod":"2026-11-29T06:06Z","nid":"1447026"} -->
 ## Understanding Predefined DLP Dictionaries
 
 - Source: https://help.zscaler.com/zia/understanding-predefined-dlp-dictionaries
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Dictionaries & Engines > Understanding Predefined DLP Dictionaries
-- Last modified: 2026-11-22T06:06Z
+- Last modified: 2026-11-29T06:06Z
 - Summary: Information about the predefined Data Loss Prevention (DLP) dictionaries in the Zscaler Admin Console.
 
 Zscaler provides the following Data Loss Prevention (DLP) dictionaries. Dictionaries marked with an asterisk (*) are *not*supported for Endpoint Data Loss Prevention (DLP). To learn more, see [About Endpoint DLP](https://help.zscaler.com/zia/about-endpoint-dlp). To learn more about configuring predefined DLP dictionaries, see [Editing Predefined DLP Dictionaries](https://help.zscaler.com/zia/editing-predefined-dlp-dictionaries).
@@ -4531,7 +4532,7 @@ The popular format for an ABA routing transit number is a 9-digit number that ha
 
 An example of a popular format is NNNNNNNNN.
 
-This dictionary uses the *Luhn*checksum.
+This dictionary uses repeating weights, 3, 7, and 1 to compute checksum.
 
 The following table lists the Confidence Score Threshold criteria for this dictionary. You can modify the [Confidence Score Threshold](https://help.zscaler.com/zia/editing-predefined-dlp-dictionaries#confidence).
 
@@ -7095,13 +7096,13 @@ For example, you create and start a scan for a file sharing tenant on May 1, 202
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/understanding-saas-security-supported-capabilities","lastmod":"2026-11-20T02:34Z","nid":"1529918"} -->
+<!-- ZS-ARTICLE {"url":"/zia/understanding-saas-security-supported-capabilities","lastmod":"2026-11-22T23:30Z","nid":"1529918"} -->
 ## Understanding SaaS Security Supported Capabilities
 
 - Source: https://help.zscaler.com/zia/understanding-saas-security-supported-capabilities
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > SaaS Security > SaaS Application Tenants > Understanding SaaS Security Supported Capabilities
-- Last modified: 2026-11-20T02:34Z
+- Last modified: 2026-11-22T23:30Z
 - Summary: Information on the supported administrative capabilities and actions for all SaaS Security apps.
 
 This article lists the supported administrative capabilities and actions for all SaaS Security applications:

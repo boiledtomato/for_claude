@@ -1,8 +1,80 @@
 # Zscaler Help — Unified Platform / Admin / Logs (part 2)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-11-23 11:12 UTC
-Articles in this file: 142
+Generated: 2026-11-30 12:14 UTC
+Articles in this file: 143
+
+---
+
+<!-- ZS-ARTICLE {"url":"/unified/assigning-content-permissions","lastmod":"2026-11-04T13:19Z","nid":"1545213"} -->
+## Assigning Content Permissions
+
+- Source: https://help.zscaler.com/unified/assigning-content-permissions
+- Product: Getting Started with Zscaler
+- Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Agentic Security Operations Platform Administration > Account Management > User Management > Assigning Content Permissions
+- Last modified: 2026-11-04T13:19Z
+- Summary: How to assign content permissions to users in the Agentic Security Operations Platform (Agentic SecOps Platform).
+
+Content permissions control access to data within the Agentic Security Operations Platform (Agentic SecOps Platform). To create content permission sets, see [Creating & Managing Content Permissions](https://help.zscaler.com/unified/creating-managing-content-permissions). After [creating users](https://help.zscaler.com/unified/creating-managing-users) in your account, you can assign content permissions to define the data they can access.
+
+Content permissions can only be assigned after a user is created and saved.
+
+## Assigning Content Permissions to Users
+
+To assign content permission sets to a single user:
+
+1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform%20), click the **Profile** menu in the top navigation bar, and click **Account Settings**. See image.
+2. In the left-side navigation, go to **User Management**. See image.
+3. Hover over the user and click the **Edit** icon, or select the checkbox next to the user and click **Edit**at the top of the page. See image.
+4. In the **Content Permissions** section, select the role permission sets you want to assign from the drop-down menu. To learn more, see [Creating & Managing Content Permissions](https://help.zscaler.com/unified/creating-managing-content-permissions). See image.
+5. Click **Save**. Assigned permission sets are applied on the user's next browser refresh.
+
+To assign content permissions to multiple users:
+
+1. Select the checkboxes next to the users you want to assign content permission to.
+2. Click the **Edit Permission Sets** drop-down menu, and select **Add Permission Set/s**. See image.
+3. In the **Add Permission Set/s**window, select the permission sets you want to assign to the selected users. See image.
+4. Click **Apply**. Assigned permission sets are applied on the user's next browser refresh.
+
+## Removing Content Permission Sets
+
+Removing content permission sets from users removes their access limit from the defined data. This means they'll no longer be limited to viewing only the data configured in the permission set.
+
+To remove a single user's content permissions:
+
+1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform%20), click the **Profile** menu in the top navigation bar, and click **Account Settings**. See image.
+2. In the left-side navigation, go to **User Management**. See image.
+3. Hover over the user and click the **Edit** icon, or select the checkbox next to the user and click**Edit**at the top of the page. The **Edit User** page appears.
+4. In the **Content Permissions** section, from the **Applied Permission Sets** drop-down menu, select the permission sets you want to remove.
+5. Click **Save**. Selected permission sets are removed on the user's next browser refresh.
+
+To remove multiple users' content permissions:
+
+1. Select the checkboxes next to the users you want to remove content permission from.
+2. Click the **Edit Permission Sets** drop-down menu, and select **Remove Permission Set/s**. See image.
+3. In the **Remove Permission Set/s**window, select the permission sets you want to remove from the selected users. See image.
+4. Click**Apply**. Assigned permission sets are applied on the user's next browser refresh.
+
+[Image: The Profile menu in the SecOps Platform Admin Portal]
+
+[Image: The Profile menu in the SecOps Platform Admin Portal]
+
+[Image: The User Management page]
+
+[Image: The User Management page]
+
+[Image: Editing a user from the User Management page]
+
+[Image: Adding permission sets to multiple users from the User Management page]
+
+[Image: The Add Permission Set/s window]
+
+[Image: The Remove Permission Set/s window]
+
+[Image: Select Permission Set/s to Remove]
+
+[Image: Select the role permission sets]
+<!-- /ZS-ARTICLE -->
 
 ---
 
@@ -1036,13 +1108,13 @@ You can review the list of blocked countries later in the Zscaler Admin Console.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/configuring-custom-dashboards","lastmod":"2026-10-28T21:06Z","nid":"1545222"} -->
+<!-- ZS-ARTICLE {"url":"/unified/configuring-custom-dashboards","lastmod":"2026-11-29T06:06Z","nid":"1545222"} -->
 ## Configuring Custom Dashboards
 
 - Source: https://help.zscaler.com/unified/configuring-custom-dashboards
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Agentic Security Operations Platform Analytics > Dashboards > Configuring Custom Dashboards
-- Last modified: 2026-10-28T21:06Z
+- Last modified: 2026-11-29T06:06Z
 - Summary: How to configure custom dashboards and add widgets to the dashboard.
 
 You can create a custom dashboard according to your organization's requirements in the Agentic Security Operations Platform (Agentic SecOps Platform). These dashboards provide the flexibility to add and customize various widgets as required. You must add at least one widget to configure a new custom dashboard. You can also use predefined dashboard templates to create a custom dashboard. To learn more, see [Using Dashboard Templates](https://help.zscaler.com/unified/using-dashboard-templates).
@@ -3376,13 +3448,13 @@ To create a playbook from a JSON file:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/creating-reports","lastmod":"2026-10-23T21:06Z","nid":"1545190"} -->
+<!-- ZS-ARTICLE {"url":"/unified/creating-reports","lastmod":"2026-11-27T06:06Z","nid":"1545190"} -->
 ## Creating Reports
 
 - Source: https://help.zscaler.com/unified/creating-reports
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Agentic Security Operations Platform Analytics > Reports > Creating Reports
-- Last modified: 2026-10-23T21:06Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: How to create and configure reports in the Agentic Security Operations Platform.
 
 Reports provide a structured way to analyze and present data in the Agentic Security Operations Platform (Agentic SecOps Platform). You can create reports focused on key entities such as users, tenants, identity findings, tickets, and assets, and customize them with relevant parameters, measurements, and dimensions to highlight specific trends or areas of concern. Reports can be processed manually or scheduled for automatic delivery, helping you track progress, support audits, and keep stakeholders informed.
@@ -3605,13 +3677,13 @@ If a source behaves unexpectedly, you can also review audit logs to track change
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/deploying-outegration-configurations","lastmod":"2026-11-22T06:06Z","nid":"1545218"} -->
+<!-- ZS-ARTICLE {"url":"/unified/deploying-outegration-configurations","lastmod":"2026-11-29T06:06Z","nid":"1545218"} -->
 ## Deploying Outegration Configurations
 
 - Source: https://help.zscaler.com/unified/deploying-outegration-configurations
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Data Sources, Outegrations, & Data Management > Outegration Configuration > Deploying Outegration Configurations
-- Last modified: 2026-11-22T06:06Z
+- Last modified: 2026-11-29T06:06Z
 - Summary: Information about deploying outegration configuration in the Agentic Security Operations Platform.
 
 The Agentic Security Operations Platform (Agentic SecOps Platform) enables you to send security findings, alerts, remediation tasks, and operational context to a wide array of external tools, including ticketing systems, work management platforms, cloud storage services, streaming platforms, and other third-party systems. Connecting these external destinations to your account establishes outbound workflows that move Agentic SecOps Platform data and actions into the systems where security, IT, and engineering teams already work.
@@ -5320,13 +5392,13 @@ To view playbook audit logs:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/managing-reports","lastmod":"2026-10-23T21:06Z","nid":"1545191"} -->
+<!-- ZS-ARTICLE {"url":"/unified/managing-reports","lastmod":"2026-11-27T06:06Z","nid":"1545191"} -->
 ## Managing Reports
 
 - Source: https://help.zscaler.com/unified/managing-reports
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Agentic Security Operations Platform Analytics > Reports > Managing Reports
-- Last modified: 2026-10-23T21:06Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: How to manually export reports, schedule report exports, and trigger report exports through the API.
 
 After [creating a report](https://help.zscaler.com/unified/creating-reports), you can export it in CSV, JSONL, or Excel format from the appropriate Reports page in the Agentic Security Operations Platform (Agentic SecOps Platform).
@@ -5957,13 +6029,13 @@ When removing a user's role without assigning them a new role, the user is autom
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/managing-widgets","lastmod":"2026-10-28T21:06Z","nid":"1545225"} -->
+<!-- ZS-ARTICLE {"url":"/unified/managing-widgets","lastmod":"2026-11-29T06:06Z","nid":"1545225"} -->
 ## Managing Widgets
 
 - Source: https://help.zscaler.com/unified/managing-widgets
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Agentic Security Operations Platform Analytics > Dashboards > Managing Widgets
-- Last modified: 2026-10-28T21:06Z
+- Last modified: 2026-11-29T06:06Z
 - Summary: How to manage existing widgets, including editing, duplicating, and deleting widgets.
 
 A [custom dashboard](https://help.zscaler.com/unified/configuring-custom-dashboards) in the Agentic Security Operations Platform (Agentic SecOps Platform) includes dynamic widgets that can be configured to display relevant [measurements and dimensions](https://help.zscaler.com/unified/understanding-measurements-and-dimensions).
@@ -6128,16 +6200,16 @@ To trigger a playbook on an identity finding:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/mapping-data-sources","lastmod":"2026-10-29T07:26Z","nid":"1545242"} -->
+<!-- ZS-ARTICLE {"url":"/unified/mapping-data-sources","lastmod":"2026-11-25T07:29Z","nid":"1545242"} -->
 ## Mapping Data Sources
 
 - Source: https://help.zscaler.com/unified/mapping-data-sources
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Data Sources, Outegrations, & Data Management > Data Source Configuration > Mapping Data Sources
-- Last modified: 2026-10-29T07:26Z
+- Last modified: 2026-11-25T07:29Z
 - Summary: How to map a data source's third-party vendor fields to the Agentic Security Operations Platform.
 
-After [creating a data source](https://help.zscaler.com/unified/creating-data-sources) in the Agentic Security Operations Platform (Agentic SecOps Platform), and ingesting data at least once, you must map the ingested fields to the Agentic SecOps Platform data model fields. Mapping is configured per source. After all sources are configured and mapped, the platform can deduplicate and merge records across multiple sources through [data unification](https://help.zscaler.com/unified/what-data-unification), to be used and consumed by the different [Agentic SecOps Platform applications](https://help.zscaler.com/unified/what-agentic-security-operations-platform) (e.g., UVM, AEM).
+After [creating a data source](https://help.zscaler.com/unified/creating-data-sources) in the Agentic Security Operations Platform (Agentic SecOps Platform), and ingesting data at least once, you must map the ingested fields to the Agentic SecOps Platform data model fields. Mapping is configured per source. After all sources are configured and mapped, the Agentic SecOps Platform can deduplicate and merge records across multiple sources through [data unification](https://help.zscaler.com/unified/what-data-unification), to be used and consumed by the different [Agentic SecOps Platform applications](https://help.zscaler.com/unified/what-agentic-security-operations-platform).
 
 If you are mapping a data source for the first time, Zscaler recommends consulting with your Zscaler Account team.
 
@@ -6171,7 +6243,7 @@ See image.
 
 The main objective of mapping is to populate the Agentic SecOps Platform data model with complete, consistent, and identifiable values. Each mapping involves dragging an Agentic SecOps Platform field from the Entities column to the Create New Connection section, and then configuring the corresponding field value to its left with a data source field from the Ingested Data column or with a custom value (i.e., composite, value, or script).
 
-The fields under the Entities column are organized by entity (e.g., Asset, Component, Finding). The Agentic SecOps Platform uses a unified, entity-based data model to normalize and harmonize data from Zscaler and third-party sources into a single source of truth. When you map fields into the correct entity and populate its key attributes, the platform can deduplicate, correlate, enrich, and operationalize the data across sources for managing your security environment, reporting, and ticketing.
+The fields under the Entities column are organized by entity (e.g., Asset, Component, Finding). The Agentic SecOps Platform uses a unified, entity-based data model to normalize and harmonize data from Zscaler and third-party sources into a single source of truth. When you map fields into the correct entity and populate its key attributes, the Agentic SecOps Platform can deduplicate, correlate, enrich, and operationalize the data across sources for managing your security environment, reporting, and ticketing.
 
 Some data source connectors include a preconfigured default mapping based on common use cases and industry best practices. This is indicated by a Default Mapping label next to the source name. If your source includes a default mapping, review it to ensure that it matches your environment and the data you want to ingest. You can modify and customize the default mapping as needed. After you edit a default mapping, the label changes to Custom Mapping. To learn more, see [Managing Source Mapping](https://help.zscaler.com/unified/managing-source-mapping).
 
@@ -6179,13 +6251,13 @@ See image.
 
 Some sources use system-managed mappings. These sources are maintained by Zscaler and can't be edited or customized.
 
-File parsing defaults to Auto for all sources and is recommended for most use cases. If you require more granular control over how the file is parsed, or if the Auto parser does not correctly identify the file type, you can manually select the appropriate Parser Type to control how the platform parses the file. To learn more, see [Source File Parser Types](https://help.zscaler.com/unified/source-file-parser-types).
+File parsing defaults to Auto for all sources and is recommended for most use cases. If you require more granular control over how the file is parsed, or if the Auto parser does not correctly identify the file type, you can manually select the appropriate Parser Type to control how the Agentic SecOps Platform parses the file. To learn more, see [Source File Parser Types](https://help.zscaler.com/unified/source-file-parser-types).
 
 See image.
 
 ## Creating a New Mapping
 
-As a best practice, start by mapping each entity's key field. This unique identifier (e.g., an asset's external ID) is the anchor the platform uses to reliably identify, track, and deduplicate records. Continue with mapping the core attributes (e.g., status, severity, and timestamps) that drive security reporting and workflow automation. After these essentials are validated, you can map additional enrichment fields and optional metadata.
+As a best practice, start by mapping each entity's key field. This unique identifier (e.g., an asset's external ID) is the anchor that the Agentic SecOps Platform uses to reliably identify, track, and deduplicate records. Continue with mapping the core attributes (e.g., status, severity, and timestamps) that drive security reporting and workflow automation. After these essentials are validated, you can map additional enrichment fields and optional metadata.
 
 Building an effective mapping configuration requires a deep understanding of your source data's structure and how it aligns with the Agentic SecOps Platform data model. Mapping Copilot simplifies this by analyzing your ingested data to provide intelligent mapping recommendations. This AI-powered assistant helps you interpret source fields and navigate the Agentic SecOps Platform schema to ensure your data is accurately mapped. To learn more, see [Using Mapping Copilot](https://help.zscaler.com/unified/using-mapping-copilot).
 
@@ -6209,7 +6281,7 @@ To create a new mapping:
   - **Standard array**: Explode a field containing an array of strings to create a single record per string. For example, you can explode the array field vulnerabilities with the value `["CVE-2024-1234", "CVE-2024-5678"]` into two records, one for `CVE-2024-1234` and one for `CVE-2024-5678`.
   - **Array within a JSON object**: Expand a field to reveal its nested fields, then explode a nested array field to create a single record per array element. For example, for the field `{"asset": {region: "east", "hostnames": ["web-srv-01", "prod-lb-02"]}}`, click the arrow to expand and reveal the nested fields `region` and `hostnames`. You can then explode the array field `hostnames` to create two individual records, one for `web-srv-01` and one for `prod-lb-02`.
   - **Array of objects**: Explode a field containing an array of objects to create a single record per object. You can then either map the entire object or expand it to reveal and map the unique nested keys found across the array elements to specific Agentic SecOps Platform fields. For example, you can explode an array of tag objects `[{"tag_id": "t1", "name": "production"}, {"tag_id": "t2", "name": "staging"}]` into individual records for each tag. You can then expand the exploded field to map a specific nested key, such as `name`, to your target field.
-6. Click **Map**to add the mapping. Repeat the mapping process for all the fields you want to use in the platform. Only mapped fields are available for unification and consumption.
+6. Click **Map**to add the mapping. Repeat the mapping process for all the fields you want to use in the Agentic SecOps Platform. Only mapped fields are available for unification and consumption.
 7. Click the **Full Preview**icon to verify the mapped output. Make changes as necessary until it looks correct. See image.
 8. Click **Save**to save the configured data source mapping.
 
@@ -6217,7 +6289,7 @@ After saving, mapping changes apply to future runs scheduled on the data source 
 
 ## Data Mapping Guidelines
 
-To ensure high-quality data and reliable correlation across your environment, follow these standards when configuring your mappings. These guidelines help the platform consistently normalize, deduplicate, and prepare your data for downstream security analytics and automated workflows.
+To ensure high-quality data and reliable correlation across your environment, follow these standards when configuring your mappings. These guidelines help the Agentic SecOps Platform consistently normalize, deduplicate, and prepare your data for downstream security analytics and automated workflows.
 
 ### Minimally Required Fields
 
@@ -6232,12 +6304,60 @@ If your source provides timestamps, also map lifecycle fields (e.g., `first_seen
 
 ### Configuring Entity Keys
 
-When mapping an entity, you must select a field to be the entity key. The platform uses the key to uniquely identify records so it can reliably track, correlate, and deduplicate data across runs and across sources. When selecting a field to be the entity's key:
+When mapping an entity, you must select a field to be the entity key. The Agentic SecOps Platform uses the key to uniquely identify records so it can reliably track, correlate, and deduplicate data across runs and across sources. When selecting a field to be the entity's key:
 
 - Use source-provided IDs that are unique and stable over time (e.g., UUIDs or instance/device IDs) instead of values that commonly change (e.g., display names or IP addresses).
 - Ensure one key value represents one real-world record. If multiple distinct records share the same key, records can overwrite or merge incorrectly.
 - Normalize formatting where needed (e.g., consistent MAC address delimiters) and avoid leading or trailing whitespace.
 - If no single field is unique or when exploding arrays, build a composite key that preserves uniqueness (e.g., `asset_id + cve`).
+
+## Mapping Multiple Artifact Instances
+
+When mapping sources that ingest [alert data](https://help.zscaler.com/agentic-soc/about-alerts) for [Agentic SOC](https://help.zscaler.com/agentic-soc/about-agentic-soc), you can create multiple instances of the Artifact entity within a single mapping configuration. This allows different source fields to be routed to separate, distinct Artifact instances instead of flattening all source values to a single artifact.
+
+Multi-instance mapping is an advanced Agentic SOC configuration. Changes to these mappings can affect how alert evidence is displayed and investigated, so Zscaler recommends consulting your Zscaler Account team before configuring or altering multi-instance mappings.
+
+Mapping multiple instances of the Artifact entity is useful when a single source record contains multiple pieces of alert evidence that should be represented as separate artifacts (e.g., a file, an HTTP transaction, and a network connection). Each type of evidence requires its own set of field mappings, since each piece of evidence should populate its own separate artifact record, rather than be merged into one. To handle this, the mapping configuration uses Instance Mode.
+
+Instance Mode is only supported for the Artifact entity.
+
+See image.
+
+WhenInstance Mode is enabled, the system can:
+
+- Map each artifact's source fields to its own independent Artifact instance.
+- Map different values to the same Agentic SecOps Platform field across multiple instances.
+- Assign custom names to each Artifact instance (e.g., Artifact - File Details or Artifact - Network Path) so they accurately reflect the evidence they represent in Agentic SOC.
+
+Separating alert evidence into multiple Artifact instances allows the Agentic SecOps Platform to model the different layers of an event. This layered data model ensures a more precise investigation.
+
+- Artifact Mapping Example
+
+To map multiple Artifact instances:
+
+1. Open the [source's mapping configuration](https://help.zscaler.com/unified/managing-data-sources#mapping).
+2. Enable **Instance Mode**. See image.
+3. Drag a source field from the **Ingested Data**section and the corresponding Agentic SecOps Platform Artifact field from the **Entities**section to the **Create New Connection**section (e.g., `sessionId`).
+4. Map the field pair:
+  - If no Artifact instance exists, click **Map**. This creates the first instance.
+  - If one instance exists:
+    - Click **Map**to map the field pair to the existing instance.
+    - If the field pair is already mapped to the existing instance, you can click the **Map**drop-down menu and select **Map as new Instance** to create a second instance. See image.
+  - If two or more instances exist:
+    1. Click **Map**. The **Apply to Artifact instances**window appears.
+    2. In the **Apply to Artifact instances**window, select the instances to apply the mapping to. You can also select **Create new instance**to add the mapping to a new instance. See image. Instances where the connection is already mapped are disabled.
+    3. Click **Apply**.
+5. Repeat steps 3 and 4 for each additional connection you want mapped. There is no maximum number of Artifact instances you can create.
+6. Click **Save**to apply your changes to the mapping.
+
+Removing a mapping connection from one Artifact instance does not remove it from other Artifact instances.
+
+To rename an Artifact instance:
+
+1. In the **Mapped Connections**section, hover over the Artifact instance name.
+2. Click the **Rename instance**icon. See image.
+3. Enter a name that reflects the evidence that the instance represents (e.g., `Artifact - File Details`).
+4. Click **Save**to apply your changes to the mapping. Renaming an instance doesn't affect downstream processing or how data appears in Agentic SOC.
 
 Use Python scripts when you need more granular control over how a value is mapped, such as when you need to transform or normalize data, apply conditional logic, or derive a value when the source doesn't provide it in the exact format you need.
 
@@ -6248,7 +6368,7 @@ Common use cases for using scripts include:
 - **Data Formatting**: Clean up raw source data (e.g., lowercasing hostnames or stripping `.local` domain suffixes) or reformat delimiters in hardware identifiers (e.g., converting MAC addresses from `00-0C-29-4F-8B-3C` to `00:0C:29:4F:8B:3C`).
 - **Conditional Filtering**: Map values only if they meet specific criteria (e.g., using the `ipaddress` module to map only public IP addresses while ignoring internal ones).
 - **Field Priority (Fallback Logic)**: Create a hierarchy for missing data (e.g., if `display_name` is null, check for hostname; if both are missing, return `asset_id`).
-- **Custom String Logic**: While the platform automatically handles common transformations (e.g., normalizing OS versions), you can use scripts for unique logic, such as using Regex to extract a specific ID from an unstructured description field or matching custom naming patterns.
+- **Custom String Logic**: While the Agentic SecOps Platform automatically handles common transformations (e.g., normalizing OS versions), you can use scripts for unique logic, such as using Regex to extract a specific ID from an unstructured description field or matching custom naming patterns.
 
 ### Validating and Testing Your Logic
 
@@ -6279,7 +6399,7 @@ The script runs against a source row passed in as a dictionary (row). Access val
 
 ### Example: Formatting the Asset First Seen Date
 
-When mapping entities like assets and findings, you should always map the First Seen date. Because sources provide timestamps in various formats (e.g., epoch, various ISO-8601 strings, or non-standard date patterns), you can use a simple script to normalize them to the platform's required format: `%Y-%m-%dT%H:%M:%SZ`.
+When mapping entities like assets and findings, you should always map the First Seen date. Because sources provide timestamps in various formats (e.g., epoch, various ISO-8601 strings, or non-standard date patterns), you can use a simple script to normalize them to the Agentic SecOps Platform's required format: `%Y-%m-%dT%H:%M:%SZ`.
 
 For example, when mapping the Asset First Seen date, you can replace `<Source's Original Date Format>` under `ORIGINAL_DATE_FORMAT` with the format provided by your source:
 
@@ -6299,7 +6419,7 @@ def evaluate(row: dict) -> str:
     return datetime.strptime(date_string, ORIGINAL_DATE_FORMAT).strftime('%Y-%m-%dT%H:%M:%SZ')
 ```
 
-The script references the `asset_first_seen` date, so this field should appear in the Test Logic panel. You can test the conversion to ensure that your source's original date format correctly transforms into the platform's format. Use the Test Logic panel to input a sample date from your source and verify the output.
+The script references the `asset_first_seen` date, so this field should appear in the Test Logic panel. You can test the conversion to ensure that your source's original date format correctly transforms into the Agentic SecOps Platform's format. Use the Test Logic panel to input a sample date from your source and verify the output.
 
 The following table details examples of possible original date formats:
 
@@ -6309,9 +6429,9 @@ The following table details examples of possible original date formats:
 | Timezone Offset (normalizes `+/-HH:MM` to `Z`) | `%Y-%m-%dT%H:%M:%S%z` | 2024-03-10T15:26:56+05:00 | 2024-03-10T15:26:56Z |
 | High Precision (truncates 7+ decimals to 6) | `%Y-%m-%dT%H:%M:%S.%fZ` | 2024-03-10T15:26:56.123456789Z | 2024-03-10T15:26:56Z |
 
-By default, the platform handles edge cases and invalid inputs by returning `None` if the script fails to produce a valid result. You can test the primary conversion and the edge cases by manually entering values in the test panel and checking the output.
+By default, the Agentic SecOps Platform handles edge cases and invalid inputs by returning `None` if the script fails to produce a valid result. You can test the primary conversion and the edge cases by manually entering values in the test panel and checking the output.
 
-The following table details possible edge cases that the platform handles:
+The following table details possible edge cases that the Agentic SecOps Platform handles:
 
 | Edge Case | Input | Expected Output |
 | --- | --- | --- |
@@ -6344,11 +6464,11 @@ To map a nested field:
 1. In the **Ingested Data**column, locate the parent field, and click the arrow to view the nested properties. See image.
 2. Drag and drop the nested field into the **Create New Connection**section.
 
-The platform supports nested fields in the UI only up to the third level. If the field you need is deeper, enter the full path manually using dot notation in the Field method (e.g., `asset.cloud.account.details.arn`, `finding.evidence.event.metadata.user.id`).
+The Agentic SecOps Platform supports nested fields in the UI only up to the third level. If the field you need is deeper, enter the full path manually using dot notation in the Field method (e.g., `asset.cloud.account.details.arn`, `finding.evidence.event.metadata.user.id`).
 
 Use the Composite method to combine multiple source fields into a single Agentic SecOps Platform field. This is primarily used to generate a unique identifier (key) when a single source field is insufficient to distinguish individual records. For example, if a vendor does not provide an explicit finding key or if the available ID does not capture the specific relationship between a finding and an asset, you can concatenate multiple fields (e.g., `cve` or `vulnerability_id` and `asset_id`) to create a robust finding key.
 
-When building a composite mapping, select the source fields in the order you want them to appear in the concatenated value. The platform automatically inserts an underscore (`_`) as the separator between the values in the final string.
+When building a composite mapping, select the source fields in the order you want them to appear in the concatenated value. The Agentic SecOps Platform automatically inserts an underscore (`_`) as the separator between the values in the final string.
 
 ### Using Composite for Exploded Fields
 
@@ -6364,6 +6484,22 @@ For example, you can explode the source field `vulnerabilities` (an array) so th
 | 4 | host-99 | CVE-2024-4567 | host-99_CVE-2024-4567 |
 
 If you mapped only `asset_id` as the key, all 4 records would share the same identifier (i.e., `host-99`), causing them to overwrite one another. By using Composite to combine `asset_id` with the exploded vulnerability value, each record receives a unique identifier that preserves the specific asset-to-finding relationship.
+
+Consider the common scenario of a single Data Loss Prevention (DLP) alert triggered when a user uploads a sensitive file to a personal cloud storage site. A security analyst investigating the alert should answer the following questions:
+
+- What was lost? (the data itself)
+- Where did it go? (the application destination)
+- How did it get there? (the network path)
+
+Mapping the alert's evidence into separate Artifact instances allows the analyst to answer each question clearly. The following table breaks down how the evidence from that single DLP alert maps to this investigative workflow.
+
+| Evidence Layer | Role in the DLP Alert | Commonly Mapped Fields | Investigative Value |
+| --- | --- | --- | --- |
+| File | The sensitive document that was uploaded. This is the data payload that the DLP policy identified as confidential. | File hash (MD5, SHA256); File name; File type and category; File size; Content classification | What data was lost? This artifact represents the specific sensitive document. Using fields like `file_hash` and `dlp_policy_name`, you can search for this file elsewhere in the environment and confirm the nature of the sensitive content. |
+| HTTP-Transaction | The upload action to the cloud storage site (e.g., the HTTP POST request to dropbox.com or wetransfer.com). | URL and host name; User agent; HTTP method (e.g., POST); HTTP response/status code; HTTP protocol version | Where did the data go? This artifact represents the application-level destination. Using fields like `url` and `http_method`, you can identity the speicifc service or website that the user sent the data to, providing crucial context about the their intent and destination. |
+| Network_Connection | The connection from the user's workstation to the cloud service. This is the underlying network session, often traversing a corporate proxy. | Client IP address and port; Server IP address and port; Proxy IP address; Transport protocol (e.g., TCP) | How did the data get there? This artifact represents the exact network path. Using fields like `source_ip`, `destination_ip`, and `proxy_ip`, you can trace the route of the exfiltrated data and identify all network infrastructure involved in the transmission. |
+
+By separating the evidence into distinct artifacts, the data moves from a flat list of fields to a structured story of the event. Each Artifact instance represents a clear chapter in that story, making the incident easier to understand, report on, and remediate in Agentic SOC. Keep in mind that while this example illustrates a comprehensive, multi-layered event, not all alerts contain every layer. Simpler alerts might only provide one or two types of evidence depending on the detecting source.
 
 [Image: Data Source Mapping Role Permissions]
 
@@ -6392,6 +6528,16 @@ If you mapped only `asset_id` as the key, all 4 records would share the same ide
 [Image: Explode Values checkbox]
 
 [Image: Data Source Mapping Full Preview icon]
+
+[Image: Instance Mode enabled on the Map EntraID Connector page]
+
+[Image: Enabling Instance Mode on the Map EntraID Connector page]
+
+[Image: Mapping a second artifact instance]
+
+[Image: Applying a connection to multiple artifact instances]
+
+[Image: Rename instance icon]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -8452,13 +8598,13 @@ Automation uses predefined rules, triggers, and actions to facilitate an automat
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/understanding-dashboard-widget-types","lastmod":"2026-10-23T21:06Z","nid":"1545221"} -->
+<!-- ZS-ARTICLE {"url":"/unified/understanding-dashboard-widget-types","lastmod":"2026-11-24T06:06Z","nid":"1545221"} -->
 ## Understanding Dashboard Widget Types
 
 - Source: https://help.zscaler.com/unified/understanding-dashboard-widget-types
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Agentic Security Operations Platform Analytics > Dashboards > Understanding Dashboard Widget Types
-- Last modified: 2026-10-23T21:06Z
+- Last modified: 2026-11-24T06:06Z
 - Summary: Information about widget types for presenting data on custom dashboards in the Agentic Security Operations Platform.
 
 When adding widgets to your [custom dashboards](https://help.zscaler.com/unified/configuring-custom-dashboards), you can choose a widget type that is appropriate for presenting the measurements and dimensions of the data you want to view. To learn more, see [Understanding Measurements & Dimensions](https://help.zscaler.com/unified/understanding-measurements-and-dimensions).
@@ -8817,13 +8963,13 @@ There are three incident types:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/understanding-historical-data","lastmod":"2026-10-23T21:06Z","nid":"1545253"} -->
+<!-- ZS-ARTICLE {"url":"/unified/understanding-historical-data","lastmod":"2026-11-27T06:06Z","nid":"1545253"} -->
 ## Understanding Historical Data
 
 - Source: https://help.zscaler.com/unified/understanding-historical-data
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Agentic Security Operations Platform Analytics > Understanding Historical Data
-- Last modified: 2026-10-23T21:06Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: Information about historical data in the Agentic Security Operations Platform and how it is calculated.
 
 The Agentic Security Operations Platform (Agentic SecOps Platform) captures the historical state of each entity at every point in time, allowing flexible reporting of over-time behavior based on change logs saved in the platform. You can filter this historical data to analyze performance during different time frames. This enables you to monitor trends, verify the impact of configuration changes in the Agentic SecOps Platform, and track progress on security and operational initiatives over time.
@@ -9109,13 +9255,13 @@ For a complete listing of Zscaler clouds supported by Experience Center, see [Un
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/understanding-measurements-and-dimensions","lastmod":"2026-10-23T21:06Z","nid":"1545220"} -->
+<!-- ZS-ARTICLE {"url":"/unified/understanding-measurements-and-dimensions","lastmod":"2026-11-27T06:06Z","nid":"1545220"} -->
 ## Understanding Measurements and Dimensions
 
 - Source: https://help.zscaler.com/unified/understanding-measurements-and-dimensions
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Agentic Security Operations Platform Analytics > Dashboards > Understanding Measurements and Dimensions
-- Last modified: 2026-10-23T21:06Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: Information on dashboard measurements and dimensions in the Agentic Security Operations Platform.
 
 The Agentic Security Operations Platform (Agentic SecOps Platform) uses measurements and dimensions to organize and analyze data in [reports](https://help.zscaler.com/unified/creating-reports), [dashboards](https://help.zscaler.com/unified/configuring-custom-dashboards), and [saved views](https://help.zscaler.com/unified/creating-managing-saved-views). A dashboard or report is configured by selecting one or more dimensions and a measurement. The dimension defines how data is grouped (e.g., by user, tenant, or severity, etc.) and the measurement defines the value to be calculated and displayed (e.g., count of alerts, number of users, or risk score, etc.).
@@ -9184,13 +9330,13 @@ The following diagram demonstrates how raw data from multiple sources (original 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/understanding-system-roles","lastmod":"2026-10-28T21:06Z","nid":"1545205"} -->
+<!-- ZS-ARTICLE {"url":"/unified/understanding-system-roles","lastmod":"2026-11-29T06:06Z","nid":"1545205"} -->
 ## Understanding System Roles
 
 - Source: https://help.zscaler.com/unified/understanding-system-roles
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Agentic Security Operations Platform Administration > Account Management > User Management > Understanding System Roles
-- Last modified: 2026-10-28T21:06Z
+- Last modified: 2026-11-29T06:06Z
 - Summary: Information about the different system roles in the Agentic Security Operations Platform (Agentic SecOps Platform).
 
 System roles are predefined, built-in roles that grant users specific permissions through established access levels. These roles simplify user management by providing a consistent way to assign the necessary privileges for users to perform their tasks while maintaining the security and operational integrity of the Agentic Security Operations Platform (Agentic SecOps Platform).
@@ -9240,13 +9386,13 @@ The following table details the different system roles for Agentic SOC and the a
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/understanding-threatlabz-data-source","lastmod":"2026-10-27T12:11Z","nid":"1545248"} -->
+<!-- ZS-ARTICLE {"url":"/unified/understanding-threatlabz-data-source","lastmod":"2026-11-28T06:06Z","nid":"1545248"} -->
 ## Understanding the ThreatLabz Data Source
 
 - Source: https://help.zscaler.com/unified/understanding-threatlabz-data-source
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Data Sources, Outegrations, & Data Management > Data Source Configuration > Understanding the ThreatLabz Data Source
-- Last modified: 2026-10-27T12:11Z
+- Last modified: 2026-11-28T06:06Z
 - Summary: Information on the ThreatLabz data source in the Agentic Security Operations Platform.
 
 ThreatLabz is a research organization within Zscaler that focuses on identifying and analyzing emerging threats, vulnerabilities, and attack techniques. As part of their effort, the ThreatLabz team maintains a database of CVEs with information onhow they're mitigated by different Zscaler services. The ThreatLabz data source retrieves this data, which is then correlated with your deduplicated asset records and Zscaler service coverage. This information is used to calculate contextualized risk scores based on the level of protection provided by your Zscaler services.
@@ -9555,13 +9701,13 @@ Access to the current standalone portals (i.e., Admin Portals) will continue to 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/using-dashboard-templates","lastmod":"2026-10-28T21:06Z","nid":"1545223"} -->
+<!-- ZS-ARTICLE {"url":"/unified/using-dashboard-templates","lastmod":"2026-11-29T06:06Z","nid":"1545223"} -->
 ## Using Dashboard Templates
 
 - Source: https://help.zscaler.com/unified/using-dashboard-templates
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Agentic Security Operations Platform Analytics > Dashboards > Using Dashboard Templates
-- Last modified: 2026-10-28T21:06Z
+- Last modified: 2026-11-29T06:06Z
 - Summary: How to create a dashboard using a template in the Agentic Security Operations Platform.
 
 You can [create custom dashboards](https://help.zscaler.com/unified/configuring-custom-dashboards) by using preconfigured dashboard templates from the Template Gallery page. These templates include preconfigured widgets designed to address common use cases that you can customize as necessary. You can also clone an existing template to create a new dashboard.
@@ -10942,13 +11088,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/viewing-items-widget-segment","lastmod":"2026-10-23T21:06Z","nid":"1545226"} -->
+<!-- ZS-ARTICLE {"url":"/unified/viewing-items-widget-segment","lastmod":"2026-11-27T06:06Z","nid":"1545226"} -->
 ## Viewing Items in a Widget Segment
 
 - Source: https://help.zscaler.com/unified/viewing-items-widget-segment
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Agentic Security Operations Platform Analytics > Dashboards > Viewing Items in a Widget Segment
-- Last modified: 2026-10-23T21:06Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: How to view specific items in dashboard widgets.
 
 The View Items option in a dashboard widget enables you to view the items associated with a specific widget segment. For example, you can click a slice in a pie chart to view the items that contribute to that segment. There are two measures that can be displayed:
@@ -11536,13 +11682,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/viewing-service-health-china-connectivity","lastmod":"2026-10-12T23:13Z","nid":"1545198"} -->
+<!-- ZS-ARTICLE {"url":"/unified/viewing-service-health-china-connectivity","lastmod":"2026-11-27T06:06Z","nid":"1545198"} -->
 ## Viewing Service Health for China Connectivity
 
 - Source: https://help.zscaler.com/unified/viewing-service-health-china-connectivity
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Experience Center > Unified Analytics > Health360 > Viewing Service Health for China Connectivity
-- Last modified: 2026-10-12T23:13Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: Information about China Connectivity health in Health360.
 
 Health360 Service Health provides a near-real-time overview of your China Premium connectivity, which gives you visibility into the current and historic bandwidth utilization against purchased bandwidth. This Services category provides the following benefits:

@@ -1,7 +1,7 @@
 # Zscaler Help — Other (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-11-23 11:12 UTC
+Generated: 2026-11-30 12:14 UTC
 Articles in this file: 214
 
 ---
@@ -817,13 +817,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/agentic-soc/release-upgrade-summary-2026","lastmod":"2026-11-10T10:30Z","nid":"1534331"} -->
+<!-- ZS-ARTICLE {"url":"/agentic-soc/release-upgrade-summary-2026","lastmod":"2026-11-25T07:29Z","nid":"1534331"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/agentic-soc/release-upgrade-summary-2026
 - Product: Agentic SOC
 - Path: Agentic SOC Help > 	Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-11-10T10:30Z
+- Last modified: 2026-11-25T07:29Z
 - Summary: Agentic SOC Release Upgrade Summary for service updates deployed in 2026.
 
 This article provides a summary of all new features and enhancements for Agentic SOC.
@@ -1747,14 +1747,14 @@ On the ML Recommendations for Resource Groups page (Zero Trust Cloud > Microsegm
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/microsegmentation/about-ml-tag-recommendations","lastmod":"2026-11-01T23:34Z","nid":"1533997"} -->
-## About ML Tag Recommendations 
+<!-- ZS-ARTICLE {"url":"/microsegmentation/about-ml-tag-recommendations","lastmod":"2026-11-23T11:37Z","nid":"1533997"} -->
+## About ML Tag Recommendations
 
 - Source: https://help.zscaler.com/microsegmentation/about-ml-tag-recommendations
 - Product: Microsegmentation
-- Path: Microsegmentation Help > Tag Management > About ML Tag Recommendations 
-- Last modified: 2026-11-01T23:34Z
-- Summary: Information about the machine learning (ML) Tag Recommendations page.
+- Path: Microsegmentation Help > Tag Management > About ML Tag Recommendations
+- Last modified: 2026-11-23T11:37Z
+- Summary: Information about the machine learning (ML) Tag Recommendations page for Microsegmentation in the Zscaler Admin Console.
 
 The machine learning (ML) Tag Recommendations page shows which applications from the Applications Catalog have been detected running on managed resources in the environment. It allows you to review tag recommendations in depth, and accept or ignore them depending on if you want to keep the application tag information accessible for later configuration.
 
@@ -3173,13 +3173,13 @@ To manage an agent group:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/microsegmentation/release-upgrade-summary-2026","lastmod":"2026-11-19T17:25Z","nid":"1547080"} -->
+<!-- ZS-ARTICLE {"url":"/microsegmentation/release-upgrade-summary-2026","lastmod":"2026-11-29T15:15Z","nid":"1547080"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/microsegmentation/release-upgrade-summary-2026
 - Product: Microsegmentation
 - Path: Microsegmentation Help > Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-11-19T17:25Z
+- Last modified: 2026-11-29T15:15Z
 - Summary: Release Upgrade Summary for Microsegmentation deployed per cloud in 2026.
 
 This article provides a summary of all new features and enhancements per Zscaler cloud for the Zscaler Admin Console. To see scheduled maintenance updates for your cloud, visit the [Trust Portal](https://trust.zscaler.com/).
@@ -4928,13 +4928,13 @@ To learn more about adding NSS servers per platform, see the [NSS Deployment Gui
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-nss-servers","lastmod":"2026-11-12T15:42Z","nid":"1420736"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-nss-servers","lastmod":"2026-11-26T20:06Z","nid":"1420736"} -->
 ## About NSS Servers
 
 - Source: https://help.zscaler.com/zero-trust-cloud/about-nss-servers
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Nanolog Streaming Service > About NSS Servers
-- Last modified: 2026-11-12T15:42Z
+- Last modified: 2026-11-26T20:06Z
 - Summary: Information on the NSS servers page in the Zscaler Admin Console.
 
 The Nanolog Streaming Service (NSS) uses a virtual machine (VM) to stream traffic logs in real time from the Zscaler Nanolog to your security information and event management (SIEM) system, enabling real-time alerting, correlation with the logs of your other devices, and long-term local log archival. An NSS server is the representation of the NSS VM in the Zscaler Admin Console.
@@ -5830,13 +5830,13 @@ A Cloud NSS feed specifies the data from the logs that the Cloud NSS sends to th
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/adding-cloud-nss-feeds-dns-logs","lastmod":"2026-11-16T20:06Z","nid":"1452746"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/adding-cloud-nss-feeds-dns-logs","lastmod":"2026-11-23T13:42Z","nid":"1452746"} -->
 ## Adding Cloud NSS Feeds for DNS Logs
 
 - Source: https://help.zscaler.com/zero-trust-cloud/adding-cloud-nss-feeds-dns-logs
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Nanolog Streaming Service > NSS Feeds > Adding Cloud NSS Feeds > Adding Cloud NSS Feeds for DNS Logs
-- Last modified: 2026-11-16T20:06Z
+- Last modified: 2026-11-23T13:42Z
 - Summary: How to add Cloud NSS feeds for DNS logs in the Zscaler Cloud & Branch Connector Admin Portal.
 
 To configure a Cloud Nanolog Streaming Service (NSS) feed for DNS logs:
@@ -5862,9 +5862,10 @@ The **Add Cloud NSS Feed** drawer appears.
   - **Log Type**:Choose **DNS**.
   - **Feed Output Type**:The output is **JSON** by default. You can choose **Name Value Pairs** or **Tab Separated** if your SIEM accepts either of these formats.
   - **JSON Array Notation**: When **JSON** is selected for the Feed Output Type, the **JSON Array Notation** setting is enabled by default. This setting allows the NSS to stream a batch of logs in a JSON Array format. That is, individual logs are ordered in a list, separated by commas, and surrounded by square brackets (e.g., [\{JSON1},\{JSON2}]). You can disable this setting.
-  - **Feed Escape Character**: (Optional) Type a character that you want to hex encode when it appears in a URL, hostname, or referrer URL. For example, type a comma (,) to encode it as `%2C`. This is useful if you are using this character as your delimiter and want to ensure it does not cause erroneous delimitation. If custom encoding was done for a record, the `%s{eedone}` field is `YES` for that record.
-  - **Feed Output Format**: These are the fields that are displayed in the output. See [NSS Feed Output Format: DNS Logs](https://help.zscaler.com/cloud-branch-connector/nss-feed-output-format-dns-logs) for information about the available fields and their syntax.
+  - **Feed Escape Character (optional)**: Type a character that you want to hex encode when it appears in a URL, hostname, or referrer URL. For example, type a comma (,) to encode it as `%2C`. This is useful if you are using this character as your delimiter and want to ensure it does not cause erroneous delimitation. If custom encoding was done for a record, the `%s{eedone}` field is `YES` for that record.
+  - **Feed Output Format (optional)**: These are the fields that are displayed in the output. See [NSS Feed Output Format: DNS Logs](https://help.zscaler.com/cloud-branch-connector/nss-feed-output-format-dns-logs) for information about the available fields and their syntax.
   - **Time Zone**: By default, this is set to the organization's time zone. The time zone you set applies to the time field in the output file. The time zone automatically adjusts to changes in daylight savings in the specific time zone. The configured time zone can be output to the logs as a separate field. The list of time zones is derived from the IANA Time Zone database. Direct GMT offsets can also be specified.
+  - **User Obfuscation**: User obfuscation is set to Disabled by default. Select Enabled if you need to obfuscate usernames in the logs.
 2. Define the filters:
   - Action
   - Source
@@ -5878,28 +5879,28 @@ The **Add Cloud NSS Feed** drawer appears.
   - **Redirect to ZPA**: Use this filter to limit the logs to transactions wherein the service redirected the DNS request or response to Zscaler Private Access (ZPA).
 - **Rule Name**: Use this filter to limit the logs based on specific rules in the [DNS Filtering Rule](https://help.zscaler.com/cloud-branch-connector/configuring-dns-filtering-rule). Choose the rules from the list.
 
-- **Locations**: Use this filter to limit the logs to specific locations and sublocations. To use the Search function, enter the location name in the Search box and click **Search**. There is no limit on the number of locations that you can select. Locations that you delete after selecting them appear with a strikethrough line.
-- **Cloud or Branch Connector Groups**:Use this filter to limit the logs to specific [Cloud Connector Groups](https://help.zscaler.com/cloud-branch-connector/about-cloud-connector-groups)or Branch Connector Groups.
-- **Cloud or Branch Connector**: Use this filter to limit the logs to specific Cloud Connectors or Branch Connectors.
-- **Client IP Addresses**: Use this filter to limit the logs based on a client’s IP address. You can enter:
+- **Locations (optional)**: Use this filter to limit the logs to specific locations and sublocations. To use the Search function, enter the location name in the Search box and click **Search**. There is no limit on the number of locations that you can select. Locations that you delete after selecting them appear with a strikethrough line.
+- **Cloud or Branch Connector Groups (optional)**:Use this filter to limit the logs to specific [Cloud Connector Groups](https://help.zscaler.com/cloud-branch-connector/about-cloud-connector-groups)or Branch Connector Groups.
+- **Cloud or Branch Connector (optional)**: Use this filter to limit the logs to specific Cloud Connectors or Branch Connectors.
+- **Client IP Addresses (optional)**: Use this filter to limit the logs based on a client’s IP address. You can enter:
   - An IP address (e.g., `198.51.100.100`)
   - A range of IP addresses (e.g., `192.0.2.1-192.0.2.10`)
   - An IP address with a netmask (e.g., `203.0.113.0/24`)
 
 You can enter multiple entries. Press `Enter` after each entry, then click **Add Items**. For item lists, you can view up to 500 items on a page; filter the list by searching for a word, phrase, or number contained in an item; and remove all items from the list (**Remove All**) or only items from a specific page (**Remove Page**). If you select **Remove All** or **Remove Page**, a confirmation window appears.
 
-- **Server IP Addresses**: Use this filter to limit the logs to specific server IP addresses. You can enter:
+- **Server IP Addresses (optional)**: Use this filter to limit the logs to specific server IP addresses. You can enter:
   - An IP address (e.g., `198.51.100.100`)
   - A range of IP addresses (e.g., `192.0.2.1-192.0.2.10`)
   - An IP address with a netmask (e.g., `203.0.113.0/24`)
 
 You can enter multiple entries. Press `Enter` after each entry, then click **Add Items**. For item lists, you can view up to 500 items on a page; filter the list by searching for a word, phrase, or number contained in an item; and remove all items from the list (**Remove All**) or only items from a specific page (**Remove Page**). If you select **Remove All** or **Remove Page**, a confirmation window appears.
 
-- **Server IP Ports**: Use this filter to limit the logs to specific server ports. You can specify individual ports and a range of ports. For item lists, you can view up to 500 items on a page; filter the list by searching for a word, phrase, or number contained in an item; and remove all items from the list (**Remove All**) or only items from a specific page (**Remove Page**). If you select **Remove All** or **Remove Page**, a confirmation window appears.
+- **Server Ports (optional)**: Use this filter to limit the logs to specific server ports. You can specify individual ports and a range of ports. For item lists, you can view up to 500 items on a page; filter the list by searching for a word, phrase, or number contained in an item; and remove all items from the list (**Remove All**) or only items from a specific page (**Remove Page**). If you select **Remove All** or **Remove Page**, a confirmation window appears.
 
-- **Domains**: Use this filter to limit the logs to sessions associated with specific domains. For item lists, you can view up to 500 items on a page; filter the list by searching for a word, phrase, or number contained in an item; and remove all items from the list (**Remove All**) or only items from a specific page (**Remove Page**). If you select **Remove All** or **Remove Page**, a confirmation window appears.
-- **DNS Request Types**: Use this filter to limit the logs to sessions associated with specific DNS request types.
-- **DNS Response Types**: Use this filter to limit the logs to sessions associated with specific DNS response types.
+- **Domains (optional)**: Use this filter to limit the logs to sessions associated with specific domains. For item lists, you can view up to 500 items on a page; filter the list by searching for a word, phrase, or number contained in an item; and remove all items from the list (**Remove All**) or only items from a specific page (**Remove Page**). If you select **Remove All** or **Remove Page**, a confirmation window appears.
+- **DNS Request Types (optional)**: Use this filter to limit the logs to sessions associated with specific DNS request types.
+- **DNS Response Codes (optional)**: Use this filter to limit the logs to sessions associated with specific DNS response types.
 - **DNS Responses**: Use this filter to limit the logs to sessions that contain specific data in the DNS responses. You can specify domain names, IPv4 and IPv6 addresses. For IPv4 addresses, you can enter:
   - An IP address (e.g., `198.51.100.100`)
   - A range of IP addresses (e.g., `192.0.2.1-192.0.2.10`)
@@ -5907,18 +5908,18 @@ You can enter multiple entries. Press `Enter` after each entry, then click **Add
 
 You can enter multiple entries separated by commas. For item lists, you can view up to 500 items on a page; filter the list by searching for a word, phrase, or number contained in an item; and remove all items from the list (**Remove All**) or only items from a specific page (**Remove Page**). If you select **Remove All** or **Remove Page**, a confirmation window appears.
 
-- **Durations**: Use this filter to limit the logs based on the duration of the sessions, in seconds. For item lists, you can view up to 500 items on a page; filter the list by searching for a word, phrase, or number contained in an item; and remove all items from the list (**Remove All**) or only items from a specific page (**Remove Page**). If you select **Remove All** or **Remove Page**, a confirmation window appears.
+- **Durations (optional)**: Use this filter to limit the logs based on the duration of the sessions, in seconds. For item lists, you can view up to 500 items on a page; filter the list by searching for a word, phrase, or number contained in an item; and remove all items from the list (**Remove All**) or only items from a specific page (**Remove Page**). If you select **Remove All** or **Remove Page**, a confirmation window appears.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/adding-cloud-nss-feeds-event-logs","lastmod":"2026-11-16T20:06Z","nid":"1458976"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/adding-cloud-nss-feeds-event-logs","lastmod":"2026-11-23T14:09Z","nid":"1458976"} -->
 ## Adding Cloud NSS Feeds for Event Logs
 
 - Source: https://help.zscaler.com/zero-trust-cloud/adding-cloud-nss-feeds-event-logs
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Nanolog Streaming Service > NSS Feeds > Adding Cloud NSS Feeds > Adding Cloud NSS Feeds for Event Logs
-- Last modified: 2026-11-16T20:06Z
+- Last modified: 2026-11-23T14:09Z
 - Summary: How to add Cloud NSS feeds for Event logs in the Zscaler Cloud & Branch Connector Admin Portal.
 
 To configure a Cloud Nanolog Streaming Service (NSS) feed for Event logs:
@@ -5927,10 +5928,6 @@ To configure a Cloud Nanolog Streaming Service (NSS) feed for Event logs:
 2. Click **Add Cloud NSS Feed**.
 
 The **Add Cloud NSS Feed** drawer appears.
-
-See image.
-
-[Image: Adding a Cloud NSS Feed in the Zscaler Cloud & Branch Connector Admin Portal]
 
 1. In the**Add Cloud NSS Feed** drawer:
   - **Feed Name**:Enter or edit the name of the feed. Each feed is a connection between NSS and your security information and event management (SIEM) system.
@@ -5948,12 +5945,13 @@ See image.
   - **Log Type**:Choose **Event**.
   - **Feed Output Type**:The output is **JSON** by default. You can choose **Name Value Pairs** or **Tab Separated** if your SIEM accepts either of these formats.
   - **JSON Array Notation**: When **JSON** is selected for the Feed Output Type, the **JSON Array Notation** setting is enabled by default. This setting allows the NSS to stream a batch of logs in a JSON Array format. That is, individual logs are ordered in a list, separated by commas, and surrounded by square brackets (e.g., [\{JSON1},\{JSON2}]). You can disable this setting.
-  - **Feed Escape Character**: (Optional) Type a character that you want to hex encode when it appears in a URL, hostname, or referrer URL. For example, type a comma (,) to encode it as `%2C`. This is useful if you are using this character as your delimiter and want to ensure it does not cause erroneous delimitation. If a record was created using custom encoding, the `%s{eedone}` field is `YES` for that record.
-  - **Feed Output Format**: These are the fields that are displayed in the output. See [NSS Feed Output Format: Event Logs](https://help.zscaler.com/cloud-branch-connector/nss-feed-output-format-event-logs) for information about the available fields and their syntax.
+  - **Feed Escape Character (optional)**: Type a character that you want to hex encode when it appears in a URL, hostname, or referrer URL. For example, type a comma (,) to encode it as `%2C`. This is useful if you are using this character as your delimiter and want to ensure it does not cause erroneous delimitation. If a record was created using custom encoding, the `%s{eedone}` field is `YES` for that record.
+  - **Feed Output Format (optional)**: These are the fields that are displayed in the output. See [NSS Feed Output Format: Event Logs](https://help.zscaler.com/cloud-branch-connector/nss-feed-output-format-event-logs) for information about the available fields and their syntax.
   - **Timezone**: By default, this is set to the organization's time zone. The time zone you set applies to the time field in the output file. The time zone automatically adjusts to changes in daylight savings in the specific time zone. The configured time zone can be output to the logs as a separate field. The list of time zones is derived from the IANA Time Zone database. You can also specify direct GMT offsets.
-  - **Locations**: Use this filter to limit the logs to specific locations and sublocations. To use the Search function, enter the location name in the Search box and click **Search**. There is no limit on the number of locations that you can select. Locations that you delete after selecting them appear with a strikethrough line.
-  - **Cloud/Branch Connector Groups**:Use this filter to limit the logs to specific [Cloud Connector Groups](https://help.zscaler.com/cloud-branch-connector/about-cloud-connector-groups)or Branch Connector Groups.
-  - **Cloud/Branch Connector VM**: Use this filter to limit the logs to specific Cloud or Branch Connector virtual machines (VMs).
+  - **User Obfuscation**: User obfuscation is set to Disabled by default. Select Enabled if you need to obfuscate usernames in the logs.
+  - **Locations (optional)**: Use this filter to limit the logs to specific locations and sublocations. To use the Search function, enter the location name in the Search box and click **Search**. There is no limit on the number of locations that you can select. Locations that you delete after selecting them appear with a strikethrough line.
+  - **Cloud/Branch Connector Groups (optional)**:Use this filter to limit the logs to specific [Cloud Connector Groups](https://help.zscaler.com/cloud-branch-connector/about-cloud-connector-groups)or Branch Connector Groups.
+  - **Cloud/Branch Connector VM (optional)**: Use this filter to limit the logs to specific Cloud or Branch Connector virtual machines (VMs).
 
 See image.
 
@@ -5964,13 +5962,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/adding-cloud-nss-feeds-metrics-logs","lastmod":"2026-11-16T20:06Z","nid":"1458981"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/adding-cloud-nss-feeds-metrics-logs","lastmod":"2026-11-23T14:12Z","nid":"1458981"} -->
 ## Adding Cloud NSS Feeds for Metrics Logs
 
 - Source: https://help.zscaler.com/zero-trust-cloud/adding-cloud-nss-feeds-metrics-logs
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Nanolog Streaming Service > NSS Feeds > Adding Cloud NSS Feeds > Adding Cloud NSS Feeds for Metrics Logs
-- Last modified: 2026-11-16T20:06Z
+- Last modified: 2026-11-23T14:12Z
 - Summary: How to add Cloud NSS feeds for Metrics logs in the Zscaler Cloud & Branch Connector Admin Portal.
 
 To configure a Cloud Nanolog Streaming Service (NSS) feed for Metrics logs:
@@ -5997,15 +5995,16 @@ The **Add Cloud NSS Feed** drawer appears.
   - **Metrics Record Type**: Select **VM**, **Instance**, and/or **Resource**.
   - **Feed Output Type**:The output is **JSON** by default. You can choose **Name Value Pairs** or **Tab Separated** if your SIEM accepts either of these formats.
   - **JSON Array Notation**: When **JSON** is selected for the Feed Output Type, the **JSON Array Notation** setting is enabled by default. This setting allows the NSS to stream a batch of logs in a JSON Array format. That is, individual logs are ordered in a list, separated by commas, and surrounded by square brackets (e.g., [\{JSON1},\{JSON2}]). You can disable this setting.
-  - **Feed Escape Character**: (Optional) Type a character that you want to hex encode when it appears in a URL, hostname, or referrer URL. For example, type a comma (`,`) to encode it as `%2C`. This is useful if you are using this character as your delimiter and want to ensure it does not cause erroneous delimitation. If a record was created using custom encoding, the `%s{eedone}` field is `YES` for that record.
-  - **Feed Output Format**: These are the fields that are displayed in the output.
+  - **Feed Escape Character (optional)**: Type a character that you want to hex encode when it appears in a URL, hostname, or referrer URL. For example, type a comma (`,`) to encode it as `%2C`. This is useful if you are using this character as your delimiter and want to ensure it does not cause erroneous delimitation. If a record was created using custom encoding, the `%s{eedone}` field is `YES` for that record.
+  - **Feed Output Format (optional)**: These are the fields that are displayed in the output.
     - **VM**: Metrics that are applicable at the virtual machine (VM) level.
     - **Instance**: Metrics that are applicable at an individual data processing instance level. There are multiple data processing instances in a single Cloud or Branch Connector.
     - **Resource**: Metrics that are applicable at an individual resource level. There are physical and logical resources in a Cloud or Branch Connector that all data processing instances use.
   - **Timezone**: By default, this is set to the organization's time zone. The time zone you set applies to the time field in the output file. The time zone automatically adjusts to changes in daylight savings in the specific time zone. The configured time zone can be output to the logs as a separate field. The list of time zones is derived from the IANA Time Zone database. You can also specify direct GMT offsets.
-  - **Locations**: Use this filter to limit the logs to specific locations and sublocations. To use the Search function, enter the location name in the Search box and click **Search**. There is no limit on the number of locations that you can select. Locations that you delete after selecting them appear with a strikethrough line.
-  - **Cloud/Branch Connector Groups**:Use this filter to limit the logs to specific [Cloud Connector Groups](https://help.zscaler.com/cloud-branch-connector/about-cloud-connector-groups)or Branch Connector Groups.
-  - **Cloud/Branch Connector VM**: Use this filter to limit the logs to specific Cloud or Branch Connector VMs.
+  - **User Obfuscation**: User obfuscation is set to Disabled by default. Select Enabled if you need to obfuscate usernames in the logs.
+  - **Locations (optional)**: Use this filter to limit the logs to specific locations and sublocations. To use the Search function, enter the location name in the Search box and click **Search**. There is no limit on the number of locations that you can select. Locations that you delete after selecting them appear with a strikethrough line.
+  - **Cloud/Branch Connector Groups (optional)**:Use this filter to limit the logs to specific [Cloud Connector Groups](https://help.zscaler.com/cloud-branch-connector/about-cloud-connector-groups)or Branch Connector Groups.
+  - **Cloud/Branch Connector VM (optional)**: Use this filter to limit the logs to specific Cloud or Branch Connector VMs.
 
 See image.
 
@@ -6016,13 +6015,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/adding-cloud-nss-feeds-session-logs","lastmod":"2026-11-16T20:06Z","nid":"1452741"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/adding-cloud-nss-feeds-session-logs","lastmod":"2026-11-23T11:28Z","nid":"1452741"} -->
 ## Adding Cloud NSS Feeds for Session Logs
 
 - Source: https://help.zscaler.com/zero-trust-cloud/adding-cloud-nss-feeds-session-logs
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Nanolog Streaming Service > NSS Feeds > Adding Cloud NSS Feeds > Adding Cloud NSS Feeds for Session Logs
-- Last modified: 2026-11-16T20:06Z
+- Last modified: 2026-11-23T11:28Z
 - Summary: How to add Cloud NSS feeds for Session logs in the Zscaler Cloud & Branch Connector Admin Portal.
 
 To configure a Cloud Nanolog Streaming Service (NSS) feed for Session logs:
@@ -6052,9 +6051,10 @@ The **Add Cloud NSS Feed** drawer appears.
     - **Both Session and Aggregate Logs**
   - **Feed Output Type**:The output is **JSON** by default. You can choose **Name-Value Pairs** or **Tab-separated** if your SIEM accepts either of these formats.
   - **JSON Array Notation**: When **JSON** is selected for the Feed Output Type, the **JSON Array Notation** setting is enabled by default. This setting allows the NSS to stream a batch of logs in a JSON Array format. That is, individual logs are ordered in a list, separated by commas, and surrounded by square brackets (e.g., [\{JSON1},\{JSON2}]). You can disable this setting.
-  - **Feed Escape Character**: (Optional) Type a character that you want to hex encode when it appears in a URL, hostname, or referrer URL. For example, type a comma (,) to encode it as `%2C`. This is useful if you are using this character as your delimiter and want to ensure it does not cause erroneous delimitation. If a record was created using custom encoding, the `%s{eedone}` field is `YES` for that record.
-  - **Feed Output Format**: These are the fields that are displayed in the output. See [NSS Feed Output Format: Session Logs](https://help.zscaler.com/cloud-branch-connector/nss-feed-output-format-session-logs) for information about the available fields and their syntax.
+  - **Feed Escape Character (optional)**: Type a character that you want to hex encode when it appears in a URL, hostname, or referrer URL. For example, type a comma (,) to encode it as `%2C`. This is useful if you are using this character as your delimiter and want to ensure it does not cause erroneous delimitation. If a record was created using custom encoding, the `%s{eedone}` field is `YES` for that record.
+  - **Feed Output Format (optional)**: These are the fields that are displayed in the output. See [NSS Feed Output Format: Session Logs](https://help.zscaler.com/cloud-branch-connector/nss-feed-output-format-session-logs) for information about the available fields and their syntax.
   - **Time Zone**: By default, this is set to the organization's time zone. The time zone you set applies to the time field in the output file. The time zone automatically adjusts to changes in daylight savings in the specific time zone. The configured time zone can be output to the logs as a separate field. The list of time zones is derived from the IANA Time Zone database. Direct GMT offsets can also be specified.
+  - **User Obfuscation**: User obfuscation is set to Disabled by default. Select Enabled if you need to obfuscate usernames in the logs.
 2. Define filters:
   - Action
   - Source
@@ -6062,10 +6062,10 @@ The **Add Cloud NSS Feed** drawer appears.
   - Gateway
 3. Click **Save** and activate the change.
 
-- **Policy Action**:Use this filter to limit the logs based on the action the service took, in accordance with the [traffic forwarding rules](https://help.zscaler.com/cloud-branch-connector/configuring-traffic-forwarding-rule).
-- **Rule Name**: Use this filter to limit the logs based on[traffic forwarding rules](https://help.zscaler.com/cloud-branch-connector/configuring-traffic-forwarding-rule).
+- **Policy Action (optional)**:Use this filter to limit the logs based on the action the service took, in accordance with the [traffic forwarding rules](https://help.zscaler.com/cloud-branch-connector/configuring-traffic-forwarding-rule).
+- **Rule Name (optional)**: Use this filter to limit the logs based on[traffic forwarding rules](https://help.zscaler.com/cloud-branch-connector/configuring-traffic-forwarding-rule).
 
-- **Locations**: Use this filter to limit the logs to specific locations. To use the Search function, enter the location name in the Search box and click **Search**. There is no limit on the number of locations that you can select. Locations that are deleted after they are selected appear with a strikethrough line.
+- **Locations (optional)**: Use this filter to limit the logs to specific locations. To use the Search function, enter the location name in the Search box and click **Search**. There is no limit on the number of locations that you can select. Locations that are deleted after they are selected appear with a strikethrough line.
 - **Cloud or Branch Connector Groups**:Use this filter to limit the logs to specific [Cloud Connector Groups](https://help.zscaler.com/cloud-branch-connector/about-cloud-connector-groups)or Branch Connector Groups.
 - **Cloud or Branch Connector**: Use this filter to limit the logs to specific Cloud Connectors or Branch Connectors.
 - **Client IP Addresses**:Use this filter to limit the logs to specific client destination IP addresses. For aggregated sessions, this is the client destination IP address of the last session in the aggregate. You can enter:
@@ -9161,13 +9161,13 @@ To add a custom network service:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/configuring-remote-access","lastmod":"2026-11-09T16:24Z","nid":"1420846"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/configuring-remote-access","lastmod":"2026-11-23T15:20Z","nid":"1420846"} -->
 ## Configuring Remote Access
 
 - Source: https://help.zscaler.com/zero-trust-cloud/configuring-remote-access
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Troubleshooting > Configuring Remote Access
-- Last modified: 2026-11-09T16:24Z
+- Last modified: 2026-11-23T15:20Z
 - Summary: Information for admins requesting remote access and allowing Zscaler Support to log in to their Cloud or Branch Connector instance.
 
 An admin can request remote access and allow Zscaler Support to log in to their Cloud Connector virtual machine (VM) instance without opening a firewall connection for inbound traffic. This feature is disabled by default. You must explicitly enable it for the duration that you need remote support assistance. To view your firewall requirements, go to the following URL: https://config.zscaler.com/<Zscaler Cloud Name>/cloud-branch-connector.
@@ -11109,13 +11109,13 @@ For Cloud & Branch Connector, consider only theNSS for Firewall configurations i
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/deploying-zero-trust-sd-wan-devices","lastmod":"2026-11-01T23:53Z","nid":"1468301"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/deploying-zero-trust-sd-wan-devices","lastmod":"2026-11-25T11:34Z","nid":"1468301"} -->
 ## Deploying Zero Trust SD-WAN Devices
 
 - Source: https://help.zscaler.com/zero-trust-cloud/deploying-zero-trust-sd-wan-devices
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Branch Connector Management > Deployment Management for Physical Devices > Deploying Zero Trust SD-WAN Devices
-- Last modified: 2026-11-01T23:53Z
+- Last modified: 2026-11-25T11:34Z
 - Summary: Information on deploying Zero Trust SD-WAN Devices.
 
 Enabled by the Zscaler Zero Trust Exchange (ZTE), Zero Trust Software-Defined Wide Area Network (SD-WAN) Devices are [Zscaler Branch Connector](https://help.zscaler.com/cloud-branch-connector/what-zscaler-branch-connector) hardware devices that use Zero Trust Branch Connectivity to simplify traffic forwarding to Zscaler services. To learn more, see [Understanding Zero Trust SD-WAN Devices](https://help.zscaler.com/cloud-branch-connector/understanding-zero-trust-sd-wan-devices).
@@ -11127,7 +11127,7 @@ To deploy a Zero Trust SD-WAN Device:
 3. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to**Infrastructure** > **Branch Connector** > **ZT Devices**.
 4. On the [ZT Devices](https://help.zscaler.com/cloud-branch-connector/about-zt-devices) page, view your Zero Trust SD-WAN Device and copy the **Serial Number** to a secure location.
 5. Go to **Infrastructure** > **Branch Connector** > **Device Provisioning** > **Branch Configuration**.
-6. On the [Branch Configuration Template](https://help.zscaler.com/cloud-branch-connector/about-branch-configuration-templates)page, click **Add Branch Connector Configuration Template**.
+6. On the [Branch Configuration](https://help.zscaler.com/cloud-branch-connector/about-branch-configuration-templates) page, click **Add Branch Connector Configuration Template**.
 7. [Configure a Branch Configuration Template](https://help.zscaler.com/cloud-branch-connector/configuring-branch-provisioning-template) with the serial number of the Zero Trust SD-WAN Device.
 8. On the **Branch Configuration Template** page, under the **Status**column of the configuration template, change the status from**Staged**to**Ready to Deploy**.
 9. In the **Status Update Confirmation** window, click **Update**to complete deployment. This process might take a few minutes. The LED indicator light on the front of the Zero Trust SD-WAN Device shows the Zero Touch Provisioning (ZTP) status, as well as the status of the Zero Trust SD-WAN Device after it is deployed.
@@ -11890,13 +11890,13 @@ After verifying deployment, you can configure the following policies:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/deploying-zscaler-cloud-connector-microsoft-azure","lastmod":"2026-11-20T13:31Z","nid":"1420751"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/deploying-zscaler-cloud-connector-microsoft-azure","lastmod":"2026-11-24T14:35Z","nid":"1420751"} -->
 ## Deploying Zscaler Cloud Connector with Microsoft Azure
 
 - Source: https://help.zscaler.com/zero-trust-cloud/deploying-zscaler-cloud-connector-microsoft-azure
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Deployment Management for Virtual Devices > Cloud Connector Deployment Management > Cloud Connector Deployment Management for Azure > Deploying Zscaler Cloud Connector with Microsoft Azure
-- Last modified: 2026-11-20T13:31Z
+- Last modified: 2026-11-24T14:35Z
 - Summary: How to deploy Zscaler Cloud Connector on Microsoft Azure, including prerequisites and post-deployment verification checks.
 
 This deployment guide provides information on prerequisites, how to deploy Zscaler Cloud Connector as a virtual machine (VM) in Microsoft Azure, and post-deployment configurations.
@@ -11942,12 +11942,12 @@ To configure a new [admin role](https://help.zscaler.com/cloud-branch-connector/
 
 Ensure that you have the **User Access Administrator**, **Contributor**, and **Key Vault Administrator**roles assigned to your Azure subscription.
 
-- In Zscaler Cloud Connector
+- In Cloud Connector
 - In Authentication Service
 
 After configuring the admin role, create a new role-based administrator dedicated to Cloud Connector deployment.
 
-For a Cloud Connector tenant linked to a Authentication Service service, after configuring the admin role in the Zscaler Admin Console, create administrators. You must create and manage the Cloud Connector admin account within the Zscaler Admin Console for these tenants.
+For a Cloud Connector tenant linked to an Authentication Service service, after configuring the admin role in the Zscaler Admin Console, create administrators. You must create and manage the Cloud Connector admin account within the Zscaler Admin Console for these tenants.
 
 To retrieve the API key:
 
@@ -11973,8 +11973,8 @@ User-assigned managed identities are required for deploying Cloud Connector. Ens
 
 There are two user-assigned managed identities:
 
-- Cloud Connector: Managed identity associated with Cloud Connectors to perform Azure operations such as network interface discovery and metric publishing.
-- Function App (VMSS only): Managed identity associated with an Azure Function app. Azure Functions make API calls to perform operations such as instance termination, instance replacement, and metric reading.
+- **Cloud Connector**: Managed identity associated with Cloud Connectors to perform Azure operations such as network interface discovery and metric publishing.
+- **Function App (VMSS only)**: Managed identity associated with an Azure Function app. Azure Functions make API calls to perform operations such as instance termination, instance replacement, and metric reading.
 
 Deployments without VMSS require only the Cloud Connector managed identity and the Network Contributor role.
 
@@ -12113,7 +12113,7 @@ To deploy your Cloud Connector using Azure Marketplace:
 
 1. Log in to the [Azure Portal](https://portal.azure.us/).
 2. Under **Marketplace**, search for `Zscaler Cloud Connector Application`.
-3. Click **Create** and then select **Zscaler Cloud Connector Application**. The **Zscaler Cloud Connector Application** page appears.
+3. Click **Create** and then select **Zscaler Cloud Connector Application**. The **Create Zscaler Cloud Connector Application** page appears.
 4. On the **Basics** tab: See image.
   - **Subscription**: Select the subscription with user access administrator permission to manage deployed resources.
   - **Resource group**: Click **Create new** to create a new resource group or select an existing resource group to deploy the Zscaler Cloud Connector Application.
@@ -12398,13 +12398,13 @@ Use the Starter Deployment Template with App Connector and High Availability (bc
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/deployment-templates-zscaler-cloud-connector","lastmod":"2026-11-20T13:27Z","nid":"1443361"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/deployment-templates-zscaler-cloud-connector","lastmod":"2026-11-24T14:15Z","nid":"1443361"} -->
 ## Deployment Templates for Zscaler Cloud Connector
 
 - Source: https://help.zscaler.com/zero-trust-cloud/deployment-templates-zscaler-cloud-connector
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Deployment Management for Virtual Devices > Deployment Templates for Zscaler Cloud Connector
-- Last modified: 2026-11-20T13:27Z
+- Last modified: 2026-11-24T14:15Z
 - Summary: Information about the Zscaler Cloud Connector deployment templates on GitHub.
 
 Infrastructure as Code (IaC) deployment templates are available in [GitHub](https://github.com/zscaler) to assist in the deployment of Zscaler Cloud Connector in Amazon Web Services (AWS), Microsoft Azure, and Google Cloud Platform (GCP). AWS deployment templates are available in CloudFormation and Terraform repositories. Azure and GCP deployment templates are available in Terraform repositories. Links to the repositories are included in this article and in the Zscaler Admin Console (**Zero Trust Cloud** > **Cloud Connector** > **Deployment Templates**).
@@ -12576,7 +12576,7 @@ AWS::EC2::VPCEndpoint
 AWS::EC2::VPCEndpoint
 ```
 
-Before uploading this template to the AWS CloudFormation console, you must create a new Amazon Simple Storage Service (S3) bucket and upload the[Zscaler Cloud Connector Lambda ZIP file](https://github.com/zscaler/terraform-aws-cloud-connector-modules/blob/main/modules/terraform-zscc-asg-lambda-aws/zscaler_cc_lambda_service.zip). To learn more about Amazon S3, see [Amazon S3 bucket for autoscaling prerequisites](https://help.zscaler.com/cloud-branch-connector/deploying-zscaler-cloud-connector-amazon-web-services#S3).
+Before uploading this template to the AWS CloudFormation console, you must create a new Amazon Simple Storage Service (S3) bucket and upload the [Cloud Connector Lambda ZIP file](https://github.com/zscaler/terraform-aws-cloud-connector-modules/blob/main/modules/terraform-zscc-asg-lambda-aws/zscaler_cc_lambda_service.zip). To learn more about Amazon S3, see [Amazon S3 bucket for autoscaling prerequisites](https://help.zscaler.com/cloud-branch-connector/deploying-zscaler-cloud-connector-amazon-web-services#S3).
 
 Use the Starter Deployment Template with Autoscaling and GWLB (zs_cc_cf_template_asg_gwlb) to create the resources you need to deploy and operate Cloud Connector with autoscaling in an existing VPC.
 
@@ -12605,15 +12605,15 @@ The template creates the following resources:
 After you upload the template to the AWS CloudFormation console, you must define the following parameters:
 
 - VPC ID
-- Availability Zone to deploy Zscaler Cloud Connector and GWLB/VPC endpoints
-- Subnet ID for the Zscaler Cloud Connector Autoscaling Group
-- (Optional) Zscaler Cloud Connector AMI
-- Zscaler Cloud Connector instance key pair
-- (Optional) Existing IAM role to use for Zscaler Cloud Connector
-- (Optional) Zscaler Cloud Connector management interface security group
-- (Optional) Zscaler Cloud Connector service interface security group
+- Availability Zone to deploy Cloud Connector and GWLB/VPC endpoints
+- Subnet ID for the Cloud Connector Autoscaling Group
+- (Optional) Cloud Connector AMI
+- Cloud Connector instance key pair
+- (Optional) Existing IAM role to use for Cloud Connector
+- (Optional) Cloud Connector management interface security group
+- (Optional) Cloud Connector service interface security group
 - AWS Secrets Manager secret name
-- Zscaler Cloud Connector instance size
+- Cloud Connector instance size
 
 Currently, only **small** instance types are supported for Cloud Connector.
 
@@ -14133,7 +14133,7 @@ module.route53[0].aws_route53_resolver_rule_association.r53_rule_association_to_
 
 ## Azure Deployment Templates
 
-This section describes the resources created when deploying Cloud Connector using a Terraform script. To learn more about deploying Cloud Connector in the Azure Marketplace, refer to [Deploying Zscaler Cloud Connector with Microsoft Azure](https://help.zscaler.com/cloud-branch-connector/deploying-cloud-connector-microsoft-azure).
+This section describes the resources created when deploying Cloud Connector using a Terraform script. To learn more about deploying Cloud Connector in the Azure Marketplace, refer to [Deploying Cloud Connector with Microsoft Azure](https://help.zscaler.com/cloud-branch-connector/deploying-cloud-connector-microsoft-azure).
 
 Use the templates in the [Terraform](https://github.com/zscaler/terraform-azurerm-cloud-connector-modules) repository to create the deployment resources required to deploy and operate Cloud Connector in a new or existing VPC.
 
@@ -14713,7 +14713,7 @@ module.network.azurerm_virtual_network.vnet[0]
 
 Standalone Zscaler Tags (ZTags) Enablement Template
 
-Use the Standalone Zscaler Tags (ZTags) Enablement Template (ztags_standalone) to deploy an Azure Event Grid system topic and partner destination event subscription in a new or existing resource group. This template enables the Zscaler service to send and receive event notifications for add, delete, or change operations on a new resource in a designated source subscription. This template does not provision any Cloud Connector resources because the ZTags feature that depends on it assumes the resources already exist. The template creates the following resources:
+Use the Standalone Tags (ZTags) Enablement Template (ztags_standalone) to deploy an Azure Event Grid system topic and partner destination event subscription in a new or existing resource group. This template enables the Zscaler service to send and receive event notifications for add, delete, or change operations on a new resource in a designated source subscription. This template does not provision any Cloud Connector resources because the ZTags feature that depends on it assumes the resources already exist. The template creates the following resources:
 
 - Resource group
 - Event Grid system topic
@@ -14729,7 +14729,7 @@ module.ztags.azapi_resource.zs_event_subscription
 
 ## GCP Deployment Templates
 
-This section describes the resources created when deploying Cloud Connector using a Terraform script. To learn more, see [Deploying](https://help.zscaler.com/cloud-branch-connector/deploying-zscaler-cloud-connector-google-cloud-platform) [Zscaler Cloud Connector on the Google Cloud Platform](https://help.zscaler.com/cloud-branch-connector/deploying-zscaler-cloud-connector-google-cloud-platform).
+This section describes the resources created when deploying Cloud Connector using a Terraform script. To learn more, see [Deploying](https://help.zscaler.com/cloud-branch-connector/deploying-zscaler-cloud-connector-google-cloud-platform) [Cloud Connector on the Google Cloud Platform](https://help.zscaler.com/cloud-branch-connector/deploying-zscaler-cloud-connector-google-cloud-platform).
 
 Use the templates in the [Terraform](https://github.com/zscaler/terraform-gcp-cloud-connector-modules) repository to create the deployment resources required to deploy and operate Cloud Connector in a new or existing VPC.
 
@@ -15384,7 +15384,7 @@ Use the Custom Deployment Template with Autoscaling and Internal Load Balancer (
 - Cloud Function (Resource Sync)
 - Cloud Scheduler Job (Health Monitor)
 - Cloud Scheduler Job (Resource Sync)
-- Storage bucket containing Zscaler Cloud Function ZIP file
+- Storage bucket containing Cloud Function ZIP file
 - Service account attached to both Cloud Functions with IAM access to the following roles:
   - Secret Manager Secret Accessor (for GCP Secret Manager) or Service Account Token Creator (for HashiCorp Vault)
   - Compute Instance Admin (v1)
@@ -15554,13 +15554,13 @@ To download the VM image:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/downloading-zscaler-client-connector-vdi","lastmod":"2026-11-11T09:28Z","nid":"1475381"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/downloading-zscaler-client-connector-vdi","lastmod":"2026-11-25T20:06Z","nid":"1475381"} -->
 ## Downloading Zscaler Client Connector for VDI
 
 - Source: https://help.zscaler.com/zero-trust-cloud/downloading-zscaler-client-connector-vdi
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Client Connector for VDI Management > Downloading Zscaler Client Connector for VDI
-- Last modified: 2026-11-11T09:28Z
+- Last modified: 2026-11-25T20:06Z
 - Summary: How to download Zscaler Client Connector for VDI from the Zscaler Admin Console.
 
 In the Zscaler Admin Console, on the App Store for VDI page, you can download Zscaler Client Connector for Virtual Desktop Infrastructure (VDI) for Windows. You can download the latest version or one of the older versions still available for download. To learn more about Zscaler Client Connector for VDI, see [What Is Zscaler Client Connector for VDI?](https://help.zscaler.com/cloud-branch-connector/what-zscaler-vdi-agent)
@@ -15884,13 +15884,13 @@ In the **Edit Group** window, you can view the following:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/enabling-remote-assistance","lastmod":"2026-11-09T16:19Z","nid":"1420811"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/enabling-remote-assistance","lastmod":"2026-11-23T15:19Z","nid":"1420811"} -->
 ## Enabling Remote Assistance
 
 - Source: https://help.zscaler.com/zero-trust-cloud/enabling-remote-assistance
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Troubleshooting > Enabling Remote Assistance
-- Last modified: 2026-11-09T16:19Z
+- Last modified: 2026-11-23T15:19Z
 - Summary: Enabling Remote Assistance in the Zscaler Admin Console.
 
 At times, Zscaler Support might need access to your Zscaler Admin Console for a limited period to troubleshoot issues. Remote assistance allows Zscaler Support to securely and remotely log in to the portal. This can be done with either view-only or full [admin](https://help.zscaler.com/cloud-branch-connector/about-administrator) privileges.

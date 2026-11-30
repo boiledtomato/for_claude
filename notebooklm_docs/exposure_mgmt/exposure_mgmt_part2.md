@@ -1,8 +1,526 @@
 # Zscaler Help — Risk & Exposure Management (part 2)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-11-23 11:12 UTC
-Articles in this file: 200
+Generated: 2026-11-30 12:14 UTC
+Articles in this file: 214
+
+---
+
+<!-- ZS-ARTICLE {"url":"/easm/creating-managing-discovery-profiles","lastmod":"2024-11-29T06:06Z","nid":"1503561"} -->
+## Creating & Managing Discovery Profiles
+
+- Source: https://help.zscaler.com/easm/creating-managing-discovery-profiles
+- Product: External Attack Surface Management
+- Path: External Attack Surface Management Help > Asset Discovery > Creating & Managing Discovery Profiles
+- Last modified: 2024-11-29T06:06Z
+- Summary: Information on how to create and manage discovery profiles in Zscaler EASM Admin Portal.
+
+While setting up asset discovery, EASM allows you to configure seeds by creating a discovery profile. A discovery profile adds a layer of granular control to build the attack surface by including specific seeds. For each custom organization that you add, you can configure discovery profiles by adding seeds. To learn more, see [About Discovery Profiles](https://help.zscaler.com/easm/about-discovery-profiles).
+
+Only admins with full access permissions can create and manage discovery profiles. To learn more, see [Creating and Managing Roles](https://help.zscaler.com/easm/creating-and-managing-roles).
+
+The following sections explain how you can create and manage discovery profiles in the EASM Admin Portal. To learn how to configure and initiate asset discovery in EASM, see [Setting Up Asset Discovery](https://help.zscaler.com/easm/setting-up-asset-discovery).
+
+## Creating a Discovery Profile
+
+1. Go to **Administration** > **Organizations**. The **Organization** window appears.
+2. In the **Organization**window:
+  1. Locate and click the organization for which you want to create a discovery profile on the left pane.
+  2. Click the **Add Discovery Profile** button. See image. The **Profile Details** window appears.
+3. In the **Profile Details** window:
+  1. **Name**: Enter a name for the discovery profile.
+  2. **Description**: Enter a brief description for the profile.
+  3. The **Scan Frequency** is automatically set to **Weekly** and is non-editable.
+  4. Under **Manage Seeds** section:
+    - Select the type of the seed asset by clicking the respective tab. Currently, you can configure domains, IP addresses, and IP blocks as seed assets.
+    - When you are in the respective tab for adding seeds of a specific asset type, you can add seeds for that particular asset type. To add the list of seeds that must be included in the discovery profile, enter the seed name in the text box provided under the **Include** section. To add multiple seeds manually, press `Enter` or click **Add** after specifying each item. Alternatively, you can import a list of seeds from a CSV file by using the **Upload File** option. When you add the seeds manually, the seeds are displayed in a list under the **Include** section. To remove any seeds from the list, use the **Delete** icon that appears next to the seed name.
+4. Click **Save**. See image.
+
+The discovery profile is saved and displayed under a new **Discovery Profile** tab created for the organization. Additionally, an **Included Seeds**tab, appears for the organization where you can view the list of seeds configured for the entire organization. You can view the list of seeds along with their name, domain type, and the discovery profile to which they are mapped.
+
+See image.
+
+When you submit the discovery profile, EASM starts scanning the internet for asset connections using the seeds to map your organization’s attack surface and build an inventory of the internet-exposed assets. This process typically takes 24–48 hours and then you can view the asset inventory and the associated risks identified for the assets within the EASM Admin Portal.
+
+## Managing a Discovery Profile
+
+You can perform actions such as editing, disabling or enabling, and deleting discovery profiles within an organization. You can disable a discovery profile if you no longer want to monitor the inventoried assets or continue mapping the attack surface for a specific set of seeds. When a discovery profile is disabled, periodic scans for the inventoried assets are discontinued and the asset data and the associated risk information are no longer updated. Also, the asset discovery process using the seeds and their connections is suspended and no new asset links in the attack surface are identified.
+
+After disabling a discovery profile, you can still view the asset and findings data reported henceforth via the discovery profile in the EASM Admin Portal. However, you cannot perform any actions on the data (e.g., changing asset status) or modify the discovery profile configuration, including the seeds.
+
+If you no longer require the assets and findings data reported via a disabled discovery profile, you can take a further step to delete the discovery profile if needed. However, this action of deleting a discovery profile requires careful consideration about data backup and restoration before implementation. EASM allows you to download the list of assets and findings for an organization on the respective [Assets](https://help.zscaler.com/easm/about-asset-inventory) and [Findings](https://help.zscaler.com/easm/about-findings) page.
+
+Zscaler recommends exercising great caution when disabling or deleting a discovery profile for the following reasons:
+
+- If you disable a discovery profile, all scans defined within the profile are disabled. Only an admin user can re-enable the discovery profile.
+- If you delete a discovery profile, all associated assets and findings data are permanently removed. This action cannot be reversed and the deleted data cannot be restored.
+
+### Editing a Discovery Profile
+
+To edit a discovery profile:
+
+1. Go to **Administration** > **Organizations**. The **Organization** window appears.
+2. In the **Organization** window, under the **Discovery Profile** tab:
+  1. Locate the discovery profile that you want to modify and click the **Edit** icon displayed under the **Actions** column.
+  2. Under **Profile Details**, you can make changes to the **Name** and **Description** fields as needed.
+  3. Under **Manage Seeds**, you can select the respective tab for the seeds that you want to modify to add or remove seeds. To learn more about how to perform these actions, see Creating a Discovery Profile.
+3. Click **Save**.
+
+### Deleting a Discovery Profile
+
+Exercise caution when deleting a discovery profile because this permanently deletes all associated components, including the historical assets and findings discovered and inventoried via the discovery profile. This action cannot be reversed and the deleted data cannot be restored.
+
+You can delete only discovery profiles that have been disabled.
+
+To delete a discovery profile:
+
+1. Go to **Administration** > **Organizations**. The **Organization** window appears.
+2. In the **Organization** window under the **Discovery Profile** tab, locate the discovery profile that you want to delete and click the **Delete** icon displayed under the **Actions** column.
+
+[Image: The Add Discovery Profile button is annotated in EASM Admin Portal]
+
+[Image: The discovery profile configuration details in EASM Admin Portal]
+
+[Image: The discovery profile list view with discovery profile configuration details in EASM]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/easm/creating-managing-organizations","lastmod":"2024-11-29T06:06Z","nid":"1503551"} -->
+## Creating & Managing Organizations
+
+- Source: https://help.zscaler.com/easm/creating-managing-organizations
+- Product: External Attack Surface Management
+- Path: External Attack Surface Management Help > Asset Discovery > Creating & Managing Organizations
+- Last modified: 2024-11-29T06:06Z
+- Summary: Information on how to create and manage organizations in Zscaler EASM Admin Portal.
+
+EASM allows you to add custom organizations to help keep your attack surface discovery and inventory management separate for distinct entities, subsidiaries, or business verticals that are part of your company. For each custom organization, you can configure distinct discovery profiles by adding seeds, which are known legitimate assets belonging to that specific organization. A discovery profile adds a layer of granular control to build the attack surface by including specific seeds. To learn more, see [Understanding Asset Discovery](https://help.zscaler.com/easm/understanding-asset-discovery).
+
+EASM provides a default organization out of the box, which you can configure to set up your discovery profile. Additionally, if your organization uses Zscaler's Risk Management platform, Risk360, and if you have a Risk360 tenant, an organization is created for you in the EASM Admin Portal through the seamless integration between Risk360 and EASM. To learn more, see [What is Risk360?](https://help.zscaler.com/risk360/what-risk360)
+
+Only super admins can create and manage organization-specific configurations.
+
+The following sections explain how you can add and manage organizations in the EASM Admin Portal. To learn more about how to configure asset discovery in EASM, see [Setting Up Asset Discovery](https://help.zscaler.com/easm/setting-up-asset-discovery).
+
+## Adding an Organization
+
+To add a new organization:
+
+1. Go to **Administration** > **Organizations**. The **Organization** window appears.
+2. In the **Organization** window: A new organization is added with options to configure the discovery profile and other details for the organization shown on the right side. By default, the organization is enabled and this is required to initiate the asset discovery scan. To learn about discovery profiles, see [About Discovery Profiles](https://help.zscaler.com/easm/about-discovery-profiles). See image.
+  1. Click the **Add** icon on the left pane. If this is your first organization, you can alternatively use the **Add Organization** button. A text box to enter the name for the organization appears on the left pane.
+  2. Enter a name for the organization in the text box and click the **Tick** icon. See image.
+
+## Managing an Organization
+
+You can perform actions such as editing, disabling or enabling, and deleting the organizations added to the EASM Admin Portal. You can disable an organization if you no longer want to monitor the inventoried assets or continue mapping the organization's attack surface. When an organization is disabled:
+
+- all discovery profiles configured for the organization are disabled.
+- periodic scans for the inventoried assets performed via the discovery profiles are also discontinued and the asset data and the associated risk information are no longer updated.
+- the asset discovery process using the seeds within the discovery profiles and their connections is suspended, and no new asset links in the organization’s attack surface are identified.
+
+After disabling an organization, you can still view the assets and findings data reported henceforth for the organization in the EASM Admin Portal. However, you cannot perform any actions on the data (e.g., changing asset status) or modify any organization details. If you want to disable scans performed through specific discovery profiles, you can disable that discovery profile instead. To learn more, see [Creating & Managing Discovery Profiles](https://help.zscaler.com/easm/creating-managing-discovery-profiles).
+
+If you no longer require the historical assets and findings data reported for a disabled organization, you can take a further step to delete the organization if needed. However, this action of deleting an organization requires careful consideration about data backup and restoration before implementation. EASM allows you to download the list of assets and findings for an organization on the respective [Assets](https://help.zscaler.com/easm/about-asset-inventory) and [Findings](https://help.zscaler.com/easm/about-findings) pages.
+
+Zscaler recommends exercising great caution when disabling or deleting an organization for the following reasons:
+
+- If you disable an organization, all associated discovery profile scans are disabled and the admins are locked out of the organization.
+- If you delete an organization, all associated components, including the historical assets and findings that were discovered and inventoried for that organization, are permanently removed. This action cannot be reversed and the deleted data cannot be restored.
+
+### Editing an Organization
+
+To modify the name or the status of an organization:
+
+1. Go to **Administration** > **Organizations**. The **Organization** window appears.
+2. In the Organization window, locate and click the organization for which you want to make changes.
+3. You can make the following changes to the organization:
+  - To modify the name of the organization, click the **Edit** icon, modify the name in the text box, and click the **Tick** icon to save the changes.
+  - To disable or re-enable the organization, use the **Enabled** slider provided and confirm your action in the confirmation pop-up window.
+
+### Deleting an Organization
+
+Exercise caution when deleting an organization because this would permanently delete all associated components, including historical assets and findings discovered and inventoried for the organization. This action cannot be reversed and the data deleted cannot be restored.
+
+You can only delete organizations that have been disabled. To delete an organization:
+
+1. Go to **Administration** > **Organizations**. The **Organization** window appears.
+2. In the Organization window, locate and click the organization for which you want to make changes.
+3. Click the **More** icon on the top-right corner of the page and click **Delete**. A confirmation window appears.
+4. In the confirmation window, click **Delete**.
+
+[Image: Add EASM organization for attack surface discovery and management]
+
+[Image: EASM organization added for attack surface discovery and management]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/easm/downloading-assets","lastmod":"2024-12-02T06:06Z","nid":"1503581"} -->
+## Downloading Assets
+
+- Source: https://help.zscaler.com/easm/downloading-assets
+- Product: External Attack Surface Management
+- Path: External Attack Surface Management Help > Asset Inventory > Downloading Assets
+- Last modified: 2024-12-02T06:06Z
+- Summary: How to download the list of assets from the Assets page in Zscaler EASM Admin Portal.
+
+You can download the list of all assets that are part of your organization's external attack surface from the [Assets page](https://help.zscaler.com/easm/about-asset-inventory) as a CSV file. The data captured in the file directly replicates the table as it is displayed on the Assets page, reflecting any customization made through sorting, filtering, and selecting columns. This ensures that the downloaded file precisely mirrors the current view of the assets as seen on the page.
+
+To download a list of assets in the CSV format:
+
+1. Go to the **Assets** page.
+2. To customize the asset list:
+  - Apply filters to display the assets that must be downloaded.
+  - Select the required columns from the **Column Chooser** to include the respective data of the assets in the downloaded file.
+  - Sort the list of asset records by a specific column using the **Sorting** icon in the column header.
+3. Click the **Download** icon on the top-right corner of the page. The assets are downloaded as a CSV file.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/easm/downloading-findings","lastmod":"2024-12-02T06:06Z","nid":"1503606"} -->
+## Downloading Findings
+
+- Source: https://help.zscaler.com/easm/downloading-findings
+- Product: External Attack Surface Management
+- Path: External Attack Surface Management Help > Insights > Findings > Downloading Findings
+- Last modified: 2024-12-02T06:06Z
+- Summary: Information on how to download the list of findings from the Findings page in Zscaler EASM Admin Portal.
+
+You can download the list of all findings that are tracked in the discovered assets as part of your organization's external attack surface from the [Findings page](https://help.zscaler.com/easm/about-findings) as a CSV file. The data captured in the file directly replicates the table as it is displayed on the Findings page, reflecting any customization made through sorting, filtering, and selecting columns. This ensures that the downloaded file precisely mirrors the current view of the findings as seen on the page.
+
+To download a list of findings in the CSV format:
+
+1. Go to **Insights**> **Findings**.
+2. Customize the list as required using the following options:
+  - Apply filters to display the findings that must be downloaded.
+  - Select the required columns from the **Column Chooser** to include the respective data of the findings in the downloaded file.
+  - Sort the list of finding records by a specific column using the **Sorting** icon in the column header.
+3. Click the **Download**icon on the top-right corner of the page. The findings are downloaded as a CSV file.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/easm/downloading-lookalike-domains","lastmod":"2024-12-19T06:06Z","nid":"1508156"} -->
+## Downloading Lookalike Domains
+
+- Source: https://help.zscaler.com/easm/downloading-lookalike-domains
+- Product: External Attack Surface Management
+- Path: External Attack Surface Management Help > Insights > Lookalike Domains > Downloading Lookalike Domains
+- Last modified: 2024-12-19T06:06Z
+- Summary: Information on how to download lookalike domains detected for an organization as a CSV file in the EASM Admin Portal.
+
+You can download the list of all lookalike domains that are tracked for your seed domains as a CSV file from the [Lookalike Domains](https://help.zscaler.com/easm/about-lookalike-domains) page. The data captured in the file directly replicates the table as it is displayed on the Lookalike Domains page, reflecting any customization made through sorting, filtering, and selecting columns. This ensures that the downloaded file precisely mirrors the current view of the lookalike domains as seen on the page.
+
+To download a list of lookalike domains in the CSV format:
+
+1. Go to **Insights** > **Lookalike Domains**.
+2. Customize the list as required using the following options:
+  - Apply filters to display the lookalike domains that must be downloaded.
+  - Select the required columns from the **Column Chooser** to include the respective data of the lookalike domains in the downloaded file.
+  - Sort the list of lookalike domain records by a specific column using the **Sorting** icon in the column header.
+3. Click the **Download** icon on the top-right corner of the page. The lookalike domains are downloaded as a CSV file.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/easm/filtering-customizing-assets-page","lastmod":"2024-11-29T06:06Z","nid":"1503586"} -->
+## Filtering & Customizing the Assets Page
+
+- Source: https://help.zscaler.com/easm/filtering-customizing-assets-page
+- Product: External Attack Surface Management
+- Path: External Attack Surface Management Help > Asset Inventory > Filtering & Customizing the Assets Page
+- Last modified: 2024-11-29T06:06Z
+- Summary: Information on how to download the list of inventoried assets from the Assets page in Zscaler EASM Admin Portal.
+
+The [Assets page](https://help.zscaler.com/easm/about-asset-inventory) includes a set of filtering options that allows you to view a subset of data that matches specified criteria. You can set the criteria based on specific parameters of assets such as risk level, last seen, and type. These parameters can be applied individually or together to the Assets table to filter the data. After building a search query using the filters, you can optionally save the query as a custom filter to reuse it in the future for routine tasks. In addition, you can customize the table columns by choosing to show or hide specific columns from the table and by reordering and sorting the columns.
+
+The following sections describe how to apply filters on assets and how to customize the Assets table columns.
+
+The data on the Assets page corresponds to your organization selected on the top-right corner. Before you begin, ensure that the desired organization is selected.
+
+## Applying Filters
+
+On the Assets page, you can select the required filters and select appropriate values to apply the filters. The mode of selection varies across the filters with some filters using a single select drop-down, while other filters support multiple select drop-downs from a predefined set of options. Some filters also support the use of logical operators to build more specific queries by manually entering the required values for match criteria.
+
+The following filters are available:
+
+- **Status**: Filters the assets based on their status. This filter allows you to select multiple values simultaneously by using the respective checkboxes. The following statuses are available for assets: Approved, Candidate, and Archived.
+- **Risk Level**: Filters the assets based on their criticality into Minimal, Low, Medium, High, and Critical risk levels, depending on the values chosen. This filter allows you to select multiple values simultaneously by using the respective checkboxes. The risk level assigned to an asset is based on the dynamic risk score generated for the asset. Mapping between Risk Level and Risk Score
+- **Last Seen**: Filters the assets based on when they were last detected in the EASM asset scan. This filter allows you to obtain the list of exposed assets that were observed in the most recent scans (within the last 7 days or 30 days) to a much greater range of timeline of 1 year. This filter supports single value selection using a drop-down menu and comes with the following options: Within 7 Days, Within 30 Days, Within 90 Days, and Within 1 Year.
+- **Type**: Filters the assets based on the type into which the asset is classified by EASM. The assets are classified into one or more of the following types: This filter allows you to select multiple values simultaneously by using the respective checkboxes.
+  - Domains
+  - Hosts
+  - Web Pages
+  - Certificates
+  - ASNs
+  - IP Addresses
+  - IP Blocks
+
+See image.
+
+## Customizing Table Columns
+
+You can customize the columns that appear within the Assets table by using the following options on the Assets page:
+
+- Select the columns that must be shown within the table by clicking the **Settings** icon in the top-right corner. In the **Column Chooser** window that appears, you can select or deselect columns by clicking on them to add or remove them from the table respectively. The table refreshes and displays the new column set. The **Name** column is always shown and cannot be modified.
+- Sort the list by a specific column in an alphabetical or numerical order by using the **Sort** icon shown in the column header. The sorting option is available only for specific columns, indicated by the **Sort** icon displayed next to the column name. To appropriately sort the columns, ensure that only one column is sorted at a time and deselect the Sort icon for other columns which use the functionality simultaneously.
+
+| Risk Level | Risk Score Range |
+| --- | --- |
+| Minimal | 0 |
+| Low | 1–39 |
+| Medium | 40–69 |
+| High | 70–89 |
+| Critical | 90–100 |
+
+[Image: Asset filters in EASM to view a subset of the asset data]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/easm/filtering-customizing-findings-page","lastmod":"2024-11-29T06:06Z","nid":"1503611"} -->
+## Filtering & Customizing the Findings Page
+
+- Source: https://help.zscaler.com/easm/filtering-customizing-findings-page
+- Product: External Attack Surface Management
+- Path: External Attack Surface Management Help > Insights > Findings > Filtering & Customizing the Findings Page
+- Last modified: 2024-11-29T06:06Z
+- Summary: Information on how to filter findings data and customize the Findings page in Zscaler EASM Admin Portal.
+
+The [Findings page](https://help.zscaler.com/easm/about-findings) includes a set of filtering options that allows you to view a subset of data that match a specified criteria. You can set the criteria based on specific parameters of findings such as risk level, last seen, category, and type. These parameters can be applied individually or together to the Findings table to filter the data. After building a search query using the filters, you can optionally save the query as a custom filter to reuse it in the future for routine tasks. In addition, you can customize the table columns by choosing to show or hide specific columns in the table and by reordering and sorting the columns.
+
+The following sections describe how to apply filters on findings and how to customize the Findings table columns.
+
+The data on the Findings page corresponds to your organization selected on the top-right corner. Before you begin, ensure that the desired organization is selected.
+
+## Applying Filters
+
+On the Findings page (Insights > Findings), you can select the required filters and select appropriate values to apply the filters. The mode of selection varies across the filters with some filters using single select drop-down, while other filters support multiple select drop-down from a predefined set of options. Some filters also support the use of logical operators to build more specific queries by manually entering the required values for match criteria.
+
+The following filters are available:
+
+- **Status**: Filters the findings based on their status. This filter allows you to select multiple values simultaneously by using the respective checkboxes. The following statuses are available for findings: Not Verified, Verified, and Risk Accepted, Resolved, and Disputed.
+- **Risk Level**: Filters the findings based on their criticality into Low, Medium, High, and Critical risk levels, depending on the values chosen. This filter allows you to select multiple values simultaneously by using the respective checkboxes. The risk level assigned to a finding is based on the dynamic risk score generated for the finding. Mapping between Risk Level and Risk Score
+- **Last Seen**: Filters the findings based on when they were last detected in the EASM asset scan. This filter allows you to obtain the list of findings that were observed in the most recent scans (within the last 7 days or 30 days) to a much greater range of timeline of 1 year. This filter supports single value selection using a drop-down menu and comes with the following options: Within 7 Days, Within 30 Days, Within 90 Days, and Within 1 Year.
+- **Category**: Filters the findings based on the category assigned to them by EASM, allowing you to view the findings based on context. For example, you can get a list of all findings classified as vulnerabilities or misconfigurations using this filter. The categories available are: This filter supports single value selection using a drop-down menu.
+  - **Exposure**: Shows the percentage of business-critical services, such as SSH, FTP, Telnet, and VPN services, MySQL data stores, revealing hostnames, etc.
+  - **Misconfiguration**: Shows the percentage of outdated SSL/TLS versions, SSL/TLS certificate expirations, domain registration expiration, usage of self-signed certificates, absence of common security headers in HTTP requests including but not limited to HTTP Strict Transport Security (HSTS), X-XSS-Protection, Set-Cookie, Cross-Origin-Opener-Policy (COOP), Permissions-Policy, etc.
+  - **Vulnerability**: Shows the percentage of vulnerabilities that are part of the CVE database.
+- **Type**: Filters the findings based on the type into which the finding is classified by EASM. While Categories are broader classifications of findings, Types are sub-classifications of findings within specific Categories which enables a more specific categorization of findings. For example, if you want to view misconfigurations of a specific kind, such as expired SSL/TLS certificate, you can simply choose the type filter as Expired SSL/TLS Certificate. Zscaler uses a number of types to classify the findings, and this list is constantly updated based on new vulnerability and exploit discoveries and threat intelligence information. You can view the current list of filtering options available within Type by clicking this filter on the Findings page of the EASM Admin Portal.
+
+See image.
+
+## Customizing Table Columns
+
+You can customize the columns that appear within the Findings table by using the following options:
+
+- Choose the columns that must be shown within the table by clicking the **Settings** icon in the top-right corner. In the **Column Chooser** window that appears, you can click on the columns to add or remove them from the table. The table refreshes and displays the new column set. The **Name** column is always shown and cannot be modified.
+- Sort the list by a specific column in an alphabetical or numerical order by using the **Sort** icon shown in the column header. The sorting option is available only for specific columns, indicated by the **Sort** icon displayed next to the column name. To appropriately sort the columns, ensure that only one column is sorted at a time and deselect the **Sort** icon for other columns which use the functionality simultaneously.
+
+| Risk Level | Risk Score |
+| --- | --- |
+| Low | 1–39 |
+| Medium | 40–69 |
+| High | 70–89 |
+| Critical | 90–100 |
+
+[Image: Finding filters to view a subset of findings data in the EASM Admin Portal]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/easm/filtering-customizing-lookalike-domains-page","lastmod":"2024-11-29T06:06Z","nid":"1508161"} -->
+## Filtering & Customizing the Lookalike Domains Page
+
+- Source: https://help.zscaler.com/easm/filtering-customizing-lookalike-domains-page
+- Product: External Attack Surface Management
+- Path: External Attack Surface Management Help > Insights > Lookalike Domains > Filtering & Customizing the Lookalike Domains Page
+- Last modified: 2024-11-29T06:06Z
+- Summary: Information on how to filter lookalike domain data and customize the Lookalike Domains page in Zscaler EASM Admin Portal.
+
+The [Lookalike Domains](https://help.zscaler.com/easm/about-lookalike-domains) page includes a set of filtering options that allows you to view a subset of data that matches specified criteria. You can set the criteria based on specific parameters of lookalike domains such as status, exposure score, risk category, and deception method. These parameters can be applied individually or together to the Lookalike Domains table to filter the data. You can customize the table columns by choosing to show or hide specific columns in the table and by reordering and sorting the columns.
+
+The following sections describe how to apply filters on lookalike domains and how to customize the Lookalike Domains table columns.
+
+The data on the Lookalike Domains page corresponds to your organization selected on the top-right corner.
+
+## Applying Filters
+
+On the Lookalike Domains page (Insights > Lookalike Domains), you can select one or more filters along with appropriate values and apply the filters.
+
+The following filters are available:
+
+- **Status**: Filters the lookalike domains based on their [status](https://help.zscaler.com/easm/modifying-lookalike-domain-status). This filter allows you to select multiple values simultaneously by using the respective checkboxes. The following statuses are available for lookalike domains: Not Verified, Verified, and Risk Accepted, Resolved, and Disputed.
+- **Exposure Score**: Filters the lookalike domains based on their exposure score and categorization into Low, Medium, High, and Critical, depending on the values chosen. This filter allows you to select multiple values simultaneously by using the respective checkboxes.
+- **Risk Category**: Filters the lookalike domains based on the risk category assigned. This filter allows you to select multiple values simultaneously by using the respective checkboxes. Available Risk Categories
+- **Deception Method**: Filters the lookalike domains based on the deception tactic used in the domain name. Examples of deception techniques include the use of homograph (i.e., by exploiting similar-looking characters or homoglyphs), substituting letters with numbers, hyphenation, intentional typos, adding, removing, or transposing letters, etc. This filter allows you to select multiple values simultaneously by using the respective checkboxes.
+
+See image.
+
+## Customizing Table Columns
+
+You can customize the columns that appear within the Lookalike Domains table by using the following options:
+
+- Choose the columns that must be shown within the table by clicking the **Settings** icon on the top-right corner. In the **Column Chooser** window that appears, you can select or deselect the columns by clicking on them to add or remove them from the table respectively. The table refreshes and displays the new column set. The **Lookalike Domain** column is always shown and cannot be modified.
+- Sort the list by a specific column in an alphabetical or numerical order by using the **Sort** icon shown in the column header. The sorting option is available only for specific columns, indicated by the **Sort** icon displayed next to the column name. To appropriately sort the columns, ensure that only one column is sorted at a time and deselect the **Sort** icon for other columns which use the functionality simultaneously.
+
+- **Verified Phishing**: Indicates that the domain is verified to be a phishing site by Zscaler's web risk analyzer service.
+- **Registered Lookalike**: Indicates that the domain is registered through an internet company that provides domain registration services (i.e., registrar).
+- **Preventative Lookalike**: Indicates that the domain is not registered with a registrar.
+
+[Image: Applying filters on the lookalike domains list to view a subset of data in EASM Admin Portal]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/easm/generating-reports","lastmod":"2026-02-17T06:06Z","nid":"1534364"} -->
+## Generating Reports
+
+- Source: https://help.zscaler.com/easm/generating-reports
+- Product: External Attack Surface Management
+- Path: External Attack Surface Management Help > Dashboards & Analytics > Generating Reports
+- Last modified: 2026-02-17T06:06Z
+- Summary: Information on how to generate reports for EASM organizations, presenting key aggregated data and insights into the organization's external security posture.
+
+EASM allows you to generate reports aggregating key analytic data and insights into an organization's exposure to cyber risk. You can generate reports for individual EASM organizations in the PPTX format, translating real-time technical security data from automated discovery findings into actionable strategic insights for diverse stakeholders. These reports consolidate critical asset findings along with their mitigation strategies, which helps organizations assess the resulting business and financial impact and focus on high-impact risk remediation. The report data varies across EASM organizations depending on the available discoveries, and some key metrics included are known vulnerabilities, exposed servers and public cloud instances, outdated SSL/TLS, domain expiration, and registered lookalike domains, emphasizing phishing domains for virtual takedown.
+
+These presentations can be used in executive- and board-level communication to report on the organization's external posture across dimensions, such as vulnerabilities, exposures, and compliance, aiding in key business decision-making and strategic management and governance. They can also be used in mergers and acquisitions to summarize the inherited risks of a target company, providing visibility into vulnerabilities and misconfigurations without requiring invasive internal scans. These reports also serve auditing purposes to demonstrate continuous monitoring and adherence to regulatory frameworks.
+
+Admins require full permission to an EASM organization to generate reports.
+
+To generate a report:
+
+1. Go to **Administration** > **Organization**.
+2. Select the required organization from the left pane. The organization page appears.
+3. On the organization page, click **Generate Report** displayed in the top-right corner. See image. The report is generated and downloaded to your system as a PPTX file.
+
+[Image: Generating reports for EASM organizations]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/easm/modifying-asset-status","lastmod":"2025-10-23T03:52Z","nid":"1503576"} -->
+## Modifying Asset Status
+
+- Source: https://help.zscaler.com/easm/modifying-asset-status
+- Product: External Attack Surface Management
+- Path: External Attack Surface Management Help > Asset Inventory > Modifying Asset Status
+- Last modified: 2025-10-23T03:52Z
+- Summary: Information on how to change the asset status in Zscaler EASM Admin Portal.
+
+When your organization's assets are discovered, EASM maps them to your external attack surface by assigning the Approved status to the assets. The asset status allows you to manage your external attack surface by reviewing whether the assets should be included as part of the particular organization's external attack surface. Additionally, EASM offers a distinct advantage by uniquely monitoring and processing assets across various statuses. This enables your organization to maintain clear visibility into the most critical assets that are directly under your responsibility. The following three statuses are supported for assets, and assets can be transitioned from one status to any other status depending on the requirements:
+
+- Approved
+- Candidate
+- Archived
+
+You can view and manage all assets across all statuses from the Assets page. By default, the assets page is filtered to show only the approved assets. You can use the Status filter to include Candidate and Archived assets. To learn more, see [Filtering & Customizing the Assets Page](https://help.zscaler.com/easm/filtering-customizing-assets-page). You can modify the status of individual assets from the Asset Details drawer or the Asset Details page.
+
+To modify the status of an asset:
+
+The data on the Assets page corresponds to your organization selected on the top-right corner. Before you begin, ensure that the desired organization is selected.
+
+1. Go to the **Assets** page.
+2. Click the asset record for which you want to modify the status. The Asset Details drawer opens on the right side.
+3. In the Asset Details drawer, under the **Asset Details** tab, you can modify the asset's status by using the **Status** drop-down menu. Alternatively, you can click the **View More Details** button to go to the asset details page and modify the status from there. See image. A **Status Update Confirmation** window appears.
+4. In the **Status Update Confirmation** window, enter the reason for modifying the asset's status which can be useful for auditing trails and general tracking purposes.
+5. Click **Accept**.
+
+**Approved**: Indicates that the asset comes under the responsibility or management of your organization. Assets in this state are periodically scanned to update their inventory details and their connections are also scanned. After assets are attributed to your organization through the discovery process, they are validated by EASM and the verified assets are marked with this status. Approved assets that are identified as forming your external attack surface are closely monitored and are given higher visibility in the EASM Admin Portal to help you easily identify, prioritize, and manage them. This is reflected in the [Assets Overview dashboard](https://help.zscaler.com/easm/accessing-interacting-assets-overview-dashboard), which provides insights into critical assets on the attack surface by highlighting key metrics on approved assets and the [Assets page](https://help.zscaler.com/easm/about-asset-inventory) that lists the approved assets by default.
+
+All seed assets are marked as approved by default.
+
+**Candidate**: Indicates that the asset needs further review and investigation into whether it comes under your organization's responsibility. This is the default status for all attributed assets before they are validated and marked as approved. Attributed assets are automatically validated by EASM after discovery. However, specific assets that are not validated by EASM need to be manually verified by admins. Additionally, you can review approved assets and manually change the status to Candidate if you want to investigate the asset's link to your organization or if the asset is not established to have a strong connection with your organization. Candidate assets are not included in periodic scans and are no longer part of the discovery chain that's established by its initial connection to the seed. Scanning of assets in this state is temporarily suspended, and the asset's successive connections are also not scanned.
+
+**Archived**: Assets that are reviewed confirmed to have no relationship with your organization or that no longer require monitoring can be marked as Archived. Assets in this state and their successive connections are removed from the scanning process. Archived assets are also not included in scanning and are not part of the discovery chain established by their original connection to the seed. Archived assets and their successive connections are permanently removed from the scanning process.
+
+[Image: Asset status change from Asset Details drawer and Asset Details page in EASM]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/easm/modifying-finding-status","lastmod":"2024-11-29T06:06Z","nid":"1503601"} -->
+## Modifying Finding Status
+
+- Source: https://help.zscaler.com/easm/modifying-finding-status
+- Product: External Attack Surface Management
+- Path: External Attack Surface Management Help > Insights > Findings > Modifying Finding Status
+- Last modified: 2024-11-29T06:06Z
+- Summary: Information on how to change the finding status in Zscaler EASM Admin Portal.
+
+[Findings](https://help.zscaler.com/easm/about-findings) offer deeper insights into your external attack surface, enabling you to identify, prioritize, and remediate business-critical risks and vulnerabilities. EASM supports various statuses for findings to help you effectively manage findings from discovery to closure, with different types of processing and management options based on the findings' statuses. For example, only findings in specific statuses relevant to the management of risks are highlighted on the [Insights Overview dashboard](https://help.zscaler.com/accessing-interacting-insights-overview-dashboard).
+
+When the risk parameters are initially detected in assets, they are populated in the EASM Admin Portal, automatically tagged with the label "Not Verified". You can validate the findings reported by EASM individually and mark them as "Verified" if they need to be managed as risks. The available finding statuses are:
+
+- **Not Verified**: All the risk findings identified by EASM in your organization's attack surface are tagged with the label "Not Verified".
+- **Verified**: Risk findings are investigated manually and it's verified that the risk is present (e.g., verifying an open port flagged on a host).
+- **Risk Accepted**: Represents risk findings that are deemed acceptable. For example, a jump server with port 22 open and exposed to the internet might be for intended use.
+- **Resolved**: Risk findings for which remediation steps are taken or are planned can be marked as resolved. With the previous example, if the server is decided to be moved behind Zscaler Private Access (ZPA) for example, then it could be marked as resolved. However, if the finding is discovered again in a subsequent scan, then it is marked as "Not Verified".
+- **Disputed**: If the manual verification of the finding turns out differently from the risk finding, the finding can be moved to the Disputed status, indicating that it might be a false positive.
+
+The Insights Overview dashboard focuses on findings that are in Not Verified and Verified statuses, highlighting risks that need immediate attention to prevent threats and penetration by bad actors into your network. Findings that are in Risk Accepted, Resolved, or Disputed statuses are excluded from the dashboard, as these risks are considered as not requiring any further actions from your security team. However, risks in these statuses can be moved to Not Verified or Verified if they require further examination.
+
+To modify the status of a finding:
+
+The data on the Findings page is specific to the organization selected on the top-right corner. Before you begin, ensure that the desired organization is selected.
+
+1. Go to the **Findings** page.
+2. Click the finding record for which you want to modify the status. The **Finding Details** drawer opens on the right side.
+3. In the **Finding Details** drawer, under the **Finding Details** tab, you can modify the finding's status by using the **Status** drop-down menu. Alternatively, you can click the **View More Details** button to go to the finding details page and modify the status from there. See image. A **Status Update Confirmation** window appears.
+4. In the **Status Update Confirmation** window, enter the reason for modifying the finding's status which can be useful for auditing trails and general tracking purposes.
+5. Click **Accept**.
+
+[Image: Changing finding status from Finding Details drawer and Finding Details page in EASM Admin Portal]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/easm/modifying-lookalike-domain-status","lastmod":"2024-11-29T06:06Z","nid":"1508151"} -->
+## Modifying Lookalike Domain Status
+
+- Source: https://help.zscaler.com/easm/modifying-lookalike-domain-status
+- Product: External Attack Surface Management
+- Path: External Attack Surface Management Help > Insights > Lookalike Domains > Modifying Lookalike Domain Status
+- Last modified: 2024-11-29T06:06Z
+- Summary: Information on how to change the status of lookalike domains in the EASM Admin Portal.
+
+EASM supports various statuses for [lookalike domains](https://help.zscaler.com/easm/about-lookalike-domains) to help you effectively track and manage these domains and gain visibility into the threats posed by phishing domains detected for your legitimate domains. The following statuses are supported for lookalike domains:
+
+- **Not Verified**: All lookalike domains initially detected by EASM for your legitimate seed domains are automatically tagged with the label "Not Verified".
+- **Verified**: Lookalike domains are manually investigated and verified for risks. An example could be a high-risk domain that is verified to be a phishing site.
+- **Risk Accepted**: Represents that the risk is deemed acceptable. An example could be a domain that is not registered yet and can be put on the watchlist.
+- **Resolved**: Lookalike domains for which remediation steps are taken or are planned can be marked as resolved. For example, if a fake domain is taken offline or suspended by the registrar after reporting and the threat is eliminated, it can be marked as resolved. However, if the lookalike domain is discovered again in a subsequent scan, then it is marked as "Not Verified".
+- **Disputed**: If the manual verification of a lookalike domain turns out differently from the original detection, the lookalike domain can be moved to the Disputed status, indicating that it might be a false positive.
+
+To modify the status of a lookalike domain:
+
+The data on the Lookalike Domains page is specific to the organization selected on the top-right corner. Before you begin, ensure that the desired organization is selected.
+
+1. Go to the Lookalike Domains page.
+2. Click the lookalike domain record for which you want to modify the status. The **Lookalike Domain Details** drawer opens on the right side.
+3. In the **Lookalike Domain Details** drawer, you can modify the domain's status by using the **Status** drop-down menu. See image. A **Status Update Confirmation** window appears.
+4. In the **Status Update Confirmation** window, enter the reason for modifying the lookalike domain's status which can be useful for auditing trails and general tracking purposes.
+5. Click **Accept**.
+
+[Image: Changing lookalike domain status in the EASM Admin Portal]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/easm/release-upgrade-summary-2025","lastmod":"2026-01-04T00:33Z","nid":"1516016"} -->
+## Release Upgrade Summary (2025)
+
+- Source: https://help.zscaler.com/easm/release-upgrade-summary-2025
+- Product: External Attack Surface Management
+- Path: External Attack Surface Management Help > Release Notes > Release Upgrade Summary (2025)
+- Last modified: 2026-01-04T00:33Z
+- Summary: EASM Release Upgrade Summary for service updates deployed in 2025.
+
+This article provides a summary of all new features and enhancements for EASM.
+<!-- /ZS-ARTICLE -->
 
 ---
 
@@ -3199,13 +3717,13 @@ This article provides a summary of all new features and enhancements for Risk360
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/risk360/release-upgrade-summary-2026","lastmod":"2026-11-20T01:45Z","nid":"1534327"} -->
+<!-- ZS-ARTICLE {"url":"/risk360/release-upgrade-summary-2026","lastmod":"2026-11-23T18:00Z","nid":"1534327"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/risk360/release-upgrade-summary-2026
 - Product: Risk360
 - Path: Risk360 Help > Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-11-20T01:45Z
+- Last modified: 2026-11-23T18:00Z
 - Summary: Risk360 Advanced Release Upgrade Summary for service updates deployed in 2026.
 
 This article provides a summary of all new features and enhancements for Risk360 Advanced.
@@ -6349,13 +6867,13 @@ To learn more, refer to the [Microsoft documentation](https://learn.microsoft.co
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-azure-devops-outegration","lastmod":"2026-11-19T16:18Z","nid":"1532592"} -->
+<!-- ZS-ARTICLE {"url":"/uvm/configuring-azure-devops-outegration","lastmod":"2026-11-25T10:40Z","nid":"1532592"} -->
 ## Configuring Azure DevOps Outegration
 
 - Source: https://help.zscaler.com/uvm/configuring-azure-devops-outegration
 - Product: Unified Vulnerability Management (UVM)
 - Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Outegration Configuration Guides > Configuring Azure DevOps Outegration
-- Last modified: 2026-11-19T16:18Z
+- Last modified: 2026-11-25T10:40Z
 - Summary: How to configure the Azure DevOps outegration to dispatch tickets.
 
 The Azure DevOps outegration is used to dispatch tickets from Agentic Security Operations Platform (Agentic SecOps Platform) [applications](https://help.zscaler.com/unified/what-agentic-security-operations-platform) to your Azure DevOps project, enabling you to track and assign tickets to a specific team for analysis and remediation.
@@ -6368,40 +6886,62 @@ Each Azure DevOps ticket type (e.g., Bug, Task, Feature) requires a separate out
 
 To configure the Azure DevOps outegration, you need to register and configure an application with the correct permissions and authentication. You also need the source authentication configuration, including the client ID, tenant ID, client secret, organization name, and project name. Retrieve the required authentication parameters and enter them in the corresponding fields during the Connect step of the outegration setup wizard.
 
-- Authentication Workflow
+- Register and Configure an Application
+- Generate a Client Secret
+- Generate Refresh and Access Tokens (Optional)
+- Retrieve Azure DevOps Authentication Details
+
+Register and configure an application with the correct permissions and authentication.
+
+To create a new application:
 
 1. Log in to the [Azure portal](https://portal.azure.com/#home).
 2. Go to **App registrations**. See image.
-3. Create a new application. [Image: The page to register a new application] The **Overview**page appears when the application is created. If you have already registered an application, then proceed to create the client secret.
-  1. On the **Register an application** page, enter a name for the application.
-  2. Select **Accounts in any organizational directory (Any Microsoft Entra ID tenant - Multitenant)**.
-  3. Click **Register**. See image.
-4. Copy and save the **Application (client) ID** and **Directory (tenant) ID**. See image.
-5. In the left-side navigation, go to **Manage**> **Authentication**.
-6. Click **Add a Platform**and select **Web**.
-7. Under **Configure Web**, enter `https://app.avalor.io/oauth` as the application's redirect URI. See image.
-8. Click **Configure**.
-9. In the left-side navigation, go to **Manage**> **API Permissions**.
-10. Click **Add a permission**and add the following permissions:
+3. On the **Register an application** page, enter a name for the application.
+4. Select **Accounts in any organizational directory (Any Microsoft Entra ID tenant - Multitenant)**.
+5. Click **Register**. See image. The **Overview**page appears when the application is created.
+
+[Image: App Registration option in Azure portal]
+
+[Image: The page to register a new application]
+
+To configure application authentication:
+
+1. In the left-side navigation, go to **Manage**> **Authentication**.
+2. Click **Add a Platform**and select **Web**.
+3. Under **Configure Web**, enter `https://app.avalor.io/oauth` as the application's redirect URI. See image.
+4. Click **Configure**.
+
+[Image: Redirect URI on Configure Web page]
+
+To grant application API permissions:
+
+1. In the left-side navigation, go to **Manage**> **API Permissions**.
+2. Click **Add a permission**and add the following permissions:
   - Azure DevOps: user_impersonation
   - Azure DevOps: vso.project_manage
   - Azure DevOps: vso.work_write
   - Microsoft Graph: offline_access
   - Microsoft Graph: User.Read
-11. In the left-side navigation, go to **Manage**> **Certificates & Secrets**.
-12. Create a new client secret, select an expiration time, and save the value. See image.
-13. On the Azure DevOps dashboard, copy your organization's name displayed at the top of the left-side navigation.
-14. On the **Projects** tab, copy the project name. See image.
 
-[Image: App Registration option in Azure portal]
+To generate a client secret:
 
-[Image: Application ID and Directory ID details]
-
-[Image: Redirect URI on Configure Web page]
+1. In the left-side navigation, go to **Manage**> **Certificates & Secrets**.
+2. Create a new client secret, select an expiration time, and save the value. See image.
 
 [Image: Details to add a client secret]
 
-[Image: Organization and project names in the Azure DevOps portal]
+The Agentic SecOps Platform generates the refresh and access token when you save the outegration.
+
+Use the client secret to retrieve an authorization code that you can exchange for a refresh token. The refresh token ensures the Azure DevOps outegration authentication renews when the client secret expires.
+
+For step-by-step instructions, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/graph/auth-v2-user?tabs=http).
+
+To configure and authenticate the outegration, locate the client ID, tenant ID, organization name, and project name:
+
+1. Go to the application **Overview** page, and locate the **Application (client) ID** and **Directory (tenant) ID**fields.
+2. On the Azure DevOps dashboard, locate your organization's name displayed at the top of the left-side navigation.
+3. Go to the **Projects** page, and locate the project name.
 
 ## Configuring the Azure DevOps Outegration
 
@@ -6412,7 +6952,7 @@ To configure the Azure DevOps outegration, complete the following steps:
 - Step 3: Map the Outegration Fields (Mapping)
 - Step 4: Configure the Azure DevOps Webhook
 
-The first step in setting up your Azure DevOps outegration is to authenticate using valid credentials to establish a secure connection with your Azure DevOps instance. With the required parameters retrieved in the prerequisites, you can begin the Azure DevOps outegration setup in the Agentic SecOps Platform.
+The first step in setting up your Azure DevOps outegration is to authenticate using valid credentials to establish a secure connection with your Azure DevOps instance. With the required parameters retrieved in the Prerequisites, you can begin the Azure DevOps outegration setup in the Agentic SecOps Platform.
 
 To create an outegration:
 
@@ -6465,10 +7005,10 @@ To create a new mapping:
   - Script
 5. Click **Save**, then repeatthe mapping process for any other fields you want to map.
 6. (Optional) You can set a field as mandatory to guarantee that critical fields (e.g., Assignee) are always populated before a ticket is dispatched to Azure DevOps. To set a field as mandatory, click the **Column Menu**icon, then select the **Set as Mandatory**checkbox. Required fields are defined by your Azure DevOps schema, whereas mandatory fields are mandatory for Agentic SecOps Platform ticket dispatch. Attempts to dispatch an incident without a value in a mandatory field will trigger an error message.
-7. (Optional) You can create a file attachment that summarizes your ticket content and set the trigger to automatically add it to your Azure DevOps issue. Adding an attachment to your Azure DevOps issue simplifies the review and management of ticket findings. You can configure file attachments in two of the mapping steps: Initial ticket dispatch See image.; Sync from ticket to Azure DevOps See image.[Image: Field details of the ticket dispatched to Azure DevOps] [Image: Sync update details] When configured in the ticket to the Azure DevOps sync section, the attachment is included in the Azure DevOps issue alongside existing attachments as a downloadable file in the selected format. Use the **File Format** drop-down menu on the attachment page to select from the available formats (**CSV**, **PDF**, **JSONL**, **Excel**). See image. [Image: List of file formats to add an attachment] To provide your Azure DevOps remediation teams with a comprehensive view of the findings in the ticket, consider including the following fields in your attachment: Finding Severity; Finding Title; Finding CVE; Component Name; Asset Name; Asset Operating System; Finding Optimal Fix; Finding Description; Finding Sources
-  - See instructions
-8. (Optional) You can push comments to Azure DevOps, or set conditions to trigger a comment when specific fields are modified. In the Ticket to Azure DevOps sync step, click **Comment Sync**. See image. The Manage comments sync window appears.; Enable **Sync Comments**to automatically push comments from the ticket's Comments tab to the corresponding Azure DevOps issue. See image.; Enable **Sync Trigger Comments**and set conditions to trigger a comment when specific fields are modified. Syncing trigger comments is useful when you want to be notified of important changes to tickets without updating the corresponding Azure DevOps issue. For example, you can configure a trigger to post a comment in Azure DevOps when the Ticket Severity changes from Medium to Critical. See image.Select the field you want to monitor (e.g., **Severity**).; Set the value change that should trigger the comment:**From**: Select the original value.; **To**: Select the updated value.[Image: Sync ticket comments to Azure DevOps issue comments] [Image: Enable ticket comments to push to Azure DevOps issue] [Image: Enable to trigger comments when fields are modified] When the specified change occurs in the ticket, a comment is automatically created and added to the Azure DevOps issue. The following is an example of a trigger comment: `Linked UVM ticket updated: Ticket severity changed from: MEDIUM to: CRITICAL <URL to ticket>`
-  - See instructions
+7. (Optional) You can create a file attachment that summarizes your ticket content and set the trigger to automatically add it to your Azure DevOps issue. Adding an attachment to your Azure DevOps issue simplifies the review and management of ticket findings. You can configure file attachments in two of the mapping steps: Initial ticket dispatch See image.; Sync from ticket to Azure DevOps See image.[Image: Field details of the ticket dispatched to Azure DevOps] [Image: Sync update details] When configured in the ticket to the Azure DevOps sync section, the attachment is included in the Azure DevOps issue alongside existing attachments as a downloadable file in the selected format. Use the **File Format** drop-down menu on the attachment page to select from the available formats. See image. [Image: List of file formats to add an attachment] To provide your Azure DevOps remediation teams with a comprehensive view of the findings in the ticket, consider including the following fields in your attachment: Finding Severity; Finding Title; Finding CVE; Component Name; Asset Name; Asset Operating System; Finding Optimal Fix; Finding Description; Finding Sources
+  - See instructions.
+8. (Optional) You can push comments to Azure DevOps, or set conditions to trigger a comment when specific fields are modified. In the Ticket to Azure DevOps sync step, click **Comment Sync**. See image. The **Manage comments sync** window appears.; Enable **Sync Comments**to automatically push comments from the ticket's Comments tab to the corresponding Azure DevOps issue. See image.; Enable **Sync Trigger Comments**and set conditions to trigger a comment when specific fields are modified. Syncing trigger comments is useful when you want to be notified of important changes to tickets without updating the corresponding Azure DevOps issue. For example, you can configure a trigger to post a comment in Azure DevOps when the Ticket Severity changes from Medium to Critical. See image.Select the field you want to monitor (e.g., **Severity**).; Set the value change that should trigger the comment:**From**: Select the original value.; **To**: Select the updated value.[Image: Sync ticket comments to Azure DevOps issue comments] [Image: Enable ticket comments to push to Azure DevOps issue] [Image: Enable to trigger comments when fields are modified] When the specified change occurs in the ticket, a comment is automatically created and added to the Azure DevOps issue. The following is an example of a trigger comment: `Linked UVM ticket updated: Ticket severity changed from: MEDIUM to: CRITICAL <URL to ticket>`
+  - See instructions.
 9. (Optional) Click **Preview** to review the Azure DevOps mapping. You can select, filter, or search tickets and preview the mapping to their corresponding Azure DevOps ticket. You can also open the Agentic SecOps Platform incident in a new tab for a more in-depth review. See image.
 10. Click **Finish** to complete the outegration setup.
 
@@ -6477,7 +7017,7 @@ To create a new mapping:
 In this step, you need to set the Agentic SecOps Platform entity that triggers the Azure DevOps ticket dispatch, the Azure DevOps ticket type that the Agentic SecOps Platform ticket should be dispatched to, and when the Create Azure DevOps Ticket button should appear in the application. The Create Azure DevOps Ticket button allows users with access to Agentic SecOps Platform tickets to dispatch these tickets to an Azure DevOps project directly from the Agentic SecOps Platform ticket drawer or from the Agentic SecOps Platform tickets page.
 
 1. In the **Advanced Settings** section: [Image: Advanced Settings options] [Image: List of work item types]
-  1. **Create Azure DevOps item from**:Select the entity that you want to configure the outegration for. This selection affects the view you configure in the **View**step (e.g., selecting Ticket displays the Tickets View setting). Other entity types might be visible depending on the applications enabled in your account. See image.
+  1. **Create Azure DevOps item from**:Select the entity that you want to configure the outegration for. This selection affects the view you configure in the **View**step (e.g., selecting **Ticket** displays the Tickets View setting). Other entity types might be visible depending on the applications enabled in your account. See image.
     - For UVM: Select **Ticket**.
     - For AEM: Select **Policy Violation** or **Violation Ticket**.
   2. **Work Item Type**:Select the work item. The schema associated with the selected work item is retrieved from your Azure DevOps project and made available for mapping in the Mapping step. See image.
@@ -7886,13 +8426,13 @@ This drop-down menu is available in the Vulnerabilities stream.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-email-outegration","lastmod":"2026-10-08T07:13Z","nid":"1546677"} -->
+<!-- ZS-ARTICLE {"url":"/uvm/configuring-email-outegration","lastmod":"2026-11-27T06:06Z","nid":"1546677"} -->
 ## Configuring Email Outegration
 
 - Source: https://help.zscaler.com/uvm/configuring-email-outegration
 - Product: Unified Vulnerability Management (UVM)
 - Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Outegration Configuration Guides > Configuring Email Outegration
-- Last modified: 2026-10-08T07:13Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: How to configure email outegration in the Agentic Security Operations Platform.
 
 Email outegration is used to send email notifications from the Agentic Security Operations Platform (Agentic SecOps Platform) to specified recipients. You can configure the email format and map data to its fields.
@@ -8020,6 +8560,121 @@ This checkbox is available in the following streams:
 [Image: Endor Labs connector tiles]
 
 [Image: Endor Labs Authentication Window]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/uvm/configuring-exception-settings","lastmod":"2026-11-25T06:51Z","nid":"1527626"} -->
+## Configuring Exception Settings
+
+- Source: https://help.zscaler.com/uvm/configuring-exception-settings
+- Product: Unified Vulnerability Management (UVM)
+- Path: Unified Vulnerability Management (UVM) Help > Settings for UVM > Configuring Exception Settings
+- Last modified: 2026-11-25T06:51Z
+- Summary: How to manage exception settings in Unified Vulnerability Management (UVM).
+
+You can set up and manage exception requests in Unified Vulnerability Management (UVM). Users with access to exception settings can enable and customize the exception request process in the account. To learn more about exceptions, see [Understanding Exceptions Requests](https://help.zscaler.com/uvm/understanding-exception-requests).
+
+For access to exceptions settings, your assigned role must include the Read and Edit permissions under the Vulnerabilities App > Exception Settings resource. To learn more, see [Creating Custom Roles](https://help.zscaler.com/unified/creating-custom-roles) and [Managing User Roles](https://help.zscaler.com/unified/managing-user-roles). To learn more about assigning exception reviewers, see [Reviewing Exception Requests](https://help.zscaler.com/uvm/reviewing-exception-requests).
+
+To set up exception requests, complete the following steps:
+
+- Configuring the Exception Request
+- Assigning Reviewers
+- Configuring Email Notifications
+
+After customizing the settings, select **Enable to allow exception request submissions for UVM tickets**at the top of the page to activate the **Request Exception**button in the UVM ticket drawers.
+
+See image.
+
+You can configure the fields in the Request Exception window to capture the necessary information when a requester submits an exception request for an extended service level agreement (SLA). This window appears when you click Request Exception in a relevant ticket drawer.
+
+To configure the Request Exception window:
+
+1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform), click **Vulnerabilities**.
+2. In the left-side navigation, go to **Settings** > **Exceptions**.
+3. Click **Exceptions Settings**. The **Exceptions**page appears.
+4. In the **Request Form Fields** section, the **Exception Reason** and **Exception Requested SLA** fields are mandatory and cannot be removed.
+  - Customize the Exception Reason field.
+  - Add a new field to the Request Exception window.
+5. (Optional) Hover over the field and select the **Required Field**checkbox. This ensures the field must be complete to submit the request exception.
+6. (Optional) Drag and drop fields using the **Drag**icon to reorder how the fields will appear in the window.
+7. Save the settings in one of the following ways:
+  - Click **Save**. The exception settings will apply the next time data is ingested into your account.
+  - In the **Save**drop-down menu, click **Save & Run**to save the settings and immediately apply them in your account.
+
+1. Go to **Configure**> **Data Model**.
+2. Under the **Entity/Field** column, click **Exception**.
+3. Under **Exception**, click **Reason**. The **Reason** drawer opens.
+4. In the **Reason**drawer, click the **Manual Updates**tab.
+5. In the **Content Validation**section, adjust the values as needed. See image.
+6. Click **Save**.
+
+1. Click **Add Field**. A drop-down menu appears.
+2. Select a field from the drop-down menu. If the field you need is not listed in the drop-down menu, you can create a custom field on the [Data Model](https://help.zscaler.com/unified/about-data-model-management) page. If you don't have access to the Data Model page, contact your admin.
+
+If you integrate with a third-party exception management system, Zscaler recommends mirroring the required exception fields to maintain consistency and avoid potential errors or misalignments.
+
+[Image: Content Validation on the Data Model Management page]
+
+You can configure assignment rules to automatically assign new exception request submissions to designated reviewers based on shared attributes.
+
+An assignment rule consists of two parts:
+
+- **IF condition**: Defines a filter that determines which requests the rule applies to. The IF condition can be configured as structured conditions or as an expression.
+- **Set Reviewer as**: Specifies the value to populate the Reviewer field with when the request meets the IF conditions.
+
+The reviewer assignment ruleset includes a default fallback rule with no conditional logic that applies when no other rule conditions are met. This ensures that there is always a default method for populating the Reviewer field. By default, no value is set in the default rule, which leaves the Reviewer field empty. You can edit this rule to adjust the default value, but it cannot be removed or deleted.
+
+To create an assignment rule:
+
+1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform), click **Vulnerabilities**.
+2. In the left-side navigation, go to **Settings** > **Exceptions**.
+3. Click **Exceptions Settings**. The **Exceptions**page appears.
+4. In the **Reviewer Assignment Rules**section, click **Add Rule**. The **Create Unification Rule** drawer opens.
+5. In the **Create Unification Rule**drawer:
+  1. **Name**: Enter a name for the rule.
+  2. **IF**: Define the rule condition that determines which request the rule should apply to. For advanced filtering, click **Expression**. Supported functions, operators, and references, along with examples, are displayed when clicking the Expression text box.
+    1. Select a field that the condition should be based on. Available fields include Exception fields and all fields with a relation to Exceptions.
+    2. Select an operator (e.g., **Equals**, **Contains**). Available operators vary depending on the field type, indicated by the [icon](https://help.zscaler.com/unified/attribute-reconciliation-default-functions) next to field name.
+    3. Enter the value that the rule should apply to. Exception Reviewer conditions are not case sensitive.
+    4. (Optional) Use **AND**/**OR** logic to define compound rules:
+      - **AND**populates the field only if the field meets all conditions in the rule.
+      - **OR**populates the field if the field meets any of the conditions in the rule.
+  3. **Set Reviewer as**: Select a method to set the value to populate the Reviewer field if the request meets the rule's conditions.
+    - **By User**: Select a user from the drop-down menu. The available users in the drop-down menu that you can set as exception reviewers are users assigned the **Audit**permission under the **Vulnerabilities**> **Exceptions Operational View** resource. To learn more, see [Creating Custom Roles](https://help.zscaler.com/unified/creating-custom-roles). Additionally, the current account must be set as the user's **Main Account**for them to appear in the drop-down menu. To verify or update this setting, click the **Profile** menu in the top navigation bar, go to **Account Settings** > **User Management**, click a user, and verify the **Main Account**field. To learn more, see [Creating & Managing Users](https://help.zscaler.com/unified/creating-managing-users).
+    - **Empty**: Select this method to prevent automatic reviewer assignment for requests that meet the rule's conditions, effectively leaving the Reviewer field unassigned.
+6. Click **Add**to save the rule.
+7. Save the settings in one of the following ways:
+  - Click **Save**. The exception settings will apply the next time data is ingested into your account.
+  - In the **Save**drop-down menu, click **Save & Run**to save the settings and immediately apply them in your account.
+
+You can configure email notifications to alert reviewers when new exception requests are submitted. This helps reviewers stay informed, enabling them to review and process exception requests efficiently and in a timely manner. Configuring email notifications ensures that exception requests are properly routed and processed through your organization's workflow.
+
+To configure email notifications for new exception requests:
+
+1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform), click **Vulnerabilities**.
+2. In the left-side navigation, go to **Settings** > **Exceptions**.
+3. Click **Exceptions Settings**. The **Exceptions**page appears.
+4. Enable **Email Notifications**, and select an option:
+  - **Notify all reviewers of new exception requests**: Select if all reviewers are equally responsible for reviewing requests. An email is sent to all reviewers in the account.
+  - **Notify assigned reviewer of new exception requests**: Select when you have assignment rules configured and you want to ensure that the designated reviewer is notified directly. An email is only sent to the reviewer assigned to review the request. If no reviewer is assigned to the exception, no email is sent.
+5. Save the settings in one of the following ways:
+  - Click **Save**. The exception settings will apply the next time data is ingested into your account.
+  - In the **Save**drop-down menu, click **Save & Run**to save the settings and immediately apply them in your account.
+
+When the email notification is sent for a single request submission, the email includes:
+
+- **Ticket ID**: The unique identifier for the ticket associated with the exception request.
+- **Ticket Title**: The title of the ticket associated with the exception request.
+- **Requester**: The user who submitted the exception request.
+- **Reason**: The reason for the exception request, as specified by the requester.
+- **Current SLA**: The current SLA for the ticket.
+- **Requested SLA**: The requested SLA extension for the ticket.
+
+When the email notification is sent for multiple request submissions, the email includes a link to the Exceptions drawer filtered by the new exception requests.
+
+[Image: Enable exceptions from the Exceptions page]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -9154,6 +9809,74 @@ You can filter the specific sheets in the spreadsheet that you want to ingest. T
 [Image: Google Sheets Refresh Token]
 
 [Image: Google Sheets ID in URL]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/uvm/configuring-google-threat-intelligence-connector","lastmod":"2026-11-25T06:27Z","nid":"1547796"} -->
+## Configuring the Google Threat Intelligence Connector
+
+- Source: https://help.zscaler.com/uvm/configuring-google-threat-intelligence-connector
+- Product: Unified Vulnerability Management (UVM)
+- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Google Threat Intelligence Connector
+- Last modified: 2026-11-25T06:27Z
+- Summary: How to configure the Google Threat Intelligence connector, including setting up authentication and data retrieval filters and specifications.
+
+Google Threat Intelligence (powered by VirusTotal) aggregates threat and vulnerability intelligence to help organizations identify and respond to malicious activity across their environment. Google Threat Intelligence combines VirusTotal, Mandiant, and Google threat intelligence capabilities, and runs on the VirusTotal platform.
+
+The Google Threat Intelligence connector retrieves CVE vulnerability records from VirusTotal, including the CVE identifier and the date each vulnerability was last modified. This allows you to correlate newly published or updated CVEs with other security data in the Agentic Security Operations Platform (Agentic SecOps Platform).
+
+The Google Threat Intelligence connector is in limited availability. To learn more, contact Zscaler Support.
+
+For the Google Cloud Platform connector, see [Configuring the Google Cloud Platform Connector](https://help.zscaler.com/uvm/configuring-google-cloud-platform-connector). For the Google Sheets connector, see [Configuring the Google Sheets Connector](https://help.zscaler.com/uvm/configuring-google-sheets-connector).
+
+## Prerequisites
+
+The Google Threat Intelligence source authentication configuration requires an API key. API keys for Google Threat Intelligence are generated and managed through the VirusTotal portal.
+
+To generate a [VirusTotal API key](https://gtidocs.virustotal.com/reference/get-auth-token):
+
+1. Log in to [VirusTotal](https://www.virustotal.com/gui/home/upload).
+2. Click the **Profile**menu in the navigation bar, and select **API Key**.
+3. From the **API Key**section, copy your API key.
+
+See image.
+
+Ensure the API key has the necessary permissions to access Vulnerabilities data on VirusTotal. The connector queries the [Intelligence Search](https://gtidocs.virustotal.com/reference/intelligence-search) endpoint on full syncs, and the [Collections](https://gtidocs.virustotal.com/reference/list-collections) endpoint on incremental syncs. If the key lacks read access to vulnerability data, these requests fail with a permissions or authorization error even though authentication itself succeeds.
+
+## Configuring the Connector
+
+To create the Google Threat Intelligence data source in the Agentic SecOps Platform:
+
+1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform), click **Configure**.
+2. In the left-side navigation, click **Sources**.
+3. Click **Create**. The **Connect New Data Source** page appears.
+4. On the **Connect New Data Source** page, search for and select the connector tile from the available data sources See image.
+
+### Configuring Retrieval Filters and Specifications
+
+After you create the Google Threat Intelligence data source, enter the following information in the source setup Retrieval section:
+
+- Authentication
+- Start Date (Optional)
+
+For deployment guidance and complete configuration instructions, see [Deploying Data Source Configurations](https://help.zscaler.com/unified/deploying-data-source-configurations) and [Creating Data Sources](https://help.zscaler.com/unified/creating-data-sources).
+
+To configure authentication:
+
+1. In the **Authentication** section, click **Create New**. The **Google Threat Intelligence Authentication** window appears.
+2. In the **Google Threat Intelligence Authentication** window, enter the information from the Prerequisites section. See image.
+3. Click **Create**.
+
+To learn more, see [Configuring Authentication for Data Sources and Outegrations](https://help.zscaler.com/unified/configuring-authentication-data-sources-and-outegrations) and [Managing Authentication for Data Sources and Outegrations](https://help.zscaler.com/unified/managing-authentication-data-sources-and-outegrations).
+
+In the Start Date field, enter the earliest date you want to start ingesting data from, in the format `YYYY-MM-DD` or `YYYY-MM-DDThh:mm:ss+00:00`. If you don't provide a date, the connector ingests data from the last year by default. If you enter a date more than one year in the past, the connector automatically adjusts it to one year ago.
+
+[Image: Generating an API key for the Google Threat Intelligence connector]
+
+[Image: Google Threat Intelligence connector tile]
+
+[Image: Google Threat Intelligence Authentication window]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -12611,20 +13334,20 @@ For use cases that require more advanced configuration, you can use the Expressi
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-servicenow-connector","lastmod":"2026-08-03T14:33Z","nid":"1530840"} -->
+<!-- ZS-ARTICLE {"url":"/uvm/configuring-servicenow-connector","lastmod":"2026-11-24T14:13Z","nid":"1530840"} -->
 ## Configuring the ServiceNow Connector
 
 - Source: https://help.zscaler.com/uvm/configuring-servicenow-connector
 - Product: Unified Vulnerability Management (UVM)
 - Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the ServiceNow Connector
-- Last modified: 2026-08-03T14:33Z
+- Last modified: 2026-11-24T14:13Z
 - Summary: How to configure the ServiceNow connector, including setting up authentication and data retrieval filters and specifications.
 
 ServiceNow is used to set up systems that define, manage, automate, and structure IT services for companies.
 
 There are three ServiceNow connector streams. To learn more, see [Zscaler and ServiceNow Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-servicenow-deployment-guide).
 
-This article covers the ServiceNow Assets and the ServiceNow Users streams. For the ServiceNow Generic stream, see [Configuring ServiceNow Generic Connectors](https://help.zscaler.com/uvm/configuring-servicenow-generic-connector).
+This article covers the ServiceNow Assets and the ServiceNow Users streams. For the ServiceNow Generic stream, see [Configuring the ServiceNow Generic Connector](https://help.zscaler.com/uvm/configuring-servicenow-generic-connector).
 
 ## Prerequisites
 
@@ -12711,9 +13434,10 @@ Select the Verify SSL checkbox to allow the configuration of a root certificate 
 
 To create the ServiceNow data source in the Agentic Security Operations Platform:
 
-1. In the Agentic SecOps Platform Admin Portal, go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
+1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform), click **Configure**.
+2. In the left-side navigation, click **Sources**.
+3. Click **Create**. The **Connect New Data Source** page appears.
+4. On the **Connect New Data Source** page, search for and select the connector tile from the available data sources. See image. [Image: ServiceNow tiles]
 
 ### Configuring Retrieval Filters and Specifications
 
@@ -12741,11 +13465,9 @@ To configure authentication:
 2. In the **ServiceNow Authentication** window, enter the information from the Prerequisites section. See image.
 3. Click **Create**.
 
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
+To learn more, see [Configuring Authentication for Data Sources and Outegrations](https://help.zscaler.com/unified/configuring-authentication-data-sources-and-outegrations) and [Managing Authentication for Data Sources and Outegrations](https://help.zscaler.com/unified/managing-authentication-data-sources-and-outegrations).
 
-[Image: The ServiceNow - Assets and ServiceNow - Users tiles]
-
-[Image: The Service Now Authentication window displaying the Name, Authentication Type, Client Id, Client Secret, Refresh Token, Access Token, and Tenant Id in the SecOps platform]
+[Image: ServiceNow Authentication window]
 
 The Instance Name field is the name of the hosted ServiceNow instance. It is found in the URL in the format (e.g., `https://[instance-name].service-now.com`). For example, if your URL is `https://acme.service-now.com/`, then the instance name is `acme`.
 
@@ -12772,13 +13494,13 @@ This checkbox is available in the ServiceNow Users stream.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-servicenow-generic-connector","lastmod":"2026-08-03T14:39Z","nid":"1534356"} -->
+<!-- ZS-ARTICLE {"url":"/uvm/configuring-servicenow-generic-connector","lastmod":"2026-11-25T10:28Z","nid":"1534356"} -->
 ## Configuring the ServiceNow Generic Connector
 
 - Source: https://help.zscaler.com/uvm/configuring-servicenow-generic-connector
 - Product: Unified Vulnerability Management (UVM)
 - Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the ServiceNow Generic Connector
-- Last modified: 2026-08-03T14:39Z
+- Last modified: 2026-11-25T10:28Z
 - Summary: How to configure the ServiceNow Generic connector, including setting up authentication and data retrieval filters and specifications.
 
 ServiceNow is used to set up systems that define, manage, automate, and structure IT services for companies.
@@ -12861,11 +13583,12 @@ Select the Verify SSL checkbox to allow the configuration of a root certificate 
 
 ## Configuring the Connector
 
-To create the ServiceNow Generic data source in the Agentic Security Operations Platform:
+To create the ServiceNow Generic data source in the Agentic Security Operations Platform (Agentic SecOps Platform):
 
-1. In the Agentic SecOps Platform Admin Portal, go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
+1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform), click **Configure**.
+2. In the left-side navigation, click **Sources**.
+3. Click **Create**. The**Connect New Data Source** page appears.
+4. On the **Connect New Data Source** page, search for and select the connector tile from the available data sources. See image.
 
 ### Configuring Retrieval Filters and Specifications
 
@@ -12885,19 +13608,19 @@ To configure authentication:
 2. In the **Service Now Authentication** window, enter the information from the Prerequisites section. See image.
 3. Click **Create**.
 
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
+To learn more, see [Configuring Authentication for Data Sources and Outegrations](https://help.zscaler.com/unified/configuring-authentication-data-sources-and-outegrations) and [Managing Authentication for Data Sources and Outegrations](https://help.zscaler.com/unified/managing-authentication-data-sources-and-outegrations).
 
 The Instance Name field is the name of the hosted ServiceNow instance. It is found in the URL in the format (e.g., `https://[instance-name].service-now.com`). For example, if your URL is `https://acme.service-now.com/`, then the instance name is `acme`.
 
 The name of the table you want to retrieve from ServiceNow.
 
-The query determines whether the search is limited to domains the user is configured to access. Enter `true` to include the record even if it is in a domain that the ServiceNow user is not configured to access. Enter `false` to exclude the record if it is in a domain that the ServiceNow user is not configured to access.
+The query that filters the data you want to ingest from ServiceNow. For example, if you query an incident table, `active=true^priority=1` returns only active, high-priority incidents.
 
 The list of fields retrieved from the table.
 
-[Image: The Service Now Generic tile in the SecOps platform]
+[Image: Service Now Generic tile]
 
-[Image: The ServiceNow Authentication window in the SecOps platform]
+[Image: The ServiceNow Authentication window in the Agentic SecOps Platform]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -15421,120 +16144,6 @@ To delete multiple discovery profiles:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/uvm/managing-exception-settings","lastmod":"2026-07-09T00:27Z","nid":"1527626"} -->
-## Managing Exception Settings
-
-- Source: https://help.zscaler.com/uvm/managing-exception-settings
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Settings for UVM > Managing Exception Settings
-- Last modified: 2026-07-09T00:27Z
-- Summary: How to manage exception setting in the Unified Vulnerability Management (UVM) app of the SecOps Platform.
-
-You can set up and manage exception requests within your Unified Vulnerability Management (UVM) application. Users with access to exception settings can enable and customize the exception request process in the account. To learn more about exceptions, see [Understanding Exceptions Requests](https://help.zscaler.com/uvm/understanding-exception-requests).
-
-For access to exceptions settings, your assigned role must include the Read and Edit permissions under the Vulnerabilities App > Exception Settings resource. To learn more, see [Creating Custom Roles](https://help.zscaler.com/uvm/creating-custom-roles) and [Managing User Roles](https://help.zscaler.com/uvm/managing-user-roles). To learn more about assigning exception reviewers, see [Reviewing Exception Requests](https://help.zscaler.com/uvm/reviewing-exception-requests).
-
-The exception settings process involves the following steps:
-
-- Configuring the Exception Request Form
-- Assigning Reviewers
-- Configuring Email Notifications
-
-After customizing the settings, select **Enable to allow exception request submissions for UVM tickets**at the top of the page to activate the **Request Exception**button in the UVM tickets drawer.
-
-See image.
-
-Configure the Exception Request form to capture the necessary information from requesters when they submit an exception request for an extended service level agreement (SLA). This form is displayed when the requester clicks the Exception Request button in the relevant ticket drawer.
-
-The following fields are mandatory and cannot be removed from the form:
-
-- **Requested SLA**: The requested SLA date extension for the ticket.
-- **Reason**: The reason the requester is submitting the request. The Reason field is populated by the values configured in the field's content validation on the Data Model page. To customize the reason values:
-  1. Go to **Configure**> **Data Model**.
-  2. Under **Exception**, select the **Reason**field. The **Reason**drawer appears.
-  3. In the **Reason**drawer, click the **Manual Updates**tab.
-  4. In the **Content Validation**section, adjust the values as needed. See image.
-  5. Click **Save**.
-
-You can add fields to the exception form to capture relevant information for your organization's exception request process.
-
-If you integrate with a third-party exception management system, Zscaler recommends mirroring the required fields in the exception form to maintain consistency and avoid potential errors or misalignments.
-
-To configure the exceptions form:
-
-1. In the **Vulnerabilities**app, go to **Settings**> **Exceptions**.
-2. Click **Exceptions Settings**. The **Exceptions**page appears.
-3. In the **Request Form Fields**section, click **Add Field**. A drop-down menu appears.
-4. Select a field from the drop-down menu. If the field you need is not listed in the drop-down menu, you can create a custom field on the Data Model page. If you don't have access to the Data Model page, contact your admin.
-5. (Optional) Hover over the field and select the **Required Field**checkbox. This ensures the field is populated during form submission.
-6. (Optional) Drag and drop fields using the **Drag**icon to reorder their appearance in the form.
-7. Save the settings in one of the following ways:
-  - Click **Save**. The exception settings will apply the next time data is ingested into your account.
-  - In the **Save**drop-down menu, click **Save & Run**to save the settings and immediately apply them in your account.
-
-[Image: Content Validation on the Data Model Management page]
-
-Configure assignment rules to automatically assign new exception request submissions to designated reviewers based on shared attributes.
-
-An assignment rule consists of two parts:
-
-- IF Condition: Defines a filter that determines which requests the rule applies to. The IF condition can be configured as structured Conditions or as an Expression.
-- Set Reviewer as: Specifies the value to populate the Reviewer field with when the request meets the IF conditions.
-
-The reviewer assignment ruleset includes a default fallback rule with no conditional logic that applies when no other rule conditions are met. This ensures that there is always a default method for populating the Reviewer field. By default, no value is set in the default rule, which leaves the Reviewer field empty. You can edit this rule to adjust the default value, but it cannot be removed or deleted.
-
-To create an assignment rule:
-
-1. In the **Vulnerabilities**app, go to **Settings**> **Exceptions**.
-2. Click **Exceptions Settings**. The **Exceptions**page appears.
-3. In the **Reviewer Assignment Rules**section, click **Add Rule**. The **Create Unification Rule** drawer appears.
-4. In the **Create Unification Rule**drawer:
-  1. **Name**: Enter a name for the rule.
-  2. **IF**: Define the rule condition that determines which request the rule should apply to. For advanced filtering, click **Expression**in the top-right corner. Supported functions, operators, and references, along with examples, are displayed when clicking the Expression text box.
-    1. Select a field that the condition should be based on. Available fields include Exception fields and all fields with a relation to Exceptions.
-    2. Select an operator (e.g., **Equals**, **Contains**). Available operators vary depending on the field type, indicated to the left of the field name.
-    3. Enter the value that the rule should apply to. Exception Reviewer conditions are not case sensitive.
-    4. (Optional) Use **AND**/**OR** logic to define compound rules:
-      - **AND**populates the field only if the field meets all conditions in the rule.
-      - **OR**populates the field if the field meets any of the conditions in the rule.
-  3. **Set Reviewer as**: Select a method to set the value to populate the Reviewer field if the request meets the rule's conditions.
-    - **By User**: Select a user from the drop-down menu. The available users in the drop-down menu that you can set as exception reviewers are users assigned the **Audit**permission under the **Vulnerabilities**> **Exceptions Operational View** resource. To learn more, see [Creating Custom Roles](https://help.zscaler.com/uvm/creating-custom-roles).
-    - **Empty**: Select this method to prevent automatic reviewer assignment for requests that meet the rule's conditions, effectively leaving the **Reviewer**field unassigned.
-5. Click **Add**to save the rule.
-6. Save the settings in one of the following ways:
-  - Click **Save**. The exception settings will apply the next time data is ingested into your account.
-  - In the **Save**drop-down menu, click **Save & Run**to save the settings and immediately apply them in your account.
-
-Configure email notifications to alert reviewers when new exception requests are submitted. This helps reviewers stay informed, enabling them to review and process exception requests efficiently and in a timely manner. Configuring email notifications ensures that exception requests are properly routed and processed through your organization's workflow.
-
-To configure email notifications for new exception requests:
-
-1. In the **Vulnerabilities**app, go to **Settings**> **Exceptions**.
-2. Click **Exceptions Settings**. The **Exceptions**page appears.
-3. Enable **Email Notifications**.
-4. Select an option:
-  - **Notify assigned reviewer of new exception requests**: Select when you have assignment rules configured and you want to ensure that the designated reviewer is notified directly. An email is sent only to the reviewer assigned to review the request. If no reviewer is assigned to the exception, no email is sent.
-  - **Notify all reviewers of new exception requests**: Select if all reviewers are equally responsible for reviewing requests. An email is sent to all reviewers in the account.
-5. Save the settings in one of the following ways:
-  - Click **Save**. The exception settings will apply the next time data is ingested into your account.
-  - In the **Save**drop-down menu, click **Save & Run**to save the settings and immediately apply them in your account.
-
-When the notification is sent for a single request submission, the email includes:
-
-- **Ticket ID**: The unique identifier for the ticket associated with the exception request.
-- **Ticket Title**: The title of the ticket associated with the exception request.
-- **Requester**: The user who submitted the exception request.
-- **Reason**: The reason for the exception request, as specified by the requester.
-- **Current SLA**: The current SLA for the ticket.
-- **Requested SLA**: The requested SLA extension for the ticket.
-
-When the notification is sent for multiple request submissions, the email includes a link to the Exceptions drawer filtered by the new exception requests.
-
-[Image: Enable exceptions from the Exceptions page]
-<!-- /ZS-ARTICLE -->
-
----
-
 <!-- ZS-ARTICLE {"url":"/uvm/managing-grouping-rules","lastmod":"2025-09-07T03:05Z","nid":"1530814"} -->
 ## Managing Grouping Rules
 
@@ -15954,13 +16563,13 @@ To apply changes to multiple tickets at the same time:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/uvm/release-upgrade-summary-2025","lastmod":"2026-07-22T10:45Z","nid":"1532348"} -->
+<!-- ZS-ARTICLE {"url":"/uvm/release-upgrade-summary-2025","lastmod":"2026-11-25T06:26Z","nid":"1532348"} -->
 ## Release Upgrade Summary (2025)
 
 - Source: https://help.zscaler.com/uvm/release-upgrade-summary-2025
 - Product: Unified Vulnerability Management (UVM)
 - Path: Unified Vulnerability Management (UVM) Help > Release Notes > Release Upgrade Summary (2025)
-- Last modified: 2026-07-22T10:45Z
+- Last modified: 2026-11-25T06:26Z
 - Summary: Unified Vulnerability Management (UVM) Release Upgrade Summary for service updates deployed in 2025.
 
 This article provides a summary of all new features and enhancements for Unified Vulnerability Management (UVM).

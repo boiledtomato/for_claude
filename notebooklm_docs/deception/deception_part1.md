@@ -1,7 +1,7 @@
 # Zscaler Help — Zscaler Deception (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-11-23 11:12 UTC
+Generated: 2026-11-30 12:14 UTC
 Articles in this file: 295
 
 ---
@@ -7502,13 +7502,13 @@ After containing the detected attackers, you can [view the details of the attack
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/deception/controlling-threat-events","lastmod":"2026-11-17T20:49Z","nid":"1545762"} -->
+<!-- ZS-ARTICLE {"url":"/deception/controlling-threat-events","lastmod":"2026-11-24T06:06Z","nid":"1545762"} -->
 ## Controlling Threat Events
 
 - Source: https://help.zscaler.com/deception/controlling-threat-events
 - Product: Deception
 - Path: Deception Help > Investigate  > Controlling Threat Events
-- Last modified: 2026-11-17T20:49Z
+- Last modified: 2026-11-24T06:06Z
 - Summary: How to take action to contain attacks from the Zscaler Deception dashboard.
 
 When threat events are identified, you can respond immediately to contain the incident and mitigate the potential risk.
@@ -7541,10 +7541,11 @@ To revert the action and mark the event as unsafe:
 
 - When an attacker is marked as safe, it can take up to an hour for the action to be reflected in the Deception Admin Portal depending on the number of events associated with the attacker.
 - If you mark an attacker's IP address as safe, all the past events from that attacker are marked as safe. However, any new events from that IP address are generated and displayed on the Zscaler Deception dashboard.
+- Events marked as safe are automatically deleted from the Deception Admin Portal after 7 days. This does not affect events previously forwarded to an integrated SIEM solution, where they remain available based on retention settings.
 
 When you select the blocklist option, you are redirected to the
 
-[Blocklist](https://help.zscaler.com/deception/v6.0/v4_31/creating-blocklist)
+[Blocklist](https://help.zscaler.com/deception/creating-blocklist)
 
 page to create the rule.
 
@@ -7561,7 +7562,7 @@ Forward the attacker's details to the following security tools or services to re
 - [Internet & SaaS (ZIA)](https://help.zscaler.com/deception/containment-configuration-guide-internet-saas)
 - [Private Access (ZPA)](https://help.zscaler.com/deception/containment-configuration-guide-private-access)
 
-Before forwarding the attacker's details, make sure to enable the settings for these tools on the [Containment](https://help.zscaler.com/deception/v6.0/v4_31/about-containment-integration) page. You can also automate containment using orchestration rules. To learn more, see [Creating an Orchestration Rule](https://help.zscaler.com/deception/creating-orchestration-rule).
+Before forwarding the attacker's details, make sure to enable the settings for these tools on the [Containment](https://help.zscaler.com/deception/about-containment-integration) page. You can also automate containment using orchestration rules. To learn more, see [Creating an Orchestration Rule](https://help.zscaler.com/deception/creating-orchestration-rule).
 
 See image.
 
@@ -8062,42 +8063,42 @@ To create blocklists across multiple Decoy Connectors:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/deception/creating-cloud-sql-decoy-gcp","lastmod":"2026-11-17T23:58Z","nid":"1545991"} -->
+<!-- ZS-ARTICLE {"url":"/deception/creating-cloud-sql-decoy-gcp","lastmod":"2026-11-24T06:39Z","nid":"1545991"} -->
 ## Creating a Cloud SQL Decoy in GCP
 
 - Source: https://help.zscaler.com/deception/creating-cloud-sql-decoy-gcp
 - Product: Deception
 - Path: Deception Help > Deceive  > Cloud Deception > GCP > Creating a Cloud SQL Decoy in GCP
-- Last modified: 2026-11-17T23:58Z
-- Summary: How to configure a cloud SQL decoy in GCP.
+- Last modified: 2026-11-24T06:39Z
+- Summary: How to configure a Cloud SQL decoy in GCP.
 
-The cloud SQL in Google Cloud Platform (GCP) is a service that allows you to set up and host relational databases (MySQL or PostgreSQL). You can create cloud SQL decoy databases (public or private) based on MySQL or PostgreSQL to lure adversaries that are looking for databases to disrupt services or steal data. Optionally, the credentials of the master user (or root) of the database along with the URL can be added to a [landmine policy](https://help.zscaler.com/deception/about-policies) as a lure. You can view and analyze the attack details from the [Zscaler Deception dashboard](https://help.zscaler.com/deception/viewing-investigate-dashboard).
+The Cloud SQL in Google Cloud Platform (GCP) is a service that allows you to set up and host relational databases (MySQL or PostgreSQL). You can create Cloud SQL decoy databases (public or private) based on MySQL or PostgreSQL to lure adversaries that are looking for databases to disrupt services or steal data. Optionally, the credentials of the master user (or root) of the database along with the URL can be added to a [landmine policy](https://help.zscaler.com/deception/about-policies) as a lure. You can view and analyze the attack details from the [Zscaler Deception dashboard](https://help.zscaler.com/deception/viewing-investigate-dashboard).
 
 ## Prerequisites
 
-Before creating a cloud SQL decoy in GCP, ensure that you have:
+Before creating a Cloud SQL decoy in GCP, ensure that you have:
 
 - Configured the [integration between GCP and Deception](https://help.zscaler.com/deception/setting-cloud-deception-gcp).
-- (Optional) Configured Private Services Access (PSA) in your GCP project if you want to create a Cloud SQL decoy with a private IP address. See Configuring Private Services Access for Cloud SQL Decoys
+- (Optional) Configured Private Services Access in your GCP project if you want to create a Cloud SQL decoy with a private IP address. See instructions.
 
 ## Creating a Cloud SQL Decoy
 
-To create a cloud SQL decoy:
+To create a Cloud SQL decoy:
 
 1. Go to **Deceive**> **Cloud Deception**> **GCP**> **Cloud SQL**.
 2. Click **Add Decoy**. See image. The **GCP Cloud SQL**drawer appears.
 3. In the **GCP Cloud SQL** drawer: See image.
   1. **Project**: Select the project in which you want to create the decoy.
-  2. **Name**: Enter a name for the cloud SQL database decoy.
-  3. **Description**: Enter a description for the cloud SQL database decoy.
+  2. **Name**: Enter a name for the Cloud SQL database decoy.
+  3. **Description**: Enter a description for the Cloud SQL database decoy.
   4. **Engine Version**: Select a supported version of the database engine.
-  5. **ACL**: Choose your preferred access control list for the cloud SQL database decoy:
-    - Select **Public**if you want the cloud SQL database decoy to be accessible to anyone.
-    - Select **Private**if you want the cloud SQL database decoy to be accessible only to internal adversaries. Ensure that Private Services Access is configured in your GCP project before deploying the decoy. If your organization restricts Private Services Access, you cannot deploy Cloud SQL decoys with private IP addresses. Use a Cloud SQL decoy with a public IP address instead.
+  5. **ACL**: Choose your preferred access control list for the Cloud SQL database decoy:
+    - Select **Public**if you want the Cloud SQL database decoy to be accessible to anyone.
+    - Select **Private**if you want the Cloud SQL database decoy to be accessible only to internal adversaries. Ensure that Private Services Access is configured in your GCP project before deploying the decoy. If your organization restricts Private Services Access, you cannot deploy Cloud SQL decoys with private IP addresses. Use a Cloud SQL decoy with a public IP address instead.
   6. **Region**: Select the GCP region in which you want to deploy the decoy.
   7. **Password**: Enter a root password for the database.
-  8. **VPC Network Name**: Enter the name of the network in the VPC where you want to place the decoy. This option appears only if the **ACL**value is set to **Private**. The Terraform deployment provisions the Cloud SQL decoy instance with a private IP address from the configured private services range.
-4. Click **Save**. If you want to add multiple cloud SQL decoys to GCP, repeat the previous steps for each decoy and then deploy all decoys simultaneously.
+  8. **VPC Network Name**: Enter the name of the network in the VPC where you want to place the decoy. This option appears only if **ACL**is set to **Private**. The Terraform deployment provisions the Cloud SQL decoy instance with a private IP address from the configured private services range.
+4. Click **Save**. If you want to add multiple Cloud SQL decoys to GCP, repeat the previous steps for each decoy and then deploy all decoys simultaneously.
 5. On the **Cloud Deception - GCP**page, go to **Settings**.
 6. Locate the GCP project you added, and click the **Download**icon in the **Actions**column. See image.
 7. In the **Terraform Deployment Steps**window, click **Download**to download the necessary files. See image. A ZIP file containing all necessary files is downloaded to your system.
@@ -8109,8 +8110,8 @@ To create a cloud SQL decoy:
 13. Review the plan, and confirm it by entering `Yes` when prompted. The necessary resources are deployed.
 14. Run the following command to export the state file as JSON: `terraform output -json gcp_terraform_output > deployment-output.json`The JSON file containing the details of the state is downloaded.
 15. On the **Cloud Deception - GCP** page, go to **Settings**, locate the GCP project you added, and click the **Upload**icon in the **Actions**column. See image.
-16. Select the downloaded JSON file to update the status to the Zscaler Deception Admin Portal. Upon successful execution of the script, the cloud SQL database decoy is added to GCP. The deployment status is indicated by the icon next to the name of the decoy in the cloud SQL decoys table (Deceive > Cloud Deception > GCP > Cloud SQL) within the Deception Admin Portal. To learn how to configure lures using cloud SQL database decoys, see [Configuring Lures Using GCP Decoys](https://help.zscaler.com/deception/configuring-lures-using-gcp-decoys).
-17. If you have configured Cloud SQL decoys with a private IP address, verify that the decoy is reachable:
+16. Select the downloaded JSON file to update the status to the Zscaler Deception Admin Portal. Upon successful execution of the script, the Cloud SQL database decoy is added to GCP. The deployment status is indicated by the icon next to the name of the decoy in the Cloud SQL decoys table (Deceive > Cloud Deception > GCP > Cloud SQL) within the Deception Admin Portal. To learn how to configure lures using Cloud SQL database decoys, see [Configuring Lures Using GCP Decoys](https://help.zscaler.com/deception/configuring-lures-using-gcp-decoys).
+17. If you configured Cloud SQL decoys with a private IP address, verify that the decoy is reachable:
   1. Ensure that the networks from which attackers might access the decoy have connectivity to the VPC network.
   2. Verify that the applicable network controls permit TCP port 5432 (PostgreSQL) traffic to the private services range.
   3. Determine the required firewall configuration.
@@ -8130,7 +8131,9 @@ If the error occurs, follow these steps:
 3. Copy the Resource ID and run the following command: `terraform state rm``<resource_id>`
 4. Run the following command: `terraform apply` Deleting the entire instance also deletes the user that can be exploited, so it is considered the safest operation.
 
-To deploy a Cloud SQL decoy with a private IP address, you must configure Private Services Access (PSA) in your GCP project before deploying the decoy. The Terraform deployment does not create the Virtual Private Cloud (VPC) network, allocate the IP address range, or configure the required network peering.
+To deploy a Cloud SQL decoy with a private IP address, you must configure Private Services Access in your GCP project before deploying the decoy. The Terraform deployment does not create the Virtual Private Cloud (VPC) network, allocate the IP address range, or configure the required network peering.
+
+If your organization restricts Private Services Access, you cannot deploy Cloud SQL decoys with private IP addresses. Use a Cloud SQL decoy with a public IP address instead.
 
 Before configuring Private Services Access, ensure that you have:
 
@@ -8142,12 +8145,10 @@ Before configuring Private Services Access, ensure that you have:
 
 To configure Private Services Access:
 
-1. Open the Google Cloud CLI and run the following command to specify your GCP project ID: `PROJECT=<customer-project-id>`Replace `<customer-project-id>` with your GCP project ID.
+1. Open the terminal and run the following command to specify your GCP project ID: `PROJECT=<customer-project-id>`Replace `<customer-project-id>` with your GCP project ID.
 2. Run the following command to create a VPC network: `gcloud compute networks create zsd-decoy-vpc \ --project=$PROJECT \ --subnet-mode=custom`
 3. Run the following command to allocate an IP address range for private services: `gcloud compute addresses create zsd-psa-range \ --project=$PROJECT \ --global \ --purpose=VPC_PEERING \ --prefix-length=24 \ --network=zsd-decoy-vpc \ --addresses=xx.xx.xx.xx`Replace`xx.xx.xx.xx` with the starting IP address of a non-overlapping /24 range approved by your network administrator.
 4. Run the following command to configure Private Services Access peering: `gcloud services vpc-peerings connect \ --project=$PROJECT \ --service=servicenetworking.googleapis.com \ --ranges=zsd-psa-range \ --network=zsd-decoy-vpc`
-
-If your organization restricts Private Services Access, you cannot deploy Cloud SQL decoys with private IP addresses. Use a Cloud SQL decoy with a public IP address instead.
 
 [Image: Adding a cloud SQL decoy]
 
@@ -9264,13 +9265,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/deception/creating-python-based-handler-cve-datasets","lastmod":"2026-11-17T20:49Z","nid":"1546000"} -->
+<!-- ZS-ARTICLE {"url":"/deception/creating-python-based-handler-cve-datasets","lastmod":"2026-11-23T07:06Z","nid":"1546000"} -->
 ## Creating a Python-Based Handler for CVE Datasets
 
 - Source: https://help.zscaler.com/deception/creating-python-based-handler-cve-datasets
 - Product: Deception
 - Path: Deception Help > Miragemaker > Application Datasets > Vulnerable Application Datasets > Creating a Python-Based Handler for CVE Datasets
-- Last modified: 2026-11-17T20:49Z
+- Last modified: 2026-11-23T07:06Z
 - Summary: How to create a Python-based handler for CVE datasets.
 
 A CVE handler is a Python file that teaches a decoy how to respond to exploit attempts targeting a specific vulnerability. When an attacker sends a request matching a known CVE, the handler returns a convincing fake response, making the decoy appear vulnerable which lures the attacker in.
@@ -16019,13 +16020,13 @@ The illusionblack.com cloud represents all clouds, and updates to specific cloud
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/deception/release-upgrade-summary-2026","lastmod":"2026-11-22T04:15Z","nid":"1545992"} -->
+<!-- ZS-ARTICLE {"url":"/deception/release-upgrade-summary-2026","lastmod":"2026-11-27T01:30Z","nid":"1545992"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/deception/release-upgrade-summary-2026
 - Product: Deception
 - Path: Deception Help > Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-11-22T04:15Z
+- Last modified: 2026-11-27T01:30Z
 - Summary: Zscaler Deception release summary for updates deployed in 2026.
 
 This article provides a summary of all new features and enhancements for Zscaler Deception.
@@ -16614,13 +16615,13 @@ Using this method, you can download the deployment script as a ZIP file, upload 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/deception/setting-cloud-deception-gcp","lastmod":"2026-11-18T00:02Z","nid":"1545999"} -->
+<!-- ZS-ARTICLE {"url":"/deception/setting-cloud-deception-gcp","lastmod":"2026-11-24T06:34Z","nid":"1545999"} -->
 ## Setting Up Cloud Deception with GCP
 
 - Source: https://help.zscaler.com/deception/setting-cloud-deception-gcp
 - Product: Deception
 - Path: Deception Help > Deceive  > Cloud Deception > GCP > Setting Up Cloud Deception with GCP
-- Last modified: 2026-11-18T00:02Z
+- Last modified: 2026-11-24T06:34Z
 - Summary: How to set up Cloud Deception using GCP.
 
 This integration guide provides information on prerequisites and how to integrate Google Cloud Platform (GCP) with Zscaler Deception to set up Cloud Deception by deploying various GCP-specific decoy resources.
@@ -16629,10 +16630,10 @@ This integration guide provides information on prerequisites and how to integrat
 
 Before you set up Cloud Deception with GCP, ensure that you have:
 
-- Access to a GCP project with an Administrator role. If you do not have an Administrator role, ensure that your account has the minimum project-level IAM roles. See minimum project-level IAM roles and steps to create a custom deployer service account
-- No organization policy restrictions that prevent the following operations:
+- Access to a GCP project with an Administrator role. If you do not have an Administrator role, ensure that your account has the minimum project-level IAM roles. See instructions.
+- Organization policies that do not hinder decoy deployment or operations:
   - Service account key creation: If your organization enforces the `constraints/iam.disableServiceAccountKeyCreation` constraint, the deployment fails because it cannot create the service account keys required for logging and decoy resources.
-  - Public decoy buckets: If your organization enforces the`constraints/iam.allowedPolicyMemberDomains` constraint, IAM bindings that grant the `allUsers` principal the `roles/storage.objectViewe`r role on public-read buckets are rejected with error 412. Private buckets are unaffected.
+  - Public decoy buckets: If your organization enforces the`constraints/iam.allowedPolicyMemberDomains` constraint, IAM bindings that grant the `allUsers` principal the `roles/storage.objectViewer` role on public-read buckets are rejected with error 412. Private buckets are unaffected.
   - Domain-restricted sharing: The same `constraints/iam.allowedPolicyMemberDomains` constraint prevents the creation of decoys that require public ACL access.
 
 ## Deployment Behavior
@@ -16646,16 +16647,19 @@ During deployment, Terraform automatically enables the following Google Cloud AP
 | `iam.googleapis.com` | Manages service accounts, keys, and IAM bindings. |
 | `logging.googleapis.com` | Provides access to log views and decoy audit logs. |
 | `storage.googleapis.com` | Manages storage buckets for decoys, logging, and datasets. |
-| `sqladmin.googleapis.com` | Deploys Clloud SQL decoy instances. |
+| `sqladmin.googleapis.com` | Deploys Cloud SQL decoy instances. |
 | `compute.googleapis.com` | Provides networking information for Cloud SQL decoys. |
 | `servicenetworking.googleapis.com` | Enables Private Services Access for private Cloud SQL instances. |
-| `secretmanager.googleapis.com` | Deploys Secrennt Manager decoys. |
+| `secretmanager.googleapis.com` | Deploys Secret Manager decoys. |
 | `artifactregistry.googleapis.com` | Creates Artifact Registry decoy repositories. |
 | `cloudbuild.googleapis.com` | Builds the health-check function. |
 | `run.googleapis.com` | Hosts the second-generation health-check function. |
 | `cloudfunctions.googleapis.com` | Deploys the health-check function. |
 
-Removing the GCP decoys and associated project from the Zscaler Deception Admin Portal removes the decoy resources through Terraform. However, the Google Cloud APIs enabled during deployment remain enabled.
+- Removing the GCP decoys and associated project from the Zscaler Deception Admin Portal removes the decoy resources through Terraform. However, the Google Cloud APIs enabled during deployment remain enabled.
+- When you deploy GCP decoys, the Deception Terraform stack enables Admin Activity and Data Access (DATA_READ, DATA_WRITE) audit logs only for the GCP services on which you have deployed decoys (i.e., cloud storage for bucket decoys, secret manager for secret decoys, artifact registry for repository decoys, and IAM for service-account decoys). The audit configuration for these services is managed by the stack. If you have existing Data Access audit settings for a service where a decoy is deployed, they are replaced by the stack's configuration.
+- Removing all decoys of a certain type, or decommissioning the deployment, removes the corresponding audit configuration and does not restore any previously configured settings.
+- Data Access logging can increase your Cloud Logging costs in proportion to activity on those services.
 
 ## Setting Up Cloud Deception with GCP
 
@@ -16668,7 +16672,7 @@ Follow these steps to set up Cloud Deception with GCP:
 | GCP Role | Description |
 | --- | --- |
 | `roles/serviceusage.serviceUsageAdmin` | Enables the required Google Cloud APIs using the `google_project_service` resource. |
-| `roles/resourcemanager.projectIamAdmin` | Creates project-level IAM bindings and configures audit logging using the `ProjectIamAuditConfig` resource |
+| `roles/resourcemanager.projectIamAdmin` | Creates project-level IAM bindings and configures audit logging using the `ProjectIamAuditConfig` resource. |
 | `roles/iam.serviceAccountAdmin` | Creates service accounts for logging and decoy resources. |
 | `roles/iam.serviceAccountKeyAdmin` | Creates service account keys used by the CMC for log polling and decoy lures. This role is required in addition to `roles/iam.serviceAccountAdmin`. |
 | `roles/iam.serviceAccountUser` | Attaches service accounts to resources, such as the health-check function. |
@@ -16678,13 +16682,15 @@ Follow these steps to set up Cloud Deception with GCP:
 | `roles/secretmanager.admin` | Creates Secret Manager decoys and configures their IAM permissions. |
 | `roles/artifactregistry.admin` | Creates Artifact Registry decoys and configures their IAM permissions. |
 | `roles/cloudsql.admin` | Creates Cloud SQL decoy instances and database users. |
-| Optional |  |
-| `roles/compute.networkViewer` | Required for private Cloud SQL decoys to read VPC network information. The Terraform deployment does not create the required network peering. Private Services Access, including the allocated IP range and Service Networking peering, must already be configured for the project and network |
+| **Optional** |  |
+| `roles/compute.networkViewer` | Required for private Cloud SQL decoys to read VPC network information. The Terraform deployment does not create the required network peering. Private Services Access, including the allocated IP address range and Service Networking peering, must already be configured for the project and network. |
 | `roles/servicenetworking.networksAdmin` | Required only if the deployer must configure Private Services Access for private Cloud SQL instances. |
 
 ## (Optional) Creating a Deployer Service Account
 
 You can create a dedicated service account and assign the required project-level IAM roles to deploy Cloud Deception resources in GCP.
+
+The account running the following commands must have permissions to create service accounts and modify project-level IAM policies.
 
 To create a deployer service account:
 
@@ -16694,8 +16700,6 @@ To create a deployer service account:
 4. Run the following commands to assign the required project-level IAM roles to the deployer service account: `for role in \ serviceusage.serviceUsageAdmin \ resourcemanager.projectIamAdmin \ iam.serviceAccountAdmin \ iam.serviceAccountKeyAdmin \ iam.serviceAccountUser \ storage.admin \ cloudfunctions.developer \ logging.admin \ secretmanager.admin \ artifactregistry.admin \ cloudsql.admin do gcloud projects add-iam-policy-binding $PROJECT \ --member="serviceAccount:$SA@$PROJECT.iam.gserviceaccount.com" \ --role="roles/$role" done`
 
 These commands assign the IAM roles required to enable Google Cloud APIs and deploy and manage decoy resources.
-
-The account running these commands must have permissions to create service accounts and modify project-level IAM policies.
 
 To integrate GCP with Deception:
 

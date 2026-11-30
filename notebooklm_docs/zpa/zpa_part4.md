@@ -1,7 +1,7 @@
 # Zscaler Help — ZPA — Private Access (part 4)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-11-23 11:12 UTC
+Generated: 2026-11-30 12:14 UTC
 Articles in this file: 51
 
 ---
@@ -401,13 +401,13 @@ When a user accesses important-server1.eu.example.com on the TCP protocol for po
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/using-wildcard-certificates-browser-access-applications","lastmod":"2026-11-11T03:31Z","nid":"1484096"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/using-wildcard-certificates-browser-access-applications","lastmod":"2026-11-25T20:06Z","nid":"1484096"} -->
 ## Using Wildcard Certificates for Browser Access Applications
 
 - Source: https://help.zscaler.com/zpa/using-wildcard-certificates-browser-access-applications
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Browser Access > Using Wildcard Certificates for Browser Access Applications
-- Last modified: 2026-11-11T03:31Z
+- Last modified: 2026-11-25T20:06Z
 - Summary: Information about wildcard certificates and how they can be used when defining Browser Access-enabled web applications for Private Access.
 
 Private Access (ZPA) supports using wildcard certificates when defining Browser Access applications within an application segment. You can use a wildcard certificate for multiple fully qualified domain names (FQDNs) within a single application segment or within multiple application segments.
@@ -2032,13 +2032,13 @@ The table covers:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/viewing-business-continuity-insights","lastmod":"2026-10-09T14:08Z","nid":"1540856"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/viewing-business-continuity-insights","lastmod":"2026-11-27T06:06Z","nid":"1540856"} -->
 ## Viewing Business Continuity Insights
 
 - Source: https://help.zscaler.com/zpa/viewing-business-continuity-insights
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Dashboard & Diagnostics > Applications & Users Monitoring > Applications & Users Insights > Viewing Business Continuity Insights
-- Last modified: 2026-10-09T14:08Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: How to view and understand Private Access Business Continuity insights.
 
 The Business Continuity Insights page provides analysis of Private Access (ZPA) Business Continuity configurations and Private Cloud Controller data for your organization.
@@ -3764,13 +3764,13 @@ Zero trust has become a popular model for secure user access to applications and
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/zpa-app-connector-software-by-platform","lastmod":"2026-11-19T11:47Z","nid":"1485956"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/zpa-app-connector-software-by-platform","lastmod":"2026-11-25T10:06Z","nid":"1485956"} -->
 ## App Connector Software by Platform
 
 - Source: https://help.zscaler.com/zpa/zpa-app-connector-software-by-platform
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > App Connector Management > App Connector Deployment Guides for Supported Platforms > App Connector Software by Platform
-- Last modified: 2026-11-19T11:47Z
+- Last modified: 2026-11-25T10:06Z
 - Summary: The current App Connector software downloads by platform.
 
 App Connectors are supported on [many different platforms](https://help.zscaler.com/zpa/app-connector-management/app-connector-deployment-guides-supported-platforms). Each supported platform has an App Connector image you can use to deploy App Connectors on that platform. To learn more, see [App Connector Deployment Guides for Supported Platforms](https://help.zscaler.com/zpa/app-connector-management/app-connector-deployment-guides-supported-platforms) for detailed deployment instructions.
@@ -3779,9 +3779,10 @@ The following platforms support App Connector software packages. Where applicabl
 
 | Platform | Software |
 | --- | --- |
-| Colocation / Service Centers |  |
+| Colocation / Service Locations |  |
 | [Nutanix AHV](https://help.zscaler.com/zpa/app-connector-deployment-guide-nutanix-ahv#deploy) | [STIG OVA](https://dist.private.zscaler.com/vms/VMware/2026.07/zpa-connector-el9-2026.07.ova) [STIG OVA checksum](https://dist.private.zscaler.com/vms/VMware/2026.07/zpa-connector-el9-2026.07.ova.sha256sum) |
 | [VMware](https://help.zscaler.com/zpa/connector-deployment-vmware-appliance-vmware-vcenter) | [STIG OVA](https://dist.private.zscaler.com/vms/VMware/2026.07/zpa-connector-el9-2026.07.ova) [STIG OVA checksum](https://dist.private.zscaler.com/vms/VMware/2026.07/zpa-connector-el9-2026.07.ova.sha256sum) |
+| KVM QCOW2 | [STIG OVA](https://dist.private.zscaler.com/vms/KVM/2026.11/zpa-connector-el9-2026.11.qcow2) [STIG OVA checksum](https://dist.private.zscaler.com/vms/KVM/2026.11/zpa-connector-el9-2026.11.qcow2.sha256sum) |
 | Clouds |  |
 | [Amazon Web Services (AWS)](https://help.zscaler.com/zpa/connector-deployment-guide-amazon-web-services#deploy) | [Private Access - AWS Marketplace (STIG Image)](https://aws.amazon.com/marketplace/pp/prodview-cvvqe5hxw2bku?sr=0-1&ref_=beagle&applicationId=AWSMPContessa) |
 | [Google Cloud Platform (GCP)](https://help.zscaler.com/zpa/app-connector-deployment-guide-google-cloud-platform) | [Private Access - GCP Marketplace (STIG Image)](https://console.cloud.google.com/marketplace/product/zpa-gcp-marketplace/zscaler-private-access-connector) |
@@ -4174,13 +4175,13 @@ This article provides a summary of all new features and enhancements released pe
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/zpa-private-service-edge-release-summary-2026","lastmod":"2026-11-19T11:03Z","nid":"1534307"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/zpa-private-service-edge-release-summary-2026","lastmod":"2026-11-29T01:00Z","nid":"1534307"} -->
 ## ZPA Private Service Edge Release Summary (2026)
 
 - Source: https://help.zscaler.com/zpa/zpa-private-service-edge-release-summary-2026
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Release Notes > ZPA Private Service Edge Release Notes > ZPA Private Service Edge Release Summary (2026)
-- Last modified: 2026-11-19T11:03Z
+- Last modified: 2026-11-29T01:00Z
 - Summary: Zscaler Private Access (ZPA) Private Service Edge release summary for updates deployed, per version, in 2026.
 
 This article provides a summary of all new features and enhancements released per Zscaler Private Access (ZPA) Private Service Edge version.
