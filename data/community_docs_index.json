@@ -1,6 +1,6 @@
 {
  "fetch_mode": "prerender",
- "generated_at": "2026-11-23T13:33:23Z",
+ "generated_at": "2026-11-30T14:17:31Z",
  "posts": {
   "https://community.zscaler.com/s/Articles/aSmPJ000009yj3V0AQ/exciting-news-new-content-types-now-available-on-zenith-community": {
    "category": "platform",
@@ -27276,9 +27276,16 @@
   },
   "https://community.zscaler.com/s/question/0D5PJ000016cxRO0AY/how-dns-with-zpa-works": {
    "category": "zpa",
-   "hash": "290e91192a354eed",
-   "lastmod": "2026-11-20T17:59:18.000Z",
+   "hash": "5855bf3487e48ef6",
+   "lastmod": "2026-11-24T14:10:06.000Z",
    "title": "How DNS with ZPA works?",
+   "type": "question"
+  },
+  "https://community.zscaler.com/s/question/0D5PJ000017BUY20AO/not-able-to-login-for-the-certification-program": {
+   "category": "platform",
+   "hash": "8e4ea45aaae07d57",
+   "lastmod": "2026-11-27T14:29:57.000Z",
+   "title": "Not able to login for the certification program",
    "type": "question"
   }
  },

@@ -1,7 +1,7 @@
 # Zscaler Zenith Community — ZPA — Private Access (part 1)
 
 Source: https://community.zscaler.com
-Generated: 2026-11-23 13:33 UTC
+Generated: 2026-11-30 14:17 UTC
 Posts in this file: 325
 
 > これはユーザー投稿のコミュニティフォーラムの内容であり、Zscaler の公式ドキュメントではない。
@@ -67040,12 +67040,12 @@ Copyright 2008-2026 Zscaler
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000016cxRO0AY/how-dns-with-zpa-works","lastmod":"2026-11-20T17:59:18.000Z","id":"0D5PJ000016cxRO0AY"} -->
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000016cxRO0AY/how-dns-with-zpa-works","lastmod":"2026-11-24T14:10:06.000Z","id":"0D5PJ000016cxRO0AY"} -->
 ## How DNS with ZPA works?
 
 - Source: https://community.zscaler.com/s/question/0D5PJ000016cxRO0AY/how-dns-with-zpa-works
 - Type: Q&A
-- Last activity: 2026-11-20T17:59:18.000Z
+- Last activity: 2026-11-24T14:10:06.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 ZPA - Forwarding

@@ -1,8 +1,8 @@
 # Zscaler Zenith Community — Platform / 認証 / 管理 / ログ (part 2)
 
 Source: https://community.zscaler.com
-Generated: 2026-11-23 13:33 UTC
-Posts in this file: 138
+Generated: 2026-11-30 14:17 UTC
+Posts in this file: 139
 
 > これはユーザー投稿のコミュニティフォーラムの内容であり、Zscaler の公式ドキュメントではない。
 
@@ -24468,4 +24468,115 @@ FAQ
 Copyright 2008-2026 Zscaler
 
 ZAB for user provisioning and Hosted DB for authentication
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000017BUY20AO/not-able-to-login-for-the-certification-program","lastmod":"2026-11-27T14:29:57.000Z","id":"0D5PJ000017BUY20AO"} -->
+## Not able to login for the certification program
+
+- Source: https://community.zscaler.com/s/question/0D5PJ000017BUY20AO/not-able-to-login-for-the-certification-program
+- Type: Q&A
+- Last activity: 2026-11-27T14:29:57.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Certification
+
+sankthakare
+
+(Partner) asked a question
+
+18h ago
+
+Not able to login for the certification program
+
+Im not able to login for the certification program. Im getting SSO error while accesing the certification portal.
+
+Certification
+
+Associated Tags
+
+certification
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+1/12/2024
+
+at
+
+04:57 AM
+
+ZIA administrator certification
+
+Certification
+
+User16739629112679781823
+
+1,389
+
+1389 Views
+
+0 Likes
+
+2 Comments
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Not able to login for the certification program
 <!-- /ZS-POST -->
