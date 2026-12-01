@@ -3083,7 +3083,7 @@ Microsoft Entra プロビジョニング サービスを使用すると、アプ
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/zendesk-provisioning-tutorial
 - Service: entra-id / saas-apps
-- Article date: 2026-03-25
+- Article date: 2026-11-03
 - Summary: Microsoft Entra ID から Zendesk に対してユーザー アカウントを自動的にプロビジョニングおよびプロビジョニング解除する方法を学習します。
 
 この記事では、自動ユーザー プロビジョニングを構成するために Zendesk ID と Microsoft Entra ID の両方で実行する必要がある手順について説明します。 構成すると、Microsoft Entra ID で、Microsoft Entra プロビジョニング サービスを使用して、[Zendesk](http://www.zendesk.com/) に対するユーザーとグループのプロビジョニングおよびプロビジョニング解除が自動的に行われます。 このサービスが実行する内容、しくみ、よく寄せられる質問の重要な詳細については、「[Microsoft Entra ID による SaaS アプリへのユーザー プロビジョニングとプロビジョニング解除の自動化](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning)」を参照してください。
@@ -3105,10 +3105,18 @@ Microsoft Entra プロビジョニング サービスを使用すると、アプ
 - 管理者権限がある Zendesk のユーザー アカウント。
 - Professional プラン以上が有効になっている Zendesk テナント。
 
+Important
+
+Zendesk は、[API トークンの廃止](https://support.zendesk.com/hc/en-us/articles/10840968198042-Announcing-the-removal-of-API-tokens-as-an-authentication-method-for-API-requests)の一環として、2026 年 10 月 27 日から新しい API トークンの作成を制限しており、2027 年 4 月 30 日にすべての API トークンを完全に非アクティブ化する予定です。
+
+**Zendesk を使用して Microsoft Entra の自動プロビジョニング**を設定しているお客様で、API トークンを作成できない場合は、**Zendesk サポートまたは担当の Zendesk アカウント マネージャー**に連絡し、API トークン作成のアクセス権を復元するための例外措置を要求してください。
+
+Microsoft Entraでは、Zendesk プロビジョニング コネクタ向けに**OAuth クライアント資格情報認証の導入に取り組んでいます**。 このサポートが利用可能になるまで、お客様は上記の例外プロセスを使用して新しいプロビジョニング統合を構成できます。
+
 ### 手順 1: プロビジョニングの展開を計画する
 
 1. [プロビジョニング サービスのしくみ](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning)を確認します。
-2. プロビジョニングの対象範囲にいるユーザーを決定します。
+2. [プロビジョニングのスコープ](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/define-conditional-rules-for-provisioning-user-accounts)に含めるユーザーを決定します。
 3. [Microsoft Entra ID と Zendesk の間でマップする](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/customize-application-attributes)データを決定します。
 
 ### 手順 2: Microsoft Entra ID を使用したプロビジョニングをサポートするように Zendesk を構成する
@@ -5363,7 +5371,7 @@ Microsoft マイ アプリを使用して、任意のモードでアプリケー
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/zoho-one-provisioning-tutorial
 - Service: entra-id / saas-apps
-- Article date: 2026-03-25
+- Article date: 2026-10-30
 - Summary: Microsoft Entra ID から Zoho One にユーザー アカウントを自動的にプロビジョニングおよびプロビジョニング解除する方法について説明します。
 
 この記事では、自動ユーザー プロビジョニングを構成するために Zoho One と Microsoft Entra ID の両方で実行する必要がある手順について説明します。 構成すると、Microsoft Entra ID は、Microsoft Entra プロビジョニング サービスを使用して、[Zoho One](https://www.zoho.com) にユーザーとグループを自動的にプロビジョニングし、解除します。 このサービスの機能、しくみ、よく寄せられる質問の重要な詳細については、「[Microsoft Entra ID](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning)を使用して SaaS アプリケーションへのユーザー プロビジョニングとプロビジョニング解除を自動化する」を参照してください。
@@ -5373,9 +5381,9 @@ Microsoft マイ アプリを使用して、任意のモードでアプリケー
 - Zoho One でユーザーを作成します。
 - アクセスが不要になった Zoho One のユーザーを削除します。
 - Microsoft Entra ID と Zoho One の間でユーザー属性の同期を維持します。
-- Zoho One でグループとグループ メンバーシップを設定する
-- [Zoho Oneでのシングルサインオンの使用](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/zohoone-tutorial)（推奨）。
-- コード認証許可フロー認証がサポートされています。
+- Zoho One でグループとグループ メンバーシップをプロビジョニングする
+- Zoho One への[シングルサインオン](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/zohoone-tutorial)（推奨）。
+- Code Auth Grant フローによる認証に対応しています。
 
 ### 前提 条件
 
@@ -5385,11 +5393,11 @@ Microsoft マイ アプリを使用して、任意のモードでアプリケー
 - 次のいずれかのロール: [アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)、[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)、または [アプリケーション所有者](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions#owned-enterprise-applications)。
 - Zoho One の管理者アカウント。
 
-### 手順 1: プロビジョニングのデプロイを計画する
+### 手順 1:プロビジョニングのデプロイを計画する
 
 1. プロビジョニング サービスの [のしくみ](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning)について説明します。
-2. プロビジョニングの対象範囲にいるユーザーを決定します。
-3. Microsoft Entra ID と Zoho One [の間でマップする](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/customize-application-attributes)データを決めます。
+2. [プロビジョニングのスコープ](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/define-conditional-rules-for-provisioning-user-accounts)に含めるユーザーを決定します。
+3. [Microsoft Entra ID と Zoho One の間でマップする](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/customize-application-attributes)データを決定します。
 
 ### 手順 2: Microsoft Entra ID を使用したプロビジョニングをサポートするように Zoho One を構成する
 
@@ -5412,65 +5420,69 @@ Microsoft Entra プロビジョニング サービスを使用すると、アプ
 
 #### Microsoft Entra ID で Zoho One の自動ユーザー プロビジョニングを構成するには:
 
-1. 少なくとも [クラウド アプリケーション管理者](https://entra.microsoft.com)として、[Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator) にサインインします。
-2. **Entra ID**&gt;**企業向けアプリケーション**を参照する
+1. [Azure ポータル](https://portal.azure.com)に、少なくとも[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
+2. **Microsoft Entra ID**&gt;**Enterprise アプリケーション** に移動します。
 
     [Image: [エンタープライズ アプリケーション] ブレードのスクリーンショット。]
 3. アプリケーションの一覧で [Zoho One 選択します。
 
     [Image: アプリケーションの一覧の Zoho One リンクのスクリーンショット。]
-4. **[プロビジョニング] タブ** を選択します。
+4. **[プロビジョニング]** タブを選択します。
 
-    [プロビジョニング] タブの [Image: スクリーンショット。]
+    [Image: [プロビジョニング] タブのスクリーンショット。]
 5. [ **+ 新しい構成**] を選択します。
 
-    [Image: 自動プロビジョニング タブのスクリーンショット。]
-6. [**管理者資格情報の**] セクションで、Zoho One テナント URL、承認エンドポイント、トークンエンドポイントを入力します。 [ **テスト接続]** を選択して、Microsoft Entra ID が Zoho One に接続できることを確認します。 接続に失敗した場合は、Zoho One アカウントに管理者アクセス許可があることを確認してから、もう一度やり直してください。
+    [Image: [プロビジョニング] タブの [自動] のスクリーンショット。]
+
+    Important
+
+    [Azure ポータル](https://portal.azure.com)で対話型の同意を必要とする OAuth ベースのプロビジョニング管理者資格情報を構成します。 Microsoft Entra 管理センターは現在、この承認フローをサポートしていません。 Azure ポータルで、**Microsoft Entra ID**&gt;**Enterprise アプリケーション**に移動し、アプリケーションを選択し、アクセスを承認する前に **[プロビジョニング**] を選択します。
+6. **管理者の資格情報**セクションで、Zoho One のテナント URL、認証エンドポイント、トークンのエンドポイントを入力します。 [ **テスト接続]** を選択して、Microsoft Entra ID が Zoho One に接続できることを確認します。 接続に失敗した場合は、Zoho One アカウントに管理者アクセス許可があることを確認してから、もう一度やり直してください。
 
     [Image: トークンのスクリーンショット。]
 
     手記
 
-    - Zoho One のテナント URL、承認エンドポイント、トークン エンドポイントはすべてリージョン固有です。 入力する際は注意してください。
-    - **承認エンドポイント** には、常に値を入力するときに `?access_type=offline&prompt=consent&response_type=code&state=&client_id=1000.T3YYZHB8J5Y2BQ185U2FWOIKREUWAH&scope=ZohoOne.SCIM.ALL&redirect_uri=https%3A%2f%2fportal.azure.com%2fTokenAuthorize` を追加する必要があります (たとえば、リージョンが米国の場合は、入力する承認エンドポイントを `https://accounts.zoho.com/oauth/v2/auth?access_type=offline&prompt=consent&response_type=code&state=&client_id=1000.T3YYZHB8J5Y2BQ185U2FWOIKREUWAH&scope=ZohoOne.SCIM.ALL&redirect_uri=https%3A%2f%2fportal.azure.com%2fTokenAuthorize`する必要があります)。
+    - Zoho One のテナント URL、承認エンドポイント、トークン エンドポイントはすべてリージョン固有です。 入力の際は注意してください。
+    - 値を入力するときは、**Authorization Endpoint** は常に末尾に`?access_type=offline&prompt=consent&response_type=code&state=&client_id=1000.T3YYZHB8J5Y2BQ185U2FWOIKREUWAH&scope=ZohoOne.SCIM.ALL&redirect_uri=https%3A%2f%2fportal.azure.com%2fTokenAuthorize`を付ける必要があります（たとえば、リージョンが米国の場合、入力する Authorization Endpoint は`https://accounts.zoho.com/oauth/v2/auth?access_type=offline&prompt=consent&response_type=code&state=&client_id=1000.T3YYZHB8J5Y2BQ185U2FWOIKREUWAH&scope=ZohoOne.SCIM.ALL&redirect_uri=https%3A%2f%2fportal.azure.com%2fTokenAuthorize`である必要があります）。
 7. [ **作成]** を選択して構成を作成します。
 8. [**概要**] ページで **[プロパティ**] を選択します。
 9. **[編集**] アイコンを選択してプロパティを編集します。 通知メールを有効にし、検疫通知を受信する電子メールを提供します。 **誤削除防止を**有効にします。 **[適用]** を選択して変更を保存します。
 
     [Image: プロビジョニングプロパティのスクリーンショット。]
 10. 左側のパネルで **[属性マッピング** ] を選択し、ユーザーを選択 **します**。
-11. **属性マッピング** セクションで、Microsoft Entra ID から Zoho One に同期されるユーザー属性を確認します。 Zoho One のユーザー アカウントを更新操作で照合するために、"一致する属性**" として選択された** プロパティが使用されます。 [一致するターゲット属性](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/customize-application-attributes)を変更する場合は、Zoho One API がその属性に基づくユーザーのフィルター処理をサポートしていることを確認する必要があります。 **[** 保存] ボタンを選択して、変更をコミットします。
+11. **属性マッピング** セクションで、Microsoft Entra ID から Zoho One に同期されるユーザー属性を確認します。 **Matching** プロパティとして選択されている属性は、更新処理で Zoho One のユーザー アカウントとの照合に使用されます。 [一致するターゲット属性](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/customize-application-attributes)を変更する場合は、Zoho One API がその属性に基づくユーザーのフィルター処理をサポートしていることを確認する必要があります。 **[** 保存] ボタンを選択して、変更をコミットします。
 
     | 属性 | タイプ | フィルター処理でサポートされます | Zoho One で必須 |
     | --- | --- | --- | --- |
     | ユーザー名 | 糸 | ✓ | ✓ |
     | アクティブ | ブール値 |  |  |
-    | 表示名 | 糸 |  |  |
+    | displayName | 糸 |  |  |
     | タイトル | 糸 |  |  |
-    | emails[type eq "仕事"].value | 糸 |  |  |
+    | emails[type eq "work"].value | 糸 |  |  |
     | 優先言語 | 糸 |  |  |
-    | 名前.名 | 糸 |  |  |
-    | 名前.姓 | 糸 |  |  |
-    | 名前.整形済み | 糸 |  |  |
+    | name.givenName | 糸 |  |  |
+    | name.familyName | 糸 |  |  |
+    | name.formatted | 糸 |  |  |
     | 優先言語 | 糸 |  |  |
-    | addresses[type eq "work"].フォーマット済み | 糸 |  |  |
-    | アドレス[タイプ eq "作業"].ストリートアドレス | 糸 |  |  |
+    | addresses[type eq "work"].formatted | 糸 |  |  |
+    | addresses[type eq "work"].streetAddress | 糸 |  |  |
     | アドレス[タイプ eq "職場"].ローカリティ | 糸 |  |  |
-    | アドレス[タイプが"仕事"に等しい].地域 | 糸 |  |  |
-    | addresses[タイプ eq "work"].郵便番号 | 糸 |  |  |
-    | アドレス[タイプ Eq "仕事"].国 | 糸 |  |  |
-    | 電話番号[タイプ eq "携帯"].値 | 糸 |  |  |
-    | phoneNumbers[type eq "ファックス"].value | 糸 |  |  |
-    | phoneNumbers[タイプが "職場" の場合].値 | 糸 |  |  |
-    | エクスターナルID | 糸 |  |  |
+    | addresses[type eq "work"].region | 糸 |  |  |
+    | addresses[type eq "work"].postalCode | 糸 |  |  |
+    | addresses[type eq "work"].country | 糸 |  |  |
+    | phoneNumbers[type eq "mobile"].value | 糸 |  |  |
+    | phoneNumbers[type eq "fax"].value | 糸 |  |  |
+    | phoneNumbers[type eq "work"].value | 糸 |  |  |
+    | externalId | 糸 |  |  |
 12. **[グループ]** を選びます。
-13. **属性マッピング** セクションで、Microsoft Entra ID から Zoho One に同期されるグループ属性を確認します。 **照合のために選択された** プロパティとしての属性は、更新操作において Zoho One のグループを照合するために使用されます。 **[** 保存] ボタンを選択して、変更をコミットします。
+13. **属性マッピング** セクションで、Microsoft Entra ID から Zoho One に同期されるグループ属性を確認します。 **Matching** プロパティとして選択されている属性は、更新操作で Zoho One のグループとの照合に使用されます。 **[** 保存] ボタンを選択して、変更をコミットします。
 
     | 属性 | タイプ | フィルター処理でサポートされます | Zoho One で必須 |
     | --- | --- | --- | --- |
-    | 表示名 | 糸 | ✓ | ✓ |
-    | メンバー | 参考 |  |  |
-    | エクスターナルID | 糸 |  |  |
+    | displayName | 糸 | ✓ | ✓ |
+    | members | リファレンス |  |  |
+    | externalId | 糸 |  |  |
 14. スコープ フィルターを構成するには、スコープ フィルターに関する記事に記載されている手順 [を](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/define-conditional-rules-for-provisioning-user-accounts)参照してください。
 15. [オンデマンド プロビジョニングを](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/provision-on-demand)使用して、少数のユーザーとの同期を検証してから、組織内でより広範にデプロイします。
 16. プロビジョニングの準備ができたら、[**概要**] ページから [**プロビジョニングの開始**] を選択します。
@@ -6038,7 +6050,7 @@ Zoom for Government に対して Microsoft Entra SSO を構成してテストす
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/zoom-provisioning-tutorial
 - Service: entra-id / saas-apps
-- Article date: 2026-06-11
+- Article date: 2026-10-30
 - Summary: Microsoft Entra ID から Zoom に対してユーザー アカウントを自動的にプロビジョニングおよびプロビジョニング解除する方法について説明します。
 
 この記事では、自動ユーザー プロビジョニングを構成するために Zoom ID と Microsoft Entra ID の両方で実行する必要がある手順について説明します。 構成の済んだ Microsoft Entra ID では、[Zoom](https://zoom.us/pricing/) に対するユーザーのプロビジョニングとプロビジョニング解除が、Microsoft Entra プロビジョニング サービスによって自動的に行われます。 このサービスが実行する内容、しくみ、よく寄せられる質問の重要な詳細については、「[Microsoft Entra ID による SaaS アプリへのユーザー プロビジョニングとプロビジョニング解除の自動化](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning)」を参照してください。
@@ -6062,7 +6074,7 @@ Zoom は、次の [国内クラウド デプロイ](https://learn.microsoft.com/
 
 - [Microsoft Entra テナント](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-create-new-tenant)。
 - プロビジョニングを構成するための[アクセス許可](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference)を持つ Microsoft Entra ID のユーザー アカウント ([アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)、[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)、[アプリケーション所有者](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions#owned-enterprise-applications)など)。
-- [Zoom のテナント](https://zoom.us/pricing)。
+- [Zoom テナント](https://zoom.us/pricing)。
 - 管理者のアクセス許可がある Zoom のユーザー アカウント。
 
 ### 手順1: プロビジョニング デプロイメントを計画する
@@ -6088,19 +6100,23 @@ Microsoft Entra プロビジョニング サービスを使用すると、アプ
 
 #### Zoom in Microsoft Entra ID の自動ユーザー プロビジョニングを構成する
 
-1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
-2. **Entra ID**&gt;**エンタープライズアプリ**&gt;**すべてのアプリケーション**に移動します。
+1. [Azure ポータル](https://portal.azure.com)に、少なくとも[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
+2. **Microsoft Entra ID**&gt;**Enterprise アプリケーション**&gt;**すべてのアプリケーション**を参照します。
 
-    [Image: エンタープライズ アプリケーション ブレードのスクリーンショット。]
+    [Image: [エンタープライズ アプリケーション] ブレードのスクリーンショット。]
 3. アプリケーションの一覧で **[Zoom]** を選択します。
 
-    [Image: アプリケーション リストの Zoom リンクのスクリーンショット。]
+    [Image: アプリケーション一覧の [Zoom] リンクのスクリーンショット。]
 4. **[プロビジョニング]** タブを選択します。
 
-    [Image: [プロビジョニング] オプションが強調表示された [管理] オプションのスクリーンショット。]
+    [Image: [プロビジョニング] オプションが強調表示されている [管理] オプションのスクリーンショット。]
 5. [ **+ 新しい構成**] を選択します。
 
     [Image: [新しい構成] のスクリーンショット。]
+
+    Important
+
+    [Azure ポータル](https://portal.azure.com)で対話型の同意を必要とする OAuth ベースのプロビジョニング管理者資格情報を構成します。 Microsoft Entra 管理センターは現在、この承認フローをサポートしていません。 Azure ポータルで、**Microsoft Entra ID**&gt;**Enterprise アプリケーション**に移動し、アプリケーションを選択し、アクセスを承認する前に **[プロビジョニング**] を選択します。
 6. **[管理者資格情報]** セクションにある **[OAuth2 Authorization Code Grant] (OAuth2 承認コードの付与)** を選択します。 `https://api.zoom.us/scim` に「」と入力し、[**承認]** を選択し、Zoom アカウントの管理者資格情報を入力していることを確認します。 [ **テスト接続]** を選択して、Microsoft Entra ID が Zoom に接続できることを確認します。 接続できない場合は、使用中の Zoom アカウントに管理者アクセス許可があることを確認してから、もう一度試します。
 
     [Image: Zoom プロビジョニング トークンのスクリーンショット。]

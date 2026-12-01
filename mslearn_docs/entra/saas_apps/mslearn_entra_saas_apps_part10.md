@@ -1,7 +1,7 @@
 # Microsoft Learn — Microsoft Entra / SaaS アプリ連携チュートリアル (part 10)
 
 Source: https://learn.microsoft.com/ja-jp/entra/
-Pages in this file: 69
+Pages in this file: 68
 
 ---
 
@@ -444,7 +444,7 @@ Fuze では、自動ユーザー プロビジョニングもサポートされ�
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/g-suite-provisioning-tutorial
 - Service: entra-id / saas-apps
-- Article date: 2025-03-09
+- Article date: 2026-11-16
 - Summary: Microsoft Entra ID から Google Cloud または Google Workspace にユーザー アカウントを自動的にプロビジョニングおよびプロビジョニング解除する方法について説明します。
 
 この記事では、自動ユーザー プロビジョニングを構成するために Google (Google Cloud または Google Workspace) と Microsoft Entra ID の両方で実行する必要がある手順について説明します。 構成すると、Microsoft Entra ID は、Microsoft Entra プロビジョニング サービスを使用してユーザーとグループを [Google Workspace](https://workspace.google.com/) に自動的にプロビジョニングおよびプロビジョニング解除します。 このサービスが実行する内容、しくみ、よく寄せられる質問の重要な詳細については、「[Microsoft Entra ID による SaaS アプリケーションへのユーザー プロビジョニングとプロビジョニング解除の自動化](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning)」を参照してください。
@@ -468,7 +468,7 @@ Fuze では、自動ユーザー プロビジョニングもサポートされ�
 - アクティブなサブスクリプションを持つ Microsoft Entra ユーザー アカウント。 まだアカウントがない場合は、[無料でアカウントを作成する](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)ことができます。
 - 次のいずれかのロール:
     - [アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [クラウドのアプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
+    - [クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
     - [アプリケーション所有者](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions#owned-enterprise-applications)。
 
 - [G Suite テナント](https://gsuite.google.com/pricing.html)
@@ -488,10 +488,10 @@ Microsoft Entra ID での自動ユーザー プロビジョニング用に G Sui
 
     [Image: G Suite のセキュリティ]
 
-    [Image: G Suiteをさらに表示]
+    [Image: G Suite もっと見る]
 2. **[Security -&gt; Access and data control -&gt; API Controls**] に移動します。[**内部のドメイン所有アプリを信頼**する] チェック ボックスをオンにし、[保存] を選択**します**。
 
-    [Image: G Suite の API]
+    [Image: G Suite API]
 
     重要
 
@@ -500,21 +500,21 @@ Microsoft Entra ID での自動ユーザー プロビジョニング用に G Sui
 
     1. [G Suite 管理コンソール](https://admin.google.com/)で、**[アカウント] -&gt; [ドメイン] -&gt;[ドメインの管理]** に移動します。
 
-        [Image: G Suite のドメイン]
+        [Image: G Suite ドメイン]
     2. [ドメインの管理] ページで、[ **ドメインの追加**] を選択します。
 
         [Image: G Suite のドメインの追加]
     3. [別のドメインを追加] を選択し、追加するドメインの名前を入力します。
 
-        [Image: G Suite のドメイン確認]
+        [Image: G Suite Verify Domain]
     4. [ **ドメインの&の開始確認の追加 ** ] を選択します。 次に、手順に従って、ドメイン名を所有していることを確認します。 Google でドメインを検証する方法に関する包括的な手順については、「[サイトの所有権を確認する](https://support.google.com/webmasters/answer/35179)」を参照してください。
     5. G Suite に追加しようとしているすべてのその他のドメインについて、前の手順を繰り返します。
 4. 次に、G Suite でユーザー プロビジョニングを管理するためにどの管理者アカウントを使用するかを決定します。 **[アカウント]-&gt;[管理者 ロール]** に移動します。
 
-    [Image: G Suite の管理者]
+    [Image: G Suite 管理者]
 5. そのアカウントの **[Admin role] (管理者ロール)** で、そのロールの **[特権]** を編集します。 このアカウントをプロビジョニングに使用できるように、 **[Admin API Privileges](管理 API の権限)** がすべて有効になっていることを確認します。
 
-    [Image: G Suite の管理者権限]
+    [Image: G Suite 管理者特権]
 
 ### 手順 3: Microsoft Entra アプリケーション ギャラリーから G Suite を追加する
 
@@ -537,8 +537,8 @@ G Suite の Directory API エンドポイントの詳細については、[Direc
 
 #### Microsoft Entra ID で G Suite に対する自動ユーザー プロビジョニングを構成するには:
 
-1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
-2. **Entra ID**&gt;**エンタープライズアプリケーション**に移動します。
+1. [Azure ポータル](https://portal.azure.com)に、少なくとも[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
+2. **Microsoft Entra ID**&gt;**Enterprise アプリケーション** に移動します。
 
     [Image: [エンタープライズ アプリケーション] ブレード]
 
@@ -548,16 +548,20 @@ G Suite の Directory API エンドポイントの詳細については、[Direc
     [Image: アプリケーションの一覧の G Suite のリンク]
 4. [プロビジョニング] タブ **を** 選択します。[ **作業の開始] を選択します**。
 
-    [Image: [プロビジョニング] オプションが強調表示された [管理] オプションのスクリーンショット。]
+    [Image: [プロビジョニング] オプションが強調表示されている [管理] オプションのスクリーンショット。]
 5. 設定 **+ 新しい構成**。
 
     [Image: [プロビジョニング] タブの [自動] のスクリーンショット。]
+
+    重要
+
+    [Azure ポータル](https://portal.azure.com)で対話型の同意を必要とする OAuth ベースのプロビジョニング管理者資格情報を構成します。 Microsoft Entra 管理センターは現在、この承認フローをサポートしていません。 Azure ポータルで、**Microsoft Entra ID**&gt;**Enterprise アプリケーション**に移動し、アプリケーションを選択し、アクセスを承認する前に **[プロビジョニング**] を選択します。
 6. [ **管理者資格情報** ] セクションで、[ **承認**] を選択します。 新しいブラウザー ウィンドウで Google 承認ダイアログ ボックスにリダイレクトされます。
 
     [Image: G Suite の承認]
 7. Microsoft Entra に G Suite テナントを変更するためのアクセス許可を付与することを確認します。 **[Accept](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/承認)** を選択します。
 
-    [Image: G Suite のテナントの承認]
+    [Image: G Suite テナント認証]
 8. **[テスト接続]** を選択して、Microsoft Entra ID が G Suite に接続できることを確認します。 接続できない場合は、使用中の G Suite アカウントに管理者アクセス許可があることを確認してから、もう一度試します。 その後、**承認**手順を再び試します。
 9. [ **作成]** を選択して構成を作成します。
 10. [**概要**] ページで **[プロパティ**] を選択します。
@@ -574,74 +578,74 @@ G Suite の Directory API エンドポイントの詳細については、[Direc
 | 属性 | タイプ |
 | --- | --- |
 | 主要なメールアドレス | 糸 |
-| 関係。[type eq "manager"].value | 糸 |
+| relations.[type eq "manager"].value | 糸 |
 | name.familyName | 糸 |
 | name.givenName | 糸 |
 | suspended | 糸 |
 | externalIds。[type eq "custom"].value | 糸 |
-| externalIds。[type eq "organization"].value | 糸 |
-| アドレス。[種類 eq "勤務"].国 | 糸 |
+| externalIds.[type eq "organization"].value | 糸 |
+| addresses.[type eq "work"].country | 糸 |
 | アドレス。[type eq "work"].streetAddress | 糸 |
 | アドレス。[type eq "work"].region | 糸 |
-| アドレス。[type eq "work"].locality | 糸 |
+| addresses.[type eq "work"].locality | 糸 |
 | アドレス。[type eq "work"].postalCode | 糸 |
 | 電子メール。[type eq "work"].アドレス | 糸 |
-| 組織。[type eq "work"].部門 | 糸 |
+| organizations.[type eq "work"].department | 糸 |
 | 組織。[type eq "work"].title | 糸 |
-| phoneNumbers。[type eq "work"].value | 糸 |
-| phoneNumbers。[type eq "mobile"].value | 糸 |
-| phoneNumbers。[type eq "work\_fax"].value | 糸 |
+| phoneNumbers.[type eq "work"].value | 糸 |
+| phoneNumbers.[type eq "mobile"].value | 糸 |
+| phoneNumbers.[type eq "work\_fax"].value | 糸 |
 | 電子メール。[type eq "work"].アドレス | 糸 |
-| 組織。[type eq "work"].部門 | 糸 |
+| organizations.[type eq "work"].department | 糸 |
 | 組織。[type eq "work"].title | 糸 |
-| アドレス。[type eq "home"].国 | 糸 |
+| addresses.[type eq "home"].country | 糸 |
 | アドレス。[type eq "home"].フォーマット済み | 糸 |
 | アドレス。[type eq "home"].ローカリティ | 糸 |
 | 住所。[type eq "home"].郵便番号 | 糸 |
-| アドレス。[type eq "home"].region | 糸 |
-| アドレス。[type eq "home"].streetAddress | 糸 |
+| addresses.[type eq "home"].region | 糸 |
+| addresses.[type eq "home"].streetAddress | 糸 |
 | アドレス。[type eq "other"].country | 糸 |
-| アドレス。[type eq "other"].フォーマット済み | 糸 |
-| アドレス。「type eq "other"」のlocality | 糸 |
-| アドレス。[type eq "other"].postalCode | 糸 |
+| addresses.[type eq "other"].formatted | 糸 |
+| addresses.[type eq "other"].locality | 糸 |
+| addresses.[type eq "other"].postalCode | 糸 |
 | アドレス。[type eq "other"].region | 糸 |
 | 住所。[タイプ eq "その他"].ストリートアドレス | 糸 |
 | アドレス。[type eq "work"].formatted | 糸 |
 | 次回ログイン時にパスワードを変更する | 糸 |
-| 電子メール。[type eq "ホーム"].address | 糸 |
-| 電子メール。[type eq "other"].address | 糸 |
-| externalIds。[type eq "account"].value | 糸 |
-| externalIds。[type eq "custom"].customType | 糸 |
-| externalIds。［type eq "customer"］。value | 糸 |
-| externalIds。[type eq "login\_id"].value | 糸 |
+| emails.[type eq "home"].address | 糸 |
+| emails.[type eq "other"].address | 糸 |
+| externalIds.[type eq "account"].value | 糸 |
+| externalIds.[type eq "custom"].customType | 糸 |
+| externalIds.[type eq "customer"].value | 糸 |
+| externalIds.[type eq "login\_id"].value | 糸 |
 | 外部識別子。[タイプ eq "ネットワーク"].値 | 糸 |
 | gender.type | 糸 |
 | 生成された不変のID | 糸 |
 | 識別子 | 糸 |
-| ims。[type eq "home"].protocol | 糸 |
-| Ims。[type eq "other"].protocol | 糸 |
-| ims。[type eq "work"].protocol | 糸 |
+| ims.[type eq "home"].protocol | 糸 |
+| ims.[type eq "other"].protocol | 糸 |
+| ims.[type eq "work"].protocol | 糸 |
 | グローバルアドレスリストに含める | 糸 |
 | ipWhitelisted | 糸 |
 | 組織。[type eq "school"].costCenter | 糸 |
 | 組織。[タイプ＝「学校」]。部門 | 糸 |
 | 組織。[type eq "school"].domain | 糸 |
 | 組織。[type eq "school"].fullTimeEquivalent | 糸 |
-| 組織。[type eq "school"].場所 | 糸 |
+| organizations.[type eq "school"].location | 糸 |
 | 組織。[type eq "school"].name | 糸 |
 | 組織。[type eq "school"].symbol | 糸 |
 | 組織。[type eq "school"].title | 糸 |
-| 組織。[type eq "work"]. コストセンター | 糸 |
+| organizations.[type eq "work"].costCenter | 糸 |
 | 組織。[type eq "work"].domain | 糸 |
-| 組織。[type eq "work"].フルタイム同等 | 糸 |
-| 組織。[type eq "work"].location | 糸 |
+| organizations.[type eq "work"].fullTimeEquivalent | 糸 |
+| organizations.[type eq "work"].location | 糸 |
 | 組織。[type eq "work"].name | 糸 |
 | 組織。[type eq "work"].symbol | 糸 |
 | OrgUnitPath | 糸 |
-| phoneNumbers。[type eq "home"].value | 糸 |
-| phoneNumbers。[type eq "other"].value | 糸 |
+| phoneNumbers.[type eq "home"].value | 糸 |
+| phoneNumbers.[type eq "other"].value | 糸 |
 | Web サイト。[type eq "home"].value | 糸 |
-| Web サイト。[type eq "other"].value | 糸 |
+| websites.[type eq "other"].value | 糸 |
 | Web サイト。[type eq "work"].value | 糸 |
 
 1. **[グループ]** を選びます。
@@ -685,7 +689,7 @@ G Suite の Directory API エンドポイントの詳細については、[Direc
 4. グループを Google Cloud / Google Workspace アプリケーションに割り当てます。
 5. 前の手順で作成したグループの直接メンバーとしてテスト ユーザーを割り当てるか、アクセス パッケージを使用してグループへのアクセス権を付与します。 このグループは、Google Cloud / Google Workspace での永続的な管理者以外のアクセスに使用できます。
 
-**グループの PIM を有効にする**
+**グループに対して PIM を有効にする**
 
 1. Microsoft Entra ID で 2 つ目のグループを作成します。 このグループは、Google Cloud / Google Workspace での管理者権限へのアクセスを提供します。
 2. グループを [Microsoft Entra PIM の管理](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/groups-discover-groups)下に置きます。
@@ -694,7 +698,7 @@ G Suite の Directory API エンドポイントの詳細については、[Direc
 5. オンデマンド プロビジョニングを使用して、Google Cloud / Google Workspace でグループを作成します。
 6. Google Cloud / Google Workspace にサインインし、2 番目のグループに対して管理タスクを実行するために必要なアクセス許可を割り当てます。
 
-PIM のグループの対象となったエンド ユーザーは、[グループ メンバーシップをアクティブ化する](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/groups-activate-roles#activate-a-role)ことで、Google Cloud / Google Workspace のグループへの JIT アクセスを取得できるようになりました。 割り当ての有効期限が切れると、ユーザーは Google Cloud / Google Workspace のグループから削除されます。 次の増分サイクル中に、プロビジョニング サービスはグループからユーザーを再度削除しようとします。 これにより、プロビジョニング ログにエラーが発生する可能性があります。 このエラーは、グループ メンバーシップが既に削除されているために発生します。 このエラー メッセージは無視することができます。
+PIM のグループの対象となったエンド ユーザーは、[グループ メンバーシップをアクティブ化する](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/groups-activate-roles#activate-a-role)ことで、Google Cloud / Google Workspace のグループへの JIT アクセスを取得できるようになりました。 割り当てがスケジュールされた有効期限に達すると、ユーザーは Google Cloud/Google Workspace のグループから削除されます。 次の増分サイクル中に、プロビジョニング サービスはグループからユーザーを再度削除しようとします。 これにより、プロビジョニング ログにエラーが発生する可能性があります。 このエラーは、グループ メンバーシップが既に削除されているために発生します。 このエラー メッセージは無視することができます。
 
 - ユーザーがアプリケーションにプロビジョニングされるまでにかかる時間
     - Microsoft Entra ID Privileged Identity Management (PIM) を使用したグループ メンバーシップのアクティブ化以外で、ユーザーを Microsoft Entra ID のグループに追加するとき:
@@ -703,6 +707,7 @@ PIM のグループの対象となったエンド ユーザーは、[グルー�
         - グループ メンバーシップは 2 から 10 分でプロビジョニングされます。 一度に行われる要求の数が多い場合、10 秒あたり 5 つの要求に調整されます。
         - 特定のアプリケーションのグループ メンバーシップをアクティブ化しようとするユーザーのうち、10 秒の期間内の最初の 5 人については、2 分から 10 分以内にアプリケーションでグループ メンバーシップがプロビジョニングされます。
         - 特定のアプリケーションのグループ メンバーシップをアクティブ化する 10 秒以内の 6 番目のユーザーの場合、グループ メンバーシップは次の同期サイクルでアプリケーションにプロビジョニングされます。 同期サイクルは 40 分ごとに実行されます。 調整の制限は、エンタープライズ アプリケーションごとに行われます。
+- スケジュールされた有効期限が切れる前にユーザーがアクティブな PIM グループ メンバーシップを手動で終了した場合、高速プロビジョニング解除はトリガーされません。 メンバーシップの削除は、次の定期的なプロビジョニング同期サイクル中に処理できます。最大で約 40 分かかる場合があります。 アクティブ化がスケジュールされた有効期限に達した場合、この早期終了の遅延は適用されません。
 - ユーザーが Google Cloud / Google Workspace の必要なグループにアクセスできない場合は、PIM のログとプロビジョニングのログを調べて、グループ メンバーシップが正常に更新されたことを確認してください。 ターゲット アプリケーションの設計方法によっては、グループ メンバーシップがアプリケーションで有効になるのに時間がかかる場合があります。
 - [Azure Monitor](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/application-provisioning-log-analytics) を使うと、お客様は障害に対するアラートを作成できます。
 
@@ -2753,7 +2758,7 @@ Microsoft マイ アプリを使用して、任意のモードでアプリケー
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/github-provisioning-tutorial
 - Service: entra-id / saas-apps
-- Article date: 2026-04-08
+- Article date: 2026-10-30
 - Summary: GitHub Enterprise Cloud でユーザー組織のメンバーシップを自動的にプロビジョニングおよびプロビジョニング解除するようにMicrosoft Entra IDを構成する方法について説明します。
 
 この記事の目的は、GitHub Enterprise Cloud組織のメンバーシップのプロビジョニングを自動化するために、GitHubとMicrosoft Entra IDで実行する必要がある手順を示すことです。
@@ -2780,7 +2785,7 @@ Github は、次の [国内クラウド デプロイ](https://learn.microsoft.co
 
 - GitHub Enterprise Cloud で作成されたGitHub組織は、GitHub Enterprise 課金プランが必要です。
 - 組織に対する管理者アクセス許可を持つGitHubのユーザー アカウント
-- [GitHub Enterprise Cloud 組織用に構成されたSAML](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/github-tutorial)
+- [GitHub Enterprise Cloud 組織用に構成された SAML](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/github-tutorial)
 - [ここで](https://help.github.com/en/github/setting-up-and-managing-organizations-and-teams/approving-oauth-apps-for-your-organization)説明するように、組織に OAuth アクセスが提供されていることを確認します
 - 1 つの組織に対する SCIM のプロビジョニングは、組織レベルで SSO が有効になっている場合のみサポートされます
 
@@ -2803,8 +2808,8 @@ Microsoft Entra IDでは、"割り当て" という概念を使用して、選�
 
 #### Microsoft Entra ID を使って GitHub に対して自動ユーザーアカウントプロビジョニングを設定する
 
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に少なくとも [Cloud アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
-2. **Entra ID**&gt;**Enterprise アプリケーション**に移動します。
+1. [Azure ポータル](https://portal.azure.com)に、少なくとも[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
+2. **Microsoft Entra ID**&gt;**Enterprise アプリケーション** に移動します。
 3. シングル サインオンのGitHubを既に構成している場合は、検索フィールドを使用してGitHubのインスタンスを検索します。
 4. GitHubのインスタンスを選択し、**Provisioning** タブを選択します。
 5. [ **+ 新しい構成**] を選択します。
@@ -2813,9 +2818,13 @@ Microsoft Entra IDでは、"割り当て" という概念を使用して、選�
 6. **テナント URL** フィールドに、GitHubテナント URL とシークレット トークンを入力します。 **Test Connection** を選択して、Microsoft Entra IDがGitHubに接続できることを確認します。 接続に失敗した場合は、GitHub アカウントに必要な管理者アクセス許可があることを確認してから、もう一度やり直してください。
 
     [Image: プロビジョニング テスト接続のスクリーンショット。]
+
+    Important
+
+    [Azure ポータル](https://portal.azure.com)で対話型の同意を必要とする OAuth ベースのプロビジョニング管理者資格情報を構成します。 Microsoft Entra 管理センターは現在、この承認フローをサポートしていません。 Azure ポータルで、**Microsoft Entra ID**&gt;**Enterprise アプリケーション**に移動し、アプリケーションを選択し、アクセスを承認する前に **[プロビジョニング**] を選択します。
 7. 新しいウィンドウで、管理者アカウントを使用してGitHubにサインインします。 結果の承認ダイアログで、プロビジョニングを有効にするGitHub組織を選択し、**Authorize** を選択します。 完了したら、Azure ポータルに戻り、プロビジョニング構成を完了します。
 
-    [Image: GitHub のサインインページを示すスクリーンショットです。]
+    [Image: GitHubのサインイン ページを示すスクリーンショット。]
 8. [ **作成]** を選択して構成を作成します。
 9. [**概要**] ページで **[プロパティ**] を選択します。
 10. **[編集**] アイコンを選択してプロパティを編集します。 通知メールを有効にし、検疫通知を受信する電子メールを提供します。 **誤削除防止を**有効にします。 **[適用]** を選択して変更を保存します。
@@ -8976,134 +8985,4 @@ HappyFox に対して Microsoft Entra SSO を構成してテストするには�
 2. **SAML** ボタンを選択して、Microsoft Entra アカウントを使用して HappyFox にログインします。
 
 マイ アプリの詳細については、「マイ アプリの [概要」を](https://support.microsoft.com/account-billing/sign-in-and-start-apps-from-the-my-apps-portal-2f3b1bae-0e5a-4a86-a33e-876fbd2a4510)参照してください。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/saas-apps/harmony-tutorial"} -->
-## Microsoft Entra ID で Harmony for Single sign-on を構成する - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/harmony-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
-- Summary: Microsoft Entra ID と Harmony との間でシングル サインオンを構成する方法について説明します。
-
-この記事では、Harmony と Microsoft Entra ID を統合する方法について説明します。 Harmony を Microsoft Entra ID と統合すると、次のことが可能になります。
-
-- Harmony にアクセスできるユーザーを Microsoft Entra ID で管理する。
-- ユーザーが自分の Microsoft Entra アカウントで Harmony に自動的にサインインできるように設定する。
-- 1 つの中央の場所でアカウントを管理します。
-
-### [前提条件]
-
-この記事で説明するシナリオでは、次の前提条件が既にあることを前提としています。
-
-- アクティブなサブスクリプションを持つ Microsoft Entra ユーザー アカウント。 まだアカウントがない場合は、[無料でアカウントを作成する](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)ことができます。
-- 次のいずれかのロール:
-    - [アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [クラウドのアプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [アプリケーション所有者](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions#owned-enterprise-applications)。
-
-- Harmony でのシングル サインオン (SSO) が有効なサブスクリプション。
-
-注
-
-このアプリケーションの識別子は固定文字列値であるため、1 つのテナントで構成できるインスタンスは 1 つだけです。
-
-### シナリオの説明
-
-この記事では、テスト環境で Microsoft Entra SSO を構成してテストします。
-
-- Harmony では、**IDP** Initiated SSO がサポートされます。
-
-### ギャラリーからの Harmony の追加
-
-Microsoft Entra ID への Harmony の統合を構成するには、ギャラリーからマネージド SaaS アプリの一覧に Harmony を追加する必要があります。
-
-1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
-2. **Entra ID**&gt;の**Enterprise apps**&gt;に移動し、**新しいアプリケーション**を選択します。
-3. **[ギャラリーから追加する]** セクションで、検索ボックスに「**Harmony**」と入力します。
-4. 結果のパネルから **[Harmony]** を選択し、アプリを追加します。 お使いのテナントにアプリが追加されるのを数秒待機します。
-
-または、 [エンタープライズ アプリ構成ウィザード](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration)を使用することもできます。 このウィザードでは、テナントにアプリケーションを追加したり、ユーザー/グループをアプリに追加したり、ロールを割り当てたり、SSO 構成を確認したりできます。 [Microsoft 365 ウィザードの詳細を確認します](https://learn.microsoft.com/ja-jp/microsoft-365/admin/misc/azure-ad-setup-guides)。
-
-### Harmony 用の Microsoft Entra SSO を構成およびテストする
-
-**B.Simon** というテスト ユーザーを使用して、Harmony に対する Microsoft Entra SSO を構成およびテストします。 SSO が機能するには、Microsoft Entra ユーザーと Harmony の関連ユーザー間にリンク関係を確立する必要があります。
-
-Harmony に対して Microsoft Entra SSO を構成およびテストするには、次の手順を実行します。
-
-1. **Microsoft Entra SSO を構成する**- ユーザーがこの機能を使用できるようにします。
-    1. **Microsoft Entra テスト ユーザーの作成** - B.Simon で Microsoft Entra のシングル サインオンをテストします。
-    2. **Microsoft Entra テスト ユーザーを割り当てる** - B.Simon が Microsoft Entra シングル サインオンを使用できるようにします。
-2. **Harmony の SSO の構成**- アプリケーション側でシングル サインオン設定を構成します。
-    1. **Harmony のテスト ユーザーの作成** - Harmony で、Microsoft Entra 内のユーザー B.Simon に対応するユーザーを作成し、Microsoft Entra の B.Simon にリンクさせます。
-3. **SSO のテスト** - 構成が機能するかどうかを確認します。
-
-### Microsoft Entra SSO の構成
-
-Microsoft Entra SSO を有効にするには、次の手順に従います。
-
-1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
-2. **Entra ID**&gt;**Enterprise apps**&gt;**Harmony**&gt;**シングルサインオン**にアクセスします。
-3. **[シングル サインオン方式の選択]** ページで、 **[SAML]** を選択します。
-4. [ **SAML でのシングル サインオンの設定** ] ページで、[ **基本的な SAML 構成** ] の鉛筆アイコンを選択して設定を編集します。
-
-    [Image: 基本的なSAML構成の編集]
-5. **基本的な SAML 構成** セクションでは、アプリケーションは事前に構成されており、必要な URL は既に Azure に事前に設定されています。 ユーザーは、[保存] ボタンを選択して構成を **保存** する必要があります。
-6. Harmony アプリケーションは、特定の形式の SAML アサーションを使用するため、カスタム属性のマッピングを SAML トークンの属性の構成に追加する必要があります。 次のスクリーンショットは、既定の属性の一覧を示しています。
-
-    [Image: 画像]
-7. その他に、Harmony アプリケーションでは、いくつかの属性が SAML 応答で返されることが想定されています。それらの属性を次に示します。 これらの属性も事前に設定されていますが、要件に従って確認できます。
-
-    | 名前 | ソース属性 |
-    | --- | --- |
-    | Email | user.userprincipalname |
-8. [ **SAML でのシングル サインオンの設定** ] ページの [ **SAML 署名証明書** ] セクションで、 **証明書 (Base64)** を探し、[ **ダウンロード** ] を選択して証明書をダウンロードし、コンピューターに保存します。
-
-    [Image: 証明書のダウンロード リンク]
-9. **[Harmony のセットアップ]** セクションで、要件に基づいて適切な URL をコピーします。
-
-    [Image: 構成 URL をコピーする]
-
-#### Microsoft Entra テスト ユーザーを作成する
-
-このセクションでは、B.Simon というテスト ユーザーを作成します。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に[ユーザー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#user-administrator)以上でサインインしてください。
-2. **Entra ID**&gt;**Users** に移動します。
-3. 画面の上部で **[新しいユーザー]**&gt;**[新しいユーザーの作成]** を選択します。
-4. **[ユーザー]**プロパティで、以下の手順を実行します。
-    1. [ **表示名** ] フィールドに「 `B.Simon`」と入力します。
-    2. **[ユーザー プリンシパル名]** フィールドに「username@companydomain.extension」と入力します。 たとえば、`B.Simon@contoso.com` のようにします。
-    3. **[パスワードを表示]** チェック ボックスをオンにし、 **[パスワード]** ボックスに表示された値を書き留めます。
-    4. **[Review + create](レビュー + 作成)** を選択します。
-5. **を選択して**を作成します。
-
-#### Microsoft Entra テスト ユーザーを割り当てる
-
-このセクションでは、B.Simon に Harmony へのアクセスを許可することで、このユーザーがシングル サインオンを使用できるようにします。
-
-1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
-2. **Entra ID**&gt;**エンタープライズ アプリケーション**&gt;**Harmony** を参照してください。
-3. アプリの概要ページで、 **[管理]** セクションを見つけて、 **[ユーザーとグループ]** を選択します。
-4. **[ユーザーの追加]** を選択し、 **[割り当ての追加]** ダイアログで **[ユーザーとグループ]** を選択します。
-5. [ **ユーザーとグループ** ] ダイアログで、[ユーザー] の一覧から **B.Simon** を選択し、画面の下部にある **[選択** ] ボタンを選択します。
-6. SAML アサーションにロール値が必要な場合は、[ **ロールの選択** ] ダイアログで、一覧からユーザーに適したロールを選択し、画面の下部にある **[選択** ] ボタンを選択します。
-7. **[割り当ての追加]** ダイアログで、 **[割り当て]** ボタンを選択します。
-
-### Harmony の SSO の構成
-
-**Harmony** 側でシングル サインオンを構成するには、ダウンロードした**証明書 (Base64)** とアプリケーション構成からコピーした適切な URL を [Harmony サポート チーム](https://us.moodmedia.com/contact-us/)に送信する必要があります。 この設定は、SAML SSO 接続が両方の側で正しく設定されるように設定します。
-
-#### Harmony のテスト ユーザーの作成
-
-このセクションでは、Harmony で Britta Simon というユーザーを作成します。 [Harmony サポート チーム](https://us.moodmedia.com/contact-us/)と連携して、Harmony プラットフォームにユーザーを追加してください。 シングル サインオンを使用する前に、ユーザーを作成してアクティブ化する必要があります。
-
-### SSO のテスト
-
-このセクションでは、次のオプションを使用して Microsoft Entra のシングル サインオン構成をテストします。
-
-- [ **このアプリケーションをテスト**する] を選択すると、SSO を設定した Harmony に自動的にサインインします。
-- Microsoft マイ アプリを使用できます。 マイ アプリで [Harmony] タイルを選択すると、SSO を設定した Harmony に自動的にサインインします。 マイ アプリの詳細については、[マイ アプリの概要](https://support.microsoft.com/account-billing/sign-in-and-start-apps-from-the-my-apps-portal-2f3b1bae-0e5a-4a86-a33e-876fbd2a4510)に関するページを参照してください。
 <!-- /MSL-PAGE -->

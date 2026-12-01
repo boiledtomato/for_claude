@@ -2012,7 +2012,7 @@ Microsoft、サービスとしてのソフトウェア (SaaS)、および https:
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/how-to-customize-branding-themes-apps
 - Service: entra / fundamentals
-- Article date: 2026-08-18
+- Article date: 2026-11-13
 - Summary: ブランド化テーマを作成し、Microsoft Entra IDでアプリケーションのサインイン エクスペリエンスに適用する方法について説明します。
 
 テナント内のアプリケーションに固有の認証エクスペリエンスを作成できます。 各アプリケーションには、背景画像または色、favicon、レイアウト、ヘッダー、フッターを使用してカスタマイズできる独自のテーマを設定できます。 このカスタマイズは、既定のブランド化に対して行われたすべての構成をオーバーライドします。 要素に変更を加えない場合は、既定の要素が表示されます。
@@ -2022,6 +2022,10 @@ Microsoft、サービスとしてのソフトウェア (SaaS)、および https:
 Important
 
 外部テナントの場合、ブランド化テーマは一般提供されています。 Microsoft Entra ID テナントの場合、ブランド化テーマはプレビュー段階です。 この情報は、リリース前に大幅に変更される可能性があるプレリリース製品に関連しています。 Microsoft は、ここに記載されている情報に関して、明示または黙示を問わず、一切の保証を行いません。
+
+Important
+
+Microsoft Entra 外部 ID のモダン認証エクスペリエンス、新しいカスタマイズ機能、および刷新されたブランド テーマ エクスペリエンスは、2026 年 12 月 7 日にパブリック プレビューで利用可能になる予定です。 詳細については、[Microsoft Entra 外部 ID のカスタマイズ概要](https://learn.microsoft.com/ja-jp/entra/external-id/customization-overview)を参照してください。
 
 ### 前提条件
 
@@ -2058,8 +2062,8 @@ Important
 
 ブランド化テーマは、ニュートラル ブランドと既定のブランド化に基づいて構築されます。
 
-- **ブランドテーマ** - 複数のテーマを設定できる既定のブランドのカスタマイズ。
-- **既定のブランド (会社のブランド)** - テナントのニュートラル ブランドのカスタマイズ。
+- **ブランド テーマ** - デフォルトのブランディングをカスタマイズして、複数のテーマを設定できます。
+- **既定のブランディング (会社のブランディング)** - テナント向けのニュートラル ブランディングのカスタマイズ。
 - **ニュートラル ブランド** - テナントの初期ブランド化。
 
 ブランド化テーマのしくみについて知っておくべき重要な点を次に示します。
@@ -2092,7 +2096,7 @@ Important
 6. このテーマを使用するアプリケーションを選択するには、[テーマの **適用**] で [ **アプリケーションの追加]** を選択します。 (または 、後でアプリケーションを追加することもできます)。
 7. [**レイアウト**] タブで、サインイン ページ上の Web ページ要素の配置を選択します。
 
-    - **レイアウト テンプレート** – サインイン ウィンドウをページ上で中央揃えにするか、右揃えにするかを選択します。
+    - **レイアウト テンプレート** – サインイン ペインをページ上で中央揃えにするか、右揃えにするかを選択します。
     - **ヘッダー** – ページ ヘッダーに画像を表示するには、チェック ボックスをオンにして、表示する画像を参照します。 要件: 画像サイズが 245 x 36px で最大ファイル サイズが 10 KB の透過 PNG、JPG、または JPEG。
     - **フッター** – 公開されたプライバシーや Cookie、使用条件ステートメントへのリンクを含むページ フッターを表示するには、適切なチェック ボックスをオンにしてリンク テキストを入力し、コンテンツの URL を追加します。
 
@@ -2107,14 +2111,14 @@ Important
     - **Favicon** – Web ブラウザー タブに表示されるアイコン。
     - **バナー ロゴ** – サインイン ページとユーザーのアクセス パネルに表示されます。
     - **正方形のロゴ (淡色テーマ)** – テナント内のユーザー アカウントを表します。
-    - **Square ロゴ (ダークテーマ)** – 明るいテーマの四角形ロゴが暗い背景で見えにくい場合には、暗い背景で使用する別のロゴをアップロードできます。
-    - **カスタム CSS** – 独自の CSS ファイルをアップロードして、既定の Microsoft のスタイルを独自のスタイルに置き換えます。色、フォント、テキスト サイズ、要素の位置、さまざまなデバイスと画面サイズの表示。 詳細については、 [CSS テンプレートリファレンスガイドを参照](https://learn.microsoft.com/ja-jp/entra/fundamentals/reference-company-branding-css-template)してください。
+    - **正方形のロゴ (ダーク テーマ)** – 明るいテーマの正方形のロゴが暗い背景に表示される場合は、暗い背景を使用するときにその場所で使用するロゴをアップロードできます。
+    - **カスタム CSS** – 独自の CSS ファイルをアップロードして、既定のMicrosoftスタイルを独自のスタイルに置き換えます。色、フォント、テキスト サイズ、要素の位置、さまざまなデバイスと画面サイズの表示。 詳細については、 [CSS テンプレートリファレンスガイドを参照](https://learn.microsoft.com/ja-jp/entra/fundamentals/reference-company-branding-css-template)してください。
 
         Important
 
         [Microsoft Secure Future Initiative](https://www.microsoft.com/trust-center/security/secure-future-initiative) と ID のセキュリティとフィッシングに対する耐性に重点を置くために、Microsoft Entra IDはカスタム CSS レイアウトのサポートを廃止し、会社のブランド化に*プロパティを配置*します。 2026 年 7 月 21 日以降、カスタム CSS をまだ使用していない 2026 年 1 月 6 日より前に作成されたテナントは、カスタム CSS を構成できません。 後で、プロパティはグローバルに非推奨になり、機能を停止します。 最終的に、カスタム CSS は完全に廃止されます。 非推奨のプロパティの完全な一覧と CSS を更新する手順については、 [CSS テンプレートリファレンスガイドを参照](https://learn.microsoft.com/ja-jp/entra/fundamentals/reference-company-branding-css-template#deprecation-of-custom-css-positioning-properties)してください。 詳細については、[ブランド化されたサインインのセキュリティを強化Microsoft Entra ID](https://techcommunity.microsoft.com/blog/microsoft-entra-blog/microsoft-entra-id-enhances-security-of-branded-sign-ins/4537471)ブログ記事を参照してください。
 
-    [Image: [テーマの作成] ページと [スタイル] タブの設定のスクリーンショット。]
+    [Image: [テーマの作成] ページと [スタイル] タブの設定項目を示すスクリーンショット。]
 10. **[プレビュー**] ボタンを選択して、スタイルの変更を確認します。
 
     [Image: カスタマイズされたサインイン エクスペリエンスのスクリーンショット。]
@@ -2122,10 +2126,10 @@ Important
 
     - **サインイン** – ユーザーがサインインするための資格情報を入力するページ。
     - **サインアップ** – ユーザーが新しいアカウントを作成するページ。
-    - **属性コレクション** – サインアップまたはプロファイルの編集中にユーザーが追加情報を提供するページ。
+    - **属性の収集** – サインアップまたはプロファイルの編集中にユーザーが追加情報を提供するページ。
     - **1 回限りのコード** – ユーザーが確認のためにメールまたは電話に送信された 1 回限りのコードを入力するページ。
 
-    [Image: [テーマの作成] ページと [カスタム テキスト] タブの設定のスクリーンショット。]
+    [Image: [テーマの作成] ページと [カスタム テキスト] タブの設定を示すスクリーンショット。]
 12. 選択したページのテキストをカスタマイズし、[ **追加**] を選択します。
 
     テーマのカスタム テキスト セットはローカライズされないため、ローカライズされた UX に影響を与える可能性があります。 すべてのテキストを完全にローカライズするには、テーマ言語ごとにカスタム テキストを設定します。
@@ -2263,11 +2267,11 @@ Self-Service サポートは、 [ヘルプデスク管理者](https://learn.micr
 4. 事前構築済みのプロンプトのいずれかを選択するか、テキスト ボックスに自然言語の質問を入力します。
 5. 一部の応答では、より多くの質問に回答したり、トラブルシューティングする特定のイベントを選択したりするオプションが提供されます。 さらにトラブルシューティングを行うオプションを選択します。
 
-    [Image: イベント オプション ボタンが強調表示されたMicrosoft Entra サポート アシスタントのスクリーンショット。]
+    [Image: イベント オプション ボタンが強調表示されている Microsoft Entra サポート アシスタントのスクリーンショット。]
 6. 引き続き説明を提供したり、トラブルシューティングのために特定のイベントを選択したりすると、Self-Service サポートは Microsoft のパブリック ドキュメントを使用して、コンテキスト、説明、ガイダンスを提供します。 適切なオプションを選択するか、より自然言語のプロンプトを入力して続行します。
 7. 最初の質問の後、フォローアップの質問をしてトラブルシューティング プロセスを調整できます。 3 番目の回答 (2 つのフォローアップの質問の後) では、サポート要求を作成するオプションがウィンドウの上部に表示されます。
 
-    [Image: サポートリクエストの作成オプションが強調表示されたMicrosoft Entraサポート アシスタントのスクリーンショット。]
+    [Image: サポートリクエストの作成オプションが強調表示されているMicrosoft Entraサポートアシスタントのスクリーンショット。]
 
 #### 特別な考慮事項
 
@@ -3474,7 +3478,7 @@ ID プロバイダーは、ID 情報を作成、管理します。 認証、承�
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/licensing
 - Service: entra / fundamentals
-- Article date: 2026-06-18
+- Article date: 2026-10-07
 - Summary: この記事では、Microsoft Entra機能のライセンス要件について説明します。
 
 ### 概要
@@ -3503,7 +3507,7 @@ Microsoft Entraは、ニーズに最も適したパッケージを選択でき�
 
 Entra ID P1 は、中小企業向けのMicrosoft 365 Business Premiumにも含まれています。
 
-**Microsoft Entra ID P2**: Microsoft Entra ID P2 はスタンドアロン製品として使用できます。 また、企業のお客様向けの次のオファーにも含まれています。
+**Microsoft Entra ID P2**: Microsoft Entra ID P2 はスタンドアロン製品として提供されています。 また、企業のお客様向けの次のオファーにも含まれています。
 
 - Microsoft 365 E5、E7
 - Microsoft Defender スイート (以前のMicrosoft 365 E5 Security)
@@ -3539,7 +3543,7 @@ Microsoft 365 E7 にはMicrosoft Entra スイートが含まれており、こ�
 
 | 機能 | Microsoft Entra ID 無料 - セキュリティの既定値 (すべてのユーザーに対して有効) | Microsoft Entra ID無料 - グローバル管理者のみ | オフィス365 | Microsoft Entra ID P1 | Microsoft Entra ID P2 |
 | --- | --- | --- | --- | --- | --- |
-| MFA を使用Microsoft Entraテナント管理者アカウントを保護する | ✅ | ✅ (*Microsoft Entra グローバル管理者* アカウントのみ) | ✅ | ✅ | ✅ |
+| MFA を使用Microsoft Entraテナント管理者アカウントを保護する | ✅ | ✅(*Microsoft Entraグローバル管理者*アカウントのみ) | ✅ | ✅ | ✅ |
 | モバイル アプリを 2 番目の要素にする | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 音声通話を 2 番目の要素にする |  |  | ✅ | ✅ | ✅ |
 | SMS を 2 番目の要素にする |  | ✅ | ✅ | ✅ | ✅ |
@@ -3555,6 +3559,38 @@ Microsoft 365 E7 にはMicrosoft Entra スイートが含まれており、こ�
 | リスクベースの条件付きアクセス |  |  |  |  | ✅ |
 | セルフサービス パスワード リセット (SSPR) | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 書き戻しを使用した SSPR |  |  |  | ✅ | ✅ |
+
+### ID 検証
+
+ID 検証フローの各機能のライセンス要件を確認してください。
+
+- 認証方式とアカウント復旧のための[認証](https://learn.microsoft.com/ja-jp/entra/fundamentals/licensing#authentication)。
+- ID 検証を必要とするポリシーの[条件付きアクセス](https://learn.microsoft.com/ja-jp/entra/fundamentals/licensing#microsoft-entra-conditional-access)。
+- [Microsoft Entra ID 保護](https://learn.microsoft.com/ja-jp/entra/fundamentals/licensing#microsoft-entra-id-protection) は、リスクベースのポリシーと修復向けです。
+- ライフサイクル ワークフローとエンタイトルメント管理の[Microsoft Entra ID ガバナンス](https://learn.microsoft.com/ja-jp/entra/fundamentals/licensing#microsoft-entra-id-governance)。
+- [Microsoft Entra Verified ID](https://learn.microsoft.com/ja-jp/entra/fundamentals/licensing#microsoft-entra-verified-id) による資格情報の発行、検証、Face Check。
+
+#### ライセンス別の機能
+
+次の表に、ライセンス別の ID 検証機能を示します。 チェック マークは機能が含まれていることを示し、**アドオン**は別途購入が必要であることを示します。 空白セルは、機能が含まれていないことを示します。
+
+| 機能 \*\* | Free | Microsoft Entra ID P1 | Microsoft Entra ID P2 | Microsoft Entra ID ガバナンス | Microsoft Entra スイート | Microsoft 365 E7 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Core Verified ID 資格情報の発行と検証 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 顔チェック | アドオン | アドオン | アドオン | アドオン | ✅ | ✅ |
+| アカウントの回復 |  | ✅ | ✅ | ✅ | ✅ | ✅ |
+| ID 検証プロファイル |  | ✅ | ✅ | ✅ | ✅ | ✅ |
+| ライフサイクル ワークフローを使用した統合オンボーディング |  |  |  | ✅ | ✅ | ✅ |
+| 条件付きアクセスによるリソース アクセスの ID 検証 |  | ✅ | ✅ | ✅ | ✅ | ✅ |
+| リスクベースの ID 検証と是正措置 |  |  | ✅ | ✅ | ✅ | ✅ |
+| ID 検証の状態、履歴、資格情報の来歴レポート |  |  | ✅ |  | ✅ | ✅ |
+| ID 検証イベントを上書きする |  |  |  |  | ✅ | ✅ |
+| 資格情報の来歴の上書き |  |  |  |  | ✅ | ✅ |
+| マイ アカウントでのセルフサービスの検証済み ID の発行 | ✅ \* | ✅ | ✅ | ✅ | ✅ | ✅ |
+
+\* 無料では、従業員 ID のセルフサービス発行のみが含まれます。
+
+\*\* シナリオで ID 検証プロバイダーを使用している場合は、[Microsoft Security ストア](https://securitystore.microsoft.com/)を通じてプロバイダーのサービスを個別に購入します。 これらのサービスは、表に示されているMicrosoft Entra ライセンスには含まれません。
 
 ### マネージド ID
 
@@ -3591,70 +3627,72 @@ Microsoft Entraセキュリティ機能をエージェントに拡張するに�
 | **ライフサイクル ワークフロー (LCW)** | **無料** | **Microsoft Entra ID P1** | **Microsoft Entra ID P2** | **Microsoft Entra ID ガバナンス** | **Microsoft Entra スイート** | **Microsoft エージェント 365** | **Microsoft 365 E7** |
 | [ライフサイクル ワークフロー](https://learn.microsoft.com/ja-jp/entra/id-governance/what-are-lifecycle-workflows) |  |  |  | ✅ | ✅ |  | ✅ |
 | [LCW + カスタム拡張機能 (Logic Apps)](https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-extensibility) |  |  |  | ✅ | ✅ |  | ✅ |
-| [LCW + エージェント スポンサーシップ タスク](https://learn.microsoft.com/ja-jp/entra/id-governance/agent-sponsor-tasks) |  |  |  |  |  | ✅ | ✅ |
+| [LCW + エージェント ID のスポンサー シップ タスク](https://learn.microsoft.com/ja-jp/entra/id-governance/agent-sponsor-tasks) |  |  |  |  |  | ✅ | ✅ |
 | **アクセスレビュー (AR)** | **無料** | **Microsoft Entra ID P1** | **Microsoft Entra ID P2** | **Microsoft Entra ID ガバナンス** | **Microsoft Entra スイート** | **Microsoft エージェント 365** | **Microsoft 365 E7** |
-| AR - 以前は Microsoft Entra ID P2 |  |  | ✅ | ✅ | ✅ |  | ✅ |
-| [AR - グループ用 PIM (プレビュー版)](https://learn.microsoft.com/ja-jp/entra/id-governance/create-access-review-pim-for-groups) |  |  |  | ✅ | ✅ |  | ✅ |
+| [AR - 以前は Microsoft Entra ID P2 で一般公開されていた機能](https://learn.microsoft.com/ja-jp/entra/id-governance/access-reviews-overview) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [AR - グループの PIM (プレビュー)](https://learn.microsoft.com/ja-jp/entra/id-governance/create-access-review-pim-for-groups) |  |  |  | ✅ | ✅ |  | ✅ |
 | [AR - レビューでアクティブなユーザーがいない非アクティブなユーザーを対象にしたレビュー](https://learn.microsoft.com/ja-jp/entra/id-governance/create-access-review#scope) |  |  |  | ✅ | ✅ |  | ✅ |
-| [AR - レビュー対象をアクティブ ユーザーと非アクティブ ユーザーに限定し、非アクティブ ユーザーについてはレビュー担当者が判断を下せる支援機能を提供](https://learn.microsoft.com/ja-jp/entra/id-governance/review-recommendations-access-reviews#inactive-user-recommendations) |  |  | ✅ | ✅ | ✅ |  | ✅ |
-| [AR - 機械学習支援アクセスの認証とレビュー](https://learn.microsoft.com/ja-jp/entra/id-governance/review-recommendations-access-reviews#user-to-group-affiliation) |  |  |  | ✅ | ✅ |  | ✅ |
+| [AR - レビュー担当者の非アクティブユーザーのレビュー意思決定ヘルパーを使用して、アクティブユーザーと非アクティブユーザーを対象にしたレビュー](https://learn.microsoft.com/ja-jp/entra/id-governance/review-recommendations-access-reviews#inactive-user-recommendations) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [AR - Machine Learning 支援アクセス認定とレビュー](https://learn.microsoft.com/ja-jp/entra/id-governance/review-recommendations-access-reviews#user-to-group-affiliation) |  |  |  | ✅ | ✅ |  | ✅ |
 | [AR - カタログ アクセス レビュー](https://learn.microsoft.com/ja-jp/entra/id-governance/catalog-access-reviews) |  |  |  | ✅ | ✅ |  | ✅ |
-| [AR - カスタム データ提供リソース](https://learn.microsoft.com/ja-jp/entra/id-governance/custom-data-resource-access-reviews) |  |  |  | ✅ | ✅ |  | ✅ |
+| [AR - カスタム データを提供するリソース](https://learn.microsoft.com/ja-jp/entra/id-governance/custom-data-resource-access-reviews) |  |  |  | ✅ | ✅ |  | ✅ |
 | **エンタイトルメント管理 (EM)** | **無料** | **Microsoft Entra ID P1** | **Microsoft Entra ID P2** | **Microsoft Entra ID ガバナンス** | **Microsoft Entra スイート** | **Microsoft エージェント 365** | **Microsoft 365 E7** |
-| EM - 以前は Microsoft Entra ID P2 |  |  | ✅ | ✅ | ✅ |  | ✅ |
-| [EM - アクセスパッケージにユーザーを割り当てる](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-create#allow-users-service-principals-and-agent-identities-in-your-directory-to-request-the-access-package) |  |  | ✅ | ✅ | ✅ |  | ✅ |
-| [EM - アクセス パッケージに割り当てられたエージェントとサービス プリンシパル](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-create#allow-users-service-principals-and-agent-identities-in-your-directory-to-request-the-access-package) |  |  |  |  |  | ✅ | ✅ |
-| [EM - ユーザーは自分でaccessを要求します](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-overview) |  |  | ✅ | ✅ | ✅ |  | ✅ |
-| [EM - 管理者がユーザーの割り当てを直接割り当てる (ゲストを含む)](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-assignments#directly-assign-an-identity) |  |  | ✅ | ✅ | ✅ |  | ✅ |
-| [EM - 管理者がエージェントとサービス プリンシパルを直接割り当てる](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-assignments#directly-assign-any-identity) |  |  |  |  |  | ✅ | ✅ |
-| [EM - 管理者は、ディレクトリにまだ存在しないユーザーの電子メール アドレスを使用して、ユーザーを直接割り当てます](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-assignments#directly-assign-any-identity) |  |  |  | ✅ | ✅ |  | ✅ |
-| [EM - 従業員に代わって要求するマネージャー](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-request-behalf) |  |  |  | ✅ | ✅ |  | ✅ |
-| [EM - 所有者とスポンサーがエージェントまたはサービス プリンシパルに代わってアクセスを要求する](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-request-behalf#scenarios-for-requesting-on-behalf-of-agent-identities) |  |  |  |  |  | ✅ | ✅ |
+| [EM - Microsoft Entra ID P2 で従来から一般提供されていた機能](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-overview) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [EM - アクセス パッケージに割り当てられたユーザー](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-create#allow-users-service-principals-and-agent-identities-in-your-directory-to-request-the-access-package) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [EM - アクセス パッケージに割り当てられたエージェント ID とサービス プリンシパル](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-create#allow-users-service-principals-and-agent-identities-in-your-directory-to-request-the-access-package) |  |  |  |  |  | ✅ | ✅ |
+| [EM - ユーザーが自分でアクセスを要求する](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-overview) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [EM - 管理者がユーザー (ゲストを含む) に割り当てを直接割り当てます](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-assignments#directly-assign-an-identity) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [EM - 管理者は、エージェント ID とサービス プリンシパルを直接割り当てます](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-assignments#directly-assign-any-identity) |  |  |  |  |  | ✅ | ✅ |
+| [EM - 管理者は任意のユーザーを直接割り当てることができます。まだディレクトリに登録されていないユーザーについては、メールアドレスを使用します](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-assignments#directly-assign-any-identity) |  |  |  | ✅ | ✅ |  | ✅ |
+| [EM - 従業員に代わって要求を行う管理者](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-request-behalf) |  |  |  | ✅ | ✅ |  | ✅ |
+| [EM - 所有者やスポンサーは、自身のエージェント ID またはサービス プリンシパルを代表してアクセス権を要求します](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-request-behalf#scenarios-for-requesting-on-behalf-of-agent-identities) |  |  |  |  |  | ✅ | ✅ |
 | **EM - サポートされているリソース** | **無料** | **Microsoft Entra ID P1** | **Microsoft Entra ID P2** | **Microsoft Entra ID ガバナンス** | **Microsoft Entra スイート** | **Microsoft エージェント 365** | **Microsoft 365 E7** |
-| [EM - access パッケージ内のグループとチーム](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-resources#add-a-group-or-team-resource-role) |  |  | ✅ | ✅ | ✅ |  | ✅ |
-| [EM - access パッケージの対象となるグループの所有権とメンバーシップ (グループ用 PIM)](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-eligible) |  |  |  | ✅ | ✅ |  | ✅ |
-| [EM - access パッケージ内のアプリケーション](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-resources#add-an-application-resource-role) |  |  | ✅ | ✅ | ✅ |  | ✅ |
-| [EM - アクセス パッケージ内のSharePointサイト](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-resources#add-a-sharepoint-site-resource-role) |  |  | ✅ | ✅ | ✅ |  | ✅ |
-| [EM - Microsoft Entra 役割 (プレビュー)](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-roles) |  |  |  | ✅ | ✅ |  | ✅ |
+| [EM - アクセス パッケージに含まれるグループとチーム](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-resources#add-a-group-or-team-resource-role) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [EM - アクセス パッケージの対象となるグループの所有権とメンバーシップ (PIM for Groups)](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-eligible) |  |  |  | ✅ | ✅ |  | ✅ |
+| [EM - アクセス パッケージ内のアプリケーション](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-resources#add-an-application-resource-role) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [EM - アクセス パッケージ内の SharePoint サイト](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-resources#add-a-sharepoint-site-resource-role) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [EM - Microsoft Entra ロール (プレビュー)](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-roles) |  |  |  | ✅ | ✅ |  | ✅ |
 | [EM - SAP Identity Access Governance (IAG) ビジネス ロール (プレビュー)](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-sap-integration) |  |  |  | ✅ | ✅ |  | ✅ |
-| [EM - アクセス パッケージ内の API アクセス許可](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-resources#add-an-api-permission) |  |  |  |  |  | ✅ | ✅ |
+| [EM - アクセス パッケージの API アクセス許可](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-resources#add-an-api-permission) |  |  |  |  |  | ✅ | ✅ |
 | **EM - 承認オプション** | **無料** | **Microsoft Entra ID P1** | **Microsoft Entra ID P2** | **Microsoft Entra ID ガバナンス** | **Microsoft Entra スイート** | **Microsoft エージェント 365** | **Microsoft 365 E7** |
-| [EM - アクションが実行されない場合は、代替承認者による複数ステージの承認](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-approval-policy) |  |  | ✅ | ✅ | ✅ | ✅ | ✅ |
+| [EM - アクションが実行されない場合は、代替承認者による複数段階の承認](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-approval-policy) |  |  | ✅ | ✅ | ✅ | ✅ | ✅ |
 | [EM - 特定の承認者](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-approval-policy) |  |  | ✅ | ✅ | ✅ | ✅ | ✅ |
 | [EM - 承認者としてのマネージャー](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-approval-policy) |  |  | ✅ | ✅ | ✅ |  | ✅ |
-| [EM - 承認者としての組織内部のスポンサー (担当者が所属する組織からの)](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-approval-policy) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [EM - 承認者としての内部スポンサー (担当者の接続された組織から)](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-approval-policy) |  |  | ✅ | ✅ | ✅ |  | ✅ |
 | [EM - 承認者としての外部スポンサー (担当者の接続された組織から)](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-approval-policy) |  |  | ✅ | ✅ | ✅ |  | ✅ |
-| [EM - 承認者としてのスポンサー (割り当てられたユーザーのプロファイルから)](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-approval-policy) |  |  |  | ✅ | ✅ |  | ✅ |
-| [EM - 承認者としてのエージェント スポンサー](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-approval-policy) |  |  |  |  |  | ✅ | ✅ |
+| [EM - 承認者としてのスポンサー (担当者のユーザー プロファイルから)](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-approval-policy) |  |  |  | ✅ | ✅ |  | ✅ |
+| [EM - 承認者としての Agent ID スポンサー](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-approval-policy) |  |  |  |  |  | ✅ | ✅ |
 | [EM - カスタム拡張機能を使用して承認要件を外部で決定する](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-dynamic-approval) |  |  |  | ✅ | ✅ |  | ✅ |
-| [EM - 承認のために追加の要求者情報を収集します](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-approval-policy#collect-additional-requestor-information-for-approval) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [EM - 承認のために追加の要求者情報を収集する](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-approval-policy#collect-additional-requestor-information-for-approval) |  |  | ✅ | ✅ | ✅ |  | ✅ |
 | **EM - ライフサイクル** | **無料** | **Microsoft Entra ID P1** | **Microsoft Entra ID P2** | **Microsoft Entra ID ガバナンス** | **Microsoft Entra スイート** | **Microsoft エージェント 365** | **Microsoft 365 E7** |
-| [EM - access パッケージの割り当ての有効期限](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-lifecycle-policy) |  |  | ✅ | ✅ | ✅ | ✅ | ✅ |
+| [EM - アクセス パッケージの割り当ての有効期限](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-lifecycle-policy) |  |  | ✅ | ✅ | ✅ | ✅ | ✅ |
 | [EM - 外部ユーザーのライフサイクルを管理する](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-external-users#manage-the-lifecycle-of-external-users) |  |  | ✅ | ✅ | ✅ |  | ✅ |
-| [EM - ゲストを管理対象としてマークします](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-manage-lifecycle) |  |  |  | ✅ | ✅ |  | ✅ |
+| [EM - ゲストを管理対象としてマークする](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-manage-lifecycle) |  |  |  | ✅ | ✅ |  | ✅ |
 | **EM - その他の機能** | **無料** | **Microsoft Entra ID P1** | **Microsoft Entra ID P2** | **Microsoft Entra ID ガバナンス** | **Microsoft Entra スイート** | **Microsoft エージェント 365** | **Microsoft 365 E7** |
 | [EM - 職務の分離](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-incompatible) |  |  | ✅ | ✅ | ✅ |  | ✅ |
 | [EM - カスタム拡張機能 (Logic Apps)](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-logic-apps-integration) |  |  |  | ✅ | ✅ |  | ✅ |
 | [EM - 自動割り当てポリシー](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-auto-assignment-policy) |  |  |  | ✅ | ✅ |  | ✅ |
 | [EM - 検証済み ID の統合](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-verified-id-settings) |  |  |  | ✅ | ✅ |  | ✅ |
-| [EM - Microsoft Entra ID 保護 の統合](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-configure-id-protection-approvals) |  |  |  | ✅ | ✅ |  | ✅ |
+| [EM - Microsoft Entra ID 保護統合](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-configure-id-protection-approvals) |  |  |  | ✅ | ✅ |  | ✅ |
 | [EM - Microsoft Purview インサイダー リスク管理統合](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-configure-insider-risk-management-approvals) |  |  |  | ✅ | ✅ |  | ✅ |
-| [EM - 条件付きアクセス範囲](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-external-users#review-your-conditional-access-policies) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [EM - 条件付きアクセススコープ](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-external-users#review-your-conditional-access-policies) |  |  | ✅ | ✅ | ✅ |  | ✅ |
 | **マイ アクセス** | **無料** | **Microsoft Entra ID P1** | **Microsoft Entra ID P2** | **Microsoft Entra ID ガバナンス** | **Microsoft Entra スイート** | **Microsoft エージェント 365** | **Microsoft 365 E7** |
-| [My Access ポータル](https://learn.microsoft.com/ja-jp/entra/id-governance/my-access-portal-overview) |  |  | ✅ | ✅ | ✅ | ✅ | ✅ |
+| [マイ アクセス ポータル](https://learn.microsoft.com/ja-jp/entra/id-governance/my-access-portal-overview) |  |  | ✅ | ✅ | ✅ | ✅ | ✅ |
 | [EM - マイ アクセス検索](https://learn.microsoft.com/ja-jp/entra/id-governance/my-access-portal-overview) |  |  | ✅ | ✅ | ✅ | ✅ | ✅ |
 | [EM - マイ アクセスで推奨されるアクセス パッケージ](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-suggested-access-packages) |  |  |  | ✅ | ✅ |  | ✅ |
-| [EM - 要求者が \[マイアクセス (プレビュー)\] で承認者の詳細を表示できるかどうかを設定します](https://learn.microsoft.com/ja-jp/entra/id-governance/my-access-approver-details) |  |  |  | ✅ | ✅ |  | ✅ |
-| [EM - マイアクセスで承認を委任 (プレビュー)](https://learn.microsoft.com/ja-jp/entra/id-governance/my-access-portal-overview) |  |  |  | ✅ | ✅ |  | ✅ |
+| [EM - 申請者が、マイ アクセス (プレビュー) で承認者の詳細を確認できるようにするかどうかを構成します](https://learn.microsoft.com/ja-jp/entra/id-governance/my-access-approver-details) |  |  |  | ✅ | ✅ |  | ✅ |
+| [EM - マイ アクセスで承認を委任する (プレビュー)](https://learn.microsoft.com/ja-jp/entra/id-governance/my-access-portal-overview) |  |  |  | ✅ | ✅ |  | ✅ |
 | **Privileged Identity Management (PIM)** | **無料** | **Microsoft Entra ID P1** | **Microsoft Entra ID P2** | **Microsoft Entra ID ガバナンス** | **Microsoft Entra スイート** | **Microsoft エージェント 365** | **Microsoft 365 E7** |
 | [Privileged Identity Management (PIM)](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-configure) |  |  | ✅ | ✅ | ✅ |  | ✅ |
-| [PIM グループ用](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/concept-pim-for-groups) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [グループの PIM](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/concept-pim-for-groups) |  |  | ✅ | ✅ | ✅ |  | ✅ |
 | [PIM 条件付きアクセス制御](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings#on-activation-require-microsoft-entra-conditional-access-authentication-context) |  |  | ✅ | ✅ | ✅ |  | ✅ |
 | [PIM - ロールアクティブ化のカスタム拡張機能 (プレビュー)](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/privileged-identity-management-custom-extensions) |  |  |  | ✅ | ✅ |  | ✅ |
 | **その他** | **無料** | **Microsoft Entra ID P1** | **Microsoft Entra ID P2** | **Microsoft Entra ID ガバナンス** | **Microsoft Entra スイート** | **Microsoft エージェント 365** | **Microsoft 365 E7** |
 | [ID ガバナンス ダッシュボード](https://learn.microsoft.com/ja-jp/entra/id-governance/governance-dashboard) |  | ✅ | ✅ | ✅ | ✅ |  | ✅ |
 | [分析情報とレポート - 非アクティブなゲスト アカウント](https://learn.microsoft.com/ja-jp/entra/identity/users/clean-up-stale-guest-accounts) |  |  |  | ✅ | ✅ |  | ✅ |
-| [Conditional Access - 使用条件の確認](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/terms-of-use) |  | ✅ | ✅ | ✅ | ✅ |  | ✅ |
+| [条件付きアクセス - 利用規約への同意確認](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/terms-of-use) |  | ✅ | ✅ | ✅ | ✅ |  | ✅ |
+| [エージェント ID の既定の非アクティブ ポリシー (プレビュー)](https://learn.microsoft.com/ja-jp/entra/id-governance/agent-default-inactivity-policy) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| [エージェント ID ライフサイクル ポリシー (プレビュー)](https://learn.microsoft.com/ja-jp/entra/id-governance/agent-lifecycle-policies) |  |  |  |  |  | ✅ | ✅ |
 
 #### エンタイトルメント管理
 
@@ -3673,7 +3711,7 @@ Microsoft Entraセキュリティ機能をエージェントに拡張するに�
 - 既存のタスクを管理および構成して、ニーズに固有のワークフローを作成します。
 - ワークフローで使用するカスタム タスク拡張機能を最大 100 個作成します。
 
-この機能を使用するには、組織のメンバー ユーザーのMicrosoft Entra ID ガバナンス サブスクリプションが必要です。 この機能内の一部の機能には、ゲスト課金が必要です。
+エージェント ID スポンサーの再割り当て以外のタスクでこの機能を使用するには、組織のメンバー ユーザーにMicrosoft Entra ID ガバナンス サブスクリプションが必要です。 この機能内の一部の機能には、ゲスト課金が必要です。
 
 ### Microsoft Entra テナント ガバナンス
 
@@ -3687,7 +3725,7 @@ Microsoft Entra P1 は、Microsoft 365 E3とMicrosoft 365 Business Premiumにも
 
 | 機能 | Free | Microsoft Entra P1 | Microsoft Entra P2 | Microsoft Entra ID ガバナンス |
 | --- | --- | --- | --- | --- |
-| シングルテナント構成監視とドリフトレポート |  | ✅ テナントあたり 1 日あたり最大 30 台のモニターと 800 個の構成リソース | ✅ テナントあたり 1 日あたり最大 30 台のモニターと 800 個の構成リソース | ✅ 基本容量に加えて、ライセンスごとに 1 日あたり 10 個の追加の構成リソース |
+| シングルテナント構成監視とドリフトレポート |  | ✅ 1 テナントあたり 1 日最大 30 件の監視項目と 800 個の構成リソース | ✅ テナントあたり、1 日につき最大 30 のモニターと 800 の構成リソース | ✅ 基本容量に加えて、ライセンスごとに 1 日あたり 10 個の追加の構成リソース |
 | シングルテナント用設定スナップショット |  | ✅ テナントあたり 1 か月あたり最大 20,000 個のリソースと 12 個のアクティブなスナップショット ジョブ | ✅ テナントあたり 1 か月あたり最大 20,000 個のリソースと 12 個のアクティブなスナップショット ジョブ | ✅ 基本容量に加えて、ライセンスごとに 1 か月あたり 35 個の追加の構成リソース |
 
 #### 関連テナント
@@ -3709,6 +3747,18 @@ Microsoft Entra P1 は、Microsoft 365 E3とMicrosoft 365 Business Premiumにも
 | --- | --- | --- | --- | --- |
 | ガバナンス関係を通じて新しいテナントを作成するための方法 | ✅ | ✅ | ✅ | ✅ |
 
+#### リソース ポリシー (プレビュー)
+
+プレビュー中のほとんどのリソース ポリシー操作には、Microsoft Entra ID ガバナンスサービス プランが必要です。Microsoft Entra ID ガバナンスまたはそのサービス プランを含む別のオファリングで利用できます。 Microsoft Entra P1 または P2 だけでは、この要件は満たされません。
+
+| 機能 | Free | Microsoft Entra P1 | Microsoft Entra P2 | Microsoft Entra ID ガバナンス |
+| --- | --- | --- | --- | --- |
+| 定義と割り当ての作成または編集、割り当てのアクティブ化、削除されたポリシーの復元など、ほとんどのリソース ポリシー操作 |  |  |  | ✅ |
+| Rego ソースを含むポリシー定義の参照と表示 | ✅ | ✅ | ✅ | ✅ |
+| ポリシー定義または割り当てを削除するか、割り当てを非アクティブ化する | ✅ | ✅ | ✅ | ✅ |
+
+閲覧、表示、削除、非アクティブ化の例外では、ロールまたは API のアクセス許可の要件は削除されません。
+
 ### Microsoft Entra Connect
 
 この機能の使用は無料で、Azure サブスクリプションに含まれています。
@@ -3727,7 +3777,7 @@ Microsoft 365 Business Premium ライセンス条件付きアクセス機能に�
 
 リスクベースのポリシーでは、Microsoft Entra ID P2 機能である [Microsoft Entra ID 保護](https://learn.microsoft.com/ja-jp/entra/id-protection/overview-identity-protection) へのアクセスが必要です。
 
-エージェント向けの条件付きアクセスでは、[Microsoft Entra エージェント ID](https://learn.microsoft.com/ja-jp/entra/agent-id/what-is-microsoft-entra-agent-id#how-to-get-started) を通じてエージェントにポリシーを適用するために、[Microsoft Agent 365](https://www.microsoft.com/microsoft-agent-365#plans-and-pricing) のライセンスが必要です。 これには、次のライセンス プランのいずれかが適用されます: - **Microsoft 365 E7** (Agent 365 および Microsoft Entra スイート を含む)。これにより、ユーザーおよびエージェントの ID に関するガバナンスが提供されます。 - **Microsoft Agent 365** のライセンスと、Microsoft Entra P1 または Microsoft 365 E3 以上のプランを組み合わせたもの。
+エージェント向けの条件付きアクセスでは、[Microsoft Entra エージェント ID](https://learn.microsoft.com/ja-jp/entra/agent-id/what-is-microsoft-entra-agent-id#how-to-get-started) を通じてエージェントにポリシーを適用するために、[Microsoft Agent 365](https://www.microsoft.com/microsoft-agent-365#plans-and-pricing) のライセンスが必要です。 これには、次のライセンス プランのいずれかが適用されます: - **Microsoft 365 E7** (Agent 365 および Microsoft Entra スイート を含む)。これにより、ユーザーおよびエージェントの ID に関するガバナンスが提供されます。 - **Microsoft Agent 365** ライセンスは、少なくとも Microsoft Entra P1 または Microsoft 365 E3 とペアリングされています。
 
 条件付きAccess ポリシーと対話できるその他の製品と機能には、それらの製品と機能に対する適切なライセンスが必要です。
 

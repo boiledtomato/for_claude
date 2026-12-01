@@ -1729,7 +1729,7 @@ curl https://management.azure.com/subscriptions/<SUBSCRIPTION-ID>/resourceGroups
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-configure
 - Service: entra-id / multitenant-organizations
-- Article date: 2026-08-06
+- Article date: 2026-11-23
 - Summary: Microsoft Entra 管理センターを使用して、テナント間の同期を構成します。 信頼設定、プロビジョニング スコープ、属性マッピング、テストに関するステップ バイ ステップ ガイド。
 
 ### 概要
@@ -1750,7 +1750,7 @@ curl https://management.azure.com/subscriptions/<SUBSCRIPTION-ID>/resourceGroups
 
 このサービスの機能、しくみ、よく寄せられる質問の重要な詳細については、「 [Microsoft Entra ID を使用して SaaS アプリケーションへのユーザー プロビジョニングとプロビジョニング解除を自動化する」を](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning)参照してください。 テナント間同期とクラウド間同期の違いについては、 [よく寄せられる質問のクラウド間同期に関するページ](https://learn.microsoft.com/ja-jp/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-overview#clouds)を参照してください。
 
-[Image: ソース テナントとターゲット テナントの間のクラウド間の同期を示す図。]
+[Image: ソース テナントとターゲット テナントの間のクロスクラウド同期を示す図。]
 
 ::: zone-end
 
@@ -1807,9 +1807,10 @@ curl https://management.azure.com/subscriptions/<SUBSCRIPTION-ID>/resourceGroups
 ::: zone pivot="same-cloud-synchronization"
 
 - テナント間ユーザー同期用の Microsoft Entra ID P1 または P2 ライセンス。テナント間グループ同期用の Microsoft Entra ID ガバナンスまたは Microsoft Entra スイート ライセンス。詳細については、「 [ライセンス要件](https://learn.microsoft.com/ja-jp/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-overview#license-requirements)」を参照してください。
+- ロールが有効なグループ同期 (プレビュー) の場合、ソース テナント内のロール割り当て可能なグループ。 役割が有効なグループ同期を構成するには、ここに記載されている管理者ロールで十分です。
 - テナント間アクセス設定を構成するための[セキュリティ管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#security-administrator)ロール。
 - テナント間同期を構成するための[ハイブリッド ID 管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#hybrid-identity-administrator)ロール。
-- 構成にユーザーを割り当て、構成を削除する[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)または[アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)ロール。
+- 構成へのユーザーの割り当ておよび構成の削除のための[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)ロールまたは[アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)ロール。
 
 ::: zone-end
 
@@ -1818,7 +1819,7 @@ curl https://management.azure.com/subscriptions/<SUBSCRIPTION-ID>/resourceGroups
 - Microsoft Entra ID ガバナンスまたは Microsoft Entra スイート ライセンス。 詳細については、「 [ライセンス要件](https://learn.microsoft.com/ja-jp/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-overview#license-requirements)」を参照してください。
 - テナント間アクセス設定を構成するための[セキュリティ管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#security-administrator)ロール。
 - テナント間同期を構成するための[ハイブリッド ID 管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#hybrid-identity-administrator)ロール。
-- 構成にユーザーを割り当て、構成を削除する[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)または[アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)ロール。
+- [クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)または[アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)ロールは、ユーザーを構成に割り当てたり、構成を削除したりするために必要です。
 
 ::: zone-end
 
@@ -1849,10 +1850,10 @@ curl https://management.azure.com/subscriptions/<SUBSCRIPTION-ID>/resourceGroups
 
     クラウドの一覧は、使用しているクラウドによって異なります。 詳細については、「 [Microsoft クラウド設定](https://learn.microsoft.com/ja-jp/entra/external-id/cross-tenant-access-overview#microsoft-cloud-settings)」を参照してください。
 
-    [Image: 共同作業するさまざまな Microsoft クラウドのチェック ボックスを示す Microsoft クラウド設定のスクリーンショット。]
+    [Image: 共同作業するさまざまなMicrosoft クラウドのチェック ボックスを示す Microsoft クラウド設定のスクリーンショット。]
 4. **[保存] を選択します**。
 
-[Image: ターゲット テナントのアイコン。]**ターゲット**
+[Image: ターゲット テナントのアイコン。]**Target**
 
 1. ターゲット テナントの [Microsoft Entra 管理センター](https://entra.microsoft.com) にサインインします。
 2. **[Entra ID]**&gt;**[External Identities]**&gt;**[クロステナント アクセス設定]** に移動します。
@@ -1899,9 +1900,13 @@ curl https://management.azure.com/subscriptions/<SUBSCRIPTION-ID>/resourceGroups
 
     必要に応じて、[ **このテナントへのグループ同期を許可する** ] チェック ボックスをオンにします。
 
+    ロール割り当て可能なグループを同期するには、[ **ロールが有効なグループの同期をこのテナントに許可する**] も選択します。 両方のグループ同期チェックボックスをオンのままにします。
+
     詳細については、「 [グループ同期](https://learn.microsoft.com/ja-jp/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-overview#group-synchronization)」を参照してください。
 
-    [Image: [このテナントへのユーザー同期を許可する] チェック ボックスと [このテナントへのグループ同期を許可する] チェックボックスが表示された [クロステナント同期] タブを示すスクリーンショット。]
+    [Image: 受信ユーザー、グループ、およびロールが有効なグループ同期のチェック ボックスを示す [クロステナント同期] タブのスクリーンショット。]
+
+    このスクリーンショットでは、設定が示されています。 この例では、グループとロール対応グループのチェック ボックスは選択されていません。
 
 ::: zone-end
 
@@ -1916,7 +1921,7 @@ curl https://management.azure.com/subscriptions/<SUBSCRIPTION-ID>/resourceGroups
 
     [ **はい** ] を選択すると、ターゲット テナントで招待が自動的に引き換えられます。
 
-    [Image: スクリーンショットは [クロステナント同期と自動引き換えの有効化] ダイアログ ボックスを示しており、ターゲットテナントで招待を自動的に引き換える機能があります。]
+    [Image: [クロステナント同期と自動引き換えの有効化] ダイアログ ボックスを示すスクリーンショット。]
 
 ### 手順 3: ターゲット テナントで招待を自動的に引き換える
 
@@ -1929,7 +1934,7 @@ curl https://management.azure.com/subscriptions/<SUBSCRIPTION-ID>/resourceGroups
 
     [**テナント間の同期と自動引き換えの有効化**] ダイアログ ボックスで以前に [**はい**] を選択した場合、このボックスは既にオンになっている可能性があります。
 
-    [Image: [受信自動引き換え] チェックボックスを示すスクリーンショット。]
+    [Image: 受信の [自動引き換え] チェックボックスを示すスクリーンショット。]
 3. **[保存] を選択します**。
 
 ### 手順 4: ソース テナントで招待を自動的に引き換える
@@ -1948,7 +1953,7 @@ curl https://management.azure.com/subscriptions/<SUBSCRIPTION-ID>/resourceGroups
 6. [ **信頼** 設定] タブを選択します。
 7. **[テナントで招待を自動的に引き換える]**&lt;[テナント]&gt; チェック ボックスをオンにします。
 
-    [Image: [送信自動引き換え] チェックボックスを示すスクリーンショット。]
+    [Image: [送信方向の自動引き換え] チェック ボックスを示すスクリーンショット。]
 8. **[保存] を選択します**。
 
 ### 手順 5: ソース テナントで構成を作成する
@@ -1961,7 +1966,7 @@ curl https://management.azure.com/subscriptions/<SUBSCRIPTION-ID>/resourceGroups
 
     Azure portal を使用している場合は、**Microsoft Entra ID**&gt;の**管理**&gt;**クロステナント同期**に移動します。
 
-    [Image: Azure portal のテナント間同期ナビゲーションを示すスクリーンショット。]
+    [Image: Azure ポータルのテナント間同期ナビゲーションを示すスクリーンショット。]
 2. **[構成] を選択します**。
 3. ページの上部にある [ **新しい構成**] を選択します。
 
@@ -2021,6 +2026,14 @@ Microsoft Entra プロビジョニング サービスを使うと、次のいず
 
 小さいところから始めましょう。 全員にロールアウトする前に、少数のユーザーでテストします。 プロビジョニングのスコープを割り当て済みのユーザーとグループに設定すると、構成に 1 人または 2 人のユーザーを割り当てることで、それを制御できます。 次の手順で説明する属性ベースのスコープ フィルターを作成することで、プロビジョニングの対象となるユーザーをさらに絞り込むことができます。
 
+::: zone pivot="same-cloud-synchronization"
+
+Important
+
+ロール割り当て可能なグループを構成に割り当てる前に、「ロールが有効なグループ同期の構成」を完了してください。`isAssignableToRole` マッピングは、ターゲット グループが作成されたときにのみ適用されます。 マッピングを保存した後、この手順に戻ってグループを割り当てます。
+
+::: zone-end
+
 1. ソース テナントの **[概要]** ページで、**[プロパティ]** タブを選択します。
 
     [Image: [プロパティ] タブを示す [概要] ページのスクリーンショット。]
@@ -2064,7 +2077,7 @@ Microsoft Entra プロビジョニング サービスを使うと、次のいず
 2. [**Microsoft Entra ID ユーザーのプロビジョニング**] を選択して、[**属性マッピング**] ページを開きます。
 3. [ **ソース オブジェクト スコープ] で**、[ **すべてのレコード**] を選択します。
 
-    [Image: [ソース オブジェクト スコープ] の [属性マッピング] ページを示すスクリーンショット。]
+    [Image: [ソース オブジェクト スコープ] が表示された属性マッピング ページを示すスクリーンショット。]
 4. [ **ソース オブジェクト スコープ] ページで** 、[ **スコープ フィルターの追加]** を選択します。
 5. プロビジョニング用のスコープに含まれるユーザーを定義するフィルターを追加します。
 
@@ -2082,7 +2095,7 @@ Microsoft Entra プロビジョニング サービスを使うと、次のいず
 2. グループを同期する場合は、[ **有効]** トグルを **[はい**] に設定します。
 
     既定では、このトグルは **[いいえ**] に設定されています。
-3. グループのフィルターをスコープ設定する場合は、ユーザーと同様の前の手順に従います。
+3. グループのスコープ フィルターを定義する場合は、ユーザーの場合と同様に、前の手順に従ってください。
 
 ::: zone-end
 
@@ -2097,7 +2110,7 @@ Microsoft Entra プロビジョニング サービスを使うと、次のいず
 
     **AltSecIdFromNetId([netId]) (alternativeSecurityIds)** は、テナント間でユーザーを一意に識別し、ソース テナント内のユーザーをターゲット テナント内の既存のユーザーと照合し、各ユーザーがアカウントを 1 つだけ持っていることを確認するために使用される内部属性です。 一致する属性は変更できません。 一致属性の変更または一致属性の追加を試みると、`schemaInvalid` エラーが発生します。
 
-    [Image: Microsoft Entra 属性の一覧を示す [属性マッピング] ページのスクリーンショット。]
+    [Image: Microsoft Entra属性の一覧を示す [属性マッピング] ページのスクリーンショット。]
 3. **Member (userType)** 属性の場合は、鉛筆アイコンを選択して [**属性マッピングの編集]** ページを開きます。
 4. **Constant 属性**の設定を確認します。この設定は既定で**メンバー**に設定されています。
 
@@ -2129,12 +2142,38 @@ Microsoft Entra プロビジョニング サービスを使うと、次のいず
 
     例については、 [Microsoft Entra ID での属性マッピングの式の記述に関するリファレンス](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/functions-for-customizing-application-data#examples)を参照してください。
 
-    [Image: displayName 属性と式ボックスを表示する「属性の編集」ページのスクリーンショット。]
+    [Image: [式] ボックスの displayName 属性を示す [属性の編集] ページのスクリーンショット。]
 
 ::: zone pivot="same-cloud-synchronization"
 
 1. [ **プロビジョニング** ] ページの [ **マッピング** ] セクションで、[ **Microsoft Entra ID グループのプロビジョニング** ] を選択して **[属性マッピング** ] ページを開きます。
-2. グループの属性マッピングを変更する場合は、ユーザーと同様の前の手順に従います。
+2. グループの属性マッピングを変更する場合は、ユーザーの場合と同様に前の手順に従います。
+
+#### ロールが有効なグループ同期を構成する
+
+ロールが有効なグループ同期を使用すると、ターゲット テナントにロール割り当て可能なグループを作成できます。 ソース グループのロールの割り当てはコピーされません。 既存のグループ同期構成にこの機能を追加する場合など、ロール割り当て可能なグループをジョブのスコープに追加する前にマッピングを構成します。
+
+1. 手順 2 で説明されているように、ターゲット テナントでグループ同期とロールが有効なグループ同期の両方が許可されていることを確認します。
+2. ソース テナントで、テナント間同期構成を開きます。 **属性マッピング**&gt;**グループ**を選択します。 構成で古いインターフェイスが使用されている場合は、**プロビジョニング**&gt;**マッピング**&gt;**Microsoft Entra ID グループのプロビジョニング**を選択します。
+3. 手順 8 で説明されているように、グループ プロビジョニングが有効になっていることを確認します。
+4. [ **属性マッピングの追加]** を選択し、次の設定を構成します。
+
+    | Setting | 価値 |
+    | --- | --- |
+    | **マッピングの種類** | **Direct** |
+    | **ソース属性** | `isAssignableToRole` |
+    | **ターゲット属性** | `isAssignableToRole` |
+    | **既定値 (null の場合)** | 空白のままにします。 |
+    | **このマッピングを適用する** | **オブジェクトの作成時のみ** |
+    | **この属性を使用してオブジェクトを照合する** | オフのままにします。 |
+
+    [Image: オブジェクトの作成時にのみ適用される直接 isAssignableToRole マッピングのスクリーンショット。既定値は空白で、一致はオフになっています。]
+5. マッピングを保存し、グループ属性マッピングリストに`isAssignableToRole`から`isAssignableToRole`への直接マッピングが含まれていることを確認します。 定数 `true` または式を使用しないでください。
+
+    [Image: isAssignableToRole から isAssignableToRole への直接マッピングを示す [グループ属性マッピング] リストのスクリーンショット。]
+6. ステップ 7 に戻り、目的のソース ロールに割り当て可能なグループを割り当てます。 手順 8 のグループ スコープ フィルターを確認して、それらのグループが含まれていることを確認します。
+
+マッピングによって、ロールを割り当てられない既存のターゲット グループは変換されません。 このマッピングを構成する前にグループが同期されていた場合は、「 以前に同期されたグループを置き換える」を参照してください。
 
 ::: zone-end
 
@@ -2146,7 +2185,7 @@ Microsoft Entra プロビジョニング サービスを使うと、次のいず
 
 [Image: ソース テナントのアイコン。]**ソース テナント**
 
-1. ソース テナントの **概要** ページで、**プロパティ** タブを選択します。
+1. ソース テナントの **[概要]** ページで、**[プロパティ]** タブを選択します。
 2. [ **基本** ] 見出しの横にある鉛筆アイコンを選択して、[ **基本** ] ウィンドウを開きます。
 
     [Image: [スコープ] オプションと [プロビジョニング状態] オプションが表示された [設定] セクションを示す [プロビジョニング] ページのスクリーンショット。]
@@ -2182,7 +2221,7 @@ Microsoft Entra プロビジョニング サービスを使うと、次のいず
 
     [ **オンデマンドプロビジョニング** ] ページでは、プロビジョニングに関する詳細を表示し、再試行するオプションを選択できます。
 
-    [Image: プロビジョニングの詳細を表示する [オンデマンドプロビジョニング] ページのスクリーンショット。]
+    [Image: プロビジョニングに関する詳細を示す [オンデマンドプロビジョニング] ページのスクリーンショット。]
 6. ターゲット テナントで、テスト ユーザーがプロビジョニングされたことを確認します。
 
     [Image: プロビジョニングされたテスト ユーザーを示すターゲット テナントの [ユーザー] ページのスクリーンショット。]
@@ -2205,7 +2244,7 @@ Microsoft Entra プロビジョニング サービスを使うと、次のいず
 
 ### 手順 13: プロビジョニングを監視する
 
-[Image: ソース テナントのアイコン。][Image: ターゲット テナントのアイコン。]**ソースとターゲット テナント**
+[Image: ソース テナントのアイコン。][Image: ターゲット テナントのアイコン。]**ソース テナントとターゲット テナント**
 
 プロビジョニング ジョブを開始したら、状態を監視できます。
 
@@ -2214,7 +2253,7 @@ Microsoft Entra プロビジョニング サービスを使うと、次のいず
     プロビジョニングが正常でない状態に見える場合、構成は隔離されます。 詳細については、「 [検疫状態のアプリケーション プロビジョニング」を](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/application-provisioning-quarantine-status)参照してください。
 
     [Image: プロビジョニング サイクルの状態を示す [構成の概要] ページのスクリーンショット。]
-2. [ **プロビジョニング ログ] を** 選択して、どのユーザーが正常にプロビジョニングされたか、失敗したかを判断します。 既定では、ログは構成のサービス プリンシパル ID でフィルター処理されます。 詳細については、[Microsoft Entra ID でのプロビジョニングログ](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/concept-provisioning-logs)を参照してください。
+2. **[プロビジョニング ログ]** を選択して、どのオブジェクトが正常にプロビジョニングされたか、または正常にプロビジョニングされなかったかを判断します。 既定では、ログは構成のサービス プリンシパル ID でフィルター処理されます。 詳細については、[Microsoft Entra ID でのプロビジョニングログ](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/concept-provisioning-logs)を参照してください。
 
     [Image: ログ エントリとその状態を一覧表示する [プロビジョニング ログ] ページのスクリーンショット。]
 3. Microsoft Entra ID でログに記録されたすべてのイベントを表示するには、[ **監査ログ** ] を選択します。 詳細については、「 [Microsoft Entra ID の監査ログ」を](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/concept-audit-logs)参照してください。
@@ -2225,6 +2264,20 @@ Microsoft Entra プロビジョニング サービスを使うと、次のいず
 4. ターゲット テナントで、[ **ユーザー**&gt;**監査ログ** ] を選択して、ユーザー管理のログに記録されたイベントを表示します。 ターゲット テナントでのテナント間同期は、アクターとして "Microsoft.Azure.SyncFabric" アプリケーションとしてログに記録されます。
 
     [Image: ユーザー管理のログ エントリを一覧表示するターゲット テナントの [監査ログ] ページのスクリーンショット。]
+
+::: zone pivot="same-cloud-synchronization"
+
+#### ロール対応グループ同期を確認する
+
+ロールが有効なグループ同期の場合は、ターゲット グループがロールの割り当てを受け取ることができることを確認します。
+
+1. ソース テナントで、選択したグループの **プロビジョニング ログ** を確認し、報告されたエラーを解決してください。
+2. ターゲット テナントで、新しくプロビジョニングされた各グループがロール割り当て可能であることを確認します。
+3. ターゲット テナントのロール割り当てプロセスを使用して、必要なロールをターゲット グループに割り当てます。 詳細については、「 [Microsoft Entra グループを使用してロールの割り当てを管理する](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/groups-concept)」を参照してください。
+
+ソース グループに割り当てられたロールは、そのターゲット グループに自動的に割り当てられません。
+
+::: zone-end
 
 ### 手順 14: 脱退の設定を構成する
 
@@ -2237,7 +2290,39 @@ Microsoft Entra プロビジョニング サービスを使うと、次のいず
 
 この設定は B2B コラボレーションと B2B 直接接続にも適用されるため、 **外部ユーザーの休暇設定** を **[いいえ**] に設定した場合、B2B コラボレーション ユーザーと B2B 直接接続ユーザーは組織を離れることはできません。 詳細については、「 [組織を外部ユーザーとして脱退する」を](https://learn.microsoft.com/ja-jp/entra/external-id/leave-the-organization#more-information-for-administrators)参照してください。
 
+::: zone pivot="same-cloud-synchronization"
+
+### 以前に同期されたグループを置き換える
+
+`isAssignableToRole` マッピングを構成する前に同期されたグループは、ターゲット テナントにロール割り当て不可能なグループとして既に存在している可能性があります。 プロパティはオブジェクトの作成時にのみ設定されるため、マッピングを追加してもこれらのグループは変換されません。
+
+Warning
+
+これらのグループを置き換える場合は、古いターゲット グループを手動でハード削除する必要があります。 ハード削除は破壊的です。 続行する前に、ターゲット テナント管理者に、グループの依存関係と置き換えの影響を確認してください。 ソース グループは削除しないでください。
+
+1. 影響を受けるターゲット グループを特定し、ターゲット テナント管理者と共にその置き換えを計画します。
+2. ロール有効グループ同期を構成するで説明されているように、受信ポリシーと作成専用の属性マッピングが構成されていることを確認します。
+3. 承認された変更プロセスに従って、影響を受ける古いターゲット グループを手動でハード削除します。
+4. ソース グループをもう一度プロビジョニングし、代替ターゲット グループがロールを割り当て可能であることを確認してから、ロールを割り当てます。
+
+::: zone-end
+
 ### テナント間同期の一般的なシナリオのトラブルシューティング
+
+::: zone pivot="same-cloud-synchronization"
+
+#### ロールが有効なグループ同期で予期される結果が生成されない
+
+構成を変更する前に、次の項目を確認してください。
+
+| 症状: | チェック |
+| --- | --- |
+| 新しいターゲット グループはロール割り当て可能ではありません。 | ソース グループがロール割り当て可能であり、直接 `isAssignableToRole` マッピングがターゲット グループの作成前に保存されたことを確認してください。 |
+| 既存のターゲット グループは、ロール割り当て不可のままです。 | マッピングを追加しても、既存のグループは変換されません。 「以前に同期されたグループを置き換える」を参照してください。 |
+| グループがプロビジョニングされていません。 | 受信グループ同期およびロールが有効なグループ同期のアクセス許可、グループ プロビジョニングのイネーブルメント、割り当てられた範囲、範囲設定フィルター、プロビジョニング ログを確認します。 |
+| ソース グループのロールがターゲット テナントに存在しません。 | ターゲット テナントでロールを個別に割り当てます。 ロールの割り当ては同期されていません。 |
+
+::: zone-end
 
 #### 現象 - AzureActiveDirectoryCrossTenantSyncPolicyCheckFailure でテスト接続が失敗する
 
@@ -2263,7 +2348,7 @@ Details: The target tenant has not enabled inbound synchronization with this ten
 
 このエラーは、ソース テナントまたはターゲット テナントの招待を自動的に引き換えるポリシーが設定されなかったことを示します。
 
-**解決**
+**ソリューション**
 
 「手順 3: ターゲット テナントで招待を自動的に利用する」と「手順 4: ソース テナントの招待を自動的に引き換える」の手順に従います。
 
@@ -2283,7 +2368,7 @@ Details: This tenant was not found by the authentication authority of the curren
 
 このエラーは、[ **Microsoft クラウド間のテナント間同期のセットアップ** ] チェック ボックスがオフになっていることを示します。
 
-**解決**
+**ソリューション**
 
 1. ソース テナントで、接続に失敗した作成した構成を削除します。
 2. ターゲット テナントで新しい構成を作成し、「**手順 5: ソース** テナントに構成を作成する」の説明に従って、[Microsoft クラウド間のテナント間同期のセットアップ] チェック ボックスをオンにします。
@@ -2302,7 +2387,7 @@ Details: The identity of the calling application could not be established.
 
 このエラーは、同期のクラウド間設定が有効になっていない場合を示します。
 
-**解決**
+**ソリューション**
 
 ターゲット テナントの **[Microsoft クラウド設定** ] タブで、ソース テナントのクラウド間同期チェック ボックスをオンにします。 手順 1: 両方のテナントでクラウド間設定を有効にする手順に従います。
 
@@ -2318,21 +2403,23 @@ Details: The identity of the calling application could not be established.
 
 お使いのテナントに Microsoft Entra ID P1 または P2 ライセンスがありません。
 
-**解決**
+**ソリューション**
 
 信頼設定を構成するには、Microsoft Entra ID P1 または P2 が必要です。
 
 #### 現象 - ターゲット テナントで最近削除されたユーザーが復元されない
 
-ターゲット テナントで同期されているユーザーを論理的に削除した後、次の同期サイクルの間は、そのユーザーは復元されません。 オンデマンド プロビジョニングを使用してユーザーを論理的に削除した後、そのユーザーを復元しようとすると、ユーザーが重複する可能性があります。
+ターゲット テナントで同期されているユーザーを論理的に削除した後、次の同期サイクルの間は、そのユーザーは復元されません。
 
 **原因**
 
-以前にターゲット テナントで論理的に削除されたユーザーの復元は、サポートされていません。
+増分同期サイクルでは、ソース テナントの変更が処理されます。 ターゲット テナントでのみ行われた削除によって、ユーザーが再処理されるとは限りません。
 
-**解決**
+**ソリューション**
 
-ターゲット テナントでソフト削除されたユーザーは、手動で復元してください。 詳細については、「 [Microsoft Entra ID を使用して最近削除されたユーザーを復元または削除](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-restore)する」を参照してください。
+同じクラウド同期の場合は、ソース テナントから影響を受けるユーザーに対してオンデマンド プロビジョニングを実行して、ターゲット テナント内の論理的に削除されたユーザーを復元します。 手順 11: オンデマンドでプロビジョニングをテストし、テスト ユーザーではなく影響を受けるユーザーを選択します。 ユーザーは引き続きプロビジョニングのスコープ内にある必要があります。
+
+ターゲット テナントで論理的に削除されたユーザーを手動で復元することもできます。 詳細については、「 [Microsoft Entra ID を使用して最近削除されたユーザーを復元または削除](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-restore)する」を参照してください。
 
 #### 現象 - ユーザーに対して SMS サインインが有効になっているため、ユーザーはスキップされます
 
@@ -2342,7 +2429,7 @@ Details: The identity of the calling application could not be established.
 
 ユーザーに対して SMS サインインが有効になっている場合、プロビジョニング サービスによってスキップされます。
 
-**解決**
+**ソリューション**
 
 ユーザーの SMS サインインを無効にします。 次のスクリプトは、PowerShell を使用して SMS サインインを無効にする方法を示しています。
 
@@ -2393,7 +2480,7 @@ EntityTypeNotSupported のため、グループは同期からスキップされ
 
 このメッセージは、ソース テナントでグループの同期が有効になっていないことを示している可能性があります。
 
-**解決**
+**ソリューション**
 
 ソース テナントの [ **プロビジョニング** ] ページの [ **マッピング** ] セクションで、[ **Microsoft Entra ID グループのプロビジョニング** ] を選択して **[属性マッピング** ] ページを開きます。 **[有効]** トグルが **[はい**] に設定されていることを確認します。 「詳細については、ステップ 8: (任意) スコープ フィルターでプロビジョニングの範囲を定義する対象者を決定を参照してください。」
 
@@ -2409,7 +2496,7 @@ EntityTypeNotSupported のため、グループは同期からスキップされ
 
 このエラーは、ターゲット テナントのゲスト招待設定が最も制限の厳しい設定 "管理者を含む組織内のすべてのユーザーがゲスト ユーザーを招待できない (最も制限的)" で構成されていることを示します。
 
-**解決**
+**ソリューション**
 
 ターゲット テナントのゲスト招待設定を、制限の緩い設定に変更します。 詳細については、「 [外部コラボレーション設定の構成」を](https://learn.microsoft.com/ja-jp/entra/external-id/external-collaboration-settings-configure)参照してください。
 
@@ -2428,7 +2515,7 @@ EntityTypeNotSupported のため、グループは同期からスキップされ
 3. ユーザーが招待を受け入れなかったため、"承認待ち状態" になっている。
 4. ユーザーがテナント間同期のスコープに組み込まれる。
 
-**解決**
+**ソリューション**
 
 この問題を解決するには、影響を受けるユーザーに対してオンデマンド プロビジョニングを実行して UPN を更新します。 プロビジョニングを再起動して、すべての影響を受けるユーザーの UPN を更新することもできます。 これにより初期サイクルがトリガーされ、大規模なテナントでは長い時間がかかる場合があることに注意してください。 保留中の受け入れ状態の手動招待されたユーザーの一覧を取得するには、スクリプトを使用できます。次のサンプルを参照してください。
 
@@ -4097,7 +4184,7 @@ B2B Collaboration ユーザーを同期している組織に関しては、Micro
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-overview
 - Service: entra-id / multitenant-organizations
-- Article date: 2026-05-29
+- Article date: 2026-11-02
 - Summary: Microsoft Entra ID でのテナント間同期について説明します。
 
 ### 概要
@@ -4163,7 +4250,11 @@ Microsoftでは、テナント間の同期によるユーザーの同意の収�
 
 クロステナント同期設定は、ソース テナントの管理者がユーザーとグループをターゲット テナントに同期できるようにするための受信専用の組織設定です。 これらの設定は、この **テナントへのユーザー同期を許可** し、ターゲット テナントで指定されている **このテナントへのグループ同期を許可** するという名前のチェック ボックスです。 これらの設定は、手動の招待やMicrosoft Entraの特権管理など、他のプロセスを通じて作成されたB2B招待状には影響しません。
 
-[Image: クロステナント同期のタブを示すスクリーンショット。ユーザーとグループをターゲット テナントに同期するためのチェック ボックスが表示されています。]
+お使いの環境でロールが有効なグループ同期を使用できる場合、ターゲット テナントは、**[このテナントへのロールが有効なグループ同期を許可]** を通じて、受信ロール割り当て可能なグループ同期も制御します。 ロール対応グループの同期を許可するには、**このテナントへのグループ同期を許可** と共にこのチェック ボックスをオンにします。この機能は、ソース グループのロールの割り当てではなく、ロールの割り当て可能性を同期します。
+
+[Image: 受信ユーザー、グループ、およびロールが有効なグループの同期チェック ボックスを示す [クロステナント同期] タブのスクリーンショット。]
+
+このスクリーンショットは設定を示しています。 この例では、グループ チェック ボックスとロールが有効なグループ チェック ボックスは選択されていません。
 
 Microsoft Graphを使用してこれらの設定を構成するには、[Update crossTenantIdentitySyncPolicyPartner](https://learn.microsoft.com/ja-jp/graph/api/crosstenantidentitysyncpolicypartner-update?branch=main) API を参照してください。 詳しくは、「[テナント間同期を構成する](https://learn.microsoft.com/ja-jp/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-configure)」をご覧ください。
 
@@ -4408,9 +4499,17 @@ Azure クラウド環境とMicrosoft 365 (GCC、GCC High) の関係について�
 | サポートされている | セキュリティ グループ (静的および動的)Microsoft 365 グループ | セキュリティ グループ (静的) |
 | サポートしていません | その他のグループの種類は次のとおりです。次に例を示します。- メールが有効なセキュリティ グループ- 共有メールボックス- 動的配布グループ- 配布グループ | その他のグループの種類は次のとおりです。次に例を示します。- Microsoft 365 グループ- メールが有効なセキュリティ グループ- 共有メールボックス- 動的配布グループ- 配布グループ |
 
+##### ロール割り当て可能なグループを同期できますか?
+
+はい、ロールが有効なグループ同期が環境内で使用できる場合です。 ターゲット テナントで受信グループ同期と受信ロールが有効なグループ同期を有効にし、ソース テナントで直接 `isAssignableToRole` 属性マッピングを構成します。 同期スコープにロール割り当て可能なグループを追加する前に、オブジェクトの作成時にのみマッピングを適用します。
+
+ロールが有効なグループ同期は、グループがロールの割り当てを受け取ることができる状態を同期します。 ソース テナントからロールの割り当てはコピーされません。 各ターゲット テナントで必要なロールを個別に割り当てます。
+
+`isAssignableToRole` プロパティは、ターゲット グループの作成時に設定され、後で変更することはできません。 マッピングを追加しても、以前に同期されたロール割り当て不可能なターゲット グループは変換されません。 構成と置換のガイダンスについては、「 [ロールが有効なグループ同期の構成](https://learn.microsoft.com/ja-jp/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-configure#configure-role-enabled-group-sync)」を参照してください。
+
 ##### グループの同期にはどのような制限がありますか?
 
-- 現在、ロールの割り当て可能なグループの作成はサポートされていません。
+- ロールの割り当て可能性は、ターゲット グループの作成時にのみ同期されます。 ロールの割り当ては同期されていません。
 - ネストされたグループはサポートされていません。
 - テナント間同期では、Microsoft 365 グループ、配布グループ、メールが有効なセキュリティ グループ、配布リストは作成されません。
 - 同期スコープは、 **割り当てられたユーザーとグループのみを同期**するように設定する必要があります。 グループ同期が有効になっている場合、[ **すべてのユーザーの同期** ] オプションはサポートされていません。
@@ -6324,7 +6423,7 @@ Microsoft 365 管理センターを使用してマルチテナント組織を作
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/multi-tenant-organizations/whats-new
 - Service: entra-id / multitenant-organizations
-- Article date: 2026-03-18
+- Article date: 2026-11-02
 - Summary: Microsoft Entra ID のマルチテナント組織の新機能とドキュメントの機能強化について説明します。
 
 ### 概要
@@ -6335,7 +6434,8 @@ Microsoft 365 管理センターを使用してマルチテナント組織を作
 
 | 日付 | Area | Description |
 | --- | --- | --- |
-| 2026 年 8 月 | テナント間同期 | 更新された [概要]、[属性マッピング]、[プロビジョニング構成]、[基本設定] ページの構成手順を変更しました。 「 [テナント間同期の構成」を](https://learn.microsoft.com/ja-jp/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-configure)参照してください。 |
+| 2026 年 11 月 | テナント間同期 | ロールが有効なグループ同期のプレビュー サポートを使用すると、同じクラウド内のテナント間でロール割り当て可能なグループを作成できます。 受信設定と作成専用の属性マッピングを構成し、ターゲット グループを確認します。 ロールの割り当ては同期されていません。 「[ロール割り当て可能なグループ同期](https://learn.microsoft.com/ja-jp/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-overview#can-i-synchronize-role-assignable-groups)」と「[ロールが有効なグループ同期の構成](https://learn.microsoft.com/ja-jp/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-configure?pivots=same-cloud-synchronization#configure-role-enabled-group-sync)」を参照してください。 |
+| 2026 年 8 月 | テナント間同期 | 更新された [概要]、[属性マッピング]、[プロビジョニング構成]、[基本設定] ページの改訂された構成手順。 「 [テナント間同期の構成」を](https://learn.microsoft.com/ja-jp/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-configure)参照してください。 |
 | 2026 年 3 月 | テナント間同期 | プレビューでセキュリティ グループ同期 (同じクラウド) のサポートを追加しました。 [グループ同期](https://learn.microsoft.com/ja-jp/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-overview#group-synchronization)と[テナント間同期の構成に関するページ](https://learn.microsoft.com/ja-jp/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-configure?pivots=same-cloud-synchronization)を参照してください。 |
 
 ### 2025

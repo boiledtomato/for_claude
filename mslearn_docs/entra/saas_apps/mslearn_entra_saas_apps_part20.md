@@ -3197,7 +3197,7 @@ Sakon Device Platform に対して Microsoft Entra SSO を構成してテスト�
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/salesforce-provisioning-tutorial
 - Service: entra-id / saas-apps
-- Article date: 2026-03-23
+- Article date: 2026-10-30
 - Summary: Microsoft Entra IDから Salesforce にユーザー アカウントを自動的にプロビジョニングおよびプロビジョニング解除するために、Salesforce とMicrosoft Entra IDで実行する必要のある手順について説明します。
 
 この記事の目的は、Microsoft Entra ID から Salesforce へユーザー アカウントを自動的にプロビジョニングおよび解除するために、Salesforce と Microsoft Entra ID で必要な手順を示すことです。
@@ -3214,9 +3214,11 @@ Sakon Device Platform に対して Microsoft Entra SSO を構成してテスト�
 
 - Salesforce.com テナント。
 - Salesforce アカウントのユーザー名とパスワード、およびトークン。 トークンを取得する方法については、 自動ユーザー アカウント プロビジョニングの構成 を参照してください。 今後、アカウントパスワードをリセットすると、Salesforce から新しいトークンが提供され、Salesforce プロビジョニング設定を編集する必要があります。
+- SOAP API `login()` は Salesforce 組織で有効になっています。Salesforce は、Winter '26 以降で作成された組織に対して、この操作を既定で無効にします。 Salesforce セットアップで、[クイック検索] ボックスに「 **ユーザインタフェース** 」と入力し、[ **ユーザインタフェース**]を選択して、[ **SOAP API login()を有効にする]**を選択します。 このアクションは、[ **ユーザー インターフェイス]** ページでは元に戻すことはできません。 詳細については、Salesforce [SOAP API login() リファレンス](https://developer.salesforce.com/docs/platform/api/guide/sforce-api-calls-login.html)を参照してください。
 - 統合ユーザーの Salesforce のカスタム ユーザー プロファイル。 Salesforce ポータルでカスタム プロファイルを作成したら、以下を有効にするようにプロファイルの管理権限を編集します。
 
     - API の有効化。
+    - 任意の API 認証を使用します。
     - ユーザーの管理: このオプションを有効にすると、次のものが自動的に有効になります: アクセス許可セットの割り当て、内部 UsersManage IP アドレスの管理、ログイン アクセス ポリシーの管理、パスワード ポリシーの管理、プロファイルとアクセス許可セットの管理、ロールの管理、共有の管理、ユーザー パスワードのリセットとユーザーのロック解除、すべてのユーザーの表示、ロールと階層の表示、セットアップと構成の表示。
 
     Salesforce ドキュメントの「[プロファイルの作成またはクローン](https://help.salesforce.com/s/articleView?id=sf.users_profiles_cloning.htm&amp;type=5)」も参照してください。
@@ -3224,6 +3226,8 @@ Sakon Device Platform に対して Microsoft Entra SSO を構成してテスト�
     注
 
     このプロファイルにアクセス許可を直接割り当てます。 アクセス許可セットを通したアクセス許可の追加は行わないでください。
+
+**[管理者ユーザー名]** に入力されたアカウントでは、Microsoft Entra プロビジョニング サービスが SOAP API `login()` を使用してサインインするため、**任意の API 認証を使用**する必要があります。 Salesforce の Winter '27 リリース更新プログラムでは、2026 年 12 月 1 日から、サンドボックスを含むすべての組織での SOAP API サインインにはこのアクセス許可が必要です。 詳細については、[Use Any API Auth Permission を SOAP login() に割り当てる](https://help.salesforce.com/s/articleView?id=release-notes.rn_api_soap_login.htm&amp;language=en_US&amp;type=5)を参照してください。
 
 重要
 
@@ -3335,6 +3339,8 @@ Microsoft Entra プロビジョニング ログを読み取る方法の詳細に
     - 使用する資格情報に、Salesforce への管理者アクセス権がある。
     - 使用している Salesforce のバージョンでは、Web Access (開発者、エンタープライズ、サンドボックス、Salesforce の無制限エディションなど) がサポートされます。
     - Web API アクセスがユーザーに対して有効になっている。
+    - SOAP API `login()` は Salesforce 組織で有効になっており、**Admin Username** アカウントには **Use Any API Auth** 権限があります。
+- **SalesforceCredentialValidation:** 正しいパスワードと新しいセキュリティトークンを使用していても、**テスト接続** で「Salesforce.com の資格情報が無効です...」と表示される場合は、統合アカウントの **Use Any API Auth** 権限を確認してください。 Salesforce ログイン履歴では、この接続が失敗した場合でも、正常なサインインが表示されることがあります。 根本的なエラーが `INSUFFICIENT_ACCESS: SOAP API login() requires the Use Any API Auth user permission` の場合は、統合アカウントのプロファイルに **[任意の API 認証を使用]** を付与してから、**テスト接続**を再試行してください。
 - Microsoft Entra プロビジョニング サービスでは、ユーザーの言語、ロケール、timeZone のプロビジョニングがサポートされています。 これらの属性は既定の属性マッピングに含まれていますが、既定のソース属性はありません。 既定のソース属性を選択し、そのソース属性が SalesForce で想定されている形式となるようにしてください。 たとえば、英語 (米国) の localeSidKey は、en\_US です。 [こちら](https://help.salesforce.com/articleView?id=faq_getstart_what_languages_does.htm&amp;type=5)に記載されているガイダンスを確認して、適切な localeSidKey 形式を把握してください。 languageLocaleKey の形式は、[こちら](https://help.salesforce.com/articleView?id=faq_getstart_what_languages_does.htm&amp;type=5)に記載されています。 この形式が正しいことを確認するだけでなく、[こちら](https://help.salesforce.com/articleView?id=faq_getstart_what_languages_does.htm&amp;type=5)に説明されているように、ユーザーに対して言語が有効になっていることを確認することが必要な場合もあります。
 - **SalesforceLicenseLimitExceeded:** このユーザーに使用可能なライセンスがないため、Salesforce でユーザーを作成できませんでした。 ターゲット アプリケーションの追加ライセンスを調達するか、 [ユーザーの割り当てを確認](https://learn.microsoft.com/ja-jp/entra/id-governance/access-reviews-application-preparation) して、正しいユーザーが割り当てられていることを確認します。
 - **SalesforceDuplicateUserName:** ユーザーは、別の Salesforce.com テナントで複製された Salesforce.com 'Username' を持っているため、プロビジョニングできません。 Salesforce.com では、'Username' 属性の値は、すべての Salesforce.com テナントにわたって一意である必要があります。 既定では、Microsoft Entra IDのユーザーの userPrincipalName は、Salesforce.com の "Username" になります。 この場合、2 つの選択肢があります。 1 つ目のオプションは、他の Salesforce.com テナントも管理する場合に、その他のテナントの重複する 'Username' を持つユーザーを探して、名前を変更することです。 もう 1 つのオプションは、ディレクトリが統合されている Salesforce.com テナントへのMicrosoft Entra ユーザーからのアクセスを削除することです。 次回の同期の試行時に、この操作を再試行します。
@@ -3350,7 +3356,7 @@ Microsoft Entra プロビジョニング ログを読み取る方法の詳細に
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/salesforce-sandbox-provisioning-tutorial
 - Service: entra-id / saas-apps
-- Article date: 2026-03-23
+- Article date: 2026-10-30
 - Summary: Microsoft Entra ID から Salesforce Sandbox に対するユーザー アカウントのプロビジョニングおよびプロビジョニング解除を自動的に行うために、Salesforce Sandbox と Microsoft Entra ID で行う必要がある手順について学習します。
 
 この記事の目的は、Microsoft Entra ID から Salesforce Sandbox にユーザー アカウントを自動的にプロビジョニングおよびプロビジョニング解除するために Salesforce Sandbox と Microsoft Entra ID で実行する必要がある手順を示することです。
@@ -3362,6 +3368,10 @@ Microsoft Entra プロビジョニング ログを読み取る方法の詳細に
 - Microsoft Entra テナント。
 - Salesforce Sandbox for Work または Salesforce Sandbox for Education の有効なテナント。 どちらのサービスにも無料試用版のアカウントを使用できます。
 - Team Admin アクセス許可がある Salesforce Sandbox のユーザー アカウント
+- SOAP API `login()` は、お使いの Salesforce Sandbox 組織で有効になっています。Salesforce は、Winter '26 以降で作成された組織に対して、この操作を既定で無効にします。 Salesforce セットアップで、[クイック検索] ボックスに「 **ユーザインタフェース** 」と入力し、[ **ユーザインタフェース**]を選択して、[**SOAP API login()を有効にする**]を選択します。 このアクションは、**ユーザー インターフェイス** ページからは元に戻せません。 詳細については、Salesforce [SOAP API login() リファレンス](https://developer.salesforce.com/docs/platform/api/guide/sforce-api-calls-login.html)を参照してください。
+- **[管理者ユーザー名]** に入力した統合アカウント用のプロファイルで、**[API が有効]**、**[ユーザーの管理]**、および **[任意の API 認証を使用]** が有効になっているもの。
+
+Microsoft Entra プロビジョニング サービスは SOAP API  を介してサインインするため、**Admin Username** アカウントには `login()` が必要です。 Salesforce の Winter '27 リリース更新プログラムでは、2026 年 12 月 1 日から、サンドボックスを含むすべての組織の SOAP API サインインに対するこのアクセス許可が必要です。 詳細については、[SOAP login() の Use Any API Auth Permission の割り当て](https://help.salesforce.com/s/articleView?id=release-notes.rn_api_soap_login.htm&amp;language=en_US&amp;type=5)を参照してください。
 
 ### Salesforce Sandbox へのユーザーの割り当て
 
@@ -3435,6 +3445,11 @@ Salesforce Sandbox では SAML ベースのシングル サインオンを有効
 1. [プロビジョニング ログを](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/concept-provisioning-logs)使用して、どのユーザーが正常にプロビジョニングされたか、または正常にプロビジョニングされなかったかを判断する
 2. [進行状況バー](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user)を確認して、プロビジョニング サイクルの状態と完了までの近さを確認します
 3. プロビジョニング構成が異常な状態にあると思われる場合、アプリケーションは検疫に入ります。 検疫状態についての詳細は、[アプリケーションプロビジョニングの隔離状態に関する記事](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/application-provisioning-quarantine-status)をご覧ください。
+
+### 一般的な問題
+
+- **[テスト接続]** に失敗した場合は、Salesforce Sandbox 組織で SOAP API `login()` が有効になっており、**[管理者ユーザー名]**アカウントに **[任意の API 認証を使用]** があることを確認します。
+- **SalesforceCredentialValidation:** **[テスト接続]** で「Salesforce.com の資格情報が無効です...」と表示される場合、正しいパスワードと新しいセキュリティトークンでもそのメッセージが表示されるときは、統合アカウントの **[任意の API 認証を使用]** アクセス許可を確認します。 Salesforce ログイン履歴では、この接続が失敗した場合でも、正常なサインインが表示されることがあります。 根本的なエラーが `INSUFFICIENT_ACCESS: SOAP API login() requires the Use Any API Auth user permission` の場合は、統合アカウントのプロファイルに **[任意の API 認証を使用]** を付与してから、**テスト接続**を再試行してください。
 <!-- /MSL-PAGE -->
 
 ---

@@ -4977,7 +4977,7 @@ SurveyMonkey Enterprise でテスト ユーザーを作成する必要はあり�
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/swit-provisioning-tutorial
 - Service: entra-id / saas-apps
-- Article date: 2026-04-14
+- Article date: 2026-10-30
 - Summary: Microsoft Entra ID から Swit にユーザー アカウントを自動的にプロビジョニングおよびプロビジョニング解除する方法について説明します。
 
 この記事では、自動ユーザー プロビジョニングを構成するために Swit ID と Microsoft Entra ID の両方で実行する必要がある手順について説明します。 構成すると、Microsoft Entra ID は、Microsoft Entra プロビジョニング サービスを使用してユーザーとグループを [Swit](https://swit.io) に自動的にプロビジョニングおよびプロビジョニング解除します。 このサービスの機能、しくみ、よく寄せられる質問の重要な詳細については、「[Microsoft Entra ID](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning)を使用して SaaS アプリケーションへのユーザー プロビジョニングとプロビジョニング解除を自動化する」を参照してください。
@@ -5024,8 +5024,8 @@ Microsoft Entra プロビジョニング サービスを使用すると、アプ
 
 #### Microsoft Entra ID で Swit の自動ユーザー プロビジョニングを構成する
 
-1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
-2. **Entra ID**&gt;**企業向けアプリケーション**を参照する
+1. [Azure ポータル](https://portal.azure.com)に、少なくとも[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
+2. **Microsoft Entra ID**&gt;**Enterprise アプリケーション** に移動します。
 
     [Image: [エンタープライズ アプリケーション] ブレードのスクリーンショット。]
 3. アプリケーションの一覧で **[Swit]** を選択します。
@@ -5037,6 +5037,10 @@ Microsoft Entra プロビジョニング サービスを使用すると、アプ
 5. [ **+ 新しい構成**] を選択します。
 
     [Image: [プロビジョニング] ページの [新しい構成] オプションのスクリーンショット。]
+
+    Important
+
+    [Azure ポータル](https://portal.azure.com)で対話型の同意を必要とする OAuth ベースのプロビジョニング管理者資格情報を構成します。 Microsoft Entra 管理センターは現在、この承認フローをサポートしていません。 Azure ポータルで、**Microsoft Entra ID**&gt;**Enterprise アプリケーション**に移動し、アプリケーションを選択し、アクセスを承認する前に **[プロビジョニング**] を選択します。
 6. [ **管理者資格情報** ] セクションで 、[承認] を選択し、Swit アカウントの管理者資格情報を入力していることを確認します。 [ **テスト接続]** を選択して、Microsoft Entra ID が Swit に接続できることを確認します。 接続できない場合は、使用中の Swit アカウントに管理者アクセス許可があることを確認してから、もう一度試します。
 
     [Image: [Swit 承認トークン] ダイアログのスクリーンショット。]

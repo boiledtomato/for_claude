@@ -5,6 +5,111 @@ Pages in this file: 75
 
 ---
 
+<!-- MSL-PAGE {"url":"entra/identity/saas-apps/korn-ferry-360-tutorial"} -->
+## Microsoft Entra ID でシングル サインオン用に Korn Ferry 360 を構成する - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/korn-ferry-360-tutorial
+- Service: entra-id / saas-apps
+- Article date: 2025-03-25
+- Summary: Microsoft Entra ID と Korn Ferry 360 間にシングル サインオンを構成する方法について説明します。
+
+この記事では、Korn Ferry 360 と Microsoft Entra ID を統合する方法について説明します。 Korn Ferry 360 を Microsoft Entra ID と統合すると、次のことが可能になります。
+
+- Korn Ferry 360 にアクセスできるユーザーを Microsoft Entra ID で管理する。
+- ユーザーが自分の Microsoft Entra アカウントを使用して Korn Ferry 360 に自動的にサインインできるようにする。
+- 1 つの中央の場所でアカウントを管理します。
+
+### [前提条件]
+
+この記事で説明するシナリオでは、次の前提条件が既にあることを前提としています。
+
+- アクティブなサブスクリプションを持つ Microsoft Entra ユーザー アカウント。 アカウントをまだお持ちでない場合は、 [無料でアカウントを作成](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)できます。
+- 次のいずれかのロール:
+    - [アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)
+    - [クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
+    - [アプリケーション所有者](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions#owned-enterprise-applications)。
+
+- Korn Ferry 360 でのシングル サインオン (SSO) が有効なサブスクリプション。
+
+### シナリオの説明
+
+この記事では、テスト環境で Microsoft Entra SSO を構成してテストします。
+
+- Korn Ferry 360 では、 **SP** Initiated SSO がサポートされます。
+
+### ギャラリーから Korn Ferry 360 を追加する
+
+Microsoft Entra ID への Korn Ferry 360 の統合を構成するには、ギャラリーからマネージド SaaS アプリの一覧に Korn Ferry 360 を追加する必要があります。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
+2. **Entra ID**&gt;**エンタープライズ アプリ**&gt;**新しいアプリ**に移動します。
+3. **[ギャラリーからの追加**] セクションで、検索ボックスに**「Korn Ferry 360**」と入力します。
+4. 結果パネルから **Korn Ferry 360** を選択し、アプリを追加します。 お使いのテナントにアプリが追加されるのを数秒待機します。
+
+または、 [エンタープライズ アプリ構成ウィザード](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration)を使用することもできます。 このウィザードでは、テナントにアプリケーションを追加したり、ユーザー/グループをアプリに追加したり、ロールを割り当てたり、SSO 構成を確認したりできます。 [Microsoft 365 ウィザードの詳細を確認します。](https://learn.microsoft.com/ja-jp/microsoft-365/admin/misc/azure-ad-setup-guides)
+
+### Korn Ferry 360 用の Microsoft Entra SSO を構成してテストする
+
+**B.Simon** というテスト ユーザーを使用して、Korn Ferry 360 に対する Microsoft Entra SSO を構成してテストします。 SSO が機能するためには、Microsoft Entra ユーザーと Korn Ferry 360 の関連ユーザーとの間にリンク関係を確立する必要があります。
+
+Korn Ferry 360 に対する Microsoft Entra SSO を構成してテストするには、次の手順を実行します。
+
+1. **Microsoft Entra SSO を構成**する - ユーザーがこの機能を使用できるようにします。
+    1. **Microsoft Entra テスト ユーザーの作成** - B.Simon で Microsoft Entra のシングル サインオンをテストします。
+    2. **Microsoft Entra テスト ユーザーを割り当てる** - B.Simon が Microsoft Entra シングル サインオンを使用できるようにします。
+2. **Korn Ferry 360 の SSO**の構成 - アプリケーション側でシングル サインオン設定を構成します。
+    1. **Korn Ferry 360 テスト ユーザーの作成 - Korn Ferry** 360 で B.Simon に対応するユーザーを作成し、これを Microsoft Entra のユーザー表現にリンクします。
+3. **SSO のテスト** - 構成が機能するかどうかを確認します。
+
+### Microsoft Entra SSO の構成
+
+Microsoft Entra SSO を有効にするには、次の手順に従います。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
+2. **Entra ID**&gt;**エンタープライズアプリ**&gt;**Korn Ferry 360**&gt;**シングルサインオン**に移動します。
+3. [ **シングル サインオン方法の選択** ] ページで、[SAML] を選択 **します**。
+4. [ **SAML でのシングル サインオンの設定** ] ページで、[ **基本的な SAML 構成** ] の鉛筆アイコンを選択して設定を編集します。
+
+    [Image: 基本的な SAML 構成の編集]
+5. [ **基本的な SAML 構成]** セクションで、次の手順を実行します。
+
+    a. [ **識別子** ] テキスト ボックスに、次のパターンを使用して URL を入力します。 `https://<customidentifier>.kornferry.com/`
+
+    b。 [ **サインオン URL** ] テキスト ボックスに、次のパターンを使用して URL を入力します。 `https://surveys.kornferry.com/<customidentifier>`
+
+    注
+
+    これらの値は実際の値ではありません。 これらの値を実際の識別子とサインオン URL で更新してください。 これらの値を取得するには [、Korn Ferry 360 クライアント サポート チーム](mailto:george.gold@kornferry.com) に問い合わせてください。 「 **基本的な SAML 構成** 」セクションに示されているパターンを参照することもできます。
+6. [ **SAML でのシングル サインオンの設定** ] ページの [ **SAML 署名証明書** ] セクションで、 **証明書 (Base64)** を探し、[ **ダウンロード** ] を選択して証明書をダウンロードし、コンピューターに保存します。
+
+    [Image: 証明書のダウンロード リンク]
+7. [ **Korn Ferry 360 のセットアップ** ] セクションで、要件に基づいて適切な URL をコピーします。
+
+    [Image: 構成 URL のコピー]
+
+#### Microsoft Entra テスト ユーザーの作成と割り当て
+
+ユーザー [アカウントの作成と割り当ての](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal-assign-users) クイックスタートのガイドラインに従って、B.Simon というテスト ユーザー アカウントを作成します。
+
+### Korn Ferry 360 の SSO の構成
+
+**Korn Ferry 360** 側でシングル サインオンを構成するには、ダウンロードした**証明書 (Base64)** と、アプリケーション構成からコピーした適切な URL を [Korn Ferry 360 サポート チーム](mailto:george.gold@kornferry.com)に送信する必要があります。 この設定は、SAML SSO 接続が両方の側で正しく設定されるように設定します。
+
+#### Korn Ferry 360 テスト ユーザーの作成
+
+このセクションでは、Korn Ferry 360 で B.Simon というユーザーを作成します。 [Korn Ferry 360 サポート チーム](mailto:george.gold@kornferry.com)と協力して、Korn Ferry 360 プラットフォームにユーザーを追加します。 シングル サインオンを使用する前に、ユーザーを作成してアクティブ化する必要があります。
+
+### SSO のテスト
+
+このセクションでは、次のオプションを使用して Microsoft Entra のシングル サインオン構成をテストします。
+
+- [ **このアプリケーションをテストする**] を選択すると、このオプションはログイン フローを開始できる Korn Ferry 360 のサインオン URL にリダイレクトされます。
+- Korn Ferry 360 のサインオン URL に直接移動し、そこからログイン フローを開始します。
+- Microsoft マイ アプリを使用できます。 マイ アプリで [Korn Ferry 360] タイルを選択すると、このオプションは Korn Ferry 360 のサインオン URL にリダイレクトされます。 詳細については、「 [Microsoft Entra My Apps](https://learn.microsoft.com/ja-jp/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps)」を参照してください。
+<!-- /MSL-PAGE -->
+
+---
+
 <!-- MSL-PAGE {"url":"entra/identity/saas-apps/korn-ferry-alp-tutorial"} -->
 ## Microsoft Entra ID でシングル サインオン用に Korn Ferry ALP を構成する - Microsoft Entra ID
 
@@ -9446,91 +9551,4 @@ Lucidchart へのユーザー プロビジョニングを構成するための�
 - [ **このアプリケーションをテスト**する] を選択すると、このオプションはログイン フローを開始できる Lucidchart のサインオン URL にリダイレクトされます。
 - Lucidchart のサインオン URL に直接移動し、そこからログイン フローを開始します。
 - Microsoft マイ アプリを使用できます。 マイ アプリで [Lucidchart] タイルを選択すると、SSO を設定した Lucidchart に自動的にサインインします。 マイ アプリの詳細については、「マイ アプリ 概要」を参照してください。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/saas-apps/lusha-tutorial"} -->
-## Microsoft Entra ID で Lusha for Single sign-on を構成する - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/lusha-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
-- Summary: Microsoft Entra ID と Lusha の間のシングル サインオンを構成する方法について説明します。
-
-この記事では、Lusha と Microsoft Entra ID を統合する方法について説明します。 Lusha は、営業・マーケティング・採用チームがより少ない工数で営業を加速できるよう、即時かつ正確な連絡先や企業データを提供する、営業インテリジェンス ソリューションです。 Lusha を Microsoft Entra ID と統合すると、次のことが可能になります。
-
-- Lusha にアクセスできるユーザーを Microsoft Entra ID で制御する。
-- ユーザーが Microsoft Entra アカウントで Lusha に自動的にサインインできるようにする。
-- 1 つの中央の場所でアカウントを管理します。
-
-Lusha に対する Microsoft Entra のシングル サインオンをテスト環境で構成・テストする。 Lusha では、 **SP** と **IDP** によって開始されるシングル サインオンの両方がサポートされ、 **Just In Time** ユーザー プロビジョニングもサポートされます。
-
-注
-
-このアプリケーションの識別子は固定文字列値であるため、1 つのテナントで構成できるインスタンスは 1 つだけです。
-
-### [前提条件]
-
-Microsoft Entra ID を Lusha と統合するには、以下が必要です。
-
-- Microsoft Entra ユーザー アカウント。 アカウントをまだお持ちでない場合は、 [無料でアカウントを作成](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)できます。
-- アプリケーション管理者、[クラウド アプリケーション](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)[管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)、または[アプリケーション所有者](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions#owned-enterprise-applications)のいずれかのロール。
-- Microsoft Entra サブスクリプション。 サブスクリプションをお持ちでない場合は、 [無料アカウント](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)を取得できます。
-- Lusha でのシングル サインオン (SSO) が有効なサブスクリプション。
-
-### アプリケーションを追加してテスト ユーザーを割り当てる
-
-シングル サインオンの構成プロセスを開始する前に、Microsoft Entra ギャラリーから Lusha アプリケーションを追加する必要があります。 アプリケーションに割り当ててシングル サインオン構成をテストするには、テスト ユーザー アカウントが必要です。
-
-#### Microsoft Entra ギャラリーから Lusha を追加する
-
-Microsoft Entra アプリケーション ギャラリーから Lusha を追加し、Lusha に対するシングル サインオンを構成します。 ギャラリーからアプリケーションを追加する方法の詳細については、「 [クイック スタート: ギャラリーからアプリケーションを追加する」を参照してください](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal)。
-
-#### Microsoft Entra テスト ユーザーの作成と割り当て
-
-[作成とユーザー アカウントの割り当て](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal-assign-users)に関する記事のガイドラインに従って、B.Simon というテスト ユーザー アカウントを作成します。
-
-または、 [エンタープライズ アプリ構成ウィザード](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration)を使用することもできます。 このウィザードでは、テナントにアプリケーションを追加し、ユーザー/グループをアプリに追加し、ロールを割り当てることができます。 このウィザードでは、シングル サインオン構成ウィンドウへのリンクも提供されます。 [Microsoft 365 ウィザードの詳細を確認してください](https://learn.microsoft.com/ja-jp/microsoft-365/admin/misc/azure-ad-setup-guides)。.
-
-### Microsoft Entra SSO の構成
-
-Microsoft Entra のシングル サインオンを有効にするには、次の手順を実行します。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
-2. **Entra ID**&gt;**エンタープライズアプリ**&gt;**Lusha**&gt;**シングルサインオン**に移動します。
-3. [ **シングル サインオン方法の選択** ] ページで、[SAML] を選択 **します**。
-4. [ **SAML でのシングル サインオンの設定** ] ページで、[ **基本的な SAML 構成** ] の鉛筆アイコンを選択して設定を編集します。
-
-    [Image: 基本的な SAML 構成を編集する方法を示すスクリーンショット。]
-5. [ **基本的な SAML 構成]** セクションでは、アプリが既に Azure と事前に統合されているため、ユーザーは手順を実行する必要はありません。
-6. **SP** Initiated SSO を構成する場合は、次の手順を実行します。
-
-    [ **サインオン URL** ] ボックスに、URL を入力します。 `https://auth.lusha.com/sso-login`
-7. [ **SAML でのシングル サインオンの設定** ] ページの [ **SAML 署名証明書** ] セクションで、[コピー] ボタンを選択して **アプリのフェデレーション メタデータ URL を** コピーし、コンピューターに保存します。
-
-    [Image: [証明書のダウンロード] リンクを示すスクリーンショット。]
-
-### Lusha SSO を構成する
-
-**Lusha** 側でシングル サインオンを構成するには、**アプリのフェデレーション メタデータ URL を**[Lusha サポート チーム](mailto:support@lusha.com)に送信する必要があります。 この設定は、SAML SSO 接続が両方の側で正しく設定されるように設定します。
-
-#### Lusha のテスト ユーザーを作成する
-
-このセクションでは、Lusha で B.Simon というユーザーを 作成します。 Lusha では、Just-In-Time ユーザー プロビジョニングがサポートされています。これは既定で有効になっています。 このセクションにはアクション項目はありません。 Lusha にユーザーがまだ存在していない場合は、認証後に新規に作成されます。
-
-### SSO のテスト
-
-このセクションでは、次のオプションを使用して Microsoft Entra のシングル サインオン構成をテストします。
-
-##### SP 開始:
-
-- [ **このアプリケーションをテストする**] を選択すると、このオプションは、ログイン フローを開始できる Lusha のサインオン URL にリダイレクトされます。
-- Lusha のサインオン URL に直接移動し、そこからログイン フローを開始します。
-
-##### IDP 起動しました。
-
-- [ **このアプリケーションをテスト**する] を選択すると、SSO を設定した Lusha に自動的にサインインします。
-
-Microsoft マイ アプリを使用して、任意のモードでアプリケーションをテストすることもできます。 マイ アプリで [Lusha] タイルを選択すると、SP モードで構成されている場合は、ログイン フローを開始するためのアプリケーション サインオン ページにリダイレクトされます。IDP モードで構成されている場合は、SSO を設定した Lusha に自動的にサインインされます。 詳細については、「 [Microsoft Entra My Apps](https://learn.microsoft.com/ja-jp/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps)」を参照してください。
 <!-- /MSL-PAGE -->

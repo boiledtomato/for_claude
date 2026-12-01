@@ -5784,6 +5784,14 @@ Append(Mid([objectId], 1, 8), [userPrincipalName])
 
 URL `https://aka.ms/cloudsyncrss` をコピーして、お使いの [Image: RSS フィード リーダー アイコン] フィード リーダーに貼り付け、更新内容を確認するためにこのページに再度アクセスするタイミングに関する通知を受け取るようにしてください。
 
+### 1.1.2509.0
+
+**リリース日:** 2026 年 11 月 23 日
+
+#### セキュリティ強化
+
+- ECMA2Host と PHS のセキュリティ強化の強化を追加で実装しました。
+
 ### 1.1.2507.0
 
 **リリース日:** 2026 年 10 月 8 日
@@ -5898,7 +5906,7 @@ URL `https://aka.ms/cloudsyncrss` をコピーして、お使いの [Image: RSS 
 
 - プロビジョニング エージェントへのアプリケーションの Kerberos キー同期のサポートを追加しました
 - Web サービス、Windows PowerShell、カスタム ECMA2 コネクタのサポートを追加しました
-- ECMA2Host の**クエリ属性**は使用されなくなり、ECMA2 構成ウィザードから削除されました
+- ECMA2Host の**クエリ属性**が使用されなくなり、ECMA2 構成ウィザードから削除されました
 - DirSyncConfiguration の誤削除防止を無効にするための関数で AADCloudSyncTools モジュールを更新しました
 
 #### 修正された問題

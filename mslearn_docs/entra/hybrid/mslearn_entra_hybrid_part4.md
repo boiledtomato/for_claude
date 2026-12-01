@@ -3109,7 +3109,7 @@ Azure Government クラウドのエージェントをインストールするに
     アプリケーション プロキシの場合:
 
     ```
-    MicrosoftEntraPrivateNetworkConnectorInstaller.exe ENVIRONMENTNAME="AzureUSGovernment" 
+    MicrosoftEntraPrivateNetworkConnectorInstaller.exe ENVIRONMENTNAME="AzureUSGovernment"
     ```
 
 ### 単一サインイン
@@ -4196,11 +4196,11 @@ msExchangeUserHoldPolicies は 1 つの機関属性です。 単一の権限属�
 - Article date: 2025-04-09
 - Summary: Microsoft Entra ID に同期される属性を一覧表示します。
 
-このトピックでは、Microsoft Entra Connect Sync によって同期される属性の一覧を示します。 属性は、関連する Microsoft Entra アプリによってグループ化されます。
+このトピックでは、Microsoft Entra Connect Sync によって同期される属性の一覧を示します。属性は、関連するMicrosoft Entra アプリによってグループ化されます。
 
 ### 同期する属性
 
-一般的な質問は、*を同期する最小属性の一覧*です。 既定の推奨される方法は、完全な GAL (グローバル アドレス一覧) をクラウドで構築できるように既定の属性を保持し、Microsoft 365 ワークロードのすべての機能を取得することです。 場合によっては、次の例のように、機密性の高い個人データが含まれるため、組織がクラウドに同期したくない属性がいくつかあります。[Image: 無効な属性]
+一般的な質問は、*を同期する最小属性の一覧*です。 既定の推奨される方法は、完全な GAL (グローバル アドレス一覧) をクラウドで構築できるように既定の属性を保持し、Microsoft 365 ワークロードのすべての機能を取得することです。 場合によっては、次の例のように、機密性の高い個人データが含まれるため、組織がクラウドに同期したくない属性がいくつかあります。
 
 この場合は、このトピックの属性の一覧から始めて、個人データを含み、同期できない属性を特定します。 次に、[Microsoft Entra アプリと属性フィルター](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-install-custom#azure-ad-app-and-attribute-filtering) を使用して、インストール中にこれらの属性の選択を解除します。
 
@@ -4222,7 +4222,7 @@ msExchangeUserHoldPolicies は 1 つの機関属性です。 単一の権限属�
 | usageLocation | X | 機械的特性。 ユーザーの国/地域。 ライセンスの割り当てに使用されます。 |
 | userPrincipalName | X | UPN は、ユーザーのログイン ID です。 ほとんどの場合、[メール] 値と同じです。 |
 
-### Exchange Online
+### エクスチェンジ・オンライン
 
 | 属性名 | ユーザー | 連絡先 | グループ | コメント |
 | --- | --- | --- | --- | --- |
@@ -4556,7 +4556,7 @@ msExchangeUserHoldPolicies は 1 つの機関属性です。 単一の権限属�
 このグループは、汎用ワークロードまたはアプリケーションに必要な最小限の属性として使用される属性のセットです。 これは、別のセクションに記載されていないワークロードまたは Microsoft 以外のアプリに使用できます。 これは、次の場合に明示的に使用されます。
 
 - Yammer (ユーザーのみが使用されます)
-- [SharePoint](https://learn.microsoft.com/ja-jp/sharepoint/create-b2b-extranet) などのリソースによって提供されるハイブリッド 企業間 (B2B) のクロス組織コラボレーション シナリオ
+- [SharePointなどのリソースによって提供されるハイブリッド 企業間 (B2B) のクロス組織コラボレーション シナリオ](https://learn.microsoft.com/ja-jp/sharepoint/create-b2b-extranet)
 
 このグループは、Microsoft Entra ディレクトリが Microsoft 365、Dynamics、または Intune をサポートするために使用されていない場合に使用できる属性のセットです。 コア属性の小さなセットがあります。 一部のサード パーティ製アプリケーションへのシングル サインオンまたはプロビジョニングでは、ここで説明する属性に加えて属性の同期を構成する必要があることに注意してください。 アプリケーションの要件については、各アプリケーションの [SaaS アプリのチュートリアル](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/tutorial-list) で説明されています。
 
@@ -4580,7 +4580,7 @@ msExchangeUserHoldPolicies は 1 つの機関属性です。 単一の権限属�
 | usageLocation | X |  |  | 機械的特性。 ユーザーの国/地域。 ライセンスの割り当てに使用されます。 |
 | userPrincipalName | X |  |  | UPN は、ユーザーのログイン ID です。 ほとんどの場合、[メール] 値と同じです。 |
 
-### Windows 10
+### ウィンドウズ10
 
 Windows 10 ドメインに参加しているコンピューター (デバイス) は、一部の属性を Microsoft Entra ID に同期します。 シナリオの詳細については、「[ドメイン参加済みデバイスを Microsoft Entra ID for Windows 10 エクスペリエンス](https://learn.microsoft.com/ja-jp/entra/identity/devices/hybrid-join-plan)に接続する」を参照してください。 これらの属性は常に同期され、Windows 10 は選択を解除できるアプリとして表示されません。 Windows 10 ドメインに参加しているコンピューターは、userCertificate 属性が設定されていることで識別されます。
 
@@ -7617,7 +7617,7 @@ $credential.UserName は FQDN\username 形式である必要があります。 �
 ###### 例:
 
 ```powershell
-Set-ADSyncRestrictedPermissions -ObjectDN "CN=TestAccount1,CN=Users,DC=bvtadwbackdc,DC=com" -Credential $credential 
+Set-ADSyncRestrictedPermissions -ObjectDN "CN=TestAccount1,CN=Users,DC=bvtadwbackdc,DC=com" -Credential $credential
 ```
 
 #### この脆弱性が未承認のアクセスに使用されたか
@@ -8540,14 +8540,14 @@ Active Directory アカウントには、Active Directory からのパスワー�
 ---
 
 <!-- MSL-PAGE {"url":"entra/identity/hybrid/connect/tshoot-clear-on-premises-attributes"} -->
-## Microsoft Entra Connect: 移行された Microsoft Entra ID ユーザーのオンプレミス属性を削除する - Microsoft Entra ID
+## Microsoft Entra Connect: Microsoft Entra ID ユーザーの移行後、オンプレミスの属性をクリアする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/tshoot-clear-on-premises-attributes
 - Service: entra-id / hybrid-connect
 - Article date: 2025-04-09
 - Summary: Microsoft Entra IDで移行されたユーザーからオンプレミスの属性をクリーンアップする方法について説明します。
 
-ユーザーとグループをMicrosoft Entra IDに移行した後、on-premises Active Directoryの使用を停止して同期ツールをアンインストールする準備が整う場合があります。 ディレクトリ同期を無効にした後、Microsoft Entra IDでこれらのオブジェクトを直接管理できます。
+ユーザーとグループをMicrosoft Entra IDに移行した後、オンプレミスの Active Directoryの使用を停止して同期ツールをアンインストールする準備が整う場合があります。 ディレクトリ同期を無効にした後、Microsoft Entra IDでこれらのオブジェクトを直接管理できます。
 
 ただし、Windows、Intune、Outlookで問題が発生する可能性があります。これは、以前にオンプレミスから同期されていたユーザー属性にレガシ値が残っている場合です。 たとえば、システムがこれらの古い属性からユーザー名とドメインをプルするため、ハイブリッド デバイスの参加が失敗する可能性があります。
 
@@ -8570,7 +8570,7 @@ Active Directory アカウントには、Active Directory からのパスワー�
 オンプレミスの属性を更新できるEntra IDロールは次のとおりです。
 
 - [ユーザー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#user-administrator)
-- [ハイブリッド ID の管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#hybrid-identity-administrator)
+- [ハイブリッド ID 管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#hybrid-identity-administrator)
 
 #### 必要なアクセス許可
 
@@ -8583,14 +8583,14 @@ Active Directory アカウントには、Active Directory からのパスワー�
 #### ADSyncTools PowerShell モジュールを使用してオンプレミスの属性を管理するための前提条件:
 
 - [Windows PowerShell 7](https://learn.microsoft.com/ja-jp/powershell/scripting/install/installing-powershell-on-windows)
-- [Microsoft Graph SDK PowerShell モジュール](https://learn.microsoft.com/ja-jp/powershell/microsoftgraph/installation)
+- [MICROSOFT GRAPH SDK PowerShell モジュール](https://learn.microsoft.com/ja-jp/powershell/microsoftgraph/installation)
 
-PowerShell Galleryから [ADSyncTools](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/reference-connect-adsynctools) モジュールをインストールします。
+PowerShell ギャラリーから [ADSyncTools](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/reference-connect-adsynctools) モジュールをインストールします。
 
 ```powershell
-[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 
-Install-Module ADSyncTools # If ADSyncTools isn’t installed, or; 
-Update-Module ADSyncTools # If ADSyncTools is already installed 
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+Install-Module ADSyncTools # If ADSyncTools isn’t installed, or;
+Update-Module ADSyncTools # If ADSyncTools is already installed
 ```
 
 注
@@ -8600,29 +8600,29 @@ Entra IDでオンプレミス属性を管理するために必要な最小バー
 ADSyncTools の使用を開始するには、次のコマンドを使用します。
 
 ```powershell
-Import-Module ADSyncTools 
+Import-Module ADSyncTools
 ```
 
 オンプレミスの属性を管理するために使用できるコマンドレットを参照してください。
 
 ```powershell
-Get-Command *onpremises* -Module ADSyncTools 
+Get-Command *onpremises* -Module ADSyncTools
 ```
 
 結果:
 
 ```
-CommandType   Name                      Version  Source 
------------   ----                      -------  ------ 
-Function    Clear-ADSyncToolsOnPremisesAttribute      2.5.0   ADSyncTools 
-Function    Get-ADSyncToolsOnPremisesAttribute       2.5.0   ADSyncTools 
-Function    Set-ADSyncToolsOnPremisesAttribute       2.5.0   ADSyncTools 
+CommandType   Name                      Version  Source
+-----------   ----                      -------  ------
+Function    Clear-ADSyncToolsOnPremisesAttribute      2.5.0   ADSyncTools
+Function    Get-ADSyncToolsOnPremisesAttribute       2.5.0   ADSyncTools
+Function    Set-ADSyncToolsOnPremisesAttribute       2.5.0   ADSyncTools
 
 ```
 
 Get-Help &lt; cmdlet&gt; -Full を使用して、コマンドレットのすべての詳細 (構文や例など) を取得します。
 
-`Get-Help Get-ADSyncToolsOnPremisesAttribute -Full `
+`Get-Help Get-ADSyncToolsOnPremisesAttribute -Full`
 
 ### Get-ADSyncToolsOnPremisesAttribute
 
@@ -8637,13 +8637,13 @@ Entra IDでオンプレミスのプロパティを含む特定のユーザーま
 ##### Identity を使用
 
 ```powershell
- Get-ADSyncToolsOnPremisesAttribute [-Id] <String> [[-Property] <String[]>] [<CommonParameters>] 
+ Get-ADSyncToolsOnPremisesAttribute [-Id] <String> [[-Property] <String[]>] [<CommonParameters>]
 ```
 
 ##### IncludeSyncedUsers を使用
 
 ```powershell
-Get-ADSyncToolsOnPremisesAttribute [[-IncludeSyncedUsers]] [[-Property] <String[]>] [<CommonParameters>] 
+Get-ADSyncToolsOnPremisesAttribute [[-IncludeSyncedUsers]] [[-Property] <String[]>] [<CommonParameters>]
 ```
 
 #### 例の数々
@@ -8653,7 +8653,7 @@ Get-ADSyncToolsOnPremisesAttribute [[-IncludeSyncedUsers]] [[-Property] <String[
 オンプレミス属性が設定されているすべてのクラウド ユーザーのオンプレミス属性を取得します。
 
 ```powershell
-Get-ADSyncToolsOnPremisesAttribute 
+Get-ADSyncToolsOnPremisesAttribute
 ```
 
 #### すべてのユーザーのすべてのオンプレミス属性をクリアする
@@ -8669,13 +8669,13 @@ Get-ADSyncToolsOnPremisesAttribute
 次のコマンドを使用して、現在のすべての値をバックアップできます。
 
 ```powershell
-Get-ADSyncToolsOnPremisesAttribute | Export-Csv backupOnpremisesAttributes.csv -Delimiter ';' 
+Get-ADSyncToolsOnPremisesAttribute | Export-Csv backupOnpremisesAttributes.csv -Delimiter ';'
 ```
 
 すべてのユーザーからオンプレミスのすべての属性をクリアするには、次のコマンドを実行します。
 
 ```powershell
-Get-ADSyncToolsOnPremisesAttribute | Select-Object id | Clear-ADSyncToolsOnPremisesAttribute -All -Verbose 
+Get-ADSyncToolsOnPremisesAttribute | Select-Object id | Clear-ADSyncToolsOnPremisesAttribute -All -Verbose
 ```
 
 #### 1 人のユーザーのすべてのオンプレミス属性をクリアする
@@ -8685,10 +8685,10 @@ Get-ADSyncToolsOnPremisesAttribute | Select-Object id | Clear-ADSyncToolsOnPremi
 この操作には、`Connect-MgGraph -Scopes "User.ReadWrite.All, User-OnPremisesSyncBehavior.ReadWrite.All"` で事前認証されたMicrosoft Graph PowerShell SDKが必要です
 
 ```powershell
-Clear-ADSyncToolsOnPremisesAttribute 'User1@Contoso.com' -All 
+Clear-ADSyncToolsOnPremisesAttribute 'User1@Contoso.com' -All
 ```
 
-`Clear-ADSyncToolsOnPremisesAttribute `を使用して、次のオンプレミス属性を個別にクリアすることもできます。
+`Clear-ADSyncToolsOnPremisesAttribute`を使用して、次のオンプレミス属性を個別にクリアすることもできます。
 
 - onPremisesDistinguishedName
 - onPremisesDomainName
@@ -8707,20 +8707,20 @@ Clear-ADSyncToolsOnPremisesAttribute 'User1@Contoso.com' -All
 #### 構文
 
 ```powershell
- Clear-ADSyncToolsOnPremisesAttribute [-Id] <String> [[-onPremisesDistinguishedName]] [[-onPremisesDomainName]] [[-onPremisesImmutableId]] 
-[[-onPremisesObjectIdentifier]] [[-onPremisesSamAccountName]] [[-onPremisesSecurityIdentifier]] [[-onPremisesUserPrincipalName]] [<CommonParameters>] 
+ Clear-ADSyncToolsOnPremisesAttribute [-Id] <String> [[-onPremisesDistinguishedName]] [[-onPremisesDomainName]] [[-onPremisesImmutableId]]
+[[-onPremisesObjectIdentifier]] [[-onPremisesSamAccountName]] [[-onPremisesSecurityIdentifier]] [[-onPremisesUserPrincipalName]] [<CommonParameters>]
 ```
 
 ##### BodyParameter によって
 
 ```powershell
- Clear-ADSyncToolsOnPremisesAttribute [-Id] <String> [-BodyParameter] <String> [<CommonParameters>] 
+ Clear-ADSyncToolsOnPremisesAttribute [-Id] <String> [-BodyParameter] <String> [<CommonParameters>]
 ```
 
 ##### すべて
 
 ```powershell
- Clear-ADSyncToolsOnPremisesAttribute [-Id] <String> [-All] [<CommonParameters>] 
+ Clear-ADSyncToolsOnPremisesAttribute [-Id] <String> [-All] [<CommonParameters>]
 ```
 
 ##### 例 1
@@ -8737,16 +8737,16 @@ json パラメーター本文 (-BodyParameter) に基づいてオンプレミス
 
 ```powershell
 $jsonBody = @'
-{ 
-  "onPremisesDistinguishedName": null, 
-  "onPremisesDomainName": null, 
-  "onPremisesImmutableId": null, 
-  "onPremisesObjectIdentifier": null, 
-  "onPremisesSamAccountName": null, 
-  "onPremisesSecurityIdentifier": null, 
-  "onPremisesUserPrincipalName": null 
-} 
-'@ 
+{
+  "onPremisesDistinguishedName": null,
+  "onPremisesDomainName": null,
+  "onPremisesImmutableId": null,
+  "onPremisesObjectIdentifier": null,
+  "onPremisesSamAccountName": null,
+  "onPremisesSecurityIdentifier": null,
+  "onPremisesUserPrincipalName": null
+}
+'@
 
 Clear-ADSyncToolsOnPremisesAttribute -Id $userId -BodyParameter $jsonBody
 
@@ -8765,7 +8765,7 @@ Entra IDの Cloud-Only ユーザーのオンプレミス属性を設定します
 次のコマンドを使用して、現在のすべての値をバックアップできます。
 
 ```powershell
-Get-ADSyncToolsOnPremisesAttribute | Export-Csv backupOnpremisesAttributes.csv -Delimiter ';' 
+Get-ADSyncToolsOnPremisesAttribute | Export-Csv backupOnpremisesAttributes.csv -Delimiter ';'
 ```
 
 この関数を使用して、次のいずれかのオンプレミス属性を設定できます。
@@ -8785,13 +8785,13 @@ Get-ADSyncToolsOnPremisesAttribute | Export-Csv backupOnpremisesAttributes.csv -
 #### 構文
 
 ```powershell
-Set-ADSyncToolsOnPremisesAttribute [-Id] <String> [[-onPremisesDistinguishedName] <String>] [[-onPremisesDomainName] <String>] [[-onPremisesImmutableId] <String>] [[-onPremisesSamAccountName] <String>] [[-onPremisesSecurityIdentifier] <String>] [[-onPremisesUserPrincipalName] <String>] [<CommonParameters>] 
+Set-ADSyncToolsOnPremisesAttribute [-Id] <String> [[-onPremisesDistinguishedName] <String>] [[-onPremisesDomainName] <String>] [[-onPremisesImmutableId] <String>] [[-onPremisesSamAccountName] <String>] [[-onPremisesSecurityIdentifier] <String>] [[-onPremisesUserPrincipalName] <String>] [<CommonParameters>]
 ```
 
 ##### BodyParameter によって
 
 ```powershell
-Set-ADSyncToolsOnPremisesAttribute [-Id] <String> [-BodyParameter] <String> [<CommonParameters>] 
+Set-ADSyncToolsOnPremisesAttribute [-Id] <String> [-BodyParameter] <String> [<CommonParameters>]
 ```
 
 #### 例の数々
@@ -8801,7 +8801,7 @@ Set-ADSyncToolsOnPremisesAttribute [-Id] <String> [-BodyParameter] <String> [<Co
 onPremisesImmutableId のみを設定する (パイプライン処理)
 
 ```powershell
-'User1@Contoso.com' | Set-ADSyncToolsOnPremisesAttribute -onPremisesImmutableId 'nofCJe0gZk6D8J4gRgrt+A==' 
+'User1@Contoso.com' | Set-ADSyncToolsOnPremisesAttribute -onPremisesImmutableId 'nofCJe0gZk6D8J4gRgrt+A=='
 ```
 
 ##### 例 2
@@ -8809,14 +8809,14 @@ onPremisesImmutableId のみを設定する (パイプライン処理)
 json パラメーター本文 (-BodyParameter) に基づいてオンプレミスの属性を設定する
 
 ```powershell
-$jsonBody = @' 
-{ 
-  "onPremisesDistinguishedName": "User1@Contoso.com", 
-  "onPremisesDomainName": 'Contoso.com', 
-  "onPremisesImmutableId": 'nofCJe0gZk6D8J4gRgrt+A==', 
-  "onPremisesSamAccountName": 'User1', 
-  "onPremisesSecurityIdentifier": "S-1-5-21-4097605469-3104078553-1111111111-1111", 
-  "onPremisesUserPrincipalName": "User1@Contoso.com" 
+$jsonBody = @'
+{
+  "onPremisesDistinguishedName": "User1@Contoso.com",
+  "onPremisesDomainName": 'Contoso.com',
+  "onPremisesImmutableId": 'nofCJe0gZk6D8J4gRgrt+A==',
+  "onPremisesSamAccountName": 'User1',
+  "onPremisesSecurityIdentifier": "S-1-5-21-4097605469-3104078553-1111111111-1111",
+  "onPremisesUserPrincipalName": "User1@Contoso.com"
 }
 '@
 Set-ADSyncToolsOnPremisesAttribute -Id '11111111-2222-3333-4444-555555555555' -BodyParameter $jsonBody
@@ -10455,11 +10455,11 @@ Microsoft Entra Connect 用に作成されるデータベースの名前は、**
 
 テナントでシームレス SSO 機能が引き続き **有効** になっていることを確認します。 状態を確認するには、[**Microsoft Entra 管理センター**](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/&gt) の [**Entra ID**&gt;**Entra Connect**https://portal.azure.com/] ウィンドウに移動します。
 
-[Image: Microsoft Entra 管理センターの [Microsoft Entra Connect] ウィンドウのスクリーンショット。]
+[Image: Microsoft Entra 管理センター: Microsoft Entra Connect ペインのスクリーンショット。]
 
 クリックすると、シームレス SSO が有効になっているすべての AD フォレストが表示されます。
 
-[Image: Microsoft Entra 管理センターの [シームレス SSO] ウィンドウのスクリーンショット。]
+[Image: Microsoft Entra 管理センター: シームレス SSO ペインのスクリーンショット。]
 
 ### [Microsoft Entra 管理センター](https://entra.microsoft.com)でのサインインエラーの理由 (Premium ライセンスが必要)
 
@@ -10486,6 +10486,7 @@ Microsoft Entra Connect 用に作成されるデータベースの名前は、**
 
 シームレス SSO の問題のトラブルシューティングを行うには、次のチェックリストを使用します。
 
+- Kerberos チャネル バインドを有効にした後で障害が発生した場合は、TLS 検査とクライアント CBT の互換性を確認します。 [Kerberos サインインのチャネル バインドを有効にする](https://learn.microsoft.com/ja-jp/entra/identity/authentication/kerberos-channel-binding#troubleshoot-failures-after-enforcement)を参照してください。
 - Microsoft Entra Connect でシームレス SSO 機能が有効になっていることを確認します。 機能を有効にできない場合 (たとえば、ポートがブロックされているため)、すべての [前提条件](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-sso-quick-start#step-1-check-the-prerequisites) が満たされていることを確認してください。
 - テナントで [Microsoft Entra 参加](https://learn.microsoft.com/ja-jp/entra/identity/devices/overview) とシームレス SSO の両方を有効にしている場合は、問題が Microsoft Entra 参加に含まれていないことを確認します。 デバイスが Microsoft Entra ID に登録されており、かつドメインに参加している場合は、[Microsoft Entra 参加] が [シームレス SSO] よりも優先されます。 Microsoft Entra 参加の SSO を使用している場合、"Windows に接続済み" というサインイン タイルが表示されます。
 - Microsoft Entra の URL (`https://autologon.microsoftazuread-sso.com`) が、ユーザーのイントラネット ゾーンの設定に含まれていることを確認します。

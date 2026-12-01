@@ -5,206 +5,739 @@ Pages in this file: 50
 
 ---
 
-<!-- MSL-PAGE {"url":"entra/identity/authentication/how-to-account-recovery-enable"} -->
-## Microsoft Entra IDでアカウントの回復を有効にして構成する - Microsoft Entra ID
+<!-- MSL-PAGE {"url":"entra/identity/authentication/concepts-azure-multi-factor-authentication-prompts-session-lifetime"} -->
+## Microsoft Entra 多要素認証のプロンプトとセッションの有効期間 - Microsoft Entra ID
 
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/how-to-account-recovery-enable
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concepts-azure-multi-factor-authentication-prompts-session-lifetime
 - Service: entra-id / authentication
-- Article date: 2026-04-29
-- Summary: ユーザーが ID 検証を使用してアクセスを回復できるように、Microsoft Entra IDでアカウントの回復を構成します。 プロファイルとプロバイダーを設定する方法について説明します。
+- Article date: 2025-03-04
+- Summary: Microsoft Entra 多要素認証での再認証プロンプトの推奨構成と、セッションの有効期間の適用方法について説明します。
 
-アカウントの回復は、電話、ハードウェア トークン、パスキーを紛失した場合など、すべての認証方法を失ったときにユーザーが自分のアカウントへのアクセスを回復するのに役立つMicrosoft Entra ID機能です。 この機能では、サードパーティの ID 検証プロバイダーを使用して、政府発行の ID を使用してユーザーの ID を検証し、アカウントを回復して認証方法を再登録できるようにします。
+Microsoft Entra ID には、ユーザーが再認証を必要とする頻度を決定する複数の設定があります。 この再認証には、パスワード、Fast IDentity Online (FIDO)、パスワードレス Microsoft Authenticator など、第 1 要素のみが関係するものがあります。 または、多要素認証 (MFA) が求められる場合もあります。 これらの再認証の設定は、必要に応じて、独自の環境と目的のユーザー エクスペリエンスに合わせて構成することができます。
 
-この記事では、初期セットアップから ID 検証プロファイルの作成、運用環境へのデプロイまで、アカウントの回復を有効にして構成する完全なプロセスについて説明します。
+ユーザー サインインの頻度に関する Microsoft Entra ID の既定の構成は、90 日間のローリング ウィンドウです。 ユーザーに資格情報を求めることはしばしば目的にかなっているように思われますが、不足の結果に終わる可能性があります。 考えることなしに資格情報を入力するようにユーザーが訓練されている場合、悪意のある資格情報プロンプトに情報を意図せず渡してしまうことがあります。
 
-### [前提条件]
+ユーザーに再度サインインを求めないというのは、危険だと思われるかもしれません。 ただし、IT ポリシーの違反があれば、セッションは取り消されます。 たとえば、パスワードの変更、非準拠のデバイス、アカウントの無効化操作などがあります。 また、[Microsoft Graph PowerShell を使用して明示的にユーザーのセッションを取り消す](https://learn.microsoft.com/ja-jp/powershell/module/microsoft.graph.users.actions/revoke-mgusersigninsession)こともできます。
 
-- Microsoft Entra ID P1 ライセンス
-- [検証済み ID](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-configure-tenant-quick) が有効になっており、[Face Check](https://learn.microsoft.com/ja-jp/entra/verified-id/using-facecheck) があなたのテナントで構成済みです。
-- Microsoft Entra テナントの [Authentication Administrator](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#authentication-administrator) ロール
-- Azure サブスクリプションの共同作成者または課金管理者ロール (ID 検証プロバイダー サブスクリプションに必要)
+この記事では、推奨される構成と、さまざまな設定のしくみと相互作用について説明します。
 
-### アカウントの回復を開く
+### 推奨設定
 
-1. 少なくとも[認証管理者](https://entra.microsoft.com)として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#authentication-administrator)にサインインします。
-2. **Entra ID**&gt;**Account recovery** に移動します。
-3. 初めてアカウントの回復を開く場合は、セットアップ チェックリストが表示された **[作業の開始** ] ページが表示されます。
-4. セットアップが完了すると、[ **アカウント回復** の概要] ページに各セットアップ タスクの状態が表示され、機能に関する情報が表示されます。
+適切な頻度でサインインするように要求することで、セキュリティと使いやすさのバランスをユーザーに付与するには、次の構成をお勧めします。
 
-    [Image: アカウント回復の概要ページを示すスクリーンショット。概要チェックリストと機能情報が示されています。]
+- Microsoft Entra ID P1 または P2 を持っている場合:
+    - [マネージド デバイス](https://learn.microsoft.com/ja-jp/entra/identity/devices/overview)または[シームレス SSO](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-sso) を使用して、アプリケーション間でシングル サインオン (SSO) を有効にします。
+    - 再認証が必要な場合は、Microsoft Entra 条件付きアクセスの[サインイン頻度](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/howto-conditional-access-session-lifetime)ポリシーを使用します。
+    - アンマネージド デバイスからサインインするユーザーやモバイル デバイスのシナリオでは、永続的ブラウザー セッションは望ましくない場合があります。 または、条件付きアクセスを使用して、**サインイン頻度**ポリシーで永続的ブラウザー セッションを有効にすることもできます。 サインイン リスクに基づいて、期間を適切な時間に制限すると、リスクの低いユーザーほどセッション継続時間が長くなります。
+- Microsoft 365 Apps ライセンスまたは Microsoft Entra ID Free ライセンスを持っている場合:
+    - [マネージド デバイス](https://learn.microsoft.com/ja-jp/entra/identity/devices/overview)または [シームレス SSO](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-sso) を使用して、アプリケーション間で SSO を有効にします。
+    - **[サインインしたままにするオプションを表示する]** オプションを有効のままにして、ユーザーがサインイン時に **[サインインの状態を維持しますか?]** に同意するようガイドします。
+- モバイル デバイス シナリオの場合、ユーザーが Microsoft Authenticator アプリを必ず使用するようにします。 このアプリは他の Microsoft Entra ID フェデレーション アプリへのブローカーとして使用され、デバイスの認証プロンプトを減らします。
 
-概要ページでは、必要なセットアップ タスクについて説明します。
+この調査では、ほとんどのテナントに対してこれらの設定が適切であることが示されています。 これらの **[多要素認証を記憶する]** や **[サインインしたままにするオプションを表示する]** などの設定の組み合わせによっては、ユーザーが認証を頻繁に行うように求めるメッセージが表示される可能性があります。 通常の再認証プロンプトでは、ユーザーの生産性が低下し、攻撃に対して脆弱になる可能性があります。
 
-- **検証済み ID の設定** - セキュリティで保護された準拠アカウントの回復をサポートするために、数回のクリックで検証済み ID を構成します。
-- **検証済み ID を使用して Face Check を設定** する - 適切なユーザーがアクセスを回復できるように、Face Check を使用して ID を確認します。
-- **回復後にパスキーを設定する - アクセスを回復** した後にパスキーを追加するようユーザーに依頼します。 これにより、アカウントを強力な状態に戻すのに役立ちます。 認証方法ポリシーでパスキーが有効になっていない場合は、ユーザーが回復できるようにパスキーを有効にします。
-- **最初の ID 検証プロバイダーを選択してサブスクライブします** — アカウントの回復のために、Microsoft Security ストアから ID 検証プロバイダーを選択します。
-- **最初の ID 検証プロファイルを作成** する - 構成ウィザードを完了してプロバイダーに接続し、アカウントの回復を有効にします。
+### Microsoft Entra セッションの有効期間を構成する
 
-Tip
+ユーザーの認証プロンプトの頻度を最適化するには、Microsoft Entra セッションの有効期間を構成します。 ビジネスおよびユーザーのニーズを理解し、環境に最適なバランスを提供する設定を構成してください。
 
-[概要] ページで [削減額の **見積もり** ] を選択して、コスト削減見積もりツールを開きます。 このツールを使用すると、従来のヘルプ デスクの回復コストとセルフサービス アカウント回復のコストを比較することで、潜在的な節約を予測できます。
+#### セッション有効期間のポリシー
 
-[Image: コスト削減の見積もりパネルを示すスクリーンショット。ユーザーのフィールド、回復率、および予想される節約額が表示されています。]
+セッションの有効期間が設定されていない場合、ブラウザー セッションに永続的な Cookie はありません。 ユーザーがブラウザーを閉じて開くたびに、再認証を求めるプロンプトが表示されます。 Office クライアントでは、既定の期間は 90 日のローリング ウィンドウです。 この既定の Office 構成では、ユーザーが自分のパスワードをリセットした場合、またはセッションで非アクティブな状態が 90 日を超えた場合、ユーザーは必要な第 1 要素と第 2 要素を使用して再認証を行う必要があります。
 
-### ID 検証プロバイダーをサブスクライブする
+Microsoft Entra ID の ID がないデバイスでは、ユーザー向けに複数の MFA プロンプトが表示される場合があります。 各アプリケーションに他のクライアント アプリと共有されていない独自の OAuth 更新トークンがあると、複数のプロンプトが表示されます。 このシナリオでは、MFA を使用して OAuth 更新トークンを検証するよう各アプリケーションから要求されるため、MFA によって複数回プロンプトが表示されます。
 
-ID 検証プロファイルを作成する前に、Microsoft Security ストアを介して少なくとも 1 つの ID 検証プロバイダーをサブスクライブします。
+Microsoft Entra ID では、セッションの有効期間に関する最も制限の厳しいポリシーによって、ユーザーが再認証を必要とするタイミングが決まります。 次の両方の設定を有効にするシナリオについて考えてみましょう。
 
-1. [アカウントの回復の概要] ページで、[ **最初の ID 検証プロバイダーを選択してサブスクライブ**する] を選択するか、[ **プロファイル** ] タブを選択して **[追加**] を選択します。
-2. [ **ID 検証プロバイダー** ] パネルで、使用可能なプロバイダーを参照します。 コンプライアンス標準でフィルター処理できます。
+- **[サインインしたままにするオプションを表示する]**。永続的なブラウザー Cookie が使用されます。
+- **[多要素認証を記憶する]**。14 日間、値が保持されます。
 
-    [Image: 使用可能なプロバイダー、価格、コンプライアンス バッジ、サブスクリプション オプションを含む ID 検証プロバイダー パネルを示すスクリーンショット。]
-3. サブスクライブしていないプロバイダーの場合は、**Get Solution** を選択して、Microsoft Security ストアでプロバイダーの登録情報を開きます。
-4. Microsoft Security ストアで次の手順を実行します。
+この例では、ユーザーは 14 日ごとに再認証する必要があります。 この動作は、**[サインインしたままにするオプションを表示する]** 自体でブラウザーでユーザーに再認証を要求としない場合でも、最も制限の厳しいポリシーに従います。
 
-    1. [ **アカウントの詳細**] で、 **課金サブスクリプション** と **リソース グループ**を選択し、 **リソース名**を指定します。
-    2. **[ソリューションの詳細**] で、[**プランの選択**] を選択し、価格プランを選択します。
-    3. [ **次へ**] を選択し、注文の詳細を確認して、[ **注文]** を選択します。
-5. SaaS サブスクリプションの準備ができたら、[ **今すぐアカウントの構成]** を選択します。 アクティブ化を完了するには、SaaS プロバイダーの管理ポータルにリダイレクトされます。
-6. プロバイダーの **[全般]** ページで、必要な詳細 (連絡先名、電子メール、電話番号) を入力し、[ **アクティブ化**] を選択します。
-7. 成功の確認が表示されたら、Microsoft Entra 管理センターの [アカウントの回復] ページに戻ります。
+#### マネージド デバイス
 
-既にサブスクライブしているプロバイダーの場合は、[ **選択** ] を選択してプロファイルで使用します。
+Microsoft Entra 参加または Microsoft Entra ハイブリッド参加を使用して Microsoft Entra ID に参加しているデバイスは、アプリケーション間で SSO を使用するために、[プライマリ更新トークン (PRT)](https://learn.microsoft.com/ja-jp/entra/identity/devices/concept-primary-refresh-token) を受け取ります。
 
-### ID 検証プロファイルを作成する
+この PRT を使用すると、ユーザーはデバイスに一度サインインすることができ、IT スタッフはデバイスがセキュリティとコンプライアンスの基準を満たしているかどうかを確認できます。 アプリまたはシナリオによっては、参加しているデバイスでより頻繁にサインインするようにユーザーに求める必要がある場合は、条件付きアクセスの[サインイン頻度](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/howto-conditional-access-session-lifetime)ポリシーを使用できます。
 
-ID 検証プロファイルは、特定のユーザー グループに対するアカウントの回復のしくみ (検証を実行するプロバイダー、使用する回復モード、アカウント検証の処理方法) を定義します。 異なる構成を持つ複数のユーザーグループをサポートするために、複数のプロファイルを作成できます。
+#### サインインしたままにするオプション
 
-1. Microsoft Entra 管理センターで、**Entra ID**&gt;**Account recovery** に移動し、**Profiles** タブを選択します。
-2. [ **追加]** を選択してプロファイル作成ウィザードを開始します。
+ユーザーが、サインイン中に **[サインインの状態を維持しますか?]** プロンプト オプションで **[はい]** を選択した場合、永続的な Cookie がブラウザーに設定されます。 この永続的な Cookie は、第 1 要素と第 2 要素を記憶し、ブラウザーでの認証要求にのみ適用されます。
 
-#### プロファイルの詳細を追加する
+[Image: サインインしたままの状態を続けるよう求めるメッセージの例のスクリーンショット]
 
-1. [ **プロファイルの詳細** ] ステップで、プロファイルの **名前** とオプションの **説明** を入力して、後で識別できるようにします。
+Microsoft Entra ID P1 または P2 ライセンスをお持ちの場合は、**[永続ブラウザー セッション]** に条件付きアクセス ポリシーを使うことをお勧めします。 このポリシーは、**[サインインしたままにするオプションを表示する]** の設定を上書きして、ユーザー エクスペリエンスを向上させます。 Microsoft Entra ID P1 または P2 ライセンスをお持ちでない場合は、ユーザーに対して **[サインインしたままにするオプションを表示する]** 設定を有効にすることをお勧めします。
 
-    [Image: プロファイル名と説明のフィールドを含むウィザードのプロファイルの詳細ステップを示すスクリーンショット。]
-2. [**次へ**] を選択します。
+ユーザーがサインインの状態を維持するためのオプションの構成の詳細については、[\[サインインの状態を維持しますか?\] プロンプトの管理に関する記事](https://learn.microsoft.com/ja-jp/entra/fundamentals/how-to-manage-stay-signed-in-prompt)を参照してください。
 
-#### 回復モードを選択する
+#### 多要素認証を記憶するオプション
 
-1. **回復モード**の手順で、次のいずれかのモードを選択します。
+**[多要素認証を記憶する]** 設定では、1 日から 365 日までの間の値を設定できます。 ユーザーがサインイン時に **[今後 X 日間はこのメッセージを表示しない]** オプションを選択すると、永続的 Cookie がブラウザーに設定されます。
 
-    - **評価** - ユーザーは、実際にアカウントを回復することなく、ID 検証プロセスをテストできます。 運用環境のデプロイ前にフローを検証するには、このモードを使用します。
-    - **運用** — ID 検証を完了したユーザーは、アカウントを完全に回復し、認証方法を再登録できます。
+[Image: サインイン要求の承認を求めるメッセージの例のスクリーンショット]
 
-    [Image: [評価] オプションと [運用] オプションとその説明を含む回復モードの手順を示すスクリーンショット。]
+この設定によって Web アプリの認証回数が減りますが、Office クライアントなどの最新の認証クライアントで認証回数が増えます。 これらのクライアントでは、通常、パスワードのリセットまたは 90 日の非アクティブな状態の経過後にのみメッセージが表示されます。 ただし、この値を 90 日間より短く設定すると Office クライアントの既定 MFA プロンプトが短縮され、再認証の頻度が増加します。 この設定を **[サインインしたままにするオプションを表示する]** または条件付きアクセス ポリシーと組み合わせて使用すると、認証要求回数が増える場合があります。
 
-    注
+**[多要素認証を記憶する]** を使用し、Microsoft Entra ID P1 ライセンスまたは P2 ライセンスをお持ちの場合には、これらの設定を条件付きアクセスの**サインイン頻度**に移行することを検討してください。 それ以外の場合は、代わりに **[サインインしたままにするオプションを表示する]** を使用することを検討してください。
 
-    評価 **モードから** 開始し、完全復旧を有効にする前に、小さなグループで ID 検証フローをテストします。 評価モードでは、アカウントは復旧 **されません** 。ユーザーはプロセスが動作することを確認することしかできません。
-2. [**次へ**] を選択します。
+詳細については、「[多要素認証を記憶する](https://learn.microsoft.com/ja-jp/entra/identity/authentication/howto-mfa-mfasettings#remember-multi-factor-authentication)」を参照してください。
 
-#### ユーザー グループの選択
+#### 条件付きアクセスを使用した認証セッション管理
 
-1. **[ユーザー グループの選択**] ステップで、この回復プロファイルを使用できるユーザーを選択します。
+管理者は **[サインインの頻度]** ポリシーを使用して、クライアントとブラウザーの両方の第 1 要素と第 2 要素の両方に適用されるサインインの頻度を選択できます。 認証セッションを制限する必要があるシナリオでは、マネージド デバイスの使用と共にこれらの設定を使用することをお勧めします。 たとえば、重要なビジネス アプリケーションの認証セッションを制限しなければならないことがあります。
 
-    - [ **含める** ] タブを選択して、特定のグループを対象とします。 [ **すべてのユーザー]** または **[ターゲットの選択** ] を選択し、[ **グループの選択** ] を選択して特定のグループを選択します。
-    - プロファイルから特定のグループを除外するには、[ **除外** ] タブを選択します。 除外は機能全体で行います。
+**[永続的ブラウザー セッション]** では、ユーザーはブラウザー ウィンドウを閉じてから再度開いた後でもサインインした状態を維持できます。 **[サインインしたままにするオプションを表示する]** 設定と同様に、これによりブラウザーに永続的な Cookie が設定されます。 ただし、これは管理者が構成するため、ユーザーが **[サインインの状態を維持しますか?]** オプションで **[はい]** を選択する必要はありません。 そのため、ユーザー エクスペリエンスが向上します。 **[サインインしたままにするオプションを表示する]** オプションを使用する場合には、代わりに **[永続的ブラウザー セッション]** ポリシーを有効にすることをお勧めします。
 
-    [Image: [含める] タブと [除外] タブとグループ選択オプションを含むユーザー グループの選択手順を示すスクリーンショット。]
-2. [**次へ**] を選択します。
+詳細については、「[適応型セッション有効期間ポリシーを構成する](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/howto-conditional-access-session-lifetime)」をご覧ください。
 
-#### ID 検証プロバイダーを選択する
+#### 構成可能なトークンの有効期間
 
-1. [ **ID 検証プロバイダー** ] ステップで、このプロファイルに使用するプロバイダーを選択します。 一覧には、既にサブスクライブしているプロバイダーと、新しいサブスクリプションで使用できるプロバイダーが表示されます。
+**[構成可能なトークンの有効期間]** 設定を使用すると、Microsoft Entra ID が発行したトークンの有効期間を構成できます。 **条件付きアクセスを使用した認証セッション管理**がこのポリシーに置き換わります。 現在、**構成可能なトークンの有効期間**を使用している場合は、条件付きアクセス ポリシーへの移行を開始することをお勧めします。
 
-    [Image: ID 検証プロバイダーのステップと、使用可能なプロバイダーとそのコンプライアンス バッジを示すスクリーンショット。]
+### テナント構成を確認する
 
-    - サブスクライブしているプロバイダーの場合は、[ **選択**] を選択します。
-    - 新しいプロバイダーの場合は、**Get Solution** を選択して、最初に Microsoft Security ストアをサブスクライブします。
-2. [**次へ**] を選択します。
+さまざまな設定のしくみと推奨される構成を理解したので、次はテナントの構成を確認します。 最初に、サインイン ログを参照して、サインイン時にどのセッションの有効期間ポリシーが適用されたかを把握することができます。
 
-#### アカウントの検証を構成する
+各サインイン ログで、 **[認証の詳細]** タブに移動して、 **[セッションの有効期間ポリシーが適用されました]** を確認します。 詳細については、[サインイン ログ アクティビティの詳細についての学習](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/concept-sign-in-log-activity-details)に関する記事を参照してください。
 
-1. **Account 検証** ステップで、検証プロバイダーからの ID 要求をMicrosoft Entra IDのユーザー プロパティと照合する方法を構成します。
+[Image: [認証の詳細] のスクリーンショット。]
 
-    [Image: ID 要求の照合、一致の信頼度、カスタム認証拡張機能オプションを含むアカウント検証手順を示すスクリーンショット。]
+**[サインインしたままにするオプションを表示する]** オプションを構成するか見直すには、次の操作を実行します。
 
-    **ID 要求照合**は、プロバイダーの要求とMicrosoft Entra属性の間の既定の要求マッピングを示します。
+重要
 
-    | プロバイダー・クレーム（ターゲット） | Entra クレーム (ソース) |
+Microsoft は、アクセス許可が最も少ないロールを使用することを推奨しています。 このプラクティスは、組織のセキュリティを強化するのに役立ちます。 グローバル管理者は、緊急シナリオに限定する必要がある、または既存のロールを使用できない場合に、高い特権を持つロールです。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に[グローバル管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#global-administrator)としてサインインします。
+2. **Entra ID**&gt;**Custom Branding** に移動します。 ロケールごとに **[サインインしたままにするオプションを表示する]** を選択します。
+3. **[はい]** を選択し、**[保存]** を選択します。
+
+信頼されたデバイスで多要素認証を記憶するには、次の操作を実行します。
+
+1. [認証ポリシー管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#authentication-policy-administrator)にサインインします。
+2. **Entra ID**&gt;**多要素認証**に移動します。
+3. **[構成]** で、 **[追加のクラウドベースの MFA 設定]** を選択します。
+4. **[多要素認証サービス設定]** ペインで、**[多要素認証を記憶する]** 設定までスクロールして、チェックボックスを選択します。
+
+サインインの頻度と永続的なブラウザー セッションに条件付きアクセス ポリシーを構成するには、次の操作を実行します。
+
+1. [条件付きアクセス管理者](https://entra.microsoft.com)以上として、[Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#conditional-access-administrator)にサインインします。
+2. **Entra ID**&gt;**Conditional Access** に移動します。
+3. この記事で推奨しているセッション管理オプションを使用して、ポリシーを構成します。
+
+トークンの有効期間を確認するには、[Microsoft Graph PowerShell を使用して Microsoft Entra ポリシーのクエリを実行します](https://learn.microsoft.com/ja-jp/entra/identity-platform/configure-token-lifetimes)。 使用しているすべてのポリシーを無効にします。
+
+テナントで複数の設定が有効になっている場合は、使用可能なライセンスに基づいて設定を更新することをお勧めします。 たとえば、Microsoft Entra ID P1 ライセンスあるいは P2 ライセンスをお持ちの場合は、**[サインインの頻度]** および **[永続的ブラウザー セッション]** の条件付きアクセス ポリシーのみを使用する必要があります。 Microsoft 365 Apps ライセンスまたは Microsoft Entra ID Free ライセンスをお持ちの場合は、**[サインインしたままにするオプションを表示する]** の構成を使用する必要があります。
+
+構成可能なトークンの有効期間が有効になっている場合、この機能はすぐに削除されることに注意してください。 条件付きアクセス ポリシーへの移行を計画します。
+
+ライセンスに基づく推奨事項を次の表に示します。
+
+| カテゴリ | Microsoft 365 Apps または Microsoft Entra ID Free | Microsoft Entra ID P1 または P2 |
+| --- | --- | --- |
+| SSO | [Microsoft Entra 参加](https://learn.microsoft.com/ja-jp/entra/identity/devices/concept-directory-join)、[Microsoft Entra ハイブリッド参加](https://learn.microsoft.com/ja-jp/entra/identity/devices/concept-hybrid-join)、またはアンマネージド デバイス向けの[シームレス SSO](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-sso) | Microsoft Entra 参加または Microsoft Entra ハイブリッド参加 |
+| 再認証の設定 | **サインインしたままにする表示オプション**。 | サインインの頻度と永続的なブラウザー セッションの条件付きアクセス ポリシー |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity/authentication/configure-microsoft-entra-kerberos-trust"} -->
+## Microsoft Entra Kerberos の信頼を構成する - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/configure-microsoft-entra-kerberos-trust
+- Service: entra-id / authentication
+- Article date: 2026-10-22
+- Summary: Microsoft Entra ID と Active Directory Domain Services 間の Microsoft Entra Kerberos 信頼を構成および管理する方法について説明します。
+
+Microsoft Entra Kerberos トラストでは、Microsoft Entra Kerberos レルム `KERBEROS.MICROSOFTONLINE.COM` 用にオンプレミスの Active Directory ドメイン サービス (AD DS) に信頼済みドメイン オブジェクト (TDO) を作成することで、受信側のトラストに基づくフローが構成されます。 AD DS ドメインの観点からは、この信頼関係は「インバウンド」です。つまり、Microsoft Entra ID は、このレルムに対して AD が発行したクロス レルム参照チケットを信頼しています。 AD 認証クライアントは、これらの紹介チケットを使用して、Azure FilesやAzure SQL Managed InstanceなどのリソースのMicrosoft Entra IDから Kerberos サービス チケットを取得できます。
+
+この記事では、信頼されたドメイン オブジェクトを作成する方法、Kerberos チケットを取得するようにクライアントを構成する方法、Kerberos キーをローテーションする方法、および信頼構成を削除する方法について説明します。
+
+Note
+
+信頼されたドメイン オブジェクトは、Windows Hello for Business のクラウド Kerberos 信頼、またはオンプレミス リソースへのパスワードレス セキュリティ キー (FIDO2) サインインには必要ありません。 これらのシナリオでは、Microsoft Entra Kerberos サーバーオブジェクトのみが必要であり、これは `-SetupCloudTrust` パラメーターを指定せずに `Set-AzureADKerberosServer` を使用して作成します。 詳細については、「 [オンプレミス リソースへのパスワードレス セキュリティ キーのサインインを有効にする](https://learn.microsoft.com/ja-jp/entra/identity/authentication/howto-authentication-passwordless-security-key-on-premises)」を参照してください。
+
+### Prerequisites
+
+この記事の手順を完了するには、以下が必要です。
+
+- Active Directoryに参加している、サポート対象のWindowsクライアント。 ドメインには、Windows Server 2012 以降の機能レベルが必要です。
+- ドメインの Domain Admins グループのメンバーであるか、フォレストの Enterprise Admins グループのメンバーであるオンプレミスの Active Directory管理者アカウント。
+- Microsoft Entraグローバル管理者アカウント。
+- オンプレミスの AD DS とMicrosoft Entra IDの間で同期されるハイブリッド ID。
+
+### Microsoft Entra Kerberos 信頼されたドメイン オブジェクトの作成と構成
+
+Microsoft Entra Kerberos Trusted Domain Object を作成して構成するには、[Azure AD ハイブリッド認証管理](https://www.powershellgallery.com/packages/AzureADHybridAuthenticationManagement/) PowerShell モジュールを使用します。
+
+#### 信頼ドメインオブジェクトをMicrosoft Entra IDで登録してください
+
+Azure AD ハイブリッド認証管理 PowerShell モジュールを使用して、AD DS ドメインに信頼されたドメイン オブジェクトを作成し、信頼情報をMicrosoft Entra IDに登録します。 これにより、AD DS ドメインの観点から受信方向の信頼関係が作成され、Microsoft Entra ID がオンプレミスの AD DS を信頼できるようになります。
+
+信頼されたドメイン オブジェクトを設定する必要があるのは、ドメインごとに 1 回だけです。 ドメインに対してこのオブジェクトを既に設定している場合は、このセクションをスキップして、Kerberos チケットを取得するためのクライアントの構成に進んでください。
+
+##### Azure AD ハイブリッド認証管理 PowerShell モジュールをインストールする
+
+1. **管理者として実行** オプションを使用して、Windows PowerShell セッションを開始します。
+2. 次のスクリプトを使用して、Azure AD ハイブリッド認証管理 PowerShell モジュールをインストールします。 スクリプトは次のようになります。
+
+    1. 通信に対して TLS 1.2 を有効にします。
+    2. NuGet パッケージ プロバイダーをインストールします。
+    3. PSGallery リポジトリがまだ登録されていない場合は、それを登録します。
+    4. PSGallery を信頼できるリポジトリとして構成します。
+    5. PowerShellGet モジュールをインストールします。
+    6. Azure AD ハイブリッド認証管理 PowerShell モジュールをインストールします。
+
+    Azure AD ハイブリッド認証管理 PowerShell モジュールを使用して、Microsoft Entra Kerberos を構成します。 インストール要件およびバージョン要件については、「[AzureADHybridAuthenticationManagement モジュールのインストール](https://learn.microsoft.com/ja-jp/entra/identity/authentication/howto-authentication-passwordless-security-key-on-premises#install-the-azureadhybridauthenticationmanagement-module)」を参照してください。
+
+    ```powershell
+    [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+    
+    Install-PackageProvider -Name NuGet -Force
+    
+    if (@(Get-PSRepository | Where-Object { $_.Name -eq "PSGallery" }).Count -eq 0) {
+        Register-PSRepository -Default
+    }
+    
+    Set-PSRepository -Name "PSGallery" -InstallationPolicy Trusted
+    
+    Install-Module -Name PowerShellGet -Force
+    
+    Install-Module -Name AzureADHybridAuthenticationManagement -AllowClobber
+    ```
+
+##### 信頼されたドメイン オブジェクトを作成する
+
+1. **管理者として実行** オプションを使用して、Windows PowerShell セッションを開始します。
+2. 共通のパラメーターを設定します。 スクリプトを実行する前にカスタマイズします。
+
+    1. `$domain`パラメーターをオンプレミスの Active Directory ドメイン名に設定します。
+    2. `Get-Credential` によって求められたら、オンプレミスの Active Directory 管理者アカウントの資格情報を入力します。 アカウントは、「 前提条件」で説明されているアクセス許可を満たしている必要があります。
+    3. `$cloudUserName` パラメーターを、Microsoft Entraグローバル管理者アカウントのユーザー プリンシパル名に設定します。
+
+    Note
+
+    オンプレミスの Active Directoryアクセスに現在のWindows サインイン アカウントを使用するには、`$domainCred`に資格情報を割り当てないで、この記事の PowerShell コマンドから `-DomainCredential` パラメーターを省略してください。
+
+    ```powershell
+    $domain = "your on-premises domain name, for example contoso.com"
+    $domainCred = Get-Credential
+    $cloudUserName = "Microsoft Entra ID user principal name, for example admin@contoso.onmicrosoft.com"
+    ```
+3. 現在の Kerberos ドメイン設定を確認してください:
+
+    ```powershell
+    Get-AzureADKerberosServer -Domain $domain `
+        -DomainCredential $domainCred `
+        -UserPrincipalName $cloudUserName
+    ```
+
+    Microsoft Entra Kerberos コマンドを初めて呼び出すと、Microsoft Entra IDアクセスを求められます。 Microsoft Entra グローバル管理者アカウントのパスワードを入力します。 組織で、Microsoft Entra 多要素認証やスマート カードなど、別の最新の認証方法を使用している場合は、サインインの手順に従います。
+
+    Microsoft Entra Kerberos が構成されていない場合、[Get-AzureADKerberosServer コマンドレット](https://learn.microsoft.com/ja-jp/entra/identity/authentication/howto-authentication-passwordless-security-key-on-premises#view-and-verify-the-microsoft-entra-kerberos-server)は空の情報を表示します。
+
+    ```output
+    ID                  :
+    UserAccount         :
+    ComputerAccount     :
+    DisplayName         :
+    DomainDnsName       :
+    KeyVersion          :
+    KeyUpdatedOn        :
+    KeyUpdatedFrom      :
+    CloudDisplayName    :
+    CloudDomainDnsName  :
+    CloudId             :
+    CloudKeyVersion     :
+    CloudKeyUpdatedOn   :
+    CloudTrustDisplay   :
+    ```
+
+    ドメインが既に FIDO2 セキュリティ キー認証をサポートしている場合、コマンドレットは Microsoft Entra のサービス アカウント情報を表示します。 `CloudTrustDisplay` フィールドは空です。
+
+    ```output
+    ID                  : XXXXX
+    UserAccount         : CN=krbtgt-AzureAD, CN=Users, DC=contoso, DC=com
+    ComputerAccount     : CN=AzureADKerberos, OU=Domain Controllers, DC=contoso, DC=com
+    DisplayName         : XXXXXX_XXXXX
+    DomainDnsName       : contoso.com
+    KeyVersion          : 53325
+    KeyUpdatedOn        : 2/24/2024 9:03:15 AM
+    KeyUpdatedFrom      : ds-aad-auth-dem.contoso.com
+    CloudDisplayName    : XXXXXX_XXXXX
+    CloudDomainDnsName  : contoso.com
+    CloudId             : XXXXX
+    CloudKeyVersion     : 53325
+    CloudKeyUpdatedOn   : 2/24/2024 9:03:15 AM
+    CloudTrustDisplay   :
+    ```
+4. 信頼されたドメイン オブジェクトを追加してください。
+
+    `-SetupCloudTrust` パラメーターを指定して [Set-AzureADKerberosServer コマンドレット](https://learn.microsoft.com/ja-jp/entra/identity/authentication/howto-authentication-passwordless-security-key-on-premises#create-a-kerberos-server-object)を実行します。 Microsoft Entra サービス アカウントが存在しない場合、このコマンドはそれを作成します。 このコマンドは、Microsoft Entra サービス アカウントが使用可能な場合にのみ、信頼されたドメイン オブジェクトを作成します。
+
+    ```powershell
+    Set-AzureADKerberosServer -Domain $domain `
+        -UserPrincipalName $cloudUserName `
+        -DomainCredential $domainCred `
+        -SetupCloudTrust
+    ```
+
+    Note
+
+    マルチドメイン フォレストでは、次の手順に従って、子ドメインでコマンドを実行する際に *LsaCreateTrustedDomainEx 0x549* エラーが発生しないようにします。
+
+    1. `-SetupCloudTrust` パラメーターを使用して、ルート ドメインでコマンドを実行します。
+    2. 子ドメインで、`-SetupCloudTrust` パラメーターを指定せずに同じコマンドを実行します。
+
+    信頼されたドメイン オブジェクトを作成したら、`Get-AzureADKerberosServer` コマンドレットを使用して、更新された Kerberos 設定を確認してください。 `Set-AzureADKerberosServer` パラメーターを使用して `-SetupCloudTrust` コマンドレットが正常に完了すると、`CloudTrustDisplay` フィールドは `Microsoft.AzureAD.Kdc.Service.TrustDisplay` を返します。
+
+    ```output
+    ID                  : XXXXX
+    UserAccount         : CN=krbtgt-AzureAD, CN=Users, DC=contoso, DC=com
+    ComputerAccount     : CN=AzureADKerberos, OU=Domain Controllers, DC=contoso, DC=com
+    DisplayName         : XXXXXX_XXXXX
+    DomainDnsName       : contoso.com
+    KeyVersion          : 53325
+    KeyUpdatedOn        : 2/24/2024 9:03:15 AM
+    KeyUpdatedFrom      : ds-aad-auth-dem.contoso.com
+    CloudDisplayName    : XXXXXX_XXXXX
+    CloudDomainDnsName  : contoso.com
+    CloudId             : XXXXX
+    CloudKeyVersion     : 53325
+    CloudKeyUpdatedOn   : 2/24/2024 9:03:15 AM
+    CloudTrustDisplay   : Microsoft.AzureAD.Kdc.Service.TrustDisplay
+    ```
+
+    Note
+
+    Azure ソブリン クラウドでは、既定で `TopLevelNames` に設定されている `windows.net` プロパティを設定する必要があります。 一部のソブリン クラウド サービスでは、Azure Government の場合は `usgovcloudapi.net` など、別の最上位ドメイン名が使用されます。 信頼されたドメイン オブジェクトを必要な最上位ドメイン名に設定してください:
+
+    ```powershell
+    Set-AzureADKerberosServer -Domain $domain `
+        -DomainCredential $domainCred `
+        -UserPrincipalName $cloudUserName `
+        -SetupCloudTrust `
+        -TopLevelNames "usgovcloudapi.net,windows.net"
+    ```
+
+    設定を確認します。
+
+    ```powershell
+    Get-AzureADKerberosServer -Domain $domain `
+        -DomainCredential $domainCred `
+        -UserPrincipalName $cloudUserName |
+        Select-Object -ExpandProperty CloudTrustDisplay
+    ```
+
+### Kerberos チケットを取得するようにクライアントを構成する
+
+[Microsoft Entra テナント ID を](https://learn.microsoft.com/ja-jp/entra/fundamentals/how-to-find-tenant)特定し、グループ ポリシーを使用して、Microsoft Entra Kerberos チケットを取得する必要があるすべてのクライアントを構成します。
+
+**管理用テンプレート\System\Kerberos\Kerberos クライアントの KDC プロキシ サーバーを指定する** を **有効** に設定します。
+
+1. 「**管理用テンプレート\システム\KERBEROS\Kerberos クライアントのKDC プロキシ サーバーの指定**」ポリシー設定を編集します。
+2. **[有効]** を選択します。
+3. **オプション** で、**表示...** を選択します。
+4. 次の表に示す KDC プロキシ サーバー マッピングを定義します。 `your_Microsoft_Entra_tenant_ID` を実際のテナント ID に置き換えます。 `https`後と終了`/`の前のスペースを値に含めます。
+
+    | 値の名称 | Value |
     | --- | --- |
-    | 名（ファーストネーム） | firstName |
-    | 姓 | surName |
-2. [ **一致の信頼度**] で、一致する動作を選択します。
+    | KERBEROS.MICROSOFTONLINE.COM | &lt;https login.microsoftonline.com:443:`your_Microsoft_Entra_tenant_ID`/kerberos /&gt; |
+5. **OK** を選択して、[**コンテンツの表示**] ダイアログを閉じます。
+6. [**Kerberos クライアントの KDC プロキシ サーバーの指定**] ダイアログで [**適用**] を選択します。
 
-    - **Exact** — 要求は正確に一致する必要があります。
-    - **Relaxed** — クロスフィールド ワード マッチングを使用して、政府発行のドキュメントとMicrosoft Entra IDユーザー プロファイルでの名前の表示方法のバリエーションに対応します。 一致の緩和のしくみの詳細については、「[確認済み ID とMicrosoft Entra IDアカウントの詳細の照合方法」を参照してください](https://learn.microsoft.com/ja-jp/entra/identity/authentication/self-service-account-recovery#how-is-the-verified-id-matched-against-microsoft-entra-id-account-details-)
-3. (推奨)[ **追加の要求の検証**] で、カスタム認証拡張機能を有効にして、復旧中に組織固有のアカウント照合ロジックを追加します。 アカウントの復旧中に検証済み ID 要求を検証するカスタム認証拡張機能の例については、「Microsoft Entra [アカウント回復要求検証用のカスタム認証拡張機能の作成](https://learn.microsoft.com/ja-jp/entra/identity-platform/tutorial-custom-authentication-extension-account-recovery)を参照してください。
+### Kerberos キーをローテーションする
 
-    この手順では、HRIS システム、従業員ディレクトリ、その他の権限のあるソースなど、組織のデータに接続する事前に構成されたAzure関数、ロジック アプリ、または REST エンドポイントが必要です。 復旧中に、ID 検証プロバイダーからの検証済み要求がエンドポイントに渡され、組織のデータに対して検証され、一致の決定が返されます。
+Microsoft Entra Kerberos では、オンプレミスの AD DS とMicrosoft Entra IDの間で共有 Kerberos サーバー キーが使用されます。 キーは、Microsoft Entra IDによって発行されたチケット許可チケット (TGT) を暗号化して保護します。 これは、オンプレミス Active Directory 内の専用の Microsoft Entra Kerberos サーバー オブジェクトに格納され、Microsoft Entra ID に安全に発行されます。 このオブジェクトは論理であり、物理サーバーではなく、Kerberos 信頼の読み取り専用ドメイン コントローラー (RODC) のように機能します。
 
-    Important
+Microsoft Entra サービス アカウントと信頼されたドメイン オブジェクトのキーを定期的にローテーションします。 通常の回転:
 
-    カスタム認証拡張機能によって処理されるすべてのデータは、組織の信頼境界内に留まります。 組織データはMicrosoftと共有されません。一致した結果のみがアカウント復旧フローに返されます。
+- 暗号化マテリアルの有効期間を制限します。
+- キーが侵害された場合のリスクを軽減します。
+- 標準的な Kerberos およびActive Directoryセキュリティプラクティスに準拠します。
 
-    追加の要求検証を構成するには:
+Microsoft では、固定のローテーション間隔を義務付けていません。 Microsoft Entra Kerberos サーバー キーを、他のActive Directory Kerberos (`krbtgt`) キーと同じスケジュールで、スケジュールされたセキュリティ メンテナンス期間中、および資格情報の侵害の疑いがある直後にローテーションします。
 
-    1. **[有効化**] トグルをオンに設定します。
-    2. 既存のカスタム認証拡張機能を選択するか、**Create new extension** を選択して、新しいAzure関数、ロジック アプリ、または REST API エンドポイントを登録します。
+#### キーのローテーションのしくみ
 
-    [Image: 有効化トグルと拡張機能の選択を含むカスタム認証拡張機能の構成を示すスクリーンショット。]
-4. [**次へ**] を選択します。
+Microsoft Entra Kerberos では、ローテーション中のサービス中断を回避するためにデュアルキー モデルを使用します。
 
-#### レビューと最終処理
+- **主キー**: 新しく発行されたすべての Kerberos チケットを暗号化します。
+- **セカンダリ キー**: 既存のチケットをその有効期限が切れるまで検証できるように、前のキーを保持します。
 
-1. [ **確認と最終処理** ] 手順で、すべての構成の選択肢を確認します。
+キーをローテーションすると、新しいキーが主キーになり、前の主キーがセカンダリ キーになります。 Microsoft Entra ID は、新しい Kerberos チケットに主キーを使用し、セカンダリ キーによって保護されたチケットを引き続き受け入れます。 このプロセスは、ユーザー アクセスを中断しません。
 
-    - **回復モード** - 評価または運用
-    - **ユーザー グループ** - 含まれているグループと除外されたグループ
-    - **ID 検証プロバイダー** — 選択したプロバイダー
-    - **アカウントの検証** - 要求マッピング、一致の信頼度、カスタム認証拡張機能の設定
+#### キーを回転する
 
-    [Image: すべてのプロファイル構成設定の概要を示す、レビューと最終処理の手順を示すスクリーンショット。]
+キーをローテーションするには、 `Set-AzureADKerberosServer` コマンドレットを使用します。 コマンド:
 
-    セクションの横にある **[編集]** を選択して戻り、設定を変更します。
-2. [ **完了]** を選択してプロファイルを作成します。
+- 新しい Kerberos サーバー キーを生成します。
+- オンプレミスの Active Directory Kerberos サーバー オブジェクトにキーを格納します。
+- キーをMicrosoft Entra IDに安全に発行します。
+- 両方の環境のキー バージョンを更新します。
 
-### ID 検証プロファイルを管理する
+```powershell
+Set-AzureADKerberosServer -Domain $domain `
+    -DomainCredential $domainCred `
+    -UserPrincipalName $cloudUserName `
+    -SetupCloudTrust `
+    -RotateServerKey
+```
 
-1 つ以上のプロファイルを作成すると、[ **プロファイル** ] タブに、テーブル ビューにすべての ID 検証プロファイルが表示されます。
+Warning
 
-[Image: プロファイル名、プロバイダー、状態、モード、優先度、アクションを一覧表示するテーブルを含む [プロファイル] タブを示すスクリーンショット。]
+他のツールでは`krbtgt`キーをローテーションできますが、Microsoft Entra Kerberos サーバーには `Set-AzureADKerberosServer` コマンドレットを使用する必要があります。 このコマンドレットにより、オンプレミスの Active DirectoryとMicrosoft Entra IDの両方でキーが更新されます。
 
-このページからは、次のことを行うことができます。
-
-- **[追加]** - 別の ID 検証プロファイルを作成します。
-- **更新** - プロファイルの一覧を更新します。
-- **監査ログの表示** - アカウント回復の変更に関する監査ログ エントリを確認します。
-- **優先度の設定** - ユーザーが複数のプロファイルにアクセスできる場合にプロファイルを評価する順序を変更します。
-- **列の編集** - テーブルに表示する列をカスタマイズします。
-- プロファイルの**編集** - 編集アイコンを選択して、既存のプロファイルの構成を変更します。
-- プロファイルを**コピー**する - 既存のプロファイルを新しいプロファイルの開始点として複製します。
-- プロファイルを**削除**する - 不要になったプロファイルを削除します。
-
-### ユーザー プロファイルがアカウント回復の準備ができているかどうかを確認する
-
-アカウントの回復が正しく機能するためには、ユーザー プロパティが ID 検証プロバイダーによって返される要求と一致する必要があります。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[ユーザー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#user-administrator)としてサインインします。
-2. **Entra ID**&gt;**Users**&gt;**All Users** に移動し、確認するユーザーを選択します。
-3. [ **プロパティの編集] を選択します**。
-4. **[名**] プロパティと [**姓]** プロパティが入力され、ユーザーの政府発行 ID と一致していることを確認します。 表示名は、アカウント回復照合プロセスでは使用されません。 **名** と **姓** のプロパティのみが使用されます。
+キーをローテーションした後、変更されたキーが Kerberos KDC サーバー間で反映されるまで数時間かかります。 このキー分散のタイミングにより、キーを 24 時間以内に 1 回ローテーションすることができます。
 
 Important
 
-First Name プロパティまたは Last Name プロパティが空白の場合、アカウントの回復は ID 検証プロバイダーからの要求と一致しません。 ユーザーの政府機関 ID の実際の名前が、Microsoft Entra ID アカウントに記載されているものと一致しない場合があります。これらのプロパティを確認して修正してから、それらのユーザーの回復を有効にします。
+古いキーを完全に廃止するには、元のプライマリ キーとセカンダリ キーおよびそれらのチケットの有効期限が切れた後、ローテーションを 2 回実行します。
 
-### プロファイルを評価から運用環境に移動する
+#### -Force パラメーターを使用する
 
-評価モードでアカウントの回復をテストし、ID 検証が期待どおりに動作することを確認したら、プロファイルを更新して完全復旧を有効にします。
+信頼されたドメイン オブジェクトを作成した直後など、24 時間以内にキーをもう一度ローテーションする必要がある場合は、`-Force` パラメーターを追加してください。
 
-1. Microsoft Entra 管理センターで、**Entra ID**&gt;**Account recovery** に移動し、**Profiles** タブを選択します。
-2. 更新するプロファイルの横にある編集アイコンを選択します。
-3. **回復モード**の手順で、**実稼働**を選択してアカウントの完全復旧を有効にします。
-4. その他の設定を確認して確認し、[ **完了** ] を選択して変更を適用します。
+```powershell
+Set-AzureADKerberosServer -Domain $domain `
+    -DomainCredential $domainCred `
+    -UserPrincipalName $cloudUserName `
+    -SetupCloudTrust `
+    -RotateServerKey `
+    -Force
+```
 
-プロファイルを運用モードに設定すると、スコープ付きグループのユーザーはアカウントの回復を使用して、アカウントへのアクセスを完全に回復できます。 構成されたプロバイダーを介して ID 検証を完了し、一時アクセス パスを受け取って認証方法を再登録します。
+`-Force` パラメーターは、セキュリティ制御を維持しながら、確認プロンプトなしで Kerberos サーバー構成を適用または更新します。 次の場合に使用します。
+
+- 24 時間以内にもう一度キーをローテーションする必要があります。
+- コマンドを再実行して、構成を修復または整合させます。
+- Kerberos のセットアップやキーの管理を自動化します。
+- 構成の試行が部分的に完了した場合や失敗した場合に復旧します。
+- 手動で確認することなく、環境間で一貫した状態を確保する必要があります。
+
+### 信頼されたドメイン オブジェクトを削除する
+
+信頼されたドメイン オブジェクトを削除:
+
+```powershell
+Remove-AzureADKerberosServerTrustedDomainObject -Domain $domain `
+    -DomainCredential $domainCred `
+    -UserPrincipalName $cloudUserName
+```
+
+このコマンドは、信頼されたドメイン オブジェクトのみを削除します。 ドメインで FIDO2 セキュリティ キー認証がサポートされている場合は、その認証サービスに必要なMicrosoft Entra サービス アカウントを維持しながら、オブジェクトを削除できます。
+
+### すべての Kerberos 設定を削除する
+
+Microsoft Entra サービス アカウントと信頼されたドメイン オブジェクトの両方を削除します。
+
+```powershell
+Remove-AzureADKerberosServer -Domain $domain `
+    -DomainCredential $domainCred `
+    -UserPrincipalName $cloudUserName
+```
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity/authentication/feature-availability"} -->
+## 米国政府機関向けの Azure での Microsoft Entra 機能の可用性 - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/feature-availability
+- Service: entra-id / authentication
+- Article date: 2026-01-15
+- Summary: 米国政府機関向けの Azure で利用できる Microsoft Entra 機能について説明します。
+
+次の表に、米国政府機関向け Azure での Microsoft Entra 機能の可用性を示します。
+
+### Microsoft Entra ID
+
+| Service | 機能 | 可用性 |
+| --- | --- | --- |
+| **認証、シングル サインオン、MFA** | クラウド認証 (パススルー認証、パスワード ハッシュ同期) | ✅ |
+|  | フェデレーション認証 (Active Directory フェデレーション サービス (AD FS) または他の ID プロバイダーとのフェデレーション) | ✅ |
+|  | 無制限のシングル サインオン (SSO) | ✅ |
+|  | 多要素認証 (MFA) | ✅ |
+|  | パスワードレス (Windows Hello for Business、Microsoft Authenticator、FIDO2 セキュリティ キー統合) | ✅ |
+|  | 証明書ベースの認証 | ✅ |
+|  | サービス レベル アグリーメント | ✅ |
+| **アプリケーションのアクセス** | 先進認証を使用する SaaS アプリ (Microsoft Entra アプリケーション ギャラリー アプリ、SAML、OAUTH 2.0) | ✅ |
+|  | アプリケーションへのグループの割り当て | ✅ |
+|  | クラウド アプリの検出 (Microsoft Defender for Cloud Apps) | ✅ |
+|  | オンプレミス用アプリケーション プロキシ、ヘッダー ベース、統合 Windows 認証 | ✅ |
+|  | セキュリティ保護されたハイブリッド アクセス パートナーシップ (Kerberos、NTLM、LDAP、RDP、SSH 認証) | ✅ |
+| **承認と条件付きアクセス** | ロール ベースのアクセス制御 (RBAC) | ✅ |
+|  | 条件付きアクセス | ✅ |
+|  | SharePoint 制限付きアクセス | ✅ |
+|  | セッションの有効期間の管理 | ✅ |
+|  | ID 保護 (脆弱性、危険なアカウント、リスク イベント調査、SIEM 接続) | Microsoft Entra ID Protection を参照してください。 |
+| **管理とハイブリッド ID** | ユーザーとグループの管理 | ✅ |
+|  | グループの権威の情報源 (SOA) | ✅ |
+|  | 高度なグループ管理 (動的グループ、名前付けポリシー、有効期限、既定の分類) | ✅ |
+|  | ディレクトリ同期 — Microsoft Entra Connect (同期とクラウド同期) | ✅ |
+|  | Microsoft Entra Connect Health レポート | ✅ |
+|  | 委任された管理 — 組み込みロール | ✅ |
+|  | グローバルなパスワードの保護と管理 – クラウド専用ユーザー | ✅ |
+|  | グローバルなパスワードの保護と管理 – カスタム禁止パスワード、オンプレミスの Active Directory から同期されたユーザー | ✅ |
+|  | Microsoft Identity Manager ユーザーのクライアント アクセス ライセンス (CAL) | ✅ |
+| **エンド ユーザーのセルフサービス** | アプリケーション起動ポータル (マイ アプリ) | ✅ |
+|  | マイ アプリのユーザー アプリケーション コレクション | ✅ |
+|  | セルフサービス アカウント管理ポータル (マイ アカウント) | ✅ |
+|  | クラウド ユーザーに対するセルフサービスのパスワード変更 | ✅ |
+|  | オンプレミスの書き戻しによるセルフサービスのパスワードのリセット、変更、ロック解除 | ✅ |
+|  | セルフサービスのサインイン アクティビティの検索とレポート | ✅ |
+|  | セルフサービスのグループ管理 (自分のグループ) | ✅ |
+|  | セルフサービスのエンタイトルメント管理 (マイ アクセス) | ✅ |
+| **ID ガバナンス** | 自動化されたアプリへのユーザー プロビジョニング | ✅ |
+|  | アプリへのグループの自動プロビジョニング | ✅ |
+|  | 人事主導のプロビジョニング | 部分的。 「HR プロビジョニング アプリ」を参照してください。 |
+|  | 使用条件 | ✅ |
+|  | アクセス権レビュー | ✅ |
+|  | エンタイトルメント管理 | ✅ |
+|  | Privileged Identity Management (PIM) | ✅ |
+|  | Microsoft Entra ID ガバナンスのライフサイクル ワークフロー | ✅ |
+| **イベント ログとレポート** | 基本的なセキュリティと使用状況レポート | ✅ |
+|  | 高度なセキュリティと使用状況レポート | ✅ |
+|  | ID 保護: 脆弱性と危険なアカウント | ✅ |
+|  | ID 保護: リスク イベントの調査、SIEM 接続 | ✅ |
+| **最前線のワーカー** | SMS サインイン | ✅ |
+|  | 共有デバイスのサインアウト | Windows 10 デバイスの Enterprise State Roaming は使用できません。 |
+|  | 委任されたユーザー管理ポータル (マイ スタッフ) | ❌ |
+
+### Microsoft Entra ID Protection（マイクロソフト エントラ ID 保護）
+
+| リスク検出 | 可用性 |
+| --- | --- |
+| 漏洩した資格情報 (Microsoft アカウント不正使用 Exchange) | ✅ |
+| Microsoft Entra の脅威インテリジェンス | ❌ |
+| 匿名 IP アドレス | ✅ |
+| 通常とは異なる移動 | ✅ |
+| 異常なトークン | ✅ |
+| トークン発行者の異常 | ✅ |
+| マルウェアにリンクした IP アドレス | ✅ |
+| 疑わしいブラウザー | ✅ |
+| 見慣れないサインイン プロパティ | ✅ |
+| ユーザーに対する管理者確認済みのセキュリティ侵害 | ✅ |
+| 悪意のある IP アドレス | ✅ |
+| 受信トレイに対する疑わしい操作ルール | ✅ |
+| パスワード スプレー | ✅ |
+| あり得ない移動 | ✅ |
+| 初めての国 | ✅ |
+| 匿名 IP アドレスからのアクティビティ | ✅ |
+| 受信トレイからの疑わしい転送 | ✅ |
+| 検出された追加のリスク | ✅ |
+
+### HR プロビジョニング アプリ
+
+| HR プロビジョニング アプリ | 可用性 |
+| --- | --- |
+| Workday からの Microsoft Entra へのユーザー プロビジョニング | ✅ |
+| ワークデイライドバック | ✅ |
+| SuccessFactors から Microsoft Entra へのユーザー プロビジョニング | ✅ |
+| 書き戻しに対する SuccessFactors | ✅ |
+| API 駆動型インバウンド プロビジョニング | ✅ |
+| プロビジョニング エージェントの構成と Azure for US Government テナントへの登録 | ✅ |
+
+### その他の Microsoft Entra 製品
+
+[Microsoft Entra ID ガバナンス](https://learn.microsoft.com/ja-jp/entra/id-governance/licensing-fundamentals) は、米国政府コミュニティ クラウド (GCC)、GCC-High、および国防総省のクラウド環境で利用できます。 [Microsoft Entra Workload Identities Premium エディション](https://learn.microsoft.com/ja-jp/entra/workload-id/workload-identities-faqs#is-the-workload-id-premium-plan-available-on-azure-government-clouds) は、米国政府機関向けの Azure で利用できます。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity/authentication/how-to-account-recovery-cost-savings-estimator"} -->
+## Microsoft Entra IDでのアカウント回復のコスト削減額の見積もり - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/how-to-account-recovery-cost-savings-estimator
+- Service: entra-id / authentication
+- Article date: 2026-04-02
+- Summary: コスト削減見積もりツールを使用して、ヘルプ デスクの復旧コストと、Microsoft Entra IDでのセルフサービス アカウントの復旧とプロジェクトの潜在的な節約額を比較します。
+
+コスト削減見積もり機能は、Microsoft Entra ID でアカウントの回復を有効にすることで生じる潜在的な財務および生産性の利点を組織が理解するのに役立ちます。 このツールは、従来のヘルプ デスクの回復とセルフサービス回復のコストと時間の影響を比較し、次の見積もりを提供します。
+
+- 毎月のコスト削減
+- 1 か月あたりに得られた時間
+
+Important
+
+表示される節約額は、業界平均に基づく見積もりであり、 **保証された金額ではありません**。 実際の節約額は、サブスクリプション、ライセンス、内部コスト構造によって異なる場合があります。
+
+### コスト削減見積もりツールの仕組み
+
+推定器は次の値を計算します。
+
+- 毎月のコスト削減: ヘルプ デスクとセルフサービス回復コストの違い。
+- 1 か月あたりに得られる時間: ユーザーがアカウントを回復したときに失われる生産性時間の短縮。
+
+#### 入力
+
+次の表の値を指定します。
+
+| フィールド | Description |
+| --- | --- |
+| 組織内のユーザーの合計数 | アカウントの回復が必要なアクティブ なユーザーの数。 (既定値は、テナント内の有効なユーザーの合計数です) |
+| 毎月の復旧の割合 | 毎月アカウントの回復を必要とするユーザーの推定割合。 |
+| 中間層ヘルプ デスクの平均コスト | ヘルプ デスクによって処理される復旧あたりの一般的なコスト (業界平均: $60)。 |
+| 生産性の時間が失われた (分) | 回復中にユーザーが作業できない平均時間。*ヘルプ デスクのシナリオ*: 長い (例: 60 分)*セルフサービス シナリオ*: 短い (例: 5 分) |
+
+#### 出力
+
+このツールには、次の 2 つの比較パネルが表示されます。
+
+- 従来のヘルプ デスク: 入力に基づいて、毎月の合計コストと損失時間が表示されます。
+- Self-Service アカウント回復 (SSAR): セルフサービス回復を使用すると、コストと時間の損失が削減されます。
+
+下部に、次の内容が表示されます。
+
+- 毎月のコスト削減: 推定ドル削減額。
+- 1 か月あたりに得られた時間: 生産性の時間が回復しました。
+
+### 推定器を使用する
+
+1. 組織のユーザー数と回復率を入力します。
+2. 環境を反映するようにコストと時間の値を調整します。
+3. ヘルプデスクの合計値をセルフサービスのリカバリーと比較します。
+4. 節約額の見積もりを使用して、次の手順を実行します。
+    - セルフサービス アカウントの復旧を導入するためのビジネス ケースを構築します。
+    - ROI を関係者に伝えます。
+    - 運用の改善を計画します。
+
+### ベスト プラクティス
+
+- 内部ヘルプ デスクのコストと回復時間に基づいて現実的な値を使用します。
+- ユーザー数と回復パターンの変化に応じて、定期的に見積もりを見直します。
+- 正確な ROI 計算のために、データをライセンスとサブスクリプションの詳細と組み合わせます。
+
+### コスト削減見積の例
+
+次の組織の場合:
+
+- 112 ユーザー
+- 3% 月次回収
+- ヘルプ デスクのコスト: 回復あたり 60 ドル、失われた 60 分
+- セルフサービス コスト: 復旧あたり 2 ドル、失われた 5 分
+
+推定節約額:
+
+- 1 か月あたり 195 ドル
+- 1 か月あたり 3.1 時間回復
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity/authentication/how-to-account-recovery-enable"} -->
+## Microsoft Entra IDでアカウントの回復設定を構成する - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/how-to-account-recovery-enable
+- Service: entra-id / authentication
+- Article date: 2026-11-13
+- Summary: Microsoft Entra IDでアカウント回復ポリシーを有効にし、一時アクセス パスの発行や古い資格情報のクリーンアップなど、復旧後のアクションを構成します。
+
+アカウント回復設定では、ユーザーが自分のアカウントを回復できるかどうか、および ID の確認後に別の認証方法を登録する方法が決まります。 この記事を使用して、テナントのアカウント回復ポリシーを有効にし、一時アクセス パス (TAP) の発行と古い資格情報のクリーンアップ設定を選択し、回復エクスペリエンスをテストします。
+
+ID 検証プロファイルは、アカウント回復設定とは別に、Microsoft Entra Verified IDで作成および管理されます。
+
+開始する前に、回復プロファイルを準備し、ライセンス、Face Check のセットアップ、および管理アクセス許可を確認します。 「前提条件」を参照してください。
+
+### [前提条件]
+
+回復設定を構成する前に、次の準備を行います。
+
+- Microsoft Entra ID P1 ライセンスと該当する[本人確認ライセンス](https://learn.microsoft.com/ja-jp/entra/fundamentals/licensing#identity-verification)。
+- テナントで[確認済み ID](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-configure-tenant-quick) が有効化され、[顔認証](https://learn.microsoft.com/ja-jp/entra/verified-id/using-facecheck)が構成されています。
+- アカウント回復設定を管理する[認証ポリシー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#authentication-policy-administrator)ロール。
+- Microsoft Entra Verified IDで構成された回復用の ID 検証プロファイルと、専用のテスト グループ。
+- ユーザーのデバイスに、Android 版 Microsoft Authenticator のバージョン 6.2610.7075 以降、または iOS 版 Microsoft Authenticator のバージョン 6.8.58 以降がインストールされていること。
+- スコープ内のユーザーに対して有効になっている、サポートされている代替認証方法。 TAP ベースのパスの場合は、ユーザーが一時アクセス パス メソッドに対して有効になっていることを確認します。
+
+### アカウントの回復設定を開く
+
+設定ブレードを開くには:
+
+1. 回復設定を管理するアクセス許可を持つアカウントで[Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインします。
+2. **Entra ID**&gt;**Account recovery** に移動します。
+3. **[設定] (プレビュー)** を開きます。
+
+### ID 検証プロファイルを構成する
+
+**検証済み ID**&gt;**ID 検証プロファイル**&gt;**Profiles** でプロファイルを作成および管理します。 プロバイダーの選択、ユーザー グループ、プロファイル モード、アカウント検証の手順については、[ID 検証プロファイルを作成する](https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-create-id-verification-profile) に従ってください。 プロファイルの目的として [ **回復** ] を選択します。
+
+プロファイルの構成は、[アカウントの回復設定] ブレードの一部ではありません。 プロファイルを作成しても、テナントのアカウント回復ポリシーが有効にされたり、復旧後のアクションが選択されたりすることはありません。
+
+### アカウント回復ポリシーを有効にする
+
+新しいアカウント回復ポリシー エクスペリエンスでは、新しいテナントと既存のテナントの両方に対してポリシーが既定で無効になっています。 ユーザーがアカウントの回復を使用する前に、ポリシーを有効にします。
+
+テナントで以前のプレビューからのアカウント回復が既に使用されている場合は、新しいポリシーを有効にしてこの機能を引き続き使用する必要もあります。 既存の ID 検証プロファイルだけでは、新しいポリシーは有効になりません。
+
+テナント レベルの回復を準備するには:
+
+1. アカウント回復設定で、テナントのアカウント回復ポリシーを有効にします。
+2. スコープ内のユーザーとの回復をテストする前に、ポリシーが有効になっていることを確認します。
+
+ポリシーの有効化は、TAP の発行や古い資格情報の削除など、復旧後のアクションの構成とは別です。 既定の TAP 発行設定では、テナントのアカウント回復は有効になっていません。
+
+### 回復設定を構成する
+
+アカウント回復設定で **回復後のアクション** を使用して、ユーザーが代替手段を登録する方法を選択します。 これらの設定は、テナント レベルの有効化と ID 検証プロファイルの管理とは別です。
+
+まず、 アカウント回復ポリシーを有効にします。 変更する前に、プレビュー コントロールがテナントで使用可能であることを確認します。
+
+| Setting | Behavior |
+| --- | --- |
+| **一時的なアクセス パスの発行** をオンにする | 新規および既存のテナントの既定値。 アカウント検証が成功すると、確立された登録フローに対して TAP が発行されます。 古い認証情報のクリーンアップは使用できません。 |
+| **[一時アクセスパスを発行]** オフ | 明示的なプレビューオプトイン。 アカウントの検証が成功すると、サポートされているデバイスでは、TAP を使用せずに同じ回復セッション内で登録できるようになります。 パスキー構成証明が必要な場合、このパスは Android でのみサポートされます。iOS は引き続き TAP を受け取ります。 古くなった認証情報のクリーンアップが使用可能になります。 |
+| **古い資格情報のクリーンアップ** | 既定ではオフです。プレビューでは、TAP 発行をオフにした状態で明示的にオプトインします。 復旧とパスキーの再登録が正常に完了したら、新しいパスキーを保持したまま、以前に登録されたすべての認証方法を削除します。 削除に失敗した場合、復旧は成功したままです。 TAP 発行を有効にすると、保存する前にクリーンアップがオフになります。 |
+
+復旧後のアクションを選択するには:
+
+1. ユーザーが TAP を受信するか、サポートされているデバイスで TAP なしで登録を続行するかを確認します。
+2. 目的の登録パスの TAP 発行設定を選択します。
+3. TAP 発行がオフの場合は、明示的に有効にする前に、古い資格情報のクリーンアップのスコープとタイミングを確認します。
+4. TAP 発行を再度有効にした場合は、設定を保存する前にクリーンアップがオフになっていることを確認します。
+5. ID 検証の成功だけでなく、代替方法の登録を通じて設定を適用し、復旧をテストしてください。
+
+注
+
+パスキー構成証明が必要な場合、TAP 発行をオフにすることは Android でのみサポートされます。 TAP フリーの登録パスでは iOS での構成証明がサポートされていないため、TAP 発行がオフになっている場合でも、iOS は TAP を受け取り続けます。
+
+### 回復設定をテストする
+
+小さなテスト グループを使用して、選択した登録パスを検証します。
+
+1. 回復プロファイルのモードとユーザー スコープをMicrosoft Entra Verified IDで確認します。 **Evaluation** では、アカウントを復旧せずに検証をテストします。**Production** は、意図的なエンドツーエンドの復旧テストにのみ使用してください。
+2. テナントのアカウント回復ポリシーが有効になっていることを確認します。
+3. テスト ユーザーによる ID 検証とアカウントの検証を完了します。
+4. TAP 発行をオンにして、ユーザーが TAP を受け取り、代替認証方法を登録できることを確認します。
+5. TAP 発行をオフにして、必要なデバイスと登録方法の組み合わせを確認します。 パスキー構成証明が必要な場合は、TAP フリー パスには Android を使用します。iOS には引き続き TAP が発行されます。
+6. 置換方法の登録が完了したことを確認します。 ID 検証が成功しても、復旧が完了したことを意味するものではありません。
 
 Caution
 
-運用モードに切り替える前に、アカウントの回復の対象になっているユーザーを確認します。 組織のセキュリティ要件に基づいて、適切なユーザー集団のみがこの機能にアクセスできるかどうかを確認します。
+運用モードで回復プロファイルを使用する前に、スコープ内のユーザーを確認します。 展開範囲を拡大する前に、対象のテスト ユーザーのみが参加できることを確認します。
+
+ユーザー体験については、「[アカウントの回復を実行する](https://learn.microsoft.com/ja-jp/entra/identity/authentication/how-to-account-recovery-for-users)」を参照してください。
+
+### ポリシーと拡張機能の統合を確認する
+
+条件付きアクセスを使用して、**アカウントのオンボードと回復**ユーザー アクションを保護します。 関連のないアクセス要件によって復旧の過程がブロックされないように、ポリシー所有者にターゲット設定と除外を確認します。 構成ガイダンスについては、「 [条件付きアクセスによるオンボードと回復の保護](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-require-identity-verification#configure-an-onboarding-and-recovery-policy) 」を参照してください。
+
+条件付きアクセス ポリシーの所有者と一緒に、[グローバル オンボーディングと回復の除外](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-require-identity-verification#enable-the-global-onboarding-and-recovery-exclusion-preview) を確認してください。 このテナント全体の設定では、**すべてのリソース** ポリシーから、オンボーディングと回復のユーザー アクションの組み合わせが除外されます。 ユーザー アクションを対象とするポリシーは引き続き適用され、通常のアプリケーション アクセスは引き続きリソース アクセス ポリシーの対象となります。 回復を保護するための代わりに除外を使用するのではなく、目的のユーザー アクション ポリシーを構成してテストします。
+
+条件付きアクセス ポリシーは、オンボードと回復のユーザー アクションでサポートされていない制御が必要な場合に、アカウントの復旧をブロックできます。
+
+注
+
+**使用条件**、**認証強度の要求**、およびその他のほとんどのMicrosoft Entra固有の制御は、オンボードと回復のユーザー アクションではサポートされていません。 サポートされていない回復ポリシーの要件により、回復がブロックされたり、意図した要件が適用されないままになったりする可能性があります。 展開前に [制御の制限事項](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-require-identity-verification#review-control-limitations) を確認し、ポリシーの強制適用をテストします。
+
+アカウントの回復を有効にする前に、条件付きアクセス ポリシーを確認し、少数のユーザー グループで回復エクスペリエンスをテストします。 本人確認が成功しただけでは、回復を完了できることは確認できません。
+
+回復がブロックされている場合は、条件付きアクセスの結果をサインイン ログで確認し、ブロックポリシーを特定します。
+
+条件付きアクセス ポリシーを保存できない場合は、クライアント アプリと名前付き場所の検証ガイダンスについては、[ポリシー構成エラー](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-require-identity-verification#troubleshoot-onboarding-and-recovery-policy-configuration-errors) を確認してください。 ポリシー保存時のエラーは、保存されたポリシーが回復をブロックすることとは別です。
+
+回復設定ではなく、[ID 検証プロファイル](https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-create-id-verification-profile#configure-an-optional-custom-extension)でカスタム クレームの検証を構成します。
+
+現在、Recovery では 1 つのカスタム認証拡張機能がサポートされています。 同じ拡張機能を複数の ID 検証プロファイルにリンクできます。
 <!-- /MSL-PAGE -->
 
 ---
@@ -214,14 +747,20 @@ Caution
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/how-to-account-recovery-for-users
 - Service: entra-id / authentication
-- Article date: 2026-04-02
-- Summary: すべての認証方法が失われた場合に、エンド ユーザーが ID 検証を通じてMicrosoft Entra ID アカウントを回復する方法について説明します。 ステップ バイ ステップの復旧プロセスに従います。
+- Article date: 2026-11-12
+- Summary: すべての認証方法を失った場合に Microsoft Entra ID アカウントを回復する ID 検証の手順に従い、登録情報の変更を行ってください。
 
 ユーザーは、いくつかの簡単な手順でアカウントを回復できます。 この記事では、ユーザーがアカウント回復プロセスを検出して開始する方法と、組織の構成済みプロバイダーを介した ID 検証中に想定される内容について説明します。
+
+### Prerequisites
+
+開始する前に、Microsoft Authenticatorバージョン 6.2610.7075 以降 (Android 用)、または iOS 用のバージョン 6.8.58 以降をインストールします。
 
 ### ビデオ: Microsoft Entra IDで職場または学校アカウントを回復する
 
 ### ユーザーステップ
+
+これらの手順では、既定の一時アクセス パス (TAP) ベースのエクスペリエンスについて説明します。 組織で TAP なしでの登録が明示的に有効になっている場合は、ID 検証とアカウント検証のプロンプトを完了します。 次に、TAP サインイン手順ではなく、TAP なしで登録を完了する に従います。
 
 1. まず、Microsoft Teamsなどのアプリケーションにサインインするか、https://login.microsoftonline.com で直接サインインします。
 2. サインインに使用する初期認証方法が表示されます。
@@ -254,6 +793,29 @@ Caution
 
     [Image: アカウント回復用のパスキーを作成する方法を示すスクリーンショット。]
 
+### TAP なしで登録を完了する
+
+このパスは、組織が TAP の発行を停止するプレビュー オプションを明示的に有効にする場合にのみ適用されます。 TAP 発行は既定でオンになっています。 TAP を受け取った場合は、上記のユーザーの手順に従います。TAP が存在しない場合、TAP フリー パスが有効になっていることを判断するには不十分です。
+
+注
+
+組織でパスキー構成証明が必要な場合、TAP を使用しない登録は Android でのみサポートされます。 iOS では、TAP を使用しない登録パスでは iOS での構成証明がサポートされていないため、組織の TAP 発行設定がオフになっている場合でも、TAP を受け取り続けます。 上記の TAP ベースの手順に従います。
+
+プロバイダーの ID 検証手順は、引き続き異なる場合があります。 最初にアカウントの検証を完了し、TAP を受信せずに同じ回復セッションで認証方法の登録を続行します。
+
+1. 組織の ID 検証とアカウント認証の手順を完了してください。
+2. サポートされているデバイスで、回復エクスペリエンスによって指示されたら、[マイ サインイン] に進みます。
+3. 組織でサポートされている方法のパスキー登録プロンプトを完了します。
+4. 登録を完了できない場合は、ID 検証だけでアカウント アクセスが復元されたと想定するのではなく、組織のサポート チームに問い合わせてください。
+
+サポートされているデバイスと登録パスを確認するようにサポート チームに依頼します。ID 検証の成功だけでは、登録が完了するとは限りません。
+
+#### 予期される動作とエラーを区別する
+
+評価モードの結果では、アカウントは復元されません。 TAP ベースのエクスペリエンスでは、次に説明するように、不足している TAP がアカウント照合または TAP ポリシーの問題を示している可能性があります。 TAP なしのエクスペリエンスでは、検証が正常に完了し、登録への移行がサポートされている場合にのみ、TAP が送信されないのは想定内です。
+
+組織で有効になっているエクスペリエンスがわからない場合は、サポート チームに問い合わせてください。 TAP を使用しないセッションの有効期限と再試行に関する手順については、引き続き検証が必要です。そのセッションには、TAP の有効期限に関する手順を適用しないでください。
+
 ### トラブルシューティング
 
 #### ユーザーが評価モードでアカウントを回復できない
@@ -280,7 +842,7 @@ TAP 画面に赤いエラー メッセージが表示され、TAP が発行さ�
 
 これは、アカウントの回復で設定された ID 検証プロバイダーが使用できない場合、またはセキュリティ ストアに問題がある場合に発生します。 管理者は、プロバイダーのアカウント回復の構成とセキュリティ ストアの状態を確認する必要があります。
 
-[Image: エラーを示し、もう一度試すスクリーンショット。]
+[Image: エラーが表示され、再試行を促すスクリーンショット。]
 
 #### ID 検証プロバイダーのエラー
 
@@ -3618,7 +4180,7 @@ Microsoft Entra ID 保護を展開した後は、[条件付きアクセス ト�
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/how-to-enable-authenticator-passkey
 - Service: entra-id / authentication
-- Article date: 2026-10-02
+- Article date: 2026-11-18
 - Summary: Microsoft Entra ID の Microsoft Authenticator におけるパスキーに関する、Authenticator 固有の要件、構成、トラブルシューティングについて説明します。
 
 この記事では、Microsoft Entra ID の Microsoft Authenticator におけるパスキーに関する、Authenticator 固有の要件と構成について説明します。
@@ -3641,7 +4203,7 @@ Microsoft Entra ID 保護を展開した後は、[条件付きアクセス ト�
 
     注
 
-    iOS では、ユーザーは認証済みパス キーを Authenticator アプリに直接登録することしかできません。 Android では、ユーザーは Authenticator アプリ内で直接、またはデバイス間登録フローを利用して、認証済みパス キーを登録できます。
+    構成証明を有効にすると、ユーザーはデバイス間登録を使用できません。
 
 FIDO2 のサポートの詳細については、「[Microsoft Entra ID](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-fido2-compatibility)を使用した FIDO2 認証のサポート」を参照してください。
 
@@ -3663,7 +4225,7 @@ FIDO2 のサポートの詳細については、「[Microsoft Entra ID](https://
 8. **[ターゲット固有の AAGUIDS**] を選択し、[**動作**] を **[許可**] に設定します。
 9. **+ AAGUID を追加**&gt;**Microsoft Authenticator**、**保存** の順に選択します。
 
-    [Image: Authenticator のパスキーの [パスキー プロファイル設定の追加] を示したスクリーンショット。]
+    [Image: Authenticator パスキーの [パスキー プロファイルの追加] の設定を示すスクリーンショット。]
 
 ### Authenticator におけるパスキーのプロファイルに対してグループを有効化してターゲットにする
 
@@ -3688,7 +4250,7 @@ Microsoft Entra 管理センターでパスキーを有効にし、パスキー 
 
 構成証明が有効になっている場合、Microsoft Entra IDは作成されるパスキーの正当性を検証します。 ユーザーが Authenticator にパスキーを登録している場合、認証は、正規の Authenticator アプリが Apple および Google サービスを使用してパスキーを作成したことを確認します。
 
-- **iOS**: Authenticator の証明では、[iOS アプリアテストサービス](https://developer.apple.com/documentation/devicecheck/preparing-to-use-the-app-attest-service) を使って、パスキーを登録する前に Authenticator アプリの正当性を確認します。
+- **iOS**: Authenticator 構成証明では、パスキーを登録する前に [iOS App Attestサービス](https://developer.apple.com/documentation/devicecheck/preparing-to-use-the-app-attest-service) を使用して Authenticator アプリの正当性を確保します。
 - **Android**:
 
     - Play Integrity 構成証明の場合、Authenticator 構成証明は、[Play Integrity API](https://developer.android.com/google/play/integrity/overview) を使用して Authenticator アプリの正当性を確認してから、パスキーを登録します。
@@ -3698,7 +4260,7 @@ Microsoft Entra 管理センターでパスキーを有効にし、パスキー 
 
 iOS と Android のいずれでも、Authenticator 構成証明は Apple および Google のサービスを利用して、Authenticator アプリの信びょう性を検証します。 サービスの使用率が高いと、パスキーの登録が失敗する可能性があり、ユーザーはもう一度やり直す必要があります。 Apple および Google のサービスが停止している場合、Authenticator 構成証明は、サービスが復旧するまで構成証明を必要とする登録をブロックします。 Google Play Integrity サービスの状態を監視するには、「[Google Play ステータス ダッシュボード](https://status.play.google.com/)」を参照してください。 iOS App Attest サービスの状態を監視するには、「[システム ステータス](https://developer.apple.com/system-status/)」を参照してください。
 
-iOS では、ユーザーは認証済みパス キーを Authenticator アプリに直接登録することしかできません。 Android では、ユーザーは Authenticator アプリ内で直接、またはデバイス間登録フローを利用して、認証済みパス キーを登録できます。
+ユーザーは保証されたパスキーのみを Authenticator アプリに直接登録できます。 クロスデバイス登録フローでは、認証済みパスキーの登録はサポートされていません。
 
 ### Authenticator の AAGUID
 
@@ -3707,7 +4269,7 @@ iOS では、ユーザーは認証済みパス キーを Authenticator アプリ
 必要に応じて、[ **+ AAGUID の追加]** を選択し、次の AAGUID を手動で追加することもできます。
 
 - **Android 用 Authenticator**: `de1e552d-db1d-4423-a619-566b625cdc84`
-- **iOS 用の Authenticator**: `90a3ccdf-635c-4729-a248-9b709135078f`
+- **iOS 用 Authenticator**: `90a3ccdf-635c-4729-a248-9b709135078f`
 
 以前に許可した AAGUID を削除した場合、許可されたメソッドを以前に登録したユーザーは、サインインに使用できなくなります。
 
@@ -3766,6 +4328,8 @@ Graph Explorer を使用してポリシーを構成するには、次の手順�
 
 Android のパスキーは、保存されているプロファイルからのみ使用されます。 パスキーが Android Work プロファイルに格納されている場合は、そのプロファイルから使用されます。 パスキーが Android Personal プロファイルに格納されている場合は、そのプロファイルから使用されます。 ユーザーが必要なパスキーにアクセスして使用できるようにするには、Android Personal プロファイルと Android Work プロファイルの両方を持つユーザーが、各プロファイルの Authenticator にパスキーを作成する必要があります。
 
+プレビュー期間中に ID 検証済みのオンボードと回復を行う場合、Android Management API (AM API) を使用して登録されたユーザーは、パスキーを設定する必要なく、TAP 発行で体験を完了する必要があります。 ID 検証済みのオンボードと復旧中のパスキー登録 (プレビュー) を参照してください。
+
 #### 認証強度の条件付きアクセス ポリシー ループの回避策
 
 条件付きアクセス ポリシーで **、すべてのリソース (以前は "すべてのクラウド アプリ")** にアクセスするためにフィッシングに強い認証が必要な場合、Authenticator でパスキーを追加しようとすると、ユーザーはループに入ることができます。 例えば次が挙げられます。
@@ -3799,16 +4363,14 @@ Android のパスキーは、保存されているプロファイルからのみ
     | Methods | Authenticator のパスキー。 | TAP、Authenticator のパスキー。 |
     | ポリシーの結果 | Authenticator でパスキーを使用してサインインできないユーザーは、 **マイ サインイン** ウィザード モードに移動します。 登録後、モバイル デバイスで Authenticator にサインインするように求められます。 | TAP または別の許可されたメソッドを使用して Authenticator にサインインするユーザーは、Authenticator に直接パスキーを登録できます。 ユーザーが認証要件を満たしているため、ループは発生しません。 |
 
-    ^1^ユーザーが新しいサインイン方法を登録するには、モバイル ポリシーの許可制御が条件付きアクセス ポリシーと一致して [セキュリティ情報](https://mysignins.microsoft.com/security-info)を登録する必要があります。
-- 条件付きアクセス ポリシーから**Microsoft Authenticator資格情報登録**リソースを除外できます。
+    ^1^ユーザーが新しいサインイン方法を登録するには、モバイル ポリシーの許可制御が、[セキュリティ情報](https://mysignins.microsoft.com/security-info) を登録するための条件付きアクセス ポリシーと一致している必要があります。
+- 条件付きアクセス ポリシーから**Microsoft Authenticator資格情報登録**リソースを除外できます。 パスキー登録にこのリソースを使用するには、Microsoft Graph APIを使用してユーザーをオプトインする必要もあります。
 
     注
 
-    Microsoft Authenticator資格情報登録リソースは、2026 年 11 月に利用可能になります。 条件付きアクセス ポリシーからリソースを除外する前に、テナントにMicrosoft Authenticator資格情報登録エンタープライズ アプリケーションをプロビジョニングする必要があります。
+    Microsoft Authenticator資格情報登録リソースは、2027 年 1 月に利用可能になります。 条件付きアクセス ポリシーからリソースを除外する前に、テナントにMicrosoft Authenticator資格情報登録エンタープライズ アプリケーションをプロビジョニングする必要があります。
 
-    クラウド アプリケーション管理者またはアプリケーション管理者:
-
-    1. [Microsoft Authenticator 資格情報登録](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/create-service-principal-cross-tenant?pivots=ms-graph)アプリを、**マルチテナント アプリからエンタープライズ アプリケーションを作成するためにサポートされているいずれかの方法**を使用して手動でプロビジョニングします。 次の詳細を使用します。
+    1. **クラウド アプリケーション管理者**または**アプリケーション管理者**は、[マルチテナント アプリからエンタープライズ アプリケーションを作成するためにサポートされているいずれかの方法](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/create-service-principal-cross-tenant?pivots=ms-graph)を使用して、**Microsoft Authenticator資格情報登録**アプリを手動でプロビジョニングします。 次の詳細を使用します。
 
         - **アプリ ID**: `6aa00308-ea33-4caa-90d6-ae905d8cb51b`
         - **必要なロール**: クラウド アプリケーション管理者またはアプリケーション管理者
@@ -3820,7 +4382,20 @@ Android のパスキーは、保存されているプロファイルからのみ
           "appId": "6aa00308-ea33-4caa-90d6-ae905d8cb51b"
         }
         ```
-    2. アプリをプロビジョニングすると、**Microsoft Authenticator資格情報の登録**が条件付きアクセスのリソースとして表示されます。 Microsoft Authenticatorのパスキー登録のブロックを解除するには、[**すべてのリソース**] にスコープが設定されている条件付きアクセス ポリシーから除外します。
+    2. **条件付きアクセス管理者**として、専用登録リソースにユーザーをオプトインします。 Microsoft Graph Explorer で、`Policy.ReadWrite.ConditionalAccess` アクセス許可を使用して、次の本文で `PATCH` に対する `https://graph.microsoft.com/beta/identity/conditionalAccess/settings` 要求を実行します。
+
+        ```json
+        {
+          "authenticatorPasskeyRegistrationResourceMapping": {
+            "isEnabled": true,
+            "includeUsers": ["All"]
+          }
+        }
+        ```
+
+        代わりに選択したユーザーをオプトインするには、`"All"` を該当するユーザーのテナント ユーザー オブジェクト ID に置き換えます。 `includeUsers`を更新すると、既存のリストが置き換えられます。
+    3. この回避策には、Android 版 Microsoft Authenticator バージョン **6.2607.4697 以降**と iOS 版 Microsoft Authenticator バージョン **6.8.56 以降**が必要です。
+    4. **条件付きアクセス管理者**は、パスキーの登録をブロックする**すべてのリソース**を対象とする条件付きアクセス ポリシーから、**Microsoft Authenticator資格情報の登録**を除外します。
 
 注
 
@@ -3849,6 +4424,37 @@ Android のパスキーは、保存されているプロファイルからのみ
 注
 
 提案された回避策では、ユーザーは **Register セキュリティ情報** を対象とする条件付きアクセス ポリシーを満たす必要があります。また、パスキーを登録できません。 他の条件が **[すべてのリソース** ] ポリシーで設定されている場合は、ユーザーがパスキーを登録する前に、それらの条件も満たす必要があります。
+
+### ID 検証済みのオンボーディングおよび回復時のパスキー登録 (プレビュー)
+
+以下に示す Authenticator アプリの最小バージョンは、ID 検証のステップアップ、オンボーディング、および回復に適用されます。
+
+パスキーのセットアップを伴う ID 検証済みオンボーディングまたは回復をデプロイする前に、次の点を確認してください。
+
+- **Authenticator アプリ:**Microsoft Authenticatorにデバイス バインド パスキーを登録する前に、プラットフォームの要件を満たし、Authenticator をパスキー プロバイダーとして有効にします。
+
+    - **Android:** Microsoft Authenticator バージョン **6.2610.7075** 以降をインストールします。 以前のバージョンでは、初期設定または復旧中にパスキーのセットアップを完了できません。
+
+        パスキー プロバイダーとして Authenticator を有効にします。
+
+        1. デバイスの**設定**を開き、**Passkey**を検索するか、**パスワードとアカウント**を開きます。
+        2. **追加のプロバイダー** で、**Authenticator** を有効にします。
+
+        設定名は、デバイスの製造元と Android のバージョンによって異なります。 Android 仕事用プロファイルの場合は、 [登録方法とアプリの展開の要件](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-require-identity-verification#android-work-profile-compatibility-during-preview)も確認します。
+    - **iOS:** Microsoft Authenticator バージョン **6.8.58** 以降をインストールします。 以前のバージョンでは、パスキーのセットアップを完了できません。
+
+        パスキー プロバイダーとして Authenticator を有効にします。
+
+        1. **iOS 18** では、**[設定]**&gt;**[一般]**&gt;**[自動入力とパスワード]** を選択します。 **iOS 17** では、**[設定]**&gt;**[パスワード]**&gt;**[パスワード オプション]** を選択します。
+        2. **パスワードとパスキーのオートフィルを**オンにします。
+        3. **AutoFill From** で、**Authenticator** を選択します。
+
+    詳細な手順については、「 [Authenticator にパスキーを登録する」](https://learn.microsoft.com/ja-jp/entra/identity/authentication/how-to-register-passkey-authenticator)を参照してください。
+- Android Management API (AM API) を使用して登録された Android ユーザーの場合は、パスキーのセットアップを必要とするのではなく、完了時に [一時アクセス パス (TAP)](https://learn.microsoft.com/ja-jp/entra/identity/authentication/howto-authentication-temporary-access-pass) を発行するようにオンボードと回復を構成します。 これらの体験は引き続きサポートされますが、個人プロファイルで作成されたデバイス バインド パスキーは、現在、仕事用プロファイルから使用することはできません。
+
+デバイス コンプライアンス要件を使用した Android ID 検証のステップアップについては、[仕事用プロファイルの互換性と展開の前提条件を確認してください](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-require-identity-verification#android-work-profile-compatibility-during-preview)。 Android Management API (AM API) の制限と Enterprise Mobility Management API (EMM API) アプリのデプロイ要件は、すべての Authenticator の使用ではなく、そのポリシーの組み合わせに適用されます。
+
+モバイル アプリから開始されたステップアップまたは回復については、[Link to Windows の互換性](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-require-identity-verification#link-to-windows-compatibility)を確認してください。
 
 ### Authenticator にパスキーを登録する
 
@@ -8093,201 +8699,6 @@ FIDO2 セキュリティ キーは、物理認証システムに格納されて�
 
 ---
 
-<!-- MSL-PAGE {"url":"entra/identity/authentication/how-to-set-up-sms-voice-api"} -->
-## Microsoft Entra 管理センターで独自の通信プロバイダーで SMS と音声を設定する - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/how-to-set-up-sms-voice-api
-- Service: entra-id / authentication
-- Article date: 2026-10-30
-- Summary: Microsoft Entra 管理センターを使用して通信統合を設定し、評価モードを検証し、SMS と音声配信を段階的にロールアウトします。
-
-組織のテレフォニー プロバイダーを介して SMS と音声認証を配信するには、Choose Your Own Telephony Provider (CYOT) を使用します。 CYOT では、[Microsoft Security ストア](https://securitystore.microsoft.com/)を通じてサポートされているプロバイダー オファーを購入し、Azure サブスクリプションに統合をデプロイし、プロバイダー経由で SMS または音声認証をルーティングするようにMicrosoft Entraを構成します。
-
-この記事では、プロバイダー オファーの購入、統合の展開、認証方法ポリシーの構成、運用環境に移行する前のエクスペリエンスのテストなど、Microsoft Entra 管理センターでのエンド ツー エンドのセットアップについて説明します。
-
-### 統合のしくみ
-
-CYOT では、お客様の Azure サブスクリプション内の Azure Function を使用して、Microsoft Entra をテレフォニー プロバイダーに接続します。 Azure関数は、Microsoft Entraからの SMS または音声要求を処理し、配信のためにお客様のプロバイダーに送信します。
-
-[Image: Azure サブスクリプションのAzure関数を使用してMicrosoft Entraをテレフォニー プロバイダーに接続する CYOT 統合の図。]
-
-### 前提条件
-
-始める前に、以下の準備をしてください:
-
-- Microsoft Entraワークフォース テナント。
-- 統合をホストし、プロバイダーをサブスクライブするための有効な支払い方法を持つ Azure サブスクリプション。 [Security Store の購入の前提条件を](https://learn.microsoft.com/ja-jp/security/store/customers/how-to-purchase-a-saas-solution-and-deploy-a-linked-solution#prerequisites)参照してください。
-- 統合デプロイには、PowerShell モードの [Azure Cloud Shell](https://learn.microsoft.com/ja-jp/azure/cloud-shell/overview) (推奨)、または Azure CLI 2.61 以降を備えた PowerShell 7.0 以降を使用します。
-- SMS または音声認証に登録されている電話番号を持つテスト ユーザー。
-
-### 必要なアクセス許可
-
-以下の権限を持つアカウントを使用してください:
-
-| Task | 必要なアクセス | 必要な理由 |
-| --- | --- | --- |
-| デプロイ中にアプリケーションを作成する | 顧客テナントにアプリケーションを登録するためのアクセス許可。 | 統合をMicrosoft Entraに安全に接続するアプリケーションをセットアップして作成しましょう。 |
-| Azure リソースを展開する | 必要なスコープのサブスクリプション所有者、または共同作成者 + ロールベースのAccess Control管理者。 | サブスクリプションに統合をセットアップしてデプロイしましょう |
-| デプロイ時にディレクトリ アクセスを許可する | 特権ロール管理者。 | Microsoft Entra に要求を統合にルーティングするために必要なディレクトリのアクセス許可を付与するよう設定しましょう。 |
-| 認証方法プロファイルを構成する | 認証ポリシー管理者。 | 既存の SMS または音声設定を確認し、Microsoft Entra 管理センターで統合を構成できます。 |
-
-Important
-
-開始する前に、Microsoft Entra ポリシーで、必要なアプリケーションと資格情報の作成をセットアップ スクリプトで許可していることを確認してください。 資格情報、マルチテナント アプリ、またはカスタム アプリケーション ID URI にアプリ管理ポリシーを使用する場合は、Microsoft Entra 管理者と確認してください。
-
-### 手順 1: 通信事業者の回線を購入してアクティブ化する
-
-1. 認証ポリシー管理者として[Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインします。
-2. **Entra ID**&gt;**認証方法**&gt;**ポリシー**に移動し、[**テレコム プロファイルの追加]** を選択します。 **[SMS または音声プロバイダーのセットアップ]** ページでは、サブスクリプション、統合、プロファイルのセットアップについて説明します。
-
-    [Image: [SMS または音声プロバイダーのセットアップ] ページとその 3 つのセットアップ タスクの一部を黒塗りしたスクリーンショット。]
-3. [ **通信事業者に登録** ] を選択し、サポートされている通信プロバイダーを選択します。 **ソリューションの取得**を使用して[Microsoft Security Store](https://securitystore.microsoft.com/)でそのオファーを開くか、**詳細を選択**で既存のサブスクリプションを選択します。 [使用可能なテレフォニー プロバイダーを](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-phone-providers#available-telephony-providers)参照してください。
-
-    [Image: 通信プロバイダーの選択ウィンドウの編集済みスクリーンショット。デモの価格とオファーの詳細が隠されています。]
-4. プロバイダーの提供プランを購入する 購入手順の詳細については、「 [Security Store から SaaS ソリューションを購入してデプロイする](https://learn.microsoft.com/ja-jp/security/store/customers/how-to-purchase-a-saas-solution-and-deploy-a-linked-solution)」を参照してください。
-5. **注文する**したら、**今すぐアカウントを設定** を選択し、プロバイダーの登録手順に従います。
-6. 登録ページを使用できるようにして、Microsoft Entra セットアップ ページに戻ってください。 手順 2 に進みます。デプロイの概要からアプリケーション ID を使用して、手順 3 で登録を完了します。
-
-### 手順 2: 統合をデプロイする
-
-[ **SMS または音声プロバイダーのセットアップ**] で、[ **プロバイダー統合の設定**] を選択します。 Azure ホスティング サブスクリプションを選択し、ペインに表示された通信プロバイダーの構成を確認します。
-
-[Image: サブスクリプションの選択、関数アプリのセットアップ、登録ガイダンス、検証を含むプロバイダー統合ペインの編集済みスクリーンショット。]
-
-#### セットアップ スクリプトの機能
-
-セットアップ スクリプトは、Microsoft Entra IDを通信プロバイダーに接続するために必要なすべてのものをデプロイするため、手動でAzureリソースを作成する必要はありません。 いくつかの選択肢を順に案内し、完全なデプロイ計画を示します。 承認するまで何も作成されません。
-
-承認すると、スクリプトはMicrosoft Entra アプリケーションを作成し、Azure リソースをデプロイしてセキュリティで保護し、プロバイダーの構成を適用します。 通常、デプロイには数分かかります。
-
-#### Costs
-
-Important
-
-統合は、構成と使用状況に基づいて課金される、サブスクリプション内のAzure リソースで実行されます。 予算を計画するには、デプロイする前に[通信プロバイダーと Azure ホスティングのコスト見積もり](https://learn.microsoft.com/ja-jp/entra/identity/authentication/phone-providers-faq#how-much-does-choose-your-own-telephony-provider-cost)を参照してください。
-
-#### 設定スクリプトを実行する
-
-1. 統合ペインで**GitHub でセットアップ スクリプトを表示**を選択し、セットアップ手順を確認します。
-2. Azure ポータルにサインインし、上部のツール バーの **Cloud Shell** アイコン (**&gt;\_**) を選択します。 また、https://shell.azure.com に直接移動することもできます。
-3. **PowerShell**を選択します。 Bash で Cloud Shell が開いた場合は、ツール バーの **[PowerShell に切り替える]** を選択します。
-4. 初めての場合は、[ **ストレージ アカウントは必要ありません**] を選択し、サブスクリプションを選択して、[ **適用**] を選択します。
-5. セットアップ スクリプトをダウンロード:
-
-    ```powershell
-    Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/Azure-Samples/ExternalPhoneProvider-AzureFunction-Sample/main/setup/Setup-Epp.ps1' `
-        -OutFile '.\Setup-Epp.ps1'
-    ```
-6. スクリプトを実行します。
-
-    ```powershell
-    .\Setup-Epp.ps1
-    ```
-7. プロンプトに従って、顧客テナント、ホスティング サブスクリプション、Azure リージョン、通信プロバイダー、ランタイム、ホスティング プランを選択します。 統合ウィンドウに表示されている構成を使用して、デプロイ計画を承認します。
-8. テナント ID、エンドポイント URL、 **アプリケーション (クライアント)** ID など、デプロイの概要を保存します。 プロバイダーの登録を完了し、プロファイルを構成するには、これらの値が必要です。
-
-Important
-
-Cloud Shell ウィンドウを離れる前に、これらの値をコピーします。 Cloud Shellセッションは一時的なもので、別のページに移動すると終了することがあり、出力は保存されません。
-
-### 手順 3: 通信プロバイダーの登録を完了する
-
-デプロイが完了したら、通信プロバイダーの登録ページに戻り、プロバイダーのセットアップを完了してください。
-
-1. 通信プロバイダーから求められた場合は、セットアップ スクリプトによって作成された**アプリケーション (クライアント) ID**を指定します。
-2. プロバイダーが要求する追加の登録手順を完了します。
-3. [Microsoft Security ストア](https://securitystore.microsoft.com/)で、**管理**&gt;**マイ ソリューション**に移動し、続行する前に**サブスクリプションの状態**が'**サブスクライブ済み**'であることを確認します。
-4. [Microsoft Entra 管理センターで**プロバイダー統合を設定**する] に戻り、[**確認**] を選択して通信プロバイダーのサブスクリプションを確認します。
-
-### 手順 4: 認証方法ポリシーを更新する
-
-目的のチャネルごとにプロファイルを作成します。 ウィザードは、現在のチャネルのターゲットを引き継ぎ、デプロイされた関数アプリを選択したときにエンドポイントとアプリケーション ID を設定します。 **評価** から開始し、統合を検証してから、通信プロバイダーに段階的に配信を移行します。
-
-Warning
-
-**ターゲット ユーザー** は既存の SMS または音声ポリシーと共通です。そのため、ここでの変更は、現在SMSまたは音声でサインインしているユーザーにも影響します。 ロールアウト中は現在の選択を維持し、テスト テナントを使用して別のユーザーまたはグループを試してください。
-
-#### CYOT設定を行う
-
-1. [**SMS または音声プロバイダーの設定**] に移動し、[**SMS または音声プロファイルの作成**] を選択します。
-2. **配信チャネル**で、[**SMS**] または [**音声通話**] を選択し、[**次へ**] を選択します。 各プロファイルは、1 つの配信チャネルを設定します。
-
-    [Image: SMS と音声通話オプションを含む配信チャネル ステップの一部を伏せたスクリーンショット。]
-3. **ターゲット ユーザー**で、組み込みのチャネル構成から引き継がれたターゲットを確認します。 既存の運用環境の **含める** と **[除外]** の選択を保持し、**次へ** を選択します。
-
-    [Image: 持ち越し対象の通知と含まれるグループ値が隠されているターゲット ユーザーの墨消しされたスクリーンショット。]
-
-#### 評価モードで開始する
-
-1. **Profile plan** で、[**評価**] を選択します。 **評価サンプリング率**を確認し、[**次へ**] を選択します。
-
-    [Image: 評価計画、Microsoft 管理の配信の説明、および評価サンプリング制御の一部を伏せたスクリーンショット。]
-2. **Function App で**、チャネルの統合用にデプロイされた関数アプリを選択します。 ウィザードでは、サブスクリプションとリソースの詳細と共に、**関数アプリの URL** と **アプリ ID** が入力されます。 エンドポイントとアプリケーション クライアント ID をデプロイの概要と比較し、[ **次へ**] を選択します。
-
-    [Image: Function App の選択と、自動的に設定されたエンドポイント、アプリケーション、サブスクリプション、およびリソースの詳細を示す一部を黒塗りしたスクリーンショット。]
-3. **確認および作成** で、配信チャネル、既存のターゲット、**評価**プラン、選択した Function App を確認し、**プロファイルの作成** を選択します。
-
-    Note
-
-    認証方法ポリシーの変更が有効になるまでに最大 1 時間かかる場合があります。 テストを開始する前に待ってください。
-4. 手順 5 で 評価モードのテスト を完了します。
-
-保存すると、選択したプランとターゲットがチャネルに適用されます。 **Evaluation** では、統合が検証要求を処理している間、Microsoftマネージド テレフォニーは認証メッセージの配信を続行します。 サポートするチャネルごとにプロファイル構成を繰り返してください。
-
-#### 運用モードに移行する
-
-評価に成功した後:
-
-1. **認証方法**&gt;**Policies** から保存した SMS または音声プロファイルを開き、**プロファイル プラン**の設定に戻ります。
-2. **本番環境** を選択し、**プロバイダー経由でルーティングされるトラフィックの割合**を初期トラフィックの割合に設定します。
-
-    [Image: 本番環境のプランと、プロバイダーの割合制御を介してルーティングされたトラフィックの編集済みスクリーンショット。]
-3. 既存のプロダクション ターゲットと選択した Function App を変更しないようにします。
-4. プロファイルの変更を確認して保存します。 保存されたプラン、割合、エンドポイント、アプリケーション ID、ターゲットを確認します。
-5. トラフィックを増やす前に通信事業者による配信をテストします。
-
-#### トラフィックを徐々に増やす
-
-1. プロファイルを**Production**のままにします。
-2. **プロバイダー経由でルーティングされるトラフィックの割合を**、`100`に達するまで増分で増やします。
-3. トラフィックの割合を更新しながら、エンドポイントの URL、アプリケーション クライアント ID、および既存の運用ターゲットは変更しないようにします。
-4. パーセンテージが変わるたびに認証と通信プロバイダーの配信を検証します。
-5. 各ステージの検証が成功するたびに、割合を増やしてください。 問題を調査するには、現在の割合のままにして、[「監視とトラブルシューティング」](https://learn.microsoft.com/ja-jp/entra/identity/authentication/choose-your-own-telephony-troubleshoot#monitor-and-troubleshoot-your-own-telephony-provider)を参照してください。
-
-Important
-
-各ステージが正常に検証されたら、遅延なく100%まで進みます。 ロールアウトを早期に完了すると、ユーザーの認証が中断されないようにすることができます。 日付は、[既定でのパスキーと、Microsoft が提供する SMS および音声認証の廃止](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-sms-voice-retirement)に関するページを参照してください。
-
-### 手順 5: 統合をテストする
-
-SMS または音声用に登録された電話番号を持つテスト ユーザーを使用します。
-
-#### 評価内のテスト
-
-1. InPrivate ブラウザー セッションで、テスト ユーザーとしてサインインし、SMS または音声認証を完了します。
-2. Azure ポータルで、ご自身の **Function App**&gt;**SendOtp**&gt;**Invocations** に移動し、最新のトランザクションを開きます。 **[呼び出しの詳細]** で、HTTP  で `200` を確認します。
-3. Microsoft Entra 管理センターで、**監視と正常性**&gt;**Audit ログ**に移動し、**Service: Azure MFA** でフィルター処理します。 最新のエントリを開き、**DeliveryMethod** が `CyotEvaluation` であることを確認します。
-
-#### テスト プロバイダーの提供
-
-評価が成功したら、**運用** に切り替えて、初期トラフィックの割合を設定してください。
-
-1. 新しい InPrivate ブラウザー セッションで、テスト ユーザーとしてサインインします。 SMS または音声コードが届き、認証が完了することを確認します。
-2. Azure ポータルで、お使いの **Function App** の &gt;**Invocations** に移動し、最新のトランザクションを開きます。 **[呼び出しの詳細**] で、要求が HTTP `200` で完了したことを確認します。
-3. Microsoft Entra 管理センターで、[**監査ログ**] に移動し、**Service: Azure MFA** でフィルター処理します。 最新のエントリを開き、**配信方法**が`Cyot`であることを確認します。
-4. プロバイダーのポータルで、メッセージが配信されたことを確認します。
-
-割合を部分的に設定すると、一部の要求のみがお使いのプロバイダーを経由するため、数回試してください。 正しく表示されない場合は、「[独自のテレフォニー プロバイダーの監視とトラブルシューティング](https://learn.microsoft.com/ja-jp/entra/identity/authentication/choose-your-own-telephony-troubleshoot#monitor-and-troubleshoot-your-own-telephony-provider)」を参照してください。
-
-### Troubleshooting
-
-統合の問題を診断するには、トラブルシューティング ガイドを使用して、問題がMicrosoft Entra構成、Azure関数、通信プロバイダー、または認証フローのいずれにあるかを特定します。
-
-診断手順、ログ、一般的な問題、修復ガイダンスについては、 [独自のテレフォニー プロバイダーの監視とトラブルシューティング](https://learn.microsoft.com/ja-jp/entra/identity/authentication/choose-your-own-telephony-troubleshoot#monitor-and-troubleshoot-your-own-telephony-provider) に関するページを参照してください。
-<!-- /MSL-PAGE -->
-
----
-
 <!-- MSL-PAGE {"url":"entra/identity/authentication/how-to-sign-in-entra-passkey-windows"} -->
 ## Windowsで Microsoft Entra パスキーを使用してサインインする - Microsoft Entra ID
 
@@ -9269,7 +9680,7 @@ Set-TenantSettingsMFAPostponement -TenantId $TenantId -PostponementDateInUTC $Po
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/howto-authentication-methods-activity
 - Service: entra-id / authentication
-- Article date: 2025-10-22
+- Article date: 2026-11-09
 - Summary: サインインしてパスワードをリセットするためにユーザーが登録する認証方法の概要。
 
 新しい認証方法アクティビティのダッシュボードを使用すると、管理者が組織全体の認証方法の登録と使用を監視できます。 このレポート機能は、組織が登録中の方法や各方法の使用状況を確認する手段となるものです。
@@ -9314,27 +9725,27 @@ Note
 
 次のいずれかのオプションをクリックして、ユーザー登録の詳細の一覧を事前にフィルター処理します。
 
-- **Azure 多要素認証が可能なユーザー** には、両方のユーザーの内訳が表示されます。
+- **[Azure 多要素認証に対応しているユーザー]** には、次の両方に当てはまるユーザーの内訳が表示されます。
 
     - 強力な認証方法に登録されている
     - MFA でその方法を使用するためのポリシーによって有効にされている
 
     この数には、Microsoft Entra ID 以外で MFA に登録されているユーザーは反映されません。
-- **パスワードレス認証が可能なユーザー** は、FIDO2、Windows Hello for Business、または Microsoft Authenticator アプリでのパスワードレス電話サインインを使用して、パスワードなしでサインインするために登録されているユーザーの内訳を表示します。
-- **セルフサービス パスワード リセットが可能なユーザー** には、パスワードをリセットできるユーザーの内訳が表示されます。 ユーザーが自分のパスワードをリセットできるのは、次の両方に当てはまる場合です。
+- **パスワードレス認証が可能なユーザー**は、Microsoft Authenticator アプリで FIDO2、Windows Hello for Business、またはパスワードなしの電話によるサインインを使用して、パスワードなしでサインインするように登録されているユーザーの内訳を示します。
+- **セルフサービス パスワード リセットが可能なユーザー** は、パスワードをリセットできるユーザーの内訳を示します。 ユーザーが自分のパスワードをリセットできるのは、次の両方に当てはまる場合です。
 
     - セルフサービス パスワード リセットに関する組織のポリシーを満たすのに十分な方法で登録されている
     - パスワードのリセットが有効になっている
 
     [Image: 登録できるユーザーのスクリーンショット]
 
-**認証方法によって登録されたユーザー** には、各認証方法に登録されているユーザーの数が表示されます。 認証方法をクリックすると、その方法に登録されているユーザーが表示されます。
+**[認証方法別の登録ユーザー]** には、各認証方法に登録されているユーザーの数が表示されます。 認証方法をクリックすると、その方法に登録されているユーザーが表示されます。
 
 [Image: 登録済みユーザーのスクリーンショット]
 
-**認証方法による最近の登録** では、成功した登録と失敗した登録の数が、認証方法別に並べ替えられます。 認証方法をクリックすると、その方法の最近の登録イベントが表示されます。
+**認証方法による最近の登録** では、成功した登録と失敗した登録の数が、認証方法別に並べ替えられて表示されます。 認証方法をクリックすると、その方法の最近の登録イベントが表示されます。
 
-[Image: 最近登録されたスクリーンショット]
+[Image: 最近の登録のスクリーンショット]
 
 ### 使用状況の詳細
 
@@ -9342,19 +9753,19 @@ Note
 
 [Image: [使用状況] ページのスクリーンショット]
 
-**認証要件によるサインイン** は、Microsoft Entra ID での単一要素認証と多要素認証に必要な成功したユーザー対話型サインインの数を示します。 サードパーティーの MFA プロバイダーによって MFA が適用されたサインインは含まれません。
+**[認証要件別のサインイン]** には、Microsoft Entra ID で単一要素の、または多要素認証に必要だった、ユーザー対話型サインインの成功数が表示されます。 サードパーティーの MFA プロバイダーによって MFA が適用されたサインインは含まれません。
 
 [Image: 認証要件によるサインインのスクリーンショット]
 
-**認証方法によるサインインは、使用された認証方法** によるユーザー対話型サインイン (成功と失敗) の数を示します。 トークン内の要求によって認証要件が満たされたサインインは含まれません。
+**[認証方法別のサインイン]** には、ユーザー対話型サインイン (成功と失敗) の数が、使用された認証方法別に表示されます。 トークン内の要求によって認証要件が満たされたサインインは含まれません。
 
 [Image: メソッド別のサインインのスクリーンショット]
 
-**パスワードのリセットとアカウントのロック解除の数** は、パスワードの変更とパスワードのリセット (セルフサービスと管理者による) の成功回数を示します。
+**パスワードのリセットとアカウントのロック解除の数** は、パスワードの変更、パスワードのリセット (セルフサービスと管理者による)、およびアカウントのロック解除の成功回数を時系列で示します。
 
 [Image: リセットとロック解除のスクリーンショット]
 
-**認証方法によるパスワード リセットは、認証方法によるパスワード リセット** フロー中の成功した認証と失敗した認証の数を示します。
+**[認証方法別のパスワードのリセット]** には、パスワードのリセットのフロー中に認証が成功した数と失敗した数が、認証方法別に表示されます。
 
 [Image: メソッド別のリセットのスクリーンショット]
 
@@ -9393,6 +9804,20 @@ Note
 - 失敗の理由 (説明)
 
     [Image: 登録イベントとリセット イベントのスクリーンショット]
+
+### 本人確認レポート
+
+ユーザーの ID 検証の状態と履歴を表示するには、少なくとも [セキュリティ閲覧者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#security-reader) ロールを使用します。
+
+本人確認レポートでは、アカウント レベルの状態と履歴、およびパスキー レベルの来歴が提供されます。 これらのレコードは、このダッシュボードの登録数と使用数の合計値とは異なる問いに対する答えとなるものです。
+
+- アカウント レベルのコンテキストについては、ユーザーの個別の [\[本人確認\]](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-methods-manage#identity-verification-status-and-history) ページで **[本人確認の状態と履歴]** を確認します。
+- ユーザーの[「認証方法」](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-passkeys-fido2#credential-provenance)ページでパスキーを選択し、その詳細を開いて、**資格情報保証**と**パスキー資格情報の来歴**を確認します。 **資格情報保証の分類**については、**低**、**中**、[高](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-passkeys-fido2#credential-assurance-classification-preview)を参照してください。 プレビュー期間中、分類と来歴はパスキーでのみ入手できます。
+- [監査ログ](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/concept-audit-logs)を使用して、検証または来歴の変更を調査します。 サインイン レコードを使用して、ポリシーの評価とアクセス試行の結果をそれぞれ確認します。
+
+状態と履歴を表示する前に、テナント全体の収集を有効にします。 [ID 確認収集の前提条件](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-verified-id#prerequisites)を参照してください。 レポートの権利については、「[本人確認ライセンス](https://learn.microsoft.com/ja-jp/entra/fundamentals/licensing#identity-verification)」を参照してください。上記のダッシュボード ライセンスは、本人確認レポートの利用資格を定めるものではありません。
+
+考えられるイベントとシナリオ マーカーについては、「 [検証済み ID 監査アクティビティ」を](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/reference-audit-activities#verified-id)参照してください。 ID 検証監査イベントは、ダッシュボードの登録と使用状況の合計とは別です。 ダッシュボードのレポート待機時間を監査ログに適用しないでください。
 
 ### 制限事項
 
@@ -10133,535 +10558,4 @@ Microsoft は、この機能の一般提供 (GA) リリースに向けてこの�
 #### ハイブリッド環境に RODC が存在する Windows ログインで FIDO2 セキュリティ キーは機能しますか?
 
 FIDO2 を使用した Windows のログインでは、ユーザー TGT を交換するために書き込み可能な DC を探します。 サイトごとに少なくとも 1 つの書き込み可能 DC があれば、ログインは正常に機能します。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/authentication/howto-authentication-passwordless-security-key-windows"} -->
-## FIDO2 セキュリティ キーによるWindowsへのサインイン - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/howto-authentication-passwordless-security-key-windows
-- Service: entra-id / authentication
-- Article date: 2026-07-05
-- Summary: FIDO2 セキュリティ キーを使用してパスワードレス セキュリティ キーのサインインを有効にしてMicrosoft Entra IDでWindowsする方法について説明します。 デバイスの要件について確認できます。 
-
-この記事では、Windows 10 および Windows 11 デバイスで FIDO2 セキュリティ キーベースのパスワードレス認証を有効にすることに重点を置いています。 この記事の手順を完了すると、FIDO2 セキュリティ キーを使用して、Microsoft Entra アカウントを使用して、Microsoft Entra IDとMicrosoft Entraハイブリッド参加済みWindows デバイスの両方にサインインできます。
-
-### FIDO2 セキュリティ キーの前提条件
-
-- 認証方法を構成するための少なくとも [認証ポリシー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#authentication-policy-administrator) アクセス許可を持つアカウント。
-- Microsoft Entra 管理センターの[認証方法](https://learn.microsoft.com/ja-jp/entra/identity/authentication/how-to-authentication-passkeys-fido2#enable-passkey-profiles)にある**Passkey (FIDO2)**ポリシーで、**パスキーによるサインインを有効にする**必要があります。
-- デバイスは、次の要件を満たす必要があります。
-
-    | デバイスの種類 | Microsoft Entra参加済み | Microsoft Entra のハイブリッド参加 |
-    | --- | --- | --- |
-    | 互換性のある [FIDO2 セキュリティ キー](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-passkeys-fido2) | x | x |
-    | WebAuthN にはバージョン 1903 以降Windows 10必要 | x | x |
-    | [Microsoft Entra参加済みデバイス](https://learn.microsoft.com/ja-jp/entra/identity/devices/concept-directory-join)にはWindows 10 バージョン 1909 以上が必要です。 | x |  |
-    | [Microsoft Entra ハイブリッド参加済みデバイス](https://learn.microsoft.com/ja-jp/entra/identity/devices/concept-hybrid-join)には、Windows 10 バージョン 2004 以降が必要です。 |  | x |
-    | Windows Server 2016 以降を実行する完全に修正プログラムが適用されたドメイン コントローラー |  | x |
-    | [Microsoft Entra ハイブリッド認証管理モジュール](https://www.powershellgallery.com/packages/AzureADHybridAuthenticationManagement/2.1.1.0) |  | x |
-    | [Microsoft Intune](https://learn.microsoft.com/ja-jp/mem/intune/fundamentals/what-is-intune) (省略可能) | x | x |
-    | プロビジョニング パッケージ (オプション) | x | x |
-    | グループ ポリシー (省略可能) |  | x |
-
-#### サポートされていないシナリオ
-
-以下のシナリオはサポートされていません。
-
-- Windows Server Active Directory Domain Services (AD DS) ドメイン参加済みの (オンプレミス専用デバイスの) 展開。
-- [webauthn リダイレクト](https://learn.microsoft.com/ja-jp/azure/virtual-desktop/authentication)以外のセキュリティ キーを使用する RDP、VDI、Citrix などのシナリオ。
-- セキュリティ キーを使用した S/MIME。
-- セキュリティ キーを使用して *[別のユーザーとして実行]* します。
-- セキュリティ キーを使用したサーバーへのサインイン。
-
-#### デバイスのサインインとロック解除
-
-- FIDO2 セキュリティ キーを使用した OOBE サインインがサポートされています。 Web サインインを使用して Windows デバイスのロックを解除できます。 詳細については、「 [Web Sign-In を使用して Windows でパスワードレス Sign-In を有効にする](https://learn.microsoft.com/ja-jp/windows/security/identity-protection/web-sign-in)」を参照してください。
-- 複数のMicrosoft Entra アカウントを含むセキュリティ キーを使用してWindows デバイスにサインインまたはロック解除する場合、デバイスの既定値はキーに最後に追加されたアカウントになります。 ただし、WebAuthn を使用すると、ユーザーは認証に使用する特定のアカウントを選択できます。
-- デバイスのロックを解除するには、Windows 10 バージョン 1809 が必要です。 最適なエクスペリエンスを得るためのバージョン 1903 以降Windows 10使用してください。
-
-### デバイスを準備する
-
-参加済みのMicrosoft Entraデバイスは、Windows 10バージョン1909以降を実行する必要があります。
-
-Microsoft Entra のハイブリッド参加デバイスは、Windows 10 バージョン 2004 以降を実行する必要があります。
-
-### FIDO2 セキュリティ キーのデバイス バインド パスキー プロファイルを構成する
-
-デバイス バインド キー プロファイルを使用すると、物理セキュリティ キーに格納されているデバイス バインド パスキーの構成証明とキー制限設定を定義できます。
-
-1. 少なくとも [認証ポリシー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#authentication-policy-administrator)として Microsoft Entra 管理センターにサインインします。
-2. **[Entra ID]**&gt;**[Authentication メソッド]** に移動します。
-3. **認証方法 |[ポリシー] ページで**、**パスキー (FIDO2)**&gt;**構成**を選択します。
-4. [ **+ プロファイルの追加] を選択します**。
-
-    [Image: パスキー プロファイルを追加する方法を示すスクリーンショット。]
-5. プロファイルの **名前** ( **FIDO2 セキュリティ キー**など) を入力します。
-6. **[パスキーの種類**] で、[**デバイス バインド**] と **[保存]** を選択します。
-
-    注
-
-    特定のパスキー プロファイルに対してデバイス バインド パスキーを無効にした場合、対象ユーザーは既に登録されている場合でも、デバイス バインド パスキーを使用してサインインすることはできません。
-
-    [Image: パスキーの種類がデバイス バインドに設定されている FIDO2 セキュリティ キーという名前のパスキー プロファイルを示すスクリーンショット。]
-
-#### 例: 特定の AAGUID をターゲットとする
-
-特定の AAGUID をターゲットにして、ユーザーが登録できる認証子を制御できます。 この例では、パスキー プロファイルで許可されるのは、FIDO2 セキュリティ キーの特定のモデルに対する AAGUID のみです。
-
-このプロファイルを構成するには:
-
-1. **ターゲット固有の AAGUID を選択します**。
-2. **[動作]** を **[許可**] に設定します。
-3. [ **モデル/プロバイダー AAGUID]** で、サインインを許可する FIDO2 セキュリティ キー モデルの AAGUID を追加し、[保存] を選択 **します**。
-
-    Warning
-
-    - [ **構成証明の強制**] を選択した場合は、登録時に構成証明が必要です。 Microsoft Entra IDは、認証子の作成とモデルを信頼されたメタデータと照らして検証できます。 構成証明は、パスキーが本物であり、指定されたベンダーからのものであることを組織に保証します。 [**構成証明の強制**] を選択しない場合、Microsoft Entra IDは、パスキーに関する属性 (同期またはデバイスバインドなど) を保証できません。
-    - 構成証明の適用は、登録時にのみパスキー (FIDO2) が許可されるかどうかを制御します。 構成証明なしでパスキー (FIDO2) を登録したユーザーは、後で [ **構成証明の強制** ] が選択されている場合、サインインはブロックされません。
-
-    [Image: 「FIDO2 セキュリティ キー」という名前のパスキー プロファイルのスクリーンショット。[構成証明を適用する] と [特定の AAGUID をターゲットにする] が選択されており、[動作] が [許可] に設定され、特定の FIDO2 セキュリティ キー モデルの AAGUID が追加されています。]
-
-### デバイス バインド パスキー プロファイルの有効化とターゲット グループ
-
-組織は、次の 1 つ以上の方法を使用して、組織の要件に基づいてWindowsサインインにセキュリティ キーを使用することを選択できます。
-
-- Microsoft Entra 管理センターで有効にする
-- Microsoft Intuneで有効にする
-- ターゲットにされたMicrosoft Intuneの展開
-- プロビジョニング パッケージで有効にする
-- グループ ポリシーを使用して有効にする (Microsoft Entraハイブリッド参加済みデバイスのみ)
-
-重要
-
-**Microsoft Entraハイブリッド参加済みデバイス**を持つ組織は、**さらに**、[「オンプレミス リソースに対する FIDO2 認証を有効にする」](https://learn.microsoft.com/ja-jp/entra/identity/authentication/howto-authentication-passwordless-security-key-on-premises) の記事に記載された手順を完了しなければ、Windows 10でFIDO2セキュリティキー認証が機能しません。
-
-**Microsoft Entra参加しているデバイスを持つ組織**は、デバイスが FIDO2 セキュリティ キーを使用してオンプレミス リソースに対して認証を行う前に、これを行う必要があります。
-
-#### Microsoft Entra 管理センターで有効にする
-
-1. 少なくとも [認証ポリシー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#authentication-policy-administrator)として Microsoft Entra 管理センターにサインインします。
-2. **[Entra ID]**&gt;**[Authentication メソッド]** に移動します。
-3. **認証方法 | ポリシー** ページで、**パスキー (FIDO2)**&gt;**有効化して対象を指定** を選択します。
-4. [ **有効化] タブと [ターゲット** ] タブで、[ **有効]** が **[オン]** になっていることを確認します。
-5. [ **ターゲットの追加]** を選択し、[ **すべてのユーザー** ] または **[ターゲットの選択]** を選択して特定のグループを選択します。
-
-    [Image: パスキー プロファイルのターゲットを追加する方法を示すスクリーンショット。]
-6. デバイスにバインドされたパスキーのプロファイルを選択します。
-
-    [Image: デバイス バインド パスキーのプロファイルを有効にしてターゲットにする方法を示すスクリーンショット。]
-7. 選択したユーザーのデバイス バインド パスキーを有効にするには、[ **保存] を** 選択します。
-
-#### Microsoft Intuneで有効にする
-
-Intune を使用してセキュリティ キーを使用できるようにするには、次の手順を実行します。
-
-1. [Microsoft Intune管理センター](https://intune.microsoft.com/)にサインインします。
-2. **デバイス**&gt;**デバイス登録**&gt;**Windows登録**&gt;**Windows Hello for Business** に進みます。
-3. **[サインインにセキュリティ キーを使用する]** を **[有効]** に設定します。
-
-サインインのセキュリティ キーの構成は、Windows Hello for Businessの構成に依存しません。
-
-注
-
-これにより、既にプロビジョニングされているデバイスのセキュリティ キーは有効になりません。 その場合は、次の方法（対象を絞った Intune 展開）を使用してください。
-
-#### ターゲットとなる Intune のデプロイ
-
-資格情報プロバイダーを有効にするために特定のデバイス グループをターゲットにするには、Intune を介して次のカスタム設定を使用します。
-
-1. [Microsoft Intune管理センター](https://intune.microsoft.com/)にサインインします。
-2. **Devices**&gt;**Windows**&gt;**Configuration profiles**&gt;**Create profile** に移動します。
-3. 次の設定を使用して、新しいプロファイルを構成します。
-    - プラットフォーム: Windows 10以降
-    - プロファイルの種類: カスタム &gt; テンプレート
-    - 名前: Windows サインインのセキュリティ キー
-    - 説明: Windowsサインイン中に FIDO セキュリティ キーを使用できるようにします
-4. **次へ**&gt;**追加**, **行の追加**で、次のカスタム OMA-URI 設定を追加します。
-    - 名前: Windows サインインの FIDO セキュリティ キーを有効にする
-    - 説明: (省略可能)
-    - OMA-URI: ./デバイス/ベンダー/MSFT/パスポートフォーワーク/セキュリティキー/サインインにセキュリティキーを使用
-    - データ型:Integer
-    - 値: 1
-5. 特定のユーザー、デバイス、グループなど、残りのポリシー設定を割り当てます。 詳細については、「Microsoft Intuneを参照してください。
-
-#### プロビジョニング パッケージを使用して有効にする
-
-Microsoft Intuneによって管理されていないデバイスの場合は、プロビジョニング パッケージをインストールして機能を有効にすることができます。 Windows構成デザイナー アプリは、[Microsoft ストア](https://www.microsoft.com/p/windows-configuration-designer/9nblggh4tx22)からインストールできます。 プロビジョニング パッケージを作成するには、次の手順を実行します。
-
-1. Windows構成デザイナーを起動します。
-2. [&gt;] を選択します。
-3. プロジェクトに名前を付け、プロジェクトが作成されるパスを書き留め、[ **次へ**] を選択します。
-4. *[選択したプロジェクト ワークフロー*] として [**プロビジョニング パッケージ**] を選択したままにして、[**次へ**] を選択します。
-5. *すべての Windows デスクトップ エディション*を**表示および構成する設定を選択**し、**次へ**を選択します。
-6. **完了**を選択します。
-7. 新しく作成したプロジェクトで、 **ランタイム設定**&gt;**WindowsHelloForBusiness**&gt;**SecurityKeys**&gt;**UseSecurityKeyForSignIn** に移動します。
-8. **UseSecurityKeyForSignIn** を*有効*に設定します。
-9. **エクスポート**&gt;**プロビジョニング パッケージの**選択
-10. **[ビルド**] ウィンドウの [**プロビジョニング パッケージの説明**] で既定値のままにして、[**次へ**] を選択します。
-11. **[ビルド**] ウィンドウの [**プロビジョニング パッケージのセキュリティの詳細の選択**] で既定値のままにして、[**次へ**] を選択します。
-12. **[ビルド**] ウィンドウの [**プロビジョニング パッケージを保存する場所の選択**] でパスをメモまたは変更し、[**次へ**] を選択します。
-13. **[** **プロビジョニング パッケージのビルド] ページで [ビルド] を**選択します。
-14. 作成した 2 つのファイル (*ppkg* と *cat*) を、後でマシンに適用できる場所に保存します。
-15. 作成したプロビジョニング パッケージを適用するには、「 [プロビジョニング パッケージの適用](https://learn.microsoft.com/ja-jp/windows/configuration/provisioning-packages/provisioning-apply-package)」を参照してください。
-
-注
-
-バージョン 1903 Windows 10実行されているデバイスでは、共有 PC モード (*EnableSharedPCMode*) も有効にする必要があります。 この機能の有効化の詳細については、「 Windows 10を参照してください。
-
-#### グループ ポリシーを使用して有効にする
-
-**Microsoft Entraハイブリッド参加済みデバイス**の場合、組織は次のグループ ポリシー設定を構成して FIDO セキュリティ キーのサインインを有効にすることができます。 この設定は、 **コンピューターの構成**&gt;**Administrative Templates**&gt;**System**&gt;**Logon**&gt;**Turn on security key sign-in** にあります。
-
-- このポリシーを **[有効]** に設定すると、ユーザーはセキュリティ キーを使用してサインインできます。
-- このポリシーを **[無効]** または [ **未構成]** に設定すると、ユーザーはセキュリティ キーを使用してサインインできなくなります。
-
-このグループ ポリシー設定には、 `CredentialProviders.admx` グループ ポリシー テンプレートの更新バージョンが必要です。 この新しいテンプレートは、次のバージョンの Windows Server と Windows 10 20H1 で使用できます。 この設定は、これらの新しいバージョンのWindowsのいずれかを実行しているデバイスで管理するか、[グループ ポリシー管理テンプレートの中央ストアを作成して管理する方法に関するガイダンスに従って、Windows](https://support.microsoft.com/help/3087759/how-to-create-and-manage-the-central-store-for-group-policy-administra)で一元的に管理できます。
-
-### Microsoft Graph API (プレビュー) を使用して FIDO2 セキュリティ キーをプロビジョニングする
-
-現在プレビュー段階では、管理者は [Microsoft Graph およびカスタム クライアントを使用して、ユーザーに代わって FIDO2 セキュリティ キーをプロビジョニングできます](https://aka.ms/passkeyprovision)。 プロビジョニングには、 [認証管理者ロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#authentication-administrator) または UserAuthenticationMethod.ReadWrite.All アクセス許可を持つクライアント アプリケーションが必要です。 プロビジョニングの改善点は次のとおりです。
-
-- Microsoft Entra ID から WebAuthn **作成オプション** を要求する機能
-- プロビジョニングされたセキュリティ キーをMicrosoft Entra IDに直接登録する機能
-
-これらの新しい API を使用すると、組織はユーザーに代わってセキュリティ キーにパスキー (FIDO2) 資格情報をプロビジョニングする独自のクライアントを構築できます。 このプロセスを簡略化するには、主要な手順 3 つが必要です。
-
-1. ユーザー用の **creationOptions のリクエスト**: Microsoft Entra ID は、あなたのクライアントがパスキー (FIDO2) 資格情報をプロビジョニングするために必要なデータを返します。 これには、ユーザー情報、証明書利用者 ID、資格情報ポリシー要件、アルゴリズム、登録チャレンジなどの情報が含まれます。
-2. 作成オプションを使用してパスキー (FIDO2) 資格情報を**プロビジョニング**します。`creationOptions`を使用し、クライアント認証プロトコル (CTAP) をサポートするクライアントを用いて資格情報を設定してください。 この手順では、セキュリティ キーを挿入し、PIN を設定する必要があります。
-3. プロビジョニングされた資格情報を Microsoft Entra ID に**登録**する: プロビジョニング プロセスの書式設定された出力を使用して、対象ユーザーのパスキー (FIDO2) 資格情報を登録するために必要なデータを Microsoft Entra ID に提供します。
-
-[Image: パスキー (FIDO2) をプロビジョニングする手順を示す図。]
-
-### トラブルシューティングとフィードバック
-
-フィードバックを共有したい場合や、この機能に関する問題が発生した場合は、次の手順に従ってWindowsフィードバック Hub アプリを使用して共有してください。
-
-1. **フィードバック ハブ**を起動し、サインインしていることを確認します。
-2. 次の分類でフィードバックを送信します。
-    - カテゴリ:セキュリティとプライバシー
-    - サブカテゴリ: FIDO
-3. ログをキャプチャするには、[ **問題を再作成**する] オプションを使用します。
-
-### FIDO2 セキュリティ キーを登録する
-
-管理者がデバイス バインド パスキー プロファイルを作成した後、ユーザーはデバイスに FIDO2 セキュリティ キーを登録できます。
-
-登録手順については、「 [FIDO2 セキュリティ キーを使用してパスキーを登録する](https://learn.microsoft.com/ja-jp/entra/identity/authentication/how-to-register-passkey-with-security-key)」を参照してください。
-
-### FIDO2 セキュリティ キーを使用してサインインする
-
-登録後、ユーザーはデバイスの FIDO2 セキュリティ キーを使用してMicrosoft Entra IDにサインインできます。
-
-サインイン手順については、「 [FIDO2 セキュリティ キーを使用したサインイン](https://learn.microsoft.com/ja-jp/entra/identity/authentication/how-to-security-key-sign-in)」を参照してください。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/authentication/howto-authentication-passwordless-troubleshoot"} -->
-## ハイブリッド FIDO 2 セキュリティ キーの既知の問題とトラブルシューティング - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/howto-authentication-passwordless-troubleshoot
-- Service: entra-id / authentication
-- Article date: 2025-03-04
-- Summary: Microsoft Entra ID を使用したパスワードレス ハイブリッド FIDO2 セキュリティ キー サインインの既知の問題とトラブルシューティングの方法について説明します
-
-この記事では、Microsoft Entra ハイブリッド参加済みデバイスと、オンプレミス リソースへのパスワードレス サインインについてよく寄せられる質問について説明します。 このパスワードレス機能を使用すると、FIDO2 セキュリティ キーを使用し、Microsoft Entra ハイブリッド参加デバイスに対して Windows 10 デバイスで Microsoft Entra 認証を有効にすることができます。 ユーザーは、FIDO2 キーなどの最新の資格情報を使用してデバイス上の Windows にサインインし、オンプレミス リソースへのシームレスなシングル サインオン (SSO) エクスペリエンスを使用して従来の Active Directory Domain Services (AD DS) ベースのリソースにアクセスできます。
-
-ハイブリッド環境のユーザーに対して、次のシナリオがサポートされています。
-
-- FIDO2 セキュリティ キーを使用して Microsoft Entra ハイブリッド参加済みデバイスにサインインし、オンプレミス リソースへの SSO アクセスを取得します。
-- FIDO2 セキュリティ キーを使用して Microsoft Entra 参加済みデバイスにサインインし、オンプレミス リソースへの SSO アクセスを取得します。
-
-FIDO2 のセキュリティ キーおよびオンプレミスのリソースへのハイブリッド アクセスの概要については、次の記事を参照してください。
-
-- [パスワードレス セキュリティ キー](https://learn.microsoft.com/ja-jp/entra/identity/authentication/howto-authentication-passwordless-security-key)
-- [パスワードレスの Windows 10](https://learn.microsoft.com/ja-jp/entra/identity/authentication/howto-authentication-passwordless-security-key-windows)
-- [パスワードレスのオンプレミス](https://learn.microsoft.com/ja-jp/entra/identity/authentication/howto-authentication-passwordless-security-key-on-premises)
-
-### 既知の問題
-
-- Windows Hello Face が高速すぎて、これが既定のサインイン メカニズムであるため、ユーザーが FIDO2 セキュリティ キーを使用してサインインできない
-- ユーザーが Microsoft Entra ハイブリッド参加済みマシンを作成した直後に、FIDO2 セキュリティ キーを使用できない
-- FIDO2 セキュリティ キーを使用してサインインし、資格情報のプロンプトを受け取った後、ユーザーが my NTLM ネットワーク リソースへの SSO を取得できない
-
-#### Windows Hello Face が高速すぎて、これが既定のサインイン メカニズムであるため、ユーザーが FIDO2 セキュリティ キーを使用してサインインできない
-
-Windows Hello Face は、ユーザーが登録されているデバイスに最適なエクスペリエンスです。 FIDO2 セキュリティ キーは、共有デバイスで使用するか、Windows Hello for Business への登録が障壁となる場合に使用することが想定されています。
-
-Windows Hello Face のせいでユーザーが FIDO2 セキュリティ キーによるサインイン シナリオを試すことができない場合、ユーザーは **[設定] &gt; [サインイン オプション]** で Face の登録を削除することで Hello Face サインインをオフにできます。
-
-#### ユーザーが Microsoft Entra ハイブリッド参加済みマシンを作成した直後に、FIDO2 セキュリティ キーを使用できない
-
-Microsoft Entra ハイブリッド参加済みマシンのクリーン インストールで、ドメイン参加と再起動プロセスの後、FIDO2 セキュリティ キーを使用してサインインする前に、パスワードを使用してサインインし、ポリシーが同期されるまで待つ必要があります。
-
-この動作はドメインに参加しているデバイスの既知の制限であり、FIDO2 セキュリティ キーに固有のものではありません。
-
-現在の状態を確認するには、`dsregcmd /status` コマンドを使用します。 *AzureAdJoined* と *DomainJoined* の両方が *YES* と表示されていることを確認します。
-
-#### FIDO2 セキュリティ キーを使用してサインインし、資格情報のプロンプトを受け取った後、ユーザーが my NTLM ネットワーク リソースへの SSO を取得できない
-
-時間内に応答してリソース要求を処理できるように、十分な数の DC に修正プログラムが適用されていることを確認してください。 機能を実行しているサーバーが表示できるかどうかを確認するには、`nltest /dsgetdc:<dc name> /keylist /kdc` の出力を確認します。
-
-この機能を使用して DC を表示できる場合は、ユーザーがサインインした後にユーザーのパスワードが変更されているか、別の問題が発生している可能性があります。 次のセクションで説明するように、Microsoft サポート チームがデバッグを行うためのログを収集してください。
-
-### トラブルシューティング
-
-トラブルシューティングには 2 つの領域があります。Windows クライアントの問題とデプロイの問題です。
-
-#### Windows クライアントの問題
-
-Windows へのサインインや、Windows 10 デバイスからのオンプレミス リソースへのアクセスに関する問題のトラブルシューティングに役立つデータを収集するには、次の手順を実行します。
-
-1. **フィードバック ハブ** アプリを開きます。 アプリの左下に自分の名前が表示されていることを確認してから、 **[新しいフィードバック項目の作成]** を選択します。
-
-    フィードバック項目の種類として、 *[問題]* を選択します。
-2. *[セキュリティとプライバシー]* カテゴリ、 *[FIDO]* サブカテゴリの順に選択します。
-3. *[フィードバックと共に添付ファイルと診断情報を Microsoft に送信する]* チェック ボックスを切り替えます。
-4. *[問題の再現]* を選択してから、 *[キャプチャの開始]* を選択します。
-5. FIDO2 セキュリティ キーを使用してコンピューターをロックし、ロックを解除します。 問題が発生した場合は、他の資格情報でロックを解除してみてください。
-6. **[フィードバック ハブ]** に戻り、 **[キャプチャの停止]** を選択して、フィードバックを送信します。
-7. *[フィードバック]* ページの *[マイ フィードバック]* タブにアクセスします。最近送信したフィードバックを選択します。
-8. 右上隅にある *[共有]* ボタンを選択して、フィードバックへのリンクを取得します。 サポート ケースを開くとき、または既存のサポート ケースに割り当てられたエンジニアに返信することは、このリンクを含めてください。
-
-次のイベント ログとレジストリ キー情報が収集されます。
-
-**レジストリ キー**
-
-- *HKEY\_LOCAL\_MACHINE\SOFTWARE\Policies\Microsoft\FIDO [\*]*
-- *HKEY\_LOCAL\_MACHINE\SOFTWARE\Policies\Microsoft\PassportForWork\* [\*]*
-- *HKEY\_LOCAL\_MACHINE\SOFTWARE\Microsoft\Policies\PassportForWork\* [\*]*
-
-**診断情報**
-
-- ライブ カーネル ダンプ
-- AppX パッケージ情報の収集
-- UIF コンテキスト ファイル
-
-**イベント ログ**
-
-- *%SystemRoot%\System32\winevt\Logs\Microsoft-Windows-AAD%40Operational.evtx*
-- *%SystemRoot%\System32\winevt\Logs\Microsoft-Windows-WebAuthN%40Operational.evtx*
-- *%SystemRoot%\System32\winevt\Logs\Microsoft-Windows-HelloForBusiness%40Operational.evtx*
-
-#### 展開に関する問題
-
-Microsoft Entra Kerberos サーバーのデプロイに関する問題をトラブルシューティングするには、新しい PowerShell モジュール [AzureADHybridAuthenticationManagement](https://www.powershellgallery.com/packages/AzureADHybridAuthenticationManagement) のログを使用します。
-
-##### ログの表示
-
-[AzureADHybridAuthenticationManagement](https://www.powershellgallery.com/packages/AzureADHybridAuthenticationManagement) モジュール内の Microsoft Entra Kerberos サーバー PowerShell コマンドレットでは、標準の Microsoft Entra Connect ウィザードと同じログ記録が使用されます。 コマンドレットから情報またはエラーの詳細を表示するには、次の手順を実行します。
-
-1. [AzureADHybridAuthenticationManagement](https://www.powershellgallery.com/packages/AzureADHybridAuthenticationManagement) モジュールが使用されたマシンで、`C:\ProgramData\AADConnect\` を参照します。 このフォルダーは既定では表示されません。
-2. このディレクトリにある最新の `trace-*.log` ファイルを開いて表示します。
-
-##### Microsoft Entra Kerberos サーバー オブジェクトの表示
-
-Microsoft Entra Kerberos サーバー オブジェクトを表示し、正常な状態であることを確認するには、次の手順を実行します。
-
-1. Microsoft Entra Connect Server または [AzureADHybridAuthenticationManagement](https://www.powershellgallery.com/packages/AzureADHybridAuthenticationManagement) モジュールがインストールされている他の任意のコンピューターで、PowerShell を開き、`C:\Program Files\Microsoft Azure Active Directory Connect\AzureADKerberos\` に移動します。
-2. 次の PowerShell コマンドを実行して、Microsoft Entra とオンプレミス AD DS の両方の Microsoft Entra Kerberos サーバーを表示します。
-
-    *corp.contoso.com* は、実際のオンプレミス AD DS ドメインの名前に置き換えます。
-
-    ```powershell
-    Import-Module ".\AzureAdKerberos.psd1"
-    
-    # Specify the on-premises AD DS domain.
-    $domain = "corp.contoso.com"
-    
-    # Enter an Azure Active Directory Global Administrator username and password.
-    $cloudCred = Get-Credential
-    
-    # Enter a Domain Admin username and password.
-    $domainCred = Get-Credential
-    
-    # Get the Azure AD Kerberos Server Object
-    Get-AzureADKerberosServer -Domain $domain -CloudCredential $cloudCred -DomainCredential
-    $domainCred
-    ```
-
-このコマンドは、Microsoft Entra ID とオンプレミス AD DS の両方の Microsoft Entra Kerberos サーバーのプロパティを出力します。 プロパティを確認して、すべてが正常な状態であることを確認します。 プロパティの確認には、次の表を使用してください。
-
-最初のプロパティ セットは、オンプレミス AD DS 環境のオブジェクトのものです。 後半 (*Cloud*\* で始まるプロパティ) は、Microsoft Entra ID の Kerberos サーバー オブジェクトのものです。
-
-| プロパティ | 説明 |
-| --- | --- |
-| ID (アイディー) | AD DS ドメイン コントローラー オブジェクトの一意の *ID*。 |
-| DomainDnsName | AD DS ドメインの DNS ドメイン名。 |
-| コンピューターアカウント | Microsoft Entra Kerberos サーバー オブジェクト (DC) のコンピューター アカウント オブジェクト。 |
-| ユーザーアカウント | Microsoft Entra Kerberos サーバーの TGT 暗号化キーを保持する、無効なユーザー アカウント オブジェクト。 このアカウントの DN は *CN=krbtgt\_AzureAD,CN=Users,&lt;Domain-DN&gt;* です |
-| KeyVersion | Microsoft Entra Kerberos サーバーの TGT 暗号化キーのキー バージョン。 バージョンは、キーの作成時に割り当てられます。 バージョンは、キーがローテーションされるたびに増やされます。 増分はレプリケーション メタデータに基づいており、多くの場合に 1 より大きい値になります。 たとえば、初期の *KeyVersion* が *192272* だったとします。 キーが最初にローテーションされると、バージョンは *212621* に進む可能性があります。 確認すべき重要な点は、オンプレミスのオブジェクトの *KeyVersion* とクラウド オブジェクトの *CloudKeyVersion* が同じであることです。 |
-| KeyUpdatedOn | Microsoft Entra Kerberos サーバーの TGT 暗号化キーが更新または作成された日時。 |
-| KeyUpdatedFrom | Microsoft Entra Kerberos サーバーの TGT 暗号化キーが最後に更新された DC。 |
-| CloudId | Microsoft Entra オブジェクトの *ID*。 上記の *Id* と一致している必要があります。 |
-| クラウドドメインDNS名 | Microsoft Entra オブジェクトの *DomainDnsName*。 上記の *DomainDnsName* と一致している必要があります。 |
-| クラウドキーのバージョン | Microsoft Entra オブジェクトの *KeyVersion*。 上記の *KeyVersion* と一致している必要があります。 |
-| CloudKeyUpdatedOn | Microsoft Entra オブジェクトの *KeyUpdatedOn*。 上記の *KeyUpdatedOn* と一致している必要があります。 |
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/authentication/howto-authentication-sms-signin"} -->
-## Microsoft Entra IDの SMS ベースのユーザー サインイン - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/howto-authentication-sms-signin
-- Service: entra-id / authentication
-- Article date: 2026-10-29
-- Summary: ユーザーが SMS を使用してMicrosoft Entra IDにサインインできるように構成し、有効にする方法について説明します
-
-Warning
-
-**Microsoft提供の SMS および音声認証は、2027 年 2 月 1 日に廃止されます。** この廃止には、SMS を第 1 要素とするサインインが含まれます。 サインインの中断を回避するために、ユーザーをパスキーに移行するか、顧客管理の通信プロバイダーを構成します。 詳細については、 [SMS と音声認証の廃止に](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-sms-voice-retirement)関するページを参照してください。
-
-アプリケーションとサービスへのサインインを簡素化し、セキュリティで保護するために、Microsoft Entra ID は SMS ベースの認証を提供します。 この方法を使用すると、現場担当者などのユーザーは、登録された電話番号と SMS 経由で送信されたワンタイム パスコード (OTP) のみを使用してサインインできます。ユーザー名やパスワードは必要ありません。
-
-### フィッシングに強い最新の認証に移行する
-
-Important
-
-Microsoft では、セキュリティを強化するために、フィッシングに強い認証方法を推奨しています。 ユーザーを次のいずれかの方法に移行することを検討してください。
-
-- [パスキー (FIDO2)](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-passkeys-fido2)
-- [Windows Hello for Business](https://learn.microsoft.com/ja-jp/windows/security/identity-protection/hello-for-business/hello-overview)
-- [証明書ベースの認証](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-certificate-based-authentication)
-
-SMS ベースの認証Microsoft Entra、ユーザーは登録された電話番号と SMS 経由で送信されたワンタイム パスコード (OTP) のみを使用してサインインできます。ユーザー名やパスワードは必要ありません。 これは、MICROSOFT ENTRA SMS 多要素認証とは異なります。通常、MFA メソッドとしてユーザー名、パスワード、SMS が必要です。 この認証方法は、主に現場担当者のサインイン エクスペリエンスを簡素化するように設計されており、インフォメーション ワーカー (IW) には推奨されません。
-
-Microsoft Entraには、[QR コード認証](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-qr-code)と呼ばれる現場担当者向けの代替アプローチもあります。これは、組織が現場共有デバイスのシナリオを検討する場合があります。
-
-この記事の残りの部分では、Microsoft Entra IDで選択したユーザーまたはグループの最初の要素として SMS ベースの認証を有効にする方法について説明します。 SMS ベースのサインインの使用をサポートするアプリの一覧については、「SMS ベースの [認証に対するアプリのサポート](https://learn.microsoft.com/ja-jp/entra/identity/authentication/how-to-authentication-sms-supported-apps)」を参照してください。
-
-### 開始する前に
-
-開始する前に、いくつかの重要なポイントを次に示します。
-
-- SMS 認証は、現場担当者 *に対してのみ* 有効にする必要があります。
-- SMS 認証を有効にする場合は、現場担当者の職場または自宅へのアクセスにセキュリティ制御を使用するためのベスト プラクティスに従ってください。 詳細については、「 [現場担当者を保護するためのベスト プラクティス](https://learn.microsoft.com/ja-jp/entra/identity-platform/security-best-practices-for-frontline-workers)」を参照してください。
-- 現場担当者に対して SMS 認証を有効にする場合は、QR コード認証の使用に移行することをお勧めします。 詳細については、「Microsoft Entra IDの認証方法 - QR コード認証方法の認証方法」を参照してください。
-
-アプリケーションとサービスへのサインインを簡略化してセキュリティで保護するために、Microsoft Entra IDには複数の認証オプションが用意されています。 SMS ベースの認証を使用すると、現場担当者などのユーザーは、サインインの最初の要素として SMS コードを入力できます。 ユーザーは、ユーザー名とパスワードを指定したり、知ったりする必要はありません。
-
-ユーザーは、ID 管理者によってアカウントが作成された後、サインイン プロンプトで電話番号を入力できます。 ユーザーは、サインインを完了するために指定できる SMS 認証コードを受け取ります。 この認証方法を使用すると、特に第一線で働くユーザーにとっては、アプリケーションやサービスへのアクセスが簡単になります。
-
-### [前提条件]
-
-この記事を完了するには、以下のリソースと特権が必要です。
-
-- アクティブなAzure サブスクリプション。
-    - Azure サブスクリプションをお持ちでない場合は、[アカウントを作成します](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)。
-- サブスクリプションに関連付けられているMicrosoft Entra テナント。
-    - 必要に応じて、[Microsoft Entra テナント](https://learn.microsoft.com/ja-jp/entra/fundamentals/sign-up-organization)または[アカウントにAzureサブスクリプションを関連付けます](https://learn.microsoft.com/ja-jp/entra/fundamentals/how-subscriptions-associated-directory)。
-- SMS ベースの認証を有効にするには、Microsoft Entra テナントに少なくとも [Authentication Policy Administrator](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#authentication-policy-administrator) ロールが必要です。
-- SMS 認証方法ポリシーで有効になっている各ユーザーは、その方法を使用しない場合でも、ライセンスを取得している必要があります。 有効になっている各ユーザーには、Microsoft Entra ID、EMS、またはMicrosoft 365の次のいずれかのライセンスが必要です。
-    - [Microsoft 365 F1 または F3](https://www.microsoft.com/licensing/news/m365-firstline-workers)
-    - [Microsoft Entra ID P1 または P2](https://www.microsoft.com/security/business/identity-access-management/azure-ad-pricing)
-    - [Enterprise Mobility + Security (EMS) E3 または E5](https://www.microsoft.com/microsoft-365/enterprise-mobility-security/compare-plans-and-pricing) または [Microsoft 365 E3 または E5](https://www.microsoft.com/microsoft-365/compare-microsoft-365-enterprise-plans)
-    - [Office 365 F3](https://www.microsoft.com/microsoft-365/business/office-365-f3?activetab=pivot%3aoverviewtab)
-
-### 既知の問題
-
-既知の問題の一部をここに挙げます。
-
-- SMS ベースの認証は現在、Microsoft Entra多要素認証と互換性がありません。
-- Teams を除き、SMS ベース認証には、ネイティブな Office アプリケーションとの互換性はありません。
-- B2B アカウントの場合、SMS ベース認証はサポートされていません。
-- フェデレーション ユーザーは、ホーム テナントでは認証されません。 クラウドでのみ認証されます。
-- 既定のサインイン方法を電話番号に対するテキスト メッセージまたは音声通話にしている場合は、多要素認証時に、SMS コードか音声呼び出しを自動的に発信します。 2021 年 6 月の時点で、一部のアプリではユーザーに **テキスト** または **通話** を最初に選択するよう求められます。 このオプションにより、さまざまなアプリに対して必要以上に多くのセキュリティ コードを送信しなくて済みます。 既定のサインイン方法がMicrosoft Authenticator アプリ () の場合、アプリ通知は自動的に送信されます。
-- [テナント間同期](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/known-issues?pivots=cross-tenant-synchronization) では、SMS サインインが有効になっているユーザーはサポートされません。
-
-### SMS ベースの認証方法を有効にする
-
-組織で SMS ベース認証を有効にして使用するには、次の 3 つの主要な手順があります。
-
-- 認証方法ポリシーを有効にする。
-- SMS ベースの認証方法を使用できるユーザーまたはグループを選択する。
-- 各ユーザー アカウントに電話番号を割り当てる。
-    - この電話番号は、Microsoft Entra管理センター (この記事で示します) と、*My Staff* または *My Account* で割り当てることができます。
-
-注
-
-フィッシング詐欺や不正行為のリスクを軽減するために、Microsoftでは、過去 30 日間に SMS 第一要素サインイン トラフィックがないテナントの SMS 第一要素サインインが無効になります。 テナント管理者は、**[第 1 要素サインインを有効にする]** チェック ボックスをオンにすることで、いつでも SMS の第 1 要素サインインを再度有効にすることができます。
-
-まず、Microsoft Entra テナントに対して SMS ベースの認証を有効にしましょう。
-
-1. [Microsoft Entra管理センター](https://entra.microsoft.com)に少なくとも[認証ポリシー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#authentication-policy-administrator)としてサインインします。
-2. **Entra ID**&gt;**認証メソッド**&gt;**ポリシー** に移動します。
-3. 使用可能な認証方法の一覧から、[ **SMS**] を選択します。
-
-    [Image: SMS 認証方法を選択する方法を示すスクリーンショット。]
-4. **[有効にする]** を選択し、[**ターゲット ユーザー]** を選択します。 *すべてのユーザー*またはグループに対して SMS ベースの認証を有効にすることを選択できます。
-
-    注
-
-    第 1 要素用に SMS ベースの認証を構成するには (つまり、ユーザーがこの方法でサインインできるようにするには)、**[最初の要素のサインインを有効にする]** チェック ボックスをオンにします。 これをオフのままにすると、SMS ベースの認証は多要素認証とセルフサービス パスワード リセットのみに使用できるようになります。
-
-    [Image: [第1要素のサインインを有効にする] チェック ボックスがオンの SMS 設定のスクリーンショット。]
-
-### 認証方法をユーザーとグループに割り当てる
-
-Microsoft Entra テナントで SMS ベースの認証が有効になっているので、この認証方法の使用を許可する一部のユーザーまたはグループを選択します。
-
-1. [SMS 認証ポリシー] ウィンドウで、[ **ターゲット]** を *[ユーザーの選択*] に設定します。
-2. [ **すべてのユーザーまたはグループの追加]** を選択し、 *Contoso ユーザー* や *Contoso SMS ユーザー*などのテスト ユーザーまたはグループを選択します。
-3. ユーザーまたはグループを選択したら、[ **選択**] を選択し、更新された認証方法ポリシーを **保存します** 。
-
-SMS 認証方法ポリシーで有効になっている各ユーザーは、その方法を使用しない場合でも、ライセンスを取得している必要があります。 特に、大規模なユーザー グループに対して機能を有効にする場合は、認証方法ポリシーで有効にするユーザーに適切なライセンスがあることを確認してください。
-
-### ユーザー アカウントに電話番号を設定する
-
-ユーザーは SMS ベースの認証が有効になりましたが、サインインする前に、Microsoft Entra IDのユーザー プロファイルに電話番号を関連付ける必要があります。 ユーザーは [My Account](https://support.microsoft.com/account-billing/set-up-sms-sign-in-as-a-phone-verification-method-0aa5b3b3-a716-4ff2-b0d6-31d2bcfbac42) でこの電話番号を自分で設定することができるほか、*Microsoft Entra 管理センター* を使用して電話番号を割り当てることもできます。 電話番号は、少なくとも [認証管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#authentication-administrator) ロールを持つユーザーが設定できます。
-
-SMS ベースのサインインに電話番号が設定されている場合は、[Microsoft Entra多要素認証](https://learn.microsoft.com/ja-jp/entra/identity/authentication/tutorial-enable-azure-mfa)および[サービスパスワードリセット](https://learn.microsoft.com/ja-jp/entra/identity/authentication/tutorial-enable-sspr)で使用することもできます。
-
-1. **Microsoft Entra ID** を検索して選択します。
-2. Microsoft Entra ウィンドウの左側にあるナビゲーション メニューから、**Users** を選択します。
-3. 前のセクションで SMS ベースの認証を有効にしたユーザー ( *Contoso ユーザー*など) を選択し、[ **認証方法**] を選択します。
-4. [ **+ 認証方法の追加]** を選択し、[ *方法の選択* ] ドロップダウン メニューで [ **電話番号**] を選択します。
-
-    *+1 xxxxxxxxx* など、国コードを含むユーザーの電話番号を入力します。 Microsoft Entra管理センターは、電話番号が正しい形式であることを検証します。
-
-    次に、[ *電話の種類* ] ドロップダウン メニューから、必要に応じて [ *モバイル*]、[ *代替モバイル*]、または *[その他* ] を選択します。
-
-    [Image: SMS ベースの認証で使用するMicrosoft Entra管理センターのユーザーの電話番号を設定します]
-
-    電話番号はテナント内で一意にする必要があります。 複数のユーザーに同じ電話番号を使用しようとすると、エラー メッセージが表示されます。
-5. ユーザーのアカウントに電話番号を適用するには、[追加] を選択 **します**。
-
-正常にプロビジョニングされると、 *SMS サインインが有効*になっているかどうかのチェック マークが表示されます。
-
-### SMS ベースのサインインをテストする
-
-SMS ベースのサインインが有効になったユーザー アカウントをテストするには、次の手順を実行します。
-
-1. https://www.office.com に新しい InPrivate または Incognito Web ブラウザー ウィンドウを開きます
-2. 右上隅にある [ **サインイン**] を選択します。
-3. サインイン プロンプトで、前のセクションでユーザーに関連付けられている電話番号を入力し、[ **次へ**] を選択します。
-
-    [Image: テスト ユーザーのサインイン プロンプトで電話番号を入力する]
-4. 指定された電話番号に、SMS メッセージが送信されます。 サインイン プロセスを完了するには、SMS メッセージに記載されている 6 桁のコードをサインイン プロンプトに入力します。
-
-    [Image: ユーザーの電話番号に送信された SMS 確認コードを入力します]
-5. これでユーザーは、ユーザー名やパスワードを入力しなくてもサインインできるようになりました。
-
-### SMS ベースのサインインをトラブルシューティングする
-
-SMS ベースのサインインの有効化と使用に問題がある場合は、次のシナリオとトラブルシューティング手順を使用できます。 SMS ベースのサインインの使用をサポートするアプリの一覧については、「SMS ベースの [認証に対するアプリのサポート](https://learn.microsoft.com/ja-jp/entra/identity/authentication/how-to-authentication-sms-supported-apps)」を参照してください。
-
-#### ユーザー アカウントに既に電話番号が設定されている
-
-ユーザーが既に多要素認証またはセルフサービス パスワード リセット (SSPR) Microsoft Entra登録している場合は、アカウントに既に電話番号が関連付けられています。 SMS ベースのサインインに使用できるように、この電話番号が自動的に利用可能になるわけではありません。
-
-エンド ユーザー エクスペリエンスの詳細については、 [電話番号の SMS サインイン ユーザー エクスペリエンスに関する説明を](https://support.microsoft.com/account-billing/set-up-sms-sign-in-as-a-phone-verification-method-0aa5b3b3-a716-4ff2-b0d6-31d2bcfbac42)参照してください。
-
-#### ユーザーのアカウントに電話番号を設定しようとするとエラーが発生する
-
-Microsoft Entra管理センターでユーザー アカウントの電話番号を設定しようとしたときにエラーが発生した場合は、次のトラブルシューティング手順を確認してください。
-
-1. SMS ベースのサインインに対してご自身が有効になっていることを確認します。
-2. **SMS** 認証方法ポリシーでユーザー アカウントが有効になっていることを確認します。
-3. Microsoft Entra管理センター (+1 4251234567) で検証されているように、適切な書式で電話番号を設定してください。
-4. 電話番号がテナント内の他の場所に使用されていないことを確認します。
-5. アカウントに音声番号が設定されていないことを確認します。 音声番号が設定されている場合は、削除してからもう一度電話番号の設定を試してください。
 <!-- /MSL-PAGE -->

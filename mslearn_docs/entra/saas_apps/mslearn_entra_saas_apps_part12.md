@@ -5,6 +5,127 @@ Pages in this file: 77
 
 ---
 
+<!-- MSL-PAGE {"url":"entra/identity/saas-apps/idc-tutorial"} -->
+## Microsoft Entra ID でシングル サインオン用に IDC を構成する - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/idc-tutorial
+- Service: entra-id / saas-apps
+- Article date: 2025-03-25
+- Summary: Microsoft Entra ID と IDC の間でシングル サインオンを構成する方法について説明します。
+
+この記事では、IDC と Microsoft Entra ID を統合する方法について説明します。 IDC と Microsoft Entra ID を統合すると、次のことができます。
+
+- Microsoft Entra ID で IDC へのアクセス権を制御します。
+- ユーザーが自分の Microsoft Entra アカウントを使用して IDC に自動的にサインインできるように設定できます。
+- 1 つの中央の場所でアカウントを管理します。
+
+### 前提 条件
+
+この記事で説明するシナリオでは、次の前提条件が既にあることを前提としています。
+
+- アクティブなサブスクリプションを持つ Microsoft Entra ユーザー アカウント。 アカウントをまだお持ちでない場合は、 [無料でアカウントを作成](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)できます。
+- 次のいずれかのロール:
+    - [アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)
+    - [クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
+    - [アプリケーション所有者](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions#owned-enterprise-applications)。
+
+- IDC でのシングル サインオン (SSO) が有効なサブスクリプション。
+
+### シナリオの説明
+
+この記事では、テスト環境で Microsoft Entra SSO を構成してテストします。
+
+- IDCでは、**SP開始SSO**と**IDP開始SSO**がサポートされます。
+
+手記
+
+このアプリケーションの識別子は固定文字列値であるため、1 つのテナントで構成できるインスタンスは 1 つだけです。
+
+### ギャラリーからの IDC の追加
+
+Microsoft Entra ID への IDC の統合を構成するには、ギャラリーからマネージド SaaS アプリの一覧に IDC を追加する必要があります。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
+2. **Entra ID**&gt;の**エンタープライズ アプリ**&gt;と**新規アプリケーション**に移動します。
+3. **[ギャラリーからの追加**] セクションで、検索ボックスに**「IDC**」と入力します。
+4. 結果パネルから **IDC** を選択し、アプリを追加します。 アプリがテナントに追加されるまで数秒待ちます。
+
+または、 [エンタープライズ アプリ構成ウィザード](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration)を使用することもできます。 このウィザードでは、テナントにアプリケーションを追加したり、ユーザー/グループをアプリに追加したり、ロールを割り当てたり、SSO 構成を確認したりできます。 [Microsoft 365 ウィザードの詳細を確認します](https://learn.microsoft.com/ja-jp/microsoft-365/admin/misc/azure-ad-setup-guides)。
+
+### IDC の Microsoft Entra SSO の構成とテスト
+
+**B.Simon** というテスト ユーザーを使用して、IDC に対する Microsoft Entra SSO を構成してテストします。 SSO を機能させるには、Microsoft Entra ユーザーと IDC の関連ユーザーとの間にリンク関係を確立する必要があります。
+
+IDC に対する Microsoft Entra SSO を構成してテストするには、次の手順に従います。
+
+1. **Microsoft Entra SSO を構成**する - ユーザーがこの機能を使用できるようにします。
+    1. **Microsoft Entra テスト ユーザーの作成** - B.Simon で Microsoft Entra のシングル サインオンをテストします。
+    2. **Microsoft Entra テスト ユーザーを割り当てる** - B.Simon が Microsoft Entra シングル サインオンを使用できるようにします。
+2. **IDC SSO の構成**- アプリケーション側でシングル サインオン設定を構成します。
+    1. **IDCテストユーザーの作成** - B.Simonに対応するユーザーをIDC内で作成し、そのユーザーをMicrosoft Entraの表現にリンクさせます。
+3. **SSO のテスト** - 構成が機能するかどうかを確認します。
+
+### Microsoft Entra SSO の構成
+
+Microsoft Entra SSO を有効にするには、次の手順に従います。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
+2. **Entra ID**&gt;**Enterprise apps**&gt;**IDC**&gt;**シングルサインオン**を参照してください。
+3. [ **シングル サインオン方法の選択** ] ページで、[SAML] を選択 **します**。
+4. [ **SAML でのシングル サインオンの設定** ] ページで、[ **基本的な SAML 構成** ] の鉛筆アイコンを選択して設定を編集します。
+
+    [Image: 基本的な SAML 構成の編集]
+5. [ **基本的な SAML 構成]** セクションで、 **IDP** 開始モードでアプリケーションを構成する場合は、次のフィールドの値を入力します。
+
+    a。 [ **識別子** ] テキスト ボックスに、URL を入力します。 `https://www.idc.com/sp`
+
+    b。 [ **応答 URL** ] テキスト ボックスに、次のパターンを使用して URL を入力します。 `https://cas.idc.com:443/login?client_name=<ClientName>`
+
+    c. [ **リレー状態** ] テキスト ボックスに、URL を入力します。 `https://www.idc.com/j_spring_cas_security_check`
+6. **SP** 開始モードでアプリケーションを構成する場合は、[**追加の URL の設定] を**選択し、次の手順を実行します。
+
+    [ **サインオン URL** ] テキスト ボックスに、URL を入力します。 `https://www.idc.com/saml-welcome/<SamlWelcomeCode>`
+
+    手記
+
+    応答 URL は、実際の値ではありません。 実際の応答 URL で値を更新します。 この値を取得するには、 [IDC クライアント サポート チーム](mailto:idc_support@idc.com) に問い合わせてください。 「 **基本的な SAML 構成** 」セクションに示されているパターンを参照することもできます。
+7. [ **SAML でのシングル サインオンの設定** ] ページの [ **SAML 署名証明書** ] セクションで、 **フェデレーション メタデータ XML** を探し、[ **ダウンロード** ] を選択して証明書をダウンロードし、コンピューターに保存します。
+
+    [Image: 証明書のダウンロード リンク]
+8. [ **IDC のセットアップ** ] セクションで、要件に基づいて適切な URL をコピーします。
+
+    [Image: 構成 URL のコピー]
+
+#### Microsoft Entra テスト ユーザーの作成と割り当て
+
+ユーザー [アカウントの作成と割り当ての](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal-assign-users) クイックスタートのガイドラインに従って、B.Simon というテスト ユーザー アカウントを作成します。
+
+### IDC SSO の構成
+
+**IDC** 側でシングル サインオンを構成するには、ダウンロードした**フェデレーション メタデータ XML** とコピーした適切な URL を [IDC サポート チーム](mailto:idc_support@idc.com)に送信します。 IDC は、SAML SSO 接続が両方の側で正しく設定されるように、この設定を構成します。
+
+#### IDC テスト ユーザーの作成
+
+ユーザーを IDC で事前に作成する必要はありません。 ユーザーが初めてシングル サインオンを使用すると、自動的に作成されます。
+
+### SSO のテスト
+
+このセクションでは、次のオプションを使用して、Microsoft Entra のシングル サインオン構成をテストします。
+
+##### SP 開始:
+
+- [ **このアプリケーションをテスト**する] を選択すると、このオプションはログイン フローを開始できる IDC サインオン URL にリダイレクトされます。
+- IDC サインオン URL に直接移動し、そこからログイン フローを開始します。
+
+##### IDP Initiated:
+
+- [ **このアプリケーションをテスト**する] を選択すると、SSO を設定した IDC に自動的にサインインします
+
+Microsoft マイ アプリを使用して、任意のモードでアプリケーションをテストすることもできます。 マイ アプリで [IDC] タイルを選択すると、SP モードで構成されている場合は、ログイン フローを開始するためのアプリケーション サインオン ページにリダイレクトされます。IDP モードで構成されている場合は、SSO を設定した IDC に自動的にサインインされます。 マイ アプリの詳細については、「マイ アプリ 概要」を参照してください。
+<!-- /MSL-PAGE -->
+
+---
+
 <!-- MSL-PAGE {"url":"entra/identity/saas-apps/ideagen-cloud-provisioning-tutorial"} -->
 ## Microsoft Entra ID を使用した自動ユーザー プロビジョニング用に Ideagen Cloud を構成する - Microsoft Entra ID
 
@@ -9313,130 +9434,4 @@ B.Simon というテスト ユーザー アカウントを作成するには、[
 - [ **このアプリケーションをテスト**する] を選択すると、このオプションはログイン フローを開始できる itslearning のサインオン URL にリダイレクトされます。
 - itslearning のサインオン URL に直接移動し、そこからログイン フローを開始します。
 - Microsoft マイ アプリを使用できます。 マイ アプリで itslearning タイルを選択すると、このオプションは itslearning のサインオン URL にリダイレクトされます。 マイ アプリの詳細については、[マイ アプリの概要](https://support.microsoft.com/account-billing/sign-in-and-start-apps-from-the-my-apps-portal-2f3b1bae-0e5a-4a86-a33e-876fbd2a4510)に関するページを参照してください。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/saas-apps/ivanti-service-manager-tutorial"} -->
-## Microsoft Entra ID でシングル サインオン用に Ivanti Service Manager (ISM) を構成する - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/ivanti-service-manager-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
-- Summary: Microsoft Entra ID と Ivanti Service Manager (ISM) の間でシングル サインオンを構成する方法について説明します。
-
-この記事では、Ivanti Service Manager (ISM) と Microsoft Entra ID を統合する方法について説明します。 Microsoft Entra ID と Ivanti Service Manager (ISM) を統合すると、次のことができます。
-
-- Ivanti Service Manager (ISM) にアクセスできるユーザーを Microsoft Entra ID でコントロールできます。
-- ユーザーが自分の Microsoft Entra アカウントを使用して Ivanti Service Manager (ISM) に自動的にサインインできるように設定できます。
-- 1 つの中央の場所でアカウントを管理します。
-
-### [前提条件]
-
-この記事で説明するシナリオでは、次の前提条件が既にあることを前提としています。
-
-- アクティブなサブスクリプションを持つ Microsoft Entra ユーザー アカウント。 アカウントをまだお持ちでない場合は、 [無料でアカウントを作成](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)できます。
-- 次のいずれかのロール:
-    - [アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [アプリケーション所有者](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions#owned-enterprise-applications)。
-
-- Ivanti Service Manager (ISM) でのシングル サインオン (SSO) が有効なサブスクリプション。
-
-### シナリオの説明
-
-この記事では、テスト環境で Microsoft Entra のシングル サインオンを構成し、テストします。
-
-- Ivanti Service Manager (ISM) では、**SP と IDP** によって開始される SSO がサポートされます
-- Ivanti Service Manager (ISM) では、 **Just In Time** ユーザー プロビジョニングがサポートされます
-
-### ギャラリーから Ivanti Service Manager (ISM) を追加する
-
-Microsoft Entra ID と Ivanti Service Manager (ISM) の統合を構成するには、ギャラリーから管理対象 SaaS アプリの一覧に Ivanti Service Manager (ISM) を追加する必要があります。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
-2. **Entra ID**&gt;**エンタープライズ アプリ**&gt;**新しいアプリケーション**に移動します。
-3. **[ギャラリーからの追加**] セクションで、検索ボックスに**「Ivanti Service Manager (ISM)」**と入力します。
-4. 結果パネルから **Ivanti Service Manager (ISM)** を選択し、アプリを追加します。 お使いのテナントにアプリが追加されるのを数秒待機します。
-
-または、 [エンタープライズ アプリ構成ウィザード](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration)を使用することもできます。 このウィザードでは、テナントにアプリケーションを追加したり、ユーザー/グループをアプリに追加したり、ロールを割り当てたり、SSO 構成を確認したりできます。 [Microsoft 365 ウィザードの詳細を確認します。](https://learn.microsoft.com/ja-jp/microsoft-365/admin/misc/azure-ad-setup-guides)
-
-### Ivanti Service Manager (ISM) 用に Microsoft Entra SSO を構成してテストする
-
-**B.Simon** というテスト ユーザーを使用して、Ivanti Service Manager (ISM) に対する Microsoft Entra SSO を構成してテストします。 SSO を機能させるには、Microsoft Entra ユーザーと Ivanti Service Manager (ISM) の関連ユーザーとの間にリンク関係を確立する必要があります。
-
-Ivanti Service Manager (ISM) に対する Microsoft Entra SSO を構成してテストするには、次の手順を実行します。
-
-1. **Microsoft Entra SSO を構成**する - ユーザーがこの機能を使用できるようにします。
-    1. **Microsoft Entra テスト ユーザーの作成** - B.Simon で Microsoft Entra のシングル サインオンをテストします。
-    2. **Microsoft Entra テスト ユーザーを割り当てる** - B.Simon が Microsoft Entra シングル サインオンを使用できるようにします。
-2. **Ivanti Service Manager (ISM) SSO**の構成 - アプリケーション側でシングル サインオン設定を構成します。
-    1. **Ivanti Service Manager (ISM) テストユーザーの作成** - Ivanti Service Manager (ISM) で B.Simon に対応するユーザーを作成し、Microsoft Entra 上のユーザー表現にリンクさせます。
-3. **SSO のテスト** - 構成が機能するかどうかを確認します。
-
-### Microsoft Entra SSO の構成
-
-Microsoft Entra SSO を有効にするには、次の手順に従います。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
-2. **Entra ID**&gt;**エンタープライズアプリ**&gt;**Ivanti Service Manager (ISM)**&gt;**シングルサインオン**にアクセスします。
-3. [ **シングル サインオン方法の選択** ] ページで、[SAML] を選択 **します**。
-4. [ **SAML でのシングル サインオンの設定** ] ページで、[ **基本的な SAML 構成** ] の鉛筆アイコンを選択して設定を編集します。
-
-    [Image: 基本的な SAML 構成の編集]
-5. [ **基本的な SAML 構成]** セクションで、 **IDP** 開始モードでアプリケーションを構成する場合は、次の手順を実行します。
-
-    a. [ **識別子** ] テキスト ボックスに、次のいずれかのパターンを使用して URL を入力します。
-
-    ```http
-    https://<customer>.saasit.com/
-    https://<customer>.saasiteu.com/
-    https://<customer>.saasitau.com/
-    ```
-
-    b。 [ **応答 URL** ] テキスト ボックスに、次のパターンを使用して URL を入力します。 `https://<customer>/handlers/sso/SamlAssertionConsumerHandler.ashx`
-6. **SP** 開始モードでアプリケーションを構成する場合**は、[追加の URL の設定] を**選択し、次の手順を実行します。
-
-    [ **サインオン URL** ] テキスト ボックスに、次のパターンを使用して URL を入力します。 `https://<customer>.saasit.com/`
-
-    注
-
-    これらの値は実際の値ではありません。 実際の識別子、応答 URL、サインオン URL でこれらの値を更新します。 これらの値を取得するには [、Ivanti Service Manager (ISM) クライアント サポート チーム](https://www.ivanti.com/support/contact) に問い合わせてください。 「 **基本的な SAML 構成** 」セクションに示されているパターンを参照することもできます。
-7. [ **SAML を使用した単一 Sign-On の設定** ] ページの [ **SAML 署名証明書** ] セクションで、[ **ダウンロード** ] を選択し、要件に従って指定されたオプションから **証明書 (未加工)** をダウンロードし、コンピューターに保存します。
-
-    [Image: 証明書のダウンロード リンク]
-8. [ **Ivanti Service Manager (ISM) のセットアップ** ] セクションで、要件に従って適切な URL をコピーします。
-
-    [Image: 構成 URL のコピー]
-
-#### Microsoft Entra テスト ユーザーの作成と割り当て
-
-ユーザー [アカウントの作成と割り当ての](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal-assign-users) クイックスタートのガイドラインに従って、B.Simon というテスト ユーザー アカウントを作成します。
-
-### Ivanti Service Manager (ISM) の SSO の構成
-
-**Ivanti Service Manager (ISM)** 側でシングル サインオンを構成するには、ダウンロードした**証明書 (Raw)** と、アプリケーション構成からコピーした適切な URL を [Ivanti Service Manager (ISM) サポート チーム](https://www.ivanti.com/support/contact)に送信する必要があります。 この設定は、SAML SSO 接続が両方の側で正しく設定されるように設定します。
-
-#### Ivanti Service Manager (ISM) のテスト ユーザーの作成
-
-このセクションでは、Britta Simon というユーザーを Ivanti Service Manager (ISM) に作成します。 Ivanti Service Manager (ISM) では、Just-In-Time ユーザー プロビジョニングがサポートされています。この設定は既定で有効になっています。 このセクションにはアクション項目はありません。 Ivanti Service Manager (ISM) にユーザーがまだ存在していない場合は、認証後に新規に作成されます。
-
-注
-
-ユーザーを手動で作成する必要がある場合は、 [Ivanti Service Manager (ISM) サポート チーム](https://www.ivanti.com/support/contact)にお問い合わせください。
-
-### SSO のテスト
-
-このセクションでは、次のオプションを使用して Microsoft Entra のシングル サインオン構成をテストします。
-
-##### SP 開始:
-
-- [ **このアプリケーションをテスト**する] を選択すると、このオプションは、ログイン フローを開始できる Ivanti Service Manager (ISM) のサインオン URL にリダイレクトされます。
-- Ivanti Service Manager (ISM) のサインオン URL に直接移動し、そこからログイン フローを開始します。
-
-##### IDP 起動しました。
-
-- [ **このアプリケーションをテスト**する] を選択すると、SSO を設定した Ivanti Service Manager (ISM) に自動的にサインインします。
-
-Microsoft マイ アプリを使用して、任意のモードでアプリケーションをテストすることもできます。 マイ アプリで [Ivanti Service Manager (ISM)] タイルを選択すると、SP モードで構成されている場合は、ログイン フローを開始するためのアプリケーション サインオン ページにリダイレクトされます。IDP モードで構成されている場合は、SSO を設定した Ivanti Service Manager (ISM) に自動的にサインインされます。 マイ アプリの詳細については、「マイ アプリの [概要」を](https://support.microsoft.com/account-billing/sign-in-and-start-apps-from-the-my-apps-portal-2f3b1bae-0e5a-4a86-a33e-876fbd2a4510)参照してください。
 <!-- /MSL-PAGE -->

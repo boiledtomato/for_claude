@@ -1,7 +1,7 @@
 # Microsoft Learn — Microsoft Entra / 監視・正常性 (ログ / レポート) (part 1)
 
 Source: https://learn.microsoft.com/ja-jp/entra/
-Pages in this file: 80
+Pages in this file: 79
 
 ---
 
@@ -6234,7 +6234,7 @@ https://graph.microsoft.com/beta/directory/recommendations/{tenantId}_ servicePr
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/reference-audit-activities
 - Service: entra-id / monitoring-health
-- Article date: 2025-03-25
+- Article date: 2026-11-16
 - Summary: Microsoft Entra ID で監査ログに記録できる監査アクティビティの概要を示します。
 
 Microsoft Entra の監査ログでは、Microsoft Entra テナント内の追跡可能なすべてのアクティビティが収集されます。 監査ログを使うと、サービス、ユーザー、グループ、またはその他の項目に変更を加えたユーザーを判断できます。
@@ -6446,7 +6446,7 @@ Microsoft Entra の監査ログでは、Microsoft Entra テナント内の追跡
 
 ### Microsoft Entra (Azure AD) の推奨事項
 
-[Microsoft Entra Recommendations](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/overview-recommendations) は、Microsoft Entra テナントを監視し、Microsoft Entra 機能のベスト プラクティスを実装し、テナント構成を最適化するためのパーソナライズされた分析情報と実用的なガイダンスを提供します。 これらのログには、レコメンデーションの状態に加えられた変更の履歴が記録されます。
+[Microsoft Entra推奨事項](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/overview-recommendations)は、Microsoft Entra テナントを監視し、パーソナライズされた分析情報と実用的なガイダンスを提供して、Microsoft Entra機能のベスト プラクティスを実装し、テナント構成を最適化します。 これらのログには、レコメンデーションの状態に加えられた変更の履歴が記録されます。
 
 | 監査のカテゴリ | アクティビティ |
 | --- | --- |
@@ -7503,6 +7503,25 @@ PIM 監査ログにキャプチャされるアクティビティの多くは似�
 | 役割管理 | PIM でのメンバーの更新が要求されました (延長) |
 | 役割管理 | PIM でロールの設定を更新する |
 
+### リソース ポリシー
+
+[Microsoft Entraリソース ポリシー](https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/resource-policy-overview)を使用すると、組織の要件を満たしていないリソース構成の変更を防ぐことができます。 リソース ポリシー監査ログには、ポリシー定義、割り当て、および構成に対する変更が記録されます。
+
+| 監査のカテゴリ | アクティビティ |
+| --- | --- |
+| ResourcePolicy | リソース ポリシーの割り当てを作成する |
+| ResourcePolicy | リソース ポリシー定義を作成する |
+| ResourcePolicy | リソース ポリシーの割り当てを削除する |
+| ResourcePolicy | リソース ポリシー定義を削除する |
+| ResourcePolicy | リソース ポリシー定義のバージョンを削除する |
+| ResourcePolicy | リソース ポリシーの割り当てを完全に削除する |
+| ResourcePolicy | リソース ポリシー定義を完全に削除する |
+| ResourcePolicy | リソース ポリシーの割り当てを復元する |
+| ResourcePolicy | リソース ポリシー定義を復元する |
+| ResourcePolicy | リソース ポリシーの割り当てを更新する |
+| ResourcePolicy | リソース ポリシーの構成を更新する |
+| ResourcePolicy | リソース ポリシー定義を更新する |
+
 ### セルフサービスのグループ管理
 
 テナント内のユーザーは、自分のグループ メンバーシップの多くの側面を自分で管理できます。 セルフサービス グループ管理ログを使って、これらのシナリオに関する問題をトラブルシューティングできます。
@@ -7606,8 +7625,20 @@ PIM 監査ログにキャプチャされるアクティビティの多くは似�
 
 ### 検証済み ID
 
+監査イベントMicrosoft Entra Verified ID`loggedByService`値は `Verified ID` です。 考えられる ID 検証体験イベントでは、 `RequestManagement`が使用されます。 発行、プレゼンテーション、パートナーの検証と課金、および管理イベントでは、 `ResourceManagement`が使用されます。 テーブルは必須のイベント シーケンスではありません。
+
 | 監査のカテゴリ | アクティビティ |
 | --- | --- |
+| RequestManagement | アカウントの回復が完了しました |
+| RequestManagement | アカウントの回復に失敗しました |
+| RequestManagement | アカウントの回復が開始されました |
+| RequestManagement | 要求された検証済み ID の発行 |
+| RequestManagement | 検証済み ID のオンボードが完了しました |
+| RequestManagement | 検証済み ID のオンボードに失敗しました |
+| RequestManagement | 検証済み ID のオンボードが開始されました |
+| RequestManagement | 検証済みの ID 検証が完了しました |
+| RequestManagement | 検証済み ID 検証が開始されました |
+| リソース管理 | 認定パートナーの検証と課金が正常に完了しました |
 | リソース管理 | 権限の作成 |
 | リソース管理 | 承認ポリシーの作成 |
 | リソース管理 | 契約の作成 |
@@ -7624,6 +7655,21 @@ PIM 監査ログにキャプチャされるアクティビティの多くは似�
 | リソース管理 | コントラクトを更新します |
 | リソース管理 | 発行ポリシーの更新 |
 | リソース管理 | リンクされたドメインの更新 |
+| リソース管理 | 発行された検証可能な資格情報 |
+| リソース管理 | 検証可能な資格情報の表示に失敗しました |
+| リソース管理 | 提示された検証可能な資格情報 |
+
+ライフサイクル イベントについては、 `additionalDetails` を確認してシナリオを区別します。
+
+- オンボード イベントでは、 `scenario=OnboardingScenario` と `purpose=Onboarding`が使用されます。
+- 認証検証イベントでは、 `scenario=AuthenticationScenario` と `purpose=Verification`が使用されます。
+- 含まれている場合、 `onboardingDayType` は `DayZero` または `DayOne`を識別します。 フィールドが存在しない場合は、日付の種類を推測しないでください。
+
+`Verified ID issuance requested` は、発行の確認ではなく、要求を記録します。 資格情報の発行と表示は、検証の完了とは別です。 `Verified ID verification completed` 異なる結果を記録 `Verified ID onboarding completed` 。 機関とコントラクトの更新は、ID 検証プロファイルの更新ではありません。
+
+発行、プレゼンテーション、およびパートナー イベントは、自分のアカウント、回復、またはオンボードの体験を単独で識別することはありません。 使用可能な関連付けフィールドを使用して、関連レコードを調査します。 パートナーの検証と課金の完了では、ユーザーの体験全体の完了は確立されません。
+
+開始イベントが成功しても、体験が完了したことが確認されません。 検証またはオンボードの完了では、パスキーの保証レベル、条件付きアクセス許可、またはリスク修復は個別に確立されません。 アカウント検証履歴、個々のパスキーの資格情報保証、サインイン結果、リスク レコードを個別に確認します。
 <!-- /MSL-PAGE -->
 
 ---
@@ -9933,116 +9979,4 @@ Log Analytics RBAC ロールの詳細については、 [Azure の組み込み�
 #### 場所別の MFA 要件によって保護されていないサインイン
 
 - **場所別の多要素認証要件によって保護されていないサインインの数:** このウィジェットでは、世界地図のマップ バブル チャートに、MFA 要件によって保護されていないサインイン数が表示されます。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/monitoring-health/workbook-risk-analysis"} -->
-## ID* 保護*のリスク分析*ブック* - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/workbook-risk-analysis
-- Service: entra-id / monitoring-health
-- Article date: 2024-11-04
-- Summary: Microsoft Entra ID の ID 保護のリスク分析ブックを使用してリスク ポリシーの傾向とギャップを調べる方法について説明します。
-
-Microsoft Entra ID 保護では、侵害された ID を検出する、修復する、回避することができます。 IT 管理者\*は、ポリシー\*の構成\*を改善するために、組織\*と営業案件のリスク\*傾向を理解する必要があります。 ID\* 保護\* のリスク分析\*ブック\*を使用すると、ID\* 保護\* の実装に関してよく寄せられる質問に答えることができます。
-
-この記事では、**Identity Protection リスク分析** ワークブックの概要を提供します。
-
-### 前提条件
-
-Microsoft Entra ID 用の Azure Workbooks を使用するには、次のものが必要です。
-
-- [Premium P1 ライセンス](https://learn.microsoft.com/ja-jp/entra/fundamentals/get-started-premium)を持つ Microsoft Entra テナント
-- Log Analytics ワークスペース *とその* ワークスペースへのアクセス
-- Azure Monitor *および* Microsoft Entra ID の適切なロール
-
-#### Log Analytics ワークスペース
-
-Microsoft Entra ブックを使用する[前](https://learn.microsoft.com/ja-jp/azure/azure-monitor/logs/quick-create-workspace)に *Log Analytics ワークスペース* を作成する必要があります。 Log Analytics ワークスペースへのアクセスはいくつかの要因によって決まります。 ワークスペース *と* データを送信するリソースに適したロールが必要です。
-
-詳細については、「 [Log Analytics ワークスペースへのアクセスの管理](https://learn.microsoft.com/ja-jp/azure/azure-monitor/logs/manage-access)」を参照してください。
-
-#### Azure Monitor ロール
-
-Azure Monitor には、監視データを表示し、監視設定を編集するための [2 つの組み込みロール](https://learn.microsoft.com/ja-jp/azure/azure-monitor/roles-permissions-security#monitoring-reader) が用意されています。 Azure ロールベースのアクセス制御 (RBAC) には、同様のアクセスを付与する 2 つの Log Analytics 組み込みロールも用意されています。
-
-- **表示**:
-
-    - 監視リーダー
-    - Log Analytics 閲覧者
-- **設定の表示と変更**:
-
-    - モニタリング貢献者
-    - Log Analytics 共同作成者
-
-#### Microsoft Entra ロール
-
-読み取り専用アクセスでは、ブック内の Microsoft Entra ID ログ データを表示したり、Log Analytics からデータのクエリを実行したり、Microsoft Entra 管理センターでログを読み取ったりすることができます。 更新アクセスにより、Microsoft Entra データを Log Analytics ワークスペースに送信するための診断設定を作成および編集する機能が追加されます。
-
-- **読み取り**:
-
-    - レポート閲覧者
-    - セキュリティ閲覧者
-    - グローバル閲覧者
-- **更新:**
-
-    - セキュリティ管理者
-
-Microsoft Entra 組み込みロールの詳細については、「 [Microsoft Entra 組み込みロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference)」を参照してください。
-
-Log Analytics RBAC ロールの詳細については、 [Azure の組み込みロールに関するページを](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/built-in-roles#log-analytics-contributor)参照してください。
-
-### 説明
-
-[Image: ワークブックカテゴリ]
-
-IT 管理者は、ID の侵害から組織を確実に保護するために、ポリシー実装の ID リスクとギャップの傾向を理解する必要があります。 ID\* 保護\*のリスク分析\*ブック\*を使用すると、組織\*内のリスク\*の状態\*を分析できます。
-
-**このワークブック:**
-
-- 世界中のリスク\*が検出されている場所の視覚化を提供します。
-- ブックを使用すると、リアルタイムの傾向とオフラインリスク検出を理解することができます。
-- 危険なユーザー\*にどの程度効果があるかについての洞察を提供します。
-
-### ブックにアクセスする方法
-
-1. 適切なロールの組み合わせを使用して [、Microsoft Entra 管理センター](https://entra.microsoft.com) にサインインします。
-2. **[Entra ID]**&gt;**[監視とヘルス]**&gt;**[ブック]** の順に移動します。
-3. **[使用法]** セクションの **[Identity Protection リスク分析]** ブックを選択します。
-
-### ブックのセクション
-
-このブック\*には、次の 5 つのセクションがあります：
-
-- リスク検出\*のヒートマップ\*
-- オフライン\*とリアルタイム\*のリスク検出\*
-- リスク検出\*の傾向
-- 危険なユーザー
-- まとめ
-
-### フィルター
-
-このブックでは、時間範囲フィルターの設定がサポートされています。
-
-[Image: 時間範囲フィルターの設定]
-
-リスク検出\*の傾向と危険なユーザー\*のセクションには、さらにフィルター\*があります。
-
-リスク検出\*の傾向：
-
-- 検出\*のタイミングの種類 (リアルタイム\*またはオフライン\*)
-- リスク レベル\* (低、中、高、またはなし)
-
-危険なユーザー\*：
-
-- リスク\*の詳細 (ユーザー\*のリスクレベル\*が変更されたことを示す)
-- リスク レベル\* (低、中、高、またはなし)
-
-### ベスト プラクティス
-
-- **[危険なサインイン ポリシーを有効にする](https://learn.microsoft.com/ja-jp/entra/id-protection/concept-identity-protection-policies#sign-in-risk-based-conditional-access-policy)** - 中リスク以上の多要素認証 (MFA) を求めるメッセージを表示します。 ポリシー\*を有効にすると、正当なユーザー\*が MFA\* によるリスク検出\*を自己修復できるようになるため、アクティブなリアルタイム\*リスク検出\*の割合が軽減されます。
-- **[危険なユーザー ポリシーを有効にする](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-configure-risk-policies#user-risk-policy-in-conditional-access)** - ユーザーが高リスクと見なされたときにアカウントを安全に修復できるようにします。 ポリシー\*を有効にする\*と、ユーザー\*の資格情報\*を安全な状態\*に戻すことによって、組織\*内のアクティブなリスク\*のあるユーザー\*の数を減らすことができます。
-- ID 保護の詳細については、「ID 保護 [とは」を](https://learn.microsoft.com/ja-jp/entra/id-protection/overview-identity-protection)参照してください。
-- Microsoft Entra ワークブックの詳細については、「Microsoft Entra ワークブックの使用方法」を参照してください。
 <!-- /MSL-PAGE -->

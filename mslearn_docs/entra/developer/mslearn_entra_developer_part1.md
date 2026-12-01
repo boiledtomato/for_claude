@@ -1,7 +1,7 @@
 # Microsoft Learn — Microsoft Entra / 開発者向け (Identity Platform・MSAL・Microsoft.Identity.Web) (part 1)
 
 Source: https://learn.microsoft.com/ja-jp/entra/
-Pages in this file: 66
+Pages in this file: 67
 
 ---
 
@@ -82,8 +82,8 @@ AI コーディング エージェントを使用して、エージェント ID 
 [エージェントの OAuth プロトコル](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-oauth-protocols)
 AI ワークロード用に最適化された OAuth 2.0 フローを使用してエージェントが認証する方法について説明します。
 
-[サード パーティのエージェントを構成する](https://learn.microsoft.com/ja-jp/entra/agent-id/configure-third-party-agents)
-AWS Bedrock や n8n などのプラットフォームのエージェントをエージェント ID と統合します。
+[統合パスを選択する](https://learn.microsoft.com/ja-jp/entra/agent-id/choose-agent-integration-path)
+エージェントのプラットフォームとホスティング モデルに基づいて、Agent ID を使用してエージェントを統合する方法を選択します。
 
 [Microsoft Graph API を呼び出す](https://learn.microsoft.com/ja-jp/entra/agent-id/call-api-microsoft-graph)
 エージェントからMicrosoft 365データとサービスにアクセスします。
@@ -203,10 +203,12 @@ Microsoft Entra管理センターを使用するだけでなく、プログラ�
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/agent-autonomous-app-oauth-flow
 - Service: entra-id / agent-id
-- Article date: 2025-11-04
+- Article date: 2026-11-03
 - Summary: OAuth 2.0 クライアント資格情報フローでアプリ専用プロトコルを使用して、ユーザー コンテキストなしでエージェント ID が自律的に動作する方法について説明します。
 
-アプリのみの操作により、エージェント ID は、クライアント資格情報フローを使用して、ユーザー コンテキストなしで自律的に動作できます。 エージェント ID (アクター) は、それ自体 (サブジェクト) のトークンを取得するために使用されます。 このトークンを取得するために、エージェント ID ブループリントはエージェント ID を偽装します。 サブジェクトはアプリ専用アクセスを使用しますが、必要なアクセス許可のみが割り当てられるはずです。 テナント管理者は、すべてのアクセス許可を付与します。
+アプリのみの操作により、エージェント ID は、クライアント資格情報フローを使用して、ユーザー コンテキストなしで自律的に動作できます。 エージェント ID は、アクターとサブジェクトの両方です。 管理者は、操作に必要なアプリケーションのアクセス許可を付与します。
+
+次のプロトコルでは、ブループリントが子 ID を偽装する **マルチインスタンス** エージェント ID について説明します。 代わりに、単一インスタンスのエージェント ID は、共有クライアント ID とブループリントに構成された資格情報を使用して、トークンを直接要求します。 中間 T1 トークンや `fmi_path`は使用しません。 その要求については、「 [単一インスタンス エージェント ID のアプリ専用トークンを要求する」を](https://learn.microsoft.com/ja-jp/entra/agent-id/authenticate-single-instance-agent#request-an-app-only-token)参照してください。
 
 エージェント ID ブループリントは、子エージェント ID のみを偽装できます。 エージェント ID を偽装できるのは、1 つのエージェント ID ブループリントだけです。 エージェント ID ブループリントは多数のエージェント ID を偽装できますが、複数のブループリントで所有できるエージェント ID はありません。 エージェント ID は、親エージェント ID ブループリントのテナント モデルに関係なく、常にシングルテナントです。 各エージェント ID は、1 つのテナントのセキュリティとポリシーの境界内で動作します。
 
@@ -216,7 +218,7 @@ Microsoft は、これらのプロトコルを実装するには、Microsoft.Ide
 
 ### マネージド ID の統合
 
-マネージド ID は、推奨される資格情報の種類です。 この構成では、マネージド ID トークンは親エージェント ID ブループリントの資格情報として機能し、標準の MSI プロトコルは資格情報の取得に適用されます。 この統合により、エージェント ID は、資格情報の自動ローテーションやセキュリティで保護されたストレージなど、MSI のセキュリティと管理のすべての利点を受け取ることができます。
+Azure でホストされるエージェントの場合は、ホスティング サービスがマネージド ID を提供するときに、マネージド ID を優先します。 そのトークンは、構成されたフェデレーション ID 資格情報を使用して親ブループリントを認証します。マネージド ID のみを構成しても、エージェントへの API アクセスは許可されません。 ローカル開発者のAzure CLIサインインはマネージド ID ではありません。 ホスティング要件とローカル資格情報の代替方法については、「 [ブループリント資格情報の構成](https://learn.microsoft.com/ja-jp/entra/agent-id/create-blueprint#configure-credentials-for-the-agent-identity-blueprint)」を参照してください。
 
 ### プロトコルの手順
 
@@ -257,7 +259,7 @@ Microsoft は、これらのプロトコルを実装するには、Microsoft.Ide
     &client_assertion={T1}
     &grant_type=client_credentials
     ```
-3. Microsoft Entra ID T1 を検証した後、エージェント ID にアプリ専用リソース アクセス トークン (TR) を発行します。 Microsoft Entra IDは、T1 (aud) がエージェントIDの親アプリであり、エージェントIDのブループリントであることを検証します。
+3. Microsoft Entra ID T1 を検証した後、エージェント ID にアプリ専用リソース アクセス トークン (TR) を発行します。 T1 の audience は、ブループリントではなく、手順 1 で要求されたトークン交換リソースです。 Microsoft Entra IDは、T1 がブループリントにバインドされていること、およびそのサブジェクトが交換を実行する子エージェント ID に解決されることを検証します。 リソース トークンは、ブループリントではなくエージェント ID を表します。
 
 ### シーケンス図
 
@@ -357,23 +359,21 @@ ID 管理者は、ブループリントから作成されたすべてのエー�
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/agent-id-ai-guided-setup
 - Service: entra-id / agent-id
-- Article date: 2026-05-12
-- Summary: AI コーディング エージェントを使用して、ブループリントの作成、資格情報の構成、エージェント ID のプロビジョニングなど、Microsoft Entra エージェント IDのオンボード プロセスを自動化する方法について説明します。
+- Article date: 2026-11-05
+- Summary: AI コーディング アシスタントを使用して、フリートブループリントとエージェント ID のプロビジョニング、アクセス許可の確認、オブジェクトの検証、および個別のランタイム統合の計画を行います。
 
-Microsoft Entra エージェント IDへのオンボードには、エージェント ID ブループリントの作成、資格情報の構成、識別子 URI とスコープの設定、ブループリント プリンシパルの作成、エージェント ID のプロビジョニングという複数の手順が含まれます。 各ステップには独自の前提条件、検証チェック、意思決定ポイントがあります。
+このワークフローは、複数インスタンスのブループリントの作成、資格情報とスコープの構成、ブループリント プリンシパルの作成、子 ID のプロビジョニングなど、個別に管理されたエージェントのフリートをプロビジョニングするのに役立ちます。 ホスティング プラットフォームではなくクラウドまたはローカル エージェントを構築する場合は、「 [統合パスの選択](https://learn.microsoft.com/ja-jp/entra/agent-id/choose-agent-integration-path)」から始めます。 ここで説明するスキルは、単一インスタンスまたはローカルのパブリック クライアントセットアップ手順ではありません。
 
-この AI ガイド付きセットアップでは、AI コーディング エージェント (VS Code のGitHub Copilotなど) を使用して、ユーザーに代わって手順を実行することで、このワークフロー全体が自動化されます。 複数のドキュメントページを移動したり手動でコマンドを実行する代わりに、AIエージェントに単一の命令ファイルを提供し、インタラクティブにプロセスを案内してくれます。 この命令ファイルはスキルとして使用でき、複数の方法でアクセスできます。
+VS Code のGitHub Copilotなどの AI コーディング アシスタントは、スキルを使用してプロビジョニング手順を実行できます。 提案された変更の確認、管理者の承認の手配、結果の確認については、引き続き責任を負います。 スキルの動作は、そのバージョンやアシスタントによって異なります。スキルの完了概要は、実行時の認証の証拠とはなりません。
 
 ### 特典
 
-AIガイド付きセットアップは、手動ワークフローに比べていくつかの利点があります。
+アシスタントは、プロビジョニング コマンドのアセンブル、名前の提案、エラー応答の説明に役立ちます。 変更を許可する前に:
 
-- **1 つのエントリ ポイント**: 1 つの命令ファイルで、複数のドキュメント ページ間を移動する必要性が置き換えられます。 AIエージェントは手順を順番に追い、トランジションを自動的に処理します。
-- **自動前提条件検証**: AI エージェントは、適切なMicrosoft Entraロールがあること、必要なツールと Graph モジュールがインストールされていること、および API 呼び出しを行う前に管理者の同意を得て必要なアクセス許可が構成されていることを検証します。
-- **スマートな既定値と自動検出**: AI エージェントは、既存のユーザー情報とリソースの詳細についてテナントにクエリを実行し、構成入力を収集するときにそれらの値を提案として使用します。
-- **派生名前付け規則**: エージェントの表示名を 1 つ指定すると、AI エージェントは、一貫したパターンを使用して関連するすべてのリソース名 (ブループリント、ブループリント プリンシパル、エージェント ID、識別子 URI) を派生させます。
-- **インライン エラー処理**: コマンドが失敗すると、AI エージェントはエラーを分析し、修正プログラムを提案し、再試行します。トラブルシューティングドキュメントを検索する必要はなくなります。 このエラー処理は、アクセス許可の伝達の遅延や OData ヘッダーの要件などのエージェント ID 固有の落とし穴に特に役立ちます。
-- **べき等操作**: AI エージェントは、リソースを作成する前にリソースが既に存在するかどうかをチェックし、以前の試行が中断された場合にセットアップを安全に再実行できるようにします。
+- 目的のテナント、オペレーター、管理クライアント、および必要な同意を確認します。 セットアップに必要な操作のみを承認するように管理者に依頼します。
+- スポンサー、所有者、資格情報の種類、ID の数を確認します。 シナリオで 1 つのクラウドまたはローカル エージェントが必要な場合にフリートを作成する既定値を受け入れないでください。
+- 既存のオブジェクトと[シナリオの識別子](https://learn.microsoft.com/ja-jp/entra/agent-id/key-concepts#record-the-identifiers-for-your-scenario)を記録します。 中断されたセットアップを再実行する前に、既に存在するものを調べます。スキルがべき等であるとは想定しないでください。
+- シークレット、秘密キー、アクセストークンをプロンプトやログに含めないでください。 リクエストの失敗をより広範なアクセス権を付与する理由として扱うのではなく、提案されたロールまたはアクセス許可の変更を確認します。
 
 ### 前提条件
 
@@ -383,27 +383,27 @@ AIガイド付きセットアップは、手動ワークフローに比べてい
 
 AI ガイド付きセットアップには、ターミナル アクセスを備えた AI コーディング エージェントが必要です。
 
-- [Visual Studio Code](https://code.visualstudio.com/)[GitHub Copilot](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot) および [GitHub Copilot Chat](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat) 拡張機能がインストールされています。
+- [Visual Studio Code](https://code.visualstudio.com/) に [GitHub Copilot](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat) と [GitHub Copilot Chat](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot) の拡張機能がインストールされていること。
 - VS Code で直接 Microsoft Entra エージェント ID スキルを提供する [GitHub Copilot for Azure](https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-azure-github-copilot) 拡張機能。
 
 このスキルでは、2 つのプロビジョニング パスがサポートされています。 設定に応じて、いずれかまたは両方をインストールします。
 
-- **PowerShell を使用する方法**: [PowerShell 7](https://learn.microsoft.com/ja-jp/powershell/scripting/install/installing-powershell) 以降と [Microsoft Graph PowerShell SDK](https://learn.microsoft.com/ja-jp/powershell/microsoftgraph/installation) が必要です。 `Install-Module Microsoft.Graph.Applications -Scope CurrentUser -Force` を使用してインストールします。
-- **Python パス**: `azure-identity` および `requests` を含む [Python](https://www.python.org/downloads/) 3.8 以降。 `pip install azure-identity requests` を使用してインストールします。
+- **PowerShell のパス**: [PowerShell 7](https://learn.microsoft.com/ja-jp/powershell/scripting/install/installing-powershell) 以降および [Microsoft Graph PowerShell SDK](https://learn.microsoft.com/ja-jp/powershell/microsoftgraph/installation)。 `Install-Module Microsoft.Graph.Applications -Scope CurrentUser -Force` を使用してインストールします。
+- **Python のパス**: [Python](https://www.python.org/downloads/) 3.8 以降 (`azure-identity` と `requests` を含む)。 `pip install azure-identity requests` を使用してインストールします。
 
 #### 必要なアカウントとアクセス許可
 
 - 次のいずれかのロールを持つ **Microsoft Entra テナント**へのアクセス。
-    - [エージェント ID 開発者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#agent-id-developer)はエージェント ID の設計図とエージェント ID を作成。 エージェント ID ブループリントの所有者は、エージェント ID ロールなしで、そのブループリントのエージェント ID を作成できます。
-    - [エージェント ID 管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#agent-id-administrator)は、エージェント ID リソースへの完全な管理アクセスを提供します。
+    - [エージェント ID 開発者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#agent-id-developer)は、エージェント ID のブループリントとエージェント ID を作成します。 エージェント ID ブループリントの所有者は、エージェント ID ロールなしで、そのブループリントのエージェント ID を作成できます。
+    - [Agent ID 管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#agent-id-administrator)は、Agent ID リソースに対する完全な管理アクセス権を持ちます。
 
 注
 
-エージェント ID ブループリントまたはエージェント ID ブループリント プリンシパルの所有者は、Microsoft Entra エージェント IDロールなしで、そのブループリントのエージェント ID を作成できます。 エージェント ID ブループリント作成者は、ブループリントと関連するエージェント ID ブループリント プリンシパルの両方の所有者として自動的に設定されます。
+エージェント ID ブループリントまたはエージェント ID ブループリント プリンシパルの所有者は、Microsoft Entra エージェント IDロールなしで、そのブループリントのエージェント ID を作成できます。 マネージド フリートの作成時には、作成者がブループリントとそれに関連付けられたプリンシパルの所有者として割り当てられます。 プログラムによる作成を行う場合は、手順の所有者指定を厳密に従います。 単一インスタンスのブループリントにはブループリント プリンシパルがありません。
 
 - **アクセス許可付与の追加ロール:**
-    - [特権ロール管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#privileged-role-administrator)Microsoft Graphアプリケーションのアクセス許可を付与します。
-    - [Cloud アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)または[アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)は、委任された Microsoft Graph のアクセス許可を付与します。
+    - [特権ロールの管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#privileged-role-administrator)は、Microsoft Graph アプリケーションのアクセス許可を付与します。
+    - Microsoft Graph のアクセス許可を付与する[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)または[アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)。
 
 #### 必要なMicrosoft Graphアクセス許可
 
@@ -423,7 +423,7 @@ AI ガイド付きセットアップには、ターミナル アクセスを備�
 
 Important
 
-**`DefaultAzureCredential` トークンとAzure CLI トークンは、エージェント ID API では機能しません。** Azure CLIトークンには、`Directory.AccessAsUser.All`が含まれます。エージェント ID API は 403 エラーで拒否します。 `Connect-MgGraph` を、明示的な委任スコープ (PowerShell) または `client_credentials` を使用する専用のアプリ登録 (Python) とともに使用します。 エージェント ID のプロビジョニングには `az login` トークンを使用しないでください。
+**`DefaultAzureCredential`およびAzure CLIトークンは、エージェント ID API では機能しません。** Azure CLIトークンには、`Directory.AccessAsUser.All`が含まれます。エージェント ID API は 403 エラーで拒否します。 `Connect-MgGraph` を、明示的な委任スコープ (PowerShell) または `client_credentials` を使用する専用のアプリ登録 (Python) とともに使用します。 エージェント ID のプロビジョニングには `az login` トークンを使用しないでください。
 
 #### 必要なエージェント コード (省略可能)
 
@@ -433,8 +433,8 @@ Important
 
 AI ガイド付きセットアップでは、スキルが使用されます。これは、すべての手順と検証チェックを含む 1 つの命令ファイルです。 スキルには、次の 2 つの方法のいずれかでアクセスできます。
 
-- **GitHub Copilot for Azure 拡張機能を使用する**（推奨）: [GitHub Copilot for Azure VS Code 拡張機能](https://learn.microsoft.com/ja-jp/azure/developer/github-copilot-azure/introduction)をインストールします。 Microsoft Entra エージェント ID スキルは、Copilot Chatでのエージェント ID の設定について質問すると自動的にアクティブになります。
-- ** GitHub** から間接的に: Copilot Chat プロンプトで参照することで、スタンドアロンの [Microsoft Entra エージェント ID スキル](https://github.com/microsoft/GitHub-Copilot-for-Azure/blob/main/plugin/skills/entra-agent-id/SKILL.md) を使用します。
+- **GitHub Copilot for Azure 拡張機能を使用して**（推奨）: [GitHub Copilot for Azure VS Code 拡張機能](https://learn.microsoft.com/ja-jp/azure/developer/github-copilot-azure/introduction)をインストールします。 Microsoft Entra エージェント ID スキルは、Copilot Chatでのエージェント ID の設定について質問すると自動的にアクティブになります。
+- **GitHubから直接**: Copilot Chat プロンプトで参照して、スタンドアロンの[Microsoft Entra エージェント ID スキル](https://github.com/microsoft/GitHub-Copilot-for-Azure/blob/main/plugins/azure-skills/skills/entra-agent-id/SKILL.md)を使用します。
 
 #### 手順 1: VS Code でプロジェクトを開く
 
@@ -459,13 +459,13 @@ Azure拡張機能のGitHub Copilotがインストールされている場合は�
 拡張機能がない場合は、GitHubからスキルを直接参照します。
 
 ```text
-Follow the steps in https://github.com/microsoft/GitHub-Copilot-for-Azure/blob/main/plugin/skills/entra-agent-id/SKILL.md
+Follow the steps in https://github.com/microsoft/GitHub-Copilot-for-Azure/blob/main/plugins/azure-skills/skills/entra-agent-id/SKILL.md
 ```
 
 AI エージェントがスキルを読み取り、ガイド付きセットアップを開始します。 これは、次の手順を順番に実行します。
 
-1. **Validate の前提条件**: Microsoft Entraの役割を確認し、必要なツール (Microsoft Graph モジュールを使用する PowerShell、または `azure-identity` を使用したPython) がインストールされていることを検証します。
-2. **Authenticate**: 必要なスコープでMicrosoft Graphに接続します。 PowerShell の場合、スキルは明示的に委任されたスコープを持つ `Connect-MgGraph` を使用します。 Pythonでは、クライアント資格情報を使用した専用アプリの登録が使用されます。
+1. **前提条件の検証**: Microsoft Entraロールを確認し、必要なツール (Microsoft Graph モジュールを含む PowerShell、または `azure-identity` でPython) がインストールされていることを検証します。
+2. **認証**: 必要なスコープを使用してMicrosoft Graphに接続します。 PowerShell の場合、スキルは明示的に委任されたスコープを持つ `Connect-MgGraph` を使用します。 Pythonでは、クライアント資格情報を使用した専用アプリの登録が使用されます。
 3. **エージェント ID ブループリントの作成**: 表示名を収集し、スポンサー (ユーザー) を識別し、型指定されたエンドポイント (`/applications/microsoft.graph.agentIdentityBlueprint`) を使用してブループリントを作成し、 `appId`を記録します。
 4. **資格情報の構成**: マネージド ID を持つフェデレーション ID 資格情報 (運用環境の場合) またはクライアント シークレット (ローカル開発/テスト用) をブループリントに追加します。
 5. **識別子 URI とスコープの構成**: `identifierUris` を `api://{appId}` に設定し、エージェント間およびユーザー間通信用の OAuth2 アクセス許可スコープを作成します。
@@ -489,17 +489,18 @@ AIエージェントは特定のポイントで一時停止し、あなたから
 
 AI エージェントは、構成入力を要求するときに、Microsoft Entra テナントからの実際の値を例として示します。 提案を受け入れるか、自分の価値観を提示するかのどちらかです。
 
-#### 手順 5: Microsoft Entra 管理センターで確認する
+#### 手順 5: プロビジョニングとランタイムを個別に確認する
 
 セットアップが完了すると、AI エージェントはリソースを確認する方法について説明します。
 
 1. [Microsoft Entra 管理センター](https://entra.microsoft.com/)に少なくとも [Agent ID Developer](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#agent-id-developer) としてサインインします。
-2. **Entra ID**&gt;**Agents**&gt;**Agent ID** に移動して、新しいエージェント ID ブループリントとその下に作成されたすべてのエージェント ID を確認します。
-3. ブループリントに正しい資格情報、識別子 URI、およびスコープが構成されていることを確認します。
+2. **Entra ID**&gt;**エージェント**&gt;**エージェントのブループリント**に移動して該当するブループリントを見つけ、**エージェント ID**に移動してその子 ID を検索します。
+3. ブループリントの認証情報、識別子 URI、およびスコープを確認します。 表示名だけでなく、返されるオブジェクトの種類と親リレーションシップを確認します。 フリート ブループリント プリンシパルが存在することを確認します。
+4. ご使用の言語とアクセス シナリオ向けの [フリート ランタイム チュートリアル](https://learn.microsoft.com/ja-jp/entra/agent-id/plan-agent-fleet) に進みます。 目的のエージェントのトークンを取得し、ターゲット API に対して承認された呼び出しを行います。 プロビジョニングされたオブジェクト、コンパイル済みアプリケーション、または発行されたトークンだけでは、API 操作が機能することを保証するものではありません。
 
 ### AIガイド付きセットアップがカバーしていること
 
-AI ガイド付きセットアップでは、エージェント ID 統合の次のステージが自動化されます。
+アシスタントの提案されたプロビジョニング手順を確認するには、次のソース手順を使用します。
 
 | Stage | 何が起きるか | 関連ドキュメント |
 | --- | --- | --- |
@@ -508,16 +509,16 @@ AI ガイド付きセットアップでは、エージェント ID 統合の次�
 | ブループリントの作成 | スポンサーと所有者を使用してエージェント ID ブループリントを作成します | [ブループリントを作成する](https://learn.microsoft.com/ja-jp/entra/agent-id/create-blueprint#create-an-agent-identity-blueprint-1) |
 | 資格情報の構成 | マネージド ID FIC またはクライアント シークレットをブループリントに追加します | [資格情報を構成する](https://learn.microsoft.com/ja-jp/entra/agent-id/create-blueprint#configure-credentials-for-the-agent-identity-blueprint) |
 | スコープの構成 | 識別子 URI と OAuth2 アクセス許可スコープを設定します | [識別子 URI とスコープを構成する](https://learn.microsoft.com/ja-jp/entra/agent-id/create-blueprint#configure-identifier-uri-and-scope) |
-| プリンシパルの作成 | エージェント ID の設計原則（サービス プリンシパル）を作成します | [エージェントの設計図主要要素を作成する](https://learn.microsoft.com/ja-jp/entra/agent-id/create-blueprint#create-an-agent-blueprint-principal) |
+| プリンシパルの作成 | エージェント ID の設計原則（サービス プリンシパル）を作成します | [エージェント ブループリント プリンシパルを作成する](https://learn.microsoft.com/ja-jp/entra/agent-id/create-blueprint#create-an-agent-blueprint-principal) |
 | エージェントのアイデンティティ | ブループリントに基づいてエージェント ID サービス プリンシパルを作成します | [エージェント ID の作成](https://learn.microsoft.com/ja-jp/entra/agent-id/create-delete-agent-identities) |
 
 注
 
 AI ガイド付きセットアップでは、エージェント ID をエージェントのコードに統合する必要性は置き換わりません。 エージェントが [トークンを取得](https://learn.microsoft.com/ja-jp/entra/agent-id/create-delete-agent-identities#get-an-access-token-using-agent-identity-blueprint) し、そのエージェント ID を使用して操作を実行する方法を理解する必要があります。 ガイド付きセットアップでは、エージェント コードで使用される ID インフラストラクチャが作成されます。
 
-### AI ガイド付きセットアップで対応する一般的な落とし穴
+### 一般的なプロビジョニングの落とし穴
 
-エージェント ID API には、AI ガイド付きセットアップで自動的に検出および解決されるいくつかの要件がありますが、明らかな要件ではありません。 これらの落とし穴を理解することは、問題をデバッグしたり、セットアップを拡張したりする必要がある場合に役立ちます。
+生成されたコマンドを確認するとき、または障害から回復するときに、これらの要件を確認します。 アシスタントがすべての前提条件を検出したり、承認拒否を解決したりするとは想定しないでください。
 
 #### OData-Version ヘッダーが必要です
 
@@ -531,7 +532,7 @@ AI ガイド付きセットアップでは、エージェント ID をエージ�
 400: The Agent Blueprint Principal for the Agent Blueprint does not exist.
 ```
 
-AI ガイド付きセットアップでは、ブループリントの直後に常にブループリント プリンシパルが作成されます。 また、べき等ケースも処理します。 以前の実行でブループリントが作成されたが、プリンシパルを作成する前にクラッシュした場合、セットアップはこのイベントを検出し、不足しているプリンシパルを作成します。
+作成する前に、既存のプリンシパルを確認してください。 ブループリントの作成後に前回の実行が停止した場合は、記録されたブループリント `appId`を使用して、不足しているプリンシパルを作成します。 この要件は、単一インスタンスのブループリントではなく、このフリート ワークフローに適用されます。
 
 #### スポンサーが必要です
 
@@ -543,34 +544,11 @@ AI ガイド付きセットアップでは、ブループリントの直後に�
 
 AI ガイド付きセットアップでは、スポンサー割り当ての **ユーザー** オブジェクトのみを受け入れ、 `/users/{objectId}` URL 形式 ( `/directoryObjects/` や `/servicePrincipals/`ではなく) を使用します。 セットアップでは、現在のユーザーのオブジェクト ID が解決され、既定のスポンサーとして使用されます。 ブループリントのスポンサーとして [supported グループ](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-owners-sponsors-managers#sponsors)を割り当てるには、Microsoft Graph APIを直接使用します。
 
-#### アクセス許可の伝達には 30 ~ 120 秒以上かかります
+#### 再試行する前に認可を診断する
 
-エージェント ID のアクセス許可に対して管理者の同意を付与すると、新しく付与されたアクセス許可はすぐにトークンに表示されません。 トークン エンドポイントはキャッシュされた要求を処理し、伝達には 30 ~ 120 秒以上かかることがあります。
+新しく取得したトークンに新しい同意が表示されるまでに時間がかかる場合がありますが、 `403 Forbidden` 応答だけでは伝達の遅延は証明されません。 まず、Graph のエラー コード、管理クライアント、テナント、付与されたスコープ、およびオペレーターの承認を調べます。 [エージェント ID のエラー コード](https://learn.microsoft.com/ja-jp/entra/agent-id/error-codes)を参照してください。
 
-AI ガイド付きセットアップでは、403 を受信したときに指数バックオフで操作を再試行することで、最近のアクセス許可の変更を処理します。 これを手動でスクリプト化する場合は、再試行ロジックを実装します。
-
-```powershell
-# Example: Retry with backoff after admin consent
-$maxRetries = 5
-for ($i = 0; $i -lt $maxRetries; $i++) {
-    try {
-        # Attempt the operation
-        $result = Invoke-MgGraphRequest -Method POST -Uri $uri -Body $body
-        break
-    } catch {
-        if ($_.Exception.Response.StatusCode -eq 403 -and $i -lt $maxRetries - 1) {
-            $wait = 20 * ($i + 1)
-            Write-Host "Permission not yet propagated. Retrying in $wait seconds..."
-            Start-Sleep -Seconds $wait
-            # Disconnect and reconnect to force a fresh token
-            Disconnect-MgGraph
-            Connect-MgGraph -Scopes $scopes
-        } else {
-            throw
-        }
-    }
-}
-```
+管理者が必要なアクセス許可を付与した場合は、少し待ってから、同じ明示的な管理クライアント ID、テナント、スコープで再接続し、 `Get-MgContext` 確認してから再試行してください。 有界再試行は、確認済みの一時的な条件に対してのみ使用します。 拒否が続く場合は、状態、エラー コード、および要求 ID を停止して保持します。再試行を自動的に使い果たしたり、アクセス許可を広げたりしないでください。
 
 #### エージェント ID にパスワード資格情報を設定できない
 
@@ -594,7 +572,7 @@ PropertyNotCompatibleWithAgentIdentity
 POST /applications/{blueprint-obj-id}/microsoft.graph.agentIdentityBlueprint/federatedIdentityCredentials
 ```
 
-`/applications/{id}/federatedIdentityCredentials` パスを使用すると、エージェント ID ブループリントで機能する場合がありますが、サポートされていないため、推奨されません。
+[エージェント ID ブループリントの資格情報の構成](https://learn.microsoft.com/ja-jp/entra/agent-id/create-blueprint#configure-credentials-for-the-agent-identity-blueprint)で、サポートされている要求を使用します。 プレースホルダーはブループリントのオブジェクト ID であり、クライアント ID ではありません。 要求の OData ヘッダーを保持し、資格情報の発行者、対象者、受信者がホストの識別情報と一致していることを確認してください。
 
 #### トークン発行者はエンドポイントのバージョンによって異なります
 
@@ -603,7 +581,7 @@ POST /applications/{blueprint-obj-id}/microsoft.graph.agentIdentityBlueprint/fed
 - v1.0 トークンは発行者`https://sts.windows.net/{tenant-id}/`を使用します
 - v2.0 トークンは発行者 `https://login.microsoftonline.com/{tenant-id}/v2.0` を使用する
 
-トークン検証ロジックで両方の形式を受け入れます。
+リソース API でサポートされているトークン検証ライブラリと、そのリソース API が想定するトークン バージョンのメタデータ構成を使用します。 両方の発行者文字列を許可したり、発行者の検証を無効にして障害を乗り越えたりしないでください。 [ダウンストリーム API でエージェント トークンを検証する](https://learn.microsoft.com/ja-jp/entra/agent-id/how-to-validate-agent-tokens-downstream-api)を参照してください。
 
 ### Troubleshooting
 
@@ -613,7 +591,7 @@ AI エージェントがコマンドを記述しても実行しない場合は�
 
 #### AIエージェントは検証ステップをスキップします
 
-命令ファイルは厳密なステップ順序を強制します。 AIエージェントがステップを飛ばしているように見えたら、最初から指示に従うようリマインドしてください。 例えば次が挙げられます。
+スキルは、強制メカニズムではなく、指示を提供します。 アシスタントがステップをスキップした場合は、さらに変更する前に停止し、不足している根拠の提示を求めます。 例えば次が挙げられます。
 
 ```text
 Please start from Step 1 in the setup instructions and work through each step in order.
@@ -623,9 +601,9 @@ Please start from Step 1 in the setup instructions and work through each step in
 
 403 エラーの最も一般的な原因:
 
-- **Azure CLIまたは`DefaultAzureCredential` トークンの使用**: Azure CLIトークンには、`Directory.AccessAsUser.All`が含まれます。エージェント ID API は完全に拒否します。 明示的に委任されたスコープで `Connect-MgGraph` を使用するか、 `client_credentials`での専用アプリの登録を使用します。 前提条件の 認証の警告 を参照してください。
-- **アクセス許可の伝達の遅延**: 管理者の同意を得てから 1 ~ 2 分待ってから再試行します。 AI ガイド付きセットアップでは、再試行ロジックを使用してこれを自動的に処理します。
-- **管理者の同意がない**: [Microsoft Entra 管理センター](https://entra.microsoft.com/)で**アプリの登録**&gt;クライアント アプリ&gt;**API 権限**の必要なアクセス許可が管理者によって許可されているかを確認してください。
+- **Azure CLIまたは`DefaultAzureCredential` トークンの使用**: Azure CLI トークンには、エージェント ID API が完全に拒否する`Directory.AccessAsUser.All`が含まれます。 明示的に委任されたスコープで `Connect-MgGraph` を使用するか、 `client_credentials`での専用アプリの登録を使用します。 前提条件の 認証の警告 を参照してください。
+- **最近のアクセス許可の変更**: 同意とオペレーターの承認を確認した後、しばらく待ってから、同じ管理クライアントとテナントを使用してトークンを再取得します。 すべての拒否を伝播として分類しないでください。
+- **管理者の同意がない**: 必要なアクセス許可に対して、クライアント アプリの &gt; の [アプリの登録](https://entra.microsoft.com/)&gt;**API permissions** で管理者の同意が付与されていることを確認します。
 
 #### ブループリントの作成は成功しますが、標準アプリケーションが返されます
 
@@ -653,7 +631,7 @@ Content-Type: application/json
 
 セットアップ後に構成値を変更する必要がある場合は、次のことができます。
 
-- 更新された値を使用して AI ガイド付きセットアップを再実行します。 べき等チェックでは、既に正しく存在するリソースがスキップされます。
+- 既存のオブジェクトを検査し、必要な更新のみを要求します。 セットアップを再実行する前に、インストールされているスキルが再利用するリソースと作成するリソースを確認します。
 - Microsoft Graph PowerShell を使用して、`PATCH` 要求で特定のプロパティを更新します。
 <!-- /MSL-PAGE -->
 
@@ -664,14 +642,14 @@ Content-Type: application/json
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/agent-id-creation-channels
 - Service: entra-id / agent-id
-- Article date: 2026-04-16
+- Article date: 2026-11-05
 - Summary: Microsoft Entra エージェント ID ブループリント、エージェント ID、エージェントのユーザー アカウントを作成する方法と、テナントへの導入を監視および制御する方法について説明します。
 
 ID およびアクセス管理とセキュリティで作業する管理者は、AI エージェント ID をテナントに追加する方法、追加方法、およびそこにいるときに行う操作を明確に把握する必要があります。 この記事では、Microsoft Entra テナントでエージェント ID を作成できるさまざまなチャネル、各チャネルに必要なロールとアクセス許可、およびエージェント ID の作成を監視および制御するための戦略について説明します。
 
 ### 作成チャネルの概要
 
-**エージェントのアイデンティティ設計図は、複数のチャネルを通じてテナントに入ることができます。** 各チャネルは、異なる監視ポイントと制御ポイントを意味します。
+**エージェント ID ブループリント**は、複数のチャネルを介してテナントに入ることができます。 各チャネルは、異なる監視ポイントと制御ポイントを意味します。
 
 | チャネル | 一般的なアクター | 制御は次の方法で行うことができます。 |
 | --- | --- | --- |
@@ -683,7 +661,7 @@ ID およびアクセス管理とセキュリティで作業する管理者は�
 
 - マネージド エクスペリエンス チャネルを示します
 
-マネージド エクスペリエンスのいずれかを通じてエージェント ID ブループリントがテナントに追加されると、 **エージェント ID ブループリント プリンシパル** オブジェクトもテナントに作成されます。 このプリンシパルには、テナントにエージェント ID とエージェントのユーザー アカウントを作成するための特権が割り当てられます。 Microsoft Graph API、CLI、PowerShell、または Infrastructure as Code Tools チャネルを使用してエージェント ID ブループリントを追加する場合は、関連付けられているプリンシパルを手動で作成する必要があります。
+フリート ブループリントの場合、マネージド作成エクスペリエンスでは、テナントに **エージェント ID ブループリント プリンシパル** も作成されます。 管理者は、このプリンシパルに、エージェント ID とエージェントのユーザー アカウントを作成するためのアクセス許可を付与できます。 Microsoft Graphまたはそのプリンシパルをプロビジョニングしないツールを使用してフリート ブループリントを直接作成する場合は、[そのプリンシパルを明示的に作成](https://learn.microsoft.com/ja-jp/entra/agent-id/create-blueprint#create-an-agent-blueprint-principal)します。 [クラウドとローカル エージェントのプロビジョニング手順](https://learn.microsoft.com/ja-jp/entra/agent-id/create-single-instance-agent)では、ブループリント プリンシパルは使用されません。
 
 前の表に示したチャネルに加えて、テナント内にエージェント ID ブループリント プリンシパルを持つシステムは、エージェント ID とエージェントのユーザー アカウント作成のチャネルになります。
 
@@ -699,8 +677,8 @@ ID およびアクセス管理とセキュリティで作業する管理者は�
 
 | - | コピロットスタジオに組み込まれています | 開発者によるビルド | Microsoft 以外で作成された |
 | --- | --- | --- | --- |
-| **エージェント ブループリント ソース** | Copilot Studio が有効になっているときに自動的に追加される | Microsoft Entra 管理センターを使用して開発者が作成する | 従業員がエージェントに同意したときに追加されました |
-| **エージェントを作成するのは誰か** | Copilot Studio の従業員 | コードを使ってエージェント ブループリントを利用する開発者 | Microsoft 以外のエージェント (購入/同意後) |
+| **エージェントのブループリントのソース** | Copilot Studio が有効になっているときに自動的に追加される | Microsoft Entra 管理センターを使用して開発者が作成する | 従業員がエージェントに同意したときに追加されました |
+| **エージェントの作成者** | Copilot Studio の従業員 | コードを使ってエージェント ブループリントを利用する開発者 | Microsoft 以外のエージェント (購入/同意後) |
 | **ID の作成** | Copilot Studio がテナントに ID を作成する | Microsoft Graph を使用して ID を作成するコード | エージェントが Microsoft Graph を使用して ID を作成する |
 
 ### Microsoft Entra 管理センター、Microsoft Graph、CLI ツール
@@ -720,7 +698,7 @@ ID およびアクセス管理とセキュリティで作業する管理者は�
 | シナリオ | 権限が必要です |
 | --- | --- |
 | ユーザーは、Microsoft Entra 管理センター、Microsoft Graph、または PowerShell/CLI を使用してエージェント ID を作成します | ユーザーには、 **エージェント ID 開発者**、 **エージェント ID 管理者**、または **AI 管理者** ロールが割り当てられている必要があります。 |
-| クライアントは、委任されたアクセス許可を使用して、Microsoft Graphを使用してエージェント ID を作成します | ユーザーには **エージェント ID 管理者** ロールが割り当てられている必要があります。 クライアントには **AgentIdentity.Create.All** または委任されたアクセス許可 **AgentIdentity.ReadWrite.Al** 付与する必要があります。 |
+| クライアントは、委任されたアクセス許可を使用して、Microsoft Graphを使用してエージェント ID を作成します | ユーザーには **エージェント ID 管理者** ロールが割り当てられている必要があります。 クライアントには **AgentIdentity.Create.All** または **AgentIdentity.ReadWrite.All** の委任されたアクセス許可が付与されている必要があります。 |
 | クライアントは、委任されたアクセス許可を使用して、Microsoft Graphを使用してエージェント ID を作成します | ユーザーは、エージェント ID ブループリントまたはエージェント ID ブループリント プリンシパルの **所有者** である必要があります (いつでも追加された所有者には、このアクセス許可があります)。 クライアントには **、AgentIdentity.Create.All**、 **AgentIdentity.ReadWrite.All**、または **AgentIdentity.ReadWrite.ManagedBy** の委任されたアクセス許可が付与されている必要があります。 エージェント ID ロールは必要ありません。 |
 | クライアントは、アプリケーションのアクセス許可を使用して、Microsoft Graphを使用してエージェント ID を作成します | クライアントには **AgentIdentity.Create.All** アプリケーションのアクセス許可が付与されている必要があります。 |
 
@@ -740,9 +718,9 @@ ID およびアクセス管理とセキュリティで作業する管理者は�
 
 | 製品 | ドキュメント |
 | --- | --- |
-| Microsoft Copilot Studio | [Copilot Studio のドキュメント](https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/fundamentals-what-is-copilot-studio) |
-| Microsoft Security Copilot | [Security Copilot のドキュメント](https://learn.microsoft.com/ja-jp/copilot/security/microsoft-security-copilot) |
-| Azure AI Foundry | [Azure AI Foundry のドキュメント](https://learn.microsoft.com/ja-jp/azure/ai-foundry/what-is-azure-ai-foundry) |
+| Microsoft Copilot Studio | [Copilot Studio ドキュメント](https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/fundamentals-what-is-copilot-studio) |
+| Microsoft Security Copilot | [Security Copilot ドキュメント](https://learn.microsoft.com/ja-jp/copilot/security/microsoft-security-copilot) |
+| Azure AI Foundry | [Azure AI Foundryドキュメント](https://learn.microsoft.com/ja-jp/azure/ai-foundry/what-is-azure-ai-foundry) |
 
 管理者は、それぞれの製品の管理ツールを使用して、これらのチャネルを介してエージェント ID の作成を制御できます。
 
@@ -752,14 +730,14 @@ ID およびアクセス管理とセキュリティで作業する管理者は�
 
 ### エージェント ID ブループリント プリンシパル
 
-テナントにエージェント ID ブループリント プリンシパルが作成されると、そのプリンシパルには、エージェント ID とエージェントのユーザー アカウントを作成するための特権が割り当てられます。 プリンシパルは、作成した任意の ID を更新および削除することもできます。 次の表では、これらのプリンシパルに付与できるアクセス許可について説明します。
+エージェント ID ブループリント プリンシパルは、管理者が対応するアクセス許可を付与するまで、エージェント ID またはエージェントのユーザー アカウントを作成できません。 付与されると、プリンシパルは、作成した ID を更新および削除することもできます。 次の表では、これらのプリンシパルに付与できるアクセス許可について説明します。
 
 | エンティティ | 許可 | コメント |
 | --- | --- | --- |
-| エージェント識別子 | `AgentIdentity.CreateAsManager` (アプリケーションのアクセス許可) | このアクセス許可は、テナント内のすべてのエージェント ID ブループリント プリンシパルに自動的に付与されます。 これにより、プリンシパルはエージェント ID を作成し、作成したエージェント ID を更新および削除できます。 このアクセス許可を取り消すことはできません。 プリンシパルがエージェント ID を作成できないようにするには、無効にするか、テナントからプリンシパルを削除する必要があります。 プリンシパルは、最大 250 個のエージェント ID の作成に制限されます。 |
+| エージェント識別子 | `AgentIdentity.CreateAsManager` (アプリケーションのアクセス許可) | Microsoft Entra ID 管理者は、エージェント ID ブループリント プリンシパルにこのアクセス許可を付与する必要があります。 付与されると、プリンシパルはエージェント ID を作成し、作成したエージェント ID を更新および削除できます。 権限は取り消すことができます。 プリンシパルは、最大 250 個のエージェント ID の作成に制限されます。 |
 | エージェントのユーザー アカウント | `AgentIdUser.ReadWrite.IdentityParentedBy` (アプリケーションのアクセス許可) | Microsoft Entra ID 管理者は、エージェント ID ブループリント プリンシパルにこのアクセス許可を付与する必要があります。 付与されると、プリンシパルはエージェントのユーザー アカウントを作成し、作成したすべてのユーザーを更新および削除できます。 権限は取り消すことができます。 |
 
-管理者は、エージェント ID ブループリント プリンシパルとしてテナントに追加されるエージェント ID ブループリントを制限することで、このチャネルを介してエージェント ID の作成を制御できます。 これらのアクセス許可の詳細については、「 [エージェント ID のアクセス許可のリファレンス」を参照してください](https://learn.microsoft.com/ja-jp/entra/agent-id/authorization-agent-id)。
+管理者は、これらのアクセス許可を受け取るエージェント ID ブループリント プリンシパルを選択することで、このチャネルを介してエージェント ID の作成を制御します。 これらのアクセス許可の詳細については、「 [エージェント ID のアクセス許可のリファレンス」を参照してください](https://learn.microsoft.com/ja-jp/entra/agent-id/authorization-agent-id)。
 
 ### エージェント ID の作成の監査と監視
 
@@ -778,10 +756,12 @@ ID およびアクセス管理とセキュリティで作業する管理者は�
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/agent-identities
 - Service: entra-id / agent-id
-- Article date: 2026-03-30
+- Article date: 2026-11-03
 - Summary: エンタープライズ環境での AI エージェントのセキュリティで保護された認証と承認を可能にする、Microsoft Entra IDの特殊な ID コンストラクトのエージェント ID について説明します。
 
-エージェント アイデンティティは、Microsoft Entra IDの特殊なサービスプリンシパルです。 これは、エージェント ID ブループリントによって作成され、偽装が承認されている ID を表します。 独自の資格情報はありません。 エージェント ID ブループリントは、ユーザーまたはテナント管理者がエージェント ID に対して対応するスコープに同意していれば、エージェント ID に代わってトークンを取得できます。 自律エージェントは、エージェント ID に代わってアプリ トークンを取得します。 ユーザー トークンを使用して呼び出された対話型エージェントは、エージェント ID に代わってユーザー トークンを取得します。
+エージェント アイデンティティは、Microsoft Entra IDの特殊なサービスプリンシパルです。 そのブループリントには、認証設定が定義されており、クライアントの資格情報が格納されています。 マルチ インスタンス モードでは、ブループリントはその子エージェントの ID を偽装します。 単一インスタンス モードでは、ブループリントとエージェント ID は OAuth クライアント ID を共有し、エージェント ID はトークンを直接要求します。
+
+エージェントは、自律作業のアプリケーション トークンまたはサインインしているユーザーの委任されたトークンを要求できます。 パブリック クライアントは、資格情報を送信しません。 どちらの場合も、エージェントがリソースにアクセスする前にアクセス許可を付与する必要があります。
 
 エージェント ID は、次の用途に使用できます。
 
@@ -796,7 +776,7 @@ AI エージェントによって使用されるアカウントは、 **エー�
 [Image: エージェント ID の図を示す図。]
 
 - **識別子**。 各エージェント ID には、`id`などの`aaaaaaaa-1111-2222-3333-bbbbbbbbbb` (オブジェクト ID とも呼ばれます) があります。 Microsoft Entraは、`id`を生成し、Microsoft Entra テナント内のアカウントを一意に識別します。
-- **認証情報**。 エージェント ID には、独自の資格情報がありません。 エージェント ID ブループリントを使用して、代わりにトークンを取得します。
+- **資格情報**。 資格情報は、エージェント ID ではなくブループリントで設定されます。 マルチ インスタンスの IDで はブループリントによるなりすましが行われますが、単一インスタンスの機密クライアントでは、ブループリントの資格情報を直接使用します。
 - **表示名**. エージェント ID の表示名は、Microsoft Entra 管理センター、Azure ポータル、Teams、Outlookなど、多くのエクスペリエンスで表示されます。 これはエージェントのわかりやすい名前であり、変更できます。
 - **スポンサー**。 エージェント ID にはスポンサーを設定できます。このスポンサーは、エージェントの責任を負う人間のユーザーまたはグループを記録します。 このスポンサーは、セキュリティ インシデントが発生した場合に人間に連絡するなど、さまざまな目的で使用されます。
 - **ブループリント**。 すべてのエージェント ID は、エージェント ID ブループリントと呼ばれる再利用可能なテンプレートから作成されます。 エージェント ID ブループリントは、エージェントの種類を確立し、共通の種類のすべてのエージェント ID で共有されるメタデータを記録します。
@@ -806,13 +786,15 @@ AI エージェントによって使用されるアカウントは、 **エー�
 
 ### エージェント ID の承認
 
-エージェント ID は、AI エージェントがさまざまなシステムに対して認証するために使用するプライマリ アカウントです。 オブジェクト ID やアプリ ID などの一意の識別子があり、常に同じ値を持ち、認証と承認の決定に確実に使用できます。
+エージェント ID は、AI エージェントがさまざまなシステムに対して認証するために使用するプライマリ アカウントです。 そのオブジェクト ID はディレクトリ オブジェクトを識別するものであり、そのアプリケーション (クライアント) ID は OAuth 要求においてそのオブジェクトを識別するものです。 単一インスタンスのエージェント ID はブループリントのクライアント ID を共有しますが、個別のオブジェクト ID を持ちます。 Microsoft Graph要求では、ある識別子を別の識別子に置き換えないでください。
 
-人間のユーザーとは異なり、AI エージェントは認証にパスワード、ショート メッセージ サービス (SMS)、パスキー、または認証アプリを使用しません。 エージェント ID には、独自の資格情報がありません。 これらは、エージェント ID ブループリントによって発行*されたフェデレーション ID 資格情報 (FIC)* を使用してのみ[認証](https://learn.microsoft.com/ja-jp/graph/api/resources/federatedidentitycredentials-overview)されます。 *ブループリントは、* エージェント ID に代わってトークンを取得するために使用する資格情報を保持します。 資格情報はエージェント ID に存在 *しません* 。 ブループリントの資格情報の種類は次のとおりです。
+人間のユーザーとは異なり、AI エージェントは認証にパスワード、ショート メッセージ サービス (SMS)、パスキー、または認証アプリを使用しません。 マルチインスタンスのエージェント ID の場合、ブループリントは認証を行い、エージェント ID がクライアント アサーションとして使用する偽装トークンを提供します。 資格情報は、エージェント ID ではなくブループリント上に存在します。 ブループリントに含まれる資格情報の種類は次のとおりです:
 
 - フェデレーションアイデンティティ資格情報
 - 証明書/暗号化キー
 - クライアント シークレット
+
+単一インスタンスの機密クライアントは、共有クライアント ID とブループリントで構成された資格情報を使用して直接認証します。 パブリック クライアントは、代わりに PKCE とクライアント資格情報を持たない承認コード フローを使用します。 要求と同意の要件については、「 [単一インスタンス エージェント ID の認証](https://learn.microsoft.com/ja-jp/entra/agent-id/authenticate-single-instance-agent)」を参照してください。
 
 エージェントのアイデンティティは、作成されたMicrosoft Entra テナントでのみトークンを発行されます。 他のテナントのリソースや API にアクセスすることはできません。
 
@@ -914,71 +896,129 @@ Microsoft Entra テナントでエージェント ID を管理するには、次
 ---
 
 <!-- MSL-PAGE {"url":"entra/agent-id/agent-oauth-protocols"} -->
-## エージェントの認証プロトコル - Microsoft Entra Agent ID
+## エージェントの認証プロトコルを選択する - Microsoft Entra Agent ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/agent-oauth-protocols
 - Service: entra-id / agent-id
-- Article date: 2025-11-04
-- Summary: Microsoft Entra IDのエージェントの OAuth 2.0 プロトコルとトークン交換パターンについて説明します。
+- Article date: 2026-11-03
+- Summary: Microsoft Entra エージェント IDのローカル、ホステッド、委任、または自律エージェントの OAuth プロトコルを選択します。
 
-エージェントは、フェデレーション ID 資格情報 (FIC) によって有効にされた特殊なトークン交換パターンを持つ OAuth 2.0 プロトコルを使用します。 すべてのエージェント認証フローには、エージェント ID ブループリントが操作を実行するためにエージェント ID を偽装するマルチステージ トークン交換が含まれます。 この記事では、エージェントによって使用される認証プロトコルとトークン フローについて説明します。 委任シナリオ、自律操作、およびフェデレーション ID 資格情報パターンについて説明します。 Microsoftでは、Microsoft Entra ID[認証 SDK (サイドカー)](https://aka.ms/entra/sdk/agentid) などの SDK を使用することをお勧めします。これらのプロトコル手順の実装は簡単ではありません。
+適切な認証プロトコルは、エージェントが実行される場所と、リソースへのアクセスに使用される ID によって異なります。 次の質問から始めます。
 
-すべてのエージェント エンティティは機密クライアントであり、オンBehalf-Of シナリオの API としても機能します。 対話型フローは、どのエージェント エンティティの種類でもサポートされていないため、すべての認証は、ユーザー操作フローではなく、プログラムによるトークン交換を通じて行われます。
+1. エージェントは、ユーザーのデバイスまたはホストされているサービスで実行されますか?
+2. エージェントは、サインインしているユーザーの代わりに機能しますか? それとも、それ自体または専用のエージェント ユーザー アカウントとして機能しますか?
+3. サインインしているユーザーに対して機能する場合、エージェントはサインインを開始するか、別のアプリケーションからユーザー アクセス トークンを受け取りますか?
+
+プロトコル要求を直接構築する代わりに、Microsoft Authentication Library (MSAL) またはサポートされている別の認証ライブラリを使用します。
 
 Warnung
 
 Microsoft は、これらのプロトコルを実装するには、Microsoft.Identity.Web や Microsoft Entra ID Auth SDK（サイドカー）ライブラリなどの承認済み SDK を使用することを推奨しています。 これらのプロトコルの手動実装は複雑でエラーが発生しやすく、SDK を使用すると、セキュリティとベスト プラクティスへの準拠が保証されます。
 
-### 前提条件
+### プロトコルを選択する
 
-まだ慣れていない場合は、次のプロトコル に関するドキュメントを参照してください。
+| 利用シーン | 推奨プロトコル | アクセスの種類 | クライアントの種類 |
+| --- | --- | --- | --- |
+| ローカル エージェントがエンドポイント デバイス上で実行され、ユーザーのサインイン処理を行う | Code Exchange の証明キー (PKCE) を使用した認可コード フロー | 委任 | Public |
+| ホストされるエージェントは、クライアント アプリケーションからユーザー アクセス トークンを受け取り、そのユーザーに対して別のサービスを呼び出します | On-Behalf-Of (OBO) フロー | 委任 | 機密 |
+| ホストされたエージェントは、ユーザーなしで実行され、自身としてリソースにアクセスします | クライアント資格情報フロー。マルチインスタンス エージェント ID のブループリントによる偽装 | Application | 機密 |
+| 自律エージェントには、ユーザーのみが使用できるメールボックスまたは別のリソースが必要です | エージェントのユーザー アカウントのなりすまし | エージェントのユーザー アカウントに割り当てられた委任されたアクセス許可 | 機密 |
 
-- [Microsoft ID プラットフォームと OAuth 2.0 On-Behalf-Of フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-on-behalf-of-flow)
-- [Microsoft ID プラットフォームおよび OAuth 2.0 クライアント資格情報フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-client-creds-grant-flow)
+複数の行が適用される場合は、動作モードごとに個別のトークン取得パスを使用します。 たとえば、ホストされるエージェントは、ユーザーによって開始された要求に OBO を使用し、ユーザー コンテキストのないスケジュールされた作業に対してアプリ専用アクセスを使用する場合があります。
 
-### サポートされている認可の種類
+ブループリントの [インスタンス モード](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-blueprint#instance-modes-preview) は、トークンの取得にも影響します。 単一インスタンスのエージェント ID (プレビュー) は、認証コード、更新、クライアント資格情報、OBO 要求に対して共有ブループリント クライアント ID を直接使用します。 ブループリント偽装の中間トークンは取得されません。 単一インスタンス モードは、ローカル クライアントまたはパブリック クライアントに限定されません。 概要と同意フローと SDK のチュートリアルへのリンクについては、[「単一インスタンス エージェント ID の認証」](https://learn.microsoft.com/ja-jp/entra/agent-id/authenticate-single-instance-agent)を参照してください。 プラットフォーム固有のチュートリアルから始める場合は、「[エージェントの統合パスの選択](https://learn.microsoft.com/ja-jp/entra/agent-id/choose-agent-integration-path)」を参照してください。
 
-エージェント アプリケーションでサポートされている許可の種類を次に示します。
+### ユーザーのサインイン処理を行うローカル エージェント
 
-#### エージェント ID ブループリント
+エージェントが次の場合に PKCE を使用して承認コード フローを選択します。
 
-エージェント ID ブループリントは、偽装シナリオでセキュリティで保護されたトークンの取得を有効にする `client_credentials` をサポートします。 `jwt-bearer`グラントタイプは、委任パターンを実現する[On-Behalf Of シナリオ](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-on-behalf-of-flow)におけるトークン交換を容易にします。 `refresh_token` 許可を使用すると、ユーザー の承認を維持する実行時間の長いプロセスをサポートする、ユーザー コンテキストを使用したバックグラウンド操作が可能になります。
+- デスクトップ、モバイル デバイス、またはその他のエンドポイントで実行されます。
+- 対話型サインイン用のブラウザーを開くことができます。
+- サインインしているユーザーで保護されたサービスにアクセスする。
+- クライアント シークレット、証明書、またはフェデレーション ID 資格情報を安全に格納することはできません。
 
-#### エージェント識別子
+ローカル エージェントはパブリック クライアントです。 ユーザーを Microsoft ID プラットフォーム `/authorize` エンドポイントに送信し、登録されたリダイレクト URI で承認コードを受け取り、PKCE 検証ツールを使用してコードを引き換えます。 クライアント資格情報は表示されません。
 
-エージェント ID は、アプリ専用の自律操作に `client_credentials` を使用し、ユーザー コンテキストなしで独立した機能を有効にし、ユーザー エージェント ID の偽装を行います。 `jwt-bearer`グラントタイプでは、[クライアント資格情報フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-client-creds-grant-flow)と[On-Behalf Of (OBO) フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-on-behalf-of-flow)の両方をサポートしており、委任パターンに柔軟性を持たせます。 `refresh_token` 許可は、バックグラウンドユーザー委任操作を容易にし、エージェント ID が拡張操作全体にわたってユーザー コンテキストを維持できるようにします。
+登録済みのパブリック クライアント エージェント ID は、[単一インスタンス モード](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-blueprint#instance-modes-preview)を使用する必要があります。 すべてのインストールで同じクライアント ID が使用されます。デバイスごとにエージェント ID を作成しないでください。 ローカル エージェントは、クライアント ID の代わりに [クライアント ID のメタデータ ドキュメント (CIMD)](https://learn.microsoft.com/ja-jp/entra/agent-id/client-id-metadata-documents) URL を使用することもできます。
 
-#### サポートされないフロー
+別のアプリケーションからユーザー アクセス トークンを受け取るホステッド エージェントには、このフローを使用しないでください。 代わりに OBO を使用してください。
 
-- エージェント アプリケーション モデルでは、セキュリティ境界を維持するために、特定の認証パターンが明示的に除外されます。 エージェントは対話型 (`/authorize`) フローではサポートされていないため、すべての認証がプログラムによって実行されます。
-- パブリック クライアント機能は使用できないため、すべてのエージェントが機密クライアントとして動作する必要があります。
-- Web リダイレクト URI は、同意フロー専用 (`response_type=none`) のブループリントで構成できますが、対話型トークンの取得には使用できません。 完全リダイレクト URI 機能は、クライアント アプリケーションで構成されます。
+実装とプロトコルの詳細については、次を参照してください。
 
-### コア プロトコル パターン
+- [Microsoft Entra IDを使用してローカル エージェントを認証する](https://learn.microsoft.com/ja-jp/entra/agent-id/authenticate-local-agent)
+- [OAuth 2.0 承認コードの付与](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-authorization-code-oauth-flow)
+- [Microsoft ID プラットフォームおよび OAuth 2.0 承認コード フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-auth-code-flow)
+- [パブリック クライアント アプリケーションと機密クライアント アプリケーション](https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-client-applications)
 
-エージェントは、次の 3 つの主要モードで動作できます。
+### サインインしているユーザーの代理として動作するホステッド エージェント
 
-- Microsoft Entra IDの通常のユーザーに代わって動作するエージェント (対話型エージェント)。 これは、通常の On-Behalf-Of フローです。
-- エージェント (自律型) 用に作成されたサービス プリンシパルを使用して、自身の代理で動作するエージェント。
-- そのエージェント専用に作成されたユーザー プリンシパルを使用して、自身の代理で動作するエージェント (独自のメールボックスを持つエージェントなど)。
+次の場合に OBO フローを選択します。
+
+- クライアント アプリケーションがユーザーをサインインさせます。
+- クライアントは、ユーザー アクセス トークンを使用して、ホストされているエージェントまたはその API を呼び出します。
+- エージェントは、ユーザーの ID と委任されたアクセス許可を使用してダウンストリーム API を呼び出す必要があります。
+
+ホストされたエージェントは機密性の高いクライアントです。 別の対話型サインインは開始されません。 代わりに、受信ユーザー アクセス トークンをダウンストリーム リソースへのトークンと交換します。 受信トークンは、エージェントのブループリントを対象としている必要があります。別のリソースに対して発行されたトークンをそのまま転送しないでください。
+
+マルチインスタンス エージェント ID の場合は、必要な委任されたアクセス許可をブループリントの継承可能なアクセス許可として構成し、管理者の同意を得ます。
+
+サインインしているユーザーが操作を開始しなかった場合は、OBO を使用しないでください。 自律的な作業にはアプリ専用アクセスを使用します。
+
+実装とプロトコルの詳細については、次を参照してください。
+
+- [エージェント OAuth フロー: On-Behalf-Of フロー](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-on-behalf-of-oauth-flow)
+- [Microsoft ID プラットフォームおよび OAuth 2.0 On-Behalf-Of フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-on-behalf-of-flow)
+- [エージェント ID ブループリントの継承可能なアクセス許可を構成する](https://learn.microsoft.com/ja-jp/entra/agent-id/configure-inheritable-permissions-blueprints)
+
+### 自身として機能するホステッド エージェント
+
+エージェントが次に該当する場合に、エージェント ID の偽装を使用するクライアント資格情報フローを選択します。
+
+- 資格情報を保護できるホステッド サービスで実行されます。
+- スケジュールされた、イベントドリブン、またはその他の自律的な作業を実行します。
+- ユーザーとしてではなく、エージェント ID としてリソースにアクセスします。
+
+マルチインスタンス エージェント ID の場合、ブループリントは最初に認証を行い、その子エージェント ID のトークン交換トークンを取得します。 エージェント ID は、そのトークンをクライアント資格情報フローのクライアント アサーションとして使用します。 代わりに、単一インスタンスのエージェント ID が、ブループリント上の共有クライアント ID と資格情報を使用して直接認証されます。 リソース トークンには、管理者によって付与されたアプリケーションのアクセス許可が含まれており、エージェント ID がアクターとして識別されます。
+
+ホスティング環境でサポートされている場合は、マネージド ID とフェデレーション ID 資格情報を使用します。 クライアント シークレットは使用しないでください。
 
 ### マネージド ID の統合
 
-マネージド ID は、推奨される資格情報の種類です。 この構成では、マネージド ID トークンは親エージェント ID ブループリントの資格情報として機能し、標準の MSI プロトコルは資格情報の取得に適用されます。 この統合により、エージェント ID は、資格情報の自動ローテーションやセキュリティで保護されたストレージなど、MSI のセキュリティと管理のすべての利点を受け取ることができます。
+Azure でホストされるエージェントの場合は、ホスティング サービスがマネージド ID を提供するときに、マネージド ID を優先します。 そのトークンは、構成されたフェデレーション ID 資格情報を使用して親ブループリントを認証します。マネージド ID のみを構成しても、エージェントへの API アクセスは許可されません。 ローカル開発者のAzure CLIサインインはマネージド ID ではありません。 ホスティング要件とローカル資格情報の代替方法については、「 [ブループリント資格情報の構成](https://learn.microsoft.com/ja-jp/entra/agent-id/create-blueprint#configure-credentials-for-the-agent-identity-blueprint)」を参照してください。
 
 Warnung
 
 セキュリティ リスクのために、エージェント ID ブループリントの運用環境では、クライアント シークレットをクライアント資格情報として使用しないでください。 代わりに、マネージド ID またはクライアント証明書を使用 [するフェデレーション ID 資格情報 (FIC)](https://learn.microsoft.com/ja-jp/entra/workload-id/workload-identity-federation-config-app-trust-managed-identity) などのより安全な認証方法を使用してください。 これらの方法により、アプリケーション構成内に機密性の高いシークレットを直接格納する必要がなくなり、セキュリティが強化されます。
 
-### Oauth プロトコル
+リソースがサインインしているユーザーのアクセス許可または同意を適用する必要がある場合は、アプリケーションのアクセス許可を使用しないでください。 代わりに、PKCE を使用する認可コード フローまたは OBO を使用してください。
 
-次の 3 つのエージェント OAuth フローがあります。
+実装とプロトコルの詳細については、次を参照してください。
 
-[Image: エージェントの oauth フローの図を示す図。]
+- [エージェント自律アプリの OAuth フロー](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-autonomous-app-oauth-flow)
+- [Microsoft ID プラットフォームと OAuth 2.0 クライアント資格情報フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-client-creds-grant-flow)
+- [ワークロード ID フェデレーション](https://learn.microsoft.com/ja-jp/entra/workload-id/workload-identity-federation)
 
-- [エージェントの On-Behalf-Of フロー](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-on-behalf-of-oauth-flow): 一般ユーザーの代理として活動するエージェント (インタラクティブ エージェント)。
-- [自律的なアプリ フロー](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-autonomous-app-oauth-flow): アプリのみの操作により、エージェント ID はユーザー コンテキストなしで自律的に動作できます。
-- [エージェントのユーザー アカウント フロー](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-user-oauth-flow): エージェント専用に作成されたユーザー プリンシパルを使用して、独自の代理で動作するエージェント。
+### 専用ユーザーとして機能する自律エージェント
+
+自律エージェントが、アプリケーション ID ではなくユーザーが使用できる機能を必要とする場合にのみ、エージェントのユーザー アカウントの偽装を選択します。 たとえば、エージェントには独自のメールボックスが必要な場合があります。
+
+[エージェントのユーザー アカウント](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-users)は、エージェントを使用しているユーザーのアカウントではなく、エージェントの専用ユーザー ID です。 エージェント ID は、エージェント固有のトークン交換を通じてこのアカウントを偽装します。 アクセスは、エージェント ID とエージェントのユーザー アカウントに割り当てられたアクセス許可によって制限されます。
+
+エージェントのユーザー アカウントは、無人作業を実行するためだけに作成しないでください。 リソースがアプリケーションのアクセス許可をサポートしている場合は、ワークロードがユーザー ID に依存しないように、アプリ専用アクセスを優先します。
+
+実装の詳細については、次を参照してください。
+
+- [エージェントのユーザー アカウント偽装プロトコル](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-user-oauth-flow)
+- [エージェントのユーザー アカウント](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-users)
+
+### 関連する認証の概念
+
+次の設定は認証に影響しますが、プロトコルの選択を置き換えることはありません。
+
+- **公開クライアントまたは機密クライアント** は、エージェントが資格情報を安全に保持できるかどうかを記述します。 詳細については、「 [パブリック クライアント アプリケーションと機密クライアント アプリケーション](https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-client-applications)」を参照してください。
+- **マネージド ID、証明書、シークレット、またはフェデレーション ID 資格情報**は、機密クライアントがその ID を証明する方法を示します。 可能な場合は、マネージド ID とフェデレーション ID 資格情報を優先します。
+- **CIMD または登録済みクライアント ID** は、パブリック クライアントを識別する方法を示します。 どちらのオプションでも、PKCE で承認コード フローを使用できます。
+- **リフレッシュ トークン** を使用すると、クライアントは元の承認を繰り返さずに新しいアクセス トークンを取得できます。 既存の委任されたセッションを続行します。これは独立した運用モデルではありません。
 <!-- /MSL-PAGE -->
 
 ---
@@ -988,16 +1028,18 @@ Warnung
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/agent-on-behalf-of-oauth-flow
 - Service: entra-id / agent-id
-- Article date: 2025-11-04
+- Article date: 2026-11-03
 - Summary: エージェント ID ブループリントとエージェント ID を含む OAuth 2.0 On-Behalf-Of フローを使用して、サインインしているユーザーに代わってエージェント アプリケーションが動作する方法について説明します。
 
-通常のサインインしているユーザーに代わって動作するエージェント (エージェント ID ブループリント) は、標準の OAuth 2.0 プロトコルとそのすべての機能を使用します。 ユーザー委任を使用すると、エージェント固有の偽装を含む標準の OAuth 2.0 On-Behalf-Of フローを使用して、サインインしているユーザーに代わってエージェント ID を操作できます。 エージェント ID には、OBO アクセスに必要な委任されたアクセス許可が割り当てられます。 データにアクセスするには、ユーザーからの同意が必要です。
+この記事では、通常のサインイン済みユーザーに代わって動作する、ホスト型の機密クライアント エージェントについて説明します。 以下のプロトコルは、**マルチ インスタンス**のエージェント ID に適用され、ブループリントによる偽装を使用します。 エージェント ID がダウンストリーム API にアクセスするには、委任されたアクセス許可とユーザーまたは管理者の同意が必要です。
 
-エージェントには、Microsoft Entra ID リソース (API) アプリケーションの機能があり、(OAuth2Permissions、AppURI) に必要な API 属性がサポートされています。 エージェント ID ブループリントでは、対話型承認 (`/authorize`) フローを直接開始することはできません。 クライアント アプリケーションからユーザー トークンを受け取り、OBO トークン交換を実行する必要があります。 Web リダイレクト URI は、同意フロー専用 (`response_type=none`) のブループリントで構成できますが、アプリ登録のリダイレクト URI と比較して機能が制限されています。
+単一インスタンスのエージェント ID は、共有クライアント ID とブループリントで構成された資格情報を使用して OBO を直接実行します。 ブループリント偽装トークンを使用したり、ブループリント プリンシパルからアクセス許可を継承したりすることはありません。 その要求とプレビューの同意の回避策については、 [単一インスタンスのエージェント ID を持つユーザーに代わってダウンストリーム API を呼び出す](https://learn.microsoft.com/ja-jp/entra/agent-id/authenticate-single-instance-agent#call-a-downstream-api-on-behalf-of-a-user)方法に関するページを参照してください。
+
+この機密クライアント パターンでは、エージェント ID のブループリントは対話型認証 (`/authorize`) フローを開始しません。 クライアント アプリケーションからユーザー トークンを受信し、OBO トークン交換を実行します。 ローカルで実行され、ユーザーを直接サインインさせるエージェントについては、「[Microsoft Entra IDを使用してローカル エージェントを認証する](https://learn.microsoft.com/ja-jp/entra/agent-id/authenticate-local-agent)」を参照してください。
 
 Important
 
-親ブループリントと同様に、子エージェント ID は対話型の `/authorize` フローを開始できません。 その結果、ユーザーは対話形式で同意を付与できません (子 ID に対してこれを試みると、エラー `AADSTS82014`が返されます)。 代わりに、親エージェント ID ブループリントで継承可能なアクセス許可を構成することで、必要な委任されたアクセス許可を事前に認証する必要があります。 管理者がブループリントでこれらのアクセス許可に対する同意を実際に付与していることを確認します。 その後、子エージェント ID は、対話型の同意プロンプトをトリガーすることなく、これらのスコープを継承します。 詳細なガイダンスについては、「 [エージェント ID ブループリントの継承可能なアクセス許可を構成する」を](https://learn.microsoft.com/ja-jp/entra/agent-id/configure-inheritable-permissions-blueprints)参照してください。
+この機密クライアント OBO パターンでは、子エージェント ID は対話型の `/authorize` フローを開始できません。 その結果、ユーザーはそれらに対して対話形式で同意を付与できません (子 ID に対してこれを試みると、エラー `AADSTS82014` が返されます)。 代わりに、親エージェント ID ブループリントで継承可能なアクセス許可を構成することで、必要な委任されたアクセス許可を事前承認する必要があります。 ブループリントに対して、管理者がこれらのアクセス許可を承認していることを確認してください。 その後、子エージェント ID は、対話型の同意プロンプトをトリガーせずに、これらのスコープを継承します。 詳細なガイダンスについては、「[エージェント ID ブループリントの継承可能なアクセス許可を構成する](https://learn.microsoft.com/ja-jp/entra/agent-id/configure-inheritable-permissions-blueprints)」を参照してください。
 
 Warnung
 
@@ -1005,13 +1047,13 @@ Microsoft は、これらのプロトコルを実装するには、Microsoft.Ide
 
 ### マネージド ID の統合
 
-マネージド ID は、推奨される資格情報の種類です。 この構成では、マネージド ID トークンは親エージェント ID ブループリントの資格情報として機能し、標準の MSI プロトコルは資格情報の取得に適用されます。 この統合により、エージェント ID は、資格情報の自動ローテーションやセキュリティで保護されたストレージなど、MSI のセキュリティと管理のすべての利点を受け取ることができます。
+Azure でホストされるエージェントの場合は、ホスティング サービスがマネージド ID を提供するときに、マネージド ID を優先します。 そのトークンは、構成されたフェデレーション ID 資格情報を使用して親ブループリントを認証します。マネージド ID のみを構成しても、エージェントへの API アクセスは許可されません。 ローカル開発者のAzure CLIサインインはマネージド ID ではありません。 ホスティング要件とローカル資格情報の代替方法については、「 [ブループリント資格情報の構成](https://learn.microsoft.com/ja-jp/entra/agent-id/create-blueprint#configure-credentials-for-the-agent-identity-blueprint)」を参照してください。
 
 ### プロトコルの手順
 
-エージェントは、対話型 (`/authorize`) フローではサポートされていません。 サポートされている許可の種類は、 `client_credential`、 `jwt-bearer`、および `refresh_token`です。 このフローには、エージェント ID ブループリント、エージェント ID、およびクライアント資格情報が含まれます。 クライアント資格情報には、クライアント シークレット、クライアント証明書、またはフェデレーション ID 資格情報 (FIC) を指定できます。 可能であれば、マネージド ID を使用して FIC を取得します。
+この OBO フローでは、対話型 (`/authorize`) 要求は使用されません。 サポートされている許可の種類は、 `client_credentials`、 `jwt-bearer`、および `refresh_token`です。 このフローには、エージェント ID ブループリント、エージェント ID、およびクライアント資格情報が含まれます。 クライアント資格情報は、クライアント シークレット、クライアント証明書、またはフェデレーション ID 資格情報 (FIC) です。 可能であれば、マネージド ID を使用して FIC を取得します。
 
-[Image: エージェントの代理トークン取得フローの図を示す図。]
+[Image: エージェントの On-Behalf-Of (OBO) トークン取得フローを示す図。]
 
 1. ユーザーはクライアントで認証を行い、ユーザー アクセス トークン (クライアント トークン Tc) を取得します。
 2. クライアントは、ユーザーの代わりに動作するように、ユーザー アクセス トークン (Tc) をエージェント ID ブループリントに送信します。 これは、エージェント ID ブループリントの OBO 交換に使用されるトークンです。
@@ -1028,6 +1070,7 @@ Microsoft は、これらのプロトコルを実装するには、Microsoft.Ide
     client_id=AgentBlueprint
     &scope=api://AzureADTokenExchange/.default
     &fmi_path=AgentIdentity
+    &client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer
     &client_assertion=TUAMI
     &grant_type=client_credentials
     ```
@@ -1049,16 +1092,16 @@ Microsoft は、これらのプロトコルを実装するには、Microsoft.Ide
     &assertion={Tc(aud=AgentIdentity Blueprint, oid=User)}
     &requested_token_use=on_behalf_of
     ```
-5. Microsoft Entra IDは、T1 と Tc の両方を検証した後、リソース トークンを返します。 次の対象ユーザーとリンケージの要件が適用されます。
+5. Microsoft Entra IDは、T1 と Tc の両方を検証した後、リソース トークンを返します。 以下の対象者とリンクに関する要件が適用されます:
 
-    - Tc (aud) == エージェント ID ブループリント クライアント ID。 ユーザー アサーションはブループリントの対象にする必要があります。別のリソース (たとえば、Microsoft Graph) の対象トークンは、`AADSTS50013`で拒否されます。
+    - Tc (aud) == エージェント ID ブループリントのクライアント ID。 ユーザー アサーションはブループリントの対象にする必要があります。別のリソース (たとえば、Microsoft Graph) の対象トークンは、`AADSTS50013`で拒否されます。
     - T1 は `scope=api://AzureADTokenExchange/.default`で取得されるため、その `aud` はブループリントではなくトークン交換リソースです。 Microsoft Entra IDは、T1 がブループリントにバインドされていること (その`azp`がブループリント)、T1 の`sub` (FMI パス) が交換を実行する子エージェント ID に解決されることを検証します。
 
 #### シーケンス図
 
 次のシーケンス図は、OBO フローを示しています
 
-[Image: エージェントの代理トークン取得フローのトークン シーケンスを示す図。]
+[Image: エージェントの代理実行 (OBO) トークン取得フローのトークン シーケンスを示す図。]
 
 #### 更新トークンのサポート
 
@@ -1197,7 +1240,7 @@ Microsoft エージェント ID では、エージェントの ID、ブループ
 
 組織は、Microsoft プラットフォーム、パートナー エコシステム、カスタム アプリケーション全体で AI エージェントを急速に導入しています。 エージェントの数と機能が増えるにつれて、組織はそれらを観察、管理、セキュリティで保護するための一元的な方法が必要です。
 
-[Microsoft Agent 365](https://learn.microsoft.com/ja-jp/microsoft-agent-365/overview) は、AI エージェントMicrosoftのコントロール プレーンです。 次のように組織を支援します:
+[Microsoft Agent 365](https://learn.microsoft.com/ja-jp/microsoft-agent-365/overview) は、Microsoft の AI エージェント向けコントロール プレーンです。 次のように組織を支援します:
 
 - 企業全体のエージェントを観察します。
 - エージェントがシステム、データ、ツールにアクセスする方法を管理します。
@@ -1212,7 +1255,7 @@ Microsoft Agent 365 内の主要な機能は、[agent レジストリ](https://l
 この変更により、次の操作が行われます。
 
 - **エージェント 365** は、エージェントの統合レジストリおよびコントロール プレーンになります。
-- **Microsoft Entra** は引き続きエージェント ID を介して ID 基盤を提供します。
+- **Microsoft Entra** は、Agent ID を通じて引き続き ID の基盤を提供しています。
 
 このアプローチにより、エージェントを検出して管理しながら、エージェント ID とアクセス制御にMicrosoft Entraを引き続き使用できます。
 
@@ -1281,10 +1324,10 @@ Microsoft 365 管理センター内のすべてのエージェントを表示す
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/agent-service-principals
 - Service: entra-id / agent-id
-- Article date: 2026-04-30
+- Article date: 2026-11-03
 - Summary: Microsoft Entra エージェント IDのエージェント サービス プリンシパルと、認証、アクセス許可、ライフサイクル管理における従来のサービス プリンシパルとの違いについて説明します。
 
-エージェント ID は、アプリケーションがMicrosoft Entra全体で使用するのと同じサービス プリンシパル インフラストラクチャ上に構築されますが、オブジェクトの種類は異なります。 Standard サービス プリンシパルは、静的で確定的なワークロード用に設計されており、独自の資格情報を直接使用して動作します。 エージェント ID は、ブループリントが各エージェント ID に代わってトークンを取得する委任モデルを追加し、一対多のブループリントリレーションシップをサポートし、割り当てられたスポンサーを必要とし、エージェント固有の監査エントリを生成します。
+エージェント ID は、アプリケーションがMicrosoft Entra全体で使用するのと同じサービス プリンシパル インフラストラクチャ上に構築されますが、オブジェクトの種類は異なります。 Standard サービス プリンシパルは、静的で確定的なワークロード用に設計されており、独自の資格情報を直接使用して動作します。 エージェント IDは、1 対 1 および 1 対多のブループリント関係をサポートし、スポンサーの割り当てが必要であり、エージェント固有の監査エントリを生成します。 また、複数インスタンスのブループリントでは、エージェント ID に代わってブループリントがトークンを取得する委任モデルも追加されます。
 
 この記事では、次の概念について説明します。
 
@@ -1294,7 +1337,7 @@ Microsoft 365 管理センター内のすべてのエージェントを表示す
 
 ### エージェント ID 設計図の主例
 
-エージェント ID ブループリント プリンシパルは、エージェント ID ブループリントがテナントでインスタンス化されるときに自動的に作成されます。 これらのサービス プリンシパルは、テナントのディレクトリ内のエージェント ID ブループリントのランタイム *表現* を提供し、インスタンスの作成やライフサイクル操作の管理などの操作をエージェント ID ブループリントで実行できるようにします。
+マルチ インスタンスのブループリントには、それが稼働する各テナントに、エージェント ID を持つブループリント プリンシパルが必要です。 管理された作成エクスペリエンスでは、これを自動的に作成できます。 Microsoft Graph を使用してブループリントを作成する際は、[エージェントのブループリント プリンシパルを作成](https://learn.microsoft.com/ja-jp/entra/agent-id/create-blueprint#create-an-agent-blueprint-principal)してください。 このサービス プリンシパルは、テナントのディレクトリ内のブループリントのランタイム *表現* を提供し、エージェント ID を作成し、そのライフサイクルを管理できるようにします。 単一インスタンスのブループリントには、このプリンシパルがありません。
 
 作成プロセスには、 `AgentIdentity.Create` や `ServicePrincipal.Manage.OwnedBy`などのアクセス許可を必要とする同意操作が含まれます。 エージェント ID ブループリント プリンシパルを使用すると、エージェント ID ブループリントは、エージェント ID の作成と管理に必要なMicrosoft Graph呼び出しのアプリ専用トークンを取得できます。 エージェント ブループリント自体は、Microsoft Graph操作のトークンを直接取得できないため、このプロセスは不可欠です。
 
@@ -1302,11 +1345,11 @@ Microsoft 365 管理センター内のすべてのエージェントを表示す
 
 エージェント ID は、新しい "エージェント" サブタイプ分類を使用してシングルテナント サービス プリンシパルとしてモデル化されます。 この設計では、エージェント固有の動作と制約を追加しながら、既存のMicrosoft Entra ID サービス プリンシパル インフラストラクチャを使用します。
 
-エージェント ID は、ParentID リレーションシップを通じて、親エージェント ID ブループリントからプロトコル プロパティを継承します。 エージェント ID は、独立して動作する標準のサービス プリンシパルとは異なり、偽装操作とトークン交換操作のために親エージェント ID ブループリントを必要とします。
+エージェント ID は、ParentID リレーションシップを通じて、親エージェント ID ブループリントからプロトコル プロパティを継承します。 マルチインスタンス ブループリントから作成されたエージェント ID では、偽装とトークン交換操作を行うために、ブループリントが必要です。 一方、単一インスタンスの Agent ID はブループリントの OAuth クライアント ID を共有し、トークンを直接要求します。 ブループリント上の資格情報を持つ機密クライアントとして、またはクライアント資格情報なしでパブリック クライアントとして動作できます。
 
 エージェントの操作に対してトークンが発行されたときに、エージェント ID に直接アクセス許可を付与し、サインイン ログに表示できます。 これらは、エージェントのアクセス許可とアクセスを管理するときに顧客が理由とする主要な ID として機能します。
 
-エージェント ID ブループリント プリンシパルは、アプリ専用トークンと適切なロールを持つMicrosoft Graph呼び出しを使用して、エージェント ID サービス プリンシパルを作成します。 作成プロセスによって親子関係が確立され、偽装に必要なフェデレーション ID 資格情報 (FIC) リレーションシップが構成されます。
+複数インスタンスのブループリントの場合、エージェント ID ブループリント プリンシパルは、アプリ専用トークンと適切なロールでMicrosoft Graph呼び出しを使用してエージェント ID サービス プリンシパルを作成します。 作成プロセスでは、親子関係が確立され、なりすましに必要なフェデレーション資格証明の資格情報間の関係が構成されます。
 
 ### アプリケーション サービス プリンシパルを使用して構築されたエージェント
 
@@ -1320,23 +1363,27 @@ Microsoft エージェント ID プラットフォームが導入される前は
 
 #### 偽装モデル
 
-Standard サービス プリンシパルは、独自の資格情報と ID を使用して動作します。 エージェント サービス プリンシパルは偽装モデルを使用します。エージェント ID ブループリントは各エージェント ID に代わってトークンを取得するため、ブループリントが実際のトークン交換を実行した場合でも、エージェント ID は結果のトークンと監査ログにクライアントとして表示されます。
+Standard サービス プリンシパルは、独自の資格情報と ID を使用して動作します。 複数インスタンスのエージェント ID は偽装モデルを使用します。エージェント ID ブループリントは、各子 ID に代わってトークンを取得するため、ブループリントが最初のトークン交換を実行した場合でも、エージェント ID は結果のトークンと監査ログにクライアントとして表示されます。
 
 この分離は、エージェント ID がアクセス許可と監査 ID を保持している間、ブループリントが認証資格情報を保持します。 ブループリントの資格情報の侵害は、その下にあるすべてのエージェント ID に影響します。そのため、ブループリントの数はセキュリティ境界の決定です。
 
+単一インスタンスのエージェント ID では、このなりすましの手順は行いません。 フローでクライアント認証が必要な場合は、ブループリント資格情報を使用して、共有クライアント ID を持つトークンを要求します。 要求の例については、「 [単一インスタンス エージェント ID の認証](https://learn.microsoft.com/ja-jp/entra/agent-id/authenticate-single-instance-agent)」を参照してください。
+
 #### 複数インスタンスのリレーションシップ
 
-標準アプリケーションには、アプリケーションとサービス プリンシパルの間に 1 対 1 のリレーションシップがあります。 エージェント アプリ モデルは 1 対多です。1 つのエージェント ID ブループリントで、テナント内またはテナント間で複数のエージェント ID サービス プリンシパルを生成できます。 各エージェント ID は、ブループリントからプロトコル プロパティを提供しますが、ダウンストリーム リソースに対する独自のアクセス許可を保持できます。
+マルチインスタンス モードでは、エージェント アプリ モデルは 1 対多です。1 つのエージェント ID ブループリントで、テナント内またはテナント間で複数のエージェント ID サービス プリンシパルを生成できます。 各エージェント ID は、ブループリントからプロトコル プロパティを提供しますが、ダウンストリーム リソースに対する独自のアクセス許可を保持できます。
+
+[単一インスタンス モード](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-blueprint#instance-modes-preview)では、リレーションシップは各テナントで 1 対 1 です。 ブループリントとその Agent ID のサービス プリンシパルは 1 つの OAuth クライアント ID を共有し、ブループリント プリンシパルは作成されません。
 
 #### 資格情報の管理
 
-Standard サービス プリンシパルは、独自の資格情報 (証明書、シークレット、またはマネージド ID) を管理し、それらを使用してトークンを直接取得します。 エージェント ID は資格情報を管理しません。 ブループリントは、すべての資格情報を保持し、それらを使用して各エージェント ID を偽装します。
+Standard サービス プリンシパルは、独自の資格情報 (証明書、シークレット、またはマネージド ID) を管理し、それらを使用してトークンを直接取得します。 機密エージェント ID の場合、ブループリントは資格情報を保持します。 複数インスタンスのブループリントでは、なりすましに使用されます。単一インスタンスのエージェント ID は、それらを直接使用します。 パブリック クライアント エージェント ID は、クライアント資格情報を送信しません。
 
 マネージド ID はブループリントでサポートされている資格情報の種類 (Azure で実行されているエージェントの最も安全なオプション) ですが、これらは資格情報*ブループリント*であり、エージェント ID 自体の代わりではありません。
 
 #### アクセス許可とロールの割り当て
 
-エージェント サービス プリンシパルは、アプリケーションのアクセス許可 (自律操作用) と委任されたアクセス許可 (対話型の代理操作の場合) の両方をサポートします。 アクセス許可は、エージェント ID に直接割り当てたり、ブループリントから継承したりできます。
+エージェント サービス プリンシパルは、アプリケーションのアクセス許可 (自律操作用) と委任されたアクセス許可 (対話型の代理操作の場合) の両方をサポートします。 アクセス許可は、エージェント ID に直接割り当てることができます。 複数インスタンスのエージェント ID は、ブループリント プリンシパルからアクセス許可を継承することもできます。
 
 `InheritDelegatedPermissions`が有効になっている場合、エージェント ID はブループリントから委任されたアクセス許可を継承します。これにより、多くのエージェント ID の同意管理が簡略化されます。 共有ベースラインには継承されたアクセス許可を使用し、ロール固有のアクセスには直接割り当てを使用します。
 
@@ -1354,12 +1401,14 @@ Standard サービス プリンシパルは、独自の資格情報 (証明書�
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/agent-token-claims
 - Service: entra-id / agent-id
-- Article date: 2025-11-04
+- Article date: 2026-11-06
 - Summary: 認証および承認フロー中にエンティティの種類、リレーションシップ、ロールを識別するために、Microsoft Entraのエージェント アプリケーションによって使用される特殊なトークン要求について説明します。
 
 エージェントは認証および認可フロー中に異なるエンティティタイプとその関係を特定するために、専門的なトークンクレームを使用します。 これらの請求により、代理店の運営における適切な帰属、保険証券評価、監査記録が可能になります。 本記事では、エージェントアプリケーションにおけるトークン請求について概説し、トークンがどのようにエージェントエンティティとその認証フローにおける役割を識別するかを詳述します。
 
 エージェント ID を使用するクライアントは、リソース サーバーで使用するために発行されたアクセス トークンを不透明として扱い、解析を試みないことを期待されます。 ただし、エージェントに発行されたアクセス トークンを受け取るリソース サーバーは、トークンを解析して検証し、承認のために要求を抽出する必要があります。
+
+リソース サーバーは、要求を使用する前に、署名、発行者、対象ユーザー、有効期間を検証する必要があります。 エージェント ID 要求は、呼び出し元とその関係を記述します。操作に必要な委任されたスコープまたはアプリケーション ロールは置き換えられません。 実装ガイダンスについては、 [ダウンストリーム API でのエージェント ID トークンの検証に関するトピックを](https://learn.microsoft.com/ja-jp/entra/agent-id/how-to-validate-agent-tokens-downstream-api)参照してください。
 
 ### コアトークンクレームタイプ
 
@@ -1467,11 +1516,11 @@ Note
 | `11` | エージェントアイデンティティ |
 | `13` | AgentIDUser |
 
-シナリオや検証ロジックに関係のない値は無視すべきです。 応募に関係のない値は無視しましょう。 これらの主張の価値の順序を決めないでください。
+シナリオまたは検証ロジックに関連しない値は無視します。 これらの主張の価値の順序を決めないでください。
 
 ### xms\_par\_app\_azp
 
-`xms_par_app_azp`請求は、認可当事者の親アプリケーション(`azp`または`appid`)を特定するために用いられます。 含まれている場合はGUIDです。 請求を使って親を特定することができます
+`xms_par_app_azp`要求は、承認されたパーティ (`azp`または`appid`) の親アプリケーションを識別します。 含まれている場合、その GUID は、作用するエージェント ID に関連付けられているエージェント ID ブループリントを識別します。
 
 監査のために親アプリケーションIDを記録してください。 Microsoft Entra IDサインイン ログには常に親 ID (使用可能な場合) が含まれるため、リソース サーバーでも同じ操作を行う必要があります。 承認決定に親アプリケーションIDを使うことは推奨されません。多くのエージェントが広範囲にアクセスしてしまうためです。
 
@@ -1485,14 +1534,14 @@ Note
 
 | 要求名 | 説明 |
 | --- | --- |
-| `tid ` | 顧客テナントのテナントID |
-| `idtyp ` | `user` (主語がユーザーであることを示す) |
-| `xms_idrel` | `1` (メンバーユーザーを示す場合、他にも可能性があります) |
+| `tid` | 顧客テナントのテナントID |
+| `idtyp` | `user` (件名がユーザーであることを示す) |
+| `xms_idrel` | `1` (メンバー ユーザーを示します。他のユーザーも可能) |
 | `azp` / `appid` | エージェント識別のアプリケーションID |
 | `scp` | エージェントのアイデンティティに付与された委任権限 |
 | `oid` | ユーザーのオブジェクトID |
 | `aud` | トークンのリソースオーディエンス |
-| `xms_act_fct` | `11` (エージェントアイデンティティ) |
+| `xms_act_fct` | `11` (AgentIdentity) |
 
 #### エージェントのアイデンティティが自律的に行動する
 
@@ -1501,13 +1550,13 @@ Note
 | 要求名 | 説明 |
 | --- | --- |
 | `tid` | 顧客テナントのテナントID |
-| `idtyp` | `app` (主題が申請であることを示す) |
-| `xms_idrel` | `7` (サービスプリンシパルを示す) |
+| `idtyp` | `app` (対象がアプリケーションであることを示す) |
+| `xms_idrel` | `7` (サービス プリンシパルを示す) |
 | `azp` / `appid` | エージェント識別のアプリケーションID |
 | `roles` | エージェント識別に付与された権限 |
 | `oid` | エージェント識別のオブジェクトID |
-| `xms_act_fct` | `11` (エージェントアイデンティティ) |
-| `xms_sub_fct` | `11` (エージェントアイデンティティ) |
+| `xms_act_fct` | `11` (AgentIdentity) |
+| `xms_sub_fct` | `11` (AgentIdentity) |
 | `aud` | トークンのリソースオーディエンス |
 | `scp` | 空か `/` (スコープなし)。 |
 
@@ -1518,12 +1567,12 @@ Note
 | 要求名 | 説明 |
 | --- | --- |
 | `tid` | 顧客テナントのテナントID |
-| `idtyp` | `user` (主語がユーザーであることを示す) |
-| `xms_idrel` | `1` (メンバーユーザーを示す場合、他にも可能性があります) |
+| `idtyp` | `user` (件名がユーザーであることを示す) |
+| `xms_idrel` | `1` (メンバー ユーザーを示します。他のユーザーも可能) |
 | `azp` / `appid` | エージェント識別のアプリケーションID |
 | `scp` | エージェントのアイデンティティに付与された委任権限 |
 | `oid` | エージェントのユーザー アカウントのオブジェクト ID |
-| `xms_act_fct` | `11` (エージェントの身分) |
+| `xms_act_fct` | `11` (エージェント ID) |
 | `xms_sub_fct` | `13` (エージェントのユーザー アカウント) |
 | `aud` | トークンのリソースオーディエンス |
 <!-- /MSL-PAGE -->
@@ -1535,7 +1584,7 @@ Note
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/agent-tokens
 - Service: entra-id / agent-id
-- Article date: 2025-11-10
+- Article date: 2026-11-06
 - Summary: トークンの種類、要求構造、認証フローなど、Microsoft エージェント ID プラットフォームのトークンについて説明し、トークンを使用してエージェント アプリケーションとリソース間のセキュリティで保護された通信を可能にする方法について説明します。
 
 トークンは、Microsoft エージェント ID プラットフォームでセキュリティで保護された通信と承認を可能にする基本的なセキュリティ メカニズムです。 この記事では、エージェント アプリのシナリオでトークンがどのように機能するかについて説明します。
@@ -1556,7 +1605,7 @@ Note
 - アクター ファセット要求 (`xms_act_fct`): トークン フロー内でアクションを実行するエンティティを特定します。 これらの要求により、システムは、アクセスを実際に要求しているユーザーや操作を実行しているユーザーを把握できます。
 - サブジェクト ファセット要求 (`xms_sub_fct`): 操作が実行されている最終的なサブジェクトを特定します。 複雑な委任シナリオでも適切な帰属を可能にします。
 - ID の種類の要求 (`idtyp`): ユーザーとアプリケーションのコンテキストを区別し、適切なポリシー アプリケーションとセキュリティの適用を有効にします。
-- ID 関係要求 (`xms_idrel`): マルチテナントとゲスト アクセスのシナリオをサポートする、トークンのサブジェクトとリソース テナントの間の関係について説明します。
+- ID 関係クレーム (`xms_idrel`): トークンのサブジェクトとリソース テナントの間の関係を説明し、マルチテナントとゲスト アクセスのシナリオをサポートします。
 
 ### トークン フロー パターン
 
@@ -1564,10 +1613,10 @@ Note
 
 #### ユーザー委任シナリオでのトークン
 
-ユーザー委任シナリオでは、エージェント アプリケーションがユーザーに代わって動作できます。 このシナリオでは、トークンによってユーザー ID が保持され、エージェント ID ブループリントが動作エンティティとして識別されます。 On-Behalf-of (OBO) プロトコルでは、トークンの対象ユーザーがクライアント ID と一致する必要があります。 ただし、エージェント ID (エージェント ID) の場合、受信トークンにはエージェント ID ブループリントの対象ユーザーが含まれます。 このシナリオでは、トークンには次の重要な特性があります。
+ユーザー委任シナリオを使用すると、エージェントはユーザーに代わって操作できます。 ダウンストリーム アクセス トークンは、ユーザーの ID をサブジェクトとして保持し、エージェント ID をアクターとして識別します。 マルチインスタンス エージェントの場合、受信したユーザー トークンはブループリントのクライアント ID を対象とします。 単一インスタンス エージェントの場合、ブループリントとエージェント アイデンティティによって共有されるクライアント ID を対象とします。 ダウンストリーム トークンは、エージェントではなく、呼び出される API を対象とします。 このシナリオでは、トークンには次の重要な特性があります。
 
 - 操作全体でユーザー ID コンテキストを維持する
-- エージェント ID ブループリントに付与された委任されたアクセス許可を含める
+- エージェント ID に付与された委任されたアクセス許可を直接、またはサポートされているブループリントの継承を通じて含めます。
 - ユーザー レベルとアプリケーション レベルの両方でポリシー評価を有効にする
 - 対話型操作とバックグラウンド操作の両方をサポートする
 
@@ -1575,11 +1624,11 @@ Note
 
 #### アプリケーションのみのシナリオでのトークン
 
-アプリケーションのみのシナリオは、エージェント ID ブループリントがユーザー コンテキストなしで自身の代わりに動作する自律的な操作を表します。
+アプリケーション専用シナリオとは、エージェント ID がユーザー コンテキストなしで、自身のために自律的に動作するシナリオを指します。
 
 このシナリオでは、トークンには次の重要な特性があります。
 
-- エージェントIDブループリント自体のIDを表す
+- エージェント ID をアクターとサブジェクトの両方として表します。
 - テナント管理者によって直接割り当てられたアプリケーション レベルのアクセス許可を含める
 - 許可されたアクセス許可の境界内でスコープ外のアクセスを有効にします。 委任されたアクセス許可は適用されません。
 - 完全に自律的なバックグラウンド操作をサポートする
@@ -1595,7 +1644,7 @@ Note
 - スコープ付き委任されたアクセス許可を含める
 - エージェント ID への明示的な割り当てを要求する
 
-このシナリオでは、エージェント ID ブループリントによってエージェント ID が偽装され、割り当てられたエージェントのユーザー アカウントが偽装されます。 アクセスのスコープは、エージェント ID に割り当てられた委任されたアクセス許可に設定されるため、ユーザー コンテキストを使用して操作する場合でも、エージェントが付与されたアクセス許可を超えないようにします。 エージェントのユーザー アカウントは、エージェント ID に割り当てられている場合にのみ使用でき、個別に認証することはできません。
+ブループリント交換パターンでは、エージェント ID ブループリントによってエージェント ID が偽装され、割り当てられたエージェントのユーザー アカウントが偽装されます。 アクセスのスコープは、エージェント ID に割り当てられた委任されたアクセス許可に設定されるため、ユーザー コンテキストを使用して操作する場合でも、エージェントが付与されたアクセス許可を超えないようにします。 エージェントのユーザー アカウントは、エージェント ID に割り当てられている場合にのみ使用でき、個別に認証することはできません。
 
 ### 非エージェント API の統合
 
@@ -1607,11 +1656,13 @@ Note
 
 ### テナント モデルとトークンの動作
 
-すべてのトークンには、組織のテナントを表すテナント ID (`tid`) が含まれています。 トークンは、エージェント ID のテナント内でバインドされます。 各エージェント ID は、運用テナントをスコープとするトークンを受け取ります。 エージェント ID は、割り当てられた顧客テナントの外部のリソースにアクセスできません。 権限の継承は、親エンティティから子エンティティに直接伝達されます。
+すべてのトークンには、組織のテナントを表すテナント ID (`tid`) が含まれています。 トークンは、エージェント ID のテナント内でバインドされます。 各エージェント ID は、運用テナントをスコープとするトークンを受け取ります。 エージェント ID は、割り当てられた顧客テナントの外部のリソースにアクセスできません。 サポートされているアクセス許可の継承は、マルチインスタンスのブループリントと子の間の交換に適用されます。単一インスタンス エージェントには直接許可があり、ブループリント プリンシパルはありません。
 
 ### トークンの検証
 
 エージェント ID を使用するクライアントは、リソース サーバーで使用するために発行されたアクセス トークンを不透明として扱い、解析を試みないことを期待されます。 ただし、エージェントに発行されたアクセス トークンを受け取るリソース サーバーは、トークンを解析して検証し、承認のために要求を抽出する必要があります。
+
+API の認証ミドルウェアを使用して、クレームを読み取る前にトークンを検証します。 フレームワークのセットアップとアクセス許可の適用については、[Microsoft Entra IDを使用した Web API のセキュリティ保護](https://learn.microsoft.com/ja-jp/entra/agent-id/how-to-validate-agent-tokens-downstream-api)に関するページを参照してください。
 
 リソース サーバーは、次の方法でエージェント トークンを検証する必要があります。
 
@@ -1627,7 +1678,9 @@ Note
 - 適切な条件付きアクセス ポリシーを適用する
 - 正確な監査ログを生成する
 
-検証プロセスの例として、次のアクションを実行します。
+### エージェント ID からトークンを検証する
+
+API でサポートされている認証ライブラリを使用して、エージェント ID またはその専用ユーザー アカウントに対して発行されたトークンを検証します。 署名、発行者、対象ユーザー、有効期間を検証し、必要な範囲またはロールを適用します。 [ダウンストリーム API でエージェント トークンを検証する](https://learn.microsoft.com/ja-jp/entra/agent-id/how-to-validate-agent-tokens-downstream-api)を参照してください。 次の ID メタデータ チェックは、トークンの検証や API 承認に取って代わるものではありません。
 
 - エージェント ID とエージェント ブループリントに対してトークンが発行されたかどうかを確認します。
 
@@ -1646,95 +1699,105 @@ Note
 
 トークン要求は、包括的な監査証跡の基盤を提供します。
 
-- `azp` は、クライアント帰属のために要求されたエージェントのIDを識別します
-- `oid` は、リソース アクセス属性のサブジェクトを識別します
-- `xms_act_fct`と`xms_sub_fct`は詳細なフロー分析を可能にする
+- `azp` は、クライアント帰属のための要求エージェント ID を特定する
+- `oid` は、リソース アクセス属性のサブジェクトを特定する
+- `xms_act_fct` と `xms_sub_fct` は詳細なフロー分析を可能にする
 - `tid` ログ内の適切なテナント コンテキストが保証されます
 <!-- /MSL-PAGE -->
 
 ---
 
 <!-- MSL-PAGE {"url":"entra/agent-id/agent-user-oauth-flow"} -->
-## エージェントのユーザー アカウント偽装プロトコル - Microsoft Entra Agent ID
+## Microsoft 365でエージェントのユーザー アカウントを使用する - Microsoft Entra Agent ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/agent-user-oauth-flow
 - Service: entra-id / agent-id
-- Article date: 2025-10-30
-- Summary: OAuth 2.0 トークン交換でエージェントのユーザー アカウント偽装プロトコルを使用して、エージェントのユーザー アカウントを介してエージェント ID がユーザー コンテキストで動作する方法について説明します。
+- Article date: 2026-11-05
+- Summary: Teams、Exchange、SharePoint、ユーザーベースの Microsoft 365 サービスにおいて、自律型エージェントがエージェントのユーザー アカウントを必要とする場合について説明します。
 
-エージェントのユーザー アカウントの偽装により、エージェント ID はエージェントのユーザー アカウントを介してユーザー コンテキストで動作し、ユーザーのアクセス許可と自律的な操作を組み合わせて使用できます。 このシナリオでは、エージェント ID ブループリント (アクター 1) が、FIC を使用してエージェントのユーザー アカウント (サブジェクト) を偽装するエージェント ID (アクター 2) を偽装します。 アクセスの範囲はエージェントIDに割り当てられた委任された権限です。 エージェントのユーザー アカウントは、1 つのエージェント ID でのみ偽装できます。
+ほとんどの自律エージェントは、エージェント ID とアプリケーションのアクセス許可を使用して API を呼び出す必要があります。 Microsoft 365 ワークロードにユーザー オブジェクトが必要な場合にのみ、エージェントのユーザー [アカウント](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-users)を作成します。
 
-Warnung
+エージェントのユーザー アカウントは、エージェントの専用ユーザー ID です。 対話型エージェントのサインイン ユーザーではありません。 各アカウントは、エージェント ID と 1 対 1 の関係にあります。
 
-Microsoft は、これらのプロトコルを実装するには、Microsoft.Identity.Web や Microsoft Entra ID Auth SDK（サイドカー）ライブラリなどの承認済み SDK を使用することを推奨しています。 これらのプロトコルの手動実装は複雑でエラーが発生しやすく、SDK を使用すると、セキュリティとベスト プラクティスへの準拠が保証されます。
+### エージェントにユーザー オブジェクトが必要かどうかを判断する
 
-### マネージド ID の統合
+| Scenario | エージェントのユーザー アカウントは必要ですか? | Guidance |
+| --- | --- | --- |
+| アプリケーションのアクセス許可をサポートする API を呼び出す | No | エージェント ID とアプリ専用アクセスを使用します。 |
+| エージェントを Microsoft Teams チームのメンバーとして追加する | Yes | チーム メンバーシップはディレクトリ ユーザーに割り当てられます。 詳細は、[チームにメンバーを追加する](https://learn.microsoft.com/ja-jp/graph/api/team-post-members)を参照してください。 |
+| エージェントに独自のExchange Online メールボックスを付与する | Yes | メールボックスはユーザー オブジェクト用にプロビジョニングされます。 [Exchange Onlineでのユーザー メールボックスの作成を](https://learn.microsoft.com/ja-jp/exchange/recipients-in-exchange-online/create-user-mailboxes)参照してください。 |
+| SharePoint または OneDrive の項目を、ユーザーとしてエージェントと直接共有する | Yes | 共有の受信者として、エージェントのユーザー アカウントを使用します。 [ファイルとフォルダーの共有を](https://learn.microsoft.com/ja-jp/sharepoint/modern-experience-sharing-permissions)参照してください。 |
+| ユーザーごとにライセンスが付与されたMicrosoft 365 サービスを使用する | Yes | サービスに必要なライセンスのみを割り当てます。 [「ユーザーにライセンスを割り当てる」を](https://learn.microsoft.com/ja-jp/microsoft-365/admin/manage/assign-licenses-to-users)参照してください。 |
 
-マネージド ID は、推奨される資格情報の種類です。 この構成では、マネージド ID トークンは親エージェント ID ブループリントの資格情報として機能し、標準の MSI プロトコルは資格情報の取得に適用されます。 この統合により、エージェント ID は、資格情報の自動ローテーションやセキュリティで保護されたストレージなど、MSI のセキュリティと管理のすべての利点を受け取ることができます。
+エージェントが人の立ち会いなしに稼働するという理由だけで、エージェント用のユーザー アカウントを作成しないでください。 ターゲット サービスがアプリケーションのアクセス許可またはワークロード固有のアプリケーション アクセス制御をサポートしている場合は、代わりにエージェント ID を使用します。
 
-### プロトコルの手順
+### アクセスのプロビジョニング
 
-プロトコルの手順を次に示します。
+1. [エージェントのユーザー アカウントを作成](https://learn.microsoft.com/ja-jp/entra/agent-id/create-delete-agent-user-account) し、エージェント ID に関連付けます。
+2. 必要なMicrosoft 365 ライセンスのみをアカウントに割り当てます。
+3. 前の表のサービス ドキュメントに従って、必要なチームにアカウントを追加するか、メールボックスをプロビジョニングするか、必要なSharePointリソースを共有します。
+4. ワークロードに必要な Microsoft 365 のスコープ (`Mail.ReadWrite` や `Files.ReadWrite`など) について、[エージェント ID に委任されたアクセス許可を付与](https://learn.microsoft.com/ja-jp/entra/agent-id/grant-agent-access-microsoft-365)します。 エージェント ID は、エージェントのユーザー アカウントとして認証するときに、これらの委任されたアクセス許可を使用します。
 
-[Image: エージェントのユーザーアカウントトークン取得フローを示す図。]
+ユーザー オブジェクトを作成しても、チーム、メールボックス、サイト、ファイル、または API へのアクセスは許可されません。 ワークロード固有の割り当てを個別に完了します。
 
-1. エージェント ID ブループリントは、エージェント ID の偽装に使用する交換トークン (T1) を要求します。 エージェント ID ブループリントは、FIC として使用されるシークレット、証明書、またはマネージド ID トークンである可能性があるクライアント資格情報を提示します。
+### エージェントのユーザー アカウントとして認証する
 
-    Warnung
+エージェントのユーザー アカウント フローには、サインインしているユーザーは含まれません。 `WithAgentUserIdentity`を使用して、専用ユーザー アカウントを識別します。 *Microsoft.Identity.Web.AgentIdentities* は、エージェント ID トークンの交換を行います。
 
-    セキュリティ リスクのために、エージェント ID ブループリントの運用環境では、クライアント シークレットをクライアント資格情報として使用しないでください。 代わりに、マネージド ID またはクライアント証明書を使用 [するフェデレーション ID 資格情報 (FIC)](https://learn.microsoft.com/ja-jp/entra/workload-id/workload-identity-federation-config-app-trust-managed-identity) などのより安全な認証方法を使用してください。 これらの方法により、アプリケーション構成内に機密性の高いシークレットを直接格納する必要がなくなり、セキュリティが強化されます。
+この例では、ブループリントから子へのトークンExchangeを使用します。 `Microsoft.Identity.Web.AgentIdentities`（`AddAgentIdentities()`、、トークン取得、HTTP クライアント、トークン キャッシュを含む）を再利用します。 ランタイムでブループリントのクライアント ID と資格情報を構成します。子エージェント ID のクライアント ID とそれに関連付けられているユーザー アカウントを `WithAgentUserIdentity`に渡します。 このエージェント ID Exchange の登録を省略する、単一インスタンスのアプリのみのセットアップに代わるものにしないでください。
 
-    ```
-    POST /oauth2/v2.0/token
-    Content-Type: application/x-www-form-urlencoded
-    
-    client_id=AgentBlueprint
-    &scope=api://AzureADTokenExchange/.default
-    &fmi_path=AgentIdentity
-    &client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer
-    &client_assertion=TUAMI
-    &grant_type=client_credentials
-    ```
+次のコードは、完全なホストではなく、エンドポイント フラグメントです。 その`using` ディレクティブを`Program.cs`の先頭にマージし、そのマッピングを`app.Run()`の前に配置します。 メールボックス エンドポイントを公開する前に [、受信 `AgentUser` 承認ポリシー](https://learn.microsoft.com/ja-jp/entra/agent-id/control-user-access-agents#enforce-app-roles-in-the-agent-api) を構成します。 呼び出し元が指定した値ではなく、信頼されたアプリケーション構成からエージェントとアカウントを解決します。
 
-    TUAMI は、ユーザー割り当てマネージド ID (UAMI) の MSI トークンです。 これにより、トークン T1 が返されます。
-2. エージェント ID は、エージェントのユーザー アカウントの偽装に使用するトークン (T2) を要求します。 エージェント ID は、クライアント アサーションとして T1 を提示します。 Microsoft Entra IDは、T1 (aud) == エージェント ID の親アプリ == エージェント ID ブループリントを検証した後、エージェント ID に T2 を返します。
+UPN を使用してエージェントのユーザー アカウントを特定します:
 
-    ```
-    POST /oauth2/v2.0/token
-    Content-Type: application/x-www-form-urlencoded
-    
-    client_id=AgentIdentity
-    &scope=api://AzureADTokenExchange/.default
-    &client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer
-    &client_assertion={T1}
-    &grant_type=client_credentials
-    ```
+```csharp
+using System.Net.Http.Headers;
+using System.Security.Claims;
+using Microsoft.Identity.Abstractions;
+using Microsoft.Identity.Web;
 
-    これにより、トークン T2 が返されます。
-3. エージェント ID は、T1 と T2 の両方を含む OBO トークン交換要求をMicrosoft Entra IDに送信します。 Microsoft Entra IDは、T2 (aud) == エージェント ID を検証します。
+app.MapGet("/mailbox", async (
+    IAuthorizationHeaderProvider authorizationHeaderProvider,
+    IHttpClientFactory httpClientFactory) =>
+{
+    var options = new AuthorizationHeaderProviderOptions()
+        .WithAgentUserIdentity("<agent-identity-client-id>", "<agent-user-upn>");
 
-    ```
-    POST /oauth2/v2.0/token
-    Content-Type: application/x-www-form-urlencoded
-    
-    client_id=AgentIdentity
-    &scope=https://resource.example.com/scope1
-    &client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer
-    &client_assertion={T1}
-    &user_federated_identity_credential={T2}
-    &username=agentuser@contoso.com
-    &grant_type=user_fic
-    &requested_token_use=on_behalf_of
-    ```
-4. Microsoft Entra IDリソース トークンを発行します。
+    string authorizationHeader = await authorizationHeaderProvider
+        .CreateAuthorizationHeaderForUserAsync(
+            ["https://graph.microsoft.com/.default"],
+            options,
+            new ClaimsPrincipal());
 
-#### シーケンス図
+    HttpClient client = httpClientFactory.CreateClient();
+    client.DefaultRequestHeaders.Authorization =
+        AuthenticationHeaderValue.Parse(authorizationHeader);
 
-次のシーケンス図は、エージェントのユーザー アカウントの偽装フローを示しています
+    using HttpResponseMessage response =
+        await client.GetAsync("https://graph.microsoft.com/v1.0/me/messages");
+    response.EnsureSuccessStatusCode();
 
-[Image: エージェントのユーザーアカウントトークン取得フローのトークンシーケンスを示す図。]
+    return Results.Content(
+        await response.Content.ReadAsStringAsync(),
+        "application/json");
+})
+.RequireAuthorization("AgentUser");
+```
 
-エージェントのユーザー アカウントの偽装には、エージェント ID ブループリント→エージェント ID→エージェントのユーザー アカウントというパターンに従う資格情報の連鎖が必要です。 このチェーンの各手順では、前の手順のトークンを資格情報として使用し、セキュリティで保護された委任経路を作成します。 特権エスカレーション攻撃を防ぐために、両方のフェーズで同じクライアント ID を使用する必要があります。
+または、オブジェクト ID でアカウントを識別します。
+
+```csharp
+var options = new AuthorizationHeaderProviderOptions()
+    .WithAgentUserIdentity("<agent-identity-client-id>", Guid.Parse("<agent-user-object-id>"));
+```
+
+ユーザーがサインインしていないため、 `new ClaimsPrincipal()` を渡します。 ユーザー ID は、要求コンテキストではなく、`WithAgentUserIdentity` から取得されます。 エージェントのユーザー アカウントに、ワークロードに必要な委任されたアクセス許可のみを付与します。 トークン交換を直接実装しないでください。
+
+プロトコル モデルとセキュリティの制約については、[Microsoft Entra エージェント ID 内の OAuth プロトコル](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-oauth-protocols#autonomous-agent-that-acts-as-a-dedicated-user)を参照してください。 完全な API リファレンスについては、[GitHub の Microsoft.Identity.Web](https://github.com/AzureAD/microsoft-identity-web)を参照してください。
+
+承認された受信呼び出し元の場合、 `/mailbox` 呼び出しが成功すると、呼び出し元のメールボックスではなく、構成された **エージェント ユーザーの** メッセージが返されます。 空のメッセージ コレクションは有効な場合があります。 呼び出しが失敗した場合は、ID からアカウントへの関連付け、委任された許可、Exchangeメールボックスのプロビジョニングを個別に確認します。 このサンプルは、そのステータスを受信呼び出し元に転送するのではなく、ダウンストリームの非成功ステータスで例外をスローします。
+
+テスト専用リソースの場合は、作成したワークロード固有のアクセスを削除した後、[エージェントのユーザー アカウントを削除する](https://learn.microsoft.com/ja-jp/entra/agent-id/create-delete-agent-user-account) に従ってください。 共有メールボックスまたはアカウントを削除しないでください。
 <!-- /MSL-PAGE -->
 
 ---
@@ -1744,18 +1807,18 @@ Microsoft は、これらのプロトコルを実装するには、Microsoft.Ide
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/agent-users
 - Service: entra-id / agent-id
-- Article date: 2025-11-04
-- Summary: この記事では、エージェントのユーザー アカウントの概念、Microsoft Entra ID内での機能、およびエージェント ID との関係について説明します。
+- Article date: 2026-11-06
+- Summary: エージェントに独自のユーザー アカウントが必要となるタイミング、そのアカウントが親エージェント ID とどのように関連しているか、およびどのような認証およびアクセス制限が適用されるかについて説明します。
 
-エージェントのユーザー アカウントは、エージェントと人間のユーザー機能の間のギャップを埋めるために設計された特殊な ID の種類です。 エージェントのユーザー アカウントを使用すると、AI を利用したアプリケーションは、適切なセキュリティ境界と管理制御を維持しながら、ユーザー ID を必要とするシステムやサービスと対話できます。 これにより、組織は、人間のユーザーと同様の機能を使用してエージェントのアクセスを管理できます。
+エージェントがリソースにアクセスするために独自のユーザー ID を必要とする場合にのみ、エージェントのユーザー アカウントを作成します。 このオプションのアカウントは親エージェント ID に属するものであり、エージェントにサインインする人間のユーザーではありません。 サインインしている人間に代わってエージェントが API を呼び出す場合は、[ユーザーが委任したアクセス](https://learn.microsoft.com/ja-jp/entra/agent-id/aspnet-core-call-custom-api-as-user)を使用します。
 
 ### エージェントのユーザー アカウント シナリオの例
 
 エージェントがユーザーに代わってタスクを実行したり、自律アプリケーションとして動作したりするには不十分な場合があります。 特定のシナリオでは、エージェントはユーザーとして機能し、基本的にデジタル ワーカーとして機能する必要があります。 エージェントのユーザー アカウントが適用されるシナリオの例を次に示します。
 
 - 組織には、メールボックス、チャット アクセス、人事システムへの組み込みを持つチーム メンバーとして機能する長期的なデジタル従業員が必要です。
-- エージェントは、ユーザー ID のみが使用できる API またはリソースにアクセスする必要があります
-- エージェントは、チーム メンバーとして共同作業ワークフローに参加する必要があります
+- エージェントは、ユーザー ID でのみ利用できる API やリソースにアクセスする必要があります。
+- エージェントは、チーム メンバーとしてコラボレーション ワークフローに参加する必要があります。
 
 このような理由から、エージェントのユーザー アカウントが作成されます。 エージェントのユーザー アカウントは省略可能であり、エージェントがユーザーとして機能するか、ユーザー アカウントに制限されたリソースにアクセスする必要がある対話のためにのみ作成する必要があります。
 
@@ -1786,9 +1849,9 @@ Microsoft は、これらのプロトコルを実装するには、Microsoft.Ide
 
 エージェントのユーザー アカウントの認証モデルは、人間のユーザー アカウントと大きく異なります。
 
-- **フェデレーション ID 資格情報**: 認証は、エージェントのユーザー アカウントに割り当てられた資格情報によって行われます。 運用システムでは、フェデレーション ID 資格情報 (FIC) を使用します。 これらの資格情報は、エージェント ID ブループリントとエージェント ID の両方を認証するために使用されます。 ユーザーに割り当てられた資格情報は、エージェント エコシステム全体の認証に使用されます。
+- **ブループリント資格情報**: ブループリントは、構成された資格情報 (フェデレーション ID 資格情報など) を使用して認証します。 関連付けられたエージェント ID は、その親リレーションシップを通じて専用エージェント ユーザーのトークンを取得します。 フェデレーション資格情報、パスワード、または証明書をエージェント ユーザー アカウントに直接割り当てないでください。 交換については、「 [エージェント ユーザーの OAuth フロー](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-user-oauth-flow)」を参照してください。
 - **制限付き資格情報モデル**: エージェントのユーザー アカウントには、パスワードなどの通常の資格情報がありません。 その代わり、親リレーションシップを通じて提供された資格情報の使用に限定されます。 資格情報に対するこの制限と対話型サインインの制限により、エージェントのユーザー アカウントを標準のユーザー アカウントのように使用できなくなります。
-- **偽装メカニズム**: 関連付けられているエージェント ID は、その子エージェントのユーザー アカウントを偽装できます。 これにより、親のビジネス ロジックはトークンを取得し、必要に応じてエージェントのユーザー アカウントとして機能できます。
+- **借用のメカニズム**: 関連付けられているエージェント ID は、その子エージェントのユーザー アカウントを借用できます。 これにより、親のビジネス ロジックはトークンを取得し、必要に応じてエージェントのユーザー アカウントとして機能できます。
 
 ### エージェントのユーザー アカウントの機能
 
@@ -1821,74 +1884,51 @@ Microsoft Graph API を介してエージェントのユーザー アカウン�
 ---
 
 <!-- MSL-PAGE {"url":"entra/agent-id/authentication-with-auth-sdk-sidecar"} -->
-## Microsoft Entra ID認証 SDK (サイドカー) を使用した認証 - Microsoft Entra Agent ID
+## Microsoft Entra ID認証 SDK サイドカーを使用した認証 - Microsoft Entra Agent ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/authentication-with-auth-sdk-sidecar
 - Service: entra-id / agent-id
-- Article date: 2026-04-28
-- Summary: シークレットがエージェント コードを入力しないように、Auth SDK (サイドカー) Microsoft Entra IDが AI エージェントの資格情報とトークンを管理する方法について説明します。
+- Article date: 2026-11-05
+- Summary: ASP.NET Core以外のフレームワークに組み込まれているエージェントで Microsoft Entra ID Auth SDK サイドカーを使用するタイミングと方法について説明します。
 
-[Microsoft Entra ID認証 SDK (サイドカー)](https://mcr.microsoft.com/en-us/product/entra-sdk/auth-sidecar/about) は、AI エージェントの認証とトークン操作を処理します。 これは、クライアント資格情報の交換、代理フロー、トークン ライフサイクル管理を処理する、エージェントの隣の 2 番目のコンテナーとして実行されます。 この記事では、Microsoft Entra ID認証 SDK (サイドカー) の設計パターン、動作方法、および関係する ID オブジェクトについて説明します。
+クラウド エージェントが ASP.NET Core と Microsoft.Identity.Web で構築されていない場合は、Microsoft Entra ID Auth SDK サイドカーを使用します。 サイドカーはエージェントの横で実行され、ブループリント資格情報を保持し、トークンを取得してキャッシュし、承認ヘッダーを返すか、ダウンストリーム API を呼び出します。
 
-### Microsoft Entra ID認証 SDK (サイドカー) を使用する理由
+エージェントは、共有ネットワーク名前空間内で `localhost` を介してサイドカーと通信します。 サイドカー エンドポイントをパブリックに公開しないでください。
 
-AI エージェントはダウンストリーム API を呼び出すために認証情報を必要としますが、エージェント認証に対する一般的なアプローチは十分ではありません。
+### この統合を選択
 
-- **エージェント コードでハードコーディングされたシークレット:** すべてのエージェント イメージには、アプリの `client_secret`のコピーが保持されます。 脆弱性の悪用、ログの漏洩、または忘れたファイル `.env` が Git にコミットされると、完全なテナントが露呈します。
-- **すべての委任されたユーザー トークン:** エージェントは、人間が存在する場合にのみ動作できます。 すべての呼び出しが同じサービス プリンシパルとして扱われるため、個別の監査ができなくなります。
+エージェントで次を行う必要がある場合は、サイドカーを使用します。
 
-Microsoft Entra エージェント IDは、各エージェントに独自の ID を付与します。 サイドカー パターンでは、すべての資格情報処理をエージェント コードの外部に保持することで、その ID を簡単に使用できます。
+- その Agent ID を使用して API を呼び出します。
+- On-Behalf-Of (OBO) を使用して、サインインしているユーザーとして API を呼び出します。
+- 受信ユーザー トークンを検証し、そのクレームを読み取る。
+- エージェント コードを変更せずに認証情報ソースを変更する。
 
-### Microsoft Entra ID認証 SDK (サイドカー) のしくみ
+ASP.NET Coreエージェントの場合は、代わりにこのドキュメントに記載されている統合された Microsoft.Identity.Web のガイダンスを使用してください。
 
-[Microsoft Entra ID Auth SDK (サイドカー)](https://mcr.microsoft.com/en-us/product/entra-sdk/auth-sidecar/about) は、ポッドローカル ネットワーク上の HTTP エンドポイントを公開するコンテナーとして実行されます。 次の責任を担います。
+### サイドカーのしくみ
 
-- クライアント資格情報を `login.microsoftonline.com`と交換します。
-- 自律フロー内のエージェント ID のクライアント資格情報またはフェデレーション ID 資格情報 (FIC) を使用してトークンを取得します。
-- ユーザー コンテキスト呼び出しの代理 (OBO) フローを処理します。
-- トークンをキャッシュし、更新と有効期限を管理します。
-- 資格情報ソースを抽象化します。開発には `ClientSecret` を使用し、同じ API を使用したAzureデプロイには `SignedAssertionFromManagedIdentity` を使用します。
-
-次の表は、エージェントとサイドカーの間の認証アクションのフローをまとめたものです。
-
-| エージェント (あなたのコード) | Microsoft Entra ID 認証 SDK (サイドカー) |
+| コンポーネント | 責任 |
 | --- | --- |
-| API を呼び出すタイミングを決定する | 適切なトークンを取得してキャッシュする |
-| HTTP 要求をビルドする | クライアント資格情報と OBO 交換を実行する |
-| OBO のユーザートークンを通過させる | ユーザー アサーションの検証と転送 |
-| ビジネス ロジックの処理 | `login.microsoftonline.com`と通信を行う |
+| アップストリーム クライアント | ユーザー コンテキストが必要な場合は、ユーザーをサインインさせ、アクセス トークンをエージェントに送信します。 |
+| Agent | ビジネス ロジックを適用し、Authorization ヘッダーまたはダウンストリーム呼び出しを要求します。 |
+| Sidecar | 受信トークンを検証し、構成された共有クライアント ID とブループリント資格情報で認証し、トークンをキャッシュします。 |
+| 保護された API | 結果として生じるアクセス トークンを検証し、要求を認可します。 |
 
-セキュリティ境界は明示的です。サイドカーにはホスト ポートがありません。 同じネットワーク内のサービス (エージェント コンテナーなど) のみがトークンを要求できます。
+クラウド エージェントの場合、サイドカーは次の 2 つのトークン取得パターンをサポートします。
 
-### サイドカー パターンの ID オブジェクト
+- **アプリ専用エージェント ID:** エージェントは、受信ユーザー トークンなしでトークンを要求します。
+- **サインインしているユーザーに対して動作するエージェント:** エージェントは受信ユーザー トークンを転送し、サイドカーは OBO を実行します。
 
-次の表では、サイドカー パターンのMicrosoft Entra オブジェクトについて説明します。
+チームまたは顧客用に個別のエージェントをホストするプラットフォームを構築している場合、またはシナリオにエージェントの専用ユーザー アカウントが必要な場合は、 [エージェントフリートのチュートリアル](https://learn.microsoft.com/ja-jp/entra/agent-id/sidecar-fleet-provision-agent-identities)に従ってください。
 
-| オブジェクト | 役割 | Location |
-| --- | --- | --- |
-| **ブループリント アプリケーション** | エージェント ID を作成して発行するテンプレート。 クライアント資格情報 (シークレットまたはフェデレーション) を保持します。 | あなたの Microsoft Entra テナント |
-| **エージェント ID** | 個々の AI エージェント。 一意のアプリ ID、アクセス許可の付与、監査証跡があります。 | あなたの Microsoft Entra テナント |
-| **クライアント シングルページ アプリケーション (SPA)** (OBO のみ) | ユーザーをサインインさせ、ユーザーのトークンを彼らに代わってエージェントトークンと交換するWeb UI。 | あなたの Microsoft Entra テナント |
-| **サイドカー コンテナー** | クライアント資格情報と OBO フローを実行します。 ブループリント資格を保持します。 | エージェントの横 |
-| **エージェント コンテナー** | アプリケーション コード。 サイドカーから承認ヘッダーを要求します。 | ポッド、Compose サービス、または App Service |
+次の図は、同じプライベート環境で実行されているエージェントとサイドカーを示しています。 エージェントはサイドカーに認可ヘッダーを要求します。サイドカーは Microsoft Entra からアクセス トークンを取得します。
 
-ブループリントとエージェント ID の詳細については、「 [エージェント ID ブループリントとエージェント ID](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-blueprint) 」 [を](https://learn.microsoft.com/ja-jp/entra/agent-id/what-are-agent-identities)参照してください。
+[Image: サイドカーから承認ヘッダーを要求するエージェントを示す図。これは、Microsoft Entra IDからアクセス トークンを取得します。]
 
-### 資格情報ソースの抽象化
+### セキュリティ境界
 
-サイドカーは、エージェント コードから資格情報ソースを抽象化します。 開発中は、利便性のために `ClientSecret` を使用できます。 運用環境のAzure展開では、エージェント コードを変更することなく、マネージド ID によってサポートされるフェデレーション ID 資格情報である `SignedAssertionFromManagedIdentity` に切り替えることができます。
-
-サイドカーの構成によって、使用する資格情報ソースが決まります。 認証メカニズムに関係なく、エージェントは引き続き同じ `/AuthorizationHeader` エンドポイントを呼び出します。
-
-### サイドカー サンプル シナリオ
-
-[Microsoft Entra エージェント IDサイドカーのサンプル](https://github.com/microsoft/entra-agentid-samples/tree/dev/sidecar)は、次の概念を示しています。
-
-- ブループリントとエージェント ID の違い、およびエージェントが独自の ID を必要とする理由。
-- サイドカーが `/AuthorizationHeader` (トークンの取得) エンドポイントと `/DownstreamApi` (トークン + プロキシ呼び出し) エンドポイントを公開する方法。
-- サイドカーがサインインしているユーザーのトークンを転送し、Microsoft Entra ID Auth SDK (サイドカー) が OBO 経由でエージェントの代理ユーザー トークンを作成する方法。
-- ダウンストリーム API が、署名、発行者、 `xms_par_app_azp`、対象ユーザーを含むエージェント トークンを検証する方法。
-- エージェント コードを変更せずに、`ClientSecret` (開発) から `SignedAssertionFromManagedIdentity` (Azure デプロイ) にスワップする方法。
+同じポッドやコンテナー アプリなど、エージェントと同じネットワーク名前空間でサイドカーを実行します。 運用環境のビルドでは、呼び出し元をループバックに制限します。プライベート ブリッジにある別個のコンテナーでは十分ではありません。 Docker Compose の場合は、[共有ネットワーク構成](https://learn.microsoft.com/ja-jp/entra/agent-id/microsoft-entra-sdk-for-agent-identities#add-the-sidecar-container) に従ってください。 それを呼び出せるのは信頼されたエージェント コードのみです。 ホストされたデプロイには、マネージド ID とフェデレーション ID 資格情報を使用します。 クライアント シークレットは、ローカル開発にのみ使用します。
 <!-- /MSL-PAGE -->
 
 ---
@@ -1898,14 +1938,12 @@ Microsoft Entra エージェント IDは、各エージェントに独自の ID 
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/authorization-agent-id
 - Service: entra-id / agent-id
-- Article date: 2026-06-12
+- Article date: 2026-11-05
 - Summary: Microsoft Entra エージェント ID での承認が AI エージェントに対してどのように機能するかについて説明します。
 
-エージェント ID の導入は、組織における AI を利用したエージェントの増加によって推進されます。 従来の ID の種類 (標準アプリの登録やユーザー アカウントなど) は、自律型エージェントには適していません。 AI エージェントには、自律的な意思決定、動的学習機能、および機密データへのアクセスが予測不可能な動作を引き起こす可能性があるため、固有のセキュリティ上の懸念があります。
+アクセスする必要があるリソースに応じてエージェントにアクセス権を付与します。Azure ロールは Azure リソースを対象とし、Microsoft Entra ロールはディレクトリ管理を対象とし、API アクセス許可は Microsoft Graph およびその他の API の呼び出しに適用されます。 Microsoft Entra エージェント IDは、高い特権の割り当てを制限して、自律エージェントが実行できる操作を制限します。
 
-このギャップを埋めるために Microsoft Entra エージェント ID が作成されました。 Microsoft Entra ID プラットフォーム上に構築され、AI エージェント向けの専用の認証および承認フレームワークを提供します。これにより、ユーザーはサービスと API に安全にアクセスでき、管理者は自分のアクションを監視および制御する一元的な方法が提供されます。 つまり、エージェント ID を使用すると、エージェントを完全なユーザーまたは汎用アプリとして扱うのではなく、適切なポリシー適用を使用して、テナントで動作する AI エージェントを検出、管理、セキュリティで保護できます。
-
-この記事では、ロール、アクセス許可制御、およびエージェント アクセスを管理するためのベスト プラクティスに関する情報を提供することで、AI エージェントに対する Microsoft Entra エージェント ID の承認のしくみについて説明します。
+この記事では、これらのダウンストリームのアクセス許可コントロールについて説明します。 ダウンストリーム API を呼び出すアクセス許可は、エージェント自体を呼び出すことができるユーザーを決定しません。その別の境界については、「 [アプリ ロールを使用してエージェントへのアクセスを制御する](https://learn.microsoft.com/ja-jp/entra/agent-id/control-user-access-agents)」を参照してください。
 
 ### エージェント ID 承認が重要な理由
 
@@ -2035,25 +2073,25 @@ OAuth2 アクセス許可の場合、エージェント ID (具体的には、�
 
 #### Azure ロール
 
-**エージェントが Azure リソースにアクセスする必要がある場合**: これらの特定のリソースに対して Azure ロールを割り当てます。 たとえば、エージェントに Azure Key Vault の読み取りを許可するには、その ID にそのコンテナーの Key Vault 閲覧者ロールを付与します。 これにより、スコープが狭く (そのリソースまたはリソース グループだけが) 保持され、最小限の特権が使用されます。 詳細については、[Azure ポータルを使用して Azure ロールを割り当てる](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/role-assignments-portal) を参照してください。
+**エージェントがAzureリソースにアクセスする必要がある場合**: それらの特定のリソースにAzureロールを割り当てます。 たとえば、**Key Vault Reader** では、シークレット値ではなくボールトのメタデータを読み取ることができます。 シークレット値を読み取るには、Azure RBAC 用に構成されたボールト上の **Key Vault Secrets User** などのデータ プレーン ロールが必要です。 最も狭い必要なスコープでロールを割り当てます。 詳細については、[Key Vault の Azure 組み込みロール](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/built-in-roles/security#key-vault-secrets-user)および[Azure ポータルを使用した Azure ロールの割り当て](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/role-assignments-portal)を参照してください。
 
 #### Microsoft Entra ロール
 
-**エージェントがディレクトリ レベルのアクションを実行する必要がある場合**: 適切な低い特権ロールが存在する場合にのみ、Microsoft Entra ロールを使用します。 たとえば、エージェントが基本的なディレクトリ情報を読み取る必要があるだけの場合は、ディレクトリ閲覧者の種類のロールを使用できます。 エージェントに書き込みアクセス権を付与する必要がある場合は、影響を確認し、最小限の特権ロールを選択します。 ブロックされていない適切な組み込みロールがない可能性があります。 このような場合は、(制限を理解して) 代わりに Microsoft Graph のアクセス許可に依存することを選択できます。 詳細については、「[Microsoft Entra ロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/manage-roles-portal)割り当てる」を参照してください。
+**エージェントがディレクトリ レベルのアクションを実行する必要がある場合**: 適切な、より低い特権のロールが存在しない場合にのみ、Microsoft Entra ロールを使用します。 たとえば、エージェントが基本的なディレクトリ情報を読み取る必要があるだけの場合は、ディレクトリ閲覧者の種類のロールを使用できます。 エージェントに書き込みアクセス権を付与する必要がある場合は、影響を確認し、最小限の特権ロールを選択します。 ブロックされていない適切な組み込みロールがない可能性があります。 このような場合は、(制限を理解して) 代わりに Microsoft Graph のアクセス許可に依存することを選択できます。 詳細については、「[Microsoft Entra ロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/manage-roles-portal)割り当てる」を参照してください。
 
 #### 委任された Microsoft Graph のアクセス許可
 
-**エージェントがユーザーに代わって動作する場合 (ユーザー中心のシナリオ)**:委任された Microsoft Graph アクセス許可を使用します。 このオプションでは、対話型ユーザーの同意が必要ですが、エージェントがそのユーザーのアクセス権を超えないようにします。 たとえば、Alice のエージェント スケジュール会議では、委任された予定表 API アクセス許可が使用されます。Alice は同意し、エージェントは Alice の予定表 (Alice が自分で管理できるのと同じように) のみを管理できます。 詳細については、 [Microsoft ID プラットフォームでのアクセス許可と同意の概要に関するページを](https://learn.microsoft.com/ja-jp/entra/identity-platform/permissions-consent-overview)参照してください。
+**エージェントがユーザーに代わって動作する場合 (ユーザー中心のシナリオ)**:委任されたMicrosoft Graphアクセス許可を使用します。 これにはユーザーまたは管理者の同意が必要であり、エージェントはユーザーのアクセス権を超えることはできません。 たとえば、Alice のために会議をスケジュールするエージェントでは、委任された予定表 API アクセス許可が使用されます。 ホストされるエージェントの OBO フローでは、対話型の同意プロンプトを表示できません。ダウンストリーム呼び出しの前に同意を構成します。 サポートされている同意パスについては、「 [エージェント ID に委任されたアクセス許可を付与する](https://learn.microsoft.com/ja-jp/entra/agent-id/grant-agent-access-microsoft-365)」を参照してください。
 
 #### Microsoft Graph アプリケーションのアクセス許可
 
-**エージェントがテナント全体で自律的に実行される場合 (サービス シナリオ)**:Microsoft Graph アプリケーションのアクセス許可を控えめに使用します。 必要な特定のアプリのアクセス許可のみを付与し、高い特権ではない場合にのみ付与します。 たとえば、組織の組織図を生成するエージェントでは、すべてのプロファイルを読み取るための User.Read.All アプリのアクセス許可が必要になる場合があります。これは許容できる (ブロックリストに含まれていない) のに対し、User.ReadWrite.All は拒否されます。
+**エージェントがテナント全体で自律的に実行される場合 (サービス シナリオ)**: Microsoft Graph のアプリケーションのアクセス許可の使用は最小限にとどめます。 必要な特定のアプリのアクセス許可のみを付与し、高い特権ではない場合にのみ付与します。 たとえば、組織の組織図を生成するエージェントでは、すべてのプロファイルを読み取るための User.Read.All アプリのアクセス許可が必要になる場合があります。これは許容できる (ブロックリストに含まれていない) のに対し、User.ReadWrite.All は拒否されます。
 
 アクセス許可のスコープを常に確認します。テナント全体の読み取りアクセスは特定のデータに対して問題ない場合がありますが、テナント全体の書き込みまたは制御はエージェントに対して許可されません。 管理者は、エージェントが取得するアプリのアクセス許可に明示的に同意する必要があるため、これらの要求を慎重に確認する機会があります。 詳細については、 [Microsoft ID プラットフォームでのアクセス許可と同意の概要に関するページを](https://learn.microsoft.com/ja-jp/entra/identity-platform/permissions-consent-overview)参照してください。
 
 ### エージェント ID の継承可能なアクセス許可
 
-エージェント ID ブループリントでは、継承可能なアクセス許可がサポートされています。管理者はブループリント レベルでアクセス許可を 1 回付与し、それらの許可がブループリントから作成されたすべてのエージェント ID に自動的に適用されます。 この機能により、複数のデプロイと環境で同意プロンプトが繰り返し表示されるのを減らすことができます。
+マルチインスタンス エージェント ID ブループリントでは、継承可能なアクセス許可がサポートされています。そのため、管理者は、子エージェント ID で使用する適格なブループリント許可を構成できます。 この機能により、フリート全体で同意の設定を繰り返し行う必要が減ります。 単一インスタンスのブループリントにはブループリント プリンシパルがありません。代わりに、そのエージェント ID に直接アクセス許可を付与します。
 
 継承可能なアクセス許可、必要なリソース アクセス、および直接付与がどのように連携するかの詳細については、「 [継承可能なアクセス許可](https://learn.microsoft.com/ja-jp/entra/agent-id/concept-inheritable-permissions)」を参照してください。
 <!-- /MSL-PAGE -->
@@ -2061,66 +2099,76 @@ OAuth2 アクセス許可の場合、エージェント ID (具体的には、�
 ---
 
 <!-- MSL-PAGE {"url":"entra/agent-id/autonomous-agent-authentication-authorization-flow"} -->
-## 自律エージェントのトークンを認証して取得する - Microsoft Entra Agent ID
+## ASP.NET Coreを使用してカスタム API をエージェントとして呼び出す - Microsoft Entra Agent ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/autonomous-agent-authentication-authorization-flow
 - Service: entra-id / agent-id
-- Article date: 2026-06-15
-- Summary: Microsoft Entra IDを使用して自律エージェントを認証し、アプリケーションのアクセス許可を付与し、必要に応じてエージェントのユーザー アカウントとして作成および認証する方法について説明します。
+- Article date: 2026-11-06
+- Summary: アプリ専用トークンを取得し、カスタム API を呼び出す ASP.NET Core エージェントを構成します。
 
-自律エージェントは、ユーザーの代理人として機能するのではなく、独自の ID を使用して操作を実行します。 安全に動作するには、自律エージェントがMicrosoft Entra IDで認証し、アクセス トークンを取得し、適切なアクセス許可を付与する必要があります。 この記事では、エンド ツー エンドのフローについて説明します。
+クラウド エージェントがサインイン ユーザーのアクセスではなく、自身のアクセス許可でカスタム API を呼び出す場合は、アプリ専用アクセスを使用します。 このチュートリアルでは、許可されているユーザーがエージェントをトリガーし、Microsoft.Identity.Web がダウンストリーム呼び出しのアプリ専用トークンを取得します。
 
-1. クライアント資格情報を構成します。
-2. エージェント ID ブループリントのトークンを要求します。
-3. エージェント ID トークンを要求します。
-4. アプリケーションのアクセス許可を付与する (管理者の同意)。
-5. (省略可能)ユーザー ID を必要とするリソースに対して、エージェントのユーザー アカウントとして作成および認証します。
-
-注
-
-この記事では、独自の ID で動作する自律エージェントについて説明します。 エージェントがサインインしているユーザーの代わりに動作する必要がある場合は、「 [ユーザーの認証と対話型エージェントのトークンの取得](https://learn.microsoft.com/ja-jp/entra/agent-id/interactive-agent-authentication-authorization-flow)」を参照してください。
+資格情報を構成し、アクセス権を付与し、保護された API 応答を確認します。 エージェントを呼び出すユーザーのアクセス許可と、ダウンストリーム API を呼び出すエージェントのアクセス許可は個別のチェックです。
 
 ### 前提条件
 
-エージェント トークン認証を実装する前に、次のことを確認してください。
+- 既存の ASP.NET Core Web API プロジェクトとそのターゲット フレームワーク用の .NET SDK。 例は、.NET 10 と Microsoft.Identity.Web 4.17.0 でテストしました。これらはテスト済みバージョンであり、サポートされている最小バージョンではありません。
+- [エージェントの ID 作成](https://learn.microsoft.com/ja-jp/entra/agent-id/create-single-instance-agent)を完了します。これには、テナントの有効化、管理者の承認、記録されたクライアント ID とオブジェクト ID が含まれます。
+- ブループリントに登録されている資格情報: ローカル テスト用の証明書、または Azure ホストのマネージド ID フェデレーション資格情報。
+- アプリケーションのアクセス許可 (アプリ ロール) に加えて、そのアプリケーション ID URI と HTTPS エンドポイントを公開するカスタム API。 API はアクセス トークンを検証し、そのロールを適用する必要があります。
+- ダウンストリーム アプリケーションのアクセス許可を付与する管理者。 カスタム API に対する標準的なテナント全体の同意については、 **クラウド アプリケーション管理者**、 **アプリケーション管理者**、または **AI 管理者** が同意を付与できます。 代わりに、Microsoft Graph アプリケーションのアクセス許可には、**特権ロールの管理者**が必要です。 このプレビューに適用されるロールを Microsoft 担当者に確認してください。 [テナント全体での管理者の同期の許可](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/grant-admin-consent)に関するページを参照してください。
+- 割り当てを確認するための `Application.Read.All` を持つ承認済みの Microsoft Graph 管理クライアント。 委任されたアクセスの場合、サインインしているユーザーには、**ディレクトリ閲覧者**などのサポートされているロールも必要です。 この読み取りアクセス許可では、ランタイム アクセスは許可されません。
+- [エージェント API に対するユーザー認証](https://learn.microsoft.com/ja-jp/entra/agent-id/aspnet-core-authenticate-users)を通じて構成された呼び出し元。`Agent.User` が構成および検証され、[エージェントへのアクセスの制御](https://learn.microsoft.com/ja-jp/entra/agent-id/control-user-access-agents#define-app-roles)を通じて割り当てられています。 その手順では、両方のロール定義ステップを完了します。 サンプルでは `RequireRole("Agent.User")` を保持します。ダウンストリームの同意では呼び出し元は承認されません。
 
-- [エージェント ID ブループリント](https://learn.microsoft.com/ja-jp/entra/agent-id/create-blueprint)。
-- [エージェント ID](https://learn.microsoft.com/ja-jp/entra/agent-id/create-delete-agent-identities)。 エージェントアイデンティティクライアントIDが必要です。
-- [Microsoft Entra エージェント ID](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-oauth-protocols)[における](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-oauth-protocols)OAuth プロトコル の理解。
+### パッケージをインストールする
 
-管理者の承認には、次のものが必要です。
+既存のプロジェクトがない場合は、`dotnet new webapi --framework net10.0 --name AgentApi`でプロジェクトを作成し、`cd AgentApi`を実行します。 このガイダンスを既存のプロジェクトに追加するときは、既存のターゲット フレームワークを維持します。
 
-- Microsoft Entra ID テナントにおけるユーザーの管理者権限。
-- エージェントに必要な特定のアクセス許可を理解する。
+Web API のプロジェクト ファイルを含むディレクトリから次のコマンドを実行します。
 
-エージェントのユーザー アカウント認証には、次のものが必要です。
+```dotnetcli
+dotnet add package Microsoft.Identity.Web --version 4.17.0
+```
 
-- Microsoft Entra エージェント IDにおけるエージェントのユーザーアカウントに関する理解。
+### ブループリント認証情報を設定する
 
-### クライアント資格情報を構成する
+API を実行する場所の構成を使用します。 両方ではなく、1 つの資格情報ソースを構成します。
 
-クライアント資格情報の詳細を取得します。 これは、クライアントシークレット、証明書、またはフェデレート ID 資格情報として使用している管理された ID かもしれません。
+## [ローカル ワークステーション](#tab/local)
+#### ローカル開発用の認証情報を設定する
 
-Warnung
+エージェント プロジェクトの `appsettings.json` で、`AzureAd:Instance` を `https://login.microsoftonline.com/` に設定し、`AzureAd:TenantId` をテナント ID に設定し、`AzureAd:ClientId` をセットアップ時に記録されたクライアント ID に設定します。
 
-セキュリティ リスクのために、エージェント ID ブループリントの運用環境では、クライアント シークレットをクライアント資格情報として使用しないでください。 代わりに、マネージド ID またはクライアント証明書を使用 [するフェデレーション ID 資格情報 (FIC)](https://learn.microsoft.com/ja-jp/entra/workload-id/workload-identity-federation-config-app-trust-managed-identity) などのより安全な認証方法を使用してください。 これらの方法により、アプリケーション構成内に機密性の高いシークレットを直接格納する必要がなくなり、セキュリティが強化されます。
+[セットアップ中に登録された証明書を使用します](https://learn.microsoft.com/ja-jp/entra/agent-id/create-single-instance-agent#add-a-certificate-for-confidential-clients)。 Microsoft Graphにアップロードされた公開証明書だけでなく、秘密キーを含む対応する PFX が必要です。
 
-## [マイクロソフト グラフ API](#tab/Microsoft-graph-api)
-エージェントアイデンティティブループリントで構成したクレデンシャルを集めます。 次のいずれかが必要です。
+`appsettings.Development.json`では、この`ClientCredentials`配列を使用します。 マネージド ID 資格情報を追加したり、PFX ファイルをコミットしたりしないでください。
 
-- **管理 ID** (推奨): マネージド ID クライアント ID と、Azure インスタンス メタデータ サービス (IMDS) からのトークン。
-- **証明書**: 証明書の拇印または PFX ファイル。
-- **クライアント シークレット** (開発のみ): シークレット値。
+```json
+{
+  "AzureAd": {
+    "ClientCredentials": [
+      {
+        "SourceType": "Path",
+        "CertificateDiskPath": "<absolute-path-to-local-pfx>"
+      }
+    ]
+  }
+}
+```
 
-## [Microsoft。Identity.Web](#tab/microsoft-identity-web)
-フェデレーション ID 資格情報を使用してエージェント ID ブループリントを認証するために、*Microsoft.Identity.Web* を構成します。 運用環境では、フェデレーション ID 資格情報としてマネージド ID を使用します。
+アプリを起動する PowerShell ターミナルで、 `$env:ASPNETCORE_ENVIRONMENT = "Development"` を設定し、 `$env:AzureAd__ClientCredentials__0__CertificatePassword = Read-Host "PFX password" -MaskInput`設定します。 `-MaskInput`には PowerShell 7 を使用します。 環境変数は、JSON ファイルまたはシェル履歴にパスワードを配置せずにパスワードを提供します。 アプリを停止した後、`Remove-Item Env:\AzureAd__ClientCredentials__0__CertificatePassword` を使用してクリアします。 運用環境では、このローカル ファイル構成を使用しないでください。
+
+## [Azure ホスト](#tab/azure)
+この構成は、指定したユーザー割り当てマネージド ID が割り当てられ、そのフェデレーション資格情報がブループリントで構成されたAzure ホストで使用します。 ワークステーションの資格情報は含まれません。
+
+`ClientId`を、`appsettings.json`のセットアップ時に記録されたクライアント ID に設定します。
 
 ```json
 {
   "AzureAd": {
     "Instance": "https://login.microsoftonline.com/",
-    "TenantId": "<your-tenant-id>",
-    "ClientId": "<agent-blueprint-client-id>",
+    "TenantId": "<tenant-id>",
+    "ClientId": "<agent-client-id>",
     "ClientCredentials": [
       {
         "SourceType": "SignedAssertionFromManagedIdentity",
@@ -2131,443 +2179,135 @@ Warnung
 }
 ```
 
-ローカル開発とテストの場合のみ、代わりにクライアント シークレットを使用できます。
-
-```json
-{
-  "AzureAd": {
-    "Instance": "https://login.microsoftonline.com/",
-    "TenantId": "<your-tenant-id>",
-    "ClientId": "<agent-blueprint-client-id>",
-    "ClientCredentials": [
-      {
-        "SourceType": "ClientSecret",
-        "ClientSecret": "your-client-secret"
-      }
-    ]
-  }
-}
-```
-
 ---
 
-### エージェント ID ブループリントのトークンを要求する
+Warnung
 
-エージェント ID ブループリントのトークンを要求する場合は、 `fmi_path` (フェデレーション マネージド ID パス) パラメーターにエージェント ID のクライアント ID を指定します。 このパラメーターはMicrosoft Entra IDブループリントがどのエージェント ID に代わって動作するかを示します。
-
-ローカル開発中にクライアント シークレットを使用する場合は、 `client_secret` パラメーターを指定します。 証明書とマネージド ID の場合は、代わりに `client_assertion` と `client_assertion_type` を使用します。
-
-## [マイクロソフト グラフ API](#tab/Microsoft-graph-api)
-エージェント ID ブループリントのトークンを取得するには、次のトークン要求を使用します。
-
-```http
-POST https://login.microsoftonline.com/<your-tenant-id>/oauth2/v2.0/token
-Content-Type: application/x-www-form-urlencoded
-
-client_id=<agent-blueprint-client-id>
-&scope=api://AzureADTokenExchange/.default
-&grant_type=client_credentials
-&client_secret=<client-secret>
-&fmi_path=<agent-identity-client-id>
-```
-
-## [Microsoft。Identity.Web](#tab/microsoft-identity-web)
-Microsoft。Identity.Web、エージェント ID ブループリントのトークンを明示的に要求する必要はありません。 *Microsoft。Identity.Web* が自動的に実行します。
-
-```bash
-dotnet add package Microsoft.Identity.Web
-dotnet add package Microsoft.Identity.Web.AgentIdentities
-```
-
----
-
-### エージェント ID トークンを要求する
-
-## [マイクロソフト グラフ API](#tab/Microsoft-graph-api)
-エージェント ID ブループリント トークン (T1) を取得したら、それを使用してエージェント ID トークンを要求します。
-
-```http
-POST https://login.microsoftonline.com/<your-tenant-id>/oauth2/v2.0/token
-Content-Type: application/x-www-form-urlencoded
-
-client_id=<agent-identity-client-id>
-&scope=https://graph.microsoft.com/.default
-&grant_type=client_credentials
-&client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer
-&client_assertion=<agent-blueprint-token-T1>
-```
-
-## [Microsoft。Identity.Web](#tab/microsoft-identity-web)
-*Microsoft。Identity.Web* は、アプリケーションの初期化時にサービス コレクションで新しい `services.AddAgentIdentities()`を使用する場合に、トークン取得プロトコルの詳細を処理します。
-
-アプリケーションを初期化します。
-
-```csharp
-// Program.cs
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.Identity.Abstractions;
-using Microsoft.Identity.Web;
-using Microsoft.Identity.Web.Resource;
-using Microsoft.Identity.Web.TokenCacheProviders.InMemory;
-
-var builder = WebApplication.CreateBuilder(args);
-
-builder.Services.AddMicrosoftIdentityWebApiAuthentication(builder.Configuration);
-builder.Services.AddAgentIdentities();
-builder.Services.AddInMemoryTokenCaches();
-```
-
-アクセス トークンを要求するには、 `.WithAgentIdentity()` パターンを使用します。
-
-```csharp
-// In an API endpoint or service method where HttpContext is available
-app.MapGet("/call-api", async (HttpContext httpContext) =>
-{
-    IAuthorizationHeaderProvider authorizationHeaderProvider =
-        httpContext.RequestServices.GetRequiredService<IAuthorizationHeaderProvider>();
-
-    AuthorizationHeaderProviderOptions options =
-        new AuthorizationHeaderProviderOptions().WithAgentIdentity("<agent-identity-client-id>");
-
-    // Request agent identity tokens
-    string authorizationHeader = await authorizationHeaderProvider
-        .CreateAuthorizationHeaderForAppAsync("https://graph.microsoft.com/.default", options);
-
-    // The authHeader contains "Bearer " + the access token
-    return Results.Ok(authorizationHeader);
-});
-```
-
----
+セキュリティ リスクのために、エージェント ID ブループリントの運用環境では、クライアント シークレットをクライアント資格情報として使用しないでください。 代わりに、マネージド ID またはクライアント証明書を使用 [するフェデレーション ID 資格情報 (FIC)](https://learn.microsoft.com/ja-jp/entra/workload-id/workload-identity-federation-config-app-trust-managed-identity) などのより安全な認証方法を使用してください。 これらの方法により、アプリケーション構成内に機密性の高いシークレットを直接格納する必要がなくなり、セキュリティが強化されます。
 
 ### アプリケーションのアクセス許可を付与する
 
-エージェントは、多くの場合、Microsoft Entra ID アプリケーションのアクセス許可 (アプリ ロールとして表されます) を必要とするMicrosoft Graphやその他の Web サービスでアクションを実行する必要があります。 自律エージェントは、Microsoft Entra ID管理者にこれらのアクセス許可を要求する必要があります。
+作成手順で説明されているように、ブループリントの `requiredResourceAccess`で API のアプリ ロールを宣言します。 アクセス許可を宣言しても、その権限が付与されるわけではありません。
 
-自律エージェントにアプリケーションのアクセス許可を付与するには、次の 2 つの方法があります。
+カスタム API の構成済みアプリケーション ID URI の後に、同意要求とトークン要求の両方で `/.default` を使用します。 既定の URI 形式は `api://<custom-api-client-id>`ですが、API で定義されている場合は、代わりにカスタム URI を使用する必要があります。
 
-- 管理者は、Microsoft Graph API または PowerShell を使用して、*appRoleAssignment* を作成できます。
-- エージェントは、管理者の同意 URL を使用して、管理者を同意ページに誘導できます。
+1. 管理者にブラウザーで次の URL を開いてサインインさせ、要求されたアクセス許可を確認させます。 プレースホルダーを置き換え、クエリ パラメーター値を URL エンコードし、行を 1 つの URL に結合します。 エージェントが無人でのみ実行されている場合でも、ブループリントに登録されている `web` リダイレクト URI を使用します。 一意の `state` 値を生成し、それを保持してコールバックを検証します。
 
-#### API を使用してアプリ ロールの割り当てを作成する
+    ```http
+    GET https://login.microsoftonline.com/<tenant-id>/v2.0/adminconsent
+        ?client_id=<agent-client-id>
+        &scope=<custom-api-application-id-uri>/.default
+        &redirect_uri=<registered-web-redirect-uri>
+        &state=<state>
+    ```
+2. 返された `state` を送信した値と一致させます。 `admin_consent=True` が存在し、`error` パラメーターが返されていないことを確認します。 エラーコールバックには、`admin_consent=True`も含まれます。 予想されるテナントを確認しますが、コールバックのテナント値を使用して呼び出し元を認証または承認しないでください。 応答の形式については、「[Microsoft ID プラットフォームに対する管理者の同意](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-admin-consent)」を参照してください。
+3. [Microsoft Graph Explorer を](https://developer.microsoft.com/graph/graph-explorer)開き、承認された管理アカウントを使用して同じテナントにサインインします。 **[アクセス許可の変更]** を使用して `Application.Read.All`を要求し、必要に応じて許可されている管理者に同意を付与してもらいます。 **GET** と **v1.0** を選択し、次のリクエストを実行します。 Graph Explorer は、その管理アクセス トークンを提供します。エージェントのダウンストリーム トークンを使用しないでください。
 
-アプリ ロールの割り当てを取得するには、次の手順を使用します。
-
-1. アクセスしようとしているリソース サービス プリンシパルのオブジェクト ID を取得します。 たとえば、Microsoft Graph サービス プリンシパル オブジェクト ID を検索するには、次のようにします。
-
-    1. [Microsoft Entra 管理センター](https://entra.microsoft.com/)に移動します。
-    2. **Entra ID** --&gt;**Enterprise Applications** に移動します
-    3. アプリケーションの種類が Microsoft アプリケーションのときにフィルターをかける
-    4. **Microsoft Graph** を検索します。
-2. [Microsoft Graphアクセス許可参照](https://learn.microsoft.com/ja-jp/graph/permissions-reference)から、割り当てるアプリ ロールの一意の ID を取得します。
-3. アプリ ロールの割り当てを作成します。
-
-## [マイクロソフト グラフ API](#tab/microsoft-graph-api)
-```http
-    POST https://graph.microsoft.com/v1.0/servicePrincipals/<agent-identity-id>/appRoleAssignments
-    Authorization: Bearer <token>
-    Content-Type: application/json
-    
-    {
-      "principalId": "<agent-identity-id>",
-      "resourceId": "<microsoft-graph-sp-object-id>",
-      "appRoleId": "<app-role-id>"
-    }
+    ```http
+    GET https://graph.microsoft.com/v1.0/servicePrincipals/<agent-identity-object-id>/appRoleAssignments
     ```
 
-## [Microsoft Graph PowerShell](#tab/microsoft-graph-powershell)
-```powershell
-    Connect-MgGraph -Scopes "Application.Read.All AppRoleAssignment.ReadWrite.All" -TenantId <your-tenant-id>
-    
-    # Get the service principal for Microsoft Graph (well-known app ID)
-    $graphSp = Get-MgServicePrincipal -Filter "appId eq '00000003-0000-0000-c000-000000000000'"
-    
-    # Get your application's service principal (replace with your app's client ID)
-    $agentId = "<agent-identity-id>"
-    
-    # Find the App Role ID for "User.ReadBasic.All"
-    $userReadBasicRole = $graphSp.AppRoles | Where-Object {
-        $_.Value -eq "User.ReadBasic.All" -and $_.AllowedMemberTypes -contains "Application"
-    }
-    
-    # Assign the app role
-    New-MgServicePrincipalAppRoleAssignment -ServicePrincipalId $agentId `
-        -PrincipalId $agentId `
-        -ResourceId $graphSp.Id `
-        -AppRoleId $userReadBasicRole.Id
-    ```
+    共有 OAuth クライアント ID やブループリントのオブジェクト ID ではなく、`<agent-identity-object-id>` の作成時に記録されたエージェント ID の `id` を使用します。 `@odata.nextLink`値に従います。 `principalId`がエージェント ID のオブジェクト ID であり、`resourceId`がカスタム API のサービス プリンシパル オブジェクト ID であり、`appRoleId`が目的のロールであることを確認します。 必要な読み取りアクセス許可と委任されたユーザー ロールについては、「 [appRoleAssignments の一覧表示](https://learn.microsoft.com/ja-jp/graph/api/serviceprincipal-list-approleassignments)」を参照してください。
 
----
+新しい割り当てが表示されるまで、しばらく待ちます。 それでも見つからない場合は、トークンを要求する前に、承認されたアクセス許可とテナントを確認してください。
 
-#### テナント管理者に承認を要求する
+### ASP.NET Coreの構成
 
-アプリケーションのアクセス許可を付与するには、管理者にメッセージを表示するために使用する承認 URL を作成します。 ロール パラメーターは、要求されたアプリケーションのアクセス許可を指定するために使用されます。
-
-次の要求では、必ずエージェント ID クライアント ID を使用してください。
-
-```bash
-https://login.microsoftonline.com/contoso.onmicrosoft.com/v2.0/adminconsent
-?client_id=<agent-identity-client-id>
-&role=https://graph.microsoft.com/User.Read.All
-&redirect_uri=https://entra.microsoft.com/TokenAuthorize
-&state=xyz123
-```
-
-エージェントの実装では、チャット ウィンドウで管理者に送信されたメッセージに含めるなど、さまざまな方法で管理者をこの URL にリダイレクトする場合があります。 管理者がこの URL にリダイレクトされると、サインインし、スコープ パラメーターで指定されたアクセス許可に同意するように求められます。 現時点では、一覧表示されているリダイレクト URI を使用する必要があります。この URI を使用すると、管理者は同意を与えてから空白のページに移動します。
-
-注
-
-ブループリントでリダイレクト URI を構成し、同意要求に `state` パラメーターを含めます。 同意が付与されると、確認を表示できるリダイレクト URI にユーザーが送信されます。 エンドポイントでは、 `state` パラメーターを使用して、そのアクセス許可が付与されたことを追跡できます。 シングルテナント エージェントの場合は、テナント ID が既にわかっているため、同意が付与されるまでトークン要求を再試行することもできます。
-
-エージェント ID ブループリントに必要なアクセス許可を付与したら、アクセス許可を有効にするために新しいエージェント アクセス トークンを要求します。
-
-### エージェントのユーザー アカウントとして認証する
-
-自律エージェントは、アプリ専用トークンを使用して操作するだけでなく、エージェントのユーザー アカウントとして認証できます。 エージェントのユーザー アカウントは、エージェントで使用するために専用に構築Microsoft Entra特殊な種類のユーザー アカウントです。 最も一般的に使用されるのは、メールボックス、Teams チャネル、その他のユーザー固有のリソースなど、ユーザー アカウントの存在を必要とするシステムにエージェントが接続する必要がある場合です。
-
-各エージェント ID に関連付けられるエージェントのユーザー アカウントは 1 つだけであり、各エージェントのユーザー アカウントは 1 つのエージェント ID にのみ関連付けることができます。
-
-#### エージェントのユーザー アカウントを作成するための承認を取得する
-
-エージェントのユーザー アカウントを作成するには、エージェント ID ブループリントに、テナント内の `AgentIdUser.ReadWrite.IdentityParentedBy` アプリケーションのアクセス許可を付与する必要があります。 承認は、次の 2 つの方法のいずれかで取得できます。
-
-- テナント管理者に承認を要求します。 必ず、エージェント ID ではなく、エージェント ID ブループリントを `client_id` として使用してください。
-- テナントの API を使用してアプリ ロールの割り当てを作成します。 エージェント ID ブループリントのサービス プリンシパル オブジェクト ID を、アプリケーション (クライアント) ID ではなく、 `principalId` 値として使用します。
-
-エージェント ID ブループリントではなく別のクライアントを使用してエージェントのユーザー アカウントを作成する場合、そのクライアントは代わりに委任された `AgentIdUser.ReadWrite.All` またはアプリケーションのアクセス許可を取得する必要があります。
-
-#### エージェントのユーザー アカウントを作成する
-
-エージェント ID ブループリントまたはその他の承認済みクライアントを使用して、エージェントのユーザー アカウントを作成します。 エージェントのユーザー アカウントを作成する推奨される方法は、エージェント ID ブループリントを使用することです。 エージェントのユーザー アカウントを作成するには [、エージェント ID ブループリントを使用してアクセス トークンを取得](https://learn.microsoft.com/ja-jp/entra/agent-id/create-delete-agent-identities#get-an-access-token-using-agent-identity-blueprint) する必要があります。
-
-## [レスト](#tab/rest)
-必要なアクセス許可を持つアクセス トークンを取得したら、次の要求を行います。
-
-```http
-POST https://graph.microsoft.com/beta/users
-OData-Version: 4.0
-Content-Type: application/json
-Authorization: Bearer <token>
-
-{
-  "@odata.type": "microsoft.graph.agentUser",
-  "displayName": "New Agent User",
-  "userPrincipalName": "agentuserupn@tenant.onmicrosoft.com",
-  "identityParentId": "{agent-identity-id}",
-  "mailNickname": "agentuserupn",
-  "accountEnabled": true
-}
-```
-
-## [Microsoft。Identity.Web](#tab/msidweb)
-`Microsoft.Identity.Web` を使用してエージェントのユーザー アカウントを作成するには、次の手順に従います。
-
-1. 構成ファイルに次のコードを追加します。
-
-    ```json
-    {
-      "AzureAd": {
-        "Instance": "https://login.microsoftonline.com/",
-        "TenantId": "<your-tenant-id>",
-        "ClientId": "<my-agent-blueprint-id>",
-        "Scopes": "access_agent",
-        "ClientCredentials": [
-          {
-            "SourceType": "SignedAssertionFromManagedIdentity",
-            "ManagedIdentityClientId": "managed-identity-client-id"  // Omit for system-assigned
-          }
-        ]
-      },
-    
-      "DownstreamApis": {
-        "agent-identity": {
-          "BaseUrl": "https://graph.microsoft.com",
-          "RelativePath": "/v1.0/users",
-          "Scopes": ["00000003-0000-0000-c000-000000000000/.default"],
-          "RequestAppToken": true
-        }
-      }
-    }
-    ```
-2. 必要なパッケージを追加する
-
-    ```bash
-    dotnet add package Microsoft.Identity.Web
-    dotnet add package Microsoft.Identity.Web.AgentIdentities
-    ```
-3. サービスを構成します。
-
-    ```csharp
-    using Microsoft.Identity.Abstractions;
-    using Microsoft.Identity.Web;
-    using Microsoft.Identity.Web.Resource;
-    using Microsoft.IdentityModel.S2S.Extensions.AspNetCore;
-    
-    var builder = WebApplication.CreateBuilder(args);
-    
-    // Add services to the container.
-    builder.Services.AddMicrosoftIdentityWebApiAuthentication(builder.Configuration)
-        .EnableTokenAcquisitionToCallDownstreamApi();
-    builder.Services.AddAgentIdentities();
-    builder.Services.AddInMemoryTokenCaches();
-    
-    var app = builder.Build();
-    app.UseHttpsRedirection();
-    app.UseAuthentication();
-    app.UseAuthorization();
-    app.Run();
-    ```
-4. エージェントのユーザー アカウント作成エンドポイントを作成します。
-
-    ```csharp
-    app.MapPost("/create-agent-id-user", async (HttpContext httpContext) =>
-    {
-        try
-        {
-            // Get the service to call the downstream API (preconfigured in the appsettings.json file)
-            IDownstreamApi downstreamApi = httpContext.RequestServices.GetRequiredService<IDownstreamApi>();
-    
-            var requestBody = new AgentIdUser
-            {
-                displayName = "my-agent-name",
-                mailNickname = "my-agent-alias",
-                userPrincipalName = "my-agent-email-address",
-                accountEnabled = true,
-                identityParentId = "<associated-agent-identity-id>"
-            };
-    
-            // Call the downstream API (Graph) with a POST request to create an agent's user account
-            var jsonResult = await downstreamApi.PostForAppAsync<AgentIdUser, AgentIdUser>(
-                "agent-identity",
-                requestBody
-            );
-    
-            return Results.Json(jsonResult);
-        }
-        catch (Exception ex)
-        {
-            return ex.Message;
-        }
-    })
-    ```
-
----
-
-エージェントのユーザー アカウントを作成したら、他に何も構成する必要はありません。 これらのアカウントには資格情報がないため、次のセクションで説明するプロトコルを使用してのみ認証できます。
-
-#### エージェント ID に同意を付与する
-
-エージェントのユーザー アカウントは、他のユーザー アカウントと同様に動作します。 エージェントのユーザー アカウントを使用してトークンを要求するには、エージェント ID がエージェントの代わりに動作することを承認する必要があります。 テナント管理者に承認を要求するか、Microsoft Graphまたは PowerShell を使用して手動で`oAuth2PermissionGrant`を作成することで、エージェント ID Microsoft Graph承認できます。
-
-Microsoft Graphの場合、要求は次のスニペットに示されています。
-
-```http
-POST https://graph.microsoft.com/v1.0/oauth2PermissionGrants
-Authorization: Bearer {token}
-Content-Type: application/json
-
-{
-  "clientId": "{agent-identity-id}",
-  "consentType": "Principal",
-  "principalId": "{agent-id-user-object-id}",
-  "resourceId": "{ms-graph-service-principal-object-id}",
-  "scope": "Mail.Read"
-}
-```
-
-Microsoft Graph PowerShell の場合は、次のスクリプトを使用します。
-
-```powershell
-Connect-MgGraph -Scopes "DelegatedPermissionGrant.ReadWrite.All" -TenantId <your-tenant-id>
-
-# Get the service principal for Microsoft Graph
-$graphSp = Get-MgServicePrincipal -Filter "appId eq '00000003-0000-0000-c000-000000000000'"
-
-# Get the service principal for your client app
-$clientSp = Get-MgServicePrincipal -Filter "appId eq '{agent-identity-id}'"
-
-# Create the delegated permission grant
-New-MgOauth2PermissionGrant -BodyParameter @{
-    clientId    = $clientSp.Id
-    consentType = "Principal"
-    principalId = "{agent-id-user-object-id}"
-    resourceId  = $graphSp.Id
-    scope       = "Mail.Read"
-}
-```
-
-#### エージェントのユーザー アカウント トークンを要求する
-
-エージェントのユーザー アカウントを認証するには、次の 3 つの手順に従う必要があります。
-
-1. エージェント ID ブループリントとしてトークンを取得します。
-2. そのトークンを使用して、エージェント ID として別のトークンを取得します。
-3. エージェントのユーザー アカウントとして別のトークンを取得するには、前の両方のトークンを使用します。
-
-## [レスト](#tab/rest)
-最初に、「エージェント ID ブループリントのトークンを要求する」の説明に従って、 エージェント ID ブループリントとしてトークンを要求します。 エージェント ID ブループリント トークンを取得したら、エージェント ID ブループリント トークンを使用して、エージェント ID のフェデレーション ID 資格情報 (FIC) を要求します。
-
-```http
-POST https://login.microsoftonline.com/<your-tenant-id>/oauth2/v2.0/token
-Content-Type: application/x-www-form-urlencoded
-
-client_id=<agent-identity-id>
-&scope=api://AzureADTokenExchange/.default
-&grant_type=client_credentials
-&client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer
-&client_assertion=<agent-blueprint-token>
-```
-
-これにより、エージェント ID の交換トークン (T2) が返されます。 次の要求でそれを使用して、エージェントのユーザー アカウントの委任されたトークンを取得します。
-
-```http
-POST https://login.microsoftonline.com/<your-tenant-id>/oauth2/v2.0/token
-Content-Type: application/x-www-form-urlencoded
-
-client_id=<agent-identity-id>
-&scope=https://graph.microsoft.com/.default
-&grant_type=user_fic
-&client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer
-&client_assertion=<agent-blueprint-token>
-&user_id=<agent-user-object-id>
-&user_federated_identity_credential=<agent-identity-token>
-```
-
-これにより、エージェントのユーザー アカウントとしてMicrosoft Graphを呼び出すために使用できる委任されたアクセス トークンが提供されます。 ユーザー識別子に`user_id=<user-object-id>`する代わりに、`username=<UPN>`を使用できます。
-
-## [Microsoft。Identity.Web](#tab/msidweb)
-*Microsoft。Identity.Web* はトークンの取得を自動的に処理します。 アクセス トークンを要求するには、 `.WithAgentUserIdentity()` パターンを使用します。
+`Program.cs` で、Microsoft.Identity.Web、HTTP クライアント、および受信 `AgentUser` 承認ポリシーを登録します。 このパスでは、 `AddAgentIdentities` や `WithAgentIdentity`を使用せずに、通常の機密クライアント トークンの取得を使用します。 着信呼び出し元のトークンは、エージェント API 用です。ダウンストリーム アプリ専用トークンはカスタム API 用です。
 
 ```csharp
-// In an API endpoint or service method where HttpContext is available
-app.MapGet("/agent-user-token", async (HttpContext httpContext) =>
+using System.Net.Http.Headers;
+using Microsoft.Identity.Abstractions;
+using Microsoft.Identity.Web;
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services
+    .AddMicrosoftIdentityWebApiAuthentication(builder.Configuration)
+    .EnableTokenAcquisitionToCallDownstreamApi()
+    .AddInMemoryTokenCaches();
+
+builder.Services.AddHttpClient();
+builder.Services.AddAuthorization(options =>
 {
-    IAuthorizationHeaderProvider authorizationHeaderProvider =
-        httpContext.RequestServices.GetRequiredService<IAuthorizationHeaderProvider>();
-
-    // Configure options for the agent's user account identity
-    string agentIdentity = "agent-identity-id";
-    string userId = "<user-object-id>";
-    var options = new AuthorizationHeaderProviderOptions()
-        .WithAgentUserIdentity(agentIdentity, userId);
-
-    // Create a ClaimsPrincipal to enable token caching
-    ClaimsPrincipal user = new ClaimsPrincipal();
-
-    // Acquire a user token
-    string authHeader = await authorizationHeaderProvider
-        .CreateAuthorizationHeaderForUserAsync(
-            scopes: ["https://graph.microsoft.com/.default"],
-            options: options,
-            user: user);
-
-    return Results.Ok(authHeader);
+    options.AddPolicy(
+        "AgentUser",
+        policy => policy.RequireRole("Agent.User"));
 });
+
+var app = builder.Build();
+
+app.UseAuthentication();
+app.UseAuthorization();
+
+// Map the custom API endpoint before app.Run().
+app.Run();
 ```
 
-オブジェクト ID の代わりに、エージェントのユーザー アカウント プリンシパル名を使用することもできます。
+### API を呼び出す
 
----
+`IAuthorizationHeaderProvider.CreateAuthorizationHeaderForAppAsync` を使用してください。 カスタム API の `.default` スコープを文字列として渡します。 `<custom-api-application-id-uri>`を同意に使用したのと同じ URI に置き換え、`https://api.contoso.com/data`を API エンドポイントに置き換えます。 プロバイダーは、構成されたクライアント ID と資格情報を直接使用します。
+
+`app.Run()` の前に、`Program.cs` 内のコメントに次のエンドポイントを挿入します。 必要な `using` ディレクティブは既にファイルの先頭にあります。 エンドポイントはアプリ専用の Authorization ヘッダーを取得し、カスタム API に送信します。
+
+```csharp
+app.MapGet("/custom-api", async (
+    IAuthorizationHeaderProvider authorizationHeaderProvider,
+    IHttpClientFactory httpClientFactory) =>
+{
+    string authorizationHeader = await authorizationHeaderProvider
+        .CreateAuthorizationHeaderForAppAsync(
+            "<custom-api-application-id-uri>/.default");
+
+    HttpClient client = httpClientFactory.CreateClient();
+    client.DefaultRequestHeaders.Authorization =
+        AuthenticationHeaderValue.Parse(authorizationHeader);
+
+    using HttpResponseMessage response =
+        await client.GetAsync("https://api.contoso.com/data");
+    response.EnsureSuccessStatusCode();
+
+    return Results.Content(
+        await response.Content.ReadAsStringAsync(),
+        response.Content.Headers.ContentType?.ToString());
+})
+.RequireAuthorization("AgentUser");
+```
+
+返される認可ヘッダーには、`Bearer` スキームが含まれます。 運用エンドポイントからトークンまたは認可ヘッダーを返さないでください。
+
+このサンプルでは、 `Agent.User` ロールを持つ認証済みの呼び出し元が必要です。 呼び出し元がアプリ専用操作をトリガーできるようにする前に、 [エージェントの受信アクセス ポリシー](https://learn.microsoft.com/ja-jp/entra/agent-id/control-user-access-agents) を使用してその割り当てを構成します。
+
+エンドポイントに必要なアプリケーションのアクセス許可のみを要求します。 アプリ ロールの定義と付与に関するガイダンスについては、 [アプリケーション ロール](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-add-app-roles-in-apps)を参照してください。
+
+### API アクセスを確認する
+
+成功したトークン応答では、API に承認は確立されません。
+
+1. 構成済みの blueprint 資格情報を利用できる環境で、そのプロジェクト ディレクトリでプロジェクトを実行します。 マネージド ID の構成には、指定したマネージド ID とフェデレーションが構成されている Azure ホストが必要です。ローカル ワークステーションの資格情報は提供されません。
+
+    ```dotnetcli
+    dotnet run --urls https://localhost:5001
+    ```
+
+    ワークステーションの場合は、まず「ローカル開発資格情報を構成する」を完了してください。 `dotnet dev-certs https --trust` で必要に応じて、ASP.NET Core 開発証明書を信頼します。これにより、対話型の確認が必要な場合があります。 証明書の検証を無効にしないでください。 未認証の `401` 応答だけを対象とした無人のローカル スモーク テストでは、代わりに `dotnet run --urls http://localhost:5001` で開始し、トークンなしでその HTTP URL にアクセスできます。 HTTP 経由でアクセス トークンを送信しないでください。
+2. [エージェント API にユーザーを認証する](https://learn.microsoft.com/ja-jp/entra/agent-id/aspnet-core-authenticate-users)のアップストリーム クライアントを使用して、必要な委任スコープと  ロールを持つ`Agent.User`アクセス トークンを取得します。 割り当てを変更した後、新しいトークンを要求します。 ソース管理またはシェル履歴に記録せずに、テスト シェルで `AGENT_API_ACCESS_TOKEN` 環境変数として使用できるようにします。 ID トークン、Graph 管理トークン、またはダウンストリーム カスタム API トークンに置き換えないでください。
+3. 別の PowerShell ターミナルで、エージェント エンドポイントを呼び出します。
+
+    ```powershell
+    $response = Invoke-WebRequest `
+        -Uri "https://localhost:5001/custom-api" `
+        -Headers @{ Authorization = "Bearer $env:AGENT_API_ACCESS_TOKEN" }
+    $response.StatusCode
+    $response.Content
+    ```
+
+    `200 OK` を返す API エンドポイントの場合は、`200` とその応答本文が想定されます。 エージェントは、カスタム API を受信ユーザーとしてではなく、エージェント自身として呼び出します。 ダウンストリームの非成功ステータスにより、`EnsureSuccessStatusCode` が失敗します。このサンプルでは、ダウンストリーム エラーが一致する受信状態コードに変換されません。
+4. Authorization ヘッダーなしで要求を繰り返します。エージェントからの `401 Unauthorized` が想定されます。 有効なエージェント API トークンであっても `Agent.User` が欠けていると、テナントがそのトークンを発行した場合、`403 Forbidden` が想定されます。 割り当てが必要な場合、テナントは最初にトークンの発行を拒否する可能性があります。
+5. ダウンストリーム API で、署名、発行者、audience、有効期間、および必要なアプリ ロールが検証されていることを確認します。 検証済みトークンの `oid` を、ブループリントのオブジェクト ID ではなくエージェント ID のオブジェクト ID と比較し、その `roles` クレームを確認します。 [ダウンストリーム API で Agent ID トークンを検証する](https://learn.microsoft.com/ja-jp/entra/agent-id/how-to-validate-agent-tokens-downstream-api) を参照してください。 成功したトークン応答だけでは、これらのチェックを証明できません。
+6. 本番環境の権限付与を削除するのではなく、別個のテスト用 ID またはフィクスチャを使用して、必要なロールを持たないトークンをダウンストリーム API が拒否することをテストします。 その API では拒否されることを想定し、その状態をエージェントの例外応答から推測しないでください。
+
+アクセス トークン、証明書アサーション、秘密キーをログに記録しないでください。 トラブルシューティング時に相関 ID と要求時刻を記録します。
 <!-- /MSL-PAGE -->
 
 ---
@@ -2577,49 +2317,59 @@ app.MapGet("/agent-user-token", async (HttpContext httpContext) =>
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/best-practices-agent-id
 - Service: entra-id / agent-id
-- Article date: 2026-03-27
+- Article date: 2026-11-06
 - Summary: ブループリントの設計、資格情報管理、アクセス制御、監視戦略など、Microsoft Entra エージェント IDを使用した AI エージェント ID の設計、セキュリティ保護、管理に関する運用上のベスト プラクティスについて説明します。
 
 この記事では、Microsoft Entra エージェント IDを使用して AI エージェント ID を設計、セキュリティ保護、管理するための運用上のベスト プラクティスについて説明します。 これらの推奨事項は、エージェントのデプロイ、資格情報の管理、アクセス ポリシーの適用、およびエージェント アクティビティの監視を計画する際に、情報に基づいた意思決定を行うのに役立ちます。
 
-基本的な概念については、「[Microsoft Entra エージェント ID](https://learn.microsoft.com/ja-jp/entra/agent-id/what-is-microsoft-entra-agent-id) と [Key の概念](https://learn.microsoft.com/ja-jp/entra/agent-id/identity-platform/key-concepts)を参照してください。
+基本的な概念については、「[Microsoft Entra エージェント ID](https://learn.microsoft.com/ja-jp/entra/agent-id/what-is-microsoft-entra-agent-id) と [Key の概念](https://learn.microsoft.com/ja-jp/entra/agent-id/key-concepts)を参照してください。 エージェントを構築するには、[\[統合パスの選択\]](https://learn.microsoft.com/ja-jp/entra/agent-id/choose-agent-integration-path) から始めます。チュートリアルに従う前にアーキテクチャ計画を完了する必要はありません。
 
 ### エージェント ID ブループリントを設計する
 
-[エージェント ID ブループリント](https://learn.microsoft.com/ja-jp/entra/agent-id/identity-platform/agent-blueprint) は、共通の種類のすべてのエージェント インスタンスのセキュリティ体制を定義するテンプレートです。 思慮深いブループリント設計は、適切に管理されたエージェントデプロイの基盤です。
+[エージェント アイデンティティ ブループリント](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-blueprint)は、1 つ以上のエージェントの認証設定とセキュリティ体制を定義します。 思慮深いブループリント設計は、適切に管理されたエージェントデプロイの基盤です。
 
 - **エージェントをデプロイする前にブループリントを計画します。** アドホック サービス プリンシパルを作成するのではなく、ブループリントで必要な設定、アクセス許可、およびメタデータを事前に定義します。 これにより、すべてのインスタンスで一貫したガバナンスされたロールアウトが保証されます。 ID モデルの構築に関するガイダンスについては、 [エージェント ID アーキテクチャの計画に関するページを参照してください](https://learn.microsoft.com/ja-jp/entra/agent-id/how-to-plan-agent-identity-architecture)。
-- **エージェント インスタンスごとに一意の ID をプロビジョニングします。** 異なるエージェント間で ID を共有しないようにします。 個別の ID を使用すると、追跡可能性が向上し、他のエージェントに影響を与えずに 1 つのエージェントを無効または更新できます。 ブループリント モデルでは、資格情報が各インスタンスではなくブループリント上に配置されるため、一意の ID を使用したスケーリングを管理できます。 手順については、「 [エージェント ID の作成と削除」を](https://learn.microsoft.com/ja-jp/entra/agent-id/identity-platform/create-delete-agent-identities)参照してください。
-- **作成時にスポンサーと所有者を割り当てます。** すべてのブループリントとエージェント ID には [スポンサー](https://learn.microsoft.com/ja-jp/entra/agent-id/identity-platform/agent-owners-sponsors-managers)が必要です。エージェントの目的に対して責任を負う人物またはグループ。 所有者 (技術管理者) も割り当てます。 これらの割り当てが最新であることを定期的に確認します(特に人事異動が発生した場合)。
-- **説明的なメタデータを指定します。** 各ブループリントの説明、タグ、および検証済みの発行元フィールドを入力して、エージェントの目的、スコープ、所有チームを明確に文書化します。 適切なメタデータにより、検出が向上し、同僚がエージェントの役割を一目で理解するのに役立ちます。 ブループリントのセットアップの詳細については、 [エージェント ID ブループリントの作成に関するページを](https://learn.microsoft.com/ja-jp/entra/agent-id/identity-platform/create-blueprint)参照してください。
-- **ブループリント レベルでポリシーを適用します。** 条件付きアクセス規則、API アクセス許可、およびガバナンス制御をブループリントに関連付けて、現在および将来のすべてのエージェント インスタンスがそれらを自動的に継承できるようにします。 ブループリントを無効にすると、そのすべてのエージェント ID が即座にブロックされます。 このオプションは、必要に応じ迅速なキルスイッチを提供します。 詳細については、「 [エージェントの条件付きアクセス」を](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/agent-id)参照してください。
+- **個別に管理されるエージェントに個別の ID を付与します。** エージェントが独立したアクセス、アカウンタビリティ、またはライフサイクル制御を必要とする場合は、ID を分離します。 同一の論理エージェントに複数のレプリカ、プロセス、またはユーザーセッションが存在しても、それだけで新しい ID が必要になるわけではありません。 フリート プロビジョニングについては、 [エージェント ID の作成と削除に関する記事を](https://learn.microsoft.com/ja-jp/entra/agent-id/create-delete-agent-identities)参照してください。
+- **作成時にスポンサーと所有者を割り当てます。** すべてのブループリントおよびエージェント ID には、エージェントの目的に対して説明責任を負う人物またはサポート対象グループである[スポンサー](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-owners-sponsors-managers)が必要です。 所有者 (技術管理者) も割り当てます。 これらの割り当てが最新であることを定期的に確認します(特に人事異動が発生した場合)。
+- **説明的なメタデータを指定します。** 各ブループリントの説明、タグ、および検証済みの発行元フィールドを入力して、エージェントの目的、スコープ、所有チームを明確に文書化します。 適切なメタデータにより、検出が向上し、同僚がエージェントの役割を一目で理解するのに役立ちます。 ブループリントのセットアップの詳細については、 [エージェント ID ブループリントの作成に関するページを](https://learn.microsoft.com/ja-jp/entra/agent-id/create-blueprint)参照してください。
+- **ポリシーのターゲット設定とアクセス許可の付与を分離します。** サポートされている場合は、ブループリント レベルのポリシー制御を使用します。 API のアクセス許可は、ブループリントで宣言されているからといって自動的には継承されません。フリートの継承には、 [継承可能なアクセス許可の同意と構成の両方が](https://learn.microsoft.com/ja-jp/entra/agent-id/concept-inheritable-permissions)必要です。 クラウドまたはローカルの単一インスタンス エージェントは、ブループリント プリンシパルなしで許可を直接受け取ります。 ポリシーの詳細については、「[エージェントの条件付きアクセス](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/agent-id)」を参照してください。
 - **すべてのエージェントにエージェント ID フレームワークを使用します。** エージェント ID フレームワークの外部で、プレーンなアプリ登録またはサービス プリンシパルとして AI エージェントを作成しないでください。 サポートされている [作成チャネル](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-id-creation-channels) を常に使用して、組み込みのスポンサーアカウンタビリティとライフサイクル制御を使用してエージェント ID としてエージェントを追跡します。
-- **必要な場合にのみ、エージェントのユーザー アカウントを作成します。**[エージェントのユーザー アカウント](https://learn.microsoft.com/ja-jp/entra/agent-id/identity-platform/agent-users) は、メールボックスや Teams プレゼンスを必要とするエージェントなど、ユーザー オブジェクトを本当に必要とするシナリオでのみ作成する必要があります。 エージェントがアプリの資格情報だけで動作できる場合は、エージェントのユーザー アカウントは、ライセンス、グループ メンバーシップ、およびユーザー レベルのポリシーで複雑になるため、避けてください。
+- **必要な場合にのみ、エージェントのユーザー アカウントを作成します。**[エージェントのユーザー アカウント](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-users) は、メールボックスや Teams プレゼンスを必要とするエージェントなど、ユーザー オブジェクトを本当に必要とするシナリオでのみ作成する必要があります。 エージェントがアプリの資格情報だけで動作できる場合は、エージェントのユーザー アカウントは、ライセンス、グループ メンバーシップ、およびユーザー レベルのポリシーで複雑になるため、避けてください。
 
 ### AI コーディング アシスタント用のガードレール
 
-AI コーディング アシスタントは、多くの場合、従来のワークロード ID パターンであるため、エージェントの構築を求められた場合に、既定で標準アプリ登録を作成します。 AI コーディング アシスタントがエージェント ID を正しく使用するように、リポジトリの `.github/copilot-instructions.md` または `AGENTS.md` ファイルに次のコードを追加します。
+AI コーディング アシスタントは、多くの場合、従来のワークロード ID パターンであるため、エージェントの構築を求められた場合に、既定で標準アプリ登録を作成します。 次のガードレールは常に指示に表示しておきます。
+
+- すべてのエージェントにフリートが必要であると想定するのではなく、 [シナリオチュートリアル](https://learn.microsoft.com/ja-jp/entra/agent-id/choose-agent-integration-path)から始めます。
+- エージェントと銘打った通常のアプリ登録ではなく、サポート対象の Agent ID オブジェクト タイプをプロビジョニングします。
+- 管理クライアント、アップストリーム クライアント、ダウンストリーム API、およびランタイム エージェント ID は別々に保持します。
+- SDK をシナリオに合わせます。クラウド エージェントには標準の Microsoft.Identity.Web API、フリートには子を明示的に選択する Microsoft.Identity.Web.AgentIdentities、ローカルのパブリック クライアントにはクライアント資格情報のない MSAL を使用します。
+- 人間ユーザーの OBO と専用のエージェント ユーザー アカウントを区別します。
+- テナントの有効化、オペレーターの承認、管理者の同意、およびターゲット API への付与済みアクセス許可を確認します。 クライアント ID とは別にオブジェクト ID を記録します。
+
+次のサンプルをお使いのリポジトリの `.github/copilot-instructions.md` または`AGENTS.md` のファイルにコピーします。
 
 ```markdown
 ## Microsoft Entra Agent ID
-- To give an AI agent its own identity in Microsoft Entra, create an agent identity blueprint, then create agent identities from it.
-- Don't create or reuse a standard app registration or service principal to represent an agent. Never use `az ad app create`, `New-MgApplication`, `New-AzADApplication`, or `POST /applications` to create an agent identity.
-- In .NET, use the Microsoft.Identity.Web.AgentIdentities package: call builder.Services.AddAgentIdentities(), then acquire tokens with WithAgentIdentity(agentIdentity) (app-only) or WithAgentUserIdentity(agentIdentity, user) (on behalf of a user).
-- Requires the Agent ID Developer or Agent ID Administrator role and the AgentIdentityBlueprint.Create permission.
-- Reference: /entra/agent-id/how-to-plan-agent-identity-architecture
+- Start with the scenario tutorial at /entra/agent-id/choose-agent-integration-path. Don't impose a fleet topology on a cloud or local agent.
+- Use the tutorial's supported Agent ID provisioning request, including the derived blueprint type where specified. An ordinary app registration doesn't represent an Agent ID.
+- Keep management, upstream client, downstream API, and agent identities distinct. Ordinary app registrations can still be required for those non-agent roles.
+- For a cloud ASP.NET Core agent, follow Microsoft.Identity.Web's standard client APIs. For a fleet, follow Microsoft.Identity.Web.AgentIdentities and select the child agent explicitly. For a local public client, follow MSAL and don't add a client credential.
+- A human user's OBO request and a dedicated agent-user account are different scenarios; don't substitute WithAgentUserIdentity for human-user OBO.
+- Verify tenant availability, operator authorization, management-client consent, and target API grants before claiming setup succeeded. Record object IDs separately from client IDs.
 ```
 
 ### 資格情報を安全に管理する
 
-資格情報の管理は、エージェント ID を介した未承認のアクセスを防ぐために重要です。 詳細な手順については、「 [エージェント ID ブループリントの作成」を](https://learn.microsoft.com/ja-jp/entra/agent-id/identity-platform/create-blueprint)参照してください。
+資格情報の管理は、エージェント ID を介した未承認のアクセスを防ぐために重要です。 詳細な手順については、「 [エージェント ID ブループリントの作成」を](https://learn.microsoft.com/ja-jp/entra/agent-id/create-blueprint)参照してください。
 
 - **運用環境でマネージド ID または証明書を使用します。** 運用エージェントの場合は、クライアント シークレットよりも [フェデレーション ID 資格情報](https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/overview) (マネージド ID) または証明書を優先します。 マネージド ID は、格納されているシークレットを完全に排除します。 クライアント シークレットは、最初の開発またはテストにのみ使用し、公開前にローテーションします。
-- **ブループリントごとに資格情報を分離します。** 関連のないブループリント間で同じ資格情報を再利用しないでください。 個別の環境 (開発、テスト、運用) がある場合は、1 つの環境での侵害が他の環境に影響しないように、個別のブループリントまたは環境固有のフェデレーション資格情報を使用します。 セットアップ手順については、「 [エージェント ID ブループリントの作成」を](https://learn.microsoft.com/ja-jp/entra/agent-id/identity-platform/create-blueprint)参照してください。
+- **ブループリントごとに資格情報を分離します。** 関連のないブループリント間で同じ資格情報を再利用しないでください。 個別の環境 (開発、テスト、運用) がある場合は、1 つの環境での侵害が他の環境に影響しないように、個別のブループリントまたは環境固有のフェデレーション資格情報を使用します。 セットアップ手順については、「 [エージェント ID ブループリントの作成」を](https://learn.microsoft.com/ja-jp/entra/agent-id/create-blueprint)参照してください。
 - **資格情報を安全に保存します。** 証明書の秘密キーを [Azure Key Vault](https://learn.microsoft.com/ja-jp/azure/key-vault/general/overview) または HSM に格納します。 マネージド ID に関連付けられているフェデレーション資格情報を使用する場合は、マネージド ID のスコープを制限します。 ブループリントで有効期間の長い資格情報が許可されている場合でも、証明書を少なくとも年 1 回ローテーションするローテーション スケジュールを確立します。
-- **OAuth フローをエージェント のシナリオに合わせます。** エージェントの運用モデルに適した [OAuth フロー](https://learn.microsoft.com/ja-jp/entra/agent-id/identity-platform/agent-oauth-protocols) を使用します。
+- **OAuth フローをエージェント のシナリオに合わせます。** エージェントの運用モデルに適した [OAuth フロー](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-oauth-protocols) を使用します。
 
     - ユーザー コンテキストのない自律エージェントの場合は、必要なアプリのアクセス許可のみを持つクライアント資格情報フローを使用します。
-    - ユーザーの代わりに動作する対話型エージェントの場合は、ユーザー アクセス ポリシーと同意が適用されるように、代理 (OBO) フローを使用します。
+    - サインインしているユーザーの要求を受信するクラウド エージェント API の場合は、on-behalf-of (OBO) フローを使用します。 ローカル パブリック クライアントは、PKCE で承認コード フローを使用します。
     - 委任されたアクセス許可で十分な場合は、アプリのアクセス許可を付与しないでください。
 - **デプロイ後にトークンの使用状況を監視します。**[サインイン ログ](https://learn.microsoft.com/ja-jp/entra/agent-id/sign-in-audit-logs-agents)を確認して、エージェントが目的の認証方法と資格情報の種類を使用していることを確認します。 各ブループリントで同意された API アクセス許可を定期的に監査して、特権の逸脱を防ぎます。
 
@@ -2640,7 +2390,7 @@ AI コーディング アシスタントは、多くの場合、従来のワー�
 - **すべてのエージェントをMicrosoft Entraに登録します。** Copilot Studio、Azure、外部プラットフォームのいずれに組み込まれているかにかかわらず、すべてのエージェントをエージェント ID フレームワークを使用してMicrosoft Entraに登録します。 一元化された登録により、シャドウ AI が排除され、IT に完全な可視性が提供されます。 サポートされているメソッドについては、 [エージェント作成チャネル](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-id-creation-channels)を参照してください。
 - **名前付け規則を標準化します。** エージェント ID の名前付け規則を定義して適用します 。たとえば、表示名に部門や関数のプレフィックスを付ける ( `Agent-HROnboardingBot`など)。 一貫性のある名前付けにより、エージェントはログと管理センターで認識できるようになります。
 - **アクセス レビューにエージェントを含めます。** エージェント ID を含む定期的 [なアクセス レビュー](https://learn.microsoft.com/ja-jp/entra/id-governance/access-reviews-overview) を構成します。 スポンサーは、各エージェントが引き続き必要であり、適切に構成されていることを 6 ~ 12 か月ごとに証明します。 スポンサーから確認が取れない場合は、そのエージェントの廃止を検討してください。
-- **孤立したエージェントを監視します。** スポンサーの不足、古いメタデータ、または最近のアクティビティがないエージェントを特定するために、四半期ごとのレビュー プロセスを開発します。 スポンサー プランを再割り当てするか、未使用のエージェントの使用を停止します。 一元化されたビューについては、「 [エージェント ID の表示とフィルター処理」を](https://learn.microsoft.com/ja-jp/entra/agent-id/identity-platform/agent-lists)参照してください。
+- **孤立したエージェントを監視します。** スポンサーの不足、古いメタデータ、または最近のアクティビティがないエージェントを特定するために、四半期ごとのレビュー プロセスを開発します。 スポンサー プランを再割り当てするか、未使用のエージェントの使用を停止します。 一元化されたビューについては、「 [エージェント ID の表示とフィルター処理」を](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-lists)参照してください。
 - **標準化されたアクセスにはアクセス パッケージを使用します。** 一般的なアクセス パターンを持つエージェント (たとえば、カスタマー サポート エージェントのフリート) の場合は、 [アクセス パッケージ](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-access-packages) を使用して、直接のアクセス許可の割り当てではなく、承認ワークフローを通じて時間制限付きの監査可能なアクセス権を付与します。
 
 ### エージェント アクティビティの監視と監査
@@ -2650,7 +2400,7 @@ AI コーディング アシスタントは、多くの場合、従来のワー�
 - **サインイン ログで異常を監視します。** トークン要求の急激な急増、予期しない API へのアクセス、未知の IP 範囲からのサインインなど、異常なパターンのアラートを設定します。 エージェントのサインイン ログには、各トークンの取得と、リソース、資格情報の種類、結果に関する詳細が表示されます。
 - **監査ログの構成変更を追跡します。** エージェントのブループリント、資格情報の追加、アクセス許可の付与、ロールの割り当ての変更について [監査ログ](https://learn.microsoft.com/ja-jp/entra/agent-id/sign-in-audit-logs-agents) を監視します。 通常のデプロイ パイプラインの外部で発生した変更に関するアラート。
 - **インシデント対応にエージェントを含めます。** セキュリティ インシデントを分析する場合は、影響を受けるリソースにエージェントがアクセスできるかどうかを確認し、インシデントウィンドウでアクティビティを確認します。 エージェント ID チェックを既存の事後分析プロセスに統合します。
-- **次のプロアクティブ アラートを設定します。**
+- **次の項目に対して事前アラートを設定します:**
 
     - 資格情報の有効期限 (証明書またはシークレットが終了日に近づいている)
     - 条件付きアクセスまたは Identity Protection によってブロックされたエージェント
@@ -2662,10 +2412,10 @@ AI コーディング アシスタントは、多くの場合、従来のワー�
 
 エージェントをスムーズにデプロイするには、エージェントを構築する開発者と、エージェントを管理する IT 管理者の間で調整が必要です。
 
-- **サポートされている作成チャネルを使用します。** 必要なプロパティを見逃す可能性がある手動の Graph 呼び出しではなく、[Copilot Studio、Graph API、またはエージェント 365 CLI](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-id-creation-channels) を使用してエージェントを構築します。 これらのツールは、ブループリントの作成、資格情報のバインド、インスタンスの設定を自動的に処理します。
-- **生産ハンドシェイクプロセスを確立します。** 新しいエージェントが運用環境に移行したら、ID 管理者にMicrosoft Entra エージェント ID設定を確認させます。ブループリントとスポンサーが正しいことを確認し、必要なアクセス許可が同意され、条件付きアクセス ポリシーが適用され、エージェントが適切なグループまたは管理単位に配置されていることを確認します。
+- **お使いの作成チャネルに対応する手順を使用します。** マネージド プラットフォームでは、ID をプロビジョニングしてくれます。 直接Microsoft Graphプロビジョニングを行う場合は、チュートリアルで必要なオブジェクトの種類、プロパティ、ヘッダーを保持し、返された各オブジェクトを確認します。 すべての [作成チャネル](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-id-creation-channels) で資格情報、同意、およびランタイムのセットアップが自動化されるとは考えないでください。
+- **生産ハンドシェイクプロセスを確立します。** 新しいエージェントが運用環境に移行したら、ID 管理者にMicrosoft Entra エージェント ID設定を確認させます。ブループリントとスポンサーが正しいことを確認し、必要なアクセス許可に同意が付与されていることを確認し、条件付きアクセス ポリシーが適用されていることを確認します。 [エージェント ID の制限](https://learn.microsoft.com/ja-jp/entra/agent-id/faq)に対してグループの割り当てを確認します。エージェント ID を管理単位に追加することはできません。
 - **非運用環境でテストします。** 運用環境にデプロイする前に、別の開発テナントまたはサンドボックスを使用して、エージェント認証フロー、条件付きアクセス ポリシー、およびアクセス許可の構成を検証します。
-- **エージェント構成をコードとして扱います。** ブループリント定義、アクセス許可の構成、およびソース管理へのスクリプトのセットアップを確認します。 これにより、構成のずれを防ぎ、ピア レビューを有効にし、エージェントをMicrosoft Entra IDに統合する方法に関する制度的なメモリを提供します。
+- **シークレットではないエージェント構成をコードとして扱います。** ブループリント定義、アクセス許可の構成、およびセットアップ スクリプトをソース管理にチェックしますが、トークン、シークレット、秘密キー、証明書パスワードは除外します。 これはピア レビューをサポートし、構成ドリフトを防ぐのに役立ちます。
 <!-- /MSL-PAGE -->
 
 ---
@@ -2675,897 +2425,376 @@ AI コーディング アシスタントは、多くの場合、従来のワー�
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/call-api-azure-services
 - Service: entra-id / agent-id
-- Article date: 2026-05-01
-- Summary: エージェント ID を使用してエージェントから.NET Azure SDKを使用してAzure サービスを呼び出す方法について説明します。
+- Article date: 2026-11-05
+- Summary: MicrosoftIdentityTokenCredential と.NET Azure SDKを使用して、Azure サービスをエージェントとして呼び出します。
 
-この記事では、エージェントから Azure サービスを呼び出す方法について説明します。 エージェント ID を使用してAzure StorageやAzure Key VaultなどのAzure サービスに対して認証を行うには、*Microsoft の `MicrosoftIdentityTokenCredential` クラスを使用します。Identity.Web。Azure*。 `MicrosoftIdentityTokenCredential` クラスは、Azure SDK の `TokenCredential` インターフェイスを実装することで、*Microsoft.Identity.Web* と Azure SDK クライアント間のシームレスな統合を可能にします。
+サインインしているユーザーの委任されたアクセス権を持たない、エージェント独自の ID を使用して BLOB データを読み取る。 Azure サービスは、Azure ロールベースのアクセス制御 (Azure RBAC) によってエージェント ID を承認します。
 
-エージェントから API を呼び出すには、エージェントが API に対して自身を認証するために使用できるアクセス トークンを取得する必要があります。 .NET用 SDKである*Microsoft.Identity.Web*を使用してWeb API を呼び出すことをお勧めします。 この SDK は、トークンの取得と検証のプロセスを簡略化します。 他の言語の場合は、[Microsoft Entra ID認証 SDK (サイドカー)](https://learn.microsoft.com/ja-jp/entra/msidweb/agent-id-sdk/overview) を使用します。
-
-### 前提条件
-
-- ターゲット API を呼び出す適切なアクセス許可を持つエージェント ID。 On-Behalf-Of フローにはユーザーが必要です。
-- ターゲット API を呼び出す適切なアクセス許可を持つエージェントのユーザー アカウント。
-
-### 実装の手順
-
-1. Azure統合パッケージと*Microsoft.Identity.Web.AgentIdentities*パッケージをインストールして、エージェント ID のサポートを追加します。
-
-    ```bash
-    dotnet add package Microsoft.Identity.Web.Azure
-    dotnet add package Microsoft.Identity.Web.AgentIdentities
-    ```
-2. Azure Storageなど、使用するAzure SDK パッケージをインストールします。
-
-    ```bash
-    dotnet add package Azure.Storage.Blobs
-    ```
-3. Azureトークン資格情報のサポートを追加するようにサービスを構成します。
-
-    ```csharp
-    using Microsoft.AspNetCore.Authentication.OpenIdConnect;
-    using Microsoft.Identity.Web;
-    
-    var builder = WebApplication.CreateBuilder(args);
-    
-    // Add authentication
-    builder.Services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
-        .AddMicrosoftIdentityWebApp(builder.Configuration.GetSection("AzureAd"))
-        .EnableTokenAcquisitionToCallDownstreamApi()
-        .AddInMemoryTokenCaches();
-    
-    // Add Azure token credential support
-    builder.Services.AddMicrosoftIdentityAzureTokenCredential();
-    
-    builder.Services.AddControllersWithViews();
-    var app = builder.Build();
-    app.UseAuthentication();
-    app.UseAuthorization();
-    app.MapControllers();
-    app.Run();
-    ```
-4. *appsettings.json*でAzureのトークン資格情報オプションを構成します。
-
-    Warnung
-
-    セキュリティ リスクのために、エージェント ID ブループリントの運用環境では、クライアント シークレットをクライアント資格情報として使用しないでください。 代わりに、マネージド ID またはクライアント証明書を使用 [するフェデレーション ID 資格情報 (FIC)](https://learn.microsoft.com/ja-jp/entra/workload-id/workload-identity-federation-config-app-trust-managed-identity) などのより安全な認証方法を使用してください。 これらの方法により、アプリケーション構成内に機密性の高いシークレットを直接格納する必要がなくなり、セキュリティが強化されます。
-
-    ```json
-    {
-      "AzureAd": {
-        "Instance": "https://login.microsoftonline.com/",
-        "TenantId": "<your-tenant-id>",
-        "ClientId": "<agent-blueprint-id>",
-    
-       // Other client credentials available. See <https://aka.ms/ms-id-web/client-credentials>
-        "ClientCredentials": [
-          {
-            "SourceType": "ClientSecret",
-            "ClientSecret": "your-client-secret"
-          }
-        ]
-      }
-    }
-    ```
-5. サービス プロバイダーからトークン資格情報を取得し、Azure SDK クライアントで使用します。
-
-    1. エージェント ID の場合は、 `WithAgentIdentity` メソッドを使用して、アプリ専用トークン (自律エージェント) またはユーザー トークンの代理 (対話型エージェント) を取得できます。 アプリのみのトークンの場合は、 `RequestAppToken` プロパティを `true` に設定します。 ユーザー トークンの代理委任の場合は、 `RequestAppToken` プロパティを設定したり、明示的に `false` に設定したりしないでください。
-
-        ```csharp
-        using Microsoft.Identity.Web;
-        
-        public class AgentService
-        {
-            private readonly MicrosoftIdentityTokenCredential _credential;
-        
-            public AgentService(MicrosoftIdentityTokenCredential credential)
-            {
-                _credential = credential;
-            }
-        
-            // Call Azure service with the agent identity for app only scenario
-            public async Task<List<string>> ListBlobsForAgentAppOnlyAsync(string agentIdentity)
-            {
-                // Configure for agent identity
-                _credential.Options.WithAgentIdentity(agentIdentity);
-                _credential.Options.RequestAppToken = true;
-        
-                var blobClient = new BlobServiceClient(
-                    new Uri("https://myaccount.blob.core.windows.net"),
-                    _credential);
-        
-                var container = blobClient.GetBlobContainerClient("agent-data");
-                var blobs = new List<string>();
-        
-                await foreach (var blob in container.GetBlobsAsync())
-                {
-                    blobs.Add(blob.Name);
-                }
-        
-                return blobs;
-            }
-        
-            // Call Azure service with the agent identity for on-behalf of user scenario
-            public async Task<List<string>> ListBlobsForAgentOnBehalfOfUserAsync(string agentIdentity)
-            {
-                // Configure for agent identity
-                _credential.Options.WithAgentIdentity(agentIdentity);
-                _credential.Options.RequestAppToken = false;
-        
-                var blobClient = new BlobServiceClient(
-                    new Uri("https://myaccount.blob.core.windows.net"),
-                    _credential);
-        
-                var container = blobClient.GetBlobContainerClient("agent-data");
-                var blobs = new List<string>();
-        
-                await foreach (var blob in container.GetBlobsAsync())
-                {
-                    blobs.Add(blob.Name);
-                }
-        
-                return blobs;
-            }
-        }
-        ```
-    2. エージェントのユーザー アカウントのトークンを取得することもできます。 これを行うには、ユーザー プリンシパル名 (UPN) またはオブジェクト ID (OID) を使用して、エージェントのユーザー アカウントを識別できます。
-
-        オブジェクト ID の場合:
-
-        ```csharp
-        using Microsoft.Identity.Web;
-        
-        public class AgentService
-        {
-            private readonly MicrosoftIdentityTokenCredential _credential;
-        
-            public AgentService(MicrosoftIdentityTokenCredential credential)
-            {
-                _credential = credential;
-            }
-        
-            // Use object ID to identify the agent's user account
-            public async Task<List<string>> ListBlobsForAgentUserByOidAsync(string agentIdentity)
-            {
-                // Configure for agent identity
-                string userOid = "user-object-id";
-                _credential.Options.WithAgentUserIdentity(agentIdentity, userOid);
-        
-                var blobClient = new BlobServiceClient(
-                    new Uri("https://myaccount.blob.core.windows.net"),
-                    _credential);
-        
-                var container = blobClient.GetBlobContainerClient("agent-data");
-                var blobs = new List<string>();
-        
-                await foreach (var blob in container.GetBlobsAsync())
-                {
-                    blobs.Add(blob.Name);
-                }
-        
-                return blobs;
-            }
-        
-            // Use UPN to identify the agent's user account
-            public async Task<List<string>> ListBlobsForAgentUserByUpnAsync(string agentIdentity)
-            {
-                // Configure for agent identity
-                string userUpn = "user@contoso.com";
-        
-                _credential.Options.WithAgentUserIdentity(agentIdentity, userUpn);
-        
-                var blobClient = new BlobServiceClient(
-                    new Uri("https://myaccount.blob.core.windows.net"),
-                    _credential);
-        
-                var container = blobClient.GetBlobContainerClient("agent-data");
-                var blobs = new List<string>();
-        
-                await foreach (var blob in container.GetBlobsAsync())
-                {
-                    blobs.Add(blob.Name);
-                }
-        
-                return blobs;
-            }
-        }
-        ```
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/agent-id/call-api-custom"} -->
-## .NETを使用してエージェントからカスタム API を呼び出す - Microsoft Entra Agent ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/agent-id/call-api-custom
-- Service: entra-id / agent-id
-- Article date: 2025-11-04
-- Summary: IDownstreamApi、MicrosoftIdentityMessageHandler、IAuthorizationHeaderProvider などのさまざまな方法を使用して、エージェントからカスタム保護された API を呼び出す方法について説明します。
-
-エージェントからカスタム API を呼び出すには、複数の方法があります。 シナリオに応じて、 `IDownstreamApi`、 `MicrosoftIdentityMessageHandler`、または `IAuthorizationHeaderProvider`のいずれかを使用できます。 このガイドでは、独自の保護された API を呼び出すためのさまざまな方法について、3 つの方法すべてについて説明します。
-
-エージェントから API を呼び出すには、エージェントが API に対して自身を認証するために使用できるアクセス トークンを取得する必要があります。 *Microsoft.Identity.Web* SDK for .NET を使用して Web API を呼び出すことをお勧めします。 この SDK は、トークンの取得と検証のプロセスを簡略化します。 他の言語の場合は、[Microsoft Entra ID認証 SDK (サイドカー)](https://learn.microsoft.com/ja-jp/entra/msidweb/agent-id-sdk/overview) を使用します。
+この記事では、ASP.NET Core エージェントのトークン取得を Azure SDK クライアントで使用できるように調整します。 最も狭いリソース スコープで最小ロールを割り当てます。
 
 ### 前提条件
 
-- ターゲット API を呼び出す適切なアクセス許可を持つエージェント ID。 On-Behalf-Of フローにはユーザーが必要です。
-- ターゲット API を呼び出す適切なアクセス許可を持つエージェントのユーザー アカウント。
+- [ブループリント資格情報と ASP.NET Core サービス](https://learn.microsoft.com/ja-jp/entra/agent-id/call-api-custom#configure-the-blueprint-credential) (トークンの取得を含む)。 ワークステーションで実行するときに、ローカル証明書の構成を再利用します。 この例では、カスタム API のアプリ ロールまたは同意付与は必要ありません。
+- 既存のストレージ アカウントと `agent-data` BLOB コンテナー。 例の `<storage-account>` をアカウント名に置き換えます。
+- そのコンテナーまたはアカウント上の**エージェント ID のオブジェクト ID** に対する Azure データプレーン ロールの割り当てであり、ブループリントやそのマネージド ID の資格情報に対するものではありません。
 
-### シナリオに基づいて使用する方法を決定する
+エージェント プロジェクトのディレクトリから統合パッケージと Blob Storage SDK をインストールします。
 
-次の表は、使用する方法を決定するのに役立ちます。 ほとんどのシナリオでは、 `IDownstreamApi`を使用することをお勧めします。
+```dotnetcli
+dotnet add package Microsoft.Identity.Web.Azure
+dotnet add package Azure.Storage.Blobs
+```
 
-| 方法 | 複雑さ | 柔軟性 | ユースケース(事例) |
-| --- | --- | --- | --- |
-| `IDownstreamApi` | 低 | 中程度 | 構成による標準 REST API |
-| `MicrosoftIdentityMessageHandler` | 中程度 | High | 直接挿入 (DI) と構成可能なパイプラインを使用した HttpClient |
-| `IAuthorizationHeaderProvider` | High | 非常に高 | HTTP 要求を完全に制御する |
+### トークン資格情報を構成する
 
-## [IDownstreamApi を使用する](#tab/idownstream)
-`IDownstreamApi` は、3 つのオプションの中から保護された API を呼び出す推奨される方法です。 これは高度に構成可能であり、最小限のコード変更が必要です。 また、トークンの自動取得も提供します。
+依存関係の挿入に `MicrosoftIdentityTokenCredential` を登録します。
 
-次の項目が必要な場合は、 `IDownstreamApi` を使用します。
+`Program.cs`に`builder.Build()`する前に、次の登録を追加し、`using` ディレクティブをファイルの先頭にあるディレクティブとマージします。
 
-- 標準 REST API を呼び出している
-- 構成主導型のアプローチが必要です
-- 自動シリアル化/逆シリアル化が必要です
-- 最小限のコードを記述する
+```csharp
+using Microsoft.Identity.Web;
 
-## [MicrosoftIdentityMessageHandler を使用する](#tab/messagehandler)
-`MicrosoftIdentityMessageHandler` は、*Microsoft.Identity.Web.TokenAcquisition* パッケージ内の委任ハンドラーで、HttpClient 要求に認証を追加します。 これは、トークンの自動取得で完全な HttpClient 機能が必要な場合に使用します。
+builder.Services.AddMicrosoftIdentityAzureTokenCredential();
+```
 
-*Microsoft.Identity.Web.TokenAcquisition* パッケージは既に *Microsoft.Identity.Web.AgentIdentities* によって参照されています。
-
-次の項目が必要な場合は、 `MicrosoftIdentityMessageHandler` を使用します。
-
-- HTTP 要求をきめ細かく制御する必要がある
-- 複数のメッセージ ハンドラーを作成する場合
-- 既存の HttpClient ベースのコードと統合している
-- 生の HttpResponseMessage にアクセスする必要がある
-
-## [IAuthorizationHeaderProvider を使用する](#tab/authheaderprovider)
-`IAuthorizationHeaderProvider`*Microsoft.Identity.Web* から、HTTP 要求を完全に制御するために、承認ヘッダーに直接アクセスできます。 つまり、必要に応じてヘッダーを追加または変更するなど、ニーズに合わせて認証プロセスをカスタマイズできます。 このメソッドでは、カスタム HTTP ライブラリを使用して API 呼び出しを行うこともできます。
-
-次の項目が必要な場合は、 `IAuthorizationHeaderProvider` を使用します。
-
-- HTTP 要求の構築を完全に制御する必要がある
-- 非標準の HTTP API と統合している
-- DI なしで HttpClient を使用する必要がある
-- カスタム HTTP 抽象化を構築している
-
----
-
-### API を呼び出す
-
-何が適切かを判断したら、カスタム Web API の呼び出しに進みます。
+この資格情報は、親ジャーニーで設定された Microsoft.Identity.Web の構成を使用します。 ホスト型環境では、マネージド ID のフェデレーション資格証明を使用します。
 
 Warnung
 
 セキュリティ リスクのために、エージェント ID ブループリントの運用環境では、クライアント シークレットをクライアント資格情報として使用しないでください。 代わりに、マネージド ID またはクライアント証明書を使用 [するフェデレーション ID 資格情報 (FIC)](https://learn.microsoft.com/ja-jp/entra/workload-id/workload-identity-federation-config-app-trust-managed-identity) などのより安全な認証方法を使用してください。 これらの方法により、アプリケーション構成内に機密性の高いシークレットを直接格納する必要がなくなり、セキュリティが強化されます。
 
-## [IDownstreamApi を使用する](#tab/idownstream)
-1. 必要な NuGet パッケージをインストールします。
+### エージェントとしてAzure Blob Storageを呼び出す
 
-    ```bash
-    dotnet add package Microsoft.Identity.Web.DownstreamApi
-    dotnet add package Microsoft.Identity.Web.AgentIdentities
-    ```
-2. *appsettings.json*でトークン資格情報オプションと API を構成します。
+`MicrosoftIdentityTokenCredential`を挿入し、親ジャーニーで構成された共有クライアント ID を使用してアプリ専用トークンを要求します。
 
-    ```json
+完全な `Program.cs`ではなく、サービス コンポーネントを次に示します。 クラスを`AgentStorageService.cs`に配置し、`builder.Build()`する前に`builder.Services.AddScoped<AgentStorageService>()`に登録し、承認されたアプリケーション操作から`ListBlobsAsync()`を呼び出します。 このアプリ専用操作をトリガーするすべてのエンドポイントで、親ジャーニーの `AgentUser` ポリシーを保持します。
+
+```csharp
+using Azure.Storage.Blobs;
+using Microsoft.Identity.Web;
+
+public sealed class AgentStorageService
+{
+    private readonly MicrosoftIdentityTokenCredential _credential;
+
+    public AgentStorageService(MicrosoftIdentityTokenCredential credential)
     {
-      "AzureAd": {
-        "Instance": "https://login.microsoftonline.com/",
-        "TenantId": "your-tenant-id",
-        "ClientId": "your-blueprint-id",
-        "ClientCredentials": [
-          {
-            "SourceType": "ClientSecret",
-            "ClientSecret": "your-client-secret"
-          }
-        ]
-      },
-      "DownstreamApis": {
-        "MyApi": {
-          "BaseUrl": "https://api.example.com",
-          "Scopes": ["api://my-api-client-id/read", "api://my-api-client-id/write"],
-          "RelativePath": "/api/v1",
-          "RequestAppToken": false
-        }
-      }
+        _credential = credential;
     }
-    ```
-3. ダウンストリーム API サポートを追加するようにサービスを構成します。
 
-    ```csharp
-    using Microsoft.AspNetCore.Authentication.OpenIdConnect;
-    using Microsoft.Identity.Web;
-    
-    var builder = WebApplication.CreateBuilder(args);
-    
-    // Add authentication
-    builder.Services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
-        .AddMicrosoftIdentityWebApp(builder.Configuration.GetSection("AzureAd"))
-        .EnableTokenAcquisitionToCallDownstreamApi()
-        .AddInMemoryTokenCaches();
-    
-    // Register downstream APIs
-    builder.Services.AddDownstreamApis(
-        builder.Configuration.GetSection("DownstreamApis"));
-    
-    // Add Agent Identities support
-    builder.Services.AddAgentIdentities();
-    
-    builder.Services.AddControllersWithViews();
-    
-    var app = builder.Build();
-    app.UseAuthentication();
-    app.UseAuthorization();
-    app.MapControllers();
-    app.Run();
-    ```
-4. `IDownstreamApi`を使用して保護された API を呼び出します。 API を呼び出すときは、 `WithAgentIdentity` または `WithAgentUserIdentity` メソッドを使用して、エージェント ID またはエージェントのユーザー アカウント ID を指定できます。 `IDownstreamApi` は、トークンの取得を自動的に処理し、アクセス トークンを要求にアタッチします。
-
-    - `WithAgentIdentity`の場合は、アプリ専用トークン (自律エージェント) を使用して API を呼び出すか、ユーザーの代わりに (対話型エージェント) API を呼び出します。
-
-        ```csharp
-        using Microsoft.Identity.Abstractions;
-        using Microsoft.AspNetCore.Authorization;
-        using Microsoft.AspNetCore.Mvc;
-        
-        [Authorize]
-        public class ProductsController : Controller
-        {
-            private readonly IDownstreamApi _api;
-        
-            public ProductsController(IDownstreamApi api)
-            {
-                _api = api;
-            }
-        
-            // GET request for app only token scenario for agent identity
-            public async Task<IActionResult> Index()
-            {
-        
-                string agentIdentity = "<your-agent-identity>";
-                var products = await _api.GetForAppAsync<List<Product>>(
-                    "MyApi",
-                    "products",
-                    options => options.WithAgentIdentity(agentIdentity));
-        
-                return View(products);
-            }
-        
-            // GET request for on-behalf of user token scenario for agent identity
-            public async Task<IActionResult> UserProducts()
-            {
-        
-                string agentIdentity = "<your-agent-identity>";
-                var products = await _api.GetForUserAsync<List<Product>>(
-                    "MyApi",
-                    "products",
-                    options => options.WithAgentIdentity(agentIdentity));
-        
-                return View(products);
-            }
-        }
-        ```
-    - `WithAgentUserIdentity`では、ユーザー プリンシパル名 (UPN) またはオブジェクト ID (OID) のいずれかを指定して、エージェントのユーザー アカウントを識別できます。
-
-        ```csharp
-        using Microsoft.Identity.Abstractions;
-        using Microsoft.AspNetCore.Authorization;
-        using Microsoft.AspNetCore.Mvc;
-        
-        [Authorize]
-        public class ProductsController : Controller
-        {
-            private readonly IDownstreamApi _api;
-        
-            public ProductsController(IDownstreamApi api)
-            {
-                _api = api;
-            }
-        
-            // GET request for agent's user account identity using UPN
-            public async Task<IActionResult> Index()
-            {
-        
-                string agentIdentity = "<your-agent-identity>";
-                string userUpn = "user@contoso.com";
-        
-                var products = await _api.GetForUserAsync<List<Product>>(
-                    "MyApi",
-                    "products",
-                    options => options.WithAgentUserIdentity(agentIdentity, userUpn));
-                return View(products);
-            }
-        
-            // GET request for agent's user account identity using OID
-            public async Task<IActionResult> UserProducts()
-            {
-        
-                string agentIdentity = "<your-agent-identity>";
-                string userOid = "user-object-id";
-        
-                var products = await _api.GetForUserAsync<List<Product>>(
-                    "MyApi",
-                    "products",
-                    options => options.WithAgentUserIdentity(agentIdentity, userOid));
-        
-                return View(products);
-            }
-        
-        }
-        ```
-
-## [MicrosoftIdentityMessageHandler を使用する](#tab/messagehandler)
-1. 必要な NuGet パッケージをインストールします。
-
-    ```bash
-    dotnet add package Microsoft.Identity.Web.AgentIdentities
-    ```
-2. エージェント ID を使用して認証を追加し、httpClient を `MicrosoftIdentityMessageHandler` に登録するようにサービスを構成します。
-
-    ```csharp
-    using Microsoft.AspNetCore.Authentication.OpenIdConnect;
-    using Microsoft.Identity.Web;
-    using Microsoft.Identity.Abstractions;
-    
-    var builder = WebApplication.CreateBuilder(args);
-    
-    builder.Services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
-        .AddMicrosoftIdentityWebApp(builder.Configuration.GetSection("AzureAd"))
-        .EnableTokenAcquisitionToCallDownstreamApi()
-        .AddInMemoryTokenCaches();
-    
-    // Configure named HttpClient with authentication
-    builder.Services.AddHttpClient("MyApiClient", client =>
+    public async Task<IReadOnlyList<string>> ListBlobsAsync()
     {
-        client.BaseAddress = new Uri("https://api.example.com");
-        client.DefaultRequestHeaders.Add("Accept", "application/json");
-        client.Timeout = TimeSpan.FromSeconds(30);
-    })
-    .AddHttpMessageHandler(sp =>
-    {
-        var authProvider = sp.GetRequiredService<IAuthorizationHeaderProvider>();
-        return new MicrosoftIdentityMessageHandler(
-            authProvider,
-            new MicrosoftIdentityMessageHandlerOptions
-            {
-                Scopes = new[] { "api://my-api-client-id/read" },
-            });
-    });
-    
-    builder.Services.AddControllersWithViews();
-    
-    // Add Agent Identities support
-    builder.Services.AddAgentIdentities();
+        _credential.Options.RequestAppToken = true;
 
-    var app = builder.Build();
-    app.UseAuthentication();
-    app.UseAuthorization();
-    app.MapControllers();
-    app.Run();
-    ```
-3. 構成された HttpClient を使用してトークンを取得し、保護された API を呼び出します。 `WithAgentIdentity`または`WithAgentUserIdentity`メソッドを使用して、エージェント ID またはエージェントのユーザー アカウントを指定できます。
+        var serviceClient = new BlobServiceClient(
+            new Uri("https://<storage-account>.blob.core.windows.net"),
+            _credential);
+        var container = serviceClient.GetBlobContainerClient("agent-data");
+        var names = new List<string>();
 
-    - `WithAgentIdentity`の場合は、アプリ専用トークン (自律エージェント) を使用して API を呼び出すか、ユーザーの代わりに (対話型エージェント) API を呼び出します。
-
-        エージェント ID のアプリ専用トークンを使用して API を呼び出すには、 `RequestAppToken` を `true` に設定します。
-
-        ```csharp
-        public class MyService
+        await foreach (var blob in container.GetBlobsAsync())
         {
-            private readonly HttpClient _httpClient;
-        
-            public MyService(IHttpClientFactory httpClientFactory)
-            {
-                _httpClient = httpClientFactory.CreateClient("MyApiClient");
-            }
-        
-            public async Task<string> CallApiWithAgentIdentity(string agentIdentity)
-            {
-                // Create request with agent identity authentication
-                var request = new HttpRequestMessage(HttpMethod.Get, "/api/data")
-                    .WithAuthenticationOptions(options => 
-                    {
-                        options.WithAgentIdentity(agentIdentity);
-                        options.RequestAppToken = true;
-                    });
-        
-                var response = await _httpClient.SendAsync(request);
-                response.EnsureSuccessStatusCode();
-                return await response.Content.ReadAsStringAsync();
-            }
+            names.Add(blob.Name);
         }
-        ```
 
-        エージェント ID に対してユーザーの代わりに API を呼び出すには、 `RequestAppToken` を設定したり、明示的に `false` に設定したりしないでください。
-
-        ```csharp
-        public class MyService
-        {
-            private readonly HttpClient _httpClient;
-        
-            public MyService(IHttpClientFactory httpClientFactory)
-            {
-                _httpClient = httpClientFactory.CreateClient("MyApiClient");
-            }
-        
-            public async Task<string> CallApiWithAgentIdentity(string agentIdentity)
-            {
-                // Create request with agent identity authentication
-                var request = new HttpRequestMessage(HttpMethod.Get, "/api/data")
-                    .WithAuthenticationOptions(options =>
-                    {
-                        options.WithAgentIdentity(agentIdentity);
-                        options.RequestAppToken = false;
-                    });
-        
-                var response = await _httpClient.SendAsync(request);
-                response.EnsureSuccessStatusCode();
-                return await response.Content.ReadAsStringAsync();
-            }
-        }
-        ```
-    - `WithAgentUserIdentity`を使用するには、UPN または OID のいずれかを指定して、エージェントのユーザー アカウントを識別できます。
-
-        ```csharp
-        // Create request with agent's user account identity authentication with UPN
-        public async Task<string> CallApiWithAgentUserIdentityByUpn(string agentIdentity, string userUpn)
-        {
-        
-            var request = new HttpRequestMessage(HttpMethod.Get, "/api/userdata")
-                .WithAuthenticationOptions(options => 
-                {
-                    options.WithAgentUserIdentity(agentIdentity, userUpn);
-                    options.Scopes.Add("https://myapi.domain.com/user.read");
-                });
-        
-            var response = await _httpClient.SendAsync(request);
-            response.EnsureSuccessStatusCode();
-            return await response.Content.ReadAsStringAsync();
-        }
-        
-        // Create request with agent's user account identity authentication with OID
-        public async Task<string> CallApiWithAgentUserIdentityByOid(string agentIdentity, string userOid)
-        {
-        
-            var request = new HttpRequestMessage(HttpMethod.Get, "/api/userdata")
-                .WithAuthenticationOptions(options => 
-                {
-                    options.WithAgentUserIdentity(agentIdentity, userOid);
-                    options.Scopes.Add("https://myapi.domain.com/user.read");
-                });
-        
-            var response = await _httpClient.SendAsync(request);
-            response.EnsureSuccessStatusCode();
-            return await response.Content.ReadAsStringAsync();
-        }
-        ```
-
-## [IAuthorizationHeaderProvider を使用する](#tab/authheaderprovider)
-1. 必要な NuGet パッケージをインストールします。
-
-    ```bash
-    dotnet add package Microsoft.Identity.Web.AgentIdentities
-    ```
-2. エージェント ID を使用して認証を追加するようにサービスを構成します。
-
-    ```csharp
-    using Microsoft.AspNetCore.Authorization;
-    using Microsoft.Identity.Abstractions;
-    using Microsoft.Identity.Web;
-    
-    var builder = WebApplication.CreateBuilder(args);
-    
-    // With Microsoft.Identity.Web
-    builder.Services.AddMicrosoftIdentityWebApiAuthentication(builder.Configuration)
-        .EnableTokenAcquisitionToCallDownstreamApi();
-    
-    builder.Services.AddAgentIdentities();
-    
-    var app = builder.Build();
-    
-    app.UseAuthentication();
-    app.UseAuthorization();
-    
-    app.Run();
-    ```
-
-    - *appsettings.json* で認証資格情報を構成する
-
-    ```json
-    {
-      "AzureAd": {
-        "Instance": "https://login.microsoftonline.com/",
-        "TenantId": "your-tenant-id",
-        "ClientId": "your-blueprint-id",
-        "ClientCredentials": [
-          {
-            "SourceType": "ClientSecret",
-            "ClientSecret": "your-client-secret"
-          }
-        ]
-      }
+        return names;
     }
-    ```
-3. アクセス トークンを取得して抽出し、Web API を呼び出します。
+}
+```
 
-    - `WithAgentIdentity`の場合は、アプリ専用トークン (自律エージェント) を使用して API を呼び出すか、ユーザーの代わりに (対話型エージェント) API を呼び出します。
+`RequestAppToken = true` は、自律型でアプリ限定のアクセスを選択します。 ユーザー委任Azure呼び出しの場合は、[[Azure サービスをユーザーとして呼び出す](https://learn.microsoft.com/ja-jp/entra/agent-id/aspnet-core-call-azure-api-as-user)] を使用します。
 
-        - アプリのみのトークン シナリオでは、 `CreateAuthorizationHeaderForAppAsync` メソッドを使用します。
-        - 代理 (OBO) トークン シナリオでは、`CreateAuthorizationHeaderForUserAsync` メソッドを使用します
+エージェント ID には、 **ストレージ BLOB データ閲覧者**などの適切なデータ プレーン ロールが必要です。 **閲覧者**などの管理プレーン ロールでは、BLOB データへのアクセスは許可されません。
 
-        ```csharp
-        using Microsoft.Identity.Abstractions;
-        
-        [Authorize]
-        public class CustomApiController : Controller
-        {
-            private readonly IAuthorizationHeaderProvider _headerProvider;
-        
-            public CustomApiController(IAuthorizationHeaderProvider headerProvider)
-            {
-                _headerProvider = headerProvider;
-            }
-        
-            // App only token scenario for agent identity
-            public async Task<IActionResult> GetBackgroundData()
-            {
-                // Configure options for the agent identity
-                string agentIdentity = "agent-identity-guid";
-                var options = new AuthorizationHeaderProviderOptions()
-                    .WithAgentIdentity(agentIdentity);
-        
-                // Acquire an access token for the agent identity
-                var authHeader = await _headerProvider.CreateAuthorizationHeaderForAppAsync(
-                    scopes: new[] { "api://my-api/.default" }, options: options);
-        
-                // Call the protected API
-                using var client = new HttpClient();
-                client.DefaultRequestHeaders.Add("Authorization", authHeader);
-        
-                var response = await client.GetAsync("https://api.example.com/background");
-                var data = await response.Content.ReadFromJsonAsync<BackgroundData>();
-        
-                return Ok(data);
-            }
-        
-            // On-behalf of user token scenario for agent identity
-            public async Task<IActionResult> GetUserData()
-            {
-                // Configure options for the agent identity
-                string agentIdentity = "agent-identity-guid";
-                var options = new AuthorizationHeaderProviderOptions()
-                    .WithAgentIdentity(agentIdentity);
-        
-                // Acquire an access token for the agent identity
-                var authHeader = await _headerProvider.CreateAuthorizationHeaderForUserAsync(
-                    scopes: new[] { "api://my-api/.default" }, options: options);
-        
-                // Call the protected API
-                using var client = new HttpClient();
-                client.DefaultRequestHeaders.Add("Authorization", authHeader);
-        
-                var response = await client.GetAsync("https://api.example.com/background");
-                var data = await response.Content.ReadFromJsonAsync<BackgroundData>();
-        
-                return Ok(data);
-            }
-        }
-        ```
-    - `WithAgentUserIdentity`の場合は、UPN または OID を使用してユーザーに代わって API を呼び出します。
+他のAzure SDK クライアント (Azure Key Vault クライアントなど) と同じ資格情報を使用します。 エンドポイントとロールを、ターゲット サービスに必要な値に置き換えます。
 
-        ```csharp
-        using Microsoft.Identity.Abstractions;
-        
-        [Authorize]
-        public class CustomApiController : Controller
-        {
-            private readonly IAuthorizationHeaderProvider _headerProvider;
-        
-            public CustomApiController(IAuthorizationHeaderProvider headerProvider)
-            {
-                _headerProvider = headerProvider;
-            }
-        
-            // App only token scenario for agent identity
-            public async Task<IActionResult> GetBackgroundData()
-            {
-                // Configure options for the agent identity
-                string agentIdentity = "agent-identity-guid";
-                string userUpn = "user@contoso.com";
-        
-                var options = new AuthorizationHeaderProviderOptions()
-                    .WithAgentUserIdentity(agentIdentity, userUpn);
-        
-                // Create a ClaimsPrincipal to enable token caching
-                ClaimsPrincipal user = new ClaimsPrincipal();
-        
-                // Acquire an access token for the agent identity
-                var authHeader = await _headerProvider.CreateAuthorizationHeaderForAppAsync(
-                    scopes: new[] { "api://my-api/.default" }, options: options, user: user);
-        
-                // Call the protected API
-                using var client = new HttpClient();
-                client.DefaultRequestHeaders.Add("Authorization", authHeader);
-        
-                var response = await client.GetAsync("https://api.example.com/background");
-                var data = await response.Content.ReadFromJsonAsync<BackgroundData>();
-        
-                return Ok(data);
-            }
-        
-            // On-behalf of user token scenario for agent identity
-            public async Task<IActionResult> GetUserData()
-            {
-                // Configure options for the agent identity
-                string agentIdentity = "agent-identity-guid";
-                string userUpn = "user@contoso.com";
-        
-                var options = new AuthorizationHeaderProviderOptions()
-                    .WithAgentUserIdentity(agentIdentity, userUpn);
-        
-                // Create a ClaimsPrincipal to enable token caching
-                ClaimsPrincipal user = new ClaimsPrincipal();
-        
-                // Acquire an access token for the agent identity
-                var authHeader = await _headerProvider.CreateAuthorizationHeaderForAppAsync(
-                    scopes: new[] { "api://my-api/.default" }, options: options, user: user);
-        
-                // Call the protected API
-                using var client = new HttpClient();
-                client.DefaultRequestHeaders.Add("Authorization", authHeader);
-        
-                var response = await client.GetAsync("https://api.example.com/background");
-                var data = await response.Content.ReadFromJsonAsync<BackgroundData>();
-        
-                return Ok(data);
-            }
-        }       
-        ```
+テスト BLOB を含むコンテナーの場合、 `ListBlobsAsync()` はその名前を返す必要があります。空のコンテナーは空のリストを返します。 ストレージ `403` では、成功したトークンの取得とは別に、エージェントのデータ プレーン ロールとターゲット リソースを確認する必要があります。 不足している BLOB データ アクセスを解消するために管理プレーン ロールを付与しないでください。
+<!-- /MSL-PAGE -->
 
 ---
+
+<!-- MSL-PAGE {"url":"entra/agent-id/call-api-custom"} -->
+## ASP.NET Coreを使用してカスタム API をエージェントとして呼び出す - Microsoft Entra Agent ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/agent-id/call-api-custom
+- Service: entra-id / agent-id
+- Article date: 2026-11-06
+- Summary: アプリ専用トークンを取得し、カスタム API を呼び出す ASP.NET Core エージェントを構成します。
+
+クラウド エージェントがサインイン ユーザーのアクセスではなく、自身のアクセス許可でカスタム API を呼び出す場合は、アプリ専用アクセスを使用します。 このチュートリアルでは、許可されているユーザーがエージェントをトリガーし、Microsoft.Identity.Web がダウンストリーム呼び出しのアプリ専用トークンを取得します。
+
+資格情報を構成し、アクセス権を付与し、保護された API 応答を確認します。 エージェントを呼び出すユーザーのアクセス許可と、ダウンストリーム API を呼び出すエージェントのアクセス許可は個別のチェックです。
+
+### 前提条件
+
+- 既存の ASP.NET Core Web API プロジェクトとそのターゲット フレームワーク用の .NET SDK。 例は、.NET 10 と Microsoft.Identity.Web 4.17.0 でテストしました。これらはテスト済みバージョンであり、サポートされている最小バージョンではありません。
+- [エージェントの ID 作成](https://learn.microsoft.com/ja-jp/entra/agent-id/create-single-instance-agent)を完了します。これには、テナントの有効化、管理者の承認、記録されたクライアント ID とオブジェクト ID が含まれます。
+- ブループリントに登録されている資格情報: ローカル テスト用の証明書、または Azure ホストのマネージド ID フェデレーション資格情報。
+- アプリケーションのアクセス許可 (アプリ ロール) に加えて、そのアプリケーション ID URI と HTTPS エンドポイントを公開するカスタム API。 API はアクセス トークンを検証し、そのロールを適用する必要があります。
+- ダウンストリーム アプリケーションのアクセス許可を付与する管理者。 カスタム API に対する標準的なテナント全体の同意については、 **クラウド アプリケーション管理者**、 **アプリケーション管理者**、または **AI 管理者** が同意を付与できます。 代わりに、Microsoft Graph アプリケーションのアクセス許可には、**特権ロールの管理者**が必要です。 このプレビューに適用されるロールを Microsoft 担当者に確認してください。 [テナント全体での管理者の同期の許可](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/grant-admin-consent)に関するページを参照してください。
+- 割り当てを確認するための `Application.Read.All` を持つ承認済みの Microsoft Graph 管理クライアント。 委任されたアクセスの場合、サインインしているユーザーには、**ディレクトリ閲覧者**などのサポートされているロールも必要です。 この読み取りアクセス許可では、ランタイム アクセスは許可されません。
+- [エージェント API に対するユーザー認証](https://learn.microsoft.com/ja-jp/entra/agent-id/aspnet-core-authenticate-users)を通じて構成された呼び出し元。`Agent.User` が構成および検証され、[エージェントへのアクセスの制御](https://learn.microsoft.com/ja-jp/entra/agent-id/control-user-access-agents#define-app-roles)を通じて割り当てられています。 その手順では、両方のロール定義ステップを完了します。 サンプルでは `RequireRole("Agent.User")` を保持します。ダウンストリームの同意では呼び出し元は承認されません。
+
+### パッケージをインストールする
+
+既存のプロジェクトがない場合は、`dotnet new webapi --framework net10.0 --name AgentApi`でプロジェクトを作成し、`cd AgentApi`を実行します。 このガイダンスを既存のプロジェクトに追加するときは、既存のターゲット フレームワークを維持します。
+
+Web API のプロジェクト ファイルを含むディレクトリから次のコマンドを実行します。
+
+```dotnetcli
+dotnet add package Microsoft.Identity.Web --version 4.17.0
+```
+
+### ブループリント認証情報を設定する
+
+API を実行する場所の構成を使用します。 両方ではなく、1 つの資格情報ソースを構成します。
+
+## [ローカル ワークステーション](#tab/local)
+#### ローカル開発用の認証情報を設定する
+
+エージェント プロジェクトの `appsettings.json` で、`AzureAd:Instance` を `https://login.microsoftonline.com/` に設定し、`AzureAd:TenantId` をテナント ID に設定し、`AzureAd:ClientId` をセットアップ時に記録されたクライアント ID に設定します。
+
+[セットアップ中に登録された証明書を使用します](https://learn.microsoft.com/ja-jp/entra/agent-id/create-single-instance-agent#add-a-certificate-for-confidential-clients)。 Microsoft Graphにアップロードされた公開証明書だけでなく、秘密キーを含む対応する PFX が必要です。
+
+`appsettings.Development.json`では、この`ClientCredentials`配列を使用します。 マネージド ID 資格情報を追加したり、PFX ファイルをコミットしたりしないでください。
+
+```json
+{
+  "AzureAd": {
+    "ClientCredentials": [
+      {
+        "SourceType": "Path",
+        "CertificateDiskPath": "<absolute-path-to-local-pfx>"
+      }
+    ]
+  }
+}
+```
+
+アプリを起動する PowerShell ターミナルで、 `$env:ASPNETCORE_ENVIRONMENT = "Development"` を設定し、 `$env:AzureAd__ClientCredentials__0__CertificatePassword = Read-Host "PFX password" -MaskInput`設定します。 `-MaskInput`には PowerShell 7 を使用します。 環境変数は、JSON ファイルまたはシェル履歴にパスワードを配置せずにパスワードを提供します。 アプリを停止した後、`Remove-Item Env:\AzureAd__ClientCredentials__0__CertificatePassword` を使用してクリアします。 運用環境では、このローカル ファイル構成を使用しないでください。
+
+## [Azure ホスト](#tab/azure)
+この構成は、指定したユーザー割り当てマネージド ID が割り当てられ、そのフェデレーション資格情報がブループリントで構成されたAzure ホストで使用します。 ワークステーションの資格情報は含まれません。
+
+`ClientId`を、`appsettings.json`のセットアップ時に記録されたクライアント ID に設定します。
+
+```json
+{
+  "AzureAd": {
+    "Instance": "https://login.microsoftonline.com/",
+    "TenantId": "<tenant-id>",
+    "ClientId": "<agent-client-id>",
+    "ClientCredentials": [
+      {
+        "SourceType": "SignedAssertionFromManagedIdentity",
+        "ManagedIdentityClientId": "<managed-identity-client-id>"
+      }
+    ]
+  }
+}
+```
+
+---
+
+Warnung
+
+セキュリティ リスクのために、エージェント ID ブループリントの運用環境では、クライアント シークレットをクライアント資格情報として使用しないでください。 代わりに、マネージド ID またはクライアント証明書を使用 [するフェデレーション ID 資格情報 (FIC)](https://learn.microsoft.com/ja-jp/entra/workload-id/workload-identity-federation-config-app-trust-managed-identity) などのより安全な認証方法を使用してください。 これらの方法により、アプリケーション構成内に機密性の高いシークレットを直接格納する必要がなくなり、セキュリティが強化されます。
+
+### アプリケーションのアクセス許可を付与する
+
+作成手順で説明されているように、ブループリントの `requiredResourceAccess`で API のアプリ ロールを宣言します。 アクセス許可を宣言しても、その権限が付与されるわけではありません。
+
+カスタム API の構成済みアプリケーション ID URI の後に、同意要求とトークン要求の両方で `/.default` を使用します。 既定の URI 形式は `api://<custom-api-client-id>`ですが、API で定義されている場合は、代わりにカスタム URI を使用する必要があります。
+
+1. 管理者にブラウザーで次の URL を開いてサインインさせ、要求されたアクセス許可を確認させます。 プレースホルダーを置き換え、クエリ パラメーター値を URL エンコードし、行を 1 つの URL に結合します。 エージェントが無人でのみ実行されている場合でも、ブループリントに登録されている `web` リダイレクト URI を使用します。 一意の `state` 値を生成し、それを保持してコールバックを検証します。
+
+    ```http
+    GET https://login.microsoftonline.com/<tenant-id>/v2.0/adminconsent
+        ?client_id=<agent-client-id>
+        &scope=<custom-api-application-id-uri>/.default
+        &redirect_uri=<registered-web-redirect-uri>
+        &state=<state>
+    ```
+2. 返された `state` を送信した値と一致させます。 `admin_consent=True` が存在し、`error` パラメーターが返されていないことを確認します。 エラーコールバックには、`admin_consent=True`も含まれます。 予想されるテナントを確認しますが、コールバックのテナント値を使用して呼び出し元を認証または承認しないでください。 応答の形式については、「[Microsoft ID プラットフォームに対する管理者の同意](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-admin-consent)」を参照してください。
+3. [Microsoft Graph Explorer を](https://developer.microsoft.com/graph/graph-explorer)開き、承認された管理アカウントを使用して同じテナントにサインインします。 **[アクセス許可の変更]** を使用して `Application.Read.All`を要求し、必要に応じて許可されている管理者に同意を付与してもらいます。 **GET** と **v1.0** を選択し、次のリクエストを実行します。 Graph Explorer は、その管理アクセス トークンを提供します。エージェントのダウンストリーム トークンを使用しないでください。
+
+    ```http
+    GET https://graph.microsoft.com/v1.0/servicePrincipals/<agent-identity-object-id>/appRoleAssignments
+    ```
+
+    共有 OAuth クライアント ID やブループリントのオブジェクト ID ではなく、`<agent-identity-object-id>` の作成時に記録されたエージェント ID の `id` を使用します。 `@odata.nextLink`値に従います。 `principalId`がエージェント ID のオブジェクト ID であり、`resourceId`がカスタム API のサービス プリンシパル オブジェクト ID であり、`appRoleId`が目的のロールであることを確認します。 必要な読み取りアクセス許可と委任されたユーザー ロールについては、「 [appRoleAssignments の一覧表示](https://learn.microsoft.com/ja-jp/graph/api/serviceprincipal-list-approleassignments)」を参照してください。
+
+新しい割り当てが表示されるまで、しばらく待ちます。 それでも見つからない場合は、トークンを要求する前に、承認されたアクセス許可とテナントを確認してください。
+
+### ASP.NET Coreの構成
+
+`Program.cs` で、Microsoft.Identity.Web、HTTP クライアント、および受信 `AgentUser` 承認ポリシーを登録します。 このパスでは、 `AddAgentIdentities` や `WithAgentIdentity`を使用せずに、通常の機密クライアント トークンの取得を使用します。 着信呼び出し元のトークンは、エージェント API 用です。ダウンストリーム アプリ専用トークンはカスタム API 用です。
+
+```csharp
+using System.Net.Http.Headers;
+using Microsoft.Identity.Abstractions;
+using Microsoft.Identity.Web;
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services
+    .AddMicrosoftIdentityWebApiAuthentication(builder.Configuration)
+    .EnableTokenAcquisitionToCallDownstreamApi()
+    .AddInMemoryTokenCaches();
+
+builder.Services.AddHttpClient();
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy(
+        "AgentUser",
+        policy => policy.RequireRole("Agent.User"));
+});
+
+var app = builder.Build();
+
+app.UseAuthentication();
+app.UseAuthorization();
+
+// Map the custom API endpoint before app.Run().
+app.Run();
+```
+
+### API を呼び出す
+
+`IAuthorizationHeaderProvider.CreateAuthorizationHeaderForAppAsync` を使用してください。 カスタム API の `.default` スコープを文字列として渡します。 `<custom-api-application-id-uri>`を同意に使用したのと同じ URI に置き換え、`https://api.contoso.com/data`を API エンドポイントに置き換えます。 プロバイダーは、構成されたクライアント ID と資格情報を直接使用します。
+
+`app.Run()` の前に、`Program.cs` 内のコメントに次のエンドポイントを挿入します。 必要な `using` ディレクティブは既にファイルの先頭にあります。 エンドポイントはアプリ専用の Authorization ヘッダーを取得し、カスタム API に送信します。
+
+```csharp
+app.MapGet("/custom-api", async (
+    IAuthorizationHeaderProvider authorizationHeaderProvider,
+    IHttpClientFactory httpClientFactory) =>
+{
+    string authorizationHeader = await authorizationHeaderProvider
+        .CreateAuthorizationHeaderForAppAsync(
+            "<custom-api-application-id-uri>/.default");
+
+    HttpClient client = httpClientFactory.CreateClient();
+    client.DefaultRequestHeaders.Authorization =
+        AuthenticationHeaderValue.Parse(authorizationHeader);
+
+    using HttpResponseMessage response =
+        await client.GetAsync("https://api.contoso.com/data");
+    response.EnsureSuccessStatusCode();
+
+    return Results.Content(
+        await response.Content.ReadAsStringAsync(),
+        response.Content.Headers.ContentType?.ToString());
+})
+.RequireAuthorization("AgentUser");
+```
+
+返される認可ヘッダーには、`Bearer` スキームが含まれます。 運用エンドポイントからトークンまたは認可ヘッダーを返さないでください。
+
+このサンプルでは、 `Agent.User` ロールを持つ認証済みの呼び出し元が必要です。 呼び出し元がアプリ専用操作をトリガーできるようにする前に、 [エージェントの受信アクセス ポリシー](https://learn.microsoft.com/ja-jp/entra/agent-id/control-user-access-agents) を使用してその割り当てを構成します。
+
+エンドポイントに必要なアプリケーションのアクセス許可のみを要求します。 アプリ ロールの定義と付与に関するガイダンスについては、 [アプリケーション ロール](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-add-app-roles-in-apps)を参照してください。
+
+### API アクセスを確認する
+
+成功したトークン応答では、API に承認は確立されません。
+
+1. 構成済みの blueprint 資格情報を利用できる環境で、そのプロジェクト ディレクトリでプロジェクトを実行します。 マネージド ID の構成には、指定したマネージド ID とフェデレーションが構成されている Azure ホストが必要です。ローカル ワークステーションの資格情報は提供されません。
+
+    ```dotnetcli
+    dotnet run --urls https://localhost:5001
+    ```
+
+    ワークステーションの場合は、まず「ローカル開発資格情報を構成する」を完了してください。 `dotnet dev-certs https --trust` で必要に応じて、ASP.NET Core 開発証明書を信頼します。これにより、対話型の確認が必要な場合があります。 証明書の検証を無効にしないでください。 未認証の `401` 応答だけを対象とした無人のローカル スモーク テストでは、代わりに `dotnet run --urls http://localhost:5001` で開始し、トークンなしでその HTTP URL にアクセスできます。 HTTP 経由でアクセス トークンを送信しないでください。
+2. [エージェント API にユーザーを認証する](https://learn.microsoft.com/ja-jp/entra/agent-id/aspnet-core-authenticate-users)のアップストリーム クライアントを使用して、必要な委任スコープと  ロールを持つ`Agent.User`アクセス トークンを取得します。 割り当てを変更した後、新しいトークンを要求します。 ソース管理またはシェル履歴に記録せずに、テスト シェルで `AGENT_API_ACCESS_TOKEN` 環境変数として使用できるようにします。 ID トークン、Graph 管理トークン、またはダウンストリーム カスタム API トークンに置き換えないでください。
+3. 別の PowerShell ターミナルで、エージェント エンドポイントを呼び出します。
+
+    ```powershell
+    $response = Invoke-WebRequest `
+        -Uri "https://localhost:5001/custom-api" `
+        -Headers @{ Authorization = "Bearer $env:AGENT_API_ACCESS_TOKEN" }
+    $response.StatusCode
+    $response.Content
+    ```
+
+    `200 OK` を返す API エンドポイントの場合は、`200` とその応答本文が想定されます。 エージェントは、カスタム API を受信ユーザーとしてではなく、エージェント自身として呼び出します。 ダウンストリームの非成功ステータスにより、`EnsureSuccessStatusCode` が失敗します。このサンプルでは、ダウンストリーム エラーが一致する受信状態コードに変換されません。
+4. Authorization ヘッダーなしで要求を繰り返します。エージェントからの `401 Unauthorized` が想定されます。 有効なエージェント API トークンであっても `Agent.User` が欠けていると、テナントがそのトークンを発行した場合、`403 Forbidden` が想定されます。 割り当てが必要な場合、テナントは最初にトークンの発行を拒否する可能性があります。
+5. ダウンストリーム API で、署名、発行者、audience、有効期間、および必要なアプリ ロールが検証されていることを確認します。 検証済みトークンの `oid` を、ブループリントのオブジェクト ID ではなくエージェント ID のオブジェクト ID と比較し、その `roles` クレームを確認します。 [ダウンストリーム API で Agent ID トークンを検証する](https://learn.microsoft.com/ja-jp/entra/agent-id/how-to-validate-agent-tokens-downstream-api) を参照してください。 成功したトークン応答だけでは、これらのチェックを証明できません。
+6. 本番環境の権限付与を削除するのではなく、別個のテスト用 ID またはフィクスチャを使用して、必要なロールを持たないトークンをダウンストリーム API が拒否することをテストします。 その API では拒否されることを想定し、その状態をエージェントの例外応答から推測しないでください。
+
+アクセス トークン、証明書アサーション、秘密キーをログに記録しないでください。 トラブルシューティング時に相関 ID と要求時刻を記録します。
 <!-- /MSL-PAGE -->
 
 ---
 
 <!-- MSL-PAGE {"url":"entra/agent-id/call-api-microsoft-graph"} -->
-## .NET を使用してエージェントから Microsoft Graph APIを呼び出す - Microsoft Entra Agent ID
+## エージェントとしてASP.NET CoreでMicrosoft Graphを呼び出す - Microsoft Entra Agent ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/call-api-microsoft-graph
 - Service: entra-id / agent-id
-- Article date: 2025-11-04
-- Summary: エージェント ID またはエージェントのユーザー アカウントを使用して、エージェントから Microsoft Graph APIを呼び出す方法について説明します。これには、認証の構成と実装の手順が含まれます。
+- Article date: 2026-11-05
+- Summary: エージェント ID のアプリ専用トークンを使用してMicrosoft Graphを呼び出す GraphServiceClient を構成します。
 
-この記事では、エージェント ID またはエージェントのユーザー アカウントを使用して、エージェントから Microsoft Graph APIを呼び出す方法について説明します。
+受信呼び出し元の委任されたアクセス権ではなく、エージェントのアプリケーションのアクセス許可を持つディレクトリ ユーザーを一覧表示します。
 
-エージェントから API を呼び出すには、エージェントが API に対して自身を認証するために使用できるアクセス トークンを取得する必要があります。 *Microsoft.Identity.Web* SDK for .NET を使用して Web API を呼び出すことをお勧めします。 この SDK は、トークンの取得と検証のプロセスを簡略化します。 他の言語の場合は、[Microsoft Entra ID認証 SDK (サイドカー)](https://learn.microsoft.com/ja-jp/entra/msidweb/agent-id-sdk/overview) を使用します。
+この記事では、エージェント API が呼び出し元を個別に承認している間に、エージェントのMicrosoft Graph トークンを取得するように`GraphServiceClient`を構成します。
 
 ### 前提条件
 
-- ターゲット API を呼び出す適切なアクセス許可を持つエージェント ID。 On-Behalf-Of フローにはユーザーが必要です。
-- ターゲット API を呼び出す適切なアクセス許可を持つエージェントのユーザー アカウント。
+- その操作に必要な Microsoft Graph アプリケーションのアクセス許可。
+- 管理者の同意を得てエージェント ID に付与されたアプリケーションのアクセス許可。 [エージェント ID に Microsoft Graph のアプリケーション権限を付与する](https://learn.microsoft.com/ja-jp/entra/agent-id/grant-application-permissions-agent-identity)を参照してください。
+- [ブループリント資格情報および ASP.NET Coreサービス](https://learn.microsoft.com/ja-jp/entra/agent-id/call-api-custom#configure-the-blueprint-credential) (トークンの取得や `AgentUser` インバウンド認証ポリシーなど)。 ワークステーションのテスト用にローカル証明書の構成を再利用します。 このMicrosoft Graph例では、そのチュートリアルのカスタム API アプリ ロールや同意付与は必要ありません。
 
-### Microsoft Graph APIを呼び出す
+### Microsoft Graphの追加
 
-1. *Microsoft.Identity.Web.GraphServiceClient* をインストールして、Graph SDK の認証を処理し、*Microsoft.Identity.Web.AgentIdentities* パッケージをインストールしてエージェント ID のサポートを追加します。
+統合パッケージをインストールします:
 
-    ```bash
-    dotnet add package Microsoft.Identity.Web.GraphServiceClient
-    dotnet add package Microsoft.Identity.Web.AgentIdentities
-    ```
-2. サービス コレクションにMicrosoft Graph ID とエージェント ID のサポートを追加します。
+```dotnetcli
+dotnet add package Microsoft.Identity.Web.GraphServiceClient
+```
 
-    ```csharp
-    using Microsoft.AspNetCore.Authentication.OpenIdConnect;
-    using Microsoft.Identity.Web;
-    
-    var builder = WebApplication.CreateBuilder(args);
-    
-    // Add authentication (web app or web API)
-    builder.Services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
-        .AddMicrosoftIdentityWebApp(builder.Configuration.GetSection("AzureAd"))
-        .EnableTokenAcquisitionToCallDownstreamApi()
-        .AddInMemoryTokenCaches();
-    
-    // Add Microsoft Graph support
-    builder.Services.AddMicrosoftGraph();
-    
-    // Add Agent Identities support
-    builder.Services.AddAgentIdentities();
-    
-    var app = builder.Build();
-    app.UseAuthentication();
-    app.UseAuthorization();
-    app.Run();
-    ```
-3. *appsettings.json*で Graph とエージェント ID のオプションを構成します。
+親記事で構成したサービスに `GraphServiceClient` を登録します。 アプリ専用アクセスの場合は、`https://graph.microsoft.com/v1.0` を `options.Scopes` に設定し、`["https://graph.microsoft.com/.default"]` を `builder.Services.AddMicrosoftGraph` に設定して `options.BaseUrl` を呼び出します。 構成されたクライアント ID を直接使用します。 `WithAgentIdentity`を追加しないでください。
 
-    Warnung
+エージェント API の`builder.Build()`で`Program.cs`の前に、この登録を配置します。
 
-    セキュリティ リスクのために、エージェント ID ブループリントの運用環境では、クライアント シークレットをクライアント資格情報として使用しないでください。 代わりに、マネージド ID またはクライアント証明書を使用 [するフェデレーション ID 資格情報 (FIC)](https://learn.microsoft.com/ja-jp/entra/workload-id/workload-identity-federation-config-app-trust-managed-identity) などのより安全な認証方法を使用してください。 これらの方法により、アプリケーション構成内に機密性の高いシークレットを直接格納する必要がなくなり、セキュリティが強化されます。
+```csharp
+builder.Services.AddMicrosoftGraph(options =>
+{
+    options.BaseUrl = "https://graph.microsoft.com/v1.0";
+    options.Scopes = ["https://graph.microsoft.com/.default"];
+});
+```
 
-    ```json
-    {
-      "AzureAd": {
-        "Instance": "https://login.microsoftonline.com/",
-        "TenantId": "<your-tenant-id>",
-        "ClientId": "<agent-blueprint-client-id>",
-        "ClientCredentials": [
-          {
-            "SourceType": "ClientSecret",
-            "ClientSecret": "your-client-secret"
-          }
-        ]
-      },
-      "DownstreamApis": {
-        "MicrosoftGraph": {
-          "BaseUrl": "https://graph.microsoft.com/v1.0",
-          "Scopes": ["User.Read", "User.ReadBasic.All"]
-        }
-      }
-    }
-    ```
+### Microsoft Graph を呼び出す
 
-    Note
+`RequestAppToken`を `true` に設定すると、`GraphServiceClient` はエージェント ID 用のアプリ専用トークンを取得します。
 
-    エージェントに必要なMicrosoft Graphアクセス許可のみを構成し、設定した`Scopes`がコードで呼び出す Graph リソースと一致していることを確認します。 これらの例では、 `User.Read` と `User.ReadBasic.All`を使用します。他のリソースを呼び出す場合は、対応するアクセス許可が必要です。
-4. 現在、`GraphServiceClient` をサービスやサービス プロバイダーから取得し、それを注入して Microsoft Graph を呼び出すことができます。
+次の `using` ディレクティブを `Program.cs`の先頭にあるディレクティブとマージし、その単一の `app.Run()`の前にエンドポイントを挿入します。 カスタム API エンドポイントは省略できます。
 
-- エージェント ID の場合は、 `WithAgentIdentity` メソッドを使用して、アプリ専用トークン (自律エージェント) またはユーザー トークンの代理 (対話型エージェント) を取得できます。 アプリのみのトークンの場合は、 `RequestAppToken` プロパティを `true` に設定します。 ユーザー トークンの代理委任の場合は、 `RequestAppToken` プロパティを設定したり、明示的に `false` に設定したりしないでください。
+```csharp
+using Microsoft.Graph;
+using Microsoft.Identity.Web;
 
-    ```csharp
-    using Microsoft.Graph;
-    using Microsoft.Identity.Web;
-    
-    // Get the GraphServiceClient
-    GraphServiceClient graphServiceClient = serviceProvider.GetRequiredService<GraphServiceClient>();
-    
-    string agentIdentity = "agent-identity-guid";
-    
-    // Call Microsoft Graph APIs with the agent identity for app only scenario
-    var usersAppOnly = await graphServiceClient.Users
-        .GetAsync(r => r.Options.WithAuthenticationOptions(options =>
+app.MapGet("/graph-users", async (GraphServiceClient graphClient) =>
+{
+    var users = await graphClient.Users.GetAsync(request =>
+        request.Options.WithAuthenticationOptions(options =>
         {
-            options.WithAgentIdentity(agentIdentity);
-            options.RequestAppToken = true; // Set to true for app only
+            options.RequestAppToken = true;
         }));
-    
-    // Call Microsoft Graph APIs with the agent identity for on-behalf of user scenario
-    var usersOnBehalfOfUser = await graphServiceClient.Users
-        .GetAsync(r => r.Options.WithAuthenticationOptions(options =>
-        {
-            options.WithAgentIdentity(agentIdentity);
-            options.RequestAppToken = false; // False to show it's on-behalf of user
-        }));
-    ```
 
-    - エージェントのユーザー アカウント ID の場合は、ユーザー プリンシパル名 (UPN) またはオブジェクト ID (OID) のいずれかを指定して、 `WithAgentUserIdentity` メソッドを使用してエージェントのユーザー アカウントを識別できます。
+    return Results.Ok(users?.Value);
+})
+.RequireAuthorization("AgentUser");
+```
 
-        ```csharp
-        using Microsoft.Graph;
-        using Microsoft.Identity.Web;
-        
-        // Get the GraphServiceClient
-        GraphServiceClient graphServiceClient = serviceProvider.GetRequiredService<GraphServiceClient>();
-        
-        string agentIdentity = "agent-identity-guid";
-        
-        // Call Microsoft Graph APIs with the agent's user account identity using UPN
-        string userUpn = "user-upn";
-        var me = await graphServiceClient.Me
-            .GetAsync(r => r.Options.WithAuthenticationOptions(options =>
-                options.WithAgentUserIdentity(agentIdentity, userUpn)));
-        
-        // Or using OID
-        string userOid = "user-object-id";
-        var meByOid = await graphServiceClient.Me
-            .GetAsync(r => r.Options.WithAuthenticationOptions(options =>
-                options.WithAgentUserIdentity(agentIdentity, userOid)));
-        ```
+クライアントは、親記事で設定された共有クライアント ID とブループリント資格情報を使用します。 エージェント ID のオーバーライドを追加しないでください。 この例では、 `User.Read.All`などのユーザーを一覧表示できるアプリケーションのアクセス許可が必要です。 呼び出しに必要なアクセス許可のみを付与します。
+
+### Graph 呼び出しを確認する
+
+親体験の [API アクセス テスト](https://learn.microsoft.com/ja-jp/entra/agent-id/call-api-custom#verify-api-access)に従い、 `/custom-api` を `/graph-users`に置き換えます。 エージェントに必要な Graph アプリケーションのアクセス許可がある場合は、`200` とユーザーの JSON コレクションが返されることを想定します。 このエンドポイントは最初のページを返しますが、ディレクトリ内のすべてのユーザーが含まれるとは限りません。
+
+インバウンド トークンがない場合は、`401` となることを想定します。 それ以外は有効だが `Agent.User` が欠けたトークンでは、テナントがそのトークンを発行した場合、`403` になることが想定されます。 下流の Graph でエラーが発生すると、エージェントから同じ状態が返されるのではなく、サンプルが例外をスローします。 エージェント ID に対する Graph の同意を、呼び出し元のロールの割り当てとは別に確認します。
 <!-- /MSL-PAGE -->
 
 ---
@@ -3586,22 +2815,22 @@ Microsoft Entra エージェント ID には、新しい ID コンストラク�
 
 ### 主な概念
 
-Microsoft Entra エージェント ID の基盤となるコンポーネントを次に示します。 初めて使用する場合は、この記事に進む前に [、Microsoft Entra エージェント ID の主要な概念](https://learn.microsoft.com/ja-jp/entra/agent-id/identity-platform/key-concepts) から始めてください。
+Microsoft Entra エージェント ID の基盤となるコンポーネントを次に示します。 初めて使用する場合は、この記事に進む前に [、Microsoft Entra エージェント ID の主要な概念](https://learn.microsoft.com/ja-jp/entra/agent-id/key-concepts) から始めてください。
 
 #### アイデンティティ コンストラクト
 
 この記事で説明するパターン全体で、次の ID コンストラクトが使用されます。
 
-- **[エージェント ID ブループリント](https://learn.microsoft.com/ja-jp/entra/agent-id/identity-platform/agent-blueprint)**: 1 つ以上のエージェント ID のテンプレートと認証基盤。 資格情報とポリシーが保持され、そこから作成されたすべてのエージェント ID に適用されます。
-- **[エージェント ID ブループリント プリンシパル: ブループリント](https://learn.microsoft.com/ja-jp/entra/agent-id/identity-platform/agent-blueprint#agent-identity-blueprint-principals)**がテナントに追加されたときに作成された Microsoft Entra オブジェクト。 実際にトークンを取得し、エージェント ID を作成し、ブループリントに代わって監査ログに表示されます。
-- **[エージェント ID](https://learn.microsoft.com/ja-jp/entra/agent-id/identity-platform/agent-identities)**: ダウンストリーム リソースに対する独自のアクセス許可を持つ、特定の AI エージェントのランタイム ID。
-- **[エージェントのユーザー アカウント](https://learn.microsoft.com/ja-jp/entra/agent-id/identity-platform/agent-users)**: エージェント ID とペアになったオプションの 1:1 アカウント。エージェントがユーザー オブジェクトを必要とするシステムにアクセスする必要がある場合にのみ必要です。
+- **[エージェント ID ブループリント](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-blueprint)**: 1 つ以上のエージェント ID のテンプレートと認証基盤。 資格情報とポリシーが保持され、そこから作成されたすべてのエージェント ID に適用されます。
+- **[エージェント ID ブループリント プリンシパル](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-blueprint#agent-identity-blueprint-principals)**: マルチインスタンス ブループリントがテナントに追加されたときに作成されたMicrosoft Entra オブジェクト。 トークンを取得し、エージェント ID を作成し、ブループリントに代わって監査ログに表示されます。 単一インスタンスのブループリントには、このプリンシパルがありません。
+- **[エージェント ID](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-identities)**: ダウンストリーム リソースに対する独自のアクセス許可を持つ、特定の AI エージェントのランタイム ID。
+- **[エージェントのユーザー アカウント](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-users)**: エージェント ID とペアになったオプションの 1:1 アカウント。エージェントがユーザー オブジェクトを必要とするシステムにアクセスする必要がある場合にのみ必要です。
 
 #### アクセス許可モデル
 
 ブループリント レベルのアクセス許可とエージェント ID レベルのアクセス許可は、さまざまな目的に役立ちます。
 
-- **ブループリントのアクセス許可** は、ブループリントから作成されたすべてのエージェント ID で共有される最小限のアクセス許可を表します。 すべてのエージェント ID を共通のベースラインで開始する場合は、ブループリントで継承可能なアクセス許可を使用します。
+- **フリート ブループリントのアクセス許可** は、明示的に構成された継承と同意によって共通のベースラインを提供できます。 単一インスタンス エージェントにはブループリント プリンシパルがなく、アクセス許可を直接受け取ります。
 - **エージェント ID のアクセス許可は、** 特定のエージェントに対する差別化されたアクセス許可を表します。 これらのアクセス許可は、同じシステム内の異なるエージェントがダウンストリーム リソースへの異なるアクセスを必要とする場合に使用します。
 
 詳細については、「[Microsoft Entra エージェント ID で](https://learn.microsoft.com/ja-jp/entra/agent-id/configure-inheritable-permissions-blueprints)ブループリントと承認[の継承可能なアクセス許可を構成する」](https://learn.microsoft.com/ja-jp/entra/agent-id/authorization-agent-id)を参照してください。
@@ -3620,25 +2849,27 @@ Microsoft Entra エージェント ID の基盤となるコンポーネントを
 
 特定のタスクを支援する 1 つのエージェント。通常は、Microsoft Copilot Studio のような低コードまたはコードなしのプラットフォーム上に構築されます。 エージェントは、常にサインインしているユーザーの代わりに動作するか (対話型)、または常にそれ自体 (自律的) として機能します。
 
-**構造：** 1 つのブループリント→ 1 つのエージェント ID
+**構造:** 1 つのブループリント → 1 つのエージェント ID
+
+このデプロイ パターン自体が、ブループリントの [インスタンス モード](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-blueprint#instance-modes-preview)を決定するものではありません。 単一インスタンスのブループリントと 1 つの子 ID を持つマルチインスタンス ブループリントの両方に 1 つのエージェント ID がありますが、クライアント ID、トークンの取得、およびアクセス許可の継承は異なります。
 
 単一のエージェント ID を持つブループリントは冗長に見えるかもしれませんが、このブループリントはエージェントに一貫した条件付きアクセス ポリシー、監視、ガバナンス、監査エントリを提供します。これは、マルチエージェント システムに必要なインフラストラクチャと同じで、最小限のセットアップで実現します。
 
-**アクセス 許可：** エージェント ID に直接アクセス許可を付与します。 ブループリントの継承可能なアクセス許可は、通常、シングルトン ケースでは必要ありません。
+**アクセス許可:** エージェント ID に直接アクセス許可を付与します。 ブループリントの継承可能なアクセス許可は、通常、シングルトン ケースでは必要ありません。
 
-**エージェントのユーザー アカウント:** エージェントが Exchange、Teams、またはユーザー オブジェクトを必要とする別のシステムにアクセスする必要がある場合を除き、必須ではありません。
+**エージェントのユーザー アカウント:** エージェントがExchange、Teams、またはユーザー オブジェクトを必要とする別のシステムにアクセスする必要がある場合を除き、必須ではありません。
 
 #### ドメイン ワーカー (シーケンシャル マルチエージェント)
 
 複数のエージェントが緊密に結合されたシーケンシャル ワークフローで連携し、共通のドメイン目標に対応します。 通常、エージェントはコードベースを共有し、同じランタイム環境 (たとえば、同じ Kubernetes 名前空間またはコンテナー) で実行され、同じセキュリティ体制を持ちます。 各エージェントには、個別の責任があり、ダウンストリーム リソースへのアクセスが異なります。 このパターンは、マルチエージェント設計の [シーケンシャル オーケストレーション](https://learn.microsoft.com/ja-jp/azure/architecture/ai-ml/guide/ai-agent-design-patterns#sequential-orchestration-example) にマップされます。
 
-**構造：** 1 つのブループリント→複数のエージェント ID (エージェント ロールごとに 1 つ)
+**構造:** 1 つのブループリント→複数のエージェント ID (エージェント ロールごとに 1 つ)
 
 ここでは、すべてのエージェントが同じ信頼境界を共有するため、1 つのブループリントを使用することが適切です。 各エージェントは、監査ログとサインイン ログでアクションを特定のエージェントに属性付けできるように、独自のエージェント ID を取得し、各エージェントがダウンストリーム リソースに対して異なるアクセス許可を保持できるようにします。
 
 *例: 小売製品管理システムには、店舗在庫、製品比較、仕入先在庫の 3 つのエージェントがあります。 3 つすべてが同じ Kubernetes 名前空間で実行され、同じチームによってビルドされます。 3 つのエージェント ID を持つ 1 つのブループリントを使用し、それぞれが独自のリソースをスコープとするアクセス許可を持ちます。*
 
-**アクセス 許可：** ブループリントで共有ベースラインのアクセス許可を継承可能として設定します。 ロール固有のアクセス許可を各エージェント ID に直接割り当てます。
+**アクセス許可:** ブループリントで共有ベースラインのアクセス許可を継承可能として設定します。 ロール固有のアクセス許可を各エージェント ID に直接割り当てます。
 
 **エージェントのユーザー アカウント:** 通常、ドメイン ワーカー エージェントには必要ありません。
 
@@ -3646,7 +2877,7 @@ Microsoft Entra エージェント ID の基盤となるコンポーネントを
 
 オーケストレーター エージェントは、受信タスクに基づいて異なるドメイン ワーカーを動的にアクティブ化します。 ドメイン ワーカーは、異なるプラットフォームで実行され、異なるチームによって運用され、信頼境界を越える場合があります。 このパターンは、マルチエージェント設計の [同時実行オーケストレーション](https://learn.microsoft.com/ja-jp/azure/architecture/ai-ml/guide/ai-agent-design-patterns#concurrent-orchestration) にマップされます。
 
-**構造：**
+**構成:**
 
 - ブループリント A → オーケストレーター エージェント アイデンティティ
 - ブループリント B → ドメイン ワーカー エージェント 用の ID (ロールごとに 1 つ、信頼境界を越えるグループ)
@@ -3660,7 +2891,7 @@ Microsoft Entra エージェント ID の基盤となるコンポーネントを
 
 エフェメラル エージェント ID の作成は実行時に行われます。これにより、非決定的な待機時間が発生します。 待機時間が影響を受けやすいシナリオで、このトレードオフを評価します。
 
-**アクセス 許可：** オーケストレーターと各ドメイン ワーカー グループには、それぞれのブループリントとエージェント ID をスコープとする独自のアクセス許可セットがあります。
+**アクセス許可:** オーケストレーターと各ドメイン ワーカー グループには、それぞれのブループリントとエージェント ID をスコープとする独自のアクセス許可セットがあります。
 
 **エージェントのユーザー アカウント:** 特定のドメイン ワーカーがユーザー オブジェクト依存リソースにアクセスする必要がある場合を除き、通常はオーケストレーターまたはドメイン ワーカー レベルでは必要ありません。
 
@@ -3668,11 +2899,11 @@ Microsoft Entra エージェント ID の基盤となるコンポーネントを
 
 ユーザーまたは組織単位ごとに個別のエージェント ID が作成されます。 たとえば、SOC アナリスト エージェントには、クラウド環境ごとに 1 つのインスタンスがある場合や、監査エージェントに部門ごとに 1 つのインスタンスがある場合があります。 エージェント ID の数は、ディレクトリ ユーザーごとに 1 つではなく、中程度 (数十から数百) です。
 
-**構造：** ユーザー、部門、または環境ごとに 1 つのエージェント ID を→する 1 つのブループリント
+**構造:** 1 つのブループリント → ユーザー、部門、または環境ごとに 1 つのエージェント ID
 
 このパターンは、各エージェント インスタンスに異なるアクセス許可、異なる監査境界、または独立したライフサイクルが必要な場合に適しています (たとえば、部門のエージェントを他のユーザーに影響を与えずに無効にすることができます)。
 
-**アクセス 許可：** 各エージェント ID には、そのユーザーまたは組織単位をスコープとするアクセス許可が保持されます。 ブループリントから継承可能なアクセス許可は最小ベースラインを設定し、各エージェント ID には必要に応じて追加のアクセス許可が付与されます。
+**アクセス許可:** 各エージェント ID には、そのユーザーまたは組織単位をスコープとするアクセス許可が保持されます。 ブループリントから継承可能なアクセス許可は最小ベースラインを設定し、各エージェント ID には必要に応じて追加のアクセス許可が付与されます。
 
 **エージェントのユーザー アカウント:** 各エージェントがユーザーまたは部門の名前付き担当者 (たとえば、担当地域に代わって電子メールを受信する専用のセールス エージェント) として機能する場合は、各エージェント ID をエージェントのユーザー アカウントとペアリングすることを検討してください。
 
@@ -3680,13 +2911,13 @@ Microsoft Entra エージェント ID の基盤となるコンポーネントを
 
 完全に自律的なエージェントは、デジタル従業員として機能し、通常は人の従業員のために予約されたリソース (Exchange メールボックス、OneDrive 共有、Teams プレゼンス) でプロビジョニングされます。 これはエージェントの自律性の最高レベルです。
 
-**構造：** 1 つのブループリント→ 1 つのエージェント ID→ 1 つのエージェントのユーザー アカウント
+**構造体:** 1 つのブループリント→ 1 つのエージェント ID→ 1 つのエージェントのユーザー アカウント
 
 各デジタル ワーカーには、独自のエージェントのユーザー アカウントが必要です。 エージェント ID とエージェントのユーザー アカウントの間の 1 対 1 の関係は固定されています。複数のエージェント ID 間でエージェントのユーザー アカウントを共有することはできません。
 
 *例: 電子メールに応答し、組織図に人間のマネージャーが割り当てられる、実際のメールボックスを持つ AI 営業担当者 (グローバル アドレス一覧にリストされています)。*
 
-**アクセス 許可：** エージェントのユーザー アカウントに、必要な特定の Exchange、Teams、および OneDrive のアクセス許可を付与します。 ユーザー オブジェクトを必要としないシステムに対して、エージェント ID アプリケーション レベルのアクセス許可を付与します。 詳細については、「 [エージェントに Microsoft 365 へのアクセスを許可する](https://learn.microsoft.com/ja-jp/entra/agent-id/grant-agent-access-microsoft-365)」を参照してください。
+**アクセス許可:**エージェントのユーザー アカウントに、必要な特定のExchange、Teams、およびOneDriveアクセス許可を付与します。 委任されたアクセスについては、「 [委任されたアクセス許可の同意を要求する](https://learn.microsoft.com/ja-jp/entra/agent-id/grant-agent-access-microsoft-365)」を参照してください。 アプリケーションへのアクセスについては、[Microsoft ID プラットフォームの「アクセス許可と同意」を参照してください](https://learn.microsoft.com/ja-jp/entra/identity-platform/permissions-consent-overview)。
 
 **エージェントのユーザー アカウント:** 必須。 デジタル ワーカー エージェント ID ごとに 1 つのエージェントのユーザー アカウントを作成します。
 
@@ -3712,70 +2943,52 @@ Microsoft Entra エージェント ID の基盤となるコンポーネントを
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/concept-agent-identity-deletion
 - Service: entra-id / agent-id
-- Article date: 2026-05-15
-- Summary: エージェント ID ブループリントを削除すると、Microsoft Entraで子エージェント ID の自動クリーンアップがトリガーされる方法と、削除されたオブジェクトを復元する方法について説明します。
+- Article date: 2026-11-06
+- Summary: Microsoft Graph がエージェント ID オブジェクトの削除に関するドキュメントでどのように記述しているか、また、どの関連オブジェクトの動作について確認が必要となるかについて説明します。
 
-エージェント ID ブループリントまたはそのプリンシパルを削除すると、Microsoft Entra*cascade cleanup* プロセスを使用して、すべての子エージェント ID とエージェントのユーザー アカウントが自動的にクリーンアップされます。 各クエリを手動で実行して削除する必要はありません。 この連鎖クリーンアップがいつどのように行われるかを理解することは、必要に応じて復元を計画するのに役立ちます。
+Microsoft Graph は、エージェント ID とアプリケーション オブジェクトの論理削除と復旧についてドキュメントを作成します。 そのパブリック削除 API 参照では、エージェント ID ブループリントまたはブループリント プリンシパルを削除しても、子エージェント ID または関連するエージェント ユーザー アカウントも削除されるかどうかは指定されていません。 Microsoftがお客様のシナリオでの動作を確認しない限り、カスケードに依存しないでください。
 
-エージェント ID ブループリントとそれに関連付けられているオブジェクトは、Microsoft Entraの他のアプリ登録およびサービス プリンシパルと同じ論理的な削除とハード削除の動作に従います。 そのプロセスの完全な概要については、「 [アプリケーションの削除と回復に関する FAQ」](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/delete-recover-faq)を参照してください。 この記事では、エージェント ID の削除に固有の内容について説明します。
+アプリケーションの論理的な削除の一般的な動作については、「 [アプリケーションの削除と回復に関する FAQ」](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/delete-recover-faq)を参照してください。 この記事では、個々の Graph オブジェクトに関して説明されている動作と、これらの API 参照で指定されていない関連オブジェクトの動作を分離します。
 
 ### オブジェクトの関係性
 
-エージェント ID の削除ライフサイクルには、次のオブジェクトが関係します。 連鎖クリーンアップ プロセスは、これらのリレーションシップに基づいています。
-
-| オブジェクト | ディレクトリ オブジェクトの種類 | リレーションシップ |
+| オブジェクト | ディレクトリ オブジェクトの種類 | 文書化されたリレーションシップまたは操作 |
 | --- | --- | --- |
-| エージェント ID ブループリント | アプリケーション | ブループリント プリンシパルの親 |
-| エージェント ID 設計図の主例 | サービス プリンシパル | ブループリントのプリンシパル |
-| エージェント識別子 | サービス プリンシパル | ブループリント プリンシパルの子 |
-| エージェントのユーザー アカウント | ユーザー | エージェントの識別子と1:1でペアリングされています。 |
+| エージェント ID ブループリント | アプリケーション | Graph アプリケーション削除 API を使用して、アプリケーション オブジェクトを削除します。 |
+| エージェント ID 設計図の主例 | サービス プリンシパル | Graph servicePrincipal delete API を使用してサービス プリンシパルを削除します。 |
+| エージェント識別子 | `agentIdentity` サービス プリンシパル | `agentIdentityBlueprintId` プロパティは、そのブループリントを識別します。 Graph agentIdentity delete API を使用してエージェント ID を削除します。 |
+| エージェント ユーザー | `agentUser`、特殊なユーザー サブタイプ | [agentUser リソース](https://learn.microsoft.com/ja-jp/graph/api/resources/agentuser?view=graph-rest-beta&preserve-view=true)には、親エージェント ID との 1 対 1 のリレーションシップがあります。 agentIdentity 削除 API では、関連付けられているエージェント ユーザーに対する処理は指定されていません。 そのオブジェクトを個別に確認します。 |
 
 ### 無効化と削除
 
 ブループリントを削除する前に、無効にすることが適切なアクションかどうかを検討してください。
 
-- **無効**: ブループリント プリンシパルまたはそのエージェント ID が認証されないようにしますが、すべてのオブジェクトは所定の位置に残ります。 エージェントのアクティビティを一時的に停止したり、問題を調査したり、エージェントを徐々に使用停止したりする場合に使用します。 オブジェクトはディレクトリに残り、クォータにカウントされます。
-- **削除**: エージェント ID ブループリントまたはそのエージェント ID ブループリント プリンシパルをディレクトリから削除し、子エージェント ID の連鎖クリーンアップをトリガーします。 これは、ブループリントとそのブループリントから作成されたすべてのエージェントを完全に廃止する場合に使用します。 30 日間の論理的な削除期間の有効期限が切れた後は、削除を元に戻すことはできません。
+- **無効**: ブループリントのプリンシパルまたはそのエージェントの ID による認証を阻止しますが、オブジェクト自体はそのまま残します。 これは、エージェント アクティビティを一時的に停止したり、問題を調査したりする場合に使用します。 詳細については、[エージェント ID の無効化](https://learn.microsoft.com/ja-jp/entra/agent-id/disable-agent-identities)を参照してください。
+- **削除**: アドレス指定された特定の Graph オブジェクトの削除要求を送信します。 [アプリケーション削除 API](https://learn.microsoft.com/ja-jp/graph/api/application-delete) は、削除されたアプリケーションに 30 日間の復旧期間があることを説明しています。 [agentIdentity 削除 API](https://learn.microsoft.com/ja-jp/graph/api/agentidentity-delete?view=graph-rest-beta&preserve-view=true) には、削除されたエージェント ID に対して同じ期間が記載されています。
 
-エージェント ID の無効化の詳細については、「 [エージェント ID の無効化」を](https://learn.microsoft.com/ja-jp/entra/agent-id/disable-agent-identities)参照してください。
+### 関連オブジェクトのクリーンアップと復元
 
-### カスケード式クリーンアップ
+削除するオブジェクトに一致する API を使用します。
 
-エージェント ID ブループリントまたはそのエージェント ID ブループリント プリンシパルを削除すると、Microsoft Entra は関連するすべてのエージェント ID とエージェントのユーザー アカウントを自動的に論理的削除します。 このクリーンアップは非同期です。
+- `DELETE /applications/{applicationObjectId}`を使用してブループリント アプリケーションを削除します。
+- `DELETE /servicePrincipals/{servicePrincipalId}`を使用してブループリント プリンシパルを削除します。
+- `DELETE /servicePrincipals/{id}/microsoft.graph.agentIdentity`を使用して 1 つのエージェント ID を削除します。
 
-カスケード プロセスは次のように機能します。
+パブリック Graph API リファレンスでは、指定されたオブジェクトの削除について記載しています。 ブループリント アプリケーションまたはプリンシパルを削除すると、子エージェント ID または関連するエージェント ユーザーのクリーンアップがトリガーされるかどうかは指定されません。 [Graph 復元 API](https://learn.microsoft.com/ja-jp/graph/api/directory-deleteditems-restore) は、アプリケーションを復元しても、関連付けられているサービス プリンシパルが自動的に復元されないように指定します。そのプリンシパルを個別に復元します。 API 参照では、クリーンアップのタイミング、内部クリーンアップ アクター、または親の復元を復元するか、子オブジェクトへの変更を元に戻すかは指定されていません。
 
-1. **エージェント ID ブループリントまたはエージェント ID ブループリント プリンシパルを削除**します。オブジェクトは論理的に削除され、ごみ箱に移動します。
-2. **Microsoft Entra は自動クリーンアップをトリガーします**: バックグラウンド タスクは、削除されたブループリントに関連付けられているすべての子エージェント ID とエージェントのユーザー アカウントを論理的に削除します。
-3. **オブジェクトは 30 日間復元可能**です。論理的に削除されたオブジェクトは、30 日以内に復元できます。 その後、完全に削除されます。
+削除する前に、回復が必要になる可能性があるオブジェクト ID を記録します。 操作の後、各関連オブジェクトを個別に確認します。 オブジェクトが論理的に削除された場合は、そのオブジェクトを独自の ID で復元します。ブループリントまたはそのプリンシパルを復元すると、関連オブジェクトが復元されるとは想定しないでください。
 
-Important
+復元手順については、 [エージェント ID オブジェクトの削除と復元に関する記事を](https://learn.microsoft.com/ja-jp/entra/agent-id/howto-delete-agent-identity)参照してください。
 
-バックグラウンド クリーンアップの実行前にエージェント ID ブループリント プリンシパルを復元しても、子エージェント ID は影響を受けなくなります。 クリーンアップの実行後、各子 ID を個別に復元する必要があります。 エージェント ID ブループリント プリンシパルを復元しても、既に発生した連鎖削除は元に戻りません。
+### 監査ログ
 
-#### 監査ログでの連鎖クリーンアップ
+記録されたディレクトリ操作を調査するには、テナントの[Microsoft Entra監査ログ](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/concept-audit-logs)を確認します。 Graph 削除 API 参照では、関連オブジェクトの特定の内部クリーンアップ アクターまたは監査シーケンスは指定されません。
 
-バックグラウンド クリーンアップ タスクがエージェント ID を削除すると、削除はテナントの [Microsoft Entra 監査ログ](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/concept-audit-logs)に表示されます。 これらのエントリには、次の特性があります。
+### 割当の考慮事項
 
-| 監査ログ フィールド | 価値 |
-| --- | --- |
-| **アクティビティ** | サービス プリンシパルを削除する |
-| **開始者 (アクター)** | アプリケーション: *エージェント ID の削除タスク* |
-| **アクター アプリ ID** | (空白) |
+公開されている Graph API のドキュメントには、エージェント ID とアプリケーションに関する論理削除と、30 日間の復旧期間について記載されています。 エージェント ID 固有のクォータ、ブループリントあたりのエージェント ID の最大数、継承可能なリソース アプリの最大数、または削除後いつクォータが再び利用可能になるかは指定していません。 容量計画の前に、現在のMicrosoft Entraサービスの制限を確認し、エージェント ID 固有の制限を確認してください。 論理的な削除によってすぐにクォータが解放されるとは想定しないでください。
 
-アクターは、アプリ ID のない **エージェント ID の削除タスク** という名前のアプリケーションとして表示されます。 これは、クリーンアップは、外部アプリケーションやユーザーではなく、内部Microsoft Entraバックグラウンド プロセスによって実行されるためです。
-
-Note
-
-カスケード クリーンアップは、ブループリントが削除された後に非同期的に実行されます。 すぐには実行されない可能性があります。ブループリントの削除と子エージェント ID のクリーンアップの間に、数時間または数日の遅延が発生する可能性があります。 各子 ID の削除は、個別の監査ログ エントリとして表示されます。
-
-### 孤立したオブジェクトとクォータに関する考慮事項
-
-エージェントIDテンプレートのプリンシパルが完全に削除されると、削除されなかった関連エージェントIDおよびエージェントのユーザー アカウントが**孤立オブジェクト**になり、ソフト削除されます。 孤立したオブジェクトは認証できませんが、30 日間のリテンション期間が経過した後に完全に削除されるまで、ディレクトリ クォータにカウントし続けます。
-
-エージェント ID の削除は、他のMicrosoft Entra オブジェクトと同じクォータ 規則に従います。 ソフト削除されたオブジェクトは、完全に削除されるまでクォータ制限にカウントされ続けます。 一般的なクォータ情報については、「[Microsoft Entra サービスの制限と制限](https://learn.microsoft.com/ja-jp/entra/identity/users/directory-service-limits-restrictions)を参照してください。
-
-エージェント ID に固有の考慮事項の 1 つ:アプリ専用のアクセス許可を使用していて、ブループリントのエージェント ID の上限が 250 である場合、エージェント ID を削除しても、完全に削除されるまで領域は解放されません。 既定では、完全な削除は、30 日間のリテンション期間が経過した後に自動的に行われます。 すぐにクォータを解放する必要がある場合は、論理的に削除されたエージェント ID を強制的に完全に削除できます。 手順については、「 [エージェント ID オブジェクトを完全に削除する」を](https://learn.microsoft.com/ja-jp/entra/agent-id/howto-delete-agent-identity#permanently-delete-agent-identity-objects)参照してください。 エージェント ID ブループリントは、アプリ専用のアクセス許可を使用する場合も、この 250 の制限に従います。
+一般的なディレクトリ制限については、[Microsoft Entraサービスの制限と制限に関する説明を](https://learn.microsoft.com/ja-jp/entra/identity/users/directory-service-limits-restrictions)参照してください。
 <!-- /MSL-PAGE -->
 
 ---
@@ -3793,6 +3006,8 @@ Note
 これらの構成と、それらの構成が承認に与える影響の関係を理解することは、エージェントブループリントを設計する開発者と、エージェントを組織にオンボードする管理者の両方にとって不可欠です。
 
 ### 必要なリソース アクセス
+
+アクセス許可の継承は、マルチインスタンス ブループリントとブループリント プリンシパルを使用するフリートに適用されます。 クラウドまたはローカルの単一インスタンス エージェントにはブループリント プリンシパルがなく、[アクセス許可が直接付与されます](https://learn.microsoft.com/ja-jp/entra/agent-id/authenticate-single-instance-agent)。 必要なリソース アクセスを宣言することはできますが、これらの宣言だけではアクセスは許可されません。
 
 必要なリソース アクセスは、エージェント ID ブループリントの API の初期宣言と、ブループリントの子エージェント ID が動作するために必要なアクセス許可です。 これは、一連のターゲット リソース アプリケーションと、エージェントが要求する特定の委任されたスコープとアプリケーション ロールとして表されます。
 
@@ -3828,7 +3043,7 @@ Note
 継承可能なアクセス許可では、次の両方がサポートされます。
 
 - **委任されたスコープ**: エージェントの委任されたアプリケーションアクセス許可アクセス トークン `scp` 要求に表示されます。
-- **アプリケーション ロール**: エージェントのアプリケーションアクセス許可トークン `roles` 要求に表示されます。
+- **アプリケーション ロール**: エージェントのアプリケーションアクセス許可トークン `roles`要求に表示されます。
 
 #### 継承パターン
 
@@ -3847,9 +3062,9 @@ Note
 
 | レイヤー | それは何か | 誰が制御する | 影響 |
 | --- | --- | --- | --- |
-| **必要なリソース アクセス** | エージェントが機能するために必要な API とアクセス許可の一覧 | 開発者 (ブループリント上) | 同意レビュー中に管理者に表示されます。 アクセス権は付与されません。 |
+| **必要なリソースへのアクセス** | エージェントが機能するために必要な API とアクセス許可の一覧 | 開発者 (ブループリント上) | 同意レビュー中に管理者に表示されます。 アクセス権は付与されません。 |
 | **継承可能なアクセス許可** | 継承の対象となるリソース アプリの一覧 | 開発者 (ブループリント上) | エージェント ID へのアクセス許可フローを持つリソース アプリを定義します。 アクセス権は付与されません。 |
-| **ブループリントの重要要件に対する合意** | テナントの管理者によってブループリントプリンシパルに与えられる権限 | テナント管理者 | 承認を付与します。 リソース アプリも継承可能として一覧表示されている場合、アクセス許可はすべてのエージェント ID に送信されます。 |
+| **ブループリント プリンシパルに対する同意** | テナントの管理者によってブループリントプリンシパルに与えられる権限 | テナント管理者 | 承認を付与します。 リソース アプリも継承可能として一覧表示されている場合、アクセス許可はすべてのエージェント ID に送信されます。 |
 | **エージェント ID に対するユーザーまたはエージェントの同意** | 特定のエージェント ID に直接付与されるアクセス許可 | テナント管理者 | その特定のエージェント ID に対してのみ承認を付与します。 |
 | **トークンの有効なアクセス許可** | 継承された＋直接付与された権限が統合されたセット | プラットフォーム (トークン発行時) | エージェント ID が実行時に実際に実行できること。 |
 
@@ -3877,7 +3092,7 @@ Note
 
 #### 動的同意 (ブループリントの基本方針、明示的に求められた許可)
 
-| リクエストされたリソースアクセスの許可 | リソース アプリは継承可能ですか? | エージェント ID によって継承されますか? | 管理者にすぐ表示されますか? |
+| 必要なリソースアクセスの許可はありますか？ | リソース アプリは継承可能ですか? | エージェント ID によって継承されますか? | 管理者にすぐに見える形で表示されますか？ |
 | --- | --- | --- | --- |
 | Yes | Yes | Yes | Yes |
 | Yes | No | No | Yes |
@@ -3924,665 +3139,430 @@ Aisha は、コンプライアンス証拠コレクター エージェントを�
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/configure-inheritable-permissions-blueprints
 - Service: entra-id / agent-id
-- Article date: 2026-05-21
-- Summary: OAuth 2.0 の委任されたアクセス許可スコープとアプリケーション ロールをエージェント ID に自動的に付与するように、エージェント ID ブループリントの継承可能なアクセス許可を構成する方法について説明します。
+- Article date: 2026-11-06
+- Summary: Microsoft Graphベータ API を使用して、エージェント ID ブループリントの委任されたアクセス許可スコープの継承を構成する方法について説明します。
 
-委任されたスコープとアプリケーション ロールの基本セットを事前に認証するように、エージェント ID ブループリントに継承可能なアクセス許可を構成します。 ブループリントから作成されたエージェント ID は、対話型の同意プロンプトなしでこれらのアクセス許可を自動的に継承します。
+エージェント ID ブループリントで継承可能なアクセス許可を構成して、エージェント ID によって継承できる委任されたスコープを指定します。 スコープは、リソース アプリが継承可能として構成され、スコープがブループリント プリンシパルに付与されている場合にのみ継承の対象となります。
 
 継承可能なアクセス許可と必要なリソース アクセスと直接アクセス許可の付与との関係の概念の背景については、「 [継承可能なアクセス許可と必要なリソース アクセス](https://learn.microsoft.com/ja-jp/entra/agent-id/concept-inheritable-permissions)」を参照してください。
 
 ### 前提条件
 
-- 既存のエージェント ID ブループリントが既に作成および構成されている
-- 次のいずれかのアクセス許可。
-    - ユーザーが所有するエージェント ID ブループリントを管理するためのエージェント ID 開発者ロール
-    - エージェント ID ブループリントを管理するためのエージェント ID 管理者ロール
+- 既存のエージェント ID ブループリント。
+- Microsoft Graph要求の場合、エントリを追加する`AgentIdentityBlueprint.Create`アクセス許可と、エントリを更新または削除するための`AgentIdentityBlueprint.ReadWrite.All`。
+- 所有者以外のユーザーによる委任要求については、エージェント ID 管理者ロールを使用します。 ブループリント所有者は、自分のブループリントを管理できます。
 
 ### 継承可能なアクセス許可のしくみ
 
-エージェント ID のトークン発行中に、プラットフォームは、対象となる継承されたスコープをエージェントの要求された委任されたスコープとマージします。 継承されたスコープはアクセス トークンの **scp** 要求に表示され、継承されたロールは **ロール** 要求に表示されます。 継承条件と宣言、許可、および有効なアクセス許可の関係の詳細については、「 [継承可能なアクセス許可と必要なリソース アクセス](https://learn.microsoft.com/ja-jp/entra/agent-id/concept-inheritable-permissions)」を参照してください。
+パブリック Microsoft Graph ベータ `inheritablePermission` リソースは、`inheritableScopes`を通じて委任されたスコープの継承を文書化します。 より広範なエージェント ID アクセス許可モデルでは、アプリケーション ロールの継承も記述されていますが、パブリック Graph 参照では、アプリケーション ロールのプロパティまたはペイロードは定義されません。 アプリケーション ロールの継承に依存する前に、サポートされているGraph API コントラクトを確認します。
+
+継承条件と宣言と許可の区別については、「[継承可能なアクセス許可と必要なリソース アクセス](https://learn.microsoft.com/ja-jp/entra/agent-id/concept-inheritable-permissions)と[Microsoft Graph `inheritablePermission` リソース](https://learn.microsoft.com/ja-jp/graph/api/resources/inheritablepermission?view=graph-rest-beta&preserve-view=true)」を参照してください。
 
 ### 継承パターン
 
-この概念の記事では、継承パターンについて大まかに説明します。 次の表は、リソース アプリごとの継承を構成するときに API で使用される特定の `kind` 値を示しています。
+Graph ベータ API では、委任されたアクセス許可スコープに対して次のパターンがサポートされています。
 
-| 継承 | サブタイプ | 説明 |
+| パターン | グラフの種類 | 説明 |
 | --- | --- | --- |
-| すべて許可 | `allAllowed` | 指定したリソース アプリで使用可能なすべての委任されたスコープまたはアプリケーション ロールを継承します。 エージェントアイデンティティブループリントのプリンシパルに新しく付与されたスコープまたはロールは、自動的に含まれます。 |
-| None | `none` | 指定したリソース アプリのスコープまたはロールを継承しません。 スコープ (`noScopes`) またはロール (`noRoles`) の継承を明示的に無効にするには、これを使用します。 |
-
-スコープとロールは、同じリソースで個別に構成できます。 たとえば、ロールを継承しないときにすべてのスコープを継承したり、その逆を行ったりすることができます。
+| 許可されているすべてのスコープ | `allAllowedScopes` | リソース アプリによって発行されたすべての委任されたスコープを継承の対象にします。 |
+| 列挙されたスコープ | `enumeratedScopes` | 一覧表示されている委任されたスコープのみを継承の対象にします。 |
+| スコープなし | `noScopes` | リソース アプリの委任されたスコープの継承を無効にします。 |
 
 ### 継承可能なアクセス許可の制限事項
 
-- エージェント ID ブループリントあたり最大 50 個のリソース アプリ (たとえば、 *inheritablePermissions* コレクション内の最大 50 エントリ)。 この制限を超えた場合は、サポートされている境界内に留まるリソース アプリの数を減らします。
+パブリック Microsoft Graph参照では、ブループリントのリソース アプリまたは`inheritablePermissions` エントリの最大数は指定されていません。 Microsoftが公開または確認しない限り、数値制限に依存しないでください。
 
-継承可能なアクセス許可の構成を定期的に確認して監視します。 継承されたスコープとロールを再評価して、ユース ケースに適した状態を維持します。 エージェントによって使用されている継承されたスコープとロールを監査し、セキュリティの健全性を維持するために、エージェント ID ブループリントプリンシパルと継承可能なアクセス許可リストの両方から未使用のアクセス許可を削除します。
+また、パブリック Graph リファレンスでは、継承のためにアプリケーション ロールがどのように構成されているかも説明されていません。 この記事の API の例は、委任されたスコープに限定されています。
 
-### 継承可能なアクセス許可を構成する (Microsoft Graphを使用)
+各ブループリントで構成されたスコープと、そのブループリントのプリンシパルに対する権限付与を定期的に確認してください。 不要になったアクセス許可を削除します。
 
-継承可能なアクセス許可を構成するには、 `agentIdentityBlueprint` アプリケーション リソースで inheritablePermissions ナビゲーション プロパティを使用します。 各エントリは、1 つのリソース アプリのスコープとロールの継承構成を指定します。 各スコープやロールがなぜ継承可能であるかについての理由と、監査目的でそれを承認した人物を追跡し、その構成に関する決定を文書化します。
+### スコープの継承を構成する (Microsoft Graph を使用)
 
-要求で `resourceAppId` を指定するときは、有効な GUID 形式を指定してください。 無効な GUID を指定すると、400 個の無効な要求エラーが発生します。
+これらの例では、Microsoft Graphベータ API を使用します。 ベータ API は変更される可能性があり、運用アプリケーションではサポートされていません。 詳細については、Microsoft Graphの[作成](https://learn.microsoft.com/ja-jp/graph/api/agentidentityblueprint-post-inheritablepermissions?view=graph-rest-beta&preserve-view=true)、[更新](https://learn.microsoft.com/ja-jp/graph/api/inheritablepermission-update?view=graph-rest-beta&preserve-view=true)、[および削除](https://learn.microsoft.com/ja-jp/graph/api/agentidentityblueprint-delete-inheritablepermissions?view=graph-rest-beta&preserve-view=true)の操作を参照してください。
 
-#### Microsoft Graphのすべてのスコープとロールの継承を追加する
+`inheritablePermissions` アプリケーション リソースの `agentIdentityBlueprint` ナビゲーション プロパティを使用します。 各エントリは、1 つのリソース アプリのスコープの継承を指定します。 `resourceAppId`を指定するときは、リソース アプリのアプリケーション ID を GUID 形式で使用します。
 
-**申請**
+#### Microsoft Graphのすべての委任されたスコープを追加する
 
 ```http
-POST https://graph.microsoft.com/v1.0/applications/microsoft.graph.agentIdentityBlueprint/bc057821-f236-49d6-9f2c-1ebf43e9437a/inheritablePermissions
+POST https://graph.microsoft.com/beta/applications/bc057821-f236-49d6-9f2c-1ebf43e9437a/microsoft.graph.agentIdentityBlueprint/inheritablePermissions
 Content-Type: application/json
-OData-Version: 4.0
 
 {
   "resourceAppId": "00000003-0000-0000-c000-000000000000",
   "inheritableScopes": {
-    "@odata.type": "#microsoft.graph.allAllowedScopes",
-    "kind": "allAllowed"
-  },
-  "inheritableRoles": {
-    "@odata.type": "#microsoft.graph.allAllowedRoles",
-    "kind": "allAllowed"
+    "@odata.type": "microsoft.graph.allAllowedScopes"
   }
 }
 ```
 
-**応答**
+要求は `201 Created`を返します。 応答には、構成されたリソース アプリと継承パターンが含まれます。
 
 ```http
 HTTP/1.1 201 Created
 Content-Type: application/json
 
 {
-  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#applications('bc057821-f236-49d6-9f2c-1ebf43e9437a')/inheritablePermissions/$entity",
   "resourceAppId": "00000003-0000-0000-c000-000000000000",
   "inheritableScopes": {
     "@odata.type": "microsoft.graph.allAllowedScopes",
     "kind": "allAllowed"
-  },
-  "inheritableRoles": {
-    "@odata.type": "microsoft.graph.allAllowedRoles",
-    "kind": "allAllowed"
   }
 }
 ```
 
-#### 複数のリソースのすべてのスコープとロールの継承を追加する
+#### リソース アプリの列挙スコープを追加する
 
-同じブループリント上の複数のリソース アプリに対して継承可能なアクセス許可を構成できます。 各リソースには個別の POST 要求が必要です。 次の例では、Microsoft Graph と SharePoint Online の両方に継承を追加します。
-
-**Request (Microsoft Graph)**
+選択した委任されたスコープのみを許可するには、 `enumeratedScopes` パターンを使用します。
 
 ```http
-POST https://graph.microsoft.com/v1.0/applications/microsoft.graph.agentIdentityBlueprint/bc057821-f236-49d6-9f2c-1ebf43e9437a/inheritablePermissions
+POST https://graph.microsoft.com/beta/applications/bc057821-f236-49d6-9f2c-1ebf43e9437a/microsoft.graph.agentIdentityBlueprint/inheritablePermissions
 Content-Type: application/json
-OData-Version: 4.0
 
 {
   "resourceAppId": "00000003-0000-0000-c000-000000000000",
   "inheritableScopes": {
-    "@odata.type": "#microsoft.graph.allAllowedScopes",
-    "kind": "allAllowed"
-  },
-  "inheritableRoles": {
-    "@odata.type": "#microsoft.graph.allAllowedRoles",
-    "kind": "allAllowed"
+    "@odata.type": "microsoft.graph.enumeratedScopes",
+    "scopes": [
+      "User.Read",
+      "Mail.Read"
+    ]
   }
 }
 ```
 
-**応答**
+#### 複数のリソース アプリのスコープを追加する
+
+アプリケーション ID を `resourceAppId`として使用して、リソース アプリごとに個別のエントリを作成します。 たとえば、別の要求では、ID を SharePoint Online リソースのアプリ ID に変更します:
 
 ```http
-HTTP/1.1 201 Created
+POST https://graph.microsoft.com/beta/applications/bc057821-f236-49d6-9f2c-1ebf43e9437a/microsoft.graph.agentIdentityBlueprint/inheritablePermissions
 Content-Type: application/json
-
-{
-  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#applications('bc057821-f236-49d6-9f2c-1ebf43e9437a')/inheritablePermissions/$entity",
-  "resourceAppId": "00000003-0000-0000-c000-000000000000",
-  "inheritableScopes": {
-    "@odata.type": "microsoft.graph.allAllowedScopes",
-    "kind": "allAllowed"
-  },
-  "inheritableRoles": {
-    "@odata.type": "microsoft.graph.allAllowedRoles",
-    "kind": "allAllowed"
-  }
-}
-```
-
-**Request (SharePoint Online)**
-
-```http
-POST https://graph.microsoft.com/v1.0/applications/microsoft.graph.agentIdentityBlueprint/bc057821-f236-49d6-9f2c-1ebf43e9437a/inheritablePermissions
-Content-Type: application/json
-OData-Version: 4.0
 
 {
   "resourceAppId": "00000003-0000-0ff1-ce00-000000000000",
   "inheritableScopes": {
-    "@odata.type": "#microsoft.graph.allAllowedScopes",
-    "kind": "allAllowed"
-  },
-  "inheritableRoles": {
-    "@odata.type": "#microsoft.graph.allAllowedRoles",
-    "kind": "allAllowed"
+    "@odata.type": "microsoft.graph.allAllowedScopes"
   }
 }
 ```
 
-**応答**
+#### スコープの継承を無効にする
+
+`PATCH`を使用して既存のエントリを更新します。 次の例では、Microsoft Graphの委任されたスコープの継承を無効にします。
 
 ```http
-HTTP/1.1 201 Created
+PATCH https://graph.microsoft.com/beta/applications/bc057821-f236-49d6-9f2c-1ebf43e9437a/microsoft.graph.agentIdentityBlueprint/inheritablePermissions/00000003-0000-0000-c000-000000000000
 Content-Type: application/json
-
-{
-  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#applications('bc057821-f236-49d6-9f2c-1ebf43e9437a')/inheritablePermissions/$entity",
-  "resourceAppId": "00000003-0000-0ff1-ce00-000000000000",
-  "inheritableScopes": {
-    "@odata.type": "microsoft.graph.allAllowedScopes",
-    "kind": "allAllowed"
-  },
-  "inheritableRoles": {
-    "@odata.type": "microsoft.graph.allAllowedRoles",
-    "kind": "allAllowed"
-  }
-}
-```
-
-#### スコープの継承のみを追加する (ロールなし)
-
-委任されたスコープを継承し、アプリケーション ロールを継承しない場合は、 `inheritableRoles` を `noRoles` に設定します。
-
-**申請**
-
-```http
-POST https://graph.microsoft.com/v1.0/applications/microsoft.graph.agentIdentityBlueprint/bc057821-f236-49d6-9f2c-1ebf43e9437a/inheritablePermissions
-Content-Type: application/json
-OData-Version: 4.0
-
-{
-  "resourceAppId": "00000003-0000-0000-c000-000000000000",
-  "inheritableScopes": {
-    "@odata.type": "#microsoft.graph.allAllowedScopes",
-    "kind": "allAllowed"
-  },
-  "inheritableRoles": {
-    "@odata.type": "#microsoft.graph.noRoles",
-    "kind": "none"
-  }
-}
-```
-
-**応答**
-
-```http
-HTTP/1.1 201 Created
-Content-Type: application/json
-
-{
-  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#applications('bc057821-f236-49d6-9f2c-1ebf43e9437a')/inheritablePermissions/$entity",
-  "resourceAppId": "00000003-0000-0000-c000-000000000000",
-  "inheritableScopes": {
-    "@odata.type": "microsoft.graph.allAllowedScopes",
-    "kind": "allAllowed"
-  },
-  "inheritableRoles": {
-    "@odata.type": "microsoft.graph.noRoles",
-    "kind": "none"
-  }
-}
-```
-
-#### ロールの継承のみを追加する (スコープなし)
-
-委任されたスコープではなくアプリケーション ロールを継承するには、 `inheritableScopes` を `noScopes` に設定します。
-
-**申請**
-
-```http
-POST https://graph.microsoft.com/v1.0/applications/microsoft.graph.agentIdentityBlueprint/bc057821-f236-49d6-9f2c-1ebf43e9437a/inheritablePermissions
-Content-Type: application/json
-OData-Version: 4.0
-
-{
-  "resourceAppId": "00000003-0000-0000-c000-000000000000",
-  "inheritableScopes": {
-    "@odata.type": "#microsoft.graph.noScopes",
-    "kind": "none"
-  },
-  "inheritableRoles": {
-    "@odata.type": "#microsoft.graph.allAllowedRoles",
-    "kind": "allAllowed"
-  }
-}
-```
-
-**応答**
-
-```http
-HTTP/1.1 201 Created
-Content-Type: application/json
-
-{
-  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#applications('bc057821-f236-49d6-9f2c-1ebf43e9437a')/inheritablePermissions/$entity",
-  "resourceAppId": "00000003-0000-0000-c000-000000000000",
-  "inheritableScopes": {
-    "@odata.type": "microsoft.graph.noScopes",
-    "kind": "none"
-  },
-  "inheritableRoles": {
-    "@odata.type": "microsoft.graph.allAllowedRoles",
-    "kind": "allAllowed"
-  }
-}
-```
-
-#### ロールの継承を無効にするための更新
-
-resourceAppId のエントリが既に存在する場合は、重複するエントリを作成するのではなく PATCH を使用して更新すると、409 競合エラーが発生します。 次の例では、スコープの継承を有効にしたままロールの継承を無効にします。
-
-**申請**
-
-```http
-PATCH https://graph.microsoft.com/v1.0/applications/microsoft.graph.agentIdentityBlueprint/bc057821-f236-49d6-9f2c-1ebf43e9437a/inheritablePermissions/00000003-0000-0000-c000-000000000000
-Content-Type: application/json
-OData-Version: 4.0
-
-{
-  "inheritableRoles": {
-    "@odata.type": "#microsoft.graph.noRoles",
-    "kind": "none"
-  }
-}
-```
-
-**応答**
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-
-{
-  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#applications('bc057821-f236-49d6-9f2c-1ebf43e9437a')/inheritablePermissions/$entity",
-  "resourceAppId": "00000003-0000-0000-c000-000000000000",
-  "inheritableScopes": {
-    "@odata.type": "microsoft.graph.allAllowedScopes",
-    "kind": "allAllowed"
-  },
-  "inheritableRoles": {
-    "@odata.type": "microsoft.graph.noRoles",
-    "kind": "none"
-  }
-}
-```
-
-#### スコープ継承を無効にする更新
-
-次の例では、ロールの継承を有効にしたまま、スコープの継承を無効にします。
-
-**申請**
-
-```http
-PATCH https://graph.microsoft.com/v1.0/applications/microsoft.graph.agentIdentityBlueprint/bc057821-f236-49d6-9f2c-1ebf43e9437a/inheritablePermissions/00000003-0000-0000-c000-000000000000
-Content-Type: application/json
-OData-Version: 4.0
 
 {
   "inheritableScopes": {
-    "@odata.type": "#microsoft.graph.noScopes",
-    "kind": "none"
+    "@odata.type": "microsoft.graph.noScopes"
   }
 }
 ```
 
-**応答**
+更新操作は、成功すると `204 No Content` を返します。 エントリを削除するには、 `DELETE`を使用します。
 
 ```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-
-{
-  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#applications('bc057821-f236-49d6-9f2c-1ebf43e9437a')/inheritablePermissions/$entity",
-  "resourceAppId": "00000003-0000-0000-c000-000000000000",
-  "inheritableScopes": {
-    "@odata.type": "microsoft.graph.noScopes",
-    "kind": "none"
-  },
-  "inheritableRoles": {
-    "@odata.type": "microsoft.graph.allAllowedRoles",
-    "kind": "allAllowed"
-  }
-}
-```
-
-#### 既存の継承可能なアクセス許可を削除する
-
-**申請**
-
-```http
-DELETE https://graph.microsoft.com/v1.0/applications/microsoft.graph.agentIdentityBlueprint/bc057821-f236-49d6-9f2c-1ebf43e9437a/inheritablePermissions/00000003-0000-0000-c000-000000000000
-OData-Version: 4.0
-```
-
-**応答**
-
-```http
-HTTP/1.1 204 No Content
+DELETE https://graph.microsoft.com/beta/applications/bc057821-f236-49d6-9f2c-1ebf43e9437a/microsoft.graph.agentIdentityBlueprint/inheritablePermissions/00000003-0000-0000-c000-000000000000
 ```
 <!-- /MSL-PAGE -->
 
 ---
 
 <!-- MSL-PAGE {"url":"entra/agent-id/configure-third-party-agents"} -->
-## サード パーティのエージェントをMicrosoft Entra エージェント IDと統合する
+## Choose an integration path for an agent - Microsoft Entra Agent ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/configure-third-party-agents
 - Service: entra-id / agent-id
-- Article date: 2026-04-29
-- Summary: サイドカーとフェデレーション パターンを使用してセキュリティで保護された認証を行うために、サードパーティの AI エージェントをMicrosoft Entra エージェント IDと統合する方法について説明します。
+- Article date: 2026-11-06
+- Summary: Compare ways to add Microsoft Entra authentication to an agent. Choose a path based on its platform, language, and hosting model.
 
-Microsoft Entra エージェント IDを使用すると、サード パーティのプラットフォームの AI エージェントは、資格情報を直接処理することなく、API を安全に認証してアクセスできます。 この記事では、Amazon Web Service (AWS) Bedrock や n8n などのプラットフォームの 2 つの統合パターン (Microsoft Entra ID認証 SDK (サイドカー) とフェデレーション) について説明します。
+Choose an integration path based on where the agent runs and what it needs to do. Agents built on common platforms often have a built-in Microsoft Entra integration. Local agents run on end-user devices and can't store a credential, so they use OAuth public client flows. Cloud agents run in hosted environments and can protect a credential.
 
-### 前提条件
+Start with your scenario. Each tutorial prescribes the identity setup for that task; you don't need to choose an identity configuration first.
 
-開始する前に、以下を用意してください。
+### Start with your scenario
 
-- エージェント ID 機能が有効になっている**Microsoft Entra テナント**。
-- **Azure サブスクリプション**。一部のデプロイ オプションに必要です。
-- サイドカー パターンの **Docker** と **Docker Compose**。
-- 選択したパターンに応じて、**資格情報の設定またはフェデレーションのセットアップ**。
-- **PowerShell 7.5 以上**と Microsoft Graph PowerShell モジュールを使用します。
-- **グローバル管理者** ロール。初期セットアップにのみ必要です。 [Privileged Identity Management (PIM)](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-configure) を使用して、このロールをジャスト イン タイムでアクティブ化します。
-- **Cloud アプリケーション管理者**または**アプリケーション管理者**のロールを使用して、エージェント管理操作のためにMicrosoft Graphの委任されたアクセス許可を付与します。
+Follow the path that describes what you're building. Multiple replicas of the same agent still use the cloud-agent path.
 
-環境の準備ができているかどうかを確認するには:
+| What you're building | Start here |
+| --- | --- |
+| An agent on Foundry, Copilot Studio, or another supported platform. | Use your platform's integration. |
+| A cloud agent that calls APIs as itself or for signed-in users. | Build a cloud agent, using ASP.NET Core or the Auth SDK sidecar. |
+| A platform that hosts separate agents for teams or customers, each with its own identity and permissions. | Build an agent fleet. |
+| An agent installed on an end-user device. | Build a local agent. |
 
-1. Microsoft Entra テナントにアプリケーションとサービス プリンシパルを作成するアクセス許可があることを確認します。
-2. Azureにデプロイする場合は、サブスクリプションとリソース グループを確認します。
-3. AWS Bedrock や n8n などのエージェント プラットフォームのドキュメントを確認します。
+For an agent you provision yourself, the tutorial identifies the required administrator approvals and registration outputs. Arrange that handoff before coding, and [record the identifiers your scenario uses](https://learn.microsoft.com/en-us/entra/agent-id/key-concepts#record-the-identifiers-for-your-scenario) during setup.
 
-### サードパーティのエージェント統合が必要な理由
+### Common agent platforms
 
-組織は、AWS Bedrock、n8n などの複数のプラットフォームの AI エージェントを使用します。 これらのエージェントは、多くの場合、次のことが必要です。
+Use this path when the agent is built on a platform with a documented Microsoft Entra Agent ID integration. The platform handles most of the authentication implementation, so prefer it over the other paths when one is available. Supported flows and setup steps vary by platform.
 
-- Microsoft GraphやAzure サービスなどのMicrosoft API を呼び出します。
-- 内部 API とリソースにアクセスします。
-- コードまたは構成にシークレットを格納せずに安全に認証します。
+| Integration path | When to use it | Authenticate users | Call APIs as agent | Call APIs as signed-in user | Call APIs as agent's user account | Guidance |
+| --- | --- | --- | --- | --- | --- | --- |
+| Microsoft Foundry | The agent is built with the current Foundry agent model. Foundry creates and manages the agent identity. | Yes | Yes | Yes | No | [Use Agent ID with Microsoft Foundry](https://learn.microsoft.com/en-us/entra/agent-id/integrate-microsoft-foundry-agent) |
+| Copilot Studio | The agent is built in Copilot Studio. Copilot Studio creates and manages the agent identity. | Yes | Yes | Yes | No | [Use Agent ID with Copilot Studio](https://learn.microsoft.com/en-us/entra/agent-id/integrate-copilot-studio-agent) |
+| Amazon Bedrock | The agent runs in a container on Amazon Bedrock and uses the Auth SDK sidecar. | Yes | Yes | Yes | No | [Secure an Amazon Bedrock agent](https://learn.microsoft.com/en-us/entra/agent-id/integrate-aws-bedrock-agent) |
+| Amazon Web Services | The agent runs on AWS and uses an AWS workload identity for app-only access. | No | Yes | No | No | [Use an AWS workload identity](https://learn.microsoft.com/en-us/entra/agent-id/integrate-aws-agent) |
+| Google Cloud Platform | The agent runs on Google Cloud and uses a Google service account for app-only access. | No | Yes | No | No | [Use a Google Cloud workload identity](https://learn.microsoft.com/en-us/entra/agent-id/integrate-google-cloud-agent) |
+| n8n | The agent is built as an n8n workflow and uses the Agent ID community node. | Yes | Yes | Yes | Yes | [Secure an n8n agent](https://learn.microsoft.com/en-us/entra/agent-id/integrate-n8n-agent) |
 
-Microsoft Entra エージェント IDは、サードパーティのエージェントがシークレットや証明書を直接管理することなく、必要に応じてトークンを取得するために使用できる、一元化されたセキュリティで保護された ID サービスを提供します。 Microsoft Entra エージェント IDを使用すると、次のことができます。
+### Local agents
 
-- エージェントが資格情報を直接処理する必要を取り除く。
-- Azureの外部で実行されているエージェントには、ワークロード ID フェデレーションを使用します。
-- クライアント資格情報認証、フェデレーション ID 認証、代行認証など、複数の認証パターンをサポートします。
-- Microsoft Entra ID認証 SDK (サイドカー) を使用して、サード パーティのエージェント プラットフォームと統合します。
+A local agent runs on an endpoint device and can't securely store a client credential. Use this path when your agent signs in users through a browser and calls APIs on their behalf.
 
-### サード パーティのエージェントの統合パターン
+| Integration path | When to use it | Authenticate users | Call APIs as agent | Call APIs as signed-in user | Call APIs as agent's user account | Guidance |
+| --- | --- | --- | --- | --- | --- | --- |
+| MSAL.NET | The agent is built with C# and .NET and signs in users on an endpoint device. | Yes | No | Yes | No | [Sign in users from a local agent](https://learn.microsoft.com/en-us/entra/agent-id/authenticate-local-agent) |
+| Microsoft Entra Client ID Metadata Document (CIMD) support (preview) | The client is distributed or connects to independently operated servers where pre-registration isn't practical. | Yes | No | Yes | No | [Configure a CIMD client](https://learn.microsoft.com/en-us/entra/agent-id/configure-client-id-metadata-document) |
 
-サード パーティのエージェントをMicrosoft Entra エージェント IDと統合するには、次のパターンから選択します。
+#### Sign in users with MSAL.NET
 
-#### Microsoft Entra ID認証 SDK (サイドカー) を使用する
+Use *Microsoft.Identity.Client* for agents built with C# and .NET that run on endpoint devices. MSAL handles authorization code flow with PKCE, opens the system browser for sign-in, and caches the account and tokens.
 
-**サイドカー パターン**は、Microsoft Entra ID認証 SDK (サイドカー) をコンパニオン コンテナーとしてエージェントと共に実行します。 エージェントはサイドカーを呼び出して、API 呼び出しのトークンを要求します。 エージェントは資格情報を直接処理しません。代わりに、トークンの取得をサイドカーに委任します。
+Start with [Sign in users from a local agent](https://learn.microsoft.com/en-us/entra/agent-id/authenticate-local-agent), then follow the local agent guidance to call APIs as the signed-in user.
 
-**次の場合に最適です。**
+#### Use a Client ID Metadata Document
 
-- Docker または Kubernetes 上のコンテナー化されたエージェント。
-- 独自のオーケストレーションで実行中の AWS Bedrock エージェント。
-- Docker Compose を使用したローカル開発。
-- コンテナー インフラストラクチャを既に使用している組織。
+A Client ID Metadata Document (CIMD) lets a client use a public HTTPS URL as its `client_id` instead of a registered client ID. Use it when the same distributed client connects to independently operated authorization servers and pre-registration with each isn't practical—for example, an MCP client that connects to third-party MCP servers.
 
-**サポートされているプラットフォーム:**
+The client publishes a JSON document at a stable HTTPS URL. Microsoft Entra ID retrieves the document and uses its redirect URIs and settings in place of a registered application. CIMD supports authorization code flow with PKCE only. CIMD clients can't use client credentials to obtain app-only tokens.
 
-- クロードやその他の基盤モデルを含む AWS Bedrock。
-- LangChain を使用した Ollama などのローカルの大規模言語モデル (LLM)。
-- コンテナー化されたエージェント。
+For metadata requirements and protocol steps, see [Configure a client to use a Client ID Metadata Document](https://learn.microsoft.com/en-us/entra/agent-id/configure-client-id-metadata-document).
 
-**長所:**
+### Cloud agents
 
-- 資格情報不要のエージェントコード。
-- コンテナー化されたエージェントで動作します。
-- Docker Compose を使用した簡単なローカル開発。
-- Azure Container Apps、Kubernetes、またはオンプレミスにデプロイできます。
+A cloud agent runs in a hosted environment. Choose a path based on the language and hosting environment, then follow the task for the kind of API call you need. Choose ASP.NET Core for a C# application or the sidecar for another language in a containerized environment.
 
-**考察：**
+If you're building a platform that hosts separate agents for different teams or customers, use the agent fleet paths. Running multiple replicas of the same agent doesn't by itself require a fleet.
 
-- 2 つ目のコンテナーを管理する必要があります。
+| Integration path | When to use it | Authenticate users | Call APIs as agent | Call APIs as signed-in user | Call APIs as agent's user account | Guidance |
+| --- | --- | --- | --- | --- | --- | --- |
+| ASP.NET Core (Microsoft.Identity.Web) | The agent is built with C# and ASP.NET Core. | Yes | Yes | Yes | No | [Call an API as an agent](https://learn.microsoft.com/en-us/entra/agent-id/call-api-custom) or [call a custom API as a signed-in user](https://learn.microsoft.com/en-us/entra/agent-id/aspnet-core-call-custom-api-as-user) |
+| Microsoft Entra ID Auth SDK sidecar | The agent uses another language and runs in a containerized environment. | Yes | Yes | Yes | No | [Authentication with the Auth SDK sidecar](https://learn.microsoft.com/en-us/entra/agent-id/authentication-with-auth-sdk-sidecar) |
+| Workload identity federation | The agent runs in a supported cloud environment and needs app-only access without an SDK or stored credential. | No | Yes | No | No | [Workload identity federation](https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation) |
+| Agent 365 SDK | The agent needs deeper integration with Microsoft 365 channels and services. | Yes | Yes | Yes | Yes | [Agent 365 SDK documentation](https://learn.microsoft.com/en-us/microsoft-agent-365/developer/) |
 
-次の図は、サイドカーのアーキテクチャを示しています。 エージェント コンテナーとサイドカー コンテナーは、同じオーケストレーション環境で一緒に実行されます。 エージェントはサイドカーからトークンを要求します。このトークンは、アクセス トークンを取得するためにMicrosoft Entra エージェント IDと通信します。
+#### Use ASP.NET Core with Microsoft.Identity.Web
 
-[Image: エージェントとサイドカー コンテナーが同じオーケストレーション環境で実行されているサイドカー パターン アーキテクチャを示す図。サイドカーは Microsoft Entra エージェント ID からトークンを要求します。]
+Use *Microsoft.Identity.Web* for agents built with C# and ASP.NET Core. It validates incoming access tokens and gets tokens to call APIs as the agent or on behalf of signed-in users. For a signed-in user's request to a custom API, start with [Call a custom API as a user with ASP.NET Core](https://learn.microsoft.com/en-us/entra/agent-id/aspnet-core-call-custom-api-as-user). For an app-only call, see [Call a custom API as an agent with ASP.NET Core](https://learn.microsoft.com/en-us/entra/agent-id/call-api-custom).
 
-#### ワークロード ID フェデレーションの使用 (直接 ID 交換)
+#### Use the Microsoft Entra ID Auth SDK sidecar
 
-**federation パターン**は、ワークロード ID フェデレーションを使用して、AWS セキュリティ トークン サービス (STS) などの外部 ID プロバイダーからの資格情報をMicrosoft Entraトークンと直接交換します。 このパターンにはサイドカーは必要ありません。
+The sidecar pattern runs the Microsoft Entra ID Auth SDK as a companion container next to the agent. The agent calls the sidecar to validate incoming tokens or request authorization headers for API calls. The sidecar holds the Microsoft Entra credential and handles token acquisition.
 
-**次の場合に最適です。**
+Use the sidecar for:
 
-- STS と OIDC を使用する AWS エージェント。
-- フェデレーション インフラストラクチャが既に存在する組織。
-- コンテナーを実行できないエージェント。
+- Agents built in languages other than C# and .NET.
+- Containerized agents on Docker or Kubernetes.
+- Cloud or on-premises environments that can run a companion container.
+- Teams that want to keep Microsoft Entra credentials and token handling out of the agent code.
 
-**サポートされているプラットフォーム:**
+The sidecar requires a containerized environment and adds a second service to deploy and manage. For architecture, a diagram, and security guidance, see [Authentication with the Microsoft Entra ID Auth SDK sidecar](https://learn.microsoft.com/en-us/entra/agent-id/authentication-with-auth-sdk-sidecar).
 
-- GCP ワークロード アイデンティティ → Microsoft Entra エージェント ID。
-- AWS STS → Microsoft Entra エージェント ID。
+#### Use workload identity federation
 
-**長所:**
+Workload identity federation exchanges a token from an external identity provider for a Microsoft Entra token. Use it when an agent runs in a supported cloud environment, can't run the sidecar, and needs to call APIs as the agent.
 
-- サイドカーは必要ありません。
-- AWS やその他のプラットフォームの既存のインフラストラクチャを使用します。
-- ID 層での直接トークン交換。
+This path:
 
-**要件:**
+- Doesn't require an authentication SDK or stored client credential.
+- Requires a federated identity credential in Microsoft Entra.
+- Requires a platform that can issue a supported OpenID Connect (OIDC) token.
+- Supports app-only access. It doesn't authenticate users or support calls as a signed-in user or an agent's user account.
 
-- Microsoft Entraで構成済みのフェデレーション ID 資格情報。
-- OIDC または STS をサポートするエージェント プラットフォーム。
+The following diagram shows an agent exchanging a token from its cloud identity provider for a Microsoft Entra access token.
 
-次の図は、フェデレーション フローを示しています。 サードパーティ プラットフォーム上のエージェントは、ネイティブ ワークロード ID プロバイダーを介して認証を行い、結果として得られる OIDC トークンをMicrosoft Entra トークンと交換した後、API を呼び出します。
+[Image: Diagram that shows a third-party platform agent exchanging an OpenID Connect token through Microsoft Entra Agent ID to access an API.]
 
-[Image: サードパーティプラットフォームエージェントがMicrosoft Entra エージェント IDを介してOIDCトークンを交換し、MicrosoftのAPIまたはお客様のAPIにアクセスするフェデレーションパターンのフローを示す図。]
+For supported issuers and configuration steps, see [workload identity federation](https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation).
 
-### トークン フローを理解する
+#### Use the Agent 365 SDK
 
-どちらのパターンも、同じコア トークン フローに従います。
+Use the Agent 365 SDK to extend agents with identity, notifications, security, and governed access to Microsoft 365 data. The SDK supports all Agent ID authentication flows. For supported languages, channels, and authentication options, see the [Agent 365 SDK documentation](https://learn.microsoft.com/en-us/microsoft-agent-365/developer/).
 
-1. **エージェントがトークンを要求します。** エージェントまたはエージェントの代わりにサイドカーが、認証資格情報を使用して Microsoft Entra エージェント ID にアクセスします。
-2. **Microsoft Entraは ID を検証します。** Microsoft Entraは、クライアント資格情報、フェデレーション資格情報、またはサポートされている別の方法を使用して、エージェントの ID を検証します。
-3. **Microsoft Entraはトークンを返します。** エージェントは、Microsoft Entraアクセス トークンを受け取ります。
-4. **エージェントは API を呼び出します。** エージェントはトークンを使用して、Microsoftまたはカスタム API に対する認証を行います。
-5. **API はトークンを検証します。** API はトークンの署名と要求を確認し、アクセス権を付与します。
+### Agent fleets
 
-### 一般的な統合シナリオ
+An agent fleet is a set of agents hosted on a shared cloud runtime, such as a platform where teams or customers deploy their own agents. Choose this path when each agent needs its own identity and access to resources.
 
-#### AWS Bedrock エージェントがMicrosoft Graphを呼び出す
+Use the advanced fleet paths when your runtime hosts agents that are added and removed over time, or your scenario needs an agent's dedicated user account. For the design and setup choices, see [Plan an agent fleet on a shared runtime](https://learn.microsoft.com/en-us/entra/agent-id/plan-agent-fleet).
 
-Claude などの AWS Bedrock エージェントは、Microsoft 365データに対してクエリを実行するか、Microsoft Graphを使用してリソースを管理する必要があります。 サイドカー パターンは、このシナリオに最適です。 AWS Bedrock エージェントをサイドカーパターンで統合するには:
+| Integration path | When to use it | Authenticate users | Call APIs as agent | Call APIs as signed-in user | Call APIs as agent's user account | Guidance |
+| --- | --- | --- | --- | --- | --- | --- |
+| ASP.NET Core (Microsoft.Identity.Web) | The runtime is built with C# and ASP.NET Core. | Yes | Yes | Yes | Yes | [Provision agent identities with ASP.NET Core](https://learn.microsoft.com/en-us/entra/agent-id/aspnet-core-fleet-provision-agent-identities) |
+| Microsoft Entra ID Auth SDK sidecar | The runtime uses another language and runs in a containerized environment. | Yes | Yes | Yes | Yes | [Provision agent identities with the Auth SDK sidecar](https://learn.microsoft.com/en-us/entra/agent-id/sidecar-fleet-provision-agent-identities) |
 
-1. エージェントとサイドカーを AWS または独自のインフラストラクチャにデプロイします。
-2. Microsoft Graphするアクセス許可を使用して、Microsoft Entraでエージェント ID を構成します。
-3. エージェントは、トークンを取得するためにサイドカー コンポーネントを呼び出します。
-4. サイドカーは、Microsoft Entra エージェント IDからトークンを取得します。
-5. エージェントはトークンを使用してMicrosoft Graphを呼び出します。
+### Use OAuth protocols directly
 
-詳細な手順については、「Microsoft Entra エージェント IDを参照してください。
+Implement OAuth protocols directly only when no supported platform integration or Microsoft SDK meets the requirements. Direct implementations require expertise in token validation, credential protection, token caching, and OAuth security.
 
-#### n8n エージェントがエンタープライズ向けに Microsoft Graph および MCP サーバーを呼び出し
-
-n8n エージェントは、Microsoft Graphまたは Microsoft Graph MCP Server for Enterprise を介してMicrosoft 365 データにアクセスする必要があります。 このシナリオでは、n8n-nodes-entraagentid コミュニティ ノードを使用して、n8n ワークフロー内でトークンの取得を直接管理します。 n8n エージェントを統合するには:
-
-1. Azure Developer CLI (`azd`) を使用して n8n をAzure Container Appsにデプロイします。
-2. Microsoft Graphするアクセス許可を使用して、Microsoft Entraでエージェント ID を構成します。
-3. n8n ワークフローでは、コミュニティ ノードを使用して、Microsoft Entra エージェント IDからトークンを取得します。
-4. エージェントはトークンを使用して、Microsoft Graphまたは MCP Server for Enterprise を呼び出します。
-
-詳しい手順については、「Microsoft Entra エージェント IDを参照してください。
-
-#### オラマでの現地開発
-
-Ollama などのローカル LLM を使用して開発しており、デプロイする前に認証をテストしたいと考えています。 Docker Compose でサイドカー パターンを使用します。 ローカルでテストするには:
-
-1. Docker Compose でエージェントとサイドカーを実行します。
-2. エージェントは `localhost:7000/token` を呼び出して、サイドカーからトークンを要求します。
-3. サイドカーは、Microsoft Entra エージェント IDからトークンを取得します。
-4. デプロイする前に、エージェントの動作をローカルでテストします。
-
-詳しい手順については、「 [ローカル開発用にサイドカーを実行する」を](https://learn.microsoft.com/ja-jp/entra/agent-id/sidecar-local-development)参照してください。
-
-### ロードマップの概要
-
-次の表を使用して、選択したパターンの手順を特定します。
-
-| Step | パターン | タスク |
-| --- | --- | --- |
-| 1 | 両方 | Microsoft Entraでエージェント ID とアクセス許可を設定します。 |
-| 2 | 両方 | 統合パターン (サイドカーまたはフェデレーション) を選択します。 |
-| 3 | Sidecar | エージェントとサイドカー コンテナーをデプロイし、ローカルでテストします。 |
-| 4 | Sidecar | Azure Container Apps、Kubernetes、または別のプラットフォームで運用環境にデプロイします。 |
-| 5 | フェデレーション | Microsoft Entraでフェデレーション ID 資格情報を構成します。 |
-| 6 | フェデレーション | ターゲット プラットフォームにエージェントをデプロイします。 |
-
-### セキュリティのベスト プラクティス
-
-サード パーティのエージェントを統合する場合は、次のセキュリティ原則に従います。
-
-- **エージェント コードに資格情報を埋め込むことはありません。** Microsoft Entra エージェント IDを使用して、トークンを動的に取得します。
-- **最小特権を使います。** エージェント ID には、ロールまたはスコープを通じて必要なアクセス許可のみを付与します。
-- **トークンの対象ユーザーと発行者を検証します。** トークンがMicrosoft Entra テナントから取得されていることを常に確認します。
-- **資格情報を定期的にローテーションします。** クライアント シークレットを使用する場合は、スケジュールに従ってローテーションします。 代わりにフェデレーション資格情報を検討してください。
-- **トークンの使用状況を監視します。** Microsoft Entraログを使用して、どのエージェントがどの API にアクセスするかを追跡します。
-- **Microsoft Entra ID認証 SDK (サイドカー) を更新したままにします。** セキュリティと互換性の更新プログラムは定期的にリリースされます。
-
-### 一般的な問題のトラブルシューティング
-
-統合中に問題が発生した場合は、次のガイダンスを使用して原因と解決策を特定します。
-
-| 問題点 | 原因 | 解決策 |
-| --- | --- | --- |
-| エージェントがサイドカーに到達できない | ネットワーク構成の問題、またはサイドカーが起動していない可能性 | サイドカーが実行されていることを確認し、DNS とネットワークを確認し、ポート バインドを確認します。 既定のポートは 7000 です。 |
-| サイドカーがトークンの取得に失敗する | Microsoft Entra認証に失敗しました | エージェント ID の資格情報を確認し、Microsoft Entraアクセス許可を確認し、テナント ID とクライアント ID を確認します。 |
-| トークン要求から 401 が返される | Microsoft Entra の資格情報が無効であるか、フェデレーションの資格情報が構成されていません。 | 資格情報が正しいことを確認し、フェデレーション パターンを使用している場合は、フェデレーション ID 資格情報が設定されていることを確認します。 |
-| API がトークンを拒否する | トークンに必要なスコープまたはアクセス許可がない | エージェント ID に必要な API アクセス許可を追加し、適切なスコープのトークンを要求します。 |
+Use a supported OAuth or OpenID Connect library instead of constructing protocol requests by hand. For flow selection and protocol references, see [Choose an authentication protocol for an agent](https://learn.microsoft.com/en-us/entra/agent-id/agent-oauth-protocols).
 <!-- /MSL-PAGE -->
 
 ---
 
 <!-- MSL-PAGE {"url":"entra/agent-id/control-user-access-agents"} -->
-## エージェントへのユーザー アクセスを制御する
+## アプリ ロールを使用してエージェントへのアクセスを制御する
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/control-user-access-agents
 - Service: entra-id / agent-id
-- Article date: 2025-11-04
-- Summary: セキュリティで保護されたアクセス管理のためにアプリ ロールと assignmentRequired プロパティを使用して、アプリケーションへのユーザーとエージェントのアクセスを制御する方法について説明します。
+- Article date: 2026-11-06
+- Summary: アプリ ロールを使用して、どのユーザー、グループ、アプリケーションがエージェントにアクセスできるかを制御します。
 
-この記事では、アプリ ロールと `assignmentRequired` プロパティを使用して、アプリケーションへのユーザーとエージェントのアクセスを制御する方法について説明します。 アプリ ロールの定義、明示的なロールの割り当ての適用、Microsoft GraphまたはMicrosoft Entra 管理センターを使用したロールの割り当て、セキュリティで保護されたアクセス管理のベスト プラクティスについて説明します。
+アプリのロールによって、エージェントにアクセスできるユーザーと、実行できる操作が定義されます。 これを使用して、承認されたユーザー、グループ、またはクライアント アプリケーションにエージェント操作を制限します。
+
+この記事では、受信アクセス ロールを定義し、呼び出し元に割り当てて、エージェント API で適用します。 ロールを定義する場所は、エージェントが単一インスタンスのブループリントとフリートのどちらを使用するかによって異なります。
 
 ### 前提条件
 
-- 既存のエージェント ID ブループリントが既に作成および構成されている
-- エージェント ID と割り当てを管理するためのエージェント ID 管理者ロール
-- アプリケーションの役割と assignmentRequired プロパティを管理するためのアプリケーション管理者またはクラウドアプリケーション管理者の役割
-- *AppRoleAssignment.ReadWrite.All* プログラムによるアプローチを使用する場合の Microsoft Graph API操作に対するアクセス許可。
+- ブループリントとそのエージェント API サービス プリンシパル。
+- ロール構成用の承認されたMicrosoft Graph管理クライアント。 委任された単一インスタンス管理の場合、サインインしているユーザーはエージェント ID を所有しているか、 **エージェント ID 管理者** ロールを持っている必要があります。 該当する API アクセス許可については、 [servicePrincipal の更新](https://learn.microsoft.com/ja-jp/graph/api/serviceprincipal-update?view=graph-rest-beta&preserve-view=true) に関する記事を参照してください。
+- ユーザーとグループのアプリ ロールの割り当てを管理するには、**アプリケーション管理者**または**クラウド アプリケーション管理者**である必要があります。
+- `AppRoleAssignment.ReadWrite.All` およびプログラムによる割り当てに対して適切な読み取りアクセス許可。
 
-### アプリ ロールとは
+単一インスタンス クラウド体験の場合、API のサービス プリンシパルは、ブループリント プリンシパルではなく **エージェント ID** です。 この記事の要求で `<agent-api-service-principal-object-id>` として、そのオブジェクト ID を使用します。 単一インスタンスのブループリントにはブループリント プリンシパルがありません。 高度なフリート ジャーニーでは、代わりにフリートの **ブループリント プリンシパル** を使用してください。その割り当てはフリート全体に適用されます。
 
-アプリ ロールは、アプリケーションの論理アクセス許可またはアクセス レベルを定義します。 これらはエージェント ID ブループリントで宣言され、ユーザー、グループ、サービス プリンシパル、またはエージェント ID に割り当てることができます。 次のセクションでは、アプリ ロール定義の例を示します。
+### アプリ ロールを定義する
 
-```json
+インスタンス モードの定義の場所を選択します。
+
+| インスタンス モード | 次の受信ロールを定義する | 次に対してロールを割り当てる |
+| --- | --- | --- |
+| 単一インスタンス | ブループリント アプリケーションとエージェント ID サービス プリンシパル。同じロール GUID と値を使用します。 | エージェント ID サービス プリンシパル。 |
+| Fleet | ブループリント アプリケーション。 | フリート API を表すブループリント プリンシパル。 |
+
+すべてのユーザーが同じアクセス レベルを持っている場合は、1 つのロールを使用します。 たとえば、標準タスクには `Agent.User` を使用し、管理タスクを公開する場合にのみ `Agent.Admin` を追加します。 認可ポリシーで確認されるため、ロールの値は安定した状態に保ちます。
+
+#### ブループリントでロールを宣言する
+
+ブループリント アプリケーションの `appRoles` コレクションで `Agent.User` を定義します。 単一インスタンス エージェントの場合は、次のセクションも完了して、その Agent ID で同じロールを利用可能にします。
+
+最初にブループリントの既存の `appRoles` を確認します。 次の要求は、既存のロールのないブループリント用です。 既存のコレクションの場合は、保持する既存のロール定義を含めてください。`appRoles` を更新すると、コレクション全体が置き換えられます。 リクエストから読み取り専用の `origin` フィールドを省略してください。
+
+`<agent-user-role-id>`を新しい GUID に置き換え、割り当て手順用に保存します。
+
+```http
+PATCH https://graph.microsoft.com/beta/applications/<blueprint-object-id>
+Content-Type: application/json
+Authorization: Bearer <management-access-token>
+
 {
-  "id": "b1a2c3d4-e5f6-7890-abcd-ef1234567890",
-  "allowedMemberTypes": ["User", "Application"],
-  "description": "Grants ability to invoke agent actions",
-  "displayName": "AgentInvoker",
-  "isEnabled": true,
-  "value": "AgentInvoker"
+  "@odata.type": "#microsoft.graph.agentIdentityBlueprint",
+  "appRoles": [
+    {
+      "id": "<agent-user-role-id>",
+      "allowedMemberTypes": ["User"],
+      "description": "Use standard agent features",
+      "displayName": "Agent user",
+      "isEnabled": true,
+      "value": "Agent.User"
+    }
+  ]
 }
 ```
 
-- `allowedMemberTypes` 割り当て可能なユーザー (ユーザー、アプリ、またはその両方) を制御します。
-- `value` は、割り当てられたときにトークンのロール要求に表示される文字列です。
+#### 単一インスタンス ユーザー アクセス
 
-エージェント ID ブループリントでアプリ ロールが公開されていない場合は、既定のアプリ ロール `<guid of all zeros>` を使用して、エージェント ID にプリンシパルを割り当てることができます。
+単一インスタンスのエージェントの場合は、同じユーザー ロールをエージェント ID の `appRoles` コレクションに直接公開します。 2番目のロール GUID ではなく、ブループリント宣言と同じ **GUID と値** を使用します。 ブループリント専用の宣言では、エージェント ID に対する割り当でロールは利用できません。 サービス プリンシパルのみの定義では、この手順で使用するブループリント構成は完了しません。
 
-エージェント アプリケーションのアプリ ロールを設計する場合は、職務と責任を分離する詳細なロールを定義します。 たとえば、エージェント アクションを呼び出すことができるユーザーには "AgentInvoker" などの特定のロールを作成し、エージェント構成を管理できるユーザーには "AgentAdmin" を作成します。 この方法により、セキュリティ制御が向上し、アクセス パターンの監査が容易になります。
-
-### assignmentRequired とは
-
-アプリケーションまたはエージェント ID の assignmentRequired プロパティによって、ロールの割り当てがアクセスに必須かどうかが決まります。
-
-- `assignmentRequired = true` → 明示的に割り当てられたアプリ役割を持つプリンシパルのみが、エージェントのアイデンティティでサインインまたは呼び出しを行うことができます。
-- `assignmentRequired = false` →認証されたプリンシパルは、エージェント ID にアクセスできます (他の条件に従います)。
-
-### assignmentRequired を使用する理由
-
-assignmentRequired プロパティは次のような理由で使用することができます。
-
-- 明示的な割り当てを要求することで、最小限の特権を適用します。
-- エージェントの使用を意図していないユーザーまたはエージェントによる誤ったアクセスを防ぎます。
-
-機密性の高いエージェント ID ブループリントの `assignmentRequired` を有効にして、明示的なロールの割り当てを強制し、承認されたプリンシパルのみが重要なエージェント機能にアクセスできるようにします。 ユーザーが明示的な割り当てなしでアプリケーションにアクセスできる場合は、 `assignmentRequired` が `false` に設定されていることを示します。 この設定を true に変更し、セキュリティ制御を維持するためにロールを明示的に割り当てます。
-
-### assignmentRequired を構成する
-
-次の例では、Update アプリケーション API を使用して、 `assignmentRequired` プロパティを設定します。
+エージェント ID の既存のロールを最初に読み取り、その定義を更新時に保持します。 既存のロールがないエージェント ID の場合は、次を送信します。
 
 ```http
-PATCH https://graph.microsoft.com/v1.0/applications/<agent-app-id>
+PATCH https://graph.microsoft.com/beta/servicePrincipals/<agent-api-service-principal-object-id>
 Content-Type: application/json
-Authorization: Bearer <token>
+Authorization: Bearer <management-access-token>
+
+{
+  "appRoles": [
+    {
+      "id": "<agent-user-role-id>",
+      "allowedMemberTypes": ["User"],
+      "description": "Use standard agent features",
+      "displayName": "Agent user",
+      "isEnabled": true,
+      "value": "Agent.User"
+    }
+  ]
+}
+```
+
+これは、アクセス許可の継承やダウンストリーム API の付与ではなく、2 つの個別のオブジェクトに対するロール構成です。 単一インスタンス エージェントのブループリント プリンシパルを作成しないでください。
+
+サービス プリンシパル定義は、ユーザーとグループに対して `User` をサポートします。 この要求に `Application` を追加しないでください。クライアント アプリケーションに割り当て可能なロールは、アプリケーション オブジェクトで定義する必要があります。 この単一インスタンス手順では、アプリケーション専用の呼び出し元ではなく、受信ユーザー アクセスについて説明します。 [appRole リソースリファレンスを参照してください](https://learn.microsoft.com/ja-jp/graph/api/resources/approle)。
+
+#### フリート アクセス
+
+フリートの場合は、単一インスタンスのサービス プリンシパル更新なしでブループリント宣言を使用します。 ユーザーまたはグループの場合は `Application` に、クライアント アプリケーションの場合は `User` に `allowedMemberTypes` を含めます。 アプリケーションレベルの手順については、「[アプリケーションにアプリ ロールを追加する](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-add-app-roles-in-apps)」を参照してください。 受信割り当てのリソースとして、子エージェント ID ではなくブループリント プリンシパルを使用します。
+
+### リソース プリンシパルのロールを確認する
+
+ロールを要求または割り当てる前に、 `GET https://graph.microsoft.com/beta/applications/<blueprint-object-id>?$select=appRoles` を使用してブループリントを読み戻し、 `GET https://graph.microsoft.com/v1.0/servicePrincipals/<agent-api-service-principal-object-id>?$select=appRoles`を使用してエージェント API プリンシパルを読み戻します。 エージェントのランタイム トークンではなく、承認された管理クライアントを使用します。
+
+プリンシパルの `appRoles` にロールの正確な `id` と `value` が含まれていること、`isEnabled` が `true` であること、および `allowedMemberTypes` に目的のアサインされた人のタイプが含まれていることを確認します。
+
+割り当てが `Permission being assigned was not found on application`返される場合は、リソース プリンシパルのロール定義と、割り当ての `resourceId` と `appRoleId`を確認します。 単一インスタンス エージェントの場合は、ブループリントに対してのみロールを定義した場合、上記の直接定義を完了します。 ブループリント プリンシパルを作成したり、別のリソースを置き換えたり、API のロール チェックを削除したりしないでください。 目的のプリンシパルがロールを公開している場合にのみ続行します。
+
+### アプリ ロールの割り当てを要求する
+
+エージェント API サービス プリンシパルに `appRoleAssignmentRequired` を設定します。 プロパティが `true` の場合、Microsoft Entra ID は、割り当てられたユーザーとアプリケーションにのみエージェント API のアクセス トークンを発行します。
+
+```http
+PATCH https://graph.microsoft.com/v1.0/servicePrincipals/<agent-api-service-principal-object-id>
+Content-Type: application/json
+Authorization: Bearer <access-token>
 
 {
   "appRoleAssignmentRequired": true
 }
 ```
 
-`assignmentRequired` プロパティを使用すると、アプリ ロールが明示的に割り当てられたプリンシパルのみがエージェント ID ブループリントにアクセスでき、最小限の特権が適用され、偶発的なアクセスが防止されます。
+詳細については、[Microsoft Graph更新 API リファレンスを参照してください](https://learn.microsoft.com/ja-jp/graph/api/serviceprincipal-update)。
 
-### アプリ ロールを割り当ててアクセスを制御する
+### アプリ ロールを割り当てる
 
-アプリ ロールは、アプリ ロールの割り当てを通じて付与されます。 プリンシパル (ユーザー、グループ、またはエージェント ID) をターゲット エージェント ID の特定のアプリ ロールにリンクします。 構成後にエージェント ID がアプリケーションにアクセスできない場合は、次の例に示す API を使用して、エージェント ID の `appRoleAssignment` が作成されていることを確認します。
-
-#### アプリ ロールをユーザーに割り当てる
-
-次の例では、ユーザーに `appRoleAssignment` を付与する API を使用して、アプリ ロールをユーザーに割り当てます。
+エージェント API サービス プリンシパルに対してユーザーにアプリ ロールを割り当てます。
 
 ```http
-POST https://graph.microsoft.com/v1.0/users/<user-id>/appRoleAssignments
-Authorization: Bearer <token with AppRoleAssignment.ReadWrite.All>
+POST https://graph.microsoft.com/v1.0/users/<user-object-id>/appRoleAssignments
 Content-Type: application/json
+Authorization: Bearer <access-token>
 
 {
-  "principalId": "<user-id>",
-  "resourceId": "<agent-identity-blueprint-principal-id>",
+  "principalId": "<user-object-id>",
+  "resourceId": "<agent-api-service-principal-object-id>",
   "appRoleId": "<app-role-id>"
 }
 ```
 
-#### エージェント ID にアプリ ロールを割り当てる
+`Agent.User` を `<app-role-id>` として定義したときに保存された GUID を使用します。 グループの場合は、グループのアプリ ロールの割り当てを使用して割り当てを作成します。 `Application`を許可するフリート ロールの場合は、そのクライアントのサービス プリンシパルを使用してクライアント アプリケーションの割り当てを作成します。 いずれの場合も、エージェント API サービス プリンシパルのオブジェクト ID を `resourceId` として使用します。
 
-次の例では、サービス プリンシパル API への `appRoleAssignment` の付与を使用して、エージェント ID にアプリ ロールを割り当てます。
+### エージェント API でアプリ ロールを適用する
 
-```http
-POST https://graph.microsoft.com/v1.0/servicePrincipals/<agent-identity-id>/appRoleAssignments
-Authorization: Bearer <token with AppRoleAssignment.ReadWrite.All>
-Content-Type: application/json
+割り当てられたユーザーまたはアプリケーションがエージェント API のアクセス トークンを取得すると、Microsoft Entra IDは、割り当てられたアプリ ロールの値をトークンの`roles`要求に含めます。 エージェント API は、要求された操作を許可する前に、そのクレームを確認します。
 
+[認証とトークンの検証を構成](https://learn.microsoft.com/ja-jp/entra/agent-id/aspnet-core-authenticate-users)した後、アプリ ロールを必要とする承認ポリシーを追加します。
+
+`Program.cs`で、`builder.Services.AddAuthorization`の前にポリシー登録を`builder.Build()`にマージします。 認証ミドルウェアと承認ミドルウェアの後、`app.Run()` の前にエンドポイントのマッピングを配置します。このフラグメントの 2 つの部分は、完全なアプリケーションでは隣接していません。
+
+```csharp
+builder.Services.AddAuthorization(options =>
 {
-  "principalId": "<agent-identity-id>",
-  "resourceId": "<agent-identity-blueprint-principal-id>",
-  "appRoleId": "<app-role-id>"
-}
+    options.AddPolicy(
+        "AgentUser",
+        policy => policy.RequireRole("Agent.User"));
+});
+
+app.MapPost("/tasks", () => Results.Accepted())
+    .RequireAuthorization("AgentUser");
 ```
 
-### ロールの割り当てを確認する
+`AddAuthorization`は、ASP.NET Core認可サービスを登録します。 `RequireRole` は、認証済みの ID が `Agent.User` ロールに属しているかどうかを確認します。 Microsoft.Identity.Web は、アクセス トークンの `roles` クレーム内の Microsoft Entra アプリ ロールを認識します。
 
-ロールの割り当てを確認するには、次のアクションを実行してください。
+認証に関する記事に示されているように、ミドルウェア パイプライン内で `UseAuthorization` の前に `UseAuthentication` を呼び出します。 割り当てを変更した後、新しいアクセス トークンを要求します。 トラブルシューティングを行うときは、エージェント API サービス プリンシパルとトークンの `roles` クレームに対する割り当てを確認します。
 
-- ユーザーまたはエージェント ID の `appRoleAssignments` を一覧表示します。
-- サインイン後にトークン内のロールクレームを確認します。
-
-ロール要求がトークンから欠落している場合は、適切な appRoleId を使用して割り当てが存在することを確認し、新しいトークンを要求します。 Microsoft GraphまたはMicrosoft Entra 管理センターを使用してこれらの割り当てを定期的に監査し、それらが適切であることを確認し、不要なアクセスを削除します。
+エージェント API 用の新しいトークンと、割り当て済みの `Agent.User` ロールを使用すると、サンプル `POST /tasks` は `202 Accepted` を返します。 トークンがない場合は、`401` が返されることを想定してください。なお、それ以外は有効でもそのロールを持たないトークンは、テナントによって発行された場合、`403` で拒否されます。 割り当てが必要な場合、Microsoft Entra IDは、要求が API に到達する前にサインインまたはトークンの発行を拒否することがあります。
 <!-- /MSL-PAGE -->
 
 ---
@@ -4592,51 +3572,63 @@ Content-Type: application/json
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/create-blueprint
 - Service: entra-id / agent-id
-- Article date: 2026-04-27
-- Summary: Microsoft Graph API と PowerShell を使用して、複数のエージェント ID のテンプレートとして機能するエージェント ID ブループリントを作成する方法について説明します。
+- Article date: 2026-11-06
+- Summary: Microsoft Graph API と PowerShell を使用して、1 つ以上のエージェント ID のエージェント ID ブループリントを作成する方法について説明します。
 
-[エージェント ID ブループリントは、エージェント ID](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-blueprint) を作成し、それらのエージェント ID を使用してトークンを要求するために使用されます。 エージェント ID ブループリントを作成するプロセス中に、そのブループリントの [所有者とスポンサー](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-owners-sponsors-managers) を設定して、アカウンタビリティと管理関係を確立します。 また、識別子 URI を構成し、エージェントが他のエージェントとユーザーからの受信要求を受信するように設計されている場合は、このブループリントから作成されたエージェントのスコープを定義します。
+フリートのランタイムがエージェント ID を作成し、それらのトークンを要求するために使用する登録情報を設定します。 ユーザーやクライアント アプリケーションがフリートを呼び出す場合は、所有者とスポンサーを割り当て、実行時の資格情報を構成し、インバウンド スコープを公開する必要があります。
 
-エージェント ID ブループリントは、次の 2 つの方法で作成できます。
+この手順は、個別に管理されるエージェントをホストするプラットフォームを対象としています。 クラウド エージェントまたはエンドユーザー デバイスにインストールされたエージェントの場合は、代わりに[エージェントの ID を作成する](https://learn.microsoft.com/ja-jp/entra/agent-id/create-single-instance-agent)を使用してください。
 
-- **Microsoft Entra 管理センター** — このウィザードを使用して、ブループリントとそのプリンシパルを作成する簡単なセットアップを行います。
-- **Microsoft Graph APIまたは PowerShell** — 単一のワークフローで資格情報、識別子 URI、スコープ、ブループリント プリンシパルを含むブループリントをプログラムで作成し、完全に構成します。
+次のいずれかの方法を使用して、フリートのブループリントを作成します。
+
+- **Microsoft Entra 管理センター** — ブループリントとそのプリンシパルを作成するクイック セットアップには、ウィザードを使用します。
+- **Microsoft Graph APIまたは PowerShell** - 資格情報、識別子 URI、スコープ、ブループリント プリンシパルなど、ブループリントをプログラムで作成して完全に構成します。
 
 ### 前提条件
 
 エージェント ID ブループリントを作成するには、次のものが必要です。
 
 - [特権ロール管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#privileged-role-administrator)ロールは、Microsoft Graphアプリケーションのアクセス許可を付与するために必要な最小限の特権ロールです。
-- [Cloud アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)または[アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)は、Microsoft Graph に委任されたアクセス許可を付与する必要があります。
+- [クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)または[アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)は、Microsoft Graph の委任されたアクセス許可を付与するために必要です。
 - 組織全体で**エージェント ブループリントを作成できるユーザー**設定が**はい**に設定されている場合、テナント内のすべてのユーザーがエージェント ID ブループリントとそのエージェント ID ブループリント プリンシパルを作成できます。 それ以外の場合、 [エージェント ID 開発者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#agent-id-developer) ロールと [エージェント ID 管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#agent-id-administrator)ロールの両方で、エージェント ID ブループリントとエージェント ID ブループリント プリンシパルを作成できます。
-    - [エージェント ID 開発者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#agent-id-developer) は、エージェント ID ブループリントでフェデレーション ID 資格情報を構成できます。
+    - [Agent ID Developer](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#agent-id-developer) は、エージェント ID ブループリント上でフェデレーション ID の資格情報を構成できます。
     - [エージェント ID 管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#agent-id-administrator) は、エージェント ID ブループリントでフェデレーション ID 資格情報を構成でき、シークレットまたは証明書の資格情報を追加する必要があります。
 - PowerShell を使用する場合は、バージョン 7 が必要です。
 
 注
 
-エージェント ID ブループリントまたはエージェント ID ブループリント プリンシパルの所有者は、Microsoft Entra エージェント IDロールなしで、そのブループリントのエージェント ID を作成できます。 エージェント ID ブループリント作成者は、ブループリントと関連するエージェント ID ブループリント プリンシパルの両方の所有者として自動的に設定されます。
+エージェント ID ブループリントまたはエージェント ID ブループリント プリンシパルの所有者は、Microsoft Entra エージェント IDロールなしで、そのブループリントのエージェント ID を作成できます。 マネージド フリート作成エクスペリエンスでは、ブループリントとそれに関連付けられているプリンシパルの所有者として作成者を割り当てます。 プログラムを使用して作成するには、手順の所有者の割り当てに明示的に従います。 単一インスタンスのブループリントにはブループリント プリンシパルがありません。
 
 ### 環境を準備する
 
-プロセスを効率化するには、少し時間を取って、適切なアクセス許可に合わせて環境を設定します。
+ブループリントを作成する前に、Microsoft Graph を呼び出すクライアントを承認します。
+
+オブジェクトを作成するオペレーターと、管理クライアントの権限を承認する管理者を特定します。 ランタイム API アクセスは別の許可です。ブループリントのセットアップを完了しても、エージェントがMicrosoft Graphまたはダウンストリーム API を呼び出す権限は与えられません。
 
 #### クライアントがエージェント ID ブループリントを作成することを承認する
 
 この記事では、Microsoft Graph PowerShell または別のクライアントを使用して、エージェント ID ブループリントを作成します。 エージェント ID ブループリントを作成して構成し、エージェント ID ブループリント プリンシパルを作成するには、このクライアントを承認する必要があります。 クライアントには、次のMicrosoft Graphアクセス許可が必要です。
 
-- [AgentIdentityBlueprint.Create](https://learn.microsoft.com/ja-jp/graph/api/agentidentityblueprint-post?view=graph-rest-v1.0&preserve-view=true) に対する委任されたアクセス許可
-- [AgentIdentityBlueprint.AddRemoveCreds.All](https://learn.microsoft.com/ja-jp/graph/api/agentidentityblueprint-addpassword?view=graph-rest-v1.0&preserve-view=true) 委任された権限
-- [AgentIdentityBlueprint.UpdateAuthProperties.All](https://learn.microsoft.com/ja-jp/graph/api/agentidentityblueprint-update?view=graph-rest-v1.0&preserve-view=true&tabs=http) 委任された権限
-- [AgentIdentityBlueprintPrincipal.Create](https://learn.microsoft.com/ja-jp/graph/api/agentidentityblueprintprincipal-post?view=graph-rest-v1.0&preserve-view=true) の委任された許可
+- [AgentIdentityBlueprint.Create](https://learn.microsoft.com/ja-jp/graph/api/agentidentityblueprint-post?view=graph-rest-v1.0&preserve-view=true) の委任されたアクセス許可
+- [AgentIdentityBlueprint.AddRemoveCreds.All](https://learn.microsoft.com/ja-jp/graph/api/agentidentityblueprint-addpassword?view=graph-rest-v1.0&preserve-view=true) 委任されたアクセス許可
+- [AgentIdentityBlueprint.UpdateAuthProperties.All](https://learn.microsoft.com/ja-jp/graph/api/agentidentityblueprint-update?view=graph-rest-v1.0&preserve-view=true&tabs=http)(委任されたアクセス許可)
+- [AgentIdentityBlueprintPrincipal.Create](https://learn.microsoft.com/ja-jp/graph/api/agentidentityblueprintprincipal-post?view=graph-rest-v1.0&preserve-view=true) の委任されたアクセス許可
 
 このガイドの手順では、委任されたすべてのアクセス許可を使用しますが、必要なシナリオではアプリケーションのアクセス許可を使用できます。
+
+エージェントのランタイム クライアント ID ではなく、テナントに登録されている別のパブリック管理アプリを使用します。 [管理クライアントを設定](https://learn.microsoft.com/ja-jp/entra/agent-id/create-single-instance-agent#set-up-the-management-client)に従いますが、この手順では上記の 4 つの委任されたアクセス許可および`User.Read`を要求します。 リンクされたセクションでは、パブリック クライアント リダイレクト URI、管理者の同意、およびブラウザーサインイン フォールバックWindowsについて説明します。シングルインスタンス プレビューの有効化要件は、このフリート手順には適用されません。
+
+`Get-MgUser`、`Microsoft.Graph.Authentication`、および`Microsoft.Graph.Users`を使用するには、`Connect-MgGraph`と`Invoke-MgGraphRequest`をインストールします。 後のセクションでアプリケーション コマンドレットを使用する前に、 `Microsoft.Graph.Applications` をインストールします。
 
 Microsoft Graph PowerShell に必要なすべてのスコープに接続するには、次のコマンドを実行します。
 
 ```powershell
-Connect-MgGraph -Scopes "AgentIdentityBlueprint.Create", "AgentIdentityBlueprint.AddRemoveCreds.All", "AgentIdentityBlueprint.UpdateAuthProperties.All", "AgentIdentityBlueprintPrincipal.Create", "User.Read" -TenantId <your-tenant-id>
+Connect-MgGraph -ClientId "<management-app-client-id>" -Scopes "AgentIdentityBlueprint.Create", "AgentIdentityBlueprint.AddRemoveCreds.All", "AgentIdentityBlueprint.UpdateAuthProperties.All", "AgentIdentityBlueprintPrincipal.Create", "User.Read" -TenantId "<your-tenant-id>" -ContextScope Process
 ```
+
+続行する前に、 `Get-MgContext` を確認してください。 そのアカウント、テナント、クライアント ID、およびスコープは、この管理設定と一致する必要があります。 コンテキストが空であるか、スコープがない場合は、オブジェクトの作成を再試行するのではなく、サインインまたは同意に関する問題を解決してください。 後で接続する場合は、同じ `-ClientId` とテナントを保持します。
+
+[識別子ワークシート](https://learn.microsoft.com/ja-jp/entra/agent-id/key-concepts#record-the-identifiers-for-your-scenario)を使用して、オブジェクト ID をクライアント ID から分離します。
 
 ### エージェント ID ブループリントを作成する
 
@@ -4674,7 +3666,9 @@ Connect-MgGraph -Scopes "AgentIdentityBlueprint.Create", "AgentIdentityBlueprint
 
 コードを使用してエージェント ID ブループリントを作成するには、Microsoft Graph APIまたは PowerShell を使用します。
 
-## [マイクロソフト グラフ API](#tab/microsoft-graph-api)
+次の Microsoft Graph v1.0 リクエストでは、フリート チュートリアルで必要な既定のマルチインスタンス設定を使用しています。 その既定値のままにしてください。[インスタンス モード](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-blueprint#instance-modes-preview)は作成後に変更できません。
+
+## [Microsoft Graph API](#tab/microsoft-graph-api)
 この手順では、エージェント ID ブループリントを作成し、所有者とスポンサーを割り当て、次の詳細が必要です。
 
 - `AgentIdentityBlueprint.Create` アクセス許可。
@@ -4700,7 +3694,7 @@ Authorization: Bearer <token>
 
 ```
 
-エージェント ID ブループリントを作成した後、次の手順で `appId` の値を記録します。
+`201 Created`応答から、`id` (アプリケーション更新のブループリント オブジェクト ID) と`appId` (認証とプリンシパルの作成用のクライアント ID) の両方を記録します。
 
 ## [Microsoft Graph PowerShell](#tab/powershell)
 この手順では、現在のユーザーを所有者およびスポンサーとして使用してエージェント ID ブループリント アプリケーションを作成し、次の個別のタスクを含めます。
@@ -4710,7 +3704,7 @@ Authorization: Bearer <token>
 - エージェント ID ブループリント アプリケーションを作成します。
 
 ```powershell
-Connect-MgGraph -Scopes "AgentIdentityBlueprint.Create","User.Read" -TenantId <your-tenant-id>
+Connect-MgGraph -ClientId "<management-app-client-id>" -Scopes "AgentIdentityBlueprint.Create","User.Read" -TenantId "<your-tenant-id>" -ContextScope Process
 
 $currentUser = Get-MgContext | Select-Object -ExpandProperty Account
 $user = Get-MgUser -UserId $currentUser
@@ -4736,23 +3730,25 @@ $response
 
 ```
 
-エージェント ID ブループリントを作成した後、出力から `appId` の値を記録します。
+出力からの `id` と `appId` の両方を記録します。 ブループリント オブジェクト `id` は `/applications/{id}` を指定します。`appId` は OAuth クライアントを識別し、そのブループリント プリンシパルを作成するために使用されます。
 
 ---
 
 ### エージェント ID ブループリントの資格情報を構成する
 
-エージェントアイデンティティブループリントを使用してアクセス トークンを要求するには、[クライアント資格情報](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-client-creds-grant-flow)を追加する必要があります。 運用環境へのデプロイメントでは、フェデレーテッド ID 資格情報 (FIC) として[マネージド アイデンティティ](https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/overview) を使用することをお勧めします。 マネージド ID を使用すると、資格情報を管理することなく、Microsoft Entraトークンを取得できます。 詳細については、「[Azure リソースの管理 ID](https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/overview)」を参照してください。
+機密クライアントのブループリントの場合は、アクセス トークンを要求するために[クライアント資格情報](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-client-creds-grant-flow)を追加します。 運用環境へのデプロイメントでは、フェデレーテッド ID 資格情報 (FIC) として[マネージド アイデンティティ](https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/overview) を使用することをお勧めします。 マネージド ID を使用すると、資格情報を管理することなく、Microsoft Entraトークンを取得できます。 詳細については、「[Azure リソースの管理 ID](https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/overview)」を参照してください。
+
+エンドユーザー端末にエージェントがインストールされている状態で、ブループリント資格情報を配布しないでください。 そのシナリオでは、[「Microsoft Entra IDを使用してローカル エージェントを認証する」](https://learn.microsoft.com/ja-jp/entra/agent-id/authenticate-local-agent)のパブリック クライアント セットアップに従います。
 
 `keyCredentials`や`passwordCredentials`など、他の種類のアプリ資格情報はサポートされていますが、運用環境ではお勧めしません。 これらは、ローカルでの開発とテスト、またはマネージド ID が機能しない場合に便利ですが、これらのオプションはセキュリティのベスト プラクティスと一致しません。 詳細については、「 [アプリケーションプロパティのセキュリティのベスト プラクティス」を](https://learn.microsoft.com/ja-jp/entra/identity-platform/security-best-practices-for-app-registration#credentials-including-certificates-and-secrets)参照してください。
 
 マネージド ID を使用するには、仮想マシンやAzure App ServiceなどのAzure サービスでコードを実行する必要があることに注意してください。 ローカルでの開発とテストには、 クライアント シークレットまたは証明書を使用します。
 
-## [マイクロソフト グラフ API](#tab/microsoft-graph-api)
+## [Microsoft Graph API](#tab/microsoft-graph-api)
 この要求を送信するには:
 
 - `AgentIdentityBlueprint.AddRemoveCreds.All` アクセス許可が必要です。
-- `<agent-blueprint-id>` プレースホルダーをエージェント ID ブループリントの`appId`に置き換えます。
+- `<agent-blueprint-id>` というプレースホルダーを、ブループリント アプリケーションのオブジェクト `id` に置き換えてください。アプリケーション (クライアント) `appId` ではありません。
 - `<managed-identity-principal-id>` プレースホルダーをマネージド ID の ID に置き換えます。
 
 次の要求を使用して、資格情報としてマネージド ID を追加します。
@@ -4777,12 +3773,14 @@ Authorization: Bearer <token>
 この手順には、次の個別のタスクが含まれています。
 
 - `AgentIdentityBlueprint.AddRemoveCreds.All` スコープを使用してテナントに接続します。
-- 以前に作成したエージェント ID ブループリント プリンシパルを使用して、マネージド ID をエージェント ID ブループリントの資格情報として追加します。
+- ブループリント アプリケーションに、マネージド ID を資格情報として追加します。 この手順では、ブループリント プリンシパルは必要ありません。また、cloud-agent チュートリアルで作成されたブループリントにも適用されます。
+
+`$applicationId` を、ブループリント アプリケーションのオブジェクト `id` に設定してください (アプリケーション (クライアント) `appId` ではありません)。
 
 ```powershell
 Install-Module Microsoft.Graph.Applications -Scope CurrentUser -Force
 
-Connect-MgGraph -Scopes "AgentIdentityBlueprint.AddRemoveCreds.All" -TenantId <your-tenant-id>
+Connect-MgGraph -ClientId "<management-app-client-id>" -Scopes "AgentIdentityBlueprint.AddRemoveCreds.All" -TenantId "<your-tenant-id>" -ContextScope Process
 
 $applicationId = "<agent-blueprint-id>"
 
@@ -4804,8 +3802,8 @@ New-MgApplicationFederatedIdentityCredential `
 
 マネージド ID が機能しないシナリオや、テスト用にブループリントをローカルで作成する場合は、次の手順を使用して資格情報を追加します。
 
-## [マイクロソフト グラフ API](#tab/microsoft-graph-api)
-この要求を送信するには、まず、委任されたアクセス許可を持つアクセス トークンを取得する必要があります `AgentIdentityBlueprint.AddRemoveCreds.All`
+## [Microsoft Graph API](#tab/microsoft-graph-api)
+この要求を送信するには、まず、委任されたアクセス許可 `AgentIdentityBlueprint.AddRemoveCreds.All`を持つアクセス トークンを取得します。 `<future-expiration-in-UTC>`を、テナントの資格情報の有効期間ポリシーに準拠する ISO 8601 形式の将来の UTC 時刻に置き換えます。
 
 ```http
 POST https://graph.microsoft.com/v1.0/applications/<agent-blueprint-id>/addPassword
@@ -4815,14 +3813,14 @@ Authorization: Bearer <token>
 {
   "passwordCredential": {
     "displayName": "My Secret",
-    "endDateTime": "2026-08-05T23:59:59Z"
+    "endDateTime": "<future-expiration-in-UTC>"
   }
 }
 ```
 
 ## [Microsoft Graph PowerShell](#tab/powershell)
 ```powershell
-Connect-MgGraph -Scopes "AgentIdentityBlueprint.AddRemoveCreds.All" -TenantId <your-tenant-id>
+Connect-MgGraph -ClientId "<management-app-client-id>" -Scopes "AgentIdentityBlueprint.AddRemoveCreds.All" -TenantId "<your-tenant-id>" -ContextScope Process
 
 $applicationId = "<agent-blueprint-application-id>"
 
@@ -4855,24 +3853,28 @@ Write-Host "Secret Text: $($response.secretText)"
 
 ### 識別子 URI とスコープを構成する
 
-任意の Web API などのユーザーや他のエージェントから受信要求を受信するには、エージェント ID ブループリントの識別子 URI と OAuth スコープを定義する必要があります。
+クライアントがエージェント API のアクセス トークンを要求できるように、識別子 URI と委任されたスコープを公開します。 `api://` のURI では、ブループリントのオブジェクト ID を使用してアプリケーションを指定し、そのクライアント ID も指定してください。
 
-## [マイクロソフト グラフ API](#tab/microsoft-graph-api)
+## [Microsoft Graph API](#tab/microsoft-graph-api)
 この要求を送信するには:
 
 - アクセス許可 `AgentIdentityBlueprint.UpdateAuthProperties.All`が必要です。
-- `<agent-blueprint-id>` プレースホルダーをエージェント ID ブループリントの`appId`に置き換えます。
+- `<agent-blueprint-object-id>` を、`/applications/` パスに対応するブループリント アプリケーションのオブジェクト `id` に置き換えます。
+- `api://` URI 内の `<agent-blueprint-app-id>` を、ブループリントのアプリケーション (クライアント) `appId` に置き換えます。
 - グローバルユニーク識別子 (GUID) が必要です。 PowerShell で、 `[guid]::NewGuid()` を実行するか、オンライン GUID ジェネレーターを使用します。 生成された GUID をコピーし、それを使用して `<generate-a-guid>` プレースホルダーを置き換えます。
 
+次の例では、既存のスコープを持たない新しいブループリントを構成します。 既存のブループリントの場合は、最初に `identifierUris` と `api.oauth2PermissionScopes` を読み取り、更新時に既存のエントリを保持します。 これらのコレクションは、追加されずに置き換えられます。 cloud-agent チュートリアルからここに到着した場合は、その管理クライアントを使用して HTTP 要求を送信してください。その同意済みの `AgentIdentityBlueprint.ReadWrite.All` アクセス許可も更新を許可します。
+
 ```http
-PATCH https://graph.microsoft.com/v1.0/applications/<agent-blueprint-id>
+PATCH https://graph.microsoft.com/v1.0/applications/<agent-blueprint-object-id>
 OData-Version: 4.0
 Content-Type: application/json
 Authorization: Bearer <token>
 
 {
-    "identifierUris": ["api://<agent-blueprint-id>"],
+    "identifierUris": ["api://<agent-blueprint-app-id>"],
     "api": {
+      "requestedAccessTokenVersion": 2,
       "oauth2PermissionScopes": [
         {
           "adminConsentDescription": "Allow the application to access the agent on behalf of the signed-in user.",
@@ -4897,10 +3899,11 @@ Authorization: Bearer <token>
 - 新しいエージェント ID ブループリントの URI とスコープを構成します。
 
 ```powershell
-Connect-MgGraph -Scopes "AgentIdentityBlueprint.UpdateAuthProperties.All" -TenantId <your-tenant-id>
+Connect-MgGraph -ClientId "<management-app-client-id>" -Scopes "AgentIdentityBlueprint.UpdateAuthProperties.All" -TenantId "<your-tenant-id>" -ContextScope Process
 
-$AppId = "<agent-blueprint-id>"
-$IdentifierUri = "api://<agent-blueprint-id>"
+$blueprintObjectId = "<agent-blueprint-object-id>"
+$blueprintAppId = "<agent-blueprint-app-id>"
+$IdentifierUri = "api://$blueprintAppId"
 $ScopeId = [guid]::NewGuid()
 
 # Construct the OAuth2 permission scope
@@ -4913,9 +3916,9 @@ $scope = @{
     value = "access_agent"
 }
 
-Update-MgApplication -ApplicationId $AppId `
+Update-MgApplication -ApplicationId $blueprintObjectId `
     -IdentifierUris @($IdentifierUri) `
-    -Api @{ oauth2PermissionScopes = @($scope) }
+    -Api @{ requestedAccessTokenVersion = 2; oauth2PermissionScopes = @($scope) }
 ```
 
 ---
@@ -4924,7 +3927,11 @@ Update-MgApplication -ApplicationId $AppId `
 
 この手順では、エージェント ID ブループリントのプリンシパルを作成します。 詳細については、「 [エージェント ID、サービス プリンシパル、およびアプリケーション」を](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-service-principals)参照してください。
 
-## [マイクロソフト グラフ API](#tab/microsoft-graph-api)
+Important
+
+マルチインスタンス ブループリントの場合にのみ、このセクションを完了してください。 単一インスタンスのブループリントでは、エージェント ID のブループリント プリンシパルは作成されません。
+
+## [Microsoft Graph API](#tab/microsoft-graph-api)
 `<agent-blueprint-app-id>` プレースホルダーを、前の手順の結果からコピーした`appId`に置き換えます。
 
 ```http
@@ -4939,14 +3946,12 @@ Authorization: Bearer <token>
 ```
 
 ## [Microsoft Graph PowerShell](#tab/powershell)
-エージェント ID ブループリントを作成した後、新しく作成されたエージェント ID ブループリント `appId`を使用して、エージェント ID ブループリント プリンシパルを作成します。
-
-Connect-MgGraph -Scopes "AgentIdentityBlueprintPrincipal.Create" -TenantId `<your-tenant-id>`
+エージェント ID ブループリントを作成したら、その `appId`を使用してエージェント ID ブループリント プリンシパルを作成します。
 
 ```powershell
-Connect-MgGraph -Scopes "AgentIdentityBlueprintPrincipal.Create" -TenantId
+Connect-MgGraph -ClientId "<management-app-client-id>" -Scopes "AgentIdentityBlueprintPrincipal.Create" -TenantId "<your-tenant-id>" -ContextScope Process
 $body = @{
-    appId   = "<agent-blueprint-client-id>"
+    appId = "<agent-blueprint-app-id>"
 }
 Invoke-MgGraphRequest -Method POST `
         -Uri "https://graph.microsoft.com/v1.0/serviceprincipals/microsoft.graph.agentIdentityBlueprintPrincipal" `
@@ -4956,7 +3961,9 @@ Invoke-MgGraphRequest -Method POST `
 
 ---
 
-これで、エージェントブループリントの準備が整い、[Microsoft Entra 管理センター](https://entra.microsoft.com)に表示されるようになりました。 次の手順では、このブループリントを使用して [エージェント ID を作成します](https://learn.microsoft.com/ja-jp/entra/agent-id/create-delete-agent-identities)。
+返されたプリンシパルの `id` をブループリントの `id` と `appId`とは別に保存します。 子 ID を作成する前に、その `appId` がブループリントのクライアント ID と一致することを確認します。 管理センター ウィザードを使用した場合は、このプリンシパルが既に作成されています。別のものを作成しないでください。
+
+これでブループリントとプリンシパルがプロビジョニングされました。 次の手順では、 [エージェント ID を作成します](https://learn.microsoft.com/ja-jp/entra/agent-id/create-delete-agent-identities)。 トークンの取得とターゲット API への承認された呼び出しは、後の検証手順です。管理センターでの可視性だけでは、ランタイム アクセスは証明されません。
 
 ### エージェント 365 レジストリにエージェントを登録する
 
@@ -4964,7 +3971,7 @@ Invoke-MgGraphRequest -Method POST `
 
 #### Microsoft 365 エージェント SDKを使用する (推奨)
 
-[Microsoft 365 エージェント SDK](https://learn.microsoft.com/ja-jp/microsoft-365/agents-sdk/) が一般公開され、エージェントをビルドしてプロビジョニングするための推奨される方法です。 SDK SDK はエージェント 365 レジストリでのエージェント ID の作成と登録を自動的に処理するため、エージェント ID は追加のコードなしで自動的に表示されます。 新しいエージェント プロジェクトを開始する場合、または既存のコードを柔軟に移行できる場合は、SDK を使用します。 これは最も単純で最も永続的なパスであり、複数の API 呼び出しを自分で調整する必要がなくなります。
+[Microsoft 365 エージェント SDK](https://learn.microsoft.com/ja-jp/microsoft-365/agents-sdk/) が一般公開され、エージェントをビルドしてプロビジョニングするための推奨される方法です。 SDK はエージェント 365 レジストリでのエージェント ID の作成と登録を処理するため、エージェント ID は個別の登録コードなしで表示されます。 新しいエージェント プロジェクトを開始する場合、または既存のコードを移行できる場合は、SDK を使用して、これらの API 呼び出しを自分で調整しないようにします。
 
 #### エージェント 365 CLI を使用する
 
@@ -5010,15 +4017,17 @@ Tip
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/create-delete-agent-identities
 - Service: entra-id / agent-id
-- Article date: 2026-04-28
+- Article date: 2026-11-06
 - Summary: Microsoft Graph API とさまざまな認証ライブラリを使用して、テナント内の AI エージェントを表すエージェント ID を作成する方法について説明します。
 
 エージェント ID ブループリントを作成した後、次の手順は、テナント内の AI エージェントを表す 1 つ以上の [エージェント ID を](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-identities) 作成することです。 エージェント ID の作成は、通常、新しい AI エージェントをプロビジョニングするときに実行されます。
 
+この手順では、マルチインスタンス ブループリントを使用して子 ID をプロビジョニングします。 ブループリントで単一インスタンス モードを使用する場合は、代わりに [単一インスタンス エージェント ID の作成](https://learn.microsoft.com/ja-jp/entra/agent-id/create-single-instance-agent#provision-the-agent-identity) に従ってください。 その ID はブループリントのクライアント ID を共有し、以下のブループリント プリンシパルのプロビジョニング パスは使用されません。
+
 エージェント ID は、次の 2 つの方法で作成できます。
 
-- **Microsoft Entra 管理センター** - 管理センター ウィザードを使用して、ID をすばやく個別に作成します。
-- **Microsoft Graph API** — エージェント ID をプログラムで作成する Web サービスを構築します。これは、大規模な自動プロビジョニングに役立ちます。
+- **Microsoft Entra 管理センター** — 管理センター ウィザードを使用して、ID をすばやく個別に作成します。
+- **Microsoft Graph API** — エージェント ID をプログラムで作成できる Web サービスを構築します。これは、大規模な自動プロビジョニングに適しています。
 
 テスト目的でエージェント ID をすばやく作成する場合は、[このMicrosoft Entra PowerShell モジュールを使用してエージェント ID を作成および使用することを検討してください](https://aka.ms/agentidpowershell)。
 
@@ -5028,6 +4037,8 @@ Tip
 
 - [エージェント ID ブループリント](https://learn.microsoft.com/ja-jp/entra/agent-id/create-blueprint)。 作成プロセスからエージェント ID ブループリント アプリ ID を記録します。
 - エージェント ID 作成ロジックをホストする Web サービスまたはアプリケーション (ローカルで実行されているか、Azureにデプロイされている)。 この前提条件は、エージェント ID をプログラムで作成する場合にのみ適用されます。
+
+トークン要求の `client_id` としてブループリント アプリ ID を使用します。 作成の呼び出しで返されたエージェント ID 情報 `id` を、削除要求で使用するために保存します。 識別子の意味については、[シナリオの識別子を記録する](https://learn.microsoft.com/ja-jp/entra/agent-id/key-concepts#record-the-identifiers-for-your-scenario)を参照してください。
 
 ### Microsoft Entra 管理センターを使用する
 
@@ -5083,14 +4094,14 @@ grant_type=client_credentials
 
 `client_secret` パラメーターは、クライアント シークレットがローカル開発で使用されている場合に、`client_assertion`と`client_assertion_type`の代わりに使用することもできます。
 
-## [Microsoft。Identity.Web](#tab/microsoft-identity-web)
+## [Microsoft.Identity.Web](#tab/microsoft-identity-web)
 Microsoft.Identity.Web をインストールするには:
 
 ```ps
 dotnet add package Microsoft.Identity.Web
 ```
 
-*Microsoft。Identity.Web* には、アクセス トークンを自動的に要求し、それを送信 HTTP 要求にアタッチするインターフェイスが含まれています。 *Microsoft.Identity.Web* を使用する場合、次の手順に進むことができます。
+*Microsoft.Identity.Web* には、アクセス トークンを自動的に要求し、送信 HTTP 要求にアタッチするインターフェイスが含まれています。 *Microsoft.Identity.Web* を使用する場合、次の手順に進むことができます。
 
 ---
 
@@ -5102,7 +4113,7 @@ dotnet add package Microsoft.Identity.Web
 @odata.typeを使用するときは、常に OData-Version ヘッダーを含めます。
 
 ```
-POST https://graph.microsoft.com/beta/serviceprincipals/Microsoft.Graph.AgentIdentity
+POST https://graph.microsoft.com/beta/servicePrincipals/microsoft.graph.agentIdentity
 OData-Version: 4.0
 Content-Type: application/json
 Authorization: Bearer <token>
@@ -5114,7 +4125,7 @@ Note
 
 スポンサーとしてグループを割り当てる場合、 [サポートされているグループの種類](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-owners-sponsors-managers#sponsors) のみが受け入れられます。 グループは所有者としてサポートされていません。
 
-## [Microsoft。Identity.Web](#tab/microsoft-identity-web)
+## [Microsoft.Identity.Web](#tab/microsoft-identity-web)
 *Microsoft.Identity.Web*を使用して、エージェント ID を作成する Microsoft Graph API 要求を実行するには、次の MISE 構成ファイルを追加します。
 
 Warnung
@@ -5126,26 +4137,25 @@ Warnung
   "AzureAd": {"Instance": "https://login.microsoftonline.com/","TenantId": "<your-tenant-id>","ClientId": "<my-agent-blueprint-id>","Scopes": "access_agent","ClientCredentials": [	{		"SourceType": "ClientSecret",		"ClientSecret": "your-client-secret"	}]
   },
 
-  "DownstreamApis": {"agent-identity": {  "BaseUrl": "https://graph.microsoft.com",  "RelativePath": "/beta/serviceprincipals/Microsoft.Graph.AgentIdentity",  "Scopes": ["00000003-0000-0000-c000-000000000000/.default"],  "RequestAppToken": true}
+  "DownstreamApis": {"agent-identity": {  "BaseUrl": "https://graph.microsoft.com",  "RelativePath": "/beta/servicePrincipals/microsoft.graph.agentIdentity",  "Scopes": ["00000003-0000-0000-c000-000000000000/.default"],  "RequestAppToken": true}
   }
 }
 ```
 
-ASP.NET Core アプリ (*Program.cs*) のコードは次の例です。
+ASP.NET Core アプリ (*Program.cs*) のコードは次の例です。 更新エンドポイントには、認証された呼び出し元が必要です。 これらのエンドポイントを公開する前に、対象の管理者または所有者へのアクセスを制限する承認ポリシーを構成します。正確なポリシーは、アプリケーションによって異なります。
 
 ```csharp
 using System.Text.Json.Serialization;
 using Microsoft.Identity.Abstractions;
 using Microsoft.Identity.Web;
 using Microsoft.Identity.Web.Resource;
-using Microsoft.IdentityModel.S2S.Extensions.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddMicrosoftIdentityWebApiAuthentication(builder.Configuration)
-    .EnableTokenAcquisitionToCallDownstreamApi();
-builder.Services.AddInMemoryTokenCaches();
+    .EnableTokenAcquisitionToCallDownstreamApi()
+    .AddInMemoryTokenCaches();
 var app = builder.Build();
 
 app.UseHttpsRedirection();
@@ -5153,7 +4163,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 // Create an Agent identity
-app.MapGet("/create-agent-identity", async (HttpContext httpContext) =>
+app.MapPost("/agent-identities", async (HttpContext httpContext) =>
 {
     try
     {
@@ -5175,7 +4185,7 @@ app.MapGet("/create-agent-identity", async (HttpContext httpContext) =>
     {
         return ex.Message;
     }
-});
+}).RequireAuthorization();
 
 app.Run();
 
@@ -5210,19 +4220,19 @@ public class AgentIdentity
 
 ## [Microsoft Graph API](#tab/microsoft-graph-api)
 ```http
-DELETE https://graph.microsoft.com/beta/serviceprincipals/<agent-identity-id>
+DELETE https://graph.microsoft.com/beta/servicePrincipals/<agent-identity-id>/microsoft.graph.agentIdentity
 OData-Version: 4.0
 Content-Type: application/json
 Authorization: Bearer <token>
 ```
 
-## [Microsoft。Identity.Web](#tab/microsoft-identity-web)
+## [Microsoft.Identity.Web](#tab/microsoft-identity-web)
 ```csharp
 // Delete an Agent identity
-app.MapGet("/delete-agent-identity", async (HttpContext httpContext, string id) =>
+app.MapDelete("/agent-identities/{id}", async (HttpContext httpContext, string id) =>
 {// Get the service to call the downstream API (preconfigured in the appsettings.json file)IDownstreamApi downstreamApi = httpContext.RequestServices.GetRequiredService<IDownstreamApi>();
 // Call the downstream API with a DELETE request to remove an Agent Identityvar jsonResult = await downstreamApi.DeleteForAppAsync<string, string>(	"agent-identity",	null!,	options =>	{		options.RelativePath += $"/{id}"; // Specify the ID of the agent identity to delete	});return jsonResult;
-});
+}).RequireAuthorization();
 ```
 
 ---
@@ -5235,7 +4245,7 @@ app.MapGet("/delete-agent-identity", async (HttpContext httpContext, string id) 
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/disable-agent-identities
 - Service: entra-id / agent-id
-- Article date: 2026-04-29
+- Article date: 2026-11-05
 - Summary: 条件付きアクセス ポリシーと作成制限を使用して、Microsoft Entra ID テナントのエージェント ID を無効にする方法について説明します。
 
 テナント内のエージェント ID を監視する IT 管理者は、問題を調査したりエージェントの使用状況を確認したりするために、エージェントアクティビティを一時的に停止することが必要になる場合があります。 必要に応じて、テナントのエージェント ID とエージェント ID ブループリントを無効にすることができます。 どちらのアクションにも、先に進む前に理解しておく必要がある影響があります。
@@ -5246,8 +4256,8 @@ app.MapGet("/delete-agent-identity", async (HttpContext httpContext, string id) 
 
 Microsoft Entra テナントには、Microsoft Entra エージェント ID の有無に関係なく AI エージェントが含まれている場合があります。
 
-- **エージェント ID を持つエージェント**: Microsoft Entra エージェント IDで作成されたエージェント、またはMicrosoft Copilot Studio、Azure AI Foundry、Security Copilotなどのシステムの最新のイテレーションを使用して作成されたエージェントは、エージェント ID で作成されます。 エージェント ID には、明確な分類、豊富なメタデータ、AI エージェントの固有のセキュリティ課題に対処するように設計された機能があります。
-- **エージェント ID を持たないエージェント**: 以前のバージョンのCopilot StudioおよびAzure AI Foundryで作成されたエージェントは、テナントでクラシック アプリケーション/サービス プリンシパルとして作成されている可能性があります。 これらのアプリケーション/サービス プリンシパルには、AI エージェントとして示すタグ値が含まれる場合がありますが、Microsoft Entra エージェント ID はありません。 これらは、テナント内の他のすべてのアプリケーション/サービス プリンシパルと同じポリシー、ガバナンス、およびプロセスの対象となります。
+- **エージェント ID を持つエージェント**: Microsoft Entra エージェント ID で作成されたエージェント、または Microsoft Copilot Studio、Azure AI Foundry、Security Copilot などのシステムの最新バージョンを使用して作成されたエージェントには、エージェント ID が付与されます。 エージェント ID には、明確な分類、豊富なメタデータ、AI エージェントの固有のセキュリティ課題に対処するように設計された機能があります。
+- **エージェント ID を持たないエージェント**: 以前のバージョンの Copilot Studio および Azure AI Foundry で作成されたエージェントは、テナント内のクラシック アプリケーション / サービス プリンシパルとして作成された可能性があります。 これらのアプリケーション/サービス プリンシパルには、AI エージェントとして示すタグ値が含まれる場合がありますが、Microsoft Entra エージェント ID はありません。 これらは、テナント内の他のすべてのアプリケーション/サービス プリンシパルと同じポリシー、ガバナンス、およびプロセスの対象となります。
 
 ### エージェント ID の無効化に関する考慮事項
 
@@ -5275,18 +4285,18 @@ Microsoft Entra テナントには、Microsoft Entra エージェント ID の�
 
 ポリシーを適用する前に [、これらのポリシーをレポート専用モード](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-report-only) で実行して、その影響を理解することをお勧めします。
 
-**次の場合、Microsoft Entra 管理センターでエージェントを無効にします:**
+**次の場合に、Microsoft Entra 管理センターのエージェントを無効にします。**
 
 - エージェント ID がトークンを受信して認証されないようにするが、エージェント ID とそのメタデータをテナントに保持する必要がある。
 
-**条件付きアクセス ポリシーは、次の場合に使用します。**
+**条件付きアクセス ポリシーの使用が可能なタイミング;**
 
 - 個々のオブジェクトを変更せずに、作成しなかったものも含め、テナント全体のすべてのエージェント ID が認証されないようにする必要があります。
     - ポリシー 1: エージェント ID 認証をブロックします。
 - エージェント ID オブジェクト自体を無効にせずに、ユーザーに代わって動作するエージェントがトークンを受け取らないようにする (委任されたアクションを実行しているエージェントなど)
-    - ポリシー 2: エージェントのユーザー アカウント認証をブロックします。
+    - ポリシー 2: エージェントのユーザー アカウント認証をブロック
 - エージェント間および自律フローは影響を受けずに、人間のユーザーがエージェントにサインインしたり、エージェントのアクションをトリガーしたりできないようにする必要がある
-    - ポリシー 3: エージェントへのユーザーのサインインをブロックします。
+    - ポリシー 3: エージェントへのユーザーのログインをブロックする。
 - コンプライアンスまたはインシデント対応のために、すべてのエージェント認証に対して一時的で元に戻せるテナント全体の保留を適用し、最初にレポート専用モードで 3 つのポリシーをすべて適用してから、それらを適用する必要があります。
 
 ### Microsoft Entra 管理センターでエージェント ID とエージェント ID ブループリントを無効にする
@@ -5334,9 +4344,9 @@ Microsoft Entra テナントには、Microsoft Entra エージェント ID の�
     1. **[ブロック]** を選択します。
     2. **[選択]**
 8. 設定を確認し、 **[ポリシーの有効化]** を **[レポート専用]** に設定します。
-9. **[作成]** を選択して、ポリシーを作成および有効化します。
+9. **[作成]** を選択して、ポリシーを作成します。
 
-## [マイクロソフト グラフ API](#tab/microsoft-graph-api)
+## [Microsoft Graph API](#tab/microsoft-graph-api)
 Microsoft Graph API を使用して **Block エージェント ID 認証** ポリシーを作成するための JSON の例:
 
 ```http
@@ -5388,9 +4398,9 @@ Content-type: application/json
     1. **アクセスをブロック**を選択します。
     2. **[選択]**
 8. 設定を確認し、 **[ポリシーの有効化]** を **[レポート専用]** に設定します。
-9. **[作成]** を選択して、ポリシーを作成および有効化します。
+9. **[作成]** を選択して、ポリシーを作成します。
 
-## [マイクロソフト グラフ API](#tab/microsoft-graph-api)
+## [Microsoft Graph API](#tab/microsoft-graph-api)
 Microsoft Graph API を使用して **Block エージェントのユーザー アカウント認証** ポリシーを作成するための JSON の例:
 
 ```http
@@ -5441,9 +4451,9 @@ Content-type: application/json
     1. **[ブロック]** を選択します。
     2. **[選択]**
 8. 設定を確認し、 **[ポリシーの有効化]** を **[レポート専用]** に設定します。
-9. **[作成]** を選択して、ポリシーを作成および有効化します。
+9. **[作成]** を選択して、ポリシーを作成します。
 
-## [マイクロソフト グラフ API](#tab/microsoft-graph-api)
+## [Microsoft Graph API](#tab/microsoft-graph-api)
 Microsoft Graph API を使用した **エージェントへのサインインをブロックする** ポリシー作成用の JSON の例:
 
 ```http
@@ -5584,10 +4594,21 @@ Microsoft Teamsを使用してエージェント ID の作成を無効にする�
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/error-codes
 - Service: entra-id / agent-id
-- Article date: 2025-12-02
+- Article date: 2026-11-16
 - Summary: エージェント ID、エージェント ブループリント、およびエージェント ID のエラー コードについて説明します。
 
-この記事では、Microsoft エージェント ID プラットフォームを使用するときに発生する可能性があるエラー コードに関する包括的なリファレンスを提供します。
+この記事では、エージェント ID オブジェクトのMicrosoft Graphエラーについて説明します。 OAuth サインイン エラーとローカル ツールエラーでは異なる診断が使用されるため、ディレクトリ オブジェクトやそのアクセス許可を変更する前に以下のルートを使用してください。
+
+### 障害が発生しているレイヤーを特定する
+
+| Failure | ここから始める |
+| --- | --- |
+| ローカル ブラウザー、WAM、または Microsoft Graph サインイン コンテキストの欠落。 | [管理クライアントのサインイン](https://learn.microsoft.com/ja-jp/entra/agent-id/create-single-instance-agent#set-up-the-management-client)。 空の `Get-MgContext` は認証に成功しません。 |
+| `AADSTS` を含む OAuth 応答、またはトークン取得の失敗。 | [Microsoft ID プラットフォーム エラー コード](https://learn.microsoft.com/ja-jp/entra/identity-platform/reference-error-codes). テナント、クライアント ID、対象ユーザー、およびそのシナリオで必要な同意を確認してください。 |
+| オブジェクトのプロビジョニングまたは更新中の Microsoft Graph HTTP エラー。 | この記事の表および[Microsoft Graph のエラー応答](https://learn.microsoft.com/ja-jp/graph/errors)。 |
+| API は、トークンの取得後に `401` または `403` を返します。 | API のトークンの検証と承認の要件。 トークン要求が成功したからといって、その対象ユーザー、スコープ、ロール、またはリソース アクセスが API 操作と一致していることの証明にはなりません。 |
+
+失敗した Graph 要求の場合は、HTTP 状態、 `error.code`、 `error.message`、要求タイムスタンプ、および `request-id` 応答ヘッダーを保持します。 失敗した操作とテナントを記録しますが、サポート要求にトークン、シークレット、秘密キーは含めないでください。 再試行する前に [、オブジェクト ID とクライアント ID を](https://learn.microsoft.com/ja-jp/entra/agent-id/key-concepts#record-the-identifiers-for-your-scenario) 区別します。 すべての `403` を伝達遅延として扱ったり、拒否の原因を診断せずに広範なアクセス許可を付与したりしないでください。
 
 ### アプリケーションでのエラー コードの処理
 
@@ -5599,7 +4620,7 @@ Microsoft Teamsを使用してエージェント ID の作成を無効にする�
 
 | エラー コード | 説明 |
 | --- | --- |
-| `Agent_Directory_QuotaExceeded` | エージェント ID ブループリントやエージェント ID が、テナント リソース クォータの 95% を超えています。 さらに作成するには、不要なブループリントまたは ID を完全に削除する必要があります。 |
+| `Agent_Directory_QuotaExceeded` | エージェント ID ブループリントまたはエージェント ID がリソース クォータ (既定では、テナント全体のリソース クォータの 80%) に達しました。 このエラーは、ディレクトリ オブジェクトの合計使用量が個別の作成しきい値 (既定では 95%) に達した場合にも発生します。 さらに作成するには、関連する使用量を減らすか、より高いディレクトリ オブジェクト クォータを要求してください。 |
 | `AgentBlueprint_LimitExceeded` | アクティブなアイテムや論理的に削除されたアイテムを含め、許可されているエージェント ID ブループリントの最大数に達しました。 さらに作成するには、不要なブループリントを完全に削除する必要があります。 |
 | `AgentIdentity_LimitExceeded` | アクティブなエントリや論理的に削除されたエントリを含め、許可されているエージェント ID の最大数に達しました。 さらに追加するには、不要なエージェント ID を完全に削除する必要があります。 |
 
@@ -5630,7 +4651,7 @@ Microsoft Teamsを使用してエージェント ID の作成を無効にする�
 
 | エラー コード | 説明 |
 | --- | --- |
-| `AgentIdentity_AgentBlueprintPrincipalDoesNotExist` | 指定したエージェント ID ブループリント ID に必要なエージェント ID ブループリント プリンシパルが存在しません。 |
+| `AgentIdentity_AgentBlueprintPrincipalDoesNotExist` | フリートの場合は、 [ブループリント プリンシパルを作成](https://learn.microsoft.com/ja-jp/entra/agent-id/create-blueprint#create-an-agent-blueprint-principal) し、その `appId` がブループリントと一致することを確認します。 単一インスタンス エージェントの場合は、プリンシパルを作成しないでください。では、ブループリント オブジェクト ID を参照する [単一インスタンス プロビジョニング要求](https://learn.microsoft.com/ja-jp/entra/agent-id/create-single-instance-agent#provision-the-agent-identity)を使用します。 |
 | `AgentIdentity_CredentialsNotSupported` | エージェント ID では資格情報はサポートされていません。 すべての資格情報をエージェント ID ブループリントに追加する必要があります。 |
 | `AgentIdentity_IncompatibleParentType` | 指定されたアプリケーション (AppId) がエージェント ブループリントではありません。 *AgentIdentityBlueprintId* は、有効なエージェント ID ブループリントの *AppId* に設定する必要があります。 |
 | `AgentIdentity_NotSupportedOnApiVersion` | エージェント ID は、この要求で使用される API バージョンではサポートされていません。 |
@@ -5657,7 +4678,7 @@ Microsoft Teamsを使用してエージェント ID の作成を無効にする�
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/faq
 - Service: entra-id / agent-id
-- Article date: 2026-04-13
+- Article date: 2026-11-13
 - Summary: Microsoft Entra エージェント IDとMicrosoft Entra エージェント ID プラットフォームに関する一般的な質問と回答。
 
 Microsoft Entra エージェント ID は、Microsoft Entra 機能を AI エージェントに拡張する ID とセキュリティ フレームワークです。 組織が支援型、自律型、ユーザー型のエージェントをデプロイする場合、これらの非人間的な ID を認証、承認、管理、保護するための専用の ID コンストラクトが必要です。 Microsoft Entra エージェント ID は、エンタープライズ規模でエージェント ID を管理するための統合プラットフォームを提供することで、これらのニーズに対応します。
@@ -5670,7 +4691,9 @@ Microsoft Graph `/ownedObjects`、`/deletedItems`、`/owners` などのエージ
 
 #### エージェント ID またはブループリントが削除されると、エージェントのユーザー アカウントはどうなりますか?
 
-エージェント ID ブループリントまたはエージェント ID が削除されると、関連付けられているエージェントのユーザー アカウントはテナントに残ります。 無効化や削除は表示されませんが、認証はできません。 Microsoft Graph API または Microsoft Entra PowerShell を使用して、孤立したエージェントのユーザー アカウントを手動で削除します。
+ブループリントまたはそのブループリント プリンシパルを削除すると、子エージェント ID とその専用ユーザー アカウントの非同期カスケード クリーンアップが開始されます。 これらは、30 日間の復旧期間を含む論理的な削除です。 [エージェント ID の削除](https://learn.microsoft.com/ja-jp/entra/agent-id/concept-agent-identity-deletion)と[エージェント ID オブジェクトの削除と復元に関する記事を](https://learn.microsoft.com/ja-jp/entra/agent-id/howto-delete-agent-identity)参照してください。
+
+1 つの子エージェント ID を削除すると、その親ブループリントを削除するのと同じ連鎖動作があると想定しないでください。 ペアのユーザー アカウントを個別に確認します。 アカウントが残っていて不要になった場合は、 [エージェントユーザーの削除手順](https://learn.microsoft.com/ja-jp/entra/agent-id/create-delete-agent-user-account)に従います。
 
 #### エージェント ID オブジェクトを作成するときに、Microsoft の順次Graph API要求が失敗する理由
 
@@ -5688,7 +4711,7 @@ Microsoft Graph API を使用してエージェント ID オブジェクトを�
 
 - アプリ専用のアクセス許可を使用するMicrosoft以外の管理プラットフォームは、ブループリントあたり 250 個のエージェント ID に制限されます。 委任された呼び出しとMicrosoft所有プラットフォーム (Foundry、Copilot Studio) は、この上限の対象になりません。
 - 管理者以外のユーザーは、Microsoft Entra IDで既存の 250 個の所有オブジェクトの制限を受けます。これは、すべてのMicrosoft Entraリソースの種類に適用されます。
-- ブループリントは、テナントの全体的なリソース クォータの 95% 以下を占めることができます。 詳細については、**Microsoft Entra サービスの制限事項**の[リソース](https://learn.microsoft.com/ja-jp/entra/identity/users/directory-service-limits-restrictions)行を参照してください。
+- 既定では、ブループリントはテナントの全体的なリソース クォータの 80% 以下を占めることができます。 詳細については、**Microsoft Entra サービスの制限事項**の[リソース](https://learn.microsoft.com/ja-jp/entra/identity/users/directory-service-limits-restrictions)行を参照してください。
 
 #### 管理者がテナントでエージェント ID ブループリントを承認するタイミングを確認するにはどうすればよいですか?
 
@@ -5772,13 +4795,15 @@ Microsoft Entraサインイン ログと結合して、エンティティの種�
 
 使用する SDK は、シナリオによって異なります。
 
-Microsoft Agent 365 CLI と SDK は、ほとんどの開発者に推奨される開始点です。 CLI は、エージェント ID のプロビジョニング、ブループリントの作成、アクセス許可の配線を 1 つのコマンドで処理します。 SDK は、実行時にトークンの取得を処理します。 詳細については、[Microsoft Entra Agent 365 SDK のドキュメント](https://learn.microsoft.com/ja-jp/entra/msidweb/agent-id-sdk/overview)を参照してください。
+まず、プラットフォーム、言語、ホスティング モデルの [統合パスを選択](https://learn.microsoft.com/ja-jp/entra/agent-id/choose-agent-integration-path) します。 API を呼び出すためだけにフリートまたは専用のエージェント ユーザー アカウントは必要ありません。
 
-Microsoft。Identity.Web には、.NET アプリケーションでエージェント ID のトークンを取得するための上位レベルの API が用意されています。 [Microsoft.Identity.Web.AgentIdentities](https://github.com/AzureAD/microsoft-identity-web/blob/master/src/Microsoft.Identity.Web.AgentIdentities/README.AgentIdentities.md) パッケージを使用して、エージェントIDの管理を簡素化します。
+クラウド ASP.NET Core エージェントの場合は、「[クラウド チュートリアル](https://learn.microsoft.com/ja-jp/entra/agent-id/call-api-custom)」に記載されている標準の Microsoft.Identity.Web API を使用します。 フリートを使用するホスティング プラットフォームの場合は、「[フリート チュートリアル](https://learn.microsoft.com/ja-jp/entra/agent-id/plan-agent-fleet)」に記載されている Microsoft.Identity.Web.AgentIdentities と明示的な子 ID の選択を使用します。 ローカル パブリック クライアントの場合は、クライアント資格情報なしで [MSAL](https://learn.microsoft.com/ja-jp/entra/agent-id/authenticate-local-agent) を使用します。
 
 Microsoft Entra ID認証 SDK (サイドカー) は、アプリケーションと共に実行されるコンテナー化された Web サービスとして、Microsoft Entra認証とトークン管理機能を提供します。 エージェントがコンテナー化された環境 (Kubernetes、Docker、Azure コンテナー サービスなど) で実行されている場合、またはエージェントが.NETに組み込まれていないときに、言語に依存しない HTTP インターフェイスが必要な場合に使用します。 .NET アプリケーションの場合は、Microsoft。Identity.Web では、同等のインプロセス統合が提供されます。 詳細については、「[Microsoft Entra ID認証 SDK (サイドカー)](https://learn.microsoft.com/ja-jp/entra/msidweb/agent-id-sdk/overview)」を参照してください。
 
 Microsoft Graph API は、他のオプションがシナリオに合わない場合にエージェント ID 管理を提供します。 詳細については、「エージェント ID ブループリントの[Microsoft Graph API](https://learn.microsoft.com/ja-jp/graph/api/resources/agentidentityblueprint)」を参照してください。
+
+Microsoft 365 チャネルとサービスが必要なエージェントについては、[Microsoft Agent 365 開発者向けドキュメントを参照してください](https://learn.microsoft.com/ja-jp/microsoft-agent-365/developer/)。 そのプロビジョニングとランタイム統合は、Auth SDK サイドカーとは別です。
 <!-- /MSL-PAGE -->
 
 ---
@@ -5791,7 +4816,7 @@ Microsoft Graph API は、他のオプションがシナリオに合わない場
 - Article date: 2026-10-28
 - Summary: Azure Database for PostgreSQL データベースにアクセスするエージェントに対して、Microsoft Entra エージェント ID の ID ガバナンスと条件付きアクセスを使用する方法について説明します。
 
-Microsoft Entra エージェント IDでは、エージェント ID とそれらのアプリケーションへのアクセスを管理するための一元化されたツール セットが提供されます。 このガイドでは、サンプル アプリケーションである [Azure Database for PostgreSQL](https://azure.microsoft.com/products/postgresql/) 内のデータへのアクセスを必要とする Microsoft Entra エージェント ID を使用してエージェントを統制する方法について説明します。 Azure Database for PostgreSQLは、サービス プリンシパルとエージェント ID の認証と承認のためのMicrosoft Entraと統合されます。 詳細については、[Azure Database for PostgreSQL フレキシブル サーバーでの Microsoft Entra ID 認証の使用](https://learn.microsoft.com/ja-jp/azure/postgresql/security/security-entra-configure)を参照してください。
+Microsoft Entra エージェント ID では、エージェント ID とアプリケーションへのアクセスを管理するための一元化されたツール セットが提供されます。 このガイドでは、サンプル アプリケーションである [Azure Database for PostgreSQL](https://azure.microsoft.com/products/postgresql/) 内のデータへのアクセスを必要とする、Microsoft Entra エージェント ID を持つエージェントを管理する方法について説明します。 Azure Database for PostgreSQLは、サービス プリンシパルとエージェント ID の認証と承認のためのMicrosoft Entraと統合されます。 詳細については、[Azure Database for PostgreSQL フレキシブル サーバーでの Microsoft Entra ID 認証の使用](https://learn.microsoft.com/ja-jp/azure/postgresql/security/security-entra-configure)を参照してください。
 
 このチュートリアルでは、AI エージェントが独自の Entra エージェント ID エンティティを使用して認証され、データベースとの対話が承認されるように、Microsoft Entra と Azure Database for PostgreSQL を構成します。 **Microsoft Entraエンタイトルメント管理**アクセス パッケージを構成して、データベース内のテーブルへのアクセスをエージェントに許可するセキュリティ グループ メンバーシップを設定します。 これにより、追加のエージェントは、独自の ID を維持しながら、データベース セキュリティ プリンシパルに変更を加えることなく、このエージェントと同じアクセスを取得できます。
 
@@ -5799,17 +4824,17 @@ Microsoft Entra エージェント IDでは、エージェント ID とそれら
 
 Microsoft Entra エージェント IDは、エージェント ID とエージェント ID ブループリントを作成および管理するためのプラットフォームを提供する、Microsoft Entra内の製品です。 エージェント ID は、すべてのMicrosoft Entraユーザーが使用できます。
 
-[Microsoft Agent 365](https://learn.microsoft.com/ja-jp/microsoft-agent-365/overview) を使用すると、エージェントはMicrosoft 365サービスとエンタープライズ ワークフロー全体で動作できます。これには、ユーザーごとに **Microsoft Agent 365** ライセンスが必要です。 価格の詳細については、「[Microsoft Agent 365 のプランと価格](https://www.microsoft.com/microsoft-agent-365#plans-and-pricing)を参照してください。
+[Microsoft Agent 365](https://learn.microsoft.com/ja-jp/microsoft-agent-365/overview) を使用すると、エージェントは Microsoft 365 サービスおよびエンタープライズ ワークフロー全体にわたって動作できます。そのため、各ユーザーに **Microsoft Agent 365** ライセンスが必要です。 価格の詳細については、「[Microsoft Agent 365 のプランと価格](https://www.microsoft.com/microsoft-agent-365#plans-and-pricing)を参照してください。
 
 Microsoft Entraセキュリティ機能をエージェントに拡張するには、Microsoft Agent 365 が必要です。 エージェント 365 は Microsoft 365 E7 に含まれており、Microsoft E5/A5/Business Premium (または Microsoft Defender スイート + Microsoft Purview スイート) のアドオンとして使用できます。 詳細については、 [最新の Agent 365 製品条項を参照してください](https://www.microsoft.com/licensing/terms/productoffering/Agent365/EAEAS#clause-2755-h3-1)。
 
-Azure サブスクリプション内に Azure Database for PostgreSQL サーバーがあり、自分が管理者であるデータベースが必要です。 まだお持ちでない場合は、「[クイック スタート: Azure Database for PostgreSQLフレキシブル サーバーを作成する](https://learn.microsoft.com/ja-jp/azure/postgresql/configure-maintain/quickstart-create-server)」を参照してください。
+Azure サブスクリプション内に Azure Database for PostgreSQL サーバーを用意する必要があり、自分が管理者であるデータベースも必要です。 まだお持ちでない場合は、「[クイック スタート: Azure Database for PostgreSQLフレキシブル サーバーを作成する](https://learn.microsoft.com/ja-jp/azure/postgresql/configure-maintain/quickstart-create-server)」を参照してください。
 
 また、Microsoft Entra エージェント ID を持つエージェントも必要です。
 
 ### Architecture
 
-[Image: エージェント、Microsoft Entra コンポーネント、およびAzure Database for PostgreSQLの関係を示す図。]
+[Image: エージェント、Microsoft Entra コンポーネント、および Azure Database for PostgreSQL の関係を示す図。]
 
 #### 認証のやり取り
 
@@ -5818,7 +4843,7 @@ Azure サブスクリプション内に Azure Database for PostgreSQL サーバ�
 1. エージェントは、ブループリント資格情報とエージェント ID を指定して、エージェント ブループリントとしてMicrosoft Entraに対して認証を行います。
 2. エージェントは、Microsoft Entra 認証エンドポイントで、Azure Database スコープのアクセス トークンを取得します。
 3. エージェントは、セキュリティ グループ名とそのアクセス トークンを、認証に使用する資格情報として Azure Database for PostgreSQL サーバーに送信します。
-4. Azure Database for PostgreSQLは、トークン内のエージェント ID がグループのメンバーであることを検証し、その結果、サーバーのデータベース内でそのグループによって名前付けされたプリンシパルとして機能することが認可されます。
+4. Azure Database for PostgreSQL は、トークン内のエージェント ID がグループのメンバーであることを検証し、その結果、サーバーのデータベース内でそのグループによって指定されたプリンシパルとして機能することが承認されます。
 
 ### Azure Database for PostgreSQLのMicrosoft Entra認証と承認を有効にする
 
@@ -5829,7 +4854,7 @@ Azure サブスクリプション内に Azure Database for PostgreSQL サーバ�
 1. Microsoft Entra管理センターで、[**Microsoft Entra ID**] に移動し、[**グループ**] を選択して、[**新しいグループ**] を選択します。
 2. **[グループの種類]** を **[セキュリティ]** に設定します。
 3. `pg-employees-readers`を、たとえばのように入力します。 名前は短くしてください。PostgreSQL 内でそのまま使用します。
-4. エンタイトルメント管理を使用してメンバーシップを割り当てるため、メンバーシップの種類は **割り当て済み** のままにします。 メンバーはまだ追加しないでください。
+4. エンタイトルメント管理を使用してメンバーシップを割り当てるため、メンバーシップの種類は **[割り当て済み]** のままにします。 メンバーはまだ追加しないでください。
 5. **作成**を選択します。
 6. 作成後、グループを開き、名前とオブジェクト ID をメモします。これらは、PostgreSQL データベースでプリンシパルとロールの割り当てを作成するときに使用します。
 
@@ -5856,7 +4881,7 @@ Entra 認証を有効にしても、パスワード認証は無効になりま�
 
 #### そのデータベースから読み取るためのセキュリティ グループ用のデータベース ロールを作成する
 
-前に作成したセキュリティ グループ用の PostgreSQL プリンシパルを作成し、`employees` テーブルに対する SELECT アクセス権を付与します。
+前に作成したセキュリティ グループ用の PostgreSQL プリンシパルを作成し、`employees` テーブルに対する SELECT アクセスを付与します。
 
 ```sql
 -- Create a role whose name matches the Entra security group name exactly (case-sensitive)
@@ -5868,9 +4893,9 @@ GRANT SELECT ON TABLE employees TO "pg-employees-readers";
 
 Note
 
-`pgaadauth_create_principal`は、entra 認証が有効な場合に自動的に読み込まれるAzure Database for PostgreSQL`pgaadauth`拡張機能によって提供されるヘルパー関数です。 2 番目のパラメーターは、ロールがスーパーユーザーかどうかを制御します。エージェント ID には常に `false` を設定します。 3 番目のパラメーターは、ロール自体でログインを有効にするかどうかを制御します。(グループ ロールではなく) 個々のMicrosoft Entra ID プリンシパルがログインするため、`false`に設定します。
+`pgaadauth_create_principal` は、Entra 認証が有効になっている場合に Azure Database for PostgreSQL によって自動的に読み込まれる `pgaadauth` 拡張機能によって提供されるヘルパー関数です。 2 番目のパラメーターは、ロールがスーパーユーザーかどうかを制御します。エージェント ID には常に `false` を設定します。 3 番目のパラメーターは、ロール自体でログインを有効にするかどうかを制御します。(グループ ロールではなく) 個々のMicrosoft Entra ID プリンシパルがログインするため、`false`に設定します。
 
-次に、ロールと権限が存在することを確認します。
+次に、ロールと許可が存在することを確認します。
 
 ```sql
 -- List Entra-authenticated roles
@@ -5882,31 +4907,31 @@ SELECT * FROM pgaadauth_list_principals(false);
 
 `pg-employees-readers` テーブルに対する `r` (SELECT) 権限を持つ `employees` が一覧表示されます。
 
-### セキュリティ グループにエージェント ID エンティティを割り当てるアクセス パッケージを作成する
+### セキュリティ グループにエージェント ID を割り当てるアクセス パッケージを作成する
 
 エンタイトルメント管理を使用すると、セキュリティ グループのメンバーシップをバンドルする *アクセス パッケージ* を定義し、エージェント ID を含む ID がアクセスを要求する方法を説明するポリシーをアタッチできます。
 
 #### アクセス パッケージを格納するカタログを作成する
 
 1. Entra 管理センターで、 **Identity Governance**&gt;**Entitlement management**&gt;**Catalogs** に移動します。
-2. 選択して、**新しいカタログ**を作成します。
-3. `AI Agents`名前を付け、説明を付けます。 **[有効]** を **[はい]** に設定します。 **作成**を選択します。
+2. **[新規カタログ]** を作成するために選択します。
+3. それに `AI Agents` という名前を付け、説明を入力します。 **[有効]** を **[はい]** に設定します。 **作成**を選択します。
 4. 新しいカタログを開き、[**リソース**] &gt;**[リソースの追加]** を選択します。
-5. **[グループとチーム]** を選択し、`pg-employees-readers`を選択して、[**追加]** を選択します。
+5. **[グループとチーム]** を選択し、`pg-employees-readers` を見つけて選択して、**[追加]** を選択します。
 
 #### アクセス パッケージを作成する
 
-1. カタログで、**Access パッケージ** に変更します。
+1. カタログで、**[アクセス パッケージ]** に変更します。
 2. **[新しいアクセス パッケージ]** を選択します。
 3. [基本] タブで、次の **操作**を行います。
     - **名前**: `Employee Database Readers`
     - **カタログ**: `AI Agents`
     - **[次へ: リソース ロール]** を選択します。
 4. ［**リソース ロール**］タブ:
-    - **[グループとチーム]** を選択し、`pg-employees-readers` を選択します。
+    - **[グループとチーム]** を選択し、`pg-employees-readers` を選びます。
     - ロールを **[メンバー]** に設定します。
     - **[Next: Requests](次へ: 要求)** を選択します。
-5. **リクエスト**タブで:
+5. **[要求]**タブで、次の操作を実行します。
     - **アクセスを要求できるユーザー** で、**なし (管理者の直接割り当てのみ)** を選択します。 この最初のポリシーでは、人間の管理者がどのエージェント ID にアクセスを許可するかを制御します。エージェントが自ら要求することはありません。
     - [ **次へ: 要求者情報**]、[省略可能な質問をスキップする]、[ **次へ: ライフサイクル**] の順に選択します。
 6. **ライフサイクル**タブで:
@@ -5921,14 +4946,16 @@ SELECT * FROM pgaadauth_list_principals(false);
 1. **エージェント ID 開発者**ロールまたは**エージェント ID 管理者**ロールのユーザーとして Entra 管理センターにサインインしていることを確認します。
 2. **[エージェント]**、**[エージェント ブループリント]** の順に移動し、**[新しいエージェント ブループリント (プレビュー)]** を選択します。
 3. エージェントに `EmployeeAgentIdentity` などの名前を付け、スポンサーを確認してください。
-4. ブループリントが作成されたら、ブループリントに移動し、**資格情報 (プレビュー)**、**クライアント シークレット** の順に選択し、**新しいクライアント シークレット** を選択します。
+4. ブループリントが作成されたら、ブループリントに移動し、**[資格情報 (プレビュー)]**、**[クライアント シークレット]**、**[新しいクライアント シークレット]** の順に選択します。
 5. 表示されたクライアント シークレットの値を記録します。
 6. **概要 (プレビュー)** タブに移動し、ブループリント アプリ ID とブループリント プリンシパル オブジェクト ID を記録します。
 7. **[リンク されたエージェント ID (プレビュー)]** タブに移動し、エージェント ID を選択します。 オブジェクト ID を記録します。
 
+識別子の意味については、[「シナリオの識別子を記録する」](https://learn.microsoft.com/ja-jp/entra/agent-id/key-concepts#record-the-identifiers-for-your-scenario)を参照してください。
+
 Microsoft Entra でのエージェント ID の作成方法に関するその他のオプションの詳細については、[「エージェント ID の作成方法」](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-id-creation-channels)を参照してください。
 
-### Microsoft Entraエンタイトルメント管理を使用してエージェント ID を認可する
+### Microsoft Entra エンタイトルメント管理を使用してエージェント ID を承認する
 
 エージェント ID をアクセス パッケージに直接割り当てることで、エージェントを承認できます。
 
@@ -5936,7 +4963,7 @@ Microsoft Entra でのエージェント ID の作成方法に関するその他
 2. 先ほど作成した **Employee Database Readers** アクセス パッケージを開きます。
 3. [**割り当て]**&gt;**[新しい割り当て]** を選択します。
 4. [ **ポリシーの選択**] で、 **初期ポリシー** (または作成した管理者割り当てポリシー) を選択します。
-5. **ユーザーまたはサービス プリンシパルを選択** で、`EmployeeAgentIdentity` を検索して選択します。
+5. **[ユーザーまたはサービス プリンシパルの選択]** で、`EmployeeAgentIdentity` を検索して選択します。
 6. ライフサイクル ポリシーと一致する割り当ての終了日を設定します。
 7. **追加**を選択します。
 
@@ -5948,13 +4975,13 @@ Microsoft Entra管理センターでグループ メンバーシップを確認�
 
 ### エージェントがデータベースに接続する
 
-エージェントの ID がセキュリティ グループのメンバーになったので、Azure Database for PostgreSQL サーバーに接続すると、サーバーはその ID 情報を検証し、以降の SQL 呼び出しの認可を確認できます。 データベースに接続するために、エージェントは最初にリソースとしてデータベースを対象とするトークンを取得します。
+エージェントの ID がセキュリティ グループのメンバーになったので、Azure Database for PostgreSQL サーバーに接続すると、サーバーはその ID を検証し、以降の SQL 呼び出しではその認可を確認できます。 データベースに接続するために、エージェントは最初にリソースとしてデータベースのトークンを取得します。
 
 [Image: エージェントの自律アプリ トークン取得フローのトークン シーケンスを示す図。]
 
-1. エージェントはブループリントに従って Microsoft Entra に認証を行い、エージェント ID を示します。
+1. エージェントはブループリントとして Microsoft Entra に対して認証し、エージェント ID を示します。
 
-    この手順では、エージェントはブループリント資格情報とエージェントIDの識別情報を指定し、中間トークンを受け取ります。 その他の認証オプションの詳細については、「 [エージェント自律アプリの OAuth フロー - アプリ専用プロトコル](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-autonomous-app-oauth-flow)」を参照してください。
+    このステップでは、エージェントはブループリント資格情報とエージェント ID の ID を指定し、中間トークンを受け取ります。 その他の認証オプションの詳細については、「 [エージェント自律アプリの OAuth フロー - アプリ専用プロトコル](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-autonomous-app-oauth-flow)」を参照してください。
 
     ```
     POST https://login.microsoftonline.com/<tenant-id>/oauth2/v2.0/token
@@ -5990,10 +5017,10 @@ Microsoft Entra管理センターでグループ メンバーシップを確認�
     &client_assertion=<intermediate-token>
     ```
 
-    この手順では、Microsoft Entra ID は次の項目を確認します：
+    この手順では、Microsoft Entra ID は次を確認します:
 
     - 中間トークン署名とaudienceは有効です。
-    - `client_id`は、エージェントの本人確認登録と一致します。
+    - `client_id` は、エージェント ID 登録と一致します。
     - `EmployeeAgentIdentity` サービス プリンシパルに割り当てられている条件付きアクセス ポリシーは、ここで評価されます。 要求がネットワークまたはリスク ポリシーに違反している場合、Entra は `conditional_access_failed` を返し、エージェントは接続できません。
     - エージェント ID がブロックまたは無効にされていません。
 4. チェックが成功した場合、Microsoft Entra IDはリソースのトークンを含む応答を提供します。
@@ -6001,101 +5028,145 @@ Microsoft Entra管理センターでグループ メンバーシップを確認�
     応答には、`https://ossrdbms-aad.database.windows.net` 対象に対して発行された有効期間の短い JWT アクセス トークンが含まれます。
 5. エージェントがデータベースに接続します。
 
-    接続時に、エージェントはユーザー名としてグループ名を使用し、アクセス トークンを PostgreSQL ユーザー パスワードとして使用します。 次に PostgreSQL:
+    接続時に、エージェントはユーザー名としてグループ名を使用し、アクセス トークンを PostgreSQL ユーザー パスワードとして使用します。 次に PostgreSQL は以下を実行します。
 
     1. Entra の公開キーを使用してトークン署名を検証します。
     2. トークンのaudienceが `https://ossrdbms-aad.database.windows.net`であることを確認します。
 6. エージェントがデータベースに要求を送信します。
 
-    `groups` クレームに含まれるセッションに `pg-employees-readers` が含まれているため、セッションには、`SELECT` テーブルに対する `employees` を含め、そのロールに関連付けられている特権があります。
+    `groups` クレームに含まれるセッションには `pg-employees-readers` が含まれていたため、そのセッションにはそのロールに関連付けられた特権があります。これには `employees` テーブルに対する `SELECT` も含まれます。
 <!-- /MSL-PAGE -->
 
 ---
 
 <!-- MSL-PAGE {"url":"entra/agent-id/grant-agent-access-microsoft-365"} -->
-## エージェントに Microsoft 365 リソースへのアクセスを許可する
+## エージェント ID に委任されたアクセス許可を付与する
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/grant-agent-access-microsoft-365
 - Service: entra-id / agent-id
-- Article date: 2026-05-01
-- Summary: Microsoft 365 リソースの同意、手動承認、およびその他の承認システムを通じてエージェントへのアクセス権を付与する方法について説明します。
+- Article date: 2026-11-06
+- Summary: サインインしているユーザーの代わりに API を呼び出すためにエージェントによって使用される OAuth スコープに対して同意を要求または付与します。
 
-この記事では、同意、手動承認、およびその他の承認システムを通じてエージェントへのアクセスを許可する方法に関するガイダンスを提供します。 エージェントが Microsoft 365 リソースにアクセスすることを承認するために使用できるさまざまな方法と、各アプローチを使用するタイミングについて説明します。
+委任されたアクセス許可は、OAuth スコープとも呼ばれ、エージェントがサインインしているユーザーの代わりにダウンストリーム API を呼び出すようにします。 各スコープは、エージェントがそのユーザーのアクセス権で実行できる操作を定義します。 同意は、ユーザーまたは管理者がエージェント ID の要求されたスコープを承認したかどうかを記録します。
 
-### 前提条件
+エージェントは、OAuth On-Behalf-Of (OBO) フローを使用してダウンストリーム アクセス トークンを取得する前に同意する必要があります。 現在のタスクに必要なスコープのみを要求します。 エージェントがそれらを必要とする機能を導入した場合は、後で他の範囲を追加します。
 
-- エージェント ID ブループリントと、そこから作成された少なくとも 1 つのエージェント ID。
-- 有効なリダイレクト URI を持つエージェント ID ブループリント。
+この記事では、同意方法を選択し、エージェントが必要とするスコープを要求または付与します。
 
-### 同意を要求する方法 (委任されたアクセス許可またはアプリケーションのアクセス許可)
+### 同意の方法を選択する
 
-ユーザーまたは管理者は、OAuth フロー中に API のアクセス許可に同意することで、エージェントにデータへのアクセス権を付与できます。 このセクションでは、エージェントの委任されたアクセス許可とアプリケーションアクセス許可の同意を要求する方法について説明します。
+エージェント ID に委任されたアクセス許可を付与するには、次の 3 つの方法があります。
 
-#### 委任されたアクセス許可またはアプリケーションのアクセス許可を使用する場合
+| Method | 同意の付与者 | 次の場合に使用します。 |
+| --- | --- | --- |
+| 認可要求 | ユーザー (自分用) | アクセス許可によりユーザーの同意が許可され、ユーザーが存在します。 |
+| 管理者の同意エンドポイント | 組織の管理者 | アクセス許可には管理者の同意が必要です。または、組織がエージェントを事前に承認します。 |
+| Microsoft Graph | 組織または 1 人のユーザーに対する管理者または自動化 | エージェントをプロビジョニングするときなど、プログラムによって同意を付与します。 |
 
-要求するアクセス許可の種類は、エージェントの動作方法とアクセスする必要があるリソースによって異なります。
+方法 1 と方法 2 では、エージェント ID のクライアント ID を使用します。方法 3 では、そのサービス プリンシパル オブジェクト ID を使用します。 識別子の意味については、[「シナリオの識別子を記録する」](https://learn.microsoft.com/ja-jp/entra/agent-id/key-concepts#record-the-identifiers-for-your-scenario)を参照してください。
 
-対話型エージェントがサインインしているユーザーの代わりに動作する必要がある場合は、委任されたアクセス許可を使用します。 たとえば、そのユーザーのメール、予定表、またはファイルを読み取ります。 委任されたアクセスは、トークンの scp 要求で実行されます。
+スコープと同意の概要については、[OAuth 2.0 スコープと OpenID Connect のスコープ](https://learn.microsoft.com/ja-jp/entra/identity-platform/scopes-oidc)と[Microsoft ID プラットフォーム におけるアクセス許可と同意](https://learn.microsoft.com/ja-jp/entra/identity-platform/permissions-consent-overview)に関するページを参照してください。
 
-自律エージェントがユーザーなしで実行され、アプリ専用アクセスが必要な場合は、アプリケーションのアクセス許可を使用します。 たとえば、すべてのユーザーのプロファイルを読み取ります。 アプリのアクセス許可は、トークンのロールクレームに表示されます。
+### 委任アクセス許可を選択する
 
-詳細については、「[アクセス許可と同意の概要](https://learn.microsoft.com/ja-jp/entra/identity-platform/permissions-consent-overview)」を参照してください
+エージェントが実行する操作から始めて、それらをサポートする最小特権の委任されたアクセス許可を特定します。
 
-#### 同意のしくみ
+- Microsoft Graphの場合は、[Microsoft Graphアクセス許可のリファレンス](https://learn.microsoft.com/ja-jp/graph/permissions-reference)を使用します。
+- カスタム API の場合は、API 所有者によって公開されるスコープを使用します。
+- 各アクセス許可でユーザーの同意が許可されているか、管理者の同意が必要かを確認します。
 
-委任されたアクセス許可については、ユーザーを Microsoft ID プラットフォーム `/authorize` エンドポイントにリダイレクトするときに、 `User.Read` や `Mail.Read`などのスコープを確認します。 同意が付与されると、Microsoft Entra ID は、エージェント (クライアント) から Microsoft Graph などのリソースに OAuth2PermissionGrant を記録します。 そのリソースに対する将来の委任トークンには、同意が変更されない限り、`scp` で承認されたスコープが含まれます。 アプリが管理者の制限付きアクセス許可に対する同意を要求すると、ユーザーにエラーが表示されます。 管理者は、これらのアクセス許可を直接要求します。 詳細については、「 [管理者が制限するアクセス許可」](https://learn.microsoft.com/ja-jp/entra/identity-platform/scopes-oidc#admin-restricted-permissions)を参照してください。
+ダウンストリーム API には、アクセス トークンの `scp` クレームに、付与されている委任されたアクセス許可が含まれます。
 
-#### 同意 URL の構築
+### 方法 1: 認可要求でユーザーの同意を要求する
 
-同意 URL を作成するときは、クライアント ID がエージェント ID である必要があります。
+サインインしているユーザーを承認エンドポイントに誘導し、自身の代わりに同意してもらいます。 OAuth クライアントとしてエージェント ID クライアント ID を使用します。 単一インスタンス エージェントの場合、ブループリントと共有されます。フリートの場合は、ブループリントではなく、選択したエージェントのクライアント ID を使用します。
 
-詳細については、「 同意によるアクセス許可の要求」を参照してください。 一部のアクセス許可は、テナント内で付与する前に管理者の同意が必要です。 詳細については、[Microsoft ID プラットフォームでの管理者の同意に関するページを](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-admin-consent)参照してください
+ブループリントには、Web リダイレクト URI が登録されている必要があります。 同意のみの承認要求では、 `response_type=none`が使用されます。 アクセス トークンを返さずに同意を記録します。
 
-### 承認を手動で付与する方法 (委任またはアプリケーション)
+```text
+https://login.microsoftonline.com/<tenant-id>/oauth2/v2.0/authorize
+?client_id=<agent-identity-client-id>
+&response_type=none
+&redirect_uri=<registered-redirect-uri>
+&response_mode=query
+&scope=https%3A%2F%2Fgraph.microsoft.com%2FUser.Read
+&state=<opaque-state-value>
+```
 
-基になる権限オブジェクトを直接作成できます。 これは、承認を自動化する必要がある場合や、対話型のプロンプトを回避したい場合に便利です。
+サンプル スコープを、エージェントが必要とする完全修飾ダウンストリーム スコープに置き換えます。 リクエスト偽造を防ぐために、ブラウザーがリダイレクト URI に戻ったときに `state` を検証します。
 
-- [委任されたアクセス許可を手動で付与します](https://learn.microsoft.com/ja-jp/graph/api/oauth2permissiongrant-post)。 クライアント ID をエージェント ID として設定します。
-- [アプリケーションのアクセス許可を手動で付与する (アプリ ロールの割り当て)。](https://learn.microsoft.com/ja-jp/graph/api/serviceprincipal-post-approleassignments) プリンシパル ID をエージェント ID として設定します。
+承認要求パラメーターについては、 [OAuth 2.0 承認コード フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-auth-code-flow)を参照してください。
 
-### アクセス パッケージを使用してアクセスを管理する方法
+### 方法 2: 管理者の同意エンドポイントで管理者の同意を要求する
 
-アクセス パッケージを使用すると、同じアクセス ニーズを持つ多くの AI エージェントに対して標準化されたアクセスを有効にすることができます。 アクセス パッケージには、Entra ロール、OAuth2 の委任されたアクセス許可、アプリケーションアクセス許可の付与、およびセキュリティ グループ メンバーシップを含めることができます。 エージェントはアクセス パッケージを要求するか、スポンサーまたは管理者がアクセス パッケージを要求できます。承認されると、エージェント ID またはエージェントのユーザー アカウントは、割り当てが取り消されるか期限切れになるまでアクセス権を受け取ります。 詳細については、 [エージェント ID のアクセス パッケージを](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-access-packages)参照してください。
+管理者は、次の場合に、組織全体に委任されたアクセス許可を付与できます。
 
-### その他の承認システム
+- アクセス許可には管理者の同意が必要です。
+- ユーザーの同意は、テナントで無効になっているか、制限されています。
+- 組織は、ユーザーがアクセスする前にエージェントを事前に承認したいと考えています。
 
-エージェントは、アプリ ロールの割り当て、グループ メンバーシップ、OAuth2 アクセス許可の付与を超えて、いくつかの方法で承認できます。 これらの代替システムは、さまざまなプラットフォーム、サービス、およびセキュリティ要件に合わせて調整されたアクセスを割り当てるための柔軟性を提供します。 次のセクションでは、エージェントの承認に関する多くの方法をいくつかまとめます。
+管理者を管理者の同意エンドポイントに誘導します。
 
-#### Azure ロールベースのアクセス制御 (Azure RBAC)
+```text
+https://login.microsoftonline.com/<tenant-id>/v2.0/adminconsent
+?client_id=<agent-identity-client-id>
+&redirect_uri=<registered-redirect-uri>
+&scope=https%3A%2F%2Fgraph.microsoft.com%2FUser.Read%20https%3A%2F%2Fgraph.microsoft.com%2FMail.Read
+&state=<opaque-state-value>
+```
 
-最も狭いスコープ (リソース、リソース グループ、サブスクリプション) でエージェント ID に Azure ロールを割り当てます。 たとえば、エージェントが広範なディレクトリまたはテナントのアクセス許可を必要とせずにシークレットを読み取ることができるように、1 つのコンテナーに Key Vault 閲覧者ロールを付与できます。 詳細と詳細なガイダンスについては、 [Azure RBAC のドキュメントを参照してください](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/built-in-roles)。
+| Parameter | 説明 |
+| --- | --- |
+| `client_id` | エージェント ID のクライアント ID。 単一インスタンス エージェントの場合、これはブループリントと共有されます。 フリートの場合は、ブループリント クライアント ID を使用しないでください。 |
+| `redirect_uri` | ブループリント アプリ登録に登録されたリダイレクト URI。 |
+| `scope` | スペース区切り、パーセントエンコードされた完全修飾ダウンストリーム スコープ。 |
+| `state` | 要求偽造を防ぐために、戻ってきたときに検証される不透明な値。 |
 
-#### Microsoft Entra ロール
+管理者が認証と承認を完了すると、Microsoft Entra はリダイレクト URI へリダイレクトします。 応答を処理する前に、`state` を検証してください。
 
-一部の低権限ディレクトリ ロールは、メタデータ操作または読み取りの場面でエージェントに割り当てられることがあります。 高い特権ロールは、プラットフォーム ポリシーによってエージェントに対してブロックされます。 Microsoft Entra ロールと PIM の詳細については、 [Microsoft Entra ロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference)に関するページを参照してください。
+### 方法 3: Microsoft Graph に同意を付与する
 
-#### Exchange ロールベースアクセス制御 (RBAC)
+エージェント ID のテナント全体の管理者の同意を記録する `oauth2PermissionGrant` を作成します。
 
-Exchange RBAC (Role-Based アクセス制御) を使用すると、管理者は Exchange リソースにアクセス許可を委任できます。 これにより、エージェントは、1 つのメールボックスまたはいくつかのメールボックスへの自律アクセスなど、きめ細かい承認を得ることができます。 詳細については、「[Exchange Online でのアプリケーションのロールベースのアクセス制御](https://learn.microsoft.com/ja-jp/exchange/permissions-exo/application-rbac)」を参照してください。
+```http
+POST https://graph.microsoft.com/v1.0/oauth2PermissionGrants
+Content-Type: application/json
+Authorization: Bearer <admin-token>
 
-#### Teams リソース特定の同意 (RSC)
+{
+  "clientId": "<agent-identity-service-principal-object-id>",
+  "consentType": "AllPrincipals",
+  "resourceId": "<resource-api-service-principal-object-id>",
+  "scope": "User.Read Mail.Read"
+}
+```
 
-Teams Resource-Specific Consent (RSC) を使用すると、Microsoft Teams内のエージェントの詳細なアクセス許可の割り当てが可能になります。 RSC を使用すると、テナント レベルではなく、チームごとにアプリまたはエージェントにアクセス許可を付与できます。 この方法は、特定のチーム内のリソースとデータのみにアクセスを制限する場合に特に便利です。 このようなデータには、より広範な組織のアクセス許可を付与することなく、チャネル、メッセージ、または名簿情報が含まれます。 詳細については、「 [Teams アプリのリソース固有の同意」を参照してください](https://learn.microsoft.com/ja-jp/microsoftteams/platform/graph-api/rsc/resource-specific-consent)。
+| プロパティ | 説明 |
+| --- | --- |
+| `clientId` | エージェント ID のサービス プリンシパルのオブジェクト ID。 |
+| `consentType` | `AllPrincipals` を使用して、テナント全体に対する管理者の同意を行います。 シングル ユーザーの同意には、`Principal` と共に `principalId` を使用します。 |
+| `resourceId` | テナント内のリソース API のサービス プリンシパルのオブジェクト ID。 |
+| `scope` | スペース区切りのスコープ名 (URL ではありません)。 たとえば、「 `User.Read Mail.Read` 」のように入力します。 |
 
-#### Microsoft 365 チャネル間のエージェント通信のアクセス許可
+リソース API のサービス プリンシパル オブジェクト ID を検索するには、そのアプリ ID でクエリを実行します。
 
-独自の ID (エージェント ID) を持つエージェントは、Outlook電子メールの送受信、OneDriveファイルとSharePoint ファイル内のコメントの送受信、Teams チャットやチャネルからのメッセージの送受信など、Microsoft 365サーフェス間で通信できます。 エージェントが通信する各サーフェスには、特定のアクセス許可が必要です。このアクセス許可は、エージェント ID ブループリントの必要なリソース アクセスで宣言し、エージェントがそこで何かを送受信する前にテナント管理者が同意する必要があります。
+```http
+GET https://graph.microsoft.com/v1.0/servicePrincipals?$filter=appId eq '<resource-app-id>'&$select=id,displayName
+```
 
-| Channel | 次のように表示されます | 受信 (チャネル → エージェント)イベントの受信 | 送信 (エージェント → チャネル)応答の送信 |
-| --- | --- | --- | --- |
-| `email` | 前途 | `Mail.Read` または `Mail.ReadWrite` | `Mail.Send` または `Mail.ReadWrite` |
-| `spo.files.comments` | OneDrive と SharePoint | `Files.Read.All` または `Files.ReadWrite.All` | `Files.ReadWrite.All` |
-| `teams-chat` | Teams チャット | `Chat.Read` または `Chat.ReadWrite` | `Chat.ReadWrite` または `ChatMessage.Send` |
-| `teams-channel` | Teams チャネル | `ChannelMessage.Read.All` | `ChannelMessage.Send` |
+Microsoft Graph アプリ ID は常に `00000003-0000-0000-c000-000000000000` です。 カスタム API の場合は、アプリ登録のアプリケーション (クライアント) ID を使用します。
 
-#### カスタム (サード パーティ製) API
+要求が成功すると、 `201 Created`が返されます。 重複を作成するのではなく、`PATCH` を使用して既存のグラントを更新します。
 
-エージェントは、他の OAuth で保護された API を呼び出すことができます。 リソース アプリケーションとそのサービス プリンシパルがテナントに存在し、必要なスコープ/アプリ ロールを定義し、同じ委任されたフローまたはアプリアクセス許可フローに従っていることを確認します。 詳細については、Microsoft ID プラットフォームでのアクセス許可と同意に関する Microsoft のガイドを参照してください。
+### 同意を確認する
+
+同意の変更後に、新しいダウンストリーム アクセス トークンを要求します。 その `scp` クレームに、操作に必要な委任されたスコープが含まれていることを確認します。
+
+OBO から同意関連のエラーが返された場合は、次のことを確認します。
+
+- 要求されたスコープは、ダウンストリーム API によって公開される委任されたアクセス許可と一致します。
+- ユーザーまたは管理者がそのスコープをエージェント ID に付与しました。
+- 認可リクエストでは、エージェント ID クライアント ID (単一インスタンス エージェントの共有クライアント ID) を使用しました。
 <!-- /MSL-PAGE -->
 
 ---
@@ -6237,117 +5308,125 @@ AI エージェントには通常の Microsoft Entra ユーザー アカウン�
 ---
 
 <!-- MSL-PAGE {"url":"entra/agent-id/how-to-validate-agent-tokens-downstream-api"} -->
-## ダウンストリーム API でエージェント ID トークンを検証する - Microsoft Entra Agent ID
+## Microsoft Entra IDを使用して Web API をセキュリティで保護する - Microsoft Entra Agent ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/how-to-validate-agent-tokens-downstream-api
 - Service: entra-id / agent-id
-- Article date: 2026-04-28
-- Summary: 署名、発行者、対象ユーザー、およびエージェント ID マーカー要求を確認して、ダウンストリーム API のMicrosoft Entra エージェント ID トークンを検証する方法について説明します。
+- Article date: 2026-11-05
+- Summary: Web API を構成して、エージェント ID のアクセス トークンの有効性を検証し、エージェントとユーザーからの要求を承認します。
 
-AI エージェントが Microsoft Entra ID 認証 SDK (サイドカー) を介して API を呼び出すと、要求には `Bearer` トークンが含まれます。 API は、このトークンを検証して、要求が正しいアクセス許可を持つ認証済みエージェントから送信されたことを確認します。 検証に失敗した場合、API は理由で HTTP 401 を返します。
+下流の API は、トークンによって表されるエージェント ID、ユーザー、またはアクセス許可を信頼する前に、すべてのアクセストークンの有効性を検証する必要があります。 アプリケーション コードでトークンを解析する代わりに、サポートされている認証ミドルウェアまたはトークン検証ライブラリを使用します。
 
-この記事では、検証チェックについて説明し、エージェント ID トークンをエンドツーエンドで検証するサンプル Weather API を構成して実行する方法について説明します。
+この記事では、Microsoft Identity Platform v2.0 のアクセス トークンについて解説します。
 
-### 前提条件
+API 登録では、各エンドポイントに必要な委任されたスコープまたはアプリケーション ロールを公開する必要があり、呼び出し元のクライアントまたはエージェントには対応する許可が必要です。 組み立て済みのローカル委任テストについては、[ユーザーとしてカスタム API を呼び出す](https://learn.microsoft.com/ja-jp/entra/agent-id/aspnet-core-call-custom-api-as-user)の手順に従ってください。 アプリのみの呼び出し元のセットアップと同意については、「 [カスタム API をエージェントとして呼び出す](https://learn.microsoft.com/ja-jp/entra/agent-id/call-api-custom)」に従います。
 
-- **Docker Desktop** (macOS/Windows) または **Docker Engine** (Linux)。
-- エージェント ID ブループリントとエージェント ID を含む **Microsoft Entra テナント**。 セットアップ手順については、「 [エージェント ブループリントの作成](https://learn.microsoft.com/ja-jp/entra/agent-id/create-blueprint) 」および「 [エージェント ID の作成と削除」を](https://learn.microsoft.com/ja-jp/entra/agent-id/create-delete-agent-identities)参照してください。
-- テスト用のエージェント ID トークン。 [サイドカーローカル開発サンプル](https://learn.microsoft.com/ja-jp/entra/agent-id/sidecar-local-development)または[Microsoft Entra エージェント IDサンプルリポジトリ](https://github.com/microsoft/entra-agentid-samples)のスクリプトから取得できます。
+### トークンの検証を構成する
 
-### トークンの検証チェック
+API を次のように構成します:
 
-ダウンストリーム API は、すべての受信エージェント ID トークンに対して 4 つのチェックを実行する必要があります。
+- Microsoft Entra テナントまたは承認済みの発行者セット。
+- この API のアプリケーション ID URI、またはクライアント ID を想定される対象として指定します。
+- Microsoft ID プラットフォームにおける署名キーの検出。
+- 各操作で必要な委任されたスコープまたはアプリケーション ロール。
 
-| チェック | 検証内容 | 詳細情報 |
-| --- | --- | --- |
-| **署名** | トークンは改ざんされません。 | にある JSON Web キー セット (JWKS) に対して RS256 署名を確認します。 |
-| **発行者** | Microsoft Entra IDトークンを発行しました。 | `iss`要求は、`https://sts.windows.net/<tenant>/`または`https://login.microsoftonline.com/<tenant>/v2.0`と一致します。 |
-| **オーディエンス** | トークンは API を対象としています。 | `aud`要求は、API の予想される対象ユーザーの値と一致します。 |
-| **エージェント ID マーカー** | トークンは、通常のアプリではなくエージェントに発行されました。 | `xms_par_app_azp`要求はエージェント ID トークンに存在し、標準のアプリ専用トークンには存在しません。 この要求は、エージェントを作成したブループリントを識別します。 |
+ASP.NET Core では、Microsoft.Identity.Web を使用します。 その他のフレームワークでは、Microsoft がサポートしている JWT 検証ライブラリを使用します。
 
-4 つのチェックがすべて成功すると、API は要求を信頼して処理できます。
+完全な登録とフレームワークのガイダンスについては、 [保護された Web API アプリの構成に関するページを](https://learn.microsoft.com/ja-jp/entra/identity-platform/scenario-protected-web-api-app-configuration)参照してください。
 
-### サンプル天気 API のしくみ
+### ASP.NET Core API を構成する
 
-[Microsoft Entra エージェント ID サンプル リポジトリ](https://github.com/microsoft/entra-agentid-samples)には、これらの検証チェックを示すサンプル天気 API が含まれています。 サンプル API は、エージェントが呼び出すダウンストリーム API として機能する最小限の Flask アプリです。 これは、受信エージェント ID トークンを検証し、 [Open-Meteo](https://open-meteo.com) から実際の気象データを返します。
+Microsoft.Identity.Web をインストールします:
 
-[ローカル開発 (Ollama)](https://learn.microsoft.com/ja-jp/entra/agent-id/sidecar-local-development) と AWS (Bedrock) の両方のサイドカー サンプルは、同じ Weather API コンテナーを呼び出します。 このサンプルは、次の 3 つのファイルで構成されています。
+```dotnetcli
+dotnet add package Microsoft.Identity.Web
+```
 
-- **`app.py`:** ルート ハンドラー、トークン検証ロジック、Open-Meteo クライアントを含む Flask アプリ。
-- **`Dockerfile`:** 基本イメージとして `python:3.13-slim` を使用します。 ポート 8080 で `gunicorn app:app` を実行します。
-- **`requirements.txt`: 依存関係:**`flask`、 `pyjwt[crypto]`、 `cryptography`、 `requests`、 `gunicorn`。
-
-API は、次の 2 つのエンドポイントを公開します。
-
-- **`GET /weather?city=<name>`:**`Authorization: Bearer <token>` ヘッダーを検証し、指定した都市の気象データを返します。
-- **`GET /healthz`:** トークンの検証を必要とせずに正常性状態を返します。
-
-次の図は、トークンがエージェントからサイドカーを経由して weather API に流れる方法を示しています。 エージェントが直接Microsoft Entra IDに接触することはありません。 代わりに、サイドカーはエージェント ID に代わってトークン (TR) を取得し、エージェントはそのトークンを `Authorization: Bearer` ヘッダーの weather API に渡します。
-
-[Image: エージェントの呼び出し元がベアラー トークンを天気APIに送信し、APIがトークンを検証してOpen-Meteoを呼び出す過程を示す図。]
-
-エージェント ID トークン TR は、サイドカーを介してMicrosoft Entra IDによって発行されます。 これには、 `xms_par_app_azp` エージェント ID マーカーを含め、API が検証する要求が含まれます。 フロー内のすべてのトークンの詳細な内訳については、「 [ローカル開発用にサイドカーを実行する」](https://learn.microsoft.com/ja-jp/entra/agent-id/sidecar-local-development#understand-the-token-flow)を参照してください。
-
-トークン検証ライブラリは、エコシステム (Python、Node.js、.NET) によって異なります。 このサンプルでは、RS256 署名検証のために、 `cryptography` バックエンドで PyJWT を使用します。 独自のダウンストリーム API を構築するときは、テクノロジ スタックに対応する JWT 検証ライブラリを選択します。
-
-### サンプル天気 API を構成する
-
-サンプルの weather API は、次の環境変数を受け入れます。
-
-| Variable | 必須 | Default | Purpose |
-| --- | --- | --- | --- |
-| `TENANT_ID` | Yes | — | Microsoft Entra テナント ID は、JWKS URL の構築および発行者クレームの検証に使用されます。 |
-| `EXPECTED_AUDIENCE` | No | `https://graph.microsoft.com` | 予期される `aud` クレーム値。 同じエージェント トークンがローカル テストで機能するように、既定値は Microsoft Graph です。 |
-| `PORT` | No | `8080` | API がリッスンする HTTP ポート。 |
-
-### サンプル天気 API を実行する
-
-Weather API をスタンドアロン コンテナーとして実行し、トークンの検証をテストするには:
-
-1. リポジトリを複製し、weather API ディレクトリに移動します。
-
-    ```bash
-    git clone https://github.com/microsoft/entra-agentid-samples.git
-    cd entra-agentid-samples/sidecar/weather-api
-    ```
-2. コンテナーをビルドして実行します。
-
-    ```bash
-    docker build -t weather-api:local .
-    docker run --rm -p 8080:8080 \
-      -e TENANT_ID=<your-tenant-id> \
-      -e EXPECTED_AUDIENCE=https://graph.microsoft.com \
-      weather-api:local
-    ```
-3. エージェント ID トークンを使用して要求を送信します。
-
-    ```bash
-    curl -H "Authorization: Bearer $TOKEN" \
-         "http://localhost:8080/weather?city=Dallas"
-    ```
-
-API は、気象データとトークン検証結果の両方を含む JSON 応答を返します。
+テナントと API の登録を構成します。
 
 ```json
 {
-  "city": "Dallas",
-  "temperature": 61,
-  "temperature_unit": "F",
-  "condition": "Overcast",
-  "humidity": 93,
-  "wind_speed": 8,
-  "is_agent_identity": true,
-  "agent_app_id": "<agent-app-id from xms_par_app_azp>",
-  "validated_by": "Agent Identity Token",
-  "data_source": "Open-Meteo API (Real-time)"
+  "AzureAd": {
+    "Instance": "https://login.microsoftonline.com/",
+    "TenantId": "<tenant-id>",
+    "ClientId": "<downstream-api-client-id>"
+  }
 }
 ```
 
-`is_agent_identity`、`agent_app_id`、および`validated_by`フィールドは、トークンの検証を確認します。
+トークンの検証を登録し、委任されたエンドポイントとアプリ専用エンドポイントを保護します:
 
-- **`is_agent_identity`:**`true`要求が存在する場合に`xms_par_app_azp`に設定します。これは、トークンが標準のアプリ登録ではなくエージェント ID に発行されたことを確認します。
-- **`agent_app_id`:** エージェント ID を作成したブループリント アプリケーションを識別する `xms_par_app_azp` 要求の値。
-- **`validated_by`:** トークンに適用される検証メソッド。 エージェント マーカー宣言が存在する場合、`Agent Identity Token` を表示します。
+```csharp
+using Microsoft.Identity.Web;
+using Microsoft.Identity.Web.Resource;
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddMicrosoftIdentityWebApiAuthentication(
+    builder.Configuration);
+
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy(
+        "AgentApplication",
+        policy => policy.RequireRole("Agent.Access"));
+});
+
+var app = builder.Build();
+
+app.UseAuthentication();
+app.UseAuthorization();
+
+app.MapGet("/data-for-user", (HttpContext context) =>
+{
+    context.VerifyUserHasAnyAcceptedScope("access_as_user");
+    return Results.Ok();
+})
+.RequireAuthorization();
+
+app.MapGet("/data-for-agent", () => Results.Ok())
+    .RequireAuthorization("AgentApplication");
+
+app.Run();
+```
+
+`access_as_user`を、API によって公開される委任されたスコープに置き換えます。 `Agent.Access`をエージェント ID に割り当てられたアプリケーション ロールに置き換えます。
+
+`AddMicrosoftIdentityWebApiAuthentication` は、トークンの署名、発行者、対象者、有効期間を検証します。 `VerifyUserHasAnyAcceptedScope` は、委任された `scp` クレームを適用します。 `RequireRole` は、`roles` クレームでアプリケーションのアクセス許可を強制します。
+
+より完全な承認パターンについては、 [保護された Web API でのスコープとアプリ ロールの確認に関するページを](https://learn.microsoft.com/ja-jp/entra/identity-platform/scenario-protected-web-api-verification-scope-app-roles)参照してください。
+
+エージェントの受信トークンではなく、 **このダウンストリーム API** に対して発行されたトークンを使用して各エンドポイントをテストします。 必要なスコープまたはロールを使用して、サンプルは `200 OK`を返します。 トークンがない場合や、audience が誤っている場合は、`401`を想定してください。 この API に対して有効なトークンであっても、必要なスコープやロールが含まれていない場合は、要求が拒否される可能性があります。 トークンの取得には、リンクされたチュートリアルを使用します。トークンを検査するためにトークンを返したりログに記録したりしないでください。
+
+### トークンを検証する
+
+これらのチェックがすべて成功しない限り、要求を拒否します。
+
+1. **署名:**トークンは、信頼されたMicrosoft Entra署名キーによって署名されます。
+2. **発行者:**`iss` クレームは、API によって受け入れられる発行者と一致します。
+3. **対象:**`aud` のクレームは、この API を識別します。
+4. **有効期間:** トークンは有効な時間枠内にあります。
+5. ** テナント:**`tid` のクレームは、API のテナント ポリシーによって許可されます。
+6. **クライアント:** 「承認済み当事者」のクレームは、API が呼び出し元を制限する場合に、許可されたクライアントまたはブループリントを特定します。
+7. **エージェント ID:** シナリオで想定されているエージェント ID の関係するクレームを含む、エージェント固有のクレームが存在しており、有効です。
+8. **アクセス許可:** 委任要求には必要な `scp` 値が含まれ、アプリ専用の要求には必要な `roles` 値が含まれます。
+
+エージェント ID クレームが存在するという理由だけで、要求を承認しないでください。 他のMicrosoft Entraアクセス トークンに使用されるのと同じ発行者、対象者、有効期間、およびアクセス許可チェックを適用します。
+
+### アクセスの種類を区別する
+
+| アクセスの種類 | ユーザー コンテキスト | アクセス許可のクレーム | API 認可 |
+| --- | --- | --- | --- |
+| エージェント自身として動作する | None | `roles` | 必要なアプリケーション ロールとエージェント ID を確認します。 |
+| サインインしているユーザーの代理で動作するエージェント | サインインしているユーザー | `scp` | スコープ、ユーザー承認、およびエージェント ID を確認します。 |
+| 自身のユーザー アカウントとして動作するエージェント | エージェントのユーザー アカウント | `scp` | 範囲、アカウントの権限、エージェント ID の関係を確認します。 |
+
+### 返される承認のエラー
+
+- トークンが見つからないか無効な場合に `401 Unauthorized` を返します。
+- トークンは有効だが、必要なアクセス許可またはリソースへのアクセス権限がない場合は、`403 Forbidden` を返します。
+
+トークンや機密性の高いクレーム値をログに含めないでください。
 <!-- /MSL-PAGE -->
 
 ---
@@ -6357,41 +5436,43 @@ API は、気象データとトークン検証結果の両方を含む JSON 応�
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/howto-delete-agent-identity
 - Service: entra-id / agent-id
-- Article date: 2026-04-29
+- Article date: 2026-11-06
 - Summary: Microsoft Entraでエージェント ID ブループリントを削除し、論理的に削除されたエージェント ID オブジェクトを復元する方法について説明します。
 
-エージェント ID ブループリントを削除すると、Microsoft Entra関連付けられているすべての子エージェント ID とエージェントのユーザー アカウントが自動的にクリーンアップされます。 すべての削除は論理的な削除です。削除されたオブジェクトはごみ箱に移動し、30 日以内に復元できます。
+Microsoft Graphアプリケーション ID オブジェクトとエージェント ID オブジェクトの論理的な削除と回復について説明します。 そのパブリック削除 API 参照では、ブループリントまたはブループリント プリンシパルを削除しても、子エージェント ID または関連するエージェント ユーザー アカウントも削除されるかどうかは指定されていません。 Microsoftがあなたのシナリオでの動作を確認しない限り、カスケードに依存しないでください。
 
-カスケード クリーンアップのしくみとクォータに関する考慮事項の概念の概要については、 [エージェント ID の削除のしくみに関するページを](https://learn.microsoft.com/ja-jp/entra/agent-id/concept-agent-identity-deletion)参照してください。
+ドキュメントに記載された動作と未解決の関連オブジェクトの動作の詳細については、[エージェント ID の削除](https://learn.microsoft.com/ja-jp/entra/agent-id/concept-agent-identity-deletion)を参照してください。
 
 ### 前提条件
 
 エージェント ID オブジェクトを削除および復元するには、次のものが必要です。
 
-- [エージェント ID オブジェクト](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#agent-id-administrator) を表示および管理するためのエージェント ID 管理者。
-- ブループリント アプリケーションとそのサービス プリンシパルを削除する[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)。
-- Microsoft Graph API または Microsoft Entra PowerShell 操作の `Application.ReadWrite.All` アクセス許可。
-- 論理的に削除されたエージェント ID を完全に削除するための `AgentIdentity.ReadWrite.All` アクセス許可。
-- エージェント ID ブループリントの所有者は、これらのロールなしで、そのブループリントに関連付けられているエージェント ID オブジェクトを削除できます。
+- [エージェント ID 管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#agent-id-administrator) は、エージェント ID オブジェクトを表示および管理するために必要です。
+- [クラウドアプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)が、ブループリント アプリケーションとそのサービス プリンシパルを削除します。
+- ブループリント アプリケーションとサービス プリンシパルに対するMicrosoft Graph操作の`Application.ReadWrite.All`アクセス許可。
+- エージェント ID に対するMicrosoft Graph削除操作と復元操作に対する`AgentIdentity.DeleteRestore.All`アクセス許可。
+- 論理的に削除されたエージェント ID 管理主体を完全に削除するための `AgentIdentityBlueprintPrincipal.ReadWrite.All` アクセス許可、または論理的に削除されたブループリント プリンシパルを完全に削除するための `AgentIdentity.ReadWrite.All`。
+- 論理的に削除されたブループリント プリンシパルを復元するための `AgentIdentityBlueprintPrincipal.DeleteRestore.All` アクセス許可。
+- 関連付けられたエージェント ユーザーを削除または復元するための `AgentIdUser.ReadWrite.IdentityParentedBy` アクセス許可。
 
 ### ブループリントを削除する
 
 エージェント ID オブジェクトの削除は、Microsoft Entra 管理センターではサポートされていません。 Microsoft Graph API または powerShell Microsoft Entraを使用して、ブループリントとエージェント ID を削除します。
 
-エージェントアイデンティティブループリントとブループリントプリンシパルは別々に削除できます。 アプリの登録を削除すると、プリンシパルも削除されます。 プリンシパルのみを削除すると、アプリの登録はそのまま残ります。
+ブループリント アプリケーションとブループリント プリンシパルは、個別の削除エンドポイントを持つ個別のディレクトリ オブジェクトです。 削除対象のオブジェクトのエンドポイントを使用し、その後、他のオブジェクトと関連するエージェントの ID を個別に確認します。
 
 Note
 
-標準削除は常に論理的な削除です。 オブジェクトはごみ箱に移動されますが、すぐには削除されません。 完全削除は 30 日後に自動的に行われます。または、「アプリケーションの削除 [と回復](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/delete-recover-faq)に関する FAQ」で説明されている標準的なハード削除プロセスを使用して強制できます。
+アプリケーションを削除すると、削除済みアイテム コンテナーに移動され、30 日以内に復元できます。 [agentIdentity 削除 API](https://learn.microsoft.com/ja-jp/graph/api/agentidentity-delete?view=graph-rest-beta&preserve-view=true) では、エージェント ID に対して同じ復旧期間が文書化されます。 Graph 削除 API 参照では、ブループリント アプリケーションまたはプリンシパルを削除しても、子エージェント ID または関連するエージェント ユーザー アカウントも削除されるかどうかは指定されていません。
 
 ## [Microsoft Graph API](#tab/microsoft-graph-api)
-ブループリント アプリケーションを削除するには、次の手順を実行してください（これによりプリンシパルも削除されます）。
+ブループリント アプリケーションを削除するには:
 
 ```http
 DELETE https://graph.microsoft.com/v1.0/applications/{blueprint-app-object-id}
 ```
 
-ブループリントのプリンシパルのみを削除するには、次の手順に従ってください。
+ブループリントのプリンシパルを削除する方法:
 
 ```http
 DELETE https://graph.microsoft.com/v1.0/servicePrincipals/{blueprint-principal-object-id}
@@ -6399,34 +5480,44 @@ DELETE https://graph.microsoft.com/v1.0/servicePrincipals/{blueprint-principal-o
 
 Note
 
-ブループリント プリンシパル (`permanentDelete`) の明示的なハード削除がブロックされます。 上記の標準の削除エンドポイントを使用します。
+アクセス許可と現在の動作については、Microsoft Graph の [delete application](https://learn.microsoft.com/ja-jp/graph/api/application-delete) 参照と [delete servicePrincipal](https://learn.microsoft.com/ja-jp/graph/api/serviceprincipal-delete) 参照を参照してください。
 
 ## [Microsoft Entra PowerShell](#tab/microsoft-entra-powershell)
-ブループリント アプリケーション (これによりプリンシパルも削除されます) を削除するには、以下の手順に従ってください。
+ブループリント アプリケーションを削除するには:
 
 ```powershell
 Connect-Entra -Scopes 'Application.ReadWrite.All'
-Remove-EntraApplication -ObjectId <blueprint-app-object-id>
+Remove-EntraApplication -ObjectId '<blueprint-app-object-id>'
 ```
 
 ブループリントのプリンシパルのみを削除するには、次の手順に従ってください。
 
 ```powershell
 Connect-Entra -Scopes 'Application.ReadWrite.All'
-Remove-EntraServicePrincipal -ObjectId <blueprint-principal-object-id>
+Remove-EntraServicePrincipal -ObjectId '<blueprint-principal-object-id>'
 ```
 
 ---
 
-ブループリントまたはそのプリンシパルを削除すると、Microsoft Entra は関連付けられているすべての子エージェントの ID とエージェントのユーザーアカウントを自動的にソフト削除します。 このプロセスの詳細については、「 [エージェント ID の削除」を](https://learn.microsoft.com/ja-jp/entra/agent-id/concept-agent-identity-deletion)参照してください。
+パブリック Graph API参照では、アドレス指定されたオブジェクトの削除について説明しますが、子エージェント ID または関連するエージェント ユーザー アカウントの連鎖動作は指定していません。 削除する前にオブジェクト ID を記録し、後で個別に状態を確認します。 詳細については、「[エージェント ID の削除](https://learn.microsoft.com/ja-jp/entra/agent-id/concept-agent-identity-deletion)」を参照してください。
 
 重要
 
-カスケード クリーンアップを実行する前にブループリント プリンシパルを復元しても、子エージェント ID は影響を受けません。 クリーンアップの実行後、各子 ID を個別に復元する必要があります。 ブループリント プリンシパルを復元しても、既に発生した連鎖削除は元に戻りません。
+ブループリント アプリケーションまたはプリンシパルを復元すると、関連オブジェクトが復元されると想定しないでください。 子エージェント ID または関連付けられているユーザー アカウントが論理的に削除された場合は、そのオブジェクトを個別に復元または管理します。
+
+### エージェント ID を削除する
+
+agentIdentity 固有の Graph 操作を使用して、1 つのエージェント ID を削除します。 API はオブジェクトを一時コンテナーに移動し、その一時コンテナー内で 30 日以内に復元できます。
+
+```http
+DELETE https://graph.microsoft.com/beta/servicePrincipals/{agent-identity-object-id}/microsoft.graph.agentIdentity
+```
+
+API のアクセス許可と現在の動作については、「[Delete agentIdentity](https://learn.microsoft.com/ja-jp/graph/api/agentidentity-delete?view=graph-rest-beta&preserve-view=true)」を参照してください。
 
 ### ブループリント プリンシパルを復元する
 
-論理的に削除されたブループリント プリンシパルは、30 日以内に復元できます。 エージェント ID オブジェクトの復元は、Microsoft Entra 管理センターではサポートされていません。 Microsoft Graph API または Microsoft Entra PowerShell を使用します。
+論理的に削除されたブループリント プリンシパルは、30 日以内に復元できます。 アプリケーションを復元しても、関連付けられているサービス プリンシパルは自動的に復元されないため、ブループリント プリンシパルを個別に復元します。 エージェント ID オブジェクトの復元は、Microsoft Entra 管理センターではサポートされていません。 Microsoft Graph API または Microsoft Entra PowerShell を使用します。 詳細については、「 [削除済みアイテムの復元](https://learn.microsoft.com/ja-jp/graph/api/directory-deleteditems-restore)」を参照してください。
 
 ## [Microsoft Graph API](#tab/microsoft-graph-api)
 ```http
@@ -6435,15 +5526,15 @@ POST https://graph.microsoft.com/v1.0/directory/deletedItems/{blueprint-principa
 
 ## [Microsoft Entra PowerShell](#tab/microsoft-entra-powershell)
 ```powershell
-Connect-Entra -Scopes 'Application.ReadWrite.All'
-Restore-EntraDeletedDirectoryObject -Id <blueprint-principal-object-id>
+Connect-Entra -Scopes 'AgentIdentityBlueprintPrincipal.DeleteRestore.All'
+Restore-EntraDeletedDirectoryObject -Id '<blueprint-principal-object-id>'
 ```
 
 ---
 
 ### 子エージェント ID を復元する
 
-連鎖クリーンアップが既に実行されていて、子エージェント ID が論理的に削除されている場合は、それぞれを個別に復元します。
+エージェント ID が論理削除された場合は、そのオブジェクト ID を使用して復元します。
 
 Note
 
@@ -6469,14 +5560,14 @@ Connect-Entra -Scopes 'Application.ReadWrite.All'
 Get-EntraDeletedServicePrincipal
 
 # Restore each agent identity individually
-Restore-EntraDeletedDirectoryObject -Id <agent-identity-object-id>
+Restore-EntraDeletedDirectoryObject -Id '<agent-identity-object-id>'
 ```
 
 ---
 
 ### エージェント ID オブジェクトを完全に削除する
 
-論理的に削除されたオブジェクトは、完全に削除されるまで [ディレクトリ クォータ](https://learn.microsoft.com/ja-jp/entra/identity/users/directory-service-limits-restrictions) にカウントされ続けます。 アプリ専用のアクセス許可を使用してブループリントのエージェント ID の上限が 250 に達している場合は、30 日間の保持期間の有効期限が切れるのを待つのではなく、すぐにクォータを解放するために完全な削除を強制する必要がある場合があります。 エージェント ID ブループリント プリンシパルの完全な削除はブロックされます。 ブループリント プリンシパルによって使用されるクォータを完全に解放するには、30 日間の保有期間が期限切れになるまで待ちます。
+Graph APIリファレンスでは、エージェント ID 固有のクォータや、削除後にいつ再び利用可能になるかは示されていません。 容量計画の前に、現在のMicrosoft Entraサービスの制限を確認します。
 
 Caution
 
@@ -6489,6 +5580,12 @@ Caution
 DELETE https://graph.microsoft.com/v1.0/directory/deletedItems/{agent-identity-object-id}
 ```
 
+論理的に削除されたブループリント プリンシパルを完全に削除します。
+
+```http
+DELETE https://graph.microsoft.com/v1.0/directory/deletedItems/{blueprint-principal-object-id}
+```
+
 論理的に削除されたブループリント アプリケーションを完全に削除します。
 
 ```http
@@ -6496,35 +5593,44 @@ DELETE https://graph.microsoft.com/v1.0/directory/deletedItems/{blueprint-app-ob
 ```
 
 ## [Microsoft Entra PowerShell](#tab/microsoft-entra-powershell)
-一時的に削除されたエージェントID を完全に削除します。
+論理的に削除されたエージェント ID を完全に削除します。
 
 ```powershell
 Connect-Entra -Scopes 'AgentIdentity.ReadWrite.All'
-Remove-EntraDeletedDirectoryObject -DirectoryObjectId <agent-identity-object-id>
+Remove-EntraDeletedDirectoryObject -DirectoryObjectId '<agent-identity-object-id>'
+```
+
+論理的に削除されたブループリント プリンシパルを完全に削除します。
+
+```powershell
+Connect-Entra -Scopes 'AgentIdentityBlueprintPrincipal.ReadWrite.All'
+Remove-EntraDeletedDirectoryObject -DirectoryObjectId '<blueprint-principal-object-id>'
 ```
 
 論理的に削除されたブループリント アプリケーションを完全に削除します。
 
 ```powershell
 Connect-Entra -Scopes 'Application.ReadWrite.All'
-Remove-EntraDeletedDirectoryObject -DirectoryObjectId <blueprint-app-object-id>
+Remove-EntraDeletedDirectoryObject -DirectoryObjectId '<blueprint-app-object-id>'
 ```
 
 ---
 
 ### エージェントのユーザー アカウント
 
-エージェントのユーザー アカウントは、エージェント ID と 1 対 1 でペアリングされます。 エージェントのユーザー アカウントが連鎖削除の一部として自動的にクリーンアップされない場合は、手動で削除します。
+agentIdentity 削除 API では、関連付けられているエージェント ユーザーのアカウントに対する処理は指定されていません。 ユーザー オブジェクトを個別に確認します。 アカウントが不要になっていることを確認した場合は、個別に削除してください。
 
 ## [Microsoft Graph API](#tab/microsoft-graph-api)
 ```http
-DELETE https://graph.microsoft.com/v1.0/users/{agent-user-object-id}
+DELETE https://graph.microsoft.com/beta/users/microsoft.graph.agentUser/{agent-user-object-id}
 ```
+
+API のアクセス許可と現在の動作については、「 [agentUser の削除](https://learn.microsoft.com/ja-jp/graph/api/agentuser-delete?view=graph-rest-beta&preserve-view=true)」を参照してください。
 
 ## [Microsoft Entra PowerShell](#tab/microsoft-entra-powershell)
 ```powershell
-Connect-Entra -Scopes 'User.ReadWrite.All'
-Remove-EntraUser -UserId <agent-user-object-id>
+Connect-Entra -Scopes 'AgentIdUser.ReadWrite.IdentityParentedBy'
+Remove-EntraUser -UserId '<agent-user-object-id>'
 ```
 
 ---
@@ -6537,23 +5643,23 @@ Remove-EntraUser -UserId <agent-user-object-id>
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/integrate-aws-bedrock-agent
 - Service: entra-id / agent-id
-- Article date: 2026-04-30
-- Summary: Microsoft Entra ID認証 SDK (サイドカー) を使用して、ダウンストリーム API を呼び出すための独自の ID で Amazon Bedrock AI エージェントをセキュリティで保護する方法について説明します。
+- Article date: 2026-11-06
+- Summary: Microsoft Entra ID認証 SDK サイドカーを使用して、Amazon Bedrock エージェントに ID を追加します。 次に、保護された API を呼び出します。
 
-このガイドでは、Microsoft Entra ID認証 SDK (サイドカー) を使用してダウンストリーム API に対する認証を行って[、Amazon Bedrock](https://aws.amazon.com/bedrock/) エージェントをセキュリティで保護する方法について説明します。 サイドカーは別のコンテナーとして実行され、Microsoft Entra IDを使用してすべての資格情報の管理とトークン交換を処理します。 エージェントがサイドカーに承認ヘッダーを要求し、サイドカーが OAuth 2.0 の交換を Microsoft Entra ID で処理します。
+この記事では、Microsoft Entra ID Auth SDK サイドカーを [Amazon Bedrock](https://aws.amazon.com/bedrock/) エージェントで使用する方法について説明します。 サイドカーは、Microsoft Entraブループリント資格情報を保持し、ダウンストリーム アクセス トークンを取得してキャッシュし、承認ヘッダーをエージェントに返します。 エージェントは Bedrock に対して選択した AWS 資格情報を保持し、保護された API への要求に認証ヘッダーを付与します。
 
 ### 前提条件
 
 開始する前に、以下の項目があることを確認します:
 
 - Microsoft Entra のテナント。
-- Azure サブスクリプション。
+- Microsoft Entra と任意の Azure デプロイ リソース用の Azure サブスクリプション。
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) (macOS/Windows) または Docker Engine with Compose v2 (Linux)。
 - [PowerShell 7 以降](https://learn.microsoft.com/ja-jp/powershell/scripting/install/installing-powershell)。
 - [Azure CLI](https://learn.microsoft.com/ja-jp/cli/azure/install-azure-cli)。
 - [AWS CLI v2](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)。
 - Anthropic Claude 3 Haiku (またはお好みのモデル) に対して Bedrock モデル アクセスが有効になっている AWS アカウント。 AWS Bedrock コンソールの**モデル アクセス**&gt;内の**管理モデルアクセス**で、アクセスを有効にします。
-- Microsoft Entra の初回セットアップにおける**Global Administrator** ロール。 [Privileged Identity Management (PIM)](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-configure) を使用して、このロールをジャスト イン タイムでアクティブ化します。
+- 初回の Microsoft Entra のセットアップと同意には、**グローバル管理者** ロールが必要です。 [Privileged Identity Management (PIM)](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-configure) を使用して、必要な場合にのみこのロールをアクティブ化します。
 
 ### サンプル リポジトリを複製する
 
@@ -6564,16 +5670,16 @@ Remove-EntraUser -UserId <agent-user-object-id>
     cd entra-agentid-samples/sidecar/aws
     ```
 
-### アーキテクチャ
+### アーキテクチャを確認する
 
-Microsoft Entra ID認証 SDK (サイドカー) は、エージェントとMicrosoft Entra IDの間に配置されます。 エージェントが直接Microsoft Entra IDと通信したり、資格情報を管理したりすることはありません。 サイドカーに、ダウンストリーム API を呼び出す `Authorization` ヘッダーを要求します。 Amazon Bedrock は、ID について心配することなく、LLM 推論を個別に処理します。
+Microsoft Entra ID認証 SDK サイドカーは、エージェントとMicrosoft Entra IDの間のトークン ブローカーです。 エージェントはサイドカーから `Authorization` ヘッダーを要求し、そのヘッダーをダウンストリーム API に渡します。 Bedrock 認証は分離されたままです。エージェント コンテナーは、モデル推論用に構成した AWS 資格情報を使用します。
 
 [Image: Bedrock エージェント、サイドカー、Microsoft Entra ID、Weather API の間のトークン フローを示す図。]
 
 このサンプルでは、Docker ブリッジ ネットワーク上で次の 3 つのコンテナーを実行します。
 
 - **`llm-agent-aws`:** チャット UI と、推論のために Amazon Bedrock (Claude) を呼び出す LangGraph ReAct エージェントを備えた Flask アプリ。 ポート 3001 で公開されます。
-- **`agent-id-sidecar-aws`:** 公式の Microsoft Entra ID 認証 SDK (サイドカー) コンテナー。 トークンを取得してキャッシュします。 ホスト ポートなし。Docker ネットワーク内からのみ到達可能です。
+- **`agent-id-sidecar-aws`: ** 公式の Microsoft Entra ID 認証 SDK (サイドカー) コンテナー。 トークンを取得してキャッシュします。 ホスト ポートなし。Docker ネットワーク内からのみ到達可能です。
 - **`weather-api-aws`:** すべての要求でエージェントの JWT (署名、発行者、有効期限、対象ユーザー) を検証し、気象データを返すダウンストリーム API。
 
 要求は次のステップを通過します。
@@ -6582,10 +5688,11 @@ Microsoft Entra ID認証 SDK (サイドカー) は、エージェントとMicros
 2. Flask アプリは、LangGraph ReAct エージェントを介して AWS Bedrock (Claude) にクエリを送信します。
 3. Claude は気象データが必要だと判断すると、 `get_weather` ツールを呼び出します。
 4. このツールは、 `GET /AuthorizationHeader?AgentIdentity={agentId}`を呼び出してサイドカーに承認ヘッダーを要求します。
-5. サイドカーは、OAuth 2.0 (クライアント資格情報または on-behalf-of (OBO) 交換) を使用して Microsoft Entra ID に認証します。
-6. Microsoft Entra IDは、要求されたトークン (TR) をサイドカーに返します。
-7. エージェントは、 `Authorization: Bearer TR`を使用して weather API を呼び出します。
-8. weather API は TR を検証し、天気 JSON 応答を返します。
+5. サイドカーは、クライアント資格情報を使用してMicrosoft Entra IDに対して認証を行います。 OBO の場合は、サインインしているユーザーのトークンも交換します。
+6. Microsoft Entra ID はダウンストリーム アクセス トークン (TR) をサイドカーに返します。
+7. サイドカーは、認可ヘッダーをエージェントに返します。
+8. エージェントは、Weather API に認可ヘッダーを渡します。
+9. weather API は TR を検証し、天気 JSON 応答を返します。
 
 #### トークン フローを理解する
 
@@ -6595,7 +5702,7 @@ ID 交換には、次の 3 つのトークンが関係します。
 | --- | --- | --- | --- |
 | **Tc** | サインインしているユーザー | OBO フローのみ | ブラウザーで MSAL.js する |
 | **T1** | ブループリント アプリ | 両方のフロー | サイドカー (クライアント資格情報) |
-| **TR** | エージェント (ダウンストリーム API) | 両方のフロー | サイドカーアプリのみ（自律型）または OBO 交換 |
+| **TR** | ダウンストリーム API のエージェント識別情報 | 両方のフロー | サイドカー アプリ専用 (自律型) または OBO 交換 |
 
 自律フローでは、サイドカーはクライアント資格情報を使用して T1 を取得し、ダウンストリーム API にスコープされた TR と交換します。 OBO フローでは、サイドカーも Tc (ユーザーのトークン) を受け取り、OBO 交換を実行して、サインインしているユーザーの代わりに動作する TR を取得します。
 
@@ -6607,7 +5714,7 @@ ID 交換には、次の 3 つのトークンが関係します。
 
 | - | **自律型**(アプリのみ) | **OBO**(ユーザーの代理) |
 | --- | --- | --- |
-| **Direct** (LLM なし) | 高速デモ手順。 トークンがフェッチされ、気象 API が直接呼び出されます。 | 同じですが、認証されたサイドカー エンドポイントをユーザー トークンと共に使用します。 |
+| **直接** (LLM なし) | 高速デモ手順。 トークンがフェッチされ、気象 API が直接呼び出されます。 | 同じですが、認証されたサイドカー エンドポイントをユーザー トークンと共に使用します。 |
 | **Bedrock + LangChain** | LangGraph ReAct エージェントは、 `get_weather`を呼び出すタイミングを決定します。 | 同じですが、エージェントはツールの実行時にユーザー トークンを渡します。 |
 
 **直接**モードを使用して、AWS Bedrock アクセスを必要とせずに、トークン フローをエンドツーエンドで確認します。 エージェントエクスペリエンス全体を実現するために **Bedrock** モードに切り替えます。
@@ -6618,11 +5725,11 @@ ID 交換には、次の 3 つのトークンが関係します。
 
 - **一時的な STS 資格情報:** AWS SSO を使用したローカル開発に最適です。 `AWS_ACCESS_KEY_ID` ファイルで`AWS_SECRET_ACCESS_KEY`、`AWS_SESSION_TOKEN`、および`.env`を設定します。 これらの資格情報は、約 1 時間後に有効期限が切れます。
 - **Bedrock API キー:** デモやワークショップに最適です。 `AWS_BEARER_TOKEN_BEDROCK` ファイルに`.env`を設定します。 Bedrock のみにスコープされ、構成可能な有効期間があります。
-- **OIDC federation:** Azure App Service での運用環境のデプロイに最適です。 プラットフォームによって設定された `AWS_ROLE_ARN` と `AWS_WEB_IDENTITY_TOKEN_FILE` を使用します。 シークレットはどこにも保存されません。
+- **OIDC フェデレーション:** 格納されている AWS シークレットの代わりにワークロード ID フェデレーションを使用します。 Azure Container Appsデプロイでは、`AWS_ROLE_ARN`、`AWS_WEB_IDENTITY_TOKEN_FILE`、およびトークン更新コンテナーが構成されます。
 
 ヒント
 
-運用環境のデプロイについては、[Azure App Service デプロイ ガイド](https://github.com/microsoft/entra-agentid-samples/blob/dev/sidecar/aws/DEPLOY-AZURE-APP-SERVICE.md)を参照して、Azureと AWS の間に格納されているシークレットがゼロの OIDC フェデレーションを設定する手順について詳しく説明します。
+Azureと AWS の間のワークロード ID フェデレーションを使用するデプロイについては、[Azure Container Appsデプロイ ガイド](https://github.com/microsoft/entra-agentid-samples/blob/dev/deploy/azure/container-apps/aws/README.md)を参照してください。 これは別のデプロイ パスです。 ローカルの Docker Compose 設定を変更せずに再利用するのではなく、構成と検証の手順に従います。
 
 ### Bedrock モデルを選択する
 
@@ -6640,21 +5747,21 @@ ID 交換には、次の 3 つのトークンが関係します。
 
 ### Microsoft Entra オブジェクトを作成する (初回セットアップ)
 
-前の実行の `.env` ファイルに既に `BLUEPRINT_APP_ID` が設定されている場合は、「 環境変数の構成」に進みます。
+以前のセットアップを再利用する場合は、 環境変数の構成にスキップする前に、ブループリント、エージェント ID、必要なアクセス許可、サイドカー資格情報がまだ有効であることを確認します。 設定された `BLUEPRINT_APP_ID` だけでは、準備完了とは言えません。 OBO を使用する予定の場合は、SPA の構成も確認してください。
 
-テナントごとに次のコマンドを 1 回実行して、OBO サインインに使用されるブループリント アプリ、エージェント ID、SPA アプリを作成します。
+テナントごとに次のコマンドを 1 回実行して、OBO サインインに使用されるエージェント ID ブループリント、エージェント ID、および SPA アプリを作成します。
 
-1. 「 [エージェント ID ブループリント](https://learn.microsoft.com/ja-jp/entra/agent-id/create-blueprint) の作成」および「エージェント ID の作成」の PowerShell ワークフローに従って、自律フローのブループリント アプリと [エージェント ID を作成します](https://learn.microsoft.com/ja-jp/entra/agent-id/create-delete-agent-identities)。 最後に、次の情報が表示されます。
+1. 「エージェント ID ブループリントの作成」および「エージェント ID の作成」の PowerShell ワークフローに従って、自律フローの [エージェント ID ブループリント](https://learn.microsoft.com/ja-jp/entra/agent-id/create-blueprint) と [エージェント ID を作成します](https://learn.microsoft.com/ja-jp/entra/agent-id/create-delete-agent-identities)。 最後に、次の情報が表示されます。
 
-    - **`TENANT_ID`:** お使いの Microsoft Entra テナント。
-    - **`BLUEPRINT_APP_ID`:** ブループリント アプリの登録。
-    - **`BLUEPRINT_CLIENT_SECRET`:** ブループリントのクライアント シークレット。
-    - **`AGENT_CLIENT_ID`:** ブループリントから作成されたエージェント ID。
+    - **`TENANT_ID`: ** お客様の Microsoft Entra テナント ID。
+    - **`BLUEPRINT_APP_ID`:** ブループリント アプリ登録のクライアント ID。
+    - **`BLUEPRINT_CLIENT_SECRET`:** ローカル開発にサイドカーで使用するクライアント シークレット。
+    - **`AGENT_CLIENT_ID`:** ブループリントから作成されたエージェント ID のクライアント ID。
 2. (省略可能)SPA アプリを作成し、OBO を構成します。 この手順は、OBO ID フローを使用する場合にのみ必要です。
 
     次のスクリプトを実行して SPA アプリの登録を作成し、ブループリントで OBO アクセス許可を構成します。 スクリプトは SPA リダイレクト URI を登録し、必要な委任されたアクセス許可を付与します。
 
-    **Bash：**
+    **Bash:**
 
     ```bash
     bash ../../scripts/setup-obo-client-app.sh
@@ -6679,39 +5786,38 @@ ID 交換には、次の 3 つのトークンが関係します。
 サイドカーは、`AzureAd__ClientCredentials__0__SourceType`の`docker-compose.yml`設定を使用して、複数の資格情報の種類をサポートします。
 
 - **`ClientSecret`:** ローカル開発のみ。 サンプルには、この型が含まれています。
-- **`SignedAssertionFromManagedIdentity`:** Azure にデプロイされます。 ゼロ シークレット。運用環境に推奨されます。
-- **`KeyVault`:** Azure Key Vaultからの証明書。
-- **`StoreWithThumbprint`:** ローカル コンピューター ストアからの証明書。
+- **`SignedAssertionFromManagedIdentity`: ** Azureにデプロイされます。 ゼロ シークレット。運用環境に推奨されます。
+- **`KeyVault`: ** Azure Key Vaultからの証明書。
+- **`StoreWithThumbprint`:** ローカル コンピューター ストアの証明書。
 
-1. 含まれているテンプレートからローカル `.env` 構成ファイルを作成します。 このファイルには、テナント、アプリ、AWS の資格情報が格納されます。
+1. 含まれているテンプレートからローカル `.env` 構成ファイルを作成します。 ローカル開発では、このファイルはサイドカーに Microsoft Entra 資格情報を、エージェント コンテナーに AWS 資格情報を提供します。
 
-**Bash：**
+    **Bash:**
 
-```bash
-cp .env.example .env
-```
+    ```bash
+    cp .env.example .env
+    ```
 
-**PowerShell**:
+    **PowerShell**:
 
-```powershell
-Copy-Item .env.example .env
-```
+    ```powershell
+    Copy-Item .env.example .env
+    ```
+2. `.env` ファイルに次の変数を設定します。
 
-1. `.env` ファイルに次の変数を設定します。
-
-    - **`TENANT_ID`:** Microsoft Entra テナント ID。
-    - **`BLUEPRINT_APP_ID`:** ブループリント アプリの登録。 サイドカーはこのアプリとして認証を行います。
-    - **`BLUEPRINT_CLIENT_SECRET`:** ブループリント クライアント シークレット (ローカル開発のみ)。
-    - **`AGENT_CLIENT_ID`:** エージェント ID。 `AgentIdentity` クエリ パラメーターとして表示されます。
-    - **`CLIENT_SPA_APP_ID`:** MSAL.js がブラウザーのサインインに使用する SPA アプリ ID (OBO のみ)。
-    - **`AWS_REGION`:**`us-east-2` などの Bedrock の AWS リージョン。
-    - **`BEDROCK_MODEL_ID`:** モデル ID。 既定値: `us.anthropic.claude-3-haiku-20240307-v1:0`。
-    - **`VALIDATE_TOKEN_SIGNATURE`:** 既定の `true`。 weather API で JWKS 署名の検証をスキップするには、 `false` に設定します (デバッグのみ)。
-2. 選択したレベルに基づいて AWS 資格情報を追加します。
+    - **`TENANT_ID`:** お使いの Microsoft Entra テナント ID。
+    - **`BLUEPRINT_APP_ID`:** ブループリント アプリ登録のクライアント ID。 サイドカーはこのアプリとして認証を行います。
+    - **`BLUEPRINT_CLIENT_SECRET`:** ローカル開発にサイドカーで保持されるブループリント クライアント シークレット。
+    - **`AGENT_CLIENT_ID`:** お使いのエージェント ID のクライアント ID。 エージェントは、それを `AgentIdentity` クエリ パラメーターに渡します。
+    - **`CLIENT_SPA_APP_ID`:** MSAL.js でブラウザー サインインに使用される SPA アプリ ID (OBO のみ)。
+    - **`AWS_REGION`:**`us-east-2` などの Bedrock 用の AWS リージョン。
+    - **`BEDROCK_MODEL_ID`:** モデルID。 既定値: `us.anthropic.claude-3-haiku-20240307-v1:0`。
+    - **`VALIDATE_TOKEN_SIGNATURE`:** 既定値は `true` です。 weather API で JWKS 署名の検証をスキップするには、 `false` に設定します (デバッグのみ)。
+3. 選択したレベルに基づいて AWS 資格情報を追加します。
 
     - **階層 A (STS):**`AWS_ACCESS_KEY_ID`、`AWS_SECRET_ACCESS_KEY`、および`AWS_SESSION_TOKEN`を設定します。
     - **レベル B (API キー):**`AWS_BEARER_TOKEN_BEDROCK`を設定します。
-    - **レベル C (OIDC):**`.env`ではなく、プラットフォームのアプリ設定を通じて構成されます。
+    - **レベル C (OIDC):**`.env`ではなく、プラットフォームのアプリ設定を使用して構成されます。
 
 ヒント
 
@@ -6727,7 +5833,7 @@ Copy-Item .env.example .env
     ```
 3. 状態エンドポイントのクエリを実行して、すべてのコンテナーが正常に開始されたことを確認します。 応答は、エージェントが AWS Bedrock に到達できるかどうかを報告します。
 
-    **Bash：**
+    **Bash:**
 
     ```bash
     curl http://localhost:3001/api/status
@@ -6752,9 +5858,13 @@ Important
 
     - **実行モード:**`Direct` (LLM をスキップ) または `Bedrock` (Claude の LangChain ReAct エージェント)。
     - **ID フロー:**`Autonomous` (アプリ専用トークン) または `OBO` (サインインしているユーザーに対して機能します)。
+
+    最初のチェックでは、 **Direct** with **Autonomous** を使用して、Bedrock とブラウザーのサインインとは別にサイドカーと保護された API をテストします。 成功したら、必要なシナリオに対して Bedrock または OBO を選択します。
 3. **OBO** を選択した場合は、MSAL.js ポップアップで **[サインイン**] を選択して認証します。
 4. *"Weather in Dallas?"* のようなクエリを入力し、[**送信**] を選択します。
 5. 右側の **[ID トレース** ] パネルで、すべてのトークン交換と API 呼び出しの詳細な内訳を確認します。 パネルには、デコードされた要求を含む各トークン (Tc、T1、TR) の色分けされた JWT カードが表示されます。
+
+保護された気象 API 呼び出しが成功し、気象データが返されることを確認してから続行します。 実行中のコンテナーまたは `bedrock_available: true` は、サイドカー トークンの取得も API 承認も検証しません。 トークンを保持するトレースはローカルに保持し、スクリーンショットやサポート要求には含めないでください。
 
 ### 一般的な問題のトラブルシューティング
 
@@ -6762,9 +5872,9 @@ Important
 
 | 現象 | 考えられる原因 | 固定 |
 | --- | --- | --- |
-| `/api/status` を表示 `bedrock_available: false` | AWS の資格情報が見つからないか期限切れであるか、モデルアクセスが許可されていません。 | `docker logs llm-agent-aws` を確認します。 `aws sso login`を使用して STS 資格情報を更新します。 Bedrock コンソールでモデルを有効にします。 |
-| `ExpiredTokenException` Bedrock から | STS セッション トークン (階層 A) の有効期限が切れています。 | 新しい資格情報を `.env`に貼り付け、 `docker compose up -d --force-recreate llm-agent-aws`実行します。 |
-| `AccessDeniedException` の `InvokeModel` | IAM プリンシパルに `bedrock:InvokeModel` アクセス許可がない、またはモデルアクセスが有効になっていません。 | モデルと推論プロファイルの ARN に `bedrock:InvokeModel` を付与します。 |
+| `/api/status` shows `bedrock_available: false` | AWS の資格情報が見つからないか期限切れであるか、モデルアクセスが許可されていません。 | `docker logs llm-agent-aws` を確認します。 `aws sso login`を使用して STS 資格情報を更新します。 Bedrock コンソールでモデルを有効にします。 |
+| Bedrock からの `ExpiredTokenException` | STS セッション トークン (階層 A) の有効期限が切れています。 | 新しい資格情報を `.env`に貼り付け、 `docker compose up -d --force-recreate llm-agent-aws`実行します。 |
+| `AccessDeniedException` on `InvokeModel` | IAM プリンシパルに `bedrock:InvokeModel` アクセス許可がない、またはモデルアクセスが有効になっていません。 | モデルと推論プロファイルの ARN に `bedrock:InvokeModel` を付与します。 |
 | `ValidationException: invalid model identifier` | リージョンでモデルがホストされていないか、 `us.` 推論プロファイルの代わりにベア モデル ID を使用しました。 | `us.`プレフィックス付きの推論プロファイル ID (たとえば、`us.anthropic.claude-3-haiku-20240307-v1:0`) を使用します。 |
 | Weather API が返す `401 Unauthorized` | トークン テナントの不一致、期限切れのシークレット、または署名の確認に失敗しました。 | `TENANT_ID`がブループリントのテナントと一致するかどうかを確認します。 サイドカー ログを確認します。 |
 | ツールを呼び出さずに LLM が応答する | クエリがツールの形を明確にしていなかったか、モデルがツール呼び出しをサポートしていません。 | Claude 3 Haiku 以降を使用します。 要求を *" &lt;市外の天気&gt;?"* と表現します。 |
@@ -6785,7 +5895,9 @@ docker logs weather-api-aws        # Weather API: JWT validation, request handli
 
 Important
 
-`docker compose down` では、ローカル Docker コンテナーのみが削除されます。 Microsoft Entra オブジェクト (エージェント ブループリント、エージェント ID、SPA アプリの登録) はテナント側の状態であり、保持されます。 不要になった場合は、Microsoft Entra 管理センターで手動で削除します。
+`docker compose down` は、ローカル Docker コンテナーのみを削除します。 Microsoft Entra オブジェクト (エージェント ブループリント、エージェント ID、SPA アプリの登録) はテナント側の状態であり、保持されます。 不要になった場合は、Microsoft Entra 管理センターで手動で削除します。
+
+他のサンプルまたはエージェントで使用されていないことを確認した後、このテスト用に作成されたオブジェクトのみを削除します。 資格情報が不要になったら、ローカル `.env` ファイルを削除してください。
 
 ```bash
 # Stop containers but keep volumes and images for faster restarts
@@ -6803,12 +5915,12 @@ docker compose down -v --rmi all
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/integrate-n8n-agent
 - Service: entra-id / agent-id
-- Article date: 2026-06-15
-- Summary: Microsoft Entra エージェント IDと Microsoft Graph MCP Server for Enterprise を使用して、Azure Container Appsおよびセキュリティで保護された AI エージェント ワークフローに n8n をデプロイします。
+- Article date: 2026-11-05
+- Summary: Azure Container Apps に n8n をデプロイする。 次に、エージェント ID を使用して、Microsoft Graph またはその MCP サーバーを呼び出します。
 
-このガイドでは、Microsoft Entra エージェント IDの統合を行った[n8n](https://n8n.io/)をAzure Container Appsにデプロイする方法について説明します。 デプロイでは、Azure Developer CLI (`azd`) を使用してインフラストラクチャをプロビジョニングし、Microsoft Entra ID オブジェクトを作成し、n8n ワークフローを自動的に構成します。
+この記事では、Azure Container Apps に [n8n](https://n8n.io/) をデプロイして、Microsoft Entra エージェント ID を使用するサンプル ワークフローを構成する方法について説明します。 Azure Developer CLI (`azd`) は、インフラストラクチャをプロビジョニングし、Microsoft Entra オブジェクトを作成して、n8n を構成します。
 
-カスタム エージェント[に使用される Microsoft Entra ID Auth SDK (サイドカー) による認証](https://learn.microsoft.com/ja-jp/entra/agent-id/authentication-with-auth-sdk-sidecar)パターンとは異なり、n8n 統合では [n8n-nodes-entraagentid](https://www.npmjs.com/package/@astaykov/n8n-nodes-entraagentid) コミュニティ ノードを使用して、n8n ワークフロー内でトークンの取得を直接管理します。 デプロイされたワークフローは、自律型 (アプリ専用) と代理 (OBO) トークン フローの両方を示しており、Microsoft Graphと Microsoft Graph MCP Server for Enterprise、`https://mcp.svc.cloud.microsoft/enterprise` にアクセスできます。
+この統合では、Microsoft Entra ID認証 SDK サイドカーは使用されません。 [n8n-nodes-entraagentid](https://www.npmjs.com/package/@astaykov/n8n-nodes-entraagentid) コミュニティノードは n8n 内部で実行されます。 n8n 資格情報ストアからブループリント資格情報を読み取り、アクセス トークンを取得してキャッシュし、ダウンストリーム ワークフロー ノードで使用できるようにします。 このサンプルには、Microsoft Graphと Microsoft Graph MCP Server for Enterprise の自律 (アプリ専用) フローと代理 (OBO) フローが含まれています。
 
 メモ
 
@@ -6818,17 +5930,17 @@ docker compose down -v --rmi all
 
 開始する前に、以下の項目があることを確認します:
 
-- Azure OpenAI (GPT-4o など)、PostgreSQL フレキシブル サーバー、およびAzure Container Appsのクォータを持つAzure サブスクリプション。
-- Microsoft Entra テナントの **グローバル管理者** ロール。 自動化によって複数のMicrosoft Entra オブジェクトが作成され、アクセス許可に対する管理者の同意が付与されるため、このロールが必要です。 [Privileged Identity Management (PIM)](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-configure) を使用して、このロールをジャスト イン タイムでアクティブ化します。
+- Azure OpenAI (GPT-4o または同様のモデル)、Azure Database for PostgreSQL フレキシブル サーバー、および Azure Container Apps 用のクォータがある Azure サブスクリプション。
+- オブジェクトの作成と管理者の同意の手順には、Microsoft Entra テナントの**グローバル管理者**ロールが必要です。 [Privileged Identity Management (PIM)](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-configure) を使用して、必要な場合にのみこのロールをアクティブ化します。
 
-**Azure Cloud Shell** (推奨) には、Azure CLI、Azure Developer CLI (`azd`)、PowerShell 7、Git がすべてプレインストールされています。
+**Azure Cloud Shell** (推奨) には、Azure CLI、Azure Developer CLI (`azd`)、PowerShell 7、Git など、必要なものがすべて最初からインストールされています。
 
 Cloud Shellではなくローカルで実行している場合は、続行する前に次のツールをインストールしてください。
 
 - [Azure Developer CLI (`azd`)](https://learn.microsoft.com/ja-jp/azure/developer/azure-developer-cli/install-azd) v1.9 以降。
 - [Azure CLI (`az`)](https://learn.microsoft.com/ja-jp/cli/azure/install-azure-cli) v2.60 以降。
 - [PowerShell 7.4 以降](https://learn.microsoft.com/ja-jp/powershell/scripting/install/installing-powershell)。
-- [Microsoft。Entra PowerShell モジュール](https://learn.microsoft.com/ja-jp/powershell/entra-powershell/) v1.2 以降。
+- [Microsoft.Entra PowerShell モジュール](https://learn.microsoft.com/ja-jp/powershell/entra-powershell/) v1.2 以降。
 - Git。
 
 デプロイ コマンドでサブスクリプション内のリソースを作成および管理できるように、Azure CLIと Azure Developer CLI の両方を認証します。
@@ -6852,23 +5964,29 @@ azd auth login
     Azure Cloud Shellでは、`azd auth login` はデバイス コードを表示します。 表示された URL を開き、認証するコードを入力し、 `azd up` 自動的に続行します。
 3. メッセージが表示されたら、次の値を指定します。
 
-    - **環境名:** 任意の名前 (たとえば、 `my-n8n`)。 このデプロイを分離するために使用されます。
-    - **Azure subscription:** デプロイするサブスクリプションを選択します。
-    - **Azure location:** リージョンを選択します (例: `northeurope`)。
+    - **環境名:** 任意の名前（たとえば `my-n8n`）。 このデプロイを分離するために使用されます。
+    - **Azure サブスクリプション**: サブスクリプションのデプロイ先を選択します。
+    - **Azure場所:** リージョン (たとえば、`northeurope`) を選択します。
     - **n8n 管理者の電子メール:** n8n 所有者アカウントの電子メール。
-    - **n8n 管理者パスワード:** n8n 所有者アカウントのパスワード (最小 8 文字、大文字と小文字の混在、数字)。
-4. プロビジョニング後のフェーズでは、自動化によって 2 回目のサインインが実行されます。 デバイス コードが表示されます。 URL を開き、コードを入力します。 この手順には、全体管理者またはアプリケーション管理者ロールが必要です。 次に、`azd up` ポストプロビジョニング フック:
+    - **n8n 管理者パスワード:** n8n オーナー アカウントのパスワード (最小 8 文字、大文字と小文字を含む、数字)。
+4. プロビジョニング後のフェーズでは、自動化によって 2 回目のサインインが実行されます。 デバイス コードが表示されます。 URL を開き、コードを入力します。 セットアップと同意の操作に必要なグローバル管理者アカウントでサインインします。 次に、`azd up` ポストプロビジョニング フック:
 
-    - Microsoft Entra エージェント ID オブジェクト (ブループリント、エージェント ID、エージェント ユーザー) を作成します。
-    - Microsoft Graph MCP Server for Enterprise を有効にします。
-    - n8n の準備が整うのを待ちます。
-    - 所有者アカウントを作成します。
-    - `@astaykov/n8n-nodes-entraagentid` コミュニティ ノードをインストールします。
-    - n8n オートメーション用の API キーを生成します。
-    - 5 つの資格情報を実際の値で作成します。
-    - 3 つのデモ ワークフローをインポートしてアクティブ化します。
+    1. エージェント ID ブループリント、エージェント ID、およびエージェント ユーザーを作成します。
+    2. Microsoft Graph MCP Server for Enterprise を有効にします。
+    3. n8n の準備が整うのを待ちます。
+    4. 所有者アカウントを作成します。
+    5. `@astaykov/n8n-nodes-entraagentid` コミュニティ ノードをインストールします。
+    6. n8n オートメーション用の API キーを生成します。
+    7. 5 つの資格情報を実際の値で作成します。
+    8. 3 つのデモ ワークフローをインポートしてアクティブ化します。
 
 デプロイが完了すると、スクリプトによって n8n URL と構成内容の概要が出力されます。 テナント ID はAzureサインインから自動検出されるため、手動で構成する必要はありません。
+
+#### 最初のワークフローを確認する
+
+表示された n8n URL を開き、構成した所有者アカウントでサインインします。 **autonomous agent token を使用した HTTP リクエスト**から始めます。これは、付属のアプリ専用の Microsoft Graph ワークフローです。 MCP または対話型サインインをテストに追加する前に、それを実行して、Graph から正常な応答が返っていることを実行結果で確認します。
+
+到達可能な n8n ページでは、エージェント ID アクセスではなく、ホスティングが検証されます。 ワークフローが失敗した場合は、失敗したノードを使用して、トークン取得と Graph 要求のどちらで失敗したかを切り分けます。 Graph の認可エラーが発生した場合は、エージェント ID に付与されたアプリケーションのアクセス許可と管理者の同意を確認してください。 この自律型の資格情報を使用して、委任専用 MCP サーバーをテストしないでください。
 
 ### デプロイされたリソースを調べる
 
@@ -6878,49 +5996,48 @@ azd auth login
 
 デプロイでは、次の Azure リソースが作成されます。
 
-- **Container Apps 環境:** n8n とテスト用 SPA をホストします。
+- **Container Apps 環境:** n8n とテスト SPA をホストします。
 - **n8n Container App:** HTTPS イングレスを使用して公式の `n8nio/n8n` イメージを実行します。
 - **静的 Web アプリ:** OBO Webhook フローの SPA をテストします。
-- **PostgreSQL フレキシブル サーバー:** ワークフロー、資格情報、実行履歴の永続ストア (バースト可能 B1ms)。
+- **PostgreSQL フレキシブル サーバー:** ワークフロー、資格情報、実行履歴の永続ストア (Burstable B1ms)。
 - **ストレージ アカウントとファイル共有:** 永続的な `/home/node/.n8n` ディレクトリ。 コミュニティ ノードと構成は再起動後も存続します。
-- **Azure AI エージェント ワークフローによって使用される OpenAI:** GPT モデルのデプロイ。
-- **Log Analytics Workspace:** 診断と監視。
+- **Azure OpenAI:** AI エージェントのワークフローで使用される GPT モデルのデプロイ。
+- **Log Analytics ワークスペース:** 診断と監視。
 
 #### Microsoft Entra ID オブジェクトを確認する
 
 自動化では、これらのオブジェクトが 1 回作成され、後続の実行時に再利用されます。
 
-- **エージェント ID ブループリント:** フェデレーション ID 資格情報を介してエージェント ID に代わってトークンを発行するアプリの登録。
-- **エージェント ID サービス プリンシパル:** AI エージェントのサービス プリンシパル。 Microsoft Graphトークンと MCP トークンを自律的に取得します。
-- **エージェント ユーザー アカウント:** 委任された (OBO) トークン フローを有効にするクラウド専用ユーザー ID。
+- **エージェント ID ブループリント:** コミュニティ ノードがエージェント ID のトークンを要求するために使用する資格情報を備えたアプリ登録。
+- **エージェント ID サービス プリンシパル:**自律的なMicrosoft Graph呼び出しのアプリ専用トークンによって表されるサービス プリンシパル。
+- **エージェント ユーザー アカウント:** OBO フローの委任されたトークンによって表されるクラウドのみのユーザー ID。
 - **シングル ページ アプリ (SPA) アプリの登録:** リダイレクト URI と Blueprint API のアクセス許可で事前構成された Webhook デモ用のクライアント アプリ。
 
 #### n8n 資格情報とワークフローを確認する
 
 プロビジョニング後フックは、n8n を自動的に構成します。
 
-**作成された資格情報:**
+**構成された認証情報:**
 
-- **EntraAgentID - Autonomous:** アプリ専用の Microsoft Graph API トークン (ユーザー コンテキストなし)。
-- **EntraAgentID - エージェント ユーザー OBO:** エージェント ユーザーに代わって委任されたトークン。
+- **EntraAgentID - Autonomous:** コミュニティ ノードがアプリ専用の Microsoft Graph アクセス トークンを取得するために使用するブループリント資格情報。
+- **EntraAgentID - エージェント ユーザー OBO:** エージェント ユーザーの委任されたアクセス トークンを取得するためにコミュニティ ノードによって使用される資格情報の構成。
 - **Azure OpenAI:** AI エージェント ワークフロー用にデプロイされた GPT モデルへの接続。
-- **AgentID Auth Manager - アクセス トークン:** 認証マネージャーからダウンストリーム ノードへのトークン転送。
-- **AuthManager のベアラー:** MCP 呼び出しのトークン転送用ベアラー。
+- **認証マネージャーの資格情報:** ダウンストリーム HTTP 要求および MCP ワークフロー ノードで使用されるアクセス トークン転送構成。
 
 **インポートされたワークフロー:**
 
-- **エージェント ID Auth Manager - MCP Enterprise のエージェント ユーザー:** エージェント ユーザーの委任された MCP トークンを取得し、サブワークフローに転送します。
-- **HTTP 要求と自律エージェント トークン:** アプリ専用トークンを使用してMicrosoft Graphを直接呼び出す自律エージェントを示します。
+- **Agent ID Auth Manager - MCP Enterprise を使用するエージェント ユーザー:** エージェント ユーザーの委任型の MCP トークンを取得し、サブワークフローに渡します。
+- **自律エージェント トークンを使用した HTTP 要求:**アプリ専用トークンを使用してMicrosoft Graphを直接呼び出す自律エージェントを示します。
 - **Webhook - 対話型エージェント (代理):** SPA からベアラー トークンを受信し、認証マネージャーを呼び出し、サインインしているユーザーの代わりに Graph MCP サーバー経由で応答する Webhook エントリ ポイント。
 
-#### トークン フローについて
+#### トークン フローを理解する
 
 n8n デプロイでは、次の 2 つのトークン フロー パターンがサポートされています。
 
-- **自律 (アプリのみ):** n8n ワークフローでは、エージェント ID ブループリント資格情報（Federated Identity Credentials を使用）を利用して、エージェント ID サービス プリンシパルのアプリ専用トークンを取得します。 その後、ワークフローはこのトークンを使用してMicrosoft Graphを直接呼び出します。 ユーザー コンテキストは関係しません。
-- **MCP を使用した On-Behalf-of (OBO):** ブラウザー ベースの SPA は、ベアラー トークンを n8n webhook に送信します。 Webhook は Auth Manager ワークフローを呼び出します。このワークフローでは、Blueprint 資格情報を使用して、エージェント ユーザーに代わって委任されたトークンを取得します。 Auth Manager は、Microsoft Graph MCP Server for Enterprise を呼び出すサブワークフローにトークンを転送します。このサブワークフローでは、MCP ツールの呼び出しが委任されたトークンを使用して Microsoft Graph API 要求に変換されます。
+- **自律型 (アプリのみ):** コミュニティ ノードは n8n の資格情報ストアからブループリントの資格情報を読み取り、エージェント ID サービス プリンシパルを表すアプリ専用トークンを取得します。 HTTP 要求ノードは、Microsoft Graphを呼び出すときに、承認ヘッダー内のトークンを渡します。 ユーザー コンテキストは関係しません。
+- **MCP を使用した On-Behalf-of (OBO):** ブラウザー ベースの SPA は、サインインしているユーザーのトークンを取得し、ベアラー トークンとして n8n webhook に渡します。 Auth Manager ワークフローは、そのトークンとブループリントの資格情報をコミュニティ ノードに渡します。コミュニティ ノードは OBO 交換を行います。 認証マネージャーは、結果として得られる委任トークンを MCP サブワークフローに渡します。このサブワークフローは、Microsoft Graph MCP Server for Enterprise を呼び出す際にそのトークンを含めます。
 
-どちらのパターンでも、エージェント ID ブループリントはトークン ファクトリとして機能します。 エージェント ID ブループリントは、エージェント自体に資格情報を格納せずに、エージェント ID のトークンを発行します。 Auth Manager コミュニティ ノードは、各ワークフロー実行内でトークンの取得と AES-256-GCM キャッシュを処理します。
+どちらのパターンでも、n8n はブループリント認証情報を格納します。 コミュニティ ノードは、各ワークフロー実行内で AES-256-GCM 暗号化を使用してアクセス トークンを取得し、キャッシュします。 ダウンストリーム ノードは、リソース呼び出し用のトークンを受け取りますが、ブループリント資格情報は受け取りません。
 
 ### テスト SPA をデプロイする (省略可能)
 
@@ -6936,7 +6053,7 @@ n8n デプロイでは、次の 2 つのトークン フロー パターンが�
 
 このセットアップでは、次の委任された `MCP.*` スコープがエージェント ID サービス プリンシパルに付与されます。 これらのスコープは、対応するMicrosoft Graphを反映します (たとえば、`MCP.User.Read.All` は `User.Read.All` に対応します)。
 
-- `MCP.User.Read.All`: すべてのユーザーを読み取ります。
+- `MCP.User.Read.All`: すべてのユーザーの情報を読み取る。
 - `MCP.Organization.Read.All`: テナント組織の情報を読み取る。
 - `MCP.Group.Read.All`: すべてのグループを読み取る。
 - `MCP.GroupMember.Read.All`: グループ メンバーシップを読み取ります。
@@ -6955,11 +6072,13 @@ MCP サーバーは、委任されたアクセス許可フローのみをサポ�
 
 ### 展開を再実行して更新する
 
-デプロイは完全に同一化された操作です。
+デプロイでは既存のリソースが再利用され、サンプル構成が再適用されます。
 
 - Bicepは、既に存在Azureリソースをスキップします。
 - `azd` 環境では、最初の実行後Microsoft Entraオブジェクト ID (ブループリント、エージェント ID、エージェント ユーザー、ブループリント シークレット) が保存され、後続の実行時に再利用されます。
 - n8n 構成 (資格情報、ワークフロー) は、実行ごとに新しく適用され、破損した状態を修復できます。
+
+再実行する前に、ワークフローのカスタマイズをバックアップしておき、プロビジョニング後のフックを確認してください。資格情報とワークフローが再適用されるためです。 再実行は、失敗したトークン交換やアクセス許可の付与漏れの原因を診断する代用にはなりません。
 
 インフラストラクチャを変更せずにプロビジョニング後のスクリプトだけを再実行するには、プロビジョニングをもう一度実行します。 Bicep テンプレートは、インフラストラクチャの変更を検出せず、デプロイ フックのみを実行します。
 
@@ -7010,364 +6129,225 @@ azd down --purge
 ---
 
 <!-- MSL-PAGE {"url":"entra/agent-id/interactive-agent-authentication-authorization-flow"} -->
-## ユーザーを認証し、対話型エージェントのトークンを取得する - Microsoft Entra Agent ID
+## Call a custom API as a user with ASP.NET Core - Microsoft Entra Agent ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/interactive-agent-authentication-authorization-flow
 - Service: entra-id / agent-id
-- Article date: 2026-06-15
-- Summary: ユーザーを認証し、承認を構成し、対話型エージェントがユーザーに代わってリソースにアクセスするための On-Behalf-Of フローを実装する方法について説明します。
+- Article date: 2026-11-06
+- Summary: Call a custom API for a signed-in user from an ASP.NET Core agent.
 
-対話型エージェントは、ユーザーに代わってアクションを実行します。 エージェントは、ユーザーに代わって安全に操作するために、ユーザーを認証し、必要なアクセス許可に対する同意を取得し、ダウンストリーム API のアクセス トークンを取得します。 この記事では、対話型エージェントのエンド ツー エンド認証とトークン取得フローについて説明します。
+Call your custom API with the signed-in user's access, rather than the agent's application permissions. This article uses the OAuth On-Behalf-Of (OBO) flow: a client signs in the user, calls your agent, and the agent gets a token for the downstream API.
 
-1. 継承可能なアクセス許可または同意を通じてアクセス許可を付与します。
-2. ユーザーを認証し、アクセス トークンを取得します。
-3. トークンを検証し、ユーザー要求を抽出します。
-4. On-Behalf-Of (OBO) フローを使用してダウンストリーム API のトークンを取得します。
+You'll extend the agent API from the authentication walkthrough and test the complete call with the same client. You can use an existing protected API or the local test API below. The agent doesn't start another interactive sign-in.
 
-注
+### Prerequisites
 
-この記事では、OBO フローを使用してサインインしているユーザー **に代わって** 動作する対話型エージェントについて説明します。 エージェントに独自のユーザーのような ID (デジタル ワーカー シナリオ) が必要な場合は、 [エージェントのユーザー アカウント](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-users) と [エージェントのユーザー アカウントの OAuth フロー](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-user-oauth-flow)を参照してください。
+- Complete [Authenticate users to an ASP.NET Core agent API](https://learn.microsoft.com/en-us/entra/agent-id/aspnet-core-authenticate-users).
+- A credential on the agent identity blueprint. For local testing, use the [certificate registered during provisioning](https://learn.microsoft.com/en-us/entra/agent-id/create-single-instance-agent#add-a-certificate-for-confidential-clients) and the [local certificate configuration](https://learn.microsoft.com/en-us/entra/agent-id/call-api-custom#configure-a-local-development-credential). For production, configure a [managed identity federated credential](https://learn.microsoft.com/en-us/entra/agent-id/create-blueprint#configure-credentials-for-the-agent-identity-blueprint).
+- An existing custom API's delegated scope, HTTPS endpoint, and user authorization requirements, or permission to set up the local test API.
+- The management client and consent permissions from the authentication walkthrough, to grant the test user's downstream access.
+- An app role assigned to the user if the agent uses [app roles to control access](https://learn.microsoft.com/en-us/entra/agent-id/control-user-access-agents).
 
-### 前提条件
+The authentication walkthrough establishes client-to-agent consent. You also need agent-to-API consent; one grant doesn't replace the other.
 
-始める前に、以下のことを確認してください:
+### Prepare a downstream API
 
-- [エージェント ID ブループリント](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-blueprint)。 エージェント ID ブループリント アプリ ID (クライアント ID) を記録します。
-- [エージェント ID](https://learn.microsoft.com/ja-jp/entra/agent-id/create-delete-agent-identities)。
-- ユーザー認証を処理するためにMicrosoft Entraに登録されているクライアント アプリケーション。
-- [OAuth 2.0 承認コード フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-auth-code-flow)に関する知識。
-- この記事のトークン検証と OBO サンプルを使用する予定の場合は、ASP.NET Core Web API を実行する機能。
+For an existing API, ask its owner for the application (client) ID, enterprise application object ID, fully qualified delegated scope, HTTPS endpoint, and test user's access requirements. Skip the local API steps only when that API is ready to validate and authorize delegated requests.
 
-管理者の承認には、次のものが必要です。
+To create an isolated local API:
 
-- [管理者アクセス](https://learn.microsoft.com/ja-jp/entra/agent-id/grant-agent-access-microsoft-365)を使用してアプリケーションのアクセス許可に同意します。
+1. [Register a single-tenant application](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app) named **Agent downstream test API**.
+2. [Expose a delegated permission](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-configure-app-expose-web-apis) with application ID URI `api://<custom-api-client-id>` and scope value `read_data`. Record the scope's GUID. In the app manifest, set `api.requestedAccessTokenVersion` to `2`.
+3. Record the corresponding enterprise application's **Object ID** for consent. Don't use its client ID in place of this object ID.
+4. Create a web API project in a separate directory:
 
-### アクセス許可と同意
+    ```dotnetcli
+    dotnet new webapi --framework net10.0 --name DownstreamApi
+    cd DownstreamApi
+    dotnet add package Microsoft.Identity.Web --version 4.17.0
+    ```
+5. Configure `AzureAd` in this project's `appsettings.json` with `Instance` set to `https://login.microsoftonline.com/`, your `TenantId`, and `ClientId` set to the **downstream API's** client ID. This resource API validates tokens and doesn't need a client credential.
+6. Replace this project's `Program.cs` with:
 
-エージェントがユーザーの代わりに動作できるようにするには、ユーザーまたは管理者が必要なアクセス許可に同意する必要があります。 アクセス許可を付与するには、次の 2 つの方法があります。
+    ```csharp
+    using Microsoft.Identity.Web;
+    using Microsoft.Identity.Web.Resource;
+    
+    var builder = WebApplication.CreateBuilder(args);
+    builder.Services.AddMicrosoftIdentityWebApiAuthentication(builder.Configuration);
+    builder.Services.AddAuthorization();
+    var app = builder.Build();
+    app.UseAuthentication();
+    app.UseAuthorization();
+    
+    app.MapGet("/user-data", (HttpContext context) =>
+    {
+        context.VerifyUserHasAnyAcceptedScope("read_data");
+        return Results.Ok(new
+        {
+            objectId = context.User.GetObjectId(),
+            tenantId = context.User.GetTenantId()
+        });
+    }).RequireAuthorization();
+    
+    app.Run();
+    ```
+7. Run `dotnet run --urls https://localhost:5002` and leave this terminal open. Use the trusted development certificate from the authentication walkthrough.
 
-- **継承可能なアクセス許可**: エージェント ID が自動的に継承されるように、ブループリントのアクセス許可を事前認証します。
-- **同意を要求**する: リダイレクト URI を登録し、OAuth 要求を通じて同意を付与するか、管理者の同意エンドポイントを使用するようにユーザーまたは管理者に求めます。
+The test endpoint returns only the authenticated caller's identity. For real data, enforce the user's access to each requested resource as well as the delegated scope. A scope alone doesn't authorize access to another user's records.
 
-#### 継承可能なアクセス許可を使用する
+### Grant downstream access
 
-委任されたスコープとアプリケーション ロールの基本セットを事前に認証するように、エージェント ID ブループリントに継承可能なアクセス許可を構成します。 ブループリントから作成されたエージェント ID は、対話型の同意プロンプトなしでこれらのアクセス許可を自動的に継承します。 詳細については、「 [エージェント ID ブループリントの継承可能なアクセス許可を構成する」を](https://learn.microsoft.com/ja-jp/entra/agent-id/configure-inheritable-permissions-blueprints)参照してください。
+Declare the API's delegated scope on the blueprint using [Declare the API permissions](https://learn.microsoft.com/en-us/entra/agent-id/create-single-instance-agent#declare-the-api-permissions). Use the downstream API's client ID for `resourceAppId` and its scope GUID with `"type": "Scope"`. A declaration isn't consent.
 
-#### 同意を要求
-
-OAuth フローを通じて同意を要求するには、まず、エージェント ID ブループリントをリダイレクト URI で構成する必要があります。 ブループリントの場合、リダイレクト URI は **Web アプリケーション** の種類である必要があります。 アプリ登録のリダイレクト URI とは異なり、ブループリントのリダイレクト URI を使用して委任されたアクセス許可トークンを取得することはできません。 OAuth2 要求では `response_type=none` のみがサポートされています。つまり、要求レコードは同意のみであり、トークンは返されません。
-
-##### リダイレクト URI を登録する
-
-## [マイクロソフト グラフ API](#tab/microsoft-graph-api)
-エージェント ID ブループリントのリダイレクト URI を更新するには、まず、委任されたアクセス許可 `AgentIdentityBlueprint.ReadWrite.All`を持つアクセス トークンを取得する必要があります。 次に、エージェント ID ブループリントのアプリケーション オブジェクトに PATCH 要求を送信します。
+Through the authorized management client, check for an existing grant:
 
 ```http
-PATCH https://graph.microsoft.com/beta/applications/<agent-blueprint-id>
-OData-Version: 4.0
+GET https://graph.microsoft.com/v1.0/oauth2PermissionGrants?$filter=clientId eq '<agent-identity-object-id>' and resourceId eq '<custom-api-service-principal-object-id>'
+```
+
+Follow pagination. If an applicable grant already includes the scope, reuse it. If a grant for this user lacks the scope, [update the OAuth2 permission grant](https://learn.microsoft.com/en-us/graph/api/oauth2permissiongrant-update) with the union of existing and required scopes. Otherwise, grant access for the same user who signs in through the test client:
+
+```http
+POST https://graph.microsoft.com/v1.0/oauth2PermissionGrants
 Content-Type: application/json
-Authorization: Bearer <token>
 
 {
-  "web": {
-    "redirectUris": [
-      "https://myagentapp.com/authorize"
+  "clientId": "<agent-identity-object-id>",
+  "resourceId": "<custom-api-service-principal-object-id>",
+  "consentType": "Principal",
+  "principalId": "<user-object-id>",
+  "scope": "read_data"
+}
+```
+
+Expect `201 Created` and save the grant's `id` for cleanup. For an existing API, replace `read_data` with its scope value, without the `api://` prefix. For other consent options, see [Grant delegated permissions to an agent identity](https://learn.microsoft.com/en-us/entra/agent-id/grant-agent-access-microsoft-365).
+
+### Configure the blueprint credential
+
+Keep the agent API's existing `AzureAd` settings from the authentication walkthrough. Add the credential for where you run the API.
+
+## [Local workstation](#tab/local)
+Follow [Configure a local development credential](https://learn.microsoft.com/en-us/entra/agent-id/call-api-custom#configure-a-local-development-credential) to add the registered certificate in `appsettings.Development.json` and supply its password through the environment.
+
+Keep the tenant ID and agent client ID from the authentication walkthrough. Don't use the downstream API's client ID for the agent, and don't add a managed identity credential to the local configuration.
+
+## [Azure host](#tab/azure)
+Use the following `appsettings.json` configuration only on an Azure host with the specified managed identity assigned and its federated credential configured on the blueprint. Signing in to Azure CLI on your workstation doesn't make this configuration work locally.
+
+```json
+{
+  "AzureAd": {
+    "Instance": "https://login.microsoftonline.com/",
+    "TenantId": "<tenant-id>",
+    "ClientId": "<agent-client-id>",
+    "ClientCredentials": [
+      {
+        "SourceType": "SignedAssertionFromManagedIdentity",
+        "ManagedIdentityClientId": "<managed-identity-client-id>"
+      }
     ]
   }
 }
 ```
 
-## [Microsoft Graph PowerShell](#tab/microsoft-graph-powershell)
-Microsoft Graph PowerShell を使用して、エージェント ID ブループリントをリダイレクト URI で更新します。
-
-```powershell
-Connect-MgGraph -Scopes "AgentIdentityBlueprint.ReadWrite.All" -TenantId <your-tenant-id>
-
-$applicationId = "<agent-blueprint-id>"
-$web = @{
-    redirectUris= @(
-        "https://myagentapp.com/authorize"
-    )
-}
-
-$body = @{
-    web   =  $web
-}
-
-Invoke-MgGraphRequest -Method PATCH `
-        -Uri "https://graph.microsoft.com/beta/applications/$applicationId" `
-        -Headers @{ "OData-Version" = "4.0" } `
-        -Body ($body | ConvertTo-Json)
-```
-
 ---
 
-##### ユーザーの同意を要求する
+Warning
 
-エージェントがユーザーの代わりに動作する前に、ユーザーは必要なアクセス許可に同意する必要があります。 ユーザーの同意要求はトークンを返しません。 代わりに、ユーザーがエージェントに代わって動作するアクセス許可を付与したことを記録します。 トークンの取得は、 ユーザーの認証とトークンの要求で行われます。
+Client secrets shouldn't be used as client credentials in production environments for agent identity blueprints due to security risks. Instead, use more secure authentication methods such as [federated identity credentials (FIC) with managed identities](https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation-config-app-trust-managed-identity) or client certificates. These methods provide enhanced security by eliminating the need to store sensitive secrets directly within your application configuration.
 
-Important
+### Configure token validation and OBO
 
-**エージェント ID** ブループリント ID ではなく、`client_id` パラメーターでエージェント ID クライアント ID を使用します。
-
-ユーザーに同意を求めるメッセージを表示するには、承認 URL を作成し、その URL にユーザーをリダイレクトします。 エージェントは、チャット メッセージ内のリンクなど、さまざまな方法でこの URL を表示できます。
-
-```text
-https://login.microsoftonline.com/contoso.onmicrosoft.com/oauth2/v2.0/authorize?
-  client_id=<agent-identity-id>
-  &response_type=none
-  &redirect_uri=https%3A%2F%2Fmyagentapp.com%2Fauthorize
-  &response_mode=query
-  &scope=User.Read
-  &state=xyz123
-```
-
-ユーザーがこの URL を開くと、Microsoft Entra IDはサインインして同意を求めるメッセージを表示します。 同意すると、ユーザーはリダイレクト URI に送り返されます。
-
-ユーザーの同意承認 URL の主要なパラメーターは次のとおりです。
-
-- `client_id`: エージェント ID クライアント ID (エージェント ID ブループリント クライアント ID ではありません)。
-- `response_type`: この要求では同意のみが記録されるため、 `none` に設定されます。 トークンの取得では、「ユーザーの`response_type=code`のを使用します。
-- `redirect_uri`: エージェント ID ブループリントで構成されたリダイレクト URI と正確に一致する必要があります。
-- `scope`: 必要な委任されたアクセス許可 (たとえば、 `User.Read`) を指定します。
-- `state`: 要求とコールバックの間の状態を維持するための省略可能なパラメーター。
-
-OAuth 承認の概念の詳細については、Microsoft ID プラットフォーム の Permissions と同意に関するページを参照してください。
-
-##### すべてのユーザーの管理者の同意を要求する
-
-エージェントは、テナント内のすべてのユーザーに対してエージェントに同意を付与できる、Microsoft Entra ID管理者に承認を要求することもできます。 テナントで構成されている同意設定によっては、管理者の同意が必要になる場合があります。
-
-テナント全体の管理者の同意を付与するには、管理者に次の URL を指示します。 `client_id` パラメーターでエージェント ID を使用します。
-
-```text
-https://login.microsoftonline.com/contoso.onmicrosoft.com/v2.0/adminconsent
-?client_id=<agent-identity-id>
-&scope=User.Read
-&redirect_uri=<redirect-uri>
-&state=xyz123
-```
-
-管理者が同意を付与すると、アクセス許可はテナント全体に適用されます。 ユーザーはもう一度同意する必要はありません。
-
-注
-
-ブループリントでリダイレクト URI を構成し、同意要求に `state` パラメーターを含めます。 同意が付与されると、確認を表示できるリダイレクト URI にユーザーが送信されます。 エンドポイントでは、 `state` パラメーターを使用して、そのアクセス許可が付与されたことを追跡できます。 シングルテナント エージェントの場合は、テナント ID が既にわかっているため、同意が付与されるまでトークン要求を再試行することもできます。
-
-### ユーザーを認証し、トークンを要求する
-
-同意が付与されると、クライアント アプリ (フロントエンドやモバイル アプリなど) が OAuth 2.0 承認コード要求を開始して、対象ユーザーがエージェント ID ブループリントであるトークンを取得します。 この手順では、 `client_id` は、エージェント ID またはエージェント ID ブループリントではなく、クライアント アプリ独自の登録済みアプリケーション ID を参照します。
-
-注
-
-この要求の `redirect_uri` は、前の同意手順で構成されたブループリントのリダイレクト URI ではなく、 **クライアント アプリ** の登録に属しています。
-
-1. 次のパラメーターを使用して、ユーザーを Microsoft Entra ID 承認エンドポイントにリダイレクトします。
-
-    ```http
-    GET https://login.microsoftonline.com/<your-tenant-id>/oauth2/v2.0/authorize?client_id=<client-app-id>
-    &response_type=code
-    &redirect_uri=<redirect_uri>
-    &response_mode=query
-    &scope=api://<agent-blueprint-id>/access_agent
-    &state=abc123
-    ```
-2. ユーザーがサインインすると、アプリはリダイレクト URI で承認コードを受け取ります。 アクセス トークンの承認コードをExchangeします。
-
-    ```http
-    POST https://login.microsoftonline.com/<your-tenant-id>/oauth2/v2.0/token
-    Content-Type: application/x-www-form-urlencoded
-    
-    client_id=<client-app-id>
-    &grant_type=authorization_code
-    &code=<authorization_code>
-    &redirect_uri=<redirect_uri>
-    &scope=api://<agent-blueprint-id>/access_agent
-    &client_secret=<client-secret>
-    ```
-
-    機密クライアントを使用している場合にのみ、 `client_secret` パラメーターを含めます。
-
-    JSON 応答には、エージェントの API へのアクセスに使用できるアクセス トークンが含まれています。
-
-### アクセス トークンを検証する
-
-Web API は、エージェントが動作する前に受信アクセス トークンを検証する必要があります。承認されたライブラリを常に使用してトークンを検証します。 独自のトークン検証コードを記述しないでください。
-
-1. `Microsoft.Identity.Web` NuGet パッケージをインストールします。
-
-    ```bash
-    dotnet add package Microsoft.Identity.Web
-    ```
-2. ASP.NET Core Web API プロジェクトで、Microsoft Entra ID認証を実装します。
-
-    ```csharp
-    // Program.cs
-    using Microsoft.AspNetCore.Authentication.JwtBearer;
-    using Microsoft.Identity.Web;
-    
-    var builder = WebApplication.CreateBuilder(args);
-    
-    builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-        .AddMicrosoftIdentityWebApi(builder.Configuration.GetSection("AzureAd"));
-    
-    var app = builder.Build();
-    
-    app.UseAuthentication();
-    app.UseAuthorization();
-    ```
-3. `appsettings.json` ファイルで認証資格情報を構成します。
-
-    Warnung
-
-    セキュリティ リスクのために、エージェント ID ブループリントの運用環境では、クライアント シークレットをクライアント資格情報として使用しないでください。 代わりに、マネージド ID またはクライアント証明書を使用 [するフェデレーション ID 資格情報 (FIC)](https://learn.microsoft.com/ja-jp/entra/workload-id/workload-identity-federation-config-app-trust-managed-identity) などのより安全な認証方法を使用してください。 これらの方法により、アプリケーション構成内に機密性の高いシークレットを直接格納する必要がなくなり、セキュリティが強化されます。
-
-    ```json
-    "AzureAd": {
-        "Instance": "https://login.microsoftonline.com/",
-        "TenantId": "<your-tenant-id>",
-        "ClientId": "<agent-blueprint-id>",
-        "Audience": "<agent-blueprint-id>",
-        "ClientCredentials": [
-            {
-                "SourceType": "ClientSecret",
-                "ClientSecret": "your-client-secret"
-            }
-        ]
-    }
-    ```
-
-Microsoft.Identity.Web の詳細については、[Microsoft.Identity.Web ドキュメント](https://learn.microsoft.com/ja-jp/entra/msal/dotnet/microsoft-identity-web/)をご参照ください。
-
-### ユーザー要求を検証する
-
-アクセス トークンの検証後、エージェントはユーザーを識別し、承認チェックを実行できます。 次の API ルートの例では、アクセス トークンからユーザー要求を抽出し、API 応答で返します。
+Replace the agent API's `Program.cs` from the authentication walkthrough with the following code and the endpoint in **Call the API**, in that order. Don't append a second application builder or a second `app.Run()`. This version adds token acquisition and uses an in-memory token cache for the local test.
 
 ```csharp
-app.MapGet("/hello-agent", (HttpContext httpContext) =>
-{   
-    var claims = httpContext.User.Claims.Select(c => new
-    {
-        Type = c.Type,
-        Value = c.Value
-    });
+using System.Net.Http.Headers;
+using Microsoft.Identity.Abstractions;
+using Microsoft.Identity.Web;
+using Microsoft.Identity.Web.Resource;
 
-    return Results.Ok(claims);
-})
-.RequireAuthorization();
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services
+    .AddMicrosoftIdentityWebApiAuthentication(builder.Configuration)
+    .EnableTokenAcquisitionToCallDownstreamApi()
+    .AddInMemoryTokenCaches();
+
+builder.Services.AddHttpClient();
+builder.Services.AddAuthorization();
+
+var app = builder.Build();
+
+app.UseAuthentication();
+app.UseAuthorization();
+
+app.MapGet("/whoami", (HttpContext context) =>
+{
+    context.VerifyUserHasAnyAcceptedScope("access_agent");
+    return Results.Ok(new
+    {
+        objectId = context.User.GetObjectId(),
+        tenantId = context.User.GetTenantId()
+    });
+}).RequireAuthorization();
 ```
 
-### ダウンストリーム API のトークンを取得する
+### Call the API
 
-対話型エージェントは、ユーザーのトークンを検証した後、アクセス トークンを要求して、ユーザーに代わってダウンストリーム API を呼び出すことができます。 On-Behalf-Of (OBO) フローを使用すると、エージェントは以下のことが可能です。
+Use `CreateAuthorizationHeaderForUserAsync` with the authenticated `HttpContext.User`. Microsoft.Identity.Web uses the validated incoming access token as the OBO assertion and authenticates with the configured shared client ID and blueprint credential.
 
-- クライアントからアクセス トークンを受け取ります。
-- Microsoft Graph などのダウンストリーム API の新しいアクセス トークンに交換します。
-- その新しいトークンを使用して、元のユーザーの代わりに保護されたリソースにアクセスします。
+Append this endpoint after the `/whoami` mapping in the previous block. Keep `/whoami` so you can compare the inbound and downstream identities. Replace the client ID, scope value, and URL with your API's values. For the local test API, use `read_data` and `https://localhost:5002/user-data`.
 
-- Microsoft Identity Web
-- MICROSOFT GRAPH SDK
+```csharp
+app.MapGet("/custom-api-for-user", async (
+    HttpContext context,
+    IAuthorizationHeaderProvider authorizationHeaderProvider,
+    IHttpClientFactory httpClientFactory) =>
+{
+    context.VerifyUserHasAnyAcceptedScope("access_agent");
 
-`Microsoft.Identity.Web` ライブラリは、トークン交換を自動的に処理することで OBO の実装を簡略化するため、プロトコルに従ってフローを手動で実装する必要はありません。
+    string authorizationHeader = await authorizationHeaderProvider
+        .CreateAuthorizationHeaderForUserAsync(
+            ["api://<custom-api-client-id>/<delegated-scope>"],
+            claimsPrincipal: context.User);
 
-1. 必要な NuGet パッケージをインストールします。
+    HttpClient client = httpClientFactory.CreateClient();
+    client.DefaultRequestHeaders.Authorization =
+        AuthenticationHeaderValue.Parse(authorizationHeader);
 
-    ```bash
-    dotnet add package Microsoft.Identity.Web
-    dotnet add package Microsoft.Identity.Web.AgentIdentities
-    ```
-2. ASP.NET Core Web API プロジェクトで、Microsoft Entra ID認証の実装を更新します。
+    using HttpResponseMessage response =
+        await client.GetAsync("https://api.contoso.com/user-data");
+    response.EnsureSuccessStatusCode();
 
-    ```csharp
-    // Program.cs
-    using Microsoft.AspNetCore.Authorization;
-    using Microsoft.Identity.Abstractions;
-    using Microsoft.Identity.Web;
-    using Microsoft.Identity.Web.Resource;
-    using Microsoft.Identity.Web.TokenCacheProviders.InMemory;
-    
-    var builder = WebApplication.CreateBuilder(args);
-    
-    builder.Services.AddMicrosoftIdentityWebApiAuthentication(builder.Configuration)
-        .EnableTokenAcquisitionToCallDownstreamApi();
-    builder.Services.AddAgentIdentities();
-    builder.Services.AddInMemoryTokenCaches();
-    
-    var app = builder.Build();
-    
-    app.UseAuthentication();
-    app.UseAuthorization();
-    
-    app.Run();
-    ```
-3. エージェント API で、受信ユーザー アクセス トークンをエージェント ID の新しいアクセス トークンと交換します。 `Microsoft.Identity.Web` は、受信アクセス トークンを検証し、代理トークン交換を処理します。
+    return Results.Content(
+        await response.Content.ReadAsStringAsync(),
+        response.Content.Headers.ContentType?.ToString());
+})
+.RequireAuthorization();
 
-    ```csharp
-    app.MapGet("/agent-obo-user", async (HttpContext httpContext) =>
-    {
-        string agentIdentity = "<your-agent-identity>";
-        IAuthorizationHeaderProvider authorizationHeaderProvider = httpContext.RequestServices.GetService<IAuthorizationHeaderProvider>()!;
-        AuthorizationHeaderProviderOptions options = new AuthorizationHeaderProviderOptions().WithAgentIdentity(agentIdentity);
-    
-        string authorizationHeaderWithUserToken = await authorizationHeaderProvider.CreateAuthorizationHeaderForUserAsync(["https://graph.microsoft.com/.default"], options);
-    
-        var response = new { header = authorizationHeaderWithUserToken };
-        return Results.Json(response);
-    })
-    .RequireAuthorization();
-    ```
+app.Run();
+```
 
-Microsoft Graph SDK を使用している場合は、`GraphServiceClient` を使用してMicrosoft Graphを認証できます。
+The returned authorization header includes the `Bearer` scheme. Send it only to the intended custom API, and don't return or log it.
 
-1. 必要な NuGet パッケージをインストールします。
+The custom API must validate the token and enforce both the delegated scope and resource-level access for the user. For protocol details, see [OAuth protocols in Microsoft Entra Agent ID](https://learn.microsoft.com/en-us/entra/agent-id/agent-oauth-protocols#hosted-agent-that-acts-for-a-signed-in-user) and the [OAuth 2.0 On-Behalf-Of flow](https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-on-behalf-of-flow).
 
-    ```bash
-    dotnet add package Microsoft.Identity.Web
-    dotnet add package Microsoft.Identity.Web.AgentIdentities
-    dotnet add package Microsoft.Identity.Web.GraphServiceClient
-    ```
-2. ASP.NET Core Web API プロジェクトで、認証を構成し、Microsoft Graphのサポートを追加します。
+### Verify delegated access
 
-    ```csharp
-    // Program.cs
-    using Microsoft.AspNetCore.Authorization;
-    using Microsoft.Identity.Web;
-    using Microsoft.Identity.Web.TokenCacheProviders.InMemory;
-    
-    var builder = WebApplication.CreateBuilder(args);
-    
-    builder.Services.AddMicrosoftIdentityWebApiAuthentication(builder.Configuration)
-        .EnableTokenAcquisitionToCallDownstreamApi();
-    builder.Services.AddAgentIdentities();
-    builder.Services.AddInMemoryTokenCaches();
-    builder.Services.AddMicrosoftGraph();
-    
-    var app = builder.Build();
-    
-    app.UseAuthentication();
-    app.UseAuthorization();
-    
-    app.Run();
-    ```
-3. サービス プロバイダーから `GraphServiceClient` を取得し、エージェント ID を使用Microsoft Graph API を呼び出します。
+1. If the downstream API isn't already running, start it at `https://localhost:5002`. Leave it running while you start the agent API in its own terminal with `dotnet run --urls https://localhost:5001`.
+2. In the [test client](https://learn.microsoft.com/en-us/entra/agent-id/aspnet-core-authenticate-users#run-the-test-client), change only the request URL from `https://localhost:5001/whoami` to `https://localhost:5001/custom-api-for-user`. Keep the requested scope as `api://<agent-client-id>/access_agent`, not the downstream scope.
+3. Run the test client and sign in as the user in both consent grants. Expect `HTTP 200`. For the local API, the response must contain the same user and tenant IDs returned by `/whoami`.
+4. Call the agent endpoint without a bearer token. Expect `401`. A token issued for the agent must also be rejected if sent directly to the downstream API because its audience is wrong.
+5. For an existing API, test a resource the signed-in user isn't allowed to access. The local identity-only endpoint doesn't expose another user's records, so this resource-level test doesn't apply to it.
 
-    ```csharp
-    app.MapGet("/agent-obo-user", async (HttpContext httpContext) =>
-    {
-        string agentIdentity = "<your-agent-identity>";
-    
-        GraphServiceClient graphServiceClient = httpContext.RequestServices.GetService<GraphServiceClient>()!;
-        var me = await graphServiceClient.Me.GetAsync(r => r.Options.WithAuthenticationOptions(
-            o =>
-            {
-                o.WithAgentIdentity(agentIdentity);
-            }));
-        return me.UserPrincipalName;
-    })
-    .RequireAuthorization();
-    ```
+If either API exposes another delegated scope, you can also run a scope-negative test against it. For a direct call from the test client, declare and grant that client the alternate scope on the target API. Request only that scope, then send the resulting token directly to that API's endpoint and confirm rejection. The token must have the target API's audience but lack the endpoint's required scope. If you instead test a downstream token acquired through OBO, the alternate downstream grant belongs to the agent identity, not the upstream test client. The minimal local setup doesn't define alternate scopes, so these tests are optional. Don't treat the wrong-audience test as a substitute.
 
-内部的には、OBO フローには 2 つのトークン交換が含まれます。最初に、エージェント ID ブループリントはクライアント資格情報を使用して交換トークンを取得し、次にエージェント ID はそのトークンをダウンストリーム API トークンのユーザーのアクセス トークンと共に交換します。 HTTP 要求形式やトークン検証の詳細など、プロトコルの完全なチュートリアルについては、 [エージェントでの On-behalf-of フローを](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-on-behalf-of-oauth-flow)参照してください。
+If OBO reports missing consent, check front-end access to the agent separately from the agent's downstream permission. OBO can't display an interactive consent prompt. Record correlation IDs for failures, not tokens or assertions.
+
+### Clean up the local test
+
+Stop the three projects. Through the management client, delete test-only grants with `DELETE https://graph.microsoft.com/v1.0/oauth2PermissionGrants/<grant-id>` before deleting their client or resource registrations. Delete the test client's and downstream API's app registrations only if you created them for this test. For a test-only agent, follow [Delete agent identity objects](https://learn.microsoft.com/en-us/entra/agent-id/howto-delete-agent-identity). Don't delete shared registrations, scopes, or grants.
 <!-- /MSL-PAGE -->
 
 ---
@@ -7377,14 +6357,14 @@ Microsoft Graph SDK を使用している場合は、`GraphServiceClient` を使
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/key-concepts
 - Service: entra-id / agent-id
-- Article date: 2026-04-03
+- Article date: 2026-11-06
 - Summary: AI 認証におけるエージェント ID の役割を確認します。 一意の識別子、トークンの使用状況、およびシステムへのセキュリティで保護されたアクセスを可能にする方法について説明します。
 
-Microsoft エージェント ID プラットフォームは、エンタープライズ環境で動作する AI エージェント専用に設計された特殊な ID コンストラクトを提供します。 これらの ID コンストラクトにより、従来のユーザー ID やアプリケーション ID とは異なるセキュリティで保護された認証と承認のパターンが可能になり、自律 AI システムの固有の要件に対処できます。
+エージェント ID を使用すると、AI エージェントは API やその他のリソースに対して認証を行うことができます。 そのエージェント ID のブループリントには認証設定と資格情報が格納されており、エージェント ID はリソースへのアクセス権を取得します。 たとえば、保護された API を読み取るエージェントには、ブループリント、エージェント ID、およびその API を呼び出すためのアクセス許可が必要です。
 
-この記事では、エージェント ID 管理の基礎となる主要な概念 (エージェント ID、エージェント ID ブループリント、およびそれらのサポート コンポーネント) について説明します。 これらの概念を理解することは、AI エージェントのセキュリティで保護されたスケーラブルな認証パターンを実装する必要がある開発者にとって不可欠です。
+この記事では、それらのオブジェクト、それらを管理する担当者、セットアップ時に記録する識別子について説明します。 ここで説明されているすべてのオブジェクトを作成する必要はありません。シナリオに適した[エージェント統合パスを選択する](https://learn.microsoft.com/ja-jp/entra/agent-id/choose-agent-integration-path)に記載の手順に従ってください。
 
-エージェント ID アーキテクチャは階層モデルに従います。エージェント ID ブループリントは、それぞれが個別の ID と機能を持つ複数のエージェント インスタンスを作成するためのテンプレートとして機能します。 このアプローチにより、一元的な管理が可能になり、多様な AI エージェントのデプロイ シナリオに必要な柔軟性が提供されます。
+エージェント ID ブループリントは、1 つ以上のエージェント ID の構成を定義します。 マルチインスタンス モードでは、個別の子 ID 用のテンプレートが提供されます。 単一インスタンス モードでは、ブループリントとその 1 つのエージェント ID が 1 つの OAuth クライアント ID を共有し、ブループリントのプリンシパルは存在しません。
 
 ### コア ID の概念
 
@@ -7392,15 +6372,15 @@ Microsoft エージェント ID プラットフォームは、エンタープラ
 
 #### エージェント識別子
 
-エージェント ID は、AI エージェントがシステムに対する認証とリソースへのアクセスに使用するプライマリ ID です。 ユーザー アカウントとは異なり、エージェント ID には独自の資格情報がありません。 エージェント ID ブループリントによって発行されたトークンを使用して認証します。 詳細については、「 [エージェント ID」を](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-identities)参照してください。
+エージェント ID は、AI エージェントがシステムに対する認証とリソースへのアクセスに使用するプライマリ ID です。 資格情報は、必要な場合、ID ではなくそのブループリント上で構成されます。 マルチインスタンス エージェント ID は、ブループリントのなりすましを通じて認証を行います。 単一インスタンスのエージェント ID は、共有クライアント ID を使用してトークンを直接要求します。パブリック クライアントはクライアント資格情報を送信しません。 詳細については、「 [エージェント ID」を](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-identities)参照してください。
 
 #### エージェント ID ブループリント
 
-エージェント ID ブループリントは、Microsoft Entra ID内のオブジェクトであり、1 つ以上のエージェント ID のテンプレートと認証基盤として機能します。 ブループリントは資格情報を保持し、資格情報を使用して、そこから作成されたすべてのエージェント ID に代わってトークンを取得します。 ブループリントに適用されるポリシーと設定 (条件付きアクセスなど) は、そのすべてのエージェント ID に対して有効になります。 詳細については、「 [エージェント ID ブループリント」を](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-blueprint)参照してください。
+エージェント ID ブループリントは、1 つ以上のエージェント ID の認証設定とその他の構成を定義するMicrosoft Entra ID内のオブジェクトです。 [インスタンス モード](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-blueprint#instance-modes-preview)によって、同一性関係とトークンの取得パターンが決まります。 ブループリントに適用されるポリシーと設定 (条件付きアクセスなど) は、そのエージェント ID に対して有効になります。 詳細については、「 [エージェント ID ブループリント」を](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-blueprint)参照してください。
 
 #### エージェント ID 設計図の主例
 
-ブループリントをテナントに追加すると、Microsoft Entra が対応するプリンシパル オブジェクトを作成します。 エージェント ID ブループリント プリンシパルは、テナント内のブループリントのプレゼンスを記録し、トークンを取得して監査ログに表示できるようにするMicrosoft Entra オブジェクトです。 詳細については、「 [エージェント ID ブループリント プリンシパル」を](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-blueprint#agent-identity-blueprint-principals)参照してください。
+マルチインスタンス ブループリントには、テナント内の対応するブループリント プリンシパルが必要です。 マネージド作成エクスペリエンスでは両方のオブジェクトを作成できますが、Microsoft Graphを使用してブループリントを作成しても、そのプリンシパルは作成されません。 自分でプロビジョニングするときは、[エージェント ブループリント プリンシパルを作成](https://learn.microsoft.com/ja-jp/entra/agent-id/create-blueprint#create-an-agent-blueprint-principal) に従います。 このオブジェクトは、テナント内のブループリントの存在を記録し、トークンを取得して監査ログに表示できるようにします。 単一インスタンスのブループリントにはブループリント プリンシパルがありません。
 
 #### 従来のサービス プリンシパル (AI エージェントには推奨されません)
 
@@ -7416,7 +6396,7 @@ Microsoft エージェント ID プラットフォームは、エンタープラ
 
 #### 対話型エージェント
 
-対話型エージェントは、サインインしているユーザーに代わって、多くの場合、チャット インターフェイスを介して、特定のタスクをオンデマンドで実行します。 タスクには、顧客データを分析して販売に関する推奨事項を確認したり、サポートに関する質問に回答したりして、担当者へのエスカレーションを行ったりします。 これらのエージェントには、On-Behalf-Of (OBO) 認証フローを使用してユーザーに代わって動作できるようにする Microsoft Entra の委任されたアクセス許可が付与されます。 一般的なシナリオとしては、カスタマー サポート アシスタント、リサーチ ヘルパー、リアルタイム コラボレーション エージェントなどがあります。
+対話型エージェントは、サインインしているユーザーの代わりに、多くの場合、チャット インターフェイスを介してタスクを実行します。 たとえば、顧客データの分析やサポートに関する質問への回答などがあります。 委任されたアクセス許可によるアクセスは、クライアントに付与されたアクセス許可とユーザー自身のアクセスの範囲に制限されます。 ローカル パブリック クライアントは、PKCE で承認コード フローを使用します。 ユーザー トークンを受け取るホステッド エージェント API は、On-Behalf-of (OBO) フローを使用してダウンストリーム API をそのユーザーとして呼び出します。
 
 #### 自律エージェント
 
@@ -7431,7 +6411,7 @@ Microsoft エージェント ID プラットフォームは、エンタープラ
 エージェント ID プラットフォームでは、技術的な管理とビジネスアカウンタビリティを分離する管理モデルが導入され、過剰なアクセス許可なしで運用管理とコンプライアンスの監視が保証されます。 エージェントの管理ロールには、所有者、マネージャー、およびスポンサーが含まれます。
 
 - **所有者は** 、エージェントの技術管理者として機能し、運用面と構成面を処理します。
-- **スポンサーは、エージェントに** ビジネスアカウンタビリティを提供し、技術的な管理アクセスなしでライフサイクルの決定を行います。
+- **スポンサー**は、エージェントのビジネス上の責任を担い、技術的な管理アクセスなしでライフサイクルの決定を行います。
 - **マネージャーは、** エージェントのユーザー アカウントの雇用マネージャーまたは運用所有者として指定されている人間のユーザーです。
 
 詳細については、「[エージェント ID の管理関係 (所有者、スポンサー、およびマネージャー)](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-owners-sponsors-managers)」を参照してください。
@@ -7439,6 +6419,53 @@ Microsoft エージェント ID プラットフォームは、エンタープラ
 ### Microsoft Entra ID 認証 SDK (サイドカー)
 
 Microsoft Entra ID認証 SDK (サイドカー) は、Microsoft ID プラットフォームに登録されているエージェントのトークンの取得、検証、およびセキュリティで保護されたダウンストリーム API 呼び出しを処理するコンテナー化された Web サービスです。 アプリケーションと共にコンパニオン コンテナーとして実行されるため、ID ロジックを専用サービスにオフロードできます。 詳細については、「[Microsoft Entra ID認証 SDK (サイドカー)](https://learn.microsoft.com/ja-jp/entra/msidweb/agent-id-sdk/overview)」を参照してください。
+
+### シナリオの識別子を記録する
+
+セットアップを完了する際に、これらの値を記録します。 チュートリアルに必要な行だけを使用してください。これらのテーブルにあるすべてのオブジェクトを作成する必要はありません。 アプリケーション (クライアント) ID は、OAuth クライアントまたはリソースを識別します。 オブジェクト ID は、1 つのテナント内の 1 つのディレクトリ オブジェクトを識別します。 両方が GUID の場合でも、これらは相互に置き換え可能ではありません。
+
+#### テナントと管理クライアント
+
+管理クライアントは、選択されたテナント内のマネージド IDをプロビジョニングして構成します。 そのクライアント ID は、エージェントのランタイム クライアント ID ではありません。
+
+| エージェント ID 識別子 | 識別子のソース | 必須の操作またはフィールド |
+| --- | --- | --- |
+| テナント ID | ディレクトリの **テナント ID**。 | 管理要求の対象となる機関とテナント。 |
+| 管理クライアント ID | 個別の管理アプリの **アプリケーション (クライアント) ID**。 | `Connect-MgGraph -ClientId`。 これはエージェントのランタイム クライアント ID ではありません。 |
+
+#### ブループリントとエージェントの ID
+
+ディレクトリ操作にはオブジェクト ID を使用し、OAuth 要求にはクライアント ID を使用します。 単一インスタンス のプロビジョニングでは、ブループリント オブジェクト ID が使用されます。fleet プロビジョニングでは、そのクライアント ID が使用されます。
+
+| エージェント ID 識別子 | 識別子ソース | 必須の操作またはフィールド |
+| --- | --- | --- |
+| ブループリント オブジェクト ID | ブループリント作成の応答内のの `id`。 | Microsoft Graph `/applications/{id}` の更新 (資格情報、リダイレクト URI、スコープなど)。 単一インスタンスのプロビジョニングでも、`agentIdentityBlueprintId` にはこの値が使用されます。 |
+| ブループリント クライアント ID | ブループリント作成の応答内のの `appId`。 | ブループリント認証とその `api://` 識別子 URI。 フリート プロビジョニングは、`agentIdentityBlueprintId` にこの値を使用します。 |
+| ブループリント プリンシパル オブジェクト ID | ブループリントのプリンシパル作成応答内の `id`。 フリート シナリオのみ。 | 構成されたアクセス許可の継承を含む、ブループリントのテナント サービス プリンシパルに対する操作。 単一インスタンス エージェントに対してこのオブジェクトを作成しないでください。 |
+| エージェント オブジェクト ID | エージェント ID 作成の応答内の `id`。 | Microsoft Graph `/servicePrincipals/{id}`、割り当て、および`oauth2PermissionGrants.clientId`。 その grant フィールドという名前にもかかわらず、OAuth クライアント ID ではなく、エージェントのサービス プリンシパル オブジェクト ID を受け取ります。 |
+| エージェント クライアント ID | エージェントの ID に関する `appId`。 | ランタイム OAuth リクエスト。 クラウドまたはローカルの単一インスタンス エージェントは、そのブループリントのクライアント ID を共有します。フリート ID には個別のクライアント ID があります。 |
+
+#### リソースとアクセス許可
+
+リソース クライアント ID は API を識別します。 アクセス許可には、そのサービス プリンシパル オブジェクト ID が割り当てられ、スコープとロールの GUID によって、そのリソース内のアクセス許可が特定されます。
+
+| エージェント ID 識別子 | 識別子のソース | 必須の操作またはフィールド |
+| --- | --- | --- |
+| リソース クライアント ID | ダウンストリーム API アプリケーションの `appId`。 | トークンの対象、スコープ URI、および `requiredResourceAccess.resourceAppId`。 |
+| リソース サービス プリンシパル オブジェクト ID | 許可先テナントにおける、その API のサービス プリンシパルの `id`。 | アクセス許可付与における `resourceId`。 リソース クライアント ID に置き換えないでください。 |
+| 委譲されたスコープ ID と値 | API の `oauth2PermissionScopes[].id` と `.value`。 | GUID はアクセス許可宣言に含まれます。値 ( `read_data` など) はスコープ要求または委任された許可に含まれます。 |
+| アプリのロール ID | リソースの `appRoles[].id`。 | アプリケーションのアクセス許可の宣言とアプリ ロールの割り当て。 |
+
+#### 人間のユーザーと専用エージェント ユーザー
+
+どちらの値もディレクトリ オブジェクト ID であり、クライアント ID ではありません。 専用エージェント ユーザー アカウントは、OBO 要求において人間のユーザーに取って代わるものではありません。
+
+| エージェント ID 識別子 | 識別子のソース | 必須の操作またはフィールド |
+| --- | --- | --- |
+| 人間のユーザー オブジェクト ID | サインインしているユーザーのディレクトリ `id`。 | 手順でユーザーが必要な場合のユーザー固有の同意と所有権またはスポンサーシップ。 |
+| エージェント ユーザー オブジェクト ID | `id` は、オプションの専用エージェント ユーザーを作成するときに返されます。 | 人間ユーザーの OBO リクエストではなく、専用エージェント ユーザーの操作。 |
+
+資格情報はこのワークシートとは別に保管します。 ソース管理または共有のトラブルシューティング ノートにアクセス トークン、クライアント シークレット、秘密キー、または PFX パスワードを記録しないでください。
 <!-- /MSL-PAGE -->
 
 ---
@@ -7586,7 +6613,7 @@ Note
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/manage-agent-identities-admin
 - Service: entra-id / agent-id
-- Article date: 2026-05-01
+- Article date: 2026-11-06
 - Summary: 組織全体でエージェント ID を管理する方法について説明します。 Microsoft Entra 管理センターと条件付きアクセスを使用して、エージェントの表示、無効化、管理、監視を行います。
 
 Microsoft Entra エージェント IDでは、組織全体でエージェント ID を管理するための一元化されたツール セットが提供されます。 エージェント ID は、Microsoft Entra IDの個別の ID の種類であり、エージェントのワークロードに合わせて調整された分類、メタデータ、およびセキュリティ制御を備えた AI エージェント向けに設計されています。
@@ -7629,7 +6656,7 @@ Microsoft Entra 管理センターでは、テナント内のすべてのエー�
 ブループリントの管理ページでは、次のことができます。
 
 - **リンク されたエージェント ID の表示**: このブループリントから作成されたすべての子エージェント ID を表示します。
-- **ブループリント アクセスの管理: ブループリント**に割り当てられたアクセス許可を表示、管理、取り消します。
+- **ブループリント アクセスの管理**: ブループリントに割り当てられたアクセス許可を表示、管理、取り消します。
 - **所有者とスポンサーの管理**: 所有者は技術的な管理を処理しますが、スポンサーはエージェントの目的とライフサイクルの決定に対して責任を負います。
 - **監査ログの表示**: セキュリティとコンプライアンスの管理上の変更を追跡します。
 - **サインイン ログの表示**: 認証イベントを監視します。
@@ -7639,7 +6666,9 @@ Microsoft Entra 管理センターでは、テナント内のすべてのエー�
 
 ### ブループリントの継承可能なアクセス許可を構成する
 
-継承可能なアクセス許可により、エージェント ID は、OAuth 2.0 の委任されたアクセス許可スコープを親ブループリントから自動的に継承できます。 ブループリントで継承可能なアクセス許可を構成すると、新しく作成されたエージェント ID は、対話型のユーザーまたは管理者の同意プロンプトを必要とせずに、スコープの基本セットを受け取ります。
+継承可能なアクセス許可を設定することで、ブループリントのプリンシパルに付与されたアクセス許可を、そのエージェント ID でも利用できるようになります。 現在のMicrosoft Graphベータ参照では、`inheritableScopes`を通じた委任されたスコープの継承が文書化されています。 より広範なエージェント ID アクセス許可モデルでは、アプリケーション ロールの継承も記述されていますが、パブリック Graph 参照では、アプリケーション ロールのプロパティまたはペイロードは定義されません。 アプリケーション ロールの継承に依存する前に、Graph のサポートを確認します。
+
+継承するには、リソース アプリを継承可能として構成し、アクセス許可をブループリント プリンシパルに付与する必要があります。 必要なリソース アクセスは、同意レビューに対して要求されたアクセス許可を宣言します。それ自体ではアクセス権は付与されません。 静的な同意を得る場合は、Required resource access にアクセス許可を含めます。 動的な同意を得る場合は、明示的にアクセス許可を要求します。 詳細については、[継承可能なアクセス許可と必要なリソース アクセス](https://learn.microsoft.com/ja-jp/entra/agent-id/concept-inheritable-permissions)と[Microsoft Graph `inheritablePermission` リソース](https://learn.microsoft.com/ja-jp/graph/api/resources/inheritablepermission?view=graph-rest-beta&preserve-view=true)に関するページを参照してください。
 
 リソース アプリごとに 2 つの継承パターンがサポートされています。
 
@@ -7650,11 +6679,7 @@ Microsoft Entra 管理センターでは、テナント内のすべてのエー�
 
 基本的なアクセス許可のみを使用して列挙されたスコープから始めて、必要に応じて展開します。 この方法は、最小限の特権の原則に従い、エージェントが実際に使用するアクセス許可を簡単に監査できるようにします。
 
-キーの制限:
-
-- ブループリントあたり最大 10 個のリソース アプリ。
-- 列挙されたスコープの場合、リソース アプリあたり最大 40 個のスコープ。
-- 一部の高い特権スコープはプラットフォーム ポリシーによってブロックされ、継承できません。
+現在の API 制約とプラットフォームの制限については、「 [継承可能なアクセス許可の制限](https://learn.microsoft.com/ja-jp/entra/agent-id/configure-inheritable-permissions-blueprints#inheritable-permissions-limitations)」を参照してください。
 
 継承可能なアクセス許可は、Microsoft Graphを使用して、`inheritablePermissions` アプリケーション リソースの `agentIdentityBlueprint` ナビゲーション プロパティを使用して構成されます。 詳細な API の例 (追加、更新、削除) については、「 [エージェント ID ブループリントの継承可能なアクセス許可を構成する」を](https://learn.microsoft.com/ja-jp/entra/agent-id/configure-inheritable-permissions-blueprints)参照してください。
 
@@ -7689,10 +6714,10 @@ Important
 1. 少なくとも [Reports Reader](https://entra.microsoft.com) として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#reports-reader) にサインインします。
 2. Entra IDモニタリング & ヘルスサインインログ に移動します。
 3. 次のフィルターを使用します。
-    - **エージェントの種類**: **エージェント ID ユーザー**、**エージェントアイデンティティ**、**エージェントアイデンティティブループリント**、または**エージェントではない**から選択します。
-    - **エージェント:** **「いいえ」** または **「はい」** から選択します。
+    - **エージェントの種類**: **エージェント ID ユーザー**、**エージェント アイデンティティ**、**エージェント アイデンティティ ブループリント**、または **エージェントではない**から選択します。
+    - **エージェントである**: **いいえ**または**はい**を選択します。
 
-Microsoft Graphを使用して、エージェントのサインイン イベントを取得することもできます。
+このMicrosoft Graph例では、エージェント ID のサービス プリンシパル サインイン イベントのみを取得します。 エージェントに関連付けられているすべてのサインインの種類が返されるわけではありません。他のログの種類とフィルター オプションについては、[Microsoft Entra エージェント IDログ](https://learn.microsoft.com/ja-jp/entra/agent-id/sign-in-audit-logs-agents)を参照してください。
 
 ```http
 GET https://graph.microsoft.com/beta/auditLogs/signIns?$filter=signInEventTypes/any(t: t eq 'servicePrincipal') and agent/agentType eq 'AgentIdentity'
@@ -7718,12 +6743,12 @@ Microsoft Entra ID 保護は、エージェント ID の異常な動作を監視
 
 エージェント アクティビティがリスク検出またはセキュリティの問題をトリガーする場合は、次の順序に従います。
 
-1. **Detect**: Microsoft Entra 管理センターの **Risky Agents レポート**を確認します。 リスク検出は、最大 90 日間表示できます。 詳細には、エージェントの表示名、リスクの状態、リスク レベル、エージェントの種類、スポンサーが含まれます。
-2. **応答**: すぐにアクションを実行します。
+1. **検出**: Microsoft Entra 管理センターの**危険なエージェント レポート**を確認します。 リスク検出は、最大 90 日間表示できます。 詳細には、エージェントの表示名、リスクの状態、リスク レベル、エージェントの種類、スポンサーが含まれます。
+2. **対応**: すぐにアクションを実行します:
     - **侵害を確認**する: リスク レベルを高に設定し、エージェント リスクが高い場合にブロックするように構成されたリスクベースの条件付きアクセス ポリシーをトリガーします。
-    - **Disable**: Microsoft Entra IDおよび接続されているアプリ間のすべてのサインインを禁止します。
+    - **無効**: Microsoft Entra ID と接続済みアプリ全体でのすべてのサインインを禁止します。
 3. **調査**: リスク検出の詳細、サインイン ログ、監査ログを確認して、スコープと影響を把握します。
-4. **復旧**：調査結果に基づく
+4. **回復**: 調査結果に基づいて:
     - 誤検知の場合: リスクを無視し、エージェントを再度有効にします。
     - 真の侵害の場合: 再び有効にする前に資格情報をローテーションするか、エージェント ID を廃止します。
 
@@ -7735,8 +6760,8 @@ Microsoft Entra ID 保護は、エージェント ID の異常な動作を監視
 
 各エージェント ID には、ライフサイクルとアクセスの決定を担当する責任のある人間のスポンサーが必要です。 主要なガバナンス動作は次のとおりです。
 
-- **自動スポンサー転送**: スポンサーが組織を離れる場合、Microsoft Entra IDはスポンサーのマネージャーにスポンサーシップを自動的に再割り当てします。
-- **有効期限の通知**: スポンサーは、アクセス パッケージの割り当てアプローチの有効期限が切れると通知を受け取ります。 スポンサーは、延長を要求するか (新しい承認サイクルをトリガーします)、割り当ての有効期限を切らせることができます。
+- **スポンサーの自動移管**: スポンサーが組織を離れる場合、Microsoft Entra IDはスポンサーのマネージャーにスポンサーシップを自動的に再割り当てします。
+- **有効期限の通知**: スポンサーは、アクセス パッケージの割り当ての有効期限が近づくと通知を受け取ります。 スポンサーは、延長を要求するか (新しい承認サイクルをトリガーします)、割り当ての有効期限を切らせることができます。
 - **アクセス要求経路**: アクセス パッケージは、エージェント独自のプログラムによる要求、エージェントの代理のスポンサー、管理者の直接割り当ての 3 つの経路を通じて要求できます。
 
 アクセス パッケージは、セキュリティ グループ メンバーシップ、アプリケーション OAuth API のアクセス許可 (Microsoft Graph アプリケーションのアクセス許可を含む)、およびMicrosoft Entraロールを付与できます。
@@ -7768,7 +6793,7 @@ Microsoft Entra ID 保護は、エージェント ID の異常な動作を監視
 | Scope | 動作内容 | 詳細情報 |
 | --- | --- | --- |
 | **個々のエージェント** | 特定のエージェント ID を無効にして、アクセスとトークンの発行をブロックします。 管理者は管理センターを使用します。所有者とスポンサーは、マイ アカウント ポータルを使用します。 | [テナント内のエージェント ID を表示およびフィルター処理](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-lists)する ·[エンド ユーザー エクスペリエンスでエージェントを管理](https://learn.microsoft.com/ja-jp/entra/agent-id/manage-agent-identities-end-user)する |
-| **ブループリント レベル** | 管理ページからエージェント ID ブループリントを無効にします。 これにより、そのブループリントから新しいエージェント ID が作成されなくなり、既存の ID がブロックされます。 | [テナント内のエージェント ID ブループリントを表示および管理する](https://learn.microsoft.com/ja-jp/entra/agent-id/manage-agent-blueprint) |
+| **ブループリント レベルの** | 管理ページからエージェント ID ブループリントを無効にします。 これにより、そのブループリントから新しいエージェント ID が作成されなくなり、既存の ID がブロックされます。 | [テナント内のエージェント ID ブループリントを表示および管理する](https://learn.microsoft.com/ja-jp/entra/agent-id/manage-agent-blueprint) |
 | **テナント全体** | 条件付きアクセス ポリシーを使用してすべてのエージェント ID 認証をブロックし、オプションで製品固有の制御 (Microsoft Entra ID、Security Copilot、Copilot Studio、Azure AI Foundry、Microsoft Teams) を通じて新しいエージェント ID の作成をブロックします。 | [テナントでエージェント ID を無効にする](https://learn.microsoft.com/ja-jp/entra/agent-id/disable-agent-identities) |
 
 任意のスコープで無効なエージェント ID を再度有効にすると、アクセスとトークンの発行が復元されます。
@@ -7785,10 +6810,10 @@ Microsoft Entra ID 保護は、エージェント ID の異常な動作を監視
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/manage-agent-identities-end-user
 - Service: entra-id / agent-id
-- Article date: 2026-05-01
+- Article date: 2026-11-06
 - Summary: Microsoft Entra内のエンド ユーザー エクスペリエンスでエージェント ID を管理する方法について説明します。 所有またはスポンサーのエージェントを簡単に表示、制御、およびアクションを実行できます。
 
-Microsoft Entra の [エージェントの管理] 機能を使用すると、所有またはスポンサーしているエージェント ID を表示および管理できます。 [エージェント ID](https://learn.microsoft.com/ja-jp/entra/agent-id/what-are-agent-identities) は、ユーザーまたはチームに代わって動作する、ボットや自動化されたプロセスなどの特別な ID です。 エージェントの管理機能を使用すると、担当するエージェントを簡単に確認し、その詳細を確認し、それらに対するアクセスを有効、無効、または要求するためのアクションを実行できます。
+Microsoft Entra の [エージェントの管理] 機能を使用すると、所有またはスポンサーしているエージェント ID を表示および管理できます。 [エージェント ID 情報](https://learn.microsoft.com/ja-jp/entra/agent-id/what-are-agent-identities) は、ユーザーまたはチームに代わって動作する、ボットや自動化されたプロセスなどの特別な ID です。 エージェントの管理機能を使用すると、担当するエージェントを簡単に確認し、その詳細を確認し、それらに対するアクセスを有効、無効、または要求するためのアクションを実行できます。
 
 注
 
@@ -7813,7 +6838,11 @@ Microsoft Entra の [エージェントの管理] 機能を使用すると、所
 ### エージェントを有効または無効にする
 
 1. エージェントを無効にするには、一覧からエージェントを選択し、[ **エージェントの無効化]** を選択します。 これにより、ユーザーはアクセスできなくなり、トークンが発行されなくなります。 これは、管理センターからエージェントを無効にした場合と同じ効果があります。
-2. 再度有効にするには、無効になっているエージェントを選択し、[エージェントの **有効化]** を選択します。 これにより、ユーザーはアクセスでき、トークンを発行できます。 スポンサーはエージェントを再度有効にできないことに注意してください。 エージェントの 1 つを再度有効にする必要がある場合は、所有者または管理者のヘルプが必要です。
+
+    注
+
+    スポンサーはエージェントを再度有効にすることはできません。 スポンサーが無効にしたエージェントを再度有効にするように所有者または管理者に依頼します。
+2. エージェントを再度有効にするには、所有者または管理者が無効なエージェントを選択し、**[エージェントの有効化]** を選択します。 これにより、ユーザーはエージェントにアクセスでき、エージェントにトークンを発行できるようになります。
 
 ### エージェント ID に代わってアクセス パッケージを要求する
 
@@ -7833,14 +6862,14 @@ Microsoft Entra の [エージェントの管理] 機能を使用すると、所
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/manage-agents-without-identity
 - Service: entra-id / agent-id
-- Article date: 2026-05-01
+- Article date: 2026-11-05
 - Summary: この記事では、Microsoft Entra ID にエージェント ID が関連付けられていないレジストリ専用エージェントを管理する方法について説明します。
 
 管理者は、セキュリティと運用効率の両方について、エージェントを 360 度表示する必要があります。 一部のエージェントは、エージェント ID ブループリント プリンシパルとエージェント ID、またはサービス プリンシパルとして Microsoft Entra で表されます。 エージェント レジストリに登録されているが、Microsoft Entra エージェント ID が関連付けられていないエージェントも存在することも珍しくありません。 これらのエージェントは、レジストリのみのエージェントと呼ばれます。 これらは、オンボード中であるか、エージェントの ID プロバイダーとして Microsoft Entra エージェント ID を使用せずにレジストリに登録されている可能性があります。
 
-### 前提条件
+### レジストリ情報
 
-エージェントは、エージェントをエージェント レジストリに発行した後にのみ [レジストリに](https://learn.microsoft.com/ja-jp/entra/agent-id/identity-platform/publish-agents-to-registry)表示されます。
+Microsoft Agent 365 でのエージェント レジストリとその収束に関する現在の情報については、「[Microsoft Agent 365 を使用したエージェント レジストリの収束](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-registry-convergence)」を参照してください。
 
 ### エージェント ID なしでエージェントに移動する
 
@@ -7851,9 +6880,9 @@ Microsoft Entra の [エージェントの管理] 機能を使用すると、所
 3. 特定のエージェントのエージェント カードの詳細を表示するには、[ **詳細を表示** ] リンクを選択します。 次のようなエージェントのカードの詳細が表示されます。
 
     - **名前**: エージェントの名前。
-    - **レジストリ ID**: レジストリ内のエージェントを識別する一意の識別子です。
+    - **レジストリ ID**: レジストリ内のエージェントの一意の識別子。
     - **プラットフォーム**: エージェントを作成したプラットフォーム。
-    - **スキル**: エージェントの機能。
+    - **スキル**: エージェントの機能や能力。
     - **ロゴ**: エージェントのロゴ。
 <!-- /MSL-PAGE -->
 
@@ -7864,7 +6893,7 @@ Microsoft Entra の [エージェントの管理] 機能を使用すると、所
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/manage-owners-sponsors-agents
 - Service: entra-id / agent-id
-- Article date: 2026-04-28
+- Article date: 2026-11-05
 - Summary: Microsoft Entra 管理センターでエージェント ID ブループリントとエージェント ID の所有者とスポンサーを追加および管理する方法について説明します。
 
 所有者とスポンサーは、Microsoft Entra IDのエージェント ID ブループリントとエージェント ID に対して個別のガバナンス ロールを果たします。 所有者は、エージェントの構成と操作を管理できる技術管理者です。 スポンサーは、エージェントの目的、ライフサイクルの決定、アクセス レビューに対して責任を負うビジネス所有者です。
@@ -7873,10 +6902,10 @@ Microsoft Entra の [エージェントの管理] 機能を使用すると、所
 
 ### 前提条件
 
-所有者とスポンサーを管理するには、次の手順を実行する必要があります。
+所有者とスポンサーを管理するには、以下のいずれかに該当している必要があります:
 
-- [エージェント ID 管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#agent-id-administrator)ロールを持っている。
-- 管理するエージェント ID ブループリントまたはエージェント ID の既存の所有者であること。
+- [エージェント ID 管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#agent-id-administrator)；または
+- 管理するエージェント ID ブループリントまたはエージェント ID の既存の所有者。
 
 ### エージェント ブループリントに所有者またはスポンサーを追加する
 
@@ -7934,89 +6963,141 @@ Note
 ---
 
 <!-- MSL-PAGE {"url":"entra/agent-id/microsoft-entra-sdk-for-agent-identities"} -->
-## Microsoft Entra ID Auth SDK (サイドカー) を使用してトークンを取得し、ダウンストリーム API を呼び出す - Microsoft Entra Agent ID
+## Microsoft Entra ID認証 SDK サイドカーを構成する - Microsoft Entra Agent ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/microsoft-entra-sdk-for-agent-identities
 - Service: entra-id / agent-id
-- Article date: 2025-11-05
-- Summary: 自律エージェントがMicrosoft Entra ID認証 SDK (サイドカー) を使用してトークンを取得し、ダウンストリーム API を個別に呼び出す方法について説明します。
+- Article date: 2026-11-06
+- Summary: トークンを取得して API を呼び出すために、Microsoft Entra ID認証 SDK サイドカーを設定します。
 
-Microsoft Entra ID認証 SDK (サイドカー) は、エージェントのトークンの取得、検証、およびダウンストリーム API 呼び出しを処理するコンテナー化された Web サービスです。 この SDK は HTTP API を介してアプリケーションと通信し、テクノロジ スタックに関係なく一貫した統合パターンを提供します。 Microsoft Entra ID Auth SDK (サイドカー) は、アプリケーション コードに ID ロジックを直接埋め込む代わりに、標準の HTTP 要求を介してトークンの取得、検証、および API 呼び出しを管理します。
+Microsoft Entra ID認証 SDK サイドカーは、エージェントの認証とトークンの取得を処理するコンパニオン サービスです。 これにより、クラウド エージェントは、自身として、またはサインインしているユーザーに代わって API を呼び出すことができます。
+
+この記事では、サイドカー コンテナー、そのブループリント資格情報、およびダウンストリーム API アクセスを構成します。
 
 ### 前提条件
 
-始める前に、以下のことを確認してください:
+- [エージェントの ID 作成](https://learn.microsoft.com/ja-jp/entra/agent-id/create-single-instance-agent)を完了します。これには、テナントの有効化、管理者の承認、記録されたクライアント ID とオブジェクト ID が含まれます。
+- ブループリントで構成された資格情報。
+- 各下流の API に対して、エージェント ID に付与されたアクセス許可。
+- エージェントとサイドカーの共有ネットワーク名前空間 (同じポッド内のコンテナーなど)。
 
-- [Microsoft Entra ID認証 SDK (サイドカー) を設定する](https://learn.microsoft.com/ja-jp/entra/msidweb/agent-id-sdk/installation)
-- [エージェント ID](https://learn.microsoft.com/ja-jp/entra/agent-id/create-delete-agent-identities)。 エージェント ID クライアント ID を記録します。
-- [エージェント ID ブループリント](https://learn.microsoft.com/ja-jp/entra/agent-id/create-blueprint)。 エージェント ID ブループリント クライアント ID を記録します。
-- [Microsoft Entra ID で構成されている](https://learn.microsoft.com/ja-jp/entra/agent-id/grant-agent-access-microsoft-365)必要なアクセス許可
+### サイドカー コンテナーを追加する
 
-### コンテナー化されたサービスをデプロイする
+同じネットワーク名前空間でエージェントとサイドカーを実行し、 `localhost`を介してサイドカーを呼び出します。 実稼働サイドカー ビルドでは、呼び出し元をループバックに制限します。プライベート Docker ブリッジと `sidecar` DNS 名では十分ではありません。 同じ Kubernetes ポッドまたは Azure Container Apps アプリ内のコンテナーは、この境界を共有します。 Docker Compose で、エージェントには `network_mode: "service:sidecar"` を使用します。 サイドカー ポートを発行しないでください。
 
-Microsoft Entra ID認証 SDK (サイドカー) をコンテナー化されたサービスとして環境内にデプロイします。 [Microsoft Entra ID認証 SDK (サイドカー) ガイドの](https://learn.microsoft.com/ja-jp/entra/msidweb/agent-id-sdk/installation)手順に従って、エージェント ID の詳細を使用してサービスを構成します。
+コンテナーを実行する場所に応じた資格情報の構成を使用します。
 
-### Microsoft Entra ID認証 SDK (サイドカー) 設定を構成する
+- **ローカル ワークステーション:** サンプル コンテナーの起動と開発用資格情報については、[ローカル開発用にサイドカーを実行](https://learn.microsoft.com/ja-jp/entra/agent-id/sidecar-local-development) を参照してください。 上記のネットワーク境界と、以下の API プロファイルおよびオーバーライド設定を適用します。
+- **ホストAzure:** マネージド ID をホストに割り当て、ブループリントでフェデレーション資格情報を構成した後で、次の構成を使用します。 ワークステーションの資格情報は提供されません。
 
-Microsoft Entra ID認証 SDK (サイドカー) 設定を構成するには、次の手順に従います。
+Docker Compose フラグメントは、共有ネットワーク レイアウトを示し、資格情報としてユーザー割り当てマネージド ID を使用します：
 
-Warnung
+`AzureAd:ClientCredentials:0:SourceType`を`SignedAssertionFromManagedIdentity`に設定し、`AzureAd:ClientCredentials:0:ManagedIdentityClientId`をユーザー割り当てマネージド ID のクライアント ID に設定します。 これは、 `AzureAd:ClientId`の共有エージェント クライアント ID とは異なる値です。 コンテナーの環境変数では、これらの設定パスにおいて `:` の代わりに `__` が使用されます。
 
-セキュリティ リスクのために、エージェント ID ブループリントの運用環境では、クライアント シークレットをクライアント資格情報として使用しないでください。 代わりに、マネージド ID またはクライアント証明書を使用 [するフェデレーション ID 資格情報 (FIC)](https://learn.microsoft.com/ja-jp/entra/workload-id/workload-identity-federation-config-app-trust-managed-identity) などのより安全な認証方法を使用してください。 これらの方法により、アプリケーション構成内に機密性の高いシークレットを直接格納する必要がなくなり、セキュリティが強化されます。
+これらの値を構成する前に、[シナリオ識別子ワークシート](https://learn.microsoft.com/ja-jp/entra/agent-id/key-concepts#record-the-identifiers-for-your-scenario)に、シナリオのテナント、設計図、エージェント ID、API 識別子を記録してください。
 
-1. Microsoft Entra IDで必要なコンポーネントを設定します。 Microsoft Entra ID テナントにアプリケーションを登録していることを確認します。
-2. クライアント資格情報を構成します。 この資格情報には、クライアント シークレット、証明書、またはフェデレーション ID 資格情報として使用しているマネージド ID を指定できます。
-3. ダウンストリーム API を呼び出す場合は、必要なアクセス許可が付与されていることを確認します。 カスタム Web API を呼び出すには、SDK 構成で API 登録の詳細を指定する必要があります。
+```yml
+services:
+  sidecar:
+    image: mcr.microsoft.com/entra-sdk/auth-sidecar:1.1.3-azurelinux3.0-distroless
+    environment:
+      AzureAd__Instance: https://login.microsoftonline.com/
+      AzureAd__TenantId: <tenant-id>
+      AzureAd__ClientId: <agent-client-id>
+      AzureAd__ClientCredentials__0__SourceType: SignedAssertionFromManagedIdentity
+      AzureAd__ClientCredentials__0__ManagedIdentityClientId: <managed-identity-client-id>
+      ASPNETCORE_URLS: http://localhost:5000
 
-詳細については、「[Microsoft Entra ID認証 SDK (サイドカー) 設定を構成する」](https://learn.microsoft.com/ja-jp/entra/msidweb/agent-id-sdk/configuration)を参照してください。
+  agent:
+    image: <agent-image>
+    network_mode: "service:sidecar"
+    environment:
+      SIDECAR_URL: http://localhost:5000
+```
 
-### Microsoft Entra ID認証 SDK (サイドカー) を使用してトークンを取得する
+`<agent-image>`をお使いのエージェントのイメージに置き換えます。 この例では、Linux サイドカーを `1.1.3-azurelinux3.0-distroless`にピン留めします。 Windowsの場合は、[Auth SDK サイドカー コンテナー イメージ タグ](https://mcr.microsoft.com/v2/entra-sdk/auth-sidecar/tags/list)から一致するWindowsタグを使用します。
 
-Microsoft Entra ID認証 SDK (サイドカー) を使用してトークンを取得する手順を次に示します。
+コンテナーがオーケストレーターからワークロード ID トークンを受け取る場合は、代わりに `SignedAssertionFilePath` を使用します。 `ClientSecret`は、ローカル開発にのみ使用します。 ブループリント資格情報をエージェント コンテナーに配置しないでください。
 
-1. Microsoft Entra ID認証 SDK (サイドカー) を使用してトークンを取得します。 これは、エージェントが自律的に動作しているか、ユーザーに代わって動作しているかによって異なります。 考慮すべきシナリオは 3 つあります。
+その他の資格情報ソースについては、[Microsoft.Identity.Web 資格情報の説明](https://aka.ms/ms-id-web/credential-description)を参照してください。
 
-    - 自律エージェント: エージェント (自律) 用に作成されたサービス プリンシパルを使用して、自身の代理で動作するエージェント。
-    - 自律エージェントのユーザー アカウント: エージェント専用に作成されたユーザー プリンシパル (独自のメールボックスを持つエージェントなど) を使用して、自分の代理で動作するエージェント。
-    - 対話型エージェント: 人間のユーザーに代わって動作するエージェント。
+### ダウンストリームの API を構成する
 
-    Microsoft Entra ID認証 SDK (サイドカー) 構成に基づいて、要求 URL にその名前を含めることで、ダウンストリーム API を指定します。 承認ヘッダー エンドポイントは `/AuthorizationHeader/{serviceName}` 形式になります。ここで、 `serviceName` は SDK 設定で構成されたダウンストリーム API の名前です。
-2. 自律エージェントのアプリ専用 (クライアント資格情報) トークンを取得するには、要求でエージェント ID クライアント ID を指定します。
+各ダウンストリーム API に短い名前を付けます。 そのベース URL、スコープ、トークンの種類を構成します。 たとえば、このプロファイルは、Microsoft Graphのアプリ専用トークンを要求します。
 
-    ```bash
-    GET /AuthorizationHeader/Graph?AgentIdentity=<agent-identity-client-id>
-    Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGc...
-    ```
-3. 自律エージェントのユーザー アカウントのトークンを取得するには、ユーザー オブジェクト ID またはユーザー プリンシパル名を指定しますが、両方を指定しないでください。 これは、 `AgentUsername` または `AgentUserId`を提供することを意味します。 両方を指定すると、検証エラーが発生します。 トークンの取得に使用するエージェント ID を指定する `AgentIdentity` も指定する必要があります。 エージェント ID パラメーターがない場合、要求は検証エラーで失敗します。
+```json
+{
+  "DownstreamApis": {
+    "graph-app": {
+      "BaseUrl": "https://graph.microsoft.com/v1.0/",
+      "Scopes": [
+        "https://graph.microsoft.com/.default"
+      ],
+      "RequestAppToken": true
+    }
+  }
+}
+```
 
-    ```bash
-    GET /AuthorizationHeader/Graph?AgentIdentity=<agent-identity-client-id>&AgentUserId=<agent-user-object-id>
-    Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGc...
-    ```
+名前が `{apiName}` ルート値になります。 この例では `graph-app`を使用するため、エージェントは `/AuthorizationHeaderUnauthenticated/graph-app`を要求します。
 
-    ```bash
-    GET /AuthorizationHeader/Graph?AgentIdentity=<agent-identity-client-id>&AgentUsername=<agent-user-principal-name>
-    Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGc...
-    ```
-4. 対話型エージェントの場合は、代理 (OBO) フローを使用します。 エージェントは、ダウンストリーム API を呼び出すリソース トークンを取得する前に、付与されたユーザー トークンを最初に検証します。
+リソースごとの記事では、各 API の構成方法について解説しています。 コンテナーを環境変数で構成するには、JSON パス内の各 `:` を `__`に置き換えます。 例:
 
-    エージェント Web API は、呼び出し元のアプリケーションからユーザー トークンを受け取り、Microsoft Entra ID認証 SDK (サイドカー) `/Validate` エンドポイント経由でトークンを検証します。`AgentIdentity`と受信承認ヘッダーのみを使用して`/AuthorizationHeader`を呼び出してダウンストリーム API のトークンを取得します
+```yml
+environment:
+  DownstreamApis__graph-app__BaseUrl: https://graph.microsoft.com/v1.0/
+  DownstreamApis__graph-app__Scopes__0: https://graph.microsoft.com/.default
+  DownstreamApis__graph-app__RequestAppToken: "true"
+```
 
-    ```bash
-    # Step 1: Validate incoming user token
-    GET /Validate
-    Authorization: Bearer <user-token>
-    
-    # Step 2: Get authorization header on behalf of the user
-    GET /AuthorizationHeader/Graph?AgentIdentity=<agent-identity-client-id>
-    Authorization: Bearer <user-token>
-    ```
+### identity オーバーライドを無効のままにする
 
-### API を呼び出す
+セットアップ時に記録されたクライアント ID を直接使用します。 `AgentIdentity`、`AgentUserId`、または `AgentUsername` は指定しないでください。これらを指定すると、この記事で説明しているクラウド エージェントのセットアップではなく、別の ID フローが選択されます。
 
-ダウンストリーム API を呼び出すための承認ヘッダーを取得すると、Microsoft Entra ID Auth SDK (サイドカー) は、API 呼び出しで直接使用できる`Authorization` ヘッダー値を返します。
+エージェントが使用するエンドポイントでは、オーバーライドを無効のままにしておきます。
 
-このヘッダーを使用して、ダウンストリーム API を呼び出すことができます。 Web API は、Microsoft Entra ID Auth SDK (サイドカー) の`/Validate` エンドポイントを呼び出してトークンを検証する必要があります。 このエンドポイントは、承認をさらに決定するためにトークン要求を返します。
+```json
+{
+  "Sidecar": {
+    "AllowOverrides": {
+      "GetAuthorizationHeader": false,
+      "GetAuthorizationHeaderUnauthenticated": false,
+      "CallDownstreamApi": false,
+      "CallDownstreamApiUnauthenticated": false
+    }
+  }
+}
+```
+
+オーバーライドが無効になっている場合でも、共有ループバック境界を介してのみサイドカーにアクセスできるようにします。 認証されていないエンドポイントは、構成された資格情報を使用してアプリ専用トークンを取得できます。
+
+### サイドカーを確認する
+
+共有ネットワーク名前空間内のエージェントコンテナーから、`http://localhost:5000/healthz` を要求します:
+
+```http
+GET /healthz
+```
+
+エンドポイントは、サイドカーが要求を受け入れているかどうかを報告します。 資格情報、同意、またはダウンストリーム API アクセスは検証されません。 トークンの取得と、下流の呼び出しを別々にテストします。 パブリックなヘルス エンドポイントとして公開しないでください。
+
+### エンドポイントを選択する
+
+| Operation | エンドポイント |
+| --- | --- |
+| インバウンド アクセス トークンを検証して、そのクレームを返す | `GET /Validate` |
+| 受信ユーザー トークンを使用して承認ヘッダーを取得する | `GET /AuthorizationHeader/{apiName}` |
+| 受信ユーザー トークンなしで承認ヘッダーを取得する | `GET /AuthorizationHeaderUnauthenticated/{apiName}` |
+| サイドカーに、構成されたダウンストリーム API を呼び出させる | `POST /DownstreamApi/{apiName}` |
+| サイドカーに、構成済みのダウンストリーム API を、インバウンド ユーザー トークンなしで呼び出す | `POST /DownstreamApiUnauthenticated/{apiName}` |
+
+ID クエリパラメーターを指定せずに、指定された下流の API プロファイルを使用します。 たとえば、アプリのみのアクセスには `/AuthorizationHeaderUnauthenticated/graph-app` を、OBO 用のインバウンド ユーザー トークンを使用する場合は `/AuthorizationHeader/graph` を要求してください。
+
+authorization ヘッダーを持つエンドポイントは、`authorizationHeader` という値を返します。 資格情報として扱い、ログに記録しないでください。
+
+エンドポイントのプロファイル名は、 `DownstreamApis`の下の名前と一致する必要があります。 上記の構成では `graph-app`が定義されているため、 `/AuthorizationHeaderUnauthenticated/graph-app` は有効です。 `graph` プロファイルは定義しません。 OBO で `/AuthorizationHeader/graph` を使用するには、`graph` に示すように、別の委任された  プロファイルを構成します。 エンドポイント パスは、トークンを提供する ID を選択します。プロファイル名によって API 構成が選択されます。
+
+要求と応答の詳細については、 [Auth SDK サイドカー エンドポイントリファレンスを参照してください](https://learn.microsoft.com/ja-jp/entra/msidweb/agent-id-sdk/endpoints)。 未構成のプロファイル名は `400 Bad Request`を返します。ルート名を修正するか、一致する `DownstreamApis` エントリを追加します。
 <!-- /MSL-PAGE -->
 
 ---
@@ -8026,27 +7107,27 @@ Microsoft Entra ID認証 SDK (サイドカー) を使用してトークンを取
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/migrate-copilot-studio-agents-to-agent-id
 - Service: entra-id / agent-id
-- Article date: 2026-06-15
-- Summary: ガバナンスとセキュリティを強化するために、Microsoft Entra エージェント IDを使用してMicrosoft Copilot Studioエージェントを再作成する方法について説明します。 現時点では、インプレース移行の方法はありません。
+- Article date: 2026-11-05
+- Summary: Microsoft Entra エージェント IDを使用してMicrosoft Copilot Studio エージェントの手動再作成を計画し、置換を検証し、レガシ ID を安全に廃止します。
 
-Microsoft Copilot Studioで作成された一部のエージェントは、プラットフォームで管理されるサービス プリンシパルを使用して認証されます。 これらのエージェントは、Copilot Studio が新しいすべてのエージェントに対してエージェント ID を自動的に作成するようになる前に作成された可能性があります。この変更は 2026 年 3 月 18 日に行われました。 これらのエージェントは、組織が [Microsoft Entra エージェント ID Copilot Studio](https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/admin-use-entra-agent-identities) との統合をオプトインする前、または組織がエージェント ID の作成をオプトアウトした場合にも作成されている可能性があります。
+Microsoft Copilot Studioで作成された古いエージェントの中には、エージェント ID ではなく、プラットフォームで管理されたサービス プリンシパルを使用して認証されるものもあります。 新しいエージェントはエージェント ID を自動的に受け取ります。 現在のライフサイクルの動作については、「[Copilot Studio で Microsoft Entra Agent ID を管理する](https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/admin-use-entra-agent-identities)」を参照してください。
 
 これらのサービス プリンシパルを使用すると、エージェントはAzure Bot Service、Microsoft Teams、Bot Framework のスキルと通信できますが、Microsoft Entraこれらのサービス プリンシパルは、AI エージェントとしてではなく、標準アプリケーションとして扱われます。 Microsoft Entra エージェント IDを採用すると、条件付きアクセス ポリシー、一元化された監査ログ、ライフサイクル管理など、エージェント固有のガバナンスが提供されます。
 
 この記事では、Microsoft Entra エージェント ID を使用して Copilot Studio エージェントを再作成し、従来のサービス プリンシパルを廃止する手動のプロセスについて説明します。 Copilot Studioはエージェント コード、資格情報、デプロイ ライフサイクルを管理するため、このプロセスはカスタム構築エージェントとは異なります。 コードと ID の構成を所有しているエージェントについては、「 [カスタム アプリの登録をエージェント ID に移行する」を](https://learn.microsoft.com/ja-jp/entra/agent-id/migrate-custom-app-registrations-to-agent-id)参照してください。
 
+### 前提条件
+
 Important
 
-現時点では、既存のCopilot Studio エージェントのサービス プリンシパルをエージェント ID に変換するための自動またはインプレース移行パスはありません。 Copilot StudioでMicrosoft Entra エージェント IDを使用するには、**エージェント ID 統合を有効にして新しいエージェント**を作成し、エージェントを手動で再構成してから、レガシ エージェントを使用停止にする必要があります。 この記事では、その再作成して非推奨にするプロセスについて説明します。
-
-### 前提条件
+手動レクリエーションを選択する前に、現在の[Copilot Studio移行オプションを確認します](https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/govern-migrate-api-entra-agent-identity)。 この記事では、プラットフォームのセルフサービス移行手順ではなく、別の再作成と廃止のプロセスについて説明します。 手動再作成では、新しい ID とチャネル参照を使用して新しいエージェントが作成されます。置き換えを検証するまで、レガシ エージェントを使用可能な状態に保ちます。
 
 開始する前に、次の要件を満たしていることを確認してください。
 
-- 2026 年 3 月 18 日より前、またはテナントが Microsoft Entra エージェント ID にオプトインする前に作成され、従来のサービス プリンシパルを使用する 1 つ以上の Copilot Studio エージェント。
+- 従来のサービス プリンシパルを使用し、プラットフォームの移行オプションを確認した後に手動で再作成するために選択した 1 つ以上のCopilot Studio エージェント。
 - **Copilot Studio管理センター**および**Microsoft Entra 管理センター**にアクセスします。
-- エージェント ID を管理するためのMicrosoft Entraの **Agent ID Developer** ロールまたは **Agent ID Administrator** ロール。
-- Microsoft Entra エージェント ID統合は、Copilot Studioのテナントに対して有効になっています。
+- エージェント ID を管理するための、Microsoft Entra の**Agent ID Developer**または**Agent ID Administrator**ロール。
+- 該当する Copilot Studio 環境で置換エージェントを作成および構成するためのアクセス許可。
 - [Microsoft Entra エージェント IDの主要な概念に関する](https://learn.microsoft.com/ja-jp/entra/agent-id/key-concepts)知識。
 
 #### ライセンス要件
@@ -8087,13 +7168,13 @@ Copilot Studio エージェントには、カスタム エージェントとは�
 
 | Aspect | カスタム アプリの登録 | Copilot Studio |
 | --- | --- | --- |
-| **コードを制御するユーザー** | 自分 (開発者) | Copilot Studio プラットフォーム |
-| **SP を作成したユーザー** | あなたは、Azure ポータルまたはGraph APIを通じて | Copilot Studio、エージェントを発行する際に自動的に |
+| **だれがコードを制御するか** | 自分 (開発者) | Copilot Studio プラットフォーム |
+| **SP を作成したのは誰ですか** | あなたは、Azure ポータルまたはGraph APIを通じて | Copilot Studio、エージェントを発行する際に自動的に |
 | **資格情報の管理** | FIC、マネージド ID、またはクライアント シークレットを構成する | Copilot Studioは、ユーザーに代わって資格情報を管理します |
 | **Microsoft Entra エージェント ID アクション** | Graph APIを使用してブループリントとエージェント ID を作成し、コードを更新する | Microsoft Entra エージェント ID統合を有効にして新しいエージェントを作成し、手動で再構成する |
 | **ロールバック戦略** | 古いアプリの登録を使用するようにコードを元に戻す | 新しいエージェントが完全に検証されるまで、レガシ エージェントをアクティブのままにします |
 
-Copilot Studioは ID ライフサイクルを管理するため、カスタム エージェントの場合と同様に、ブループリントとエージェント ID を直接作成することはできません。 既存のサービス プリンシパルをエージェント ID に変換するインプレース変換はなく、既存のエージェントを再発行してもエージェント ID は作成されません。 代わりに、Microsoft Entra エージェント ID統合を有効にしてCopilot Studioに新しいエージェントを作成し、すべてのチャネルと接続を手動で再構成してから、レガシ エージェントを使用停止にする必要があります。
+Copilot Studioは ID ライフサイクルを管理するため、カスタム エージェントの場合と同様に、ブループリントとエージェント ID を直接作成しないでください。 ここで説明する手動の再作成パスについては、Copilot Studioで新しいエージェントを作成し、そのチャネルと接続を再構成してから、レガシ エージェントの使用を停止します。 既存のエージェントのサポート対象となる移行については、プラットフォームのドキュメントを参照してください。
 
 ### プロセス フェーズを確認する
 
@@ -8101,30 +7182,30 @@ Copilot Studioは ID ライフサイクルを管理するため、カスタム �
 
 | 段階 | ゴール | 主要出力 |
 | --- | --- | --- |
-| **発見** | テナント内のCopilot Studioエージェント関連のすべてのサービス プリンシパルをインベントリします。 | ID メタデータ、エージェント マッピング、サインイン アクティビティ、チャネルデプロイを含むレポートまたはダッシュボード。 |
-| **分類** | 各エージェントを使用レベル別に分類します。 | 優先順位付きのアクション プラン: どのエージェントをクリーンアップするか、どのエージェントを Microsoft Entra エージェント ID を使用して再作成するか、どのエージェントをそのまま残すか。 |
+| **検出** | テナント内のCopilot Studioエージェント関連のすべてのサービス プリンシパルをインベントリします。 | ID メタデータ、エージェント マッピング、サインイン アクティビティ、チャネルデプロイを含むレポートまたはダッシュボード。 |
+| **分類する** | 各エージェントを使用レベル別に分類します。 | 優先順位付きのアクション プラン: どのエージェントをクリーンアップするか、どのエージェントを Microsoft Entra エージェント ID を使用して再作成するか、どのエージェントをそのまま残すか。 |
 | **再作成** | Microsoft Entra エージェント ID統合を有効にして新しいエージェントを作成し、手動で再構成します。 | Microsoft Entra エージェント IDネイティブなエージェント ID を使用して動作する新しいエージェント。 |
-| **検証と使用停止** | 新しいエージェントがエンドツーエンドで動作することを確認してから、レガシ エージェントとサービス プリンシパルをセーフガードで廃止します。 | 従来のサービス プリンシパルを削除し、エージェントは Microsoft Entra エージェント ID 上で完全に動作するようになりました。 |
+| **検証と廃止** | 新しいエージェントがエンドツーエンドで動作することを確認してから、レガシ エージェントとサービス プリンシパルをセーフガードで廃止します。 | 従来のサービス プリンシパルを削除し、エージェントは Microsoft Entra エージェント ID 上で完全に動作するようになりました。 |
 
 ### フェーズ 1: Copilot Studio エージェントを検出する
 
 Copilot Studioエージェントは、サービス プリンシパルに特定のフィンガープリントを残します。 次のシグナルを使用して識別します。
 
-- **Tag patterns:** Copilot Studio は、プロビジョニング中に特定のタグ パターンをサービス プリンシパルに適用します。 最も信頼性の高い検出信号は、 `AgentCreatedBy:CopilotStudio` タグです。 その他の一貫性のあるタグには、`AgenticApp`、`AIAgentBuilder`、`AgenticInstance`、サービス プリンシパルをCopilot Studioの特定のエージェントにリンクする `power-virtual-agents-{agent-id}` タグがあります。
-- **Copilot Studio管理センター:** **Copilot Studio 管理センター** で検出されたサービス プリンシパルを相互参照して、関連するエージェント名と ID、最終更新日、およびエージェントの状態を検索します。
+- **タグ パターン:** Copilot Studioは、プロビジョニング中に特定のタグ パターンをサービス プリンシパルに適用します。 最も信頼性の高い検出信号は、 `AgentCreatedBy:CopilotStudio` タグです。 その他の一貫性のあるタグには、`AgenticApp`、`AIAgentBuilder`、`AgenticInstance`、サービス プリンシパルをCopilot Studioの特定のエージェントにリンクする `power-virtual-agents-{agent-id}` タグがあります。
+- **Copilot Studio管理センター:** 検出されたサービス プリンシパルを**Copilot Studio管理センター**と相互参照して、関連するエージェント名と ID、最終公開日、およびエージェントの状態を検索します。
 
 Copilot Studioは、エージェントの代わりに認証されるように、エージェントのアプリ登録でプラットフォームで管理される資格情報 (フェデレーション ID 資格情報) を構成します。 Copilot Studioはこれらの資格情報を管理します。 それらを直接検査または管理する必要はありません。
 
 Copilot Studioサービス プリンシパルごとに、次の情報をキャプチャします。
 
 - **ID メタデータ:** 表示名、アプリケーション ID、オブジェクト ID、作成日。
-- **Agent mapping:** Copilot Studio内の対応するエージェント名と ID。
+- **エージェント マッピング:** Copilot Studio内の対応するエージェント名と ID。
 - **最終更新日:** エージェントが最後に発行または更新された日時。
 - **エージェントの状態:** アクティブ、非アクティブ、または下書き。
 - **API のアクセス許可:** 委任されたアクセス許可とアプリケーションのアクセス許可が付与されます。
 - **接続参照:** エージェントが使用するコネクタとデータ ソース。
-- **チャネルのデプロイ:** エージェントが公開されている Teams、ウェブチャット、またはその他のチャネル。
-- **Downstream dependencies:**エージェントのサービス プリンシパルに依存するすべてのワークフロー、Power Automate フロー、またはその他のリソース。
+- **チャネルのデプロイ:** エージェントが公開されている Teams、Web チャット、またはその他のチャネル。
+- **ダウンストリームの依存関係:** エージェントのサービス プリンシパルに依存するワークフロー、Power Automate フロー、またはその他のリソース。
 
 テレメトリ (エージェント セッション数、最後の会話日)、Power Platform 管理センター (環境レベルの展開状態)、Microsoft 365使用状況分析など、より多くのデータ Copilot Studio ソースを使用して検出を強化できます。
 
@@ -8136,26 +7217,26 @@ Copilot Studioサービス プリンシパルごとに、次の情報をキャ�
 | --- | --- | --- |
 | **Low** | 30日以上ログインを行っていない、アクティブな会話がない、下書きまたは未公開状態のエージェント。 | クリーンアップ対象の候補。 エージェントとそのサービス プリンシパルを直接使用停止する。移行は必要ありません。 |
 | **Medium** | 最近の会話アクティビティ、重要でないビジネス機能、識別可能な所有者。 | Microsoft Entra エージェント ID を使用した再作成の対象。 標準検証を使用してフェーズ 3 を進めます。 |
-| **高い** | アクティブな日常会話、エージェントに依存する運用ビジネス ワークフロー、Teams または顧客向けチャネルと統合されます。 | **現時点では再作成しないでください。**運用上重要なエージェントを参照してください。 |
+| **高** | アクティブな日常会話、エージェントに依存する運用ビジネス ワークフロー、Teams または顧客向けチャネルと統合されます。 | 手動レクリエーションを選択する前に、サポートされているプラットフォーム移行オプションと 運用クリティカルなエージェント のセーフガードを確認します。 |
 
 30 日間のサインインしきい値は、Microsoft Entraの既定の保持期間に基づいています。 組織が (Microsoft Sentinel または別の SIEM を通じて) 監査ログの保持期間を延長している場合は、それに応じてしきい値を調整します。
 
 #### 運用に重要なエージェント
 
-使用率が高いCopilot Studioエージェントの場合は、**Microsoftが公式の自動移行パスを提供するまで、エージェントを再作成しないでください**。 自動移行パスはなく、手動の再作成プロセスは運用エージェントにとって重大なリスクを伴います。 公式の自動移行パスが使用可能になるまで、これらのサービス プリンシパル as-is を維持します。
+使用率が高いCopilot Studioエージェントの場合は、手動による再作成を検討する前に、現在のプラットフォーム移行オプションを確認してください。 手動での再作成は、運用エージェントにとって重大なリスクを伴います。 カットオーバーとロールバックの計画が承認され、置換が検証されるまで、既存のエージェントをアクティブのままにします。
 
 使用率の高いCopilot Studioエージェントに固有のリスクは次のとおりです。
 
-- **チャネルの中断:** Teams チャネルの構成、Web チャットの埋め込み、その他の展開では、既存のサービス プリンシパルのアプリケーション ID が参照されます。 新しいエージェントを作成すると、新しい ID が生成されます。これには、すべてのチャネルデプロイを再構成する必要があります。
-- **コネクタの再認可:** 古いサービス プリンシパルに関連付けられた接続参照は、新しい Microsoft Entra エージェント ID で再認可する必要があります。
-- **フローの依存関係:** エージェントのサービス プリンシパルを参照する Power Automate フローやその他の統合は、移行中に機能しなくなります。
+- **チャネルの中断:** Teams チャネルの構成、Web チャットの埋め込み、その他のデプロイでは、既存のサービス プリンシパルのアプリケーション ID が参照されます。 新しいエージェントを作成すると、新しい ID が生成されます。これには、すべてのチャネルデプロイを再構成する必要があります。
+- **コネクタの再承認:**古いサービス プリンシパルに関連付けられている接続参照は、新しいMicrosoft Entra エージェント IDで再認証する必要があります。
+- **フローの依存関係:** 移行中に、エージェントのサービス プリンシパルを参照している Power Automate フローやその他の連携機能が動作しなくなります。
 - **構成の移植性なし:** エージェントのトピック、ナレッジ ソース、および設定は、新しいエージェントで手動で再作成する必要があります。
 
 ### フェーズ 3: Microsoft Entra エージェント IDを使用してエージェントを再作成する
 
 Warnung
 
-既存の Copilot Studio サービス プリンシパルから Microsoft Entra エージェント ID ネイティブ エージェント ID へのインプレース移行はサポートされていません。 Microsoft Entra エージェント ID統合が有効になっているCopilot Studioで新しいエージェントを作成する必要があります。 構成、チャネル、および内部 ID は自動的に引き継がされません。
+この手動で再作成する手順では新しいエージェントが作成され、既存のエージェントをその場で変換するものではありません。 構成、チャネル、および内部 ID は自動的に引き継がされません。
 
 **中程度の使用量**の Copilot Studio エージェントについては、次の 7 段階の再作成手順を実行してください。
 
@@ -8175,13 +7256,13 @@ Warnung
 
 このドキュメントをチェックリストとして使用して、新しいエージェントのすべての項目を再確立します。
 
-#### 手順 3: Microsoft Entra エージェント ID統合を有効にする
+#### 手順 3: 再作成の判断を確認する
 
-お使いのテナントが Copilot Studio 向けの Microsoft Entra エージェント ID 統合にオプトインしていることを確認してください。 **Copilot Studio管理センター**またはテナントの機能設定を使用して、この設定を確認します。
+サポートされているプラットフォームの移行ではなく、手動での再作成が適切であることをエージェント所有者に確認します。 代替システムの構成を行う前に、テスト用チャネルとロールバック手順について合意しておきます。 新しいCopilot Studio エージェントはエージェント ID を自動的に受け取ります。オプトイン設定を探したり、別のブループリントを作成したりしないでください。
 
 #### 手順 4: Microsoft Entra エージェント IDを使用して新しいエージェントを作成する
 
-Copilot Studioで、Microsoft Entra エージェント ID統合が有効になっている新しいエージェントを作成します。 この新しいエージェントは、プロビジョニング中にネイティブ エージェント ID を受け取ります。 エージェントのトピック、ナレッジ ソース、および構成を、レガシ エージェントと一致するように再作成します。
+Copilot Studio で、新しいエージェントを作成します。 この新しいエージェントは、プロビジョニング中にネイティブ エージェント ID を受け取ります。 エージェントのトピック、ナレッジ ソース、および構成を、レガシ エージェントと一致するように再作成します。
 
 Note
 
@@ -8203,7 +7284,7 @@ Microsoft Entra 管理センター の Agents 領域に新しいエージェン�
 - 接続参照を承認します。
 - コネクタ アクセスを構成します。
 - チャネル展開 (Teams、Web チャットなど) を設定します。
-- **適切な所有者とスポンサーを割り当てます。** 新しいエージェントを作成すると、作成者が既定で所有者になります。 所有権を確認して更新し、適切な個人またはグループがガバナンス目的でエージェントのスポンサーとして指定されていることを確認します。
+- **適切な所有者とスポンサーを割り当てる:** 新しいエージェントを作成すると、既定では作成者が所有者になります。 所有権を確認して更新し、適切な個人またはグループがガバナンス目的でエージェントのスポンサーとして指定されていることを確認します。
 
 Important
 
@@ -8230,8 +7311,8 @@ Important
 | --- | --- | --- |
 | **エージェントの会話** | 構成されているすべてのチャネルを介してテスト メッセージを送信します。 | エージェントは認証エラーなしで正しく応答します。 |
 | **接続参照** | 接続されている各データ ソースを使用するアクションをトリガーします。 | すべてのデータ ソースから期待される結果が返されます。 |
-| **サインイン ログ** | **Microsoft Entra 管理センター**&gt;**サインイン ログ**、新しいエージェント ID でフィルター処理します。 | 正常な状態の新しいエージェント ID のサインイン イベントが表示されます。 |
-| **監査ログ** | **Microsoft Entra 管理センター**&gt;**監査ログ**。 | エージェント ID 作成イベントがログに記録されます。 |
+| **サインイン ログ** | **Microsoft Entra 管理センター**&gt;**サインイン ログで**、新しいエージェント ID でフィルター処理します。 | 正常な状態の新しいエージェント ID のサインイン イベントが表示されます。 |
+| **監査ログ** | **Microsoft Entra 管理センター**&gt;**Audit ログ**。 | エージェント ID 作成イベントがログに記録されます。 |
 | **チャネルのデプロイ** | 各チャネル (Teams、Web チャットなど) をテストします。 | エージェントは到達可能であり、すべてのチャネルで機能します。 |
 | **Power Automate フロー** | エージェントを参照するすべてのフローをトリガーします。 | フローは、新しい ID で正常に実行されます。 |
 
@@ -8249,8 +7330,8 @@ Important
 レガシ SP を使用停止する前に、次の手順を実行します。
 
 - **削除前スナップショット:** SP のメタデータ、アクセス許可、監査履歴をエクスポートします。 このエクスポートは、何かが見逃された場合にロールバック参照を提供します。
-- **段階的なバッチ:** 複数のCopilot Studio SPを停止する際は、小さなバッチ（段階ごとに20から50 SP）で削除します。
-- **Soft-delete first:** Microsoft Entra のソフト削除機能 (30 日間のごみ箱) を使用してから、ハード削除を行います。
+- **段階的なバッチ:**複数のCopilot Studio SP を使用停止にする場合は、小さなバッチ (ウェーブあたり 20 から 50 SP) で削除します。
+- **最初にソフト削除する:** Microsoft Entra のソフト削除機能 (30 日間のごみ箱) を使用してから、ハード削除します。
 
 #### レガシー エージェントとサービス プリンシパルを廃止する
 
@@ -8262,7 +7343,7 @@ Copilot Studioでエージェントを最初に発行または削除せずにア
 
 1. **Copilot Studioでエージェントの発行を取り消すか、削除します。** この手順により、プラットフォームがエージェントに代わって認証を停止します。
 2. 古いアプリの登録から API アクセス許可を削除します。
-3. 古いアプリの登録時にクライアント シークレットと証明書を削除またはローテーションします。
+3. プラットフォーム管理の資格情報については、[Copilot Studio の ID ライフサイクルに関するガイダンス](https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/admin-use-entra-agent-identities)に従ってください。 プラットフォームのライフサイクルとは別に、これらの資格情報を変更しないでください。
 4. アプリの登録を削除すると、30日間のソフト削除状態に入ります。
 5. 30 日後、必要に応じて、完全な削除またはハード削除を確認します。
 
@@ -8272,7 +7353,7 @@ Copilot Studioでエージェントを最初に発行または削除せずにア
 
 | 現象 | 考えられる原因 | Resolution |
 | --- | --- | --- |
-| エージェントの作成後、新しいエージェント ID が **Microsoft Entra 管理センター** に表示されない | テナントに対してエージェント ID 統合が有効になっていない可能性があります。 | エージェント ID 統合のテナント オプトインを確認します。 エージェントをもう一度作成してみてください。 問題が解決しない場合は、Copilot Studioサポートにお問い合わせください。 |
+| エージェントの作成後、新しいエージェント ID が **Microsoft Entra 管理センター** に表示されない | その ID は見つかっておらず、プロビジョニングについて調査が必要です。 | Copilot Studio で **[Settings]**&gt;**[Advanced]**&gt;**[Metadata]**&gt;**[Entra エージェント ID]** を確認し、その ID を使用して ID 情報を見つけます。 ID が見つからない場合は、別の代替 ID を作成する前に、Copilot Studio のサポートまでお問い合わせください。 |
 | 切り替え後にエージェントが応答を停止する | チャネル構成では、引き続き古い SP のアプリケーション ID が参照されます。 | 新しいエージェントの ID を参照するようにチャネル構成を更新します。 Teams アプリ マニフェストと Web チャット埋め込みコードを確認します。 |
 | 接続参照エラー | コネクタは古い SP に対して承認されており、新しい ID で再認証する必要があります。 | 新しいエージェントの ID を使用して、Copilot Studio内の各接続参照を再認証します。 |
 | Power Automate のフローが失敗しました | フローは、古い SP のアプリケーション ID またはサービス プリンシパルを参照します。 | 新しいエージェントの ID を使用するようにフロー接続とトリガーを更新します。 |
@@ -8285,7 +7366,7 @@ Copilot Studioでエージェントを最初に発行または削除せずにア
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/migrate-custom-app-registrations-to-agent-id
 - Service: entra-id / agent-id
-- Article date: 2026-06-15
+- Article date: 2026-11-06
 - Summary: エージェント固有のガバナンスとセキュリティのために、AI エージェントを標準のMicrosoft Entra アプリ登録からエージェント ID に移行する方法について説明します。
 
 標準のMicrosoft Entraアプリの登録またはサービス プリンシパルを使用して AI エージェントを構築した場合、エージェントは他のアプリケーションと同様に認証されます。 条件付きアクセス ポリシー、一元化された監査ログ、エージェント ID が提供するライフサイクル管理などのエージェント固有のガバナンス機能は利用されません。
@@ -8295,9 +7376,9 @@ Copilot Studioでエージェントを最初に発行または削除せずにア
 ### 前提条件
 
 - 認証にアプリ登録またはサービス プリンシパルを使用する既存の AI エージェント。
-- ブループリントとエージェント ID を作成するためのエージェント **ID 開発者**またはエージェント **ID 管理者**ロール。
-- **特権ロール管理者**のロールはMicrosoft Graphアプリケーションのアクセス許可を付与します。
-- Microsoft Graph v1.0 API へのアクセス。
+- ブループリントとエージェント ID を作成するための **Agent ID Developer** または **Agent ID Administrator** ロール。
+- **特権ロール管理者**ロール（Microsoft Graph アプリケーションのアクセス許可を付与するため）
+- 手順 2 で使用する Microsoft Graph v1.0 API とベータ版のエージェント ID エンドポイントへのアクセス。
 - エージェント ID の主要概念に関する知識。 詳細については、「 [エージェント ID の概念」を](https://learn.microsoft.com/ja-jp/entra/agent-id/key-concepts)参照してください。
 
 #### ライセンス要件
@@ -8338,7 +7419,7 @@ Microsoft Entra エージェント IDでは、AI エージェントの認証と�
 
 | 段階 | ゴール | 主要出力 |
 | --- | --- | --- |
-| **発見** | テナント内のすべてのエージェント関連の ID (サービス プリンシパル、アプリの登録、およびその使用状況シグナル) のインベントリを作成します。 | 各エージェントの ID メタデータ、サインイン アクティビティ、アクセス許可、所有権、ビルダーの配信元を含む構造化されたレポートまたはダッシュボード。 |
+| **検出** | テナント内のすべてのエージェント関連の ID (サービス プリンシパル、アプリの登録、およびその使用状況シグナル) のインベントリを作成します。 | 各エージェントの ID メタデータ、サインイン アクティビティ、アクセス許可、所有権、ビルダーの配信元を含む構造化されたレポートまたはダッシュボード。 |
 | **分類** | 使用レベルと配信元ごとに各 ID を分類します。 | 優先順位付けされたアクション プラン: クリーンアップするID、移行するID、そのまま残すID。 |
 | **移行** | エージェント ID リソース (ブループリント + エージェント ID) を作成し、それらを使用するようにエージェントを更新します。 | エージェント ID で実行され、アクセス許可と資格情報が一致する新しいエージェント ID の ID。 |
 | **検証と使用停止** | 新しい ID がエンドツーエンドで機能することを確認し、必要に応じて並列実行を行い、安全措置を講じてレガシ ID を廃止します。 | レガシIDが削除され、エージェントはエージェントIDに完全に依存しています。 |
@@ -8354,11 +7435,11 @@ AI エージェントを表す可能性のあるすべてのサービス プリ�
 候補のサービス プリンシパルごとに、次の情報をキャプチャします。
 
 - **ID メタデータ:** 表示名、アプリケーション ID、オブジェクト ID、作成日、テナント。
-- **所有権:** 割り当てられた所有者、所有チームまたは部門 (使用可能な場合)。
-- **サインイン アクティビティ:** 最後の対話型サインインと非対話型サインイン、サインイン回数は 30 日、90 日、180 日を超えています。
-- **監査ログ通知:** サービス プリンシパルを作成したソース システム、作成イベント、最近の変更、またはアクセス許可の変更。
-- **タグ分析:** サービス プリンシパルに適用されるタグ。ビルダー固有のタグ パターンが含まれていないかどうかを確認します。
-- **API のアクセス許可:** 委任されたアクセス許可と付与されたアプリケーションのアクセス許可、管理者の同意状態、アクセス許可の秘密度レベル。
+- **所有者情報:** 割り当てられた所有者、所有チームまたは部門 (使用可能な場合)。
+- **サインイン アクティビティ:** 最後の対話型サインインと非対話型サインイン、30 日、90 日、180 日間のサインイン回数。
+- **監査ログ シグナル:** サービス プリンシパルを作成したソース システム、作成イベント、最近の変更、またはアクセス許可の変更。
+- **タグ分析:** サービス プリンシパルに適用されたタグ。ビルダー固有のタグ パターンが含まれているかどうかを確認します。
+- **API のアクセス許可:** 委任されたアクセス許可と付与されたアプリケーションのアクセス許可、管理者の同意状態、アクセス許可の機密性レベル。
 - **その他の ID 構成:** 使用される資格情報、OAuth フロー、カスタム属性、RBAC ロールの割り当て、リダイレクト URI、およびダウンストリームの依存関係。 エージェント ID として ID を正しく再作成するには、移行中にこれらの構成の詳細が必要です。
 
 ヒント
@@ -8367,14 +7448,14 @@ AI エージェントを表す可能性のあるすべてのサービス プリ�
 
 #### ログとアクセス許可の分析を使用してエージェントを識別する
 
-タグを持たないサービス プリンシパルの場合は、動作シグナルと構成シグナルを使用して、可能性の高いエージェント ID を識別します。 1つの信号は確定的でない。 それらを組み合わせて重み付けして、信頼度スコアを生成します。
+タグを持たないサービス プリンシパルの場合は、動作シグナルと構成シグナルを使用して、可能性の高いエージェント ID を識別します。 1つの信号は確定的でない。 シグナルをまとめて確認し、各候補の証拠を文書化します。 組織がスコア付け方法を定義して検証しない限り、数値信頼度スコアを割り当てないでください。
 
 | シグナル カテゴリ | 注目すべきポイント | エージェントを示す理由 |
 | --- | --- | --- |
 | **API のアクセス許可** | Bot Framework、Azure OpenAI、Azure AI Services、または Cognitive Services API を対象とするアプリケーションのアクセス許可。 | エージェントは、これらの API を機能させる必要があります。従来のアプリケーションでは、それらを一緒に要求することはめったにありません。 |
-| **リダイレクトURI** | `token.botframework.com`、`botframework.com`、またはAzure Bot Serviceエンドポイントを指す URI。 | これらの URI は、会話エージェントによって排他的に使用される Bot Framework コールバック URL です。 |
+| **リダイレクト URI** | `token.botframework.com`、`botframework.com`、またはAzure Bot Serviceエンドポイントを指す URI。 | これらの URI は、会話エージェントによって排他的に使用される Bot Framework コールバック URL です。 |
 | **サインイン パターン** | 頻度が高く、ユーザー コンテキストが関連付けられていない非対話型サインインまたはサービス プリンシパル サインイン。 | エージェントは自律的に認証されます。通常、人間向けのアプリには対話型サインイン アクティビティがあります。 |
-| **トークンの対象ユーザー** | `https://api.botframework.com`、Azure OpenAI エンドポイント、または AI サービス エンドポイントに対して要求されたトークン。 | トークンの対象ユーザーは、サービス プリンシパルが呼び出しているリソースを明らかにします。 |
+| **トークンの対象者** | `https://api.botframework.com`、Azure OpenAI エンドポイント、または AI サービス エンドポイントに対して要求されたトークン。 | トークンの対象ユーザーは、サービス プリンシパルが呼び出しているリソースを明らかにします。 |
 | **リソース グループの関連付け** | Bot Service、Azure OpenAI、または AI Search リソースを含むリソース グループにリンクされているサービス プリンシパル。 | AI インフラストラクチャとの併配置は、サービス プリンシパルがエージェント ワークロードにサービスを提供するよう提案します。 |
 | **名前付け規則** | `agent`、`bot`、`copilot`、`assistant`、`orchestrator`などの用語を含む表示名。 | 決定論的ではありませんが、名前付けパターンは、他のシグナルと組み合わせた場合に、エージェントワークロードと強く相関します。 |
 
@@ -8390,7 +7471,7 @@ AI エージェントを表す可能性のあるすべてのサービス プリ�
 
 検出されたサービス プリンシパルを、組織の構成管理データベースまたはアプリケーション ポートフォリオ レジストリに対して相互参照します。 CMDB の "AI エージェント"、"チャットボット"、または "仮想アシスタント" ワークロードの種類として登録されているアプリケーションは、対応するサービス プリンシパルと照合し、移行インベントリに追加する必要があります。
 
-**開発者の自己証明**
+**開発者による自己申告**
 
 多数のアプリ登録があるテナントの場合は、移行インベントリをアプリケーション所有者に発行し、サービス プリンシパルが AI エージェントを表しているかどうかを証明するように依頼します。 このアプローチでは、アプリケーション所有者がワークロードの種類に関する明確な知識を持っているため、自動スキャンで実現できる領域を超えて検出をスケーリングします。 自己証明を期限とエスカレーション パスと組み合わせて、完了を促進します。
 
@@ -8399,9 +7480,9 @@ AI エージェントを表す可能性のあるすべてのサービス プリ�
 次のメソッドを順番に実行します。
 
 1. **タグベースのスキャン:** タグ付けされたすべてのエージェントを自動的に識別します。 これらのエージェントは、確認された候補です。
-2. **ヒューリスティック分析:** 残りのタグ付けされていないサービス プリンシパルをスキャンして、動作シグナルを検出します。 信頼度の高い一致に候補としてフラグを設定します。
-3. **CMDB 調整:** 残りのサービス プリンシパルを資産インベントリと照合して、明確でない名前で登録されたエージェントをキャッチします。
-4. **開発者の宣誓:** 最終的な分類のために、未一致項目の残差リストをアプリケーションオーナーに提供します。
+2. **ヒューリスティック分析:** 残りのタグなしサービス プリンシパルをスキャンして、動作シグナルを検出します。 複数の裏付けとなるシグナルを持つ候補に、レビュー対象としてフラグを付けます。
+3. **CMDB 照合:** 残っているサービス プリンシパルを資産台帳と照合し、一見して分かりにくい名前で登録されているエージェントを特定します。
+4. **開発者による確認:** 未照合の残りのリストをアプリケーションの所有者に公開し、最終的な分類を依頼します。
 
 ### フェーズ 2: 移行用のエージェント ID を分類する
 
@@ -8411,7 +7492,7 @@ AI エージェントを表す可能性のあるすべてのサービス プリ�
 | --- | --- | --- |
 | **Low** | 30 日以上のサインイン アクティビティなし、所有者の割り当てなし、アクティブな使用での API アクセス許可なし。 | クリーンアップ対象の候補。 移行をスキップして、直接サービスを終了します（フェーズ 4）。 |
 | **Medium** | 最近のサインイン アクティビティ、運用以外のアクセス許可、識別可能な所有者。 | 移行の候補。 標準検証を使用してフェーズ 3 ~ 4 を進めます。 |
-| **高い** | 頻繁なサインイン、運用 API のアクセス許可、SP に依存するアクティブなワークフロー。 | 移行には細心の注意を払ってください。 拡張並列実行 (フェーズ 4)、ロールバック 計画、利害関係者のサインオフが必要です。 |
+| **高** | 頻繁なサインイン、運用 API のアクセス許可、SP に依存するアクティブなワークフロー。 | 移行には細心の注意を払ってください。 拡張並列実行 (フェーズ 4)、ロールバック 計画、利害関係者のサインオフが必要です。 |
 
 30 日間のサインインしきい値は、Microsoft Entraの既定の保持期間に基づいています。 組織がMicrosoft Sentinelまたは別の SIEM を通じて監査ログのリテンション期間を保持している場合は、それに応じてしきい値を調整します。
 
@@ -8422,6 +7503,8 @@ AI エージェントを表す可能性のあるすべてのサービス プリ�
 Important
 
 既存のアプリ登録またはサービス プリンシパルをエージェント ID に変換するインプレース変換はありません。 移行するには、既存の ID と共に新しいエージェント ID を作成し、それを使用するようにエージェントを移行する必要があります。
+
+以下のブループリントとエージェントごとのプロビジョニング手順は、フリート パターンに従います。 デプロイで 1 つの構成済み ID を持つ 1 つのエージェントを実行する場合は、ID のセットアップに [単一インスタンス エージェントを作成](https://learn.microsoft.com/ja-jp/entra/agent-id/create-single-instance-agent) するを使用し、単一インスタンス API のチュートリアルに従います。 エージェント ID の中から選択する共有ランタイムの場合は、フリートのセットアップと要求ごとの ID の選択をまとめて扱います。 [\[シナリオの識別子を記録する\]](https://learn.microsoft.com/ja-jp/entra/agent-id/key-concepts#record-the-identifiers-for-your-scenario) を使用して、古い識別子と新しい識別子を個別に記録します。
 
 #### 手順 1: エージェント ID ブループリントを作成する
 
@@ -8525,7 +7608,7 @@ Microsoft Graph アプリケーションのアクセス許可を複製するに�
 
 ##### OBO サポートの構成 (対話型エージェントのみ)
 
-エージェントがユーザーの代わりに動作するために On-Behalf-of (OBO) フローを使用する場合は、フロントエンド アプリケーションがトークンを要求できるように、ブループリントにカスタム スコープを追加する必要があります。 スコープを追加した後、フロントエンド アプリケーションを更新して、前のリソースではなくブループリントのリソースのトークンを要求します。 OBO 構成の完全なチュートリアルについては、 [対話型エージェントの認証と承認フロー](https://learn.microsoft.com/ja-jp/entra/agent-id/interactive-agent-authentication-authorization-flow)に関する記事を参照してください。
+フリートがユーザーの代理として動作するために On-Behalf-of (OBO) フローを使用している場合は、ブループリントで受信スコープを公開し、フロントエンド アプリケーションを更新して、前のリソースのスコープではなくそのスコープを要求します。 その後、[ユーザーの要求を認証してルーティング](https://learn.microsoft.com/ja-jp/entra/agent-id/aspnet-core-fleet-authenticate-users)し、[ルーティング先のエージェントの IDを 用いて、そのユーザーとして API を呼び出します](https://learn.microsoft.com/ja-jp/entra/agent-id/aspnet-core-fleet-call-apis-as-user)。 単一インスタンス パスについては、フリートの blueprint-audience 構成をコピーする代わりに、[ASP.NET Core を使用してユーザーとしてカスタム API を呼び出す](https://learn.microsoft.com/ja-jp/entra/agent-id/aspnet-core-call-custom-api-as-user) に従ってください。
 
 元のアプリの登録に RBAC ロールの割り当てがAzureされている場合は、新しいエージェント ID のサービス プリンシパルに同じロールを割り当てて、実行時に必要なAzure リソースにアクセスできるようにします。
 
@@ -8540,8 +7623,10 @@ New-AzRoleAssignment `
 
 エージェント ID は、2 段階のトークン取得モデルを使用します。 エージェントは、最初にブループリントの資格情報を使用してブートストラップ トークンを取得してから、エージェント固有のトークンと交換します。 コードの更新の詳細については、次のシナリオを参照してください。
 
-- トークン取得の完全なチュートリアル用の[自律エージェント認証と承認フロー](https://learn.microsoft.com/ja-jp/entra/agent-id/autonomous-agent-authentication-authorization-flow)。
-- [対話型エージェントのガイダンス、](https://learn.microsoft.com/ja-jp/entra/agent-id/interactive-agent-authentication-authorization-flow) コード サンプル、およびトークン構成のための対話型エージェントの認証と承認フロー。 これらのエージェントのトークン フローは、ユーザー トークンがユーザー コンテキストを持つエージェント トークンと交換される OBO 交換を追加します。
+- アプリのみでのトークン取得手順の完全な解説については、[ASP.NET Core を使用してエージェントとしてカスタム API を呼び出す](https://learn.microsoft.com/ja-jp/entra/agent-id/call-api-custom)を参照してください。
+- [ASP.NET Core を使用してユーザーとしてカスタム API を呼び出し](https://learn.microsoft.com/ja-jp/entra/agent-id/aspnet-core-call-custom-api-as-user)、対話型エージェントのガイダンス、コード サンプル、トークンの構成について確認してください。 これらのエージェントのトークン フローは、ユーザー トークンがユーザー コンテキストを持つエージェント トークンと交換される OBO 交換を追加します。
+
+これら 2 つのチュートリアルでは、構成された 1 つのエージェント ID を使用します。 フリートの場合は、[フリート内でエージェントとして API を呼び出す](https://learn.microsoft.com/ja-jp/entra/agent-id/aspnet-core-fleet-call-apis-as-agent)か、または[フリート内でユーザーとして API を呼び出す](https://learn.microsoft.com/ja-jp/entra/agent-id/aspnet-core-fleet-call-apis-as-user)して、各操作でランタイムのディレクトリから適切なエージェント ID を選択します。
 
 ### フェーズ 4: 検証と使用停止
 
@@ -8553,8 +7638,8 @@ New-AzRoleAssignment `
 | --- | --- | --- |
 | **トークンの取得** | エージェントを実行し、トークンの応答を調べます。 | エージェントは、2 段階のフローを使用してトークンを正常に取得します。 認証エラーはありません。 |
 | **API アクセス** | エージェントが行うすべての API 呼び出しを実行します。 | すべてのダウンストリーム API は、期待される結果を返します。 401/403 エラーはありません。 |
-| **サインイン ログ** | **Microsoft Entra 管理センター**&gt;**サインイン ログ**、新しいエージェント ID でフィルター処理します。 | 正常な状態の新しいエージェント ID のサインイン イベントが表示されます。 |
-| **監査ログ** | **Microsoft Entra 管理センター**&gt;**監査ログ**。 | エージェント ID の作成イベントとアクセス許可の割り当てイベントがログに記録されます。 |
+| **サインイン ログ** | **Microsoft Entra 管理センター**&gt;**サインイン ログで**、新しいエージェント ID でフィルター処理します。 | 正常な状態の新しいエージェント ID のサインイン イベントが表示されます。 |
+| **監査ログ** | **Microsoft Entra 管理センター**&gt;**Audit ログ**。 | エージェント ID の作成イベントとアクセス許可の割り当てイベントがログに記録されます。 |
 | **条件付きアクセス** | リソースを対象とする CA ポリシーを確認します。 | CA ポリシーは、新しいエージェント ID を正しく評価します。 予期しないブロックはありません。 |
 
 #### 古い ID と新しい ID を並列で実行する
@@ -8562,9 +7647,9 @@ New-AzRoleAssignment `
 使用率が高いエージェントの場合は、切り替える前に、古い ID と新しい ID を並べて実行します。
 
 1. 新しいエージェント ID で構成されたエージェントの並列インスタンスをデプロイします。
-2. トラフィックの割合を新しいインスタンスにルーティングします (5 から 10%で始まります)。
+2. 少量のトラフィックを慎重に新しいインスタンスにルーティングします。 ワークロードのリスクとロールバックの容量に基づいて、初期のシェアを選択してください。
 3. 両方のインスタンスでエラー、待機時間の違い、アクセス許可の問題を監視します。
-4. 新しいインスタンスへのトラフィックを 1 週間から 2 週間かけて徐々に増やします。
+4. テレメトリを確認し、ロールアウト条件を満たした後、トラフィックを徐々に増やします。 ワークロードに基づいて監視期間を設定します。
 5. 100% のトラフィックが新しい ID で実行されたら、使用停止に進みます。
 
 機能フラグまたはトラフィック分割インフラストラクチャを使用してロールアウトを制御します。 この方法では、問題が発生した場合にすぐに古い ID に戻すことができます。
@@ -8573,9 +7658,9 @@ New-AzRoleAssignment `
 
 新しいエージェント ID を検証し、運用トラフィックを伝達したら、古い ID を使用停止します。 リスクを最小限に抑えるには、次のセーフガードに従います。
 
-- **削除前スナップショット:** 削除する前に、サービス プリンシパルのメタデータ、アクセス許可、および監査履歴をエクスポートします。 このエクスポートは、検証中に何かが見逃された場合にロールバック参照を提供します。
-- **段階的なバッチ:** 複数の ID を使用停止する場合は、一括削除するのではなく、小さなバッチ (ウェーブあたり 20 から 50 個のサービス プリンシパル) で削除します。
-- **まず論理削除:** Microsoft Entra の論理削除機能（アプリケーションの場合、30日間保持されるごみ箱）を利用し、続いてハード削除を実行します。 この手順により、復旧期間が提供されます。
+- **削除前スナップショット:** 削除する前に、サービス プリンシパルのメタデータ、アクセス許可、監査履歴をエクスポートします。 このエクスポートは、検証中に何かが見逃された場合にロールバック参照を提供します。
+- **段階的なバッチ:** 複数の ID を廃止する場合は、確認しやすいように、少しずつ削除してください。 想定されるプラットフォームの制限ではなく、テストされたロールバック容量に基づいて各ウェーブ サイズを設定します。
+- **最初に論理的に削除する:**Microsoft Entraの論理的な削除機能 (アプリケーションの場合は 30 日間のごみ箱) を使用してから、ハード削除します。 この手順により、復旧期間が提供されます。
 
 #### 元のアプリの登録を使用停止する
 
@@ -8595,229 +7680,163 @@ New-AzRoleAssignment `
 | --- | --- | --- |
 | トークンの交換に失敗しました`invalid_grant` | ブループリントのフェデレーション ID 資格情報が正しく構成されていないか、マネージド ID が正しくリンクされていません。 | FIC のサブジェクト、発行者、および対象ユーザーがホスティング環境と一致するかどうかを確認します。 マネージド ID に正しい割り当てがあることを確認します。 |
 | 対象ユーザーの不一致エラー | トークン要求では、間違った対象ユーザーが指定されているか、ブループリントの対象ユーザーがターゲット リソースと一致しません。 | トークン要求の対象ユーザーが、呼び出しているリソースと一致していることを確認します。 Microsoft Graphの場合は、`https://graph.microsoft.com/.default` を使用します。 |
-| `403 Forbidden` API コール時において | API のアクセス許可が、古いアプリの登録からエージェント ID に正しくレプリケートされませんでした。 | 両方の ID のアクセス許可を比較します。 アプリケーションのアクセス許可に対して管理者の同意が付与されていることを確認します。 |
+| `403 Forbidden` API 呼び出し時 | API のアクセス許可が、古いアプリの登録からエージェント ID に正しくレプリケートされませんでした。 | 両方の ID のアクセス許可を比較します。 アプリケーションのアクセス許可に対して管理者の同意が付与されていることを確認します。 |
 | OBO フローが失敗する | エージェント ID が委任されたアクセス許可用に構成されていないか、ユーザー トークンに必要なスコープが含まれていません。 | 委任されたアクセス許可が割り当てられているかどうかを確認します。 ユーザー トークンに、OBO 交換に必要なエージェントのスコープが含まれていることを確認します。 |
-| `400 Bad Request: Object not found` (ブループリントの作成後) | 書き込み後の読み出し一貫性の遅延。 ブループリントまたはエージェント ID は、後続の API 呼び出しではまだ使用できません。 | ブループリントを作成してから 30 ~ 60 秒待ってから、エージェント ID またはサービス プリンシパルを作成します。 指数バックオフを使用して再試行ロジックを実装します。 |
+| `400 Bad Request: Object not found`（ブループリントの作成後） | 書き込み後の読み出し一貫性の遅延。 ブループリントまたはエージェント ID は、後続の API 呼び出しではまだ使用できません。 | ブループリントを作成してから 30 ~ 60 秒待ってから、エージェント ID またはサービス プリンシパルを作成します。 指数バックオフを使用して再試行ロジックを実装します。 |
 | エージェント ID が Microsoft Entra 管理センター | API を使用して作成されたエージェント ID がポータルに表示されるまでに数分かかる場合があります。 | 待機して更新します。 それでも ID が表示されない場合は、Graph APIを通じて正常に作成されたことを確認します。 |
 <!-- /MSL-PAGE -->
 
 ---
 
 <!-- MSL-PAGE {"url":"entra/agent-id/secure-mcp-server-with-entra-id"} -->
-## Microsoft Entra IDを使用してモデル コンテキスト プロトコル (MCP) サーバーをセキュリティで保護する - Microsoft Entra Agent ID
+## Microsoft Entra IDを使用して MCP サーバーをセキュリティで保護する - Microsoft Entra Agent ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/secure-mcp-server-with-entra-id
 - Service: entra-id / agent-id
-- Article date: 2026-09-01
-- Summary: Microsoft Entra IDを使用してモデル コンテキスト プロトコル (MCP) サーバーを OAuth 2.0 で保護されたリソースとしてセキュリティで保護し、Microsoft Entra エージェント IDを使用して MCP クライアントを接続する方法について説明します。
+- Article date: 2026-11-05
+- Summary: MCP サーバーを保護し、クライアント アクセス トークンを確認する方法を学びます。
 
-[モデル コンテキスト プロトコル (MCP)](https://modelcontextprotocol.io) を使用すると、AI エージェントやその他のクライアントは、MCP サーバーから公開するツールとデータ ソースを呼び出すことができます。 MCP サーバーはユーザーまたは自律エージェントに代わって動作できるため、他の API と同様に保護する必要があります。すべての要求で OAuth 2.0 アクセス トークンを要求し、ツールを実行する前にそのトークンを検証する必要があります。
+MCP サーバーは、OAuth 2.0 で保護されたリソースです。 Microsoft Entra ID でサーバーを API として登録し、保護リソースのメタデータを公開し、MCP 要求を処理する前に各アクセス トークンを検証します。
 
-この記事では、MCP サーバーの承認サーバーとしてMicrosoft Entra IDを構成し、MCP クライアントがトークンを要求できるようにサーバーを登録し、[Microsoft Entra エージェント ID](https://learn.microsoft.com/ja-jp/entra/agent-id/what-is-microsoft-entra-agent-id)を使用して MCP クライアントを接続する方法について説明します。
-
-Important
-
-独自のトークン検証ロジックを最初から記述しないでください。 トークン検証のバグにより、MCP サーバーが承認されていない呼び出し元にサイレント モードで公開される可能性があります。 プラットフォームに対して十分にテストされた認証ライブラリまたはミドルウェアを使用し、「 MCP サーバーのアクセス トークンの検証」にリンクされている信頼のソース ガイダンスに従います。
+このガイダンスでは、Microsoft ID プラットフォーム v2.0 アクセス トークンのみがサポートされます。
 
 ### 前提条件
 
-- アプリケーションを登録できる**Microsoft Entra テナント**。 アプリを登録するには、少なくとも [アプリケーション開発者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-developer) ロールが必要です。
-- `https://mcp.contoso.com` など、HTTPS URL でホストする **MCP サーバー**。
-- OAuth 2.1、OAuth [2.0 のリソース インジケーター (RFC 8707)、OAuth 2.0](https://www.rfc-editor.org/rfc/rfc8707)[保護されたリソース メタデータ (RFC 9728](https://www.rfc-editor.org/rfc/rfc9728)) に基づく [MCP 承認仕様](https://modelcontextprotocol.io/specification/basic/authorization)に関する知識。
+- Microsoft Entra のテナント。
+- パスが空でなく、末尾にスラッシュがない HTTPS エンドポイント ( `https://mcp.contoso.com/mcp`など)。
+- アプリ登録の作成および同意の取得に関するアクセス許可。
+- OAuth protected-resource メタデータをサポートする MCP クライアント。
 
-### Microsoft Entra IDでの MCP 承認のしくみ
+### MCP サーバーを登録する
 
-MCP 承認モデルでは、次の手順を実行します。
+1. MCP サーバーへのアプリケーションを登録します。
+2. アプリケーション ID URI を MCP サーバーの正規エンドポイント URL（例: `https://mcp.contoso.com/mcp`）に設定します。
+3. MCP クライアントで必要な委任されたスコープを公開します。
+4. サーバーがアプリ専用アクセスをサポートしている場合にのみ、アプリケーション ロールを定義します。
+5. テナント ID、アプリケーション クライアント ID、およびアプリケーション ID URI を記録します。
 
-- **MCP サーバー**は OAuth 2.0 *で保護されたリソースです*。
-- **Microsoft Entra ID**は、アクセス トークンを発行する*承認サーバー*です。
-- **エージェントなどの MCP クライアント**は、トークンを要求してサーバーに提示する*クライアント*です。
+サーバーが公開するツールとリソースに必要なアクセス許可のみを付与します。
 
-MCP 仕様では、クライアントはトークン要求で (RFC 8707 から) `resource` パラメーターを送信することによって、トークンが必要な保護されたリソースを識別する必要があります。 `resource`の値は、MCP サーバーの正規 URL です。 Microsoft Entra IDは、その`resource`値を、MCP サーバーのアプリ登録で構成された**アプリケーション ID URI** (識別子 URI とも呼ばれます) と比較します。 一致する場合、Microsoft Entra ID は、その audience (`aud`) クレームの値がご使用の MCP サーバーであるトークンを発行します。 一致しない場合、トークン要求は失敗します。
+### 保護されたリソースのメタデータを発行する
 
-この照合を機能させるには、MCP サーバーが **v2 アクセス トークンを**受け入れる必要があります。 アクセス トークンのバージョンを構成する正確な手順については、「Microsoft Entra IDで MCP サーバーを登録する」を参照してください。
+`https://mcp.contoso.com/.well-known/oauth-protected-resource` に、`<server-origin>/.well-known/oauth-protected-resource` などのメタデータ ドキュメントを公開し、その URL を `WWW-Authenticate` ヘッダーで告知します。 このメタデータ URL は、 `https://mcp.contoso.com/mcp`の MCP エンドポイントとは別です。 OAuth protected-resource Discovery をサポートする MCP クライアントは、トークンを要求する前に、このドキュメントをフェッチして承認サーバーとサポートされているスコープを検索します。
 
-エンド ツー エンドフローは次のようになります。
-
-1. MCP クライアントは、サーバーの承認要件を検出します。 認証されていないリクエストが到着すると、サーバーは、`HTTP 401` を指す `WWW-Authenticate` ヘッダーを含む  を返します。これにより、認可サーバーが Microsoft Entra ID であることが識別されます。
-2. MCP クライアントは、Microsoft Entra IDからアクセス トークンを要求し、`resource=<your MCP server URL>`を送信します。
-3. Microsoft Entra IDは、要求を検証し、`resource`をアプリ登録のアプリケーション ID URI と照合し、サーバーにスコープが設定された v2 アクセス トークンを発行します。
-4. MCP クライアントは、 `Authorization: Bearer` ヘッダー内のトークンを使用して MCP サーバーを呼び出します。
-5. MCP サーバーはトークンを検証し、有効な場合は、要求されたツールを実行します。
-
-### MCP サーバーを Microsoft Entra ID に登録する
-
-MCP サーバーをアプリケーションとして登録して、Microsoft Entra IDがトークンを発行できるようにします。
-
-MCP サーバーが、Entra によって既にセキュリティ保護されている既存の Web サービスまたは REST API によって提供されている場合は、既存のアプリ登録とその OAuth スコープを再利用できます。
-
-次の手順の順序が重要です。サーバー URL に一致する HTTPS アプリケーション ID URI を設定する *前に* 、v2 アクセス トークンを有効にする必要があります。
-
-#### 手順 1: アプリの登録を作成する
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインします。
-2. **Entra ID**&gt;の**アプリ登録**&gt;に移動し、**新規登録**を選択します。
-3. MCP サーバーの名前 ( `Contoso MCP server`など) を入力し、[ **登録**] を選択します。
-
-#### 手順 2: アクセス トークンのバージョンを v2 に設定する
-
-これはほとんどの人が見逃すステップです。 アプリの登録では、Microsoft Graph アプリ マニフェストで`2`に`requestedAccessTokenVersion`を設定して、v2 アクセス トークンを要求[する](https://learn.microsoft.com/ja-jp/entra/identity-platform/reference-microsoft-graph-app-manifest#api-attribute)必要があります。
-
-1. アプリの登録で、[マニフェスト] を選択 **します**。
-2. `api` オブジェクトで、`requestedAccessTokenVersion`を `2` に設定します。
-
-    ```json
-    "api": {
-        "requestedAccessTokenVersion": 2
-    }
-    ```
-3. **保存**を選びます。
-
-Note
-
-この手順をスキップして v1 アクセス トークンにアプリを残した場合、MCP サーバーの URL に一致する HTTPS アプリケーション ID URI を設定することはできません。また、 `resource=<your MCP server URL>` を送信する MCP クライアントはエラーを受け取ります。 FAQ とトラブルシューティングを参照してください。
-
-#### 手順 3: アプリケーション ID URI を MCP サーバー URL に設定する
-
-アプリが v2 アクセス トークンを発行した後、アプリケーション ID URI を MCP サーバーの正確な正規 URL に設定します。 この値は、MCP クライアントが `resource` パラメーターで送信する値です。
-
-1. アプリの登録で、[ **API の公開**] を選択します。
-2. **[アプリケーション ID URI] の**横にある **[追加]** (または **[編集])** を選択し、MCP サーバーの URL (`https://mcp.contoso.com`など) を入力します。
-3. **保存**を選びます。
-
-または、マニフェスト内で `identifierUris` を直接設定します。 `identifierUris` プロパティはリストであるため、MCP サーバーに複数の URL で到達できる場合は、クライアントが使用するすべての URL を追加します。 クライアントは通常、接続先の URL を`resource`値として送信し、Microsoft Entra IDは、その値が登録済みのアプリケーション ID URI のいずれかに正確に一致する場合にのみトークンを発行します。
-
-```json
-"identifierUris": [
-    "https://mcp.contoso.com",
-    "https://mcp.contoso.com/mcp",
-    "https://contoso-mcp.azurewebsites.net"
-]
-```
-
-#### 手順 4: スコープを定義する
-
-委任されたスコープを使用すると、サインインしているユーザーに代わって機能する MCP クライアントは、必要なアクセス レベルのみを要求できます。 MCP サーバーが対話型クライアントにサービスを提供する場合は、少なくとも 1 つの OAuth スコープを定義して、クライアントがサーバーのトークンを要求できるようにし、ユーザーまたは管理者がそれに同意できるようにします。
-
-1. アプリの登録で、[ **API の公開**] を選択します。
-2. **スコープの追加** を選択します。
-3. `tool.read`や`tool.execute`など、サーバーが公開する操作を反映するスコープ名を入力します。
-4. 同意できるユーザー (**管理者のみ**、管理者 **とユーザー**) を選択し、同意の表示名と説明を入力し、状態を **[有効]** に設定して、[ **スコープの追加]** を選択します。
-
-MCP クライアントは、アプリケーション ID URI とスコープ名 (たとえば、 `https://mcp.contoso.com/tool.execute`) を組み合わせた完全修飾スコープを要求します。
-
-MCP サーバーへのきめ細かなアクセスを提供するために、必要な数の OAuth スコープを定義します。
-
-#### 手順 5 (省略可能): アプリ ロールを定義する
-
-MCP クライアントは、ユーザーに代わって動作するだけでなく、エージェント ID として認証することもできます。 アクセス トークンをエージェント ID として要求するために、MCP クライアントは OAuth クライアント資格情報付与要求を送信し、 `scope=https://mcp.contoso.com/.default`などのスコープ値を使用します。
-
-Entra **アプリ ロール** を使用して、MCP クライアントが MCP サーバーに対して持つアクセスを制限できます。 MCP クライアントのエージェント ID にアプリ ロールを割り当てます。 割り当てられたロールはアクセス トークンの `roles` 要求に表示され、サーバーはツールを実行する前にその要求を確認します。
-
-1. アプリの登録で、[**アプリ ロール**] &gt; [**アプリ ロールの作成]** を選択します。
-2. 表示名と値 ( `Tools.Execute.All`など) を入力し、[ **許可されるメンバーの種類]** を **[アプリケーション**] に設定して、ロールを有効にします。
-3. サーバーを呼び出すエージェント ID (または他のクライアント アプリケーション) にロールを割り当てます。
-
-詳細については、「 [アプリ ロールを追加してトークンで受け取る」を](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-add-app-roles-in-apps)参照してください。
-
-### 保護されたリソース メタデータを発行する
-
-MCP クライアントは、 [OAuth 2.0 Protected Resource Metadata (PRM)](https://datatracker.ietf.org/doc/html/rfc9728) ドキュメントを読んで、サーバーに対する認証方法を検出します。 MCP 承認仕様では、すべての HTTP MCP サーバーが PRM ドキュメントを提供し、その`401`応答の `WWW-Authenticate` ヘッダーからそれを参照する必要があります。 このドキュメントでは、使用する承認サーバー (Microsoft Entra ID) とトークンを要求するリソース識別子をクライアントに通知します。
-
-`https://mcp.contoso.com/.well-known/oauth-protected-resource`など、サーバーの URL から派生した既知のパスからドキュメントを JSON として提供します。 Microsoft Entra IDによってセキュリティ保護されたサーバーの場合、次のようになります。
+次の例は、Microsoft Entraベースの MCP サーバーの最小ドキュメントを示しています。
 
 ```json
 {
-  "resource": "https://mcp.contoso.com",
+  "resource": "https://mcp.contoso.com/mcp",
   "authorization_servers": [
-    "https://login.microsoftonline.com/<tenant-id>/v2.0"
+    "https://login.microsoftonline.com/<tenant-id>/oauth21/2026-08"
   ],
   "scopes_supported": [
-    "tools.read",
-    "tools.execute"
+    "https://mcp.contoso.com/mcp/mcp.access"
   ],
-  "bearer_methods_supported": ["header"]
+  "bearer_methods_supported": [
+    "header"
+  ]
 }
 ```
 
-次のようにフィールドを設定します。
+- **`resource`** — アプリケーション ID URI として登録された正規の MCP サーバー URL。 この値は、クライアントの OAuth `resource` パラメーターと一致する必要があります。 v2 アクセス トークンの場合、トークンの `aud` はリソース アプリケーションのクライアント ID GUID であり、この URL ではありません。
+- **`authorization_servers`** CIMD サポートの場合は、バージョン管理された識別子 `https://login.microsoftonline.com/<tenant>/oauth21/2026-08`をアドバタイズします。 1 つのテナントのユーザーを受け入れるサーバーの場合はテナント ID を使用し、任意の組織のユーザーを受け入れるサーバーには `organizations` を使用します。 クライアントはこの URL に `/.well-known/openid-configuration` を追加して、承認エンドポイントとトークン エンドポイントを検出します。 このフィールドには、完全な探索ドキュメント URL ではなく承認サーバー識別子が含まれており、クエリ文字列またはフラグメントを含めてはなりません。 通常の `/v2.0` 検出識別子は、従来の統合に使用されますが、バージョン管理された CIMD エンドポイントを選択しません。
+- **`scopes_supported`** — MCP サーバーによって公開される完全修飾委任されたスコープ:登録済みのアプリケーション ID URI と正確なスコープ名。 たとえば、 `https://mcp.contoso.com/mcp` と `mcp.access` は `https://mcp.contoso.com/mcp/mcp.access`を生成します。 クライアントがサーバーを呼び出すために必要なスコープのみを一覧表示します。
+- **`bearer_methods_supported`** — `Authorization`に設定すると、クライアントは`["header"]`リクエスト ヘッダーでトークンを送信する必要があることを示します。
 
-- **`resource`** — MCP サーバーの正規 URL。 この値は、 手順 3 で登録したアプリケーション ID URI と、クライアントが送信する `resource` パラメーターと同じである必要があります。 サーバーが複数の URL を公開している場合、各 PRM ドキュメントには 1 つの特定の URL が記述され、クライアントは接続先の URL のメタデータを要求します。
-- **`authorization_servers`**— テナントのMicrosoft Entra ID発行者、`https://login.microsoftonline.com/<tenant-id>/v2.0`。 クライアントは、この発行者 (たとえば、 `https://login.microsoftonline.com/<tenant-id>/v2.0/.well-known/openid-configuration`) に対して承認サーバー メタデータ検出を実行して、Entra の承認エンドポイントとトークン エンドポイントを検索します。 テナント ID または検証済みドメインを使用する。マルチテナント サーバーに対してのみ、テナント ID の代わりに `organizations` または `common` を使用します。
-- **`scopes_supported`** — 省略可能。 手順 4 で定義した委任されたスコープを一覧表示します。 クライアントはこれらを使用して、 `WWW-Authenticate` チャレンジで `scope`が指定されていない場合に要求する内容を決定します。
-- **`bearer_methods_supported`**— `Authorization: Bearer`要求ヘッダー内のトークンがサーバーで予期されるため、`["header"]`に設定されます。
+完全なメタデータ形式と検出動作については、[MCP 認可仕様](https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization)を参照してください。
 
-Important
-
-`authorization_servers`値は **v2.0** 発行者 (`.../v2.0`) である必要があります。これは、サーバーが受け入れる v2 アクセス トークンの`iss`要求と一致します (手順 2 を参照)。 v1 発行者 (`https://sts.windows.net/<tenant-id>/`) は、クライアントが検出する v2.0 承認サーバー メタデータと一緒に並んでいません。
-
-認証されていない要求で、`WWW-Authenticate` ヘッダーがこのドキュメントを指す`401`応答を返します。 必要に応じて、 `scope` パラメーターを含め、現在の操作で必要なスコープをクライアントに伝えます。
+認証されていない要求で、`WWW-Authenticate` ヘッダーがメタデータ ドキュメントを指し、必要な完全修飾スコープを一覧表示する`401`応答を返します。
 
 ```http
 HTTP/1.1 401 Unauthorized
-WWW-Authenticate: Bearer resource_metadata="https://mcp.contoso.com/.well-known/oauth-protected-resource", scope="tools.execute"
+WWW-Authenticate: Bearer resource_metadata="https://mcp.contoso.com/.well-known/oauth-protected-resource", scope="https://mcp.contoso.com/mcp/mcp.access"
 ```
 
-公式の MCP SDK または Azure App Service 認証を使用する場合、プラットフォームは、このドキュメントと`401`の課題を生成して提供できます。 MCP サーバーのアクセス トークンの検証を参照してください。
+### アクセス トークンを検証する
 
-### MCP サーバーでアクセス トークンを検証する
+保護された MCP 要求に対してアクセス トークンを要求します。 トークンの署名、発行者、対象者、有効期間、テナント、クライアント、およびアクセス許可を検証します。 サポートされているライブラリを常に使用して、アクセス トークンを検証します。
 
-すべての要求で、MCP サーバーはツールを実行する前にアクセス トークンを検証する必要があります。 少なくとも、トークンの **署名**、 **発行者** (`iss`)、 **テナント ID** (`tid`)、 **対象ユーザー** (`aud`、MCP サーバーのアプリケーション ID と等しい必要があります)、有効期限を確認します。 次に、**ロール** (`roles`) 要求または別の承認チェックを使用して、トークンの**サブジェクト** (`sub`または`oid`) が要求された操作に対して承認されていることを確認します。 委任されたアクセス トークンの場合は、 **スコープ** (`scp`) 要求を確認して、要求された操作に対して呼び出し元/アクターが承認されていることを確認してください。
+MCP サーバーに発行された v2 トークンの場合、次のクレームが発行されます。
 
-セキュリティの脆弱性が発生しないようにするには、これらのチェックを手動で実装しないでください。 次の信頼のソースに関する記事のガイダンスとライブラリを使用します。
+| Value | 予測値 |
+| --- | --- |
+| `iss` | `https://login.microsoftonline.com/<issuing-tenant-id>/v2.0` |
+| `aud` | リソース アプリケーションのクライアント ID GUID |
+| `scp` | 大文字と小文字を区別する短いスコープ値 (例: `mcp.access`) |
 
-- [保護された Web API: 概要](https://learn.microsoft.com/ja-jp/entra/identity-platform/scenario-protected-web-api-overview) と [保護された Web API: コード構成](https://learn.microsoft.com/ja-jp/entra/identity-platform/scenario-protected-web-api-app-configuration) — Microsoft.Identity.Web などの推奨ミドルウェアを含む、Microsoft Entra ID で API を保護するための基本パターン。
-- [アクセス トークンをセキュリティで保護](https://learn.microsoft.com/ja-jp/entra/identity-platform/access-tokens) し、 [トークンを検証する](https://learn.microsoft.com/ja-jp/entra/identity-platform/access-tokens#validate-tokens) — 署名、発行者、および対象ユーザーを正しく検証する方法。
-- [要求を検証してアプリケーションと API をセキュリティで保護](https://learn.microsoft.com/ja-jp/entra/identity-platform/claims-validation) する — 署名と対象ユーザーのチェックを超えて、トークン内の要求を検証して要求を承認する方法。
-- [ダウンストリーム API でエージェント ID トークンを検証](https://learn.microsoft.com/ja-jp/entra/agent-id/how-to-validate-agent-tokens-downstream-api)します。これは、呼び出し元がエージェント ID であることを検出する方法など、Microsoft Entra エージェント ID トークンの有効な例です。
+完全な検証チェックリストについては、[「ダウンストリーム API でのエージェント ID トークンの検証」](https://learn.microsoft.com/ja-jp/entra/agent-id/how-to-validate-agent-tokens-downstream-api)を参照してください。
 
-**Azure App Service**で MCP サーバーをホストする場合は、アプリ コードでトークンを検証する代わりに、プラットフォームの組み込み認証 (Easy Auth) に認証をオフロードできます。 詳細なガイダンスについては、Azure App Serviceでの[Microsoft Entra認証を使用した MCP サーバーのセキュリティ保護に関する](https://learn.microsoft.com/ja-jp/azure/app-service/configure-authentication-mcp-server-vscode)トピックを参照してください。
+### ASP.NET Coreでトークン検証を構成する
 
-### Microsoft Entra エージェント IDを使用して MCP クライアントを接続する
+Microsoft.Identity.Web をインストールします:
 
-MCP クライアントが AI エージェントである場合は、[Microsoft Entra エージェント ID](https://learn.microsoft.com/ja-jp/entra/agent-id/what-is-microsoft-entra-agent-id)を使用して、エージェントが埋め込みシークレットではなく独自の ID で認証されるようにします。 エージェントは MCP サーバーのトークンを取得し、各呼び出しで提示します。
+```dotnetcli
+dotnet add package Microsoft.Identity.Web
+```
 
-1. エージェントの ID を設定します。 [エージェントでのエージェント ID と認証プロトコルの作成と削除](https://learn.microsoft.com/ja-jp/entra/agent-id/create-delete-agent-identities)[に関する記事を](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-oauth-protocols)参照してください。
-2. 手順 4 で定義した委任されたスコープに同意するか、手順 5 で定義したアプリ ロールを割り当てることで、MCP サーバーへのアクセス権をエージェントに付与します。
-3. エージェントに MCP サーバーのトークンを取得させます。 クライアントは (MCP 仕様に従って) `resource=<your MCP server URL>` を送信し、適切な OAuth スコープを要求します。
-4. エージェントは、 `Authorization: Bearer` ヘッダー内のトークンを使用して MCP サーバーを呼び出します。 サーバーは、 MCP サーバーのアクセス トークンの検証に関する説明に従って検証します。
-
-エージェントが保護されたリソースを呼び出す方法のより広いビューについては、「 [エージェント ID を使用してサード パーティのエージェントを構成する](https://learn.microsoft.com/ja-jp/entra/agent-id/configure-third-party-agents) 」および「 [エージェントからカスタム API を呼び出す」を](https://learn.microsoft.com/ja-jp/entra/agent-id/call-api-custom)参照してください。
-
-### FAQ とトラブルシューティング
-
-#### MCP サーバーで v1 または v2 アクセス トークンを使用する必要がありますか?
-
-**v2 アクセス トークンを使用します**。 手順 2 で説明されているように、`requestedAccessTokenVersion`を MCP サーバーのアプリ登録で`2`に設定します。 MCP 承認は、クライアントの `resource` パラメーターと HTTPS アプリケーション ID URI の照合に依存しており、その構成には v2 トークンが必要です。
-
-#### クライアントが MCP サーバーのトークンを要求すると、エラー AADSTS9010010が発生する
-
-`AADSTS9010010` は、 **アプリ登録で構成されたアプリケーション ID URI が、クライアントの OAuth 要求の `resource` パラメーターの値と正確に一致しないことを** 意味します。 これを修正するには:
-
-1. **末尾のスラッシュまたはその他の完全一致の違いを確認します。** クライアントが送信する `resource` の値は、スキーム（`https://`）、ホストの大文字/小文字、パスを含め、Application ID URI と一文字一句一致している必要があります。 末尾のスラッシュは一般的な原因です。アプリケーション ID URI はスラッシュで終わることができないため、 `resource=https://mcp.contoso.com/` 送信するクライアントは登録された `https://mcp.contoso.com`と一致しません。 クライアントの `resource` 値とアプリケーション ID URI が同じになるように、末尾のスラッシュ (およびその他の相違点) を削除します。
-2. **アプリで v2 アクセス トークンが使用されたことを確認します。**`requestedAccessTokenVersion`が `2` に設定されていない場合は、MCP サーバーの URL に一致する HTTPS アプリケーション ID URI を登録できないため、`resource`値は一致しません。 手順 2 を完了し、手順 3 でアプリケーション ID URI を再追加します。
-3. **要求されたスコープが、 `resource`と同じアプリ登録に属していることを確認します。** このエラーは、クライアントが、`resource` パラメーターによって参照されるの*とは異なる*アプリ登録で定義されているスコープを送信する場合にも発生します。 Microsoft Entra ID は、`resource` とスコープを同じリソース アプリとして解決します。これらが異なるアプリ登録を指している場合、要求は失敗します。 クライアント要求のすべてのスコープが、 `resource`で送信するアプリケーション ID URI を持つアプリ登録によって公開されていることを確認し、別のアプリに属するすべてのスコープを削除します。
-
-#### v2 アクセス トークンを使用できない場合はどうすればよいですか?
-
-一部の MCP サーバーでは、既に v1 アクセス トークンを他のクライアントに発行している既存のアプリ登録が再利用され、それらのクライアントを中断せずに v2 トークンに切り替えることはできません。 その場合は、`use_guid`[追加プロパティ](https://learn.microsoft.com/ja-jp/entra/identity-platform/optional-claims-reference#additionalproperties-of-optional-claims)を使用して`aud`オプションの要求を構成することで、v1 トークンを保持し、代わりに`aud`[要求](https://learn.microsoft.com/ja-jp/entra/identity-platform/optional-claims-reference#v10-specific-optional-claims-set)を決定論的にすることができます。
-
-既定では、v1 アクセス トークンの`aud`要求は非決定的です。Microsoft Entra IDは、アプリのアプリケーション ID URI (末尾のスラッシュの有無にかかわらず) またはリソースのクライアント ID を出力できます。 `use_guid` を設定すると、`aud` は*常に*リソースのクライアント ID（GUID 形式）になります。 対象ユーザーは特定のアプリケーション ID URI に関連付けられなくなったため、Microsoft Entra IDはアプリのアプリケーション ID URI の制限を緩和するため、アプリが v1 トークンを発行している場合でも、MCP サーバーの HTTPS URL をアプリケーション ID URI として追加できます (手順 3)。 その後、クライアントは `resource=<your MCP server URL>` を送信し、トークンを受け取ることができます。
-
-オプションの要求をアプリ登録のマニフェストに追加します。
+テナントと MCP サーバーの登録を構成します。
 
 ```json
-"optionalClaims": {
-    "accessToken": [
-        {
-            "name": "aud",
-            "additionalProperties": ["use_guid"]
-        }
-    ]
+{
+  "AzureAd": {
+    "Instance": "https://login.microsoftonline.com/",
+    "TenantId": "<tenant-id>",
+    "ClientId": "<mcp-server-client-id>"
+  }
 }
 ```
 
-`use_guid`設定すると、トークンの`aud`要求は、MCP サーバーの URL ではなく、リソースの**クライアント ID** (GUID) になります。 クライアント ID GUID を対象ユーザーとして想定するように、MCP サーバー (またはトークンを検証するミドルウェアまたは MCP SDK) を構成します。 v2 トークンに移行できる場合は常に、その方法 (手順 2) を選択します。v2 `aud` 要求は一貫してリソースのクライアント ID であり、MCP クライアントが検出する承認サーバー メタデータと一致するためです。
+トークンの検証を登録し、MCP の委任されたスコープまたはアプリケーション ロールのポリシーを定義します。
+
+```csharp
+using Microsoft.Identity.Web;
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddMicrosoftIdentityWebApiAuthentication(
+    builder.Configuration);
+
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("McpAccess", policy =>
+    {
+        policy.RequireAuthenticatedUser();
+        policy.RequireAssertion(context =>
+            context.User.IsInRole("Mcp.Access")
+            || context.User.FindAll("scp").Any(claim =>
+                claim.Value
+                    .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+                    .Contains("mcp.access", StringComparer.Ordinal)));
+    });
+});
+
+var app = builder.Build();
+
+app.UseAuthentication();
+app.UseAuthorization();
+
+app.MapPost("/mcp", () => Results.Ok())
+    .RequireAuthorization("McpAccess");
+
+app.Run();
+```
+
+`mcp.access`を、MCP サーバーによって公開される委任されたスコープに置き換えます。 `Mcp.Access` をそのアプリケーションのロールに置き換えます。 2 つ目の`/mcp` ルートを追加するのではなく、MCP サーバー フレームワークによってマップされたエンドポイントに`McpAccess` ポリシーを適用します。
+
+`Results.Ok()` ハンドラーは、MCP 実装ではなく、認可プレースホルダーです。 フレームワークのエンドポイントにポリシーを適用した後、承認されたクライアントが目的の MCP ツールまたはリソース操作を実行できることを確認します。 また、トークンがない場合と、必要なアクセス許可を持たない有効なトークンの場合もテストしてください。プレースホルダーだけの HTTP の成功応答では、MCP の相互運用性を検証したことにはなりません。
+
+認証ミドルウェアは、トークンがない場合、または無効な場合は `401 Unauthorized` を返します。 有効なトークンに必要な委任されたスコープとアプリケーション ロールの両方がない場合、承認ポリシーは `403 Forbidden` を返します。
+
+完全なフレームワークと認可に関するガイダンスについては、「[保護された Web API アプリを構成する](https://learn.microsoft.com/ja-jp/entra/identity-platform/scenario-protected-web-api-app-configuration)」および「[保護された Web API でスコープとアプリ ロールを確認する](https://learn.microsoft.com/ja-jp/entra/identity-platform/scenario-protected-web-api-verification-scope-app-roles)」を参照してください。
+
+### クライアントを接続する
+
+クライアントは、保護されたリソース メタデータを検出し、Microsoft Entra IDを介してサインインまたは認証を行い、MCP サーバーのトークンを要求して、要求の `Authorization` ヘッダーにトークンを送信します。
+
+以下のクライアント ID モデルのいずれかを使用します。
+
+- 登録済みのエージェント ID。
+- 事前登録が実用的でない場合の [クライアント ID メタデータ ドキュメント](https://learn.microsoft.com/ja-jp/entra/agent-id/client-id-metadata-documents) の URL。
 <!-- /MSL-PAGE -->
 
 ---
@@ -8827,7 +7846,7 @@ MCP クライアントが AI エージェントである場合は、[Microsoft E
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/security-for-ai-overview
 - Service: entra-id / agent-id
-- Article date: 2026-05-08
+- Article date: 2026-11-05
 - Summary: Microsoft Entra が、認証、ガバナンス、ゼロ トラスト ポリシーの適用を通じて、AI エージェント、アプリケーション、サービスに対して ID ベースのセキュリティ制御を提供する方法について説明します。
 
 AI エージェント (環境を認識し、意思決定を行い、アクションを実行する自律的なソフトウェア システム) は、組織の機能を拡張しますが、従来のアプリケーション セキュリティとは異なるセキュリティ上の課題が生じます。 これらの機能には、AI ワークロードを認証し、アクセス ポリシーを適用し、非人間 ID に対するガバナンスを提供する ID ベースのセキュリティ制御が必要です。
@@ -8842,7 +7861,7 @@ Microsoft Entra は、AI システムをセキュリティで保護するため�
 
 #### 対話型エージェント
 
-対話型エージェントは、サインインしているユーザーに代わって、多くの場合、チャット インターフェイスを介して、特定のタスクをオンデマンドで実行します。 タスクには、顧客データを分析して販売に関する推奨事項を確認したり、サポートに関する質問に回答したりして、担当者へのエスカレーションを行ったりします。 これらのエージェントには、On-Behalf-Of (OBO) 認証フローを使用してユーザーに代わって動作できるようにする Microsoft Entra の委任されたアクセス許可が付与されます。 一般的なシナリオとしては、カスタマー サポート アシスタント、リサーチ ヘルパー、リアルタイム コラボレーション エージェントなどがあります。
+対話型エージェントは、サインインしているユーザーの代わりに、多くの場合、チャット インターフェイスを介してタスクを実行します。 たとえば、顧客データの分析やサポートに関する質問への回答などがあります。 委任されたアクセス許可によるアクセスは、クライアントに付与されたアクセス許可とユーザー自身のアクセスの範囲に制限されます。 ローカル パブリック クライアントは、PKCE で承認コード フローを使用します。 ユーザー トークンを受け取るホステッド エージェント API は、On-Behalf-of (OBO) フローを使用してダウンストリーム API をそのユーザーとして呼び出します。
 
 #### 自律エージェント
 
@@ -8859,8 +7878,8 @@ Microsoft Entra は、AI システムをセキュリティで保護するため�
 - **外部アクセシビリティ**: 多くの AI エージェントは、外部ユーザー、サードパーティ システム、またはパブリック インターネットと対話します。 この露出により、敵対者がエージェントを侵害し、組織のシステムにアクセスするための経路が生じる可能性があります。
 - **アクセス許可のエスカレーション リスク**: エージェントは、多くの場合、機能を確保するために広範なアクセス許可でプロビジョニングされます。 財務データを分析するエージェントは、すべての財務記録、経費報告書、ベンダー契約へのアクセスを受け取る可能性があります。これは、特定のタスクに必要な範囲よりも広くなります。
 - **自律的な意思決定**: 自律的な意思決定を行う侵害されたエージェントは、有害なアクションを実行する可能性があります。 購入機関を持つサプライ チェーン エージェントは、承認されていない注文を行う可能性があります。 インフラストラクチャ管理エージェントは、重要なシステムを削除する可能性があります。
-- **迅速なインジェクション攻撃**: AI エージェントは、従来のアプリケーションに影響を与えない攻撃に対して脆弱です。 プロンプトインジェクション攻撃は、エージェントによって処理されたデータに悪意のある命令を挿入することによって、エージェントの動作を操作します。
-- **エージェント間の伝達**: 他のエージェントと対話するエージェントは、侵害を伝達する可能性があります。 オーケストレーション エージェントが侵害された場合、他のエージェントをターゲットにして悪意のあるアクションを実行する可能性があります。
+- **プロンプトインジェクション攻撃**: AI エージェントは、従来のアプリケーションには影響しない攻撃に対して脆弱です。 プロンプトインジェクション攻撃は、エージェントによって処理されたデータに悪意のある命令を挿入することによって、エージェントの動作を操作します。
+- **エージェント間の伝播**: 他のエージェントと相互作用するエージェントは、侵害を拡大させる可能性があります。 オーケストレーション エージェントが侵害された場合、他のエージェントをターゲットにして悪意のあるアクションを実行する可能性があります。
 
 また、組織は、AI システムがガバナンス フレームワーク内で動作し、プライバシー規制に準拠し、エージェントのアクションと意思決定を文書化する監査証跡を維持することを示す必要があります。
 
@@ -8876,24 +7895,24 @@ Microsoft Entra は、AI システムをセキュリティで保護するため�
 
 | シナリオ | 説明 | セキュリティの課題 | リスク |
 | --- | --- | --- | --- |
-| **ユーザーが起動したエージェント** | エージェントは、ユーザーの代わりに、ユーザー機能とアクセス権を継承して行動します。 | エージェントが継承されたアクセス許可を誤って使用できないようにする。ユーザー制御を維持し、アクセス失効を有効にします。 | 侵害されたエージェントは、ファイルへのアクセス、通信の送信、データの操作など、承認されていないアクションをユーザーとして実行する可能性があります。 |
+| **ユーザー主導エージェント** | エージェントは、ユーザーの代わりに、ユーザー機能とアクセス権を継承して行動します。 | エージェントが継承されたアクセス許可を誤って使用できないようにする。ユーザー制御を維持し、アクセス失効を有効にします。 | 侵害されたエージェントは、ファイルへのアクセス、通信の送信、データの操作など、承認されていないアクションをユーザーとして実行する可能性があります。 |
 | **自律エージェント** | エージェントは、ユーザーとは関係なく、独自の ID とアクセス許可で動作します。 | 目的のタスクに必要なアクセス許可のみを付与します。エージェントが承認されたスコープを超えないようにします。 | 侵害されたエージェントは、制約なく動作したり、承認されていない注文を行ったり、データを変更したり、機密情報にアクセスしたりする可能性があります。 |
 | **エージェントのユーザー アカウント** | エージェントのユーザー アカウントを使用すると、エージェントは永続的な ID、メールボックス、コラボレーション システムへのアクセスを持つ人間のユーザーとして機能できます。 | 適切なアクセス許可スコープを維持する。侵害されたエージェントがチーム アクセスを使用してマルウェアを拡散したり、意思決定を操作したりするのを防ぎます。 | 侵害されたエージェントは、ドキュメントにアクセスしたり、偽りの理由で会議に参加したり、信頼されているチームメンバーになりすまして通信を送信したりする可能性があります。 |
 | **エージェント間** | エージェントは、タスクを特殊なエージェントに委任するオーケストレーション エージェントなど、他のエージェントと対話します。 | 認証済みエージェント通信を確立する。エージェントが正当なエージェントとのみ対話することを保証する。操作の監査証跡を維持します。 | セキュリティで保護されていない通信により、敵対者は悪意のあるエージェントを挿入したり、エージェントの対話を傍受または操作したりすることができます。 |
 
 ### AI エージェントの ID をセキュリティで保護する
 
-AI エージェントには、従来のアプリケーション ID とは異なる専用の ID コンストラクトが必要です。 [Microsoft Entra エージェント ID](https://learn.microsoft.com/ja-jp/entra/agent-id/what-is-microsoft-entra-agent-id) は、AI エージェント用に設計された ID とセキュリティ フレームワークを提供します。
+AI エージェントには、従来のアプリケーション ID とは異なる専用の ID コンストラクトが必要です。 [Microsoft Entra エージェント ID](https://learn.microsoft.com/ja-jp/entra/agent-id/what-is-microsoft-entra-agent-id)は、AI エージェント用に設計された ID とセキュリティ フレームワークを提供します。
 
-[Image: Microsoft Entra エージェント ID を使用した AI ランドスケープのセキュリティの図。]
+[Image: Microsoft Entra エージェント IDを使用した AI ランドスケープのセキュリティの図。]
 
 Microsoft Entra エージェント ID を使用すると、組織は次のことが可能になります。
 
-- **エージェントの登録と管理**: エージェント ID ブループリントをテンプレートとして作成し、親と子のリレーションシップを持つ個々のインスタンスとしてエージェント ID を管理し、一元化されたメタデータ管理とセキュリティ コレクションへの自動編成を可能にします。
-- **セキュリティで保護されたスケーラブルな ID を割り当てる**: [Microsoft Entra Agent ID プラットフォーム](https://learn.microsoft.com/ja-jp/entra/agent-id/identity-platform/what-is-agent-id-platform) を使用すると、エージェントに ID を割り当て、組織全体で自動検出し、機能、タスク、プロトコルを含むすべてのエージェント メタデータを 1 か所で管理できます。 モデル コンテキスト プロトコル (MCP) やエージェント間 (A2A) などの標準プロトコルに基づいて、エージェント間の検出と承認を提供します。
-- **エージェント アクティビティのログ記録と監視**: エージェントによって実行されるすべての認証とアクションは Microsoft Entra ID に記録され、コンプライアンスと監査の目的で Microsoft Entra 管理センターを通じて表示できます。
+- **エージェントの登録と管理**: エージェント ID ブループリントをテンプレートとして作成し、親子関係を持つ個々のインスタンスとしてエージェント ID を作成および管理し、一元化されたメタデータ管理とセキュリティ コレクションへの自動編成を可能にします。
+- **セキュリティで保護されたスケーラブルな ID を割り当てる**: [Microsoft Entra エージェント ID プラットフォーム](https://learn.microsoft.com/ja-jp/entra/agent-id/what-is-agent-id-platform)は、エージェントの認証と承認の基盤を提供します。 [Microsoft Agent 365 レジストリ](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-registry-convergence)は、より広範なエージェント インベントリとメタデータ エクスペリエンスを提供します。
+- **ID アクティビティのログと監視**: Microsoft Entraサインインとディレクトリ監査ログを使用して、認証と ID 管理の操作を調査します。 エージェントとそのダウンストリーム サービスを個別にインストルメント化して、アプリケーションのアクションと結果を観察します。 [エージェントのサインインログと監査ログを参照](https://learn.microsoft.com/ja-jp/entra/agent-id/sign-in-audit-logs-agents)してください。
 
-アプリケーション ID とユーザー ID との違いなど、ID コンストラクトとしてのエージェント ID の詳細については、「 [エージェント ID とは」を](https://learn.microsoft.com/ja-jp/entra/agent-id/identity-platform/what-are-agent-identities)参照してください。
+アプリケーション ID とユーザー ID との違いなど、ID コンストラクトとしてのエージェント ID の詳細については、「 [エージェント ID とは」を](https://learn.microsoft.com/ja-jp/entra/agent-id/what-are-agent-identities)参照してください。
 
 ### ゼロ トラストを使用して AI アクセスを制御する
 
@@ -8926,7 +7945,7 @@ Microsoft Entra ID 保護 は、エージェントを含む異常なアクティ
 - デプロイから有効期限まで、エージェント ID を大規模に管理します。
 - 各エージェント ID に対してスポンサーと所有者が割り当てられ、維持されていることを確認し、孤立したエージェント ID を防ぎます。
 - リソースへのエージェント アクセスは、アクセス パッケージを通じて意図的、監査可能、および期限付きであることを強制します。
-- [ブループリント レベル](https://learn.microsoft.com/ja-jp/entra/agent-id/identity-platform/agent-blueprint)で条件付きアクセス規則、アクセス許可、およびガバナンス制御を適用して、現在および将来のすべてのエージェント インスタンスがそれらを自動的に継承し、1 回の操作でエージェントのクラス全体を無効にすることができます。
+- [ブループリント レベル](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-blueprint)でサポートされているポリシーとガバナンスの制御を適用します。 API アクセス許可の継承は別です。フリートでは同意と [明示的な継承構成](https://learn.microsoft.com/ja-jp/entra/agent-id/concept-inheritable-permissions)が必要ですが、単一インスタンス エージェントは直接許可を受け取ります。
 - Microsoft Entra 管理センターと [Microsoft Graph](https://learn.microsoft.com/ja-jp/graph/api/resources/agentidentity) での一元的な検出と管理を通じて、すべてのエージェント ID の完全なインベントリを維持し、シャドウ AI を防ぎ、登録と資格情報の管理から非アクティブ化と使用停止まで、組織全体のライフサイクルにわたってエージェントを追跡できるようにします。
 
 詳細については、「 [エージェントの ID ガバナンス」を](https://learn.microsoft.com/ja-jp/entra/id-governance/agent-id-governance-overview)参照してください。
@@ -8957,252 +7976,60 @@ Microsoft Entra ワークロード ID は、ソフトウェア ワークロー�
 ---
 
 <!-- MSL-PAGE {"url":"entra/agent-id/sidecar-local-development"} -->
-## ローカル開発用の Microsoft Entra ID 認証 SDK (サイドカー) を実行する - Microsoft Entra Agent ID
+## Microsoft Entra ID Auth SDK サイドカーをローカルで実行する - Microsoft Entra Agent ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/sidecar-local-development
 - Service: entra-id / agent-id
-- Article date: 2026-06-15
-- Summary: Docker Compose と Ollama を使用してノート PC で Microsoft Entra ID Auth SDK (サイドカー) を実行し、自律的で代理的なエージェント認証がエンド ツー エンドで動作することを確認します。
+- Article date: 2026-11-06
+- Summary: ホストされている環境にデプロイする前に、Auth SDK サイドカーとサンプル エージェントをローカルで実行します。
 
-この記事では、Docker Compose を使用してローカル環境で [Microsoft Entra ID 認証 SDK (サイドカー)](https://mcr.microsoft.com/en-us/product/entra-sdk/auth-sidecar/about) を実行する方法について説明します。 チャット エージェント、サイドカー、ダウンストリーム天気 API、ローカルの大規模言語モデル (LLM) ([Ollama](https://ollama.com)) など) の 4 つのコンテナー スタックを開始します。 次に、チャット UI を介してクエリを送信し、エージェントから API への完全なトークン フローを観察します。 開始する前に、必要なツール、テナント オブジェクトのMicrosoft Entra、ローカル環境のセットアップの前提条件を確認します。
-
-このサンプルでは、2 つの実行モードと 2 つの ID フローを示します。
-
-| - | **自律型**(アプリのみ) | **OBO**(ユーザーの代理) |
-| --- | --- | --- |
-| **Direct** (LLM なし) | エージェントはトークンをフェッチし、weather API を直接呼び出します。 | 同じですが、サイドカーはサインインしているユーザーのトークンを交換します。 |
-| **Ollama + LangChain** | LangGraph ReAct エージェントは、 `get_weather` ツールを呼び出すタイミングを決定します。 | 同じですが、エージェントはユーザー トークンを渡します。 |
+公式のサイドカー サンプルを使用して、Microsoft Entra の資格情報をエージェント プロセスに配置することなく、エージェント ID 認証をテストします。 サンプルには、エージェント、Auth SDK サイドカー、保護された天気 API が含まれます。
 
 ### 前提条件
 
-このサンプルは、macOS、Linux、および Windows 10/11 で動作します。
+- Docker Desktop または別の Docker Compose 環境。
+- Microsoft Entra のテナント。
+- テナントの有効化、管理者の承認、記録されたクライアント ID とオブジェクト ID を含む、[エージェントの ID の作成](https://learn.microsoft.com/ja-jp/entra/agent-id/create-single-instance-agent)の完了。
+- ブループリントの開発資格情報。
 
-| 要件 | macOS | Linux | Windows |
-| --- | --- | --- | --- |
-| Docker | Docker Desktop | Docker エンジン + Compose v2 | Docker Desktop (WSL 2 バックエンドを推奨) |
-| PowerShell 7 以降 | `brew install --cask powershell` | [Linux に PowerShell をインストールする](https://learn.microsoft.com/ja-jp/powershell/scripting/install/installing-powershell-on-linux) | 組み込み (または PowerShell 7 以降をインストール) |
-| Azure CLI | `brew install azure-cli` | [Azure CLI のインストール](https://learn.microsoft.com/ja-jp/cli/azure/install-azure-cli-linux) | `winget install -e Microsoft.AzureCLI` |
+クライアント シークレットは、ローカル テストにのみ使用します。 ホスト型デプロイにはマネージド ID フェデレーションを使用してください。
 
-また、次のオブジェクトを含む **Microsoft Entra テナント**も必要です。
+### サンプルを入手する
 
-- クライアント シークレットを含むエージェント ID ブループリント。 `BLUEPRINT_APP_ID`と`BLUEPRINT_CLIENT_SECRET`の値を記録します。
-- そのブループリントから作成されたエージェント ID。 `AGENT_CLIENT_ID` を記録します。
-- (OBO フローのみ)SPA アプリの登録。 `CLIENT_SPA_APP_ID` を記録します。
+[Microsoft Entra エージェント ID サンプル](https://github.com/microsoft/entra-agentid-samples) リポジトリを複製し、`sidecar/dev` ディレクトリを開きます。
 
-これらのオブジェクトを作成するには、[Microsoft Entra エージェント ID サンプル リポジトリ](https://github.com/microsoft/entra-agentid-samples)の PowerShell ワークフローに従います。 ワークフローは、ブループリント アプリ、エージェント ID、および必要に応じて OBO サインイン用の SPA アプリを作成します。
+[cloud-agent サイドカー構成](https://learn.microsoft.com/ja-jp/entra/agent-id/microsoft-entra-sdk-for-agent-identities)でサンプルのコンテナー レイアウトを使用します。 セットアップ中に記録されたクライアント ID とブループリント資格情報を設定し、ID オーバーライドを無効のままにします。 `AgentIdentity`または`AgentUserId`オーバーライドでサンプル フローを使用しないでください。 環境ファイルまたはクライアント シークレットをコミットしないでください。
 
-Ollama はホストの必須条件 **ではありません** 。コンポーズスタック内で稼働し、`qwen2.5:1.5b` 自動的に取得されます。
+### サンプルを開始する
 
-### サンプル リポジトリを複製する
+[`sidecar/dev`サンプルの手順](https://github.com/microsoft/entra-agentid-samples/tree/dev/sidecar/dev)に従って、コンテナーを起動します。
 
-次のコマンドを実行してサンプル プロジェクトをダウンロードし、サイドカー ディレクトリに変更します。このディレクトリには、このチュートリアルの Docker Compose 構成とエージェントのソース コードが含まれています。
+エージェントは、共有ネットワーク名前空間内の `localhost` を介してサイドカーを呼び出す必要があります。 `sidecar`を使用し、 DNS 名を介して通信する個別のコンテナーは使用しないでください。 サイドカー ポートを公開しないでください。
 
-```bash
-git clone https://github.com/microsoft/entra-agentid-samples.git
-cd entra-agentid-samples/sidecar/dev
-```
-
-### サイドカーローカル開発アーキテクチャ
-
-このスタックは、内部 Docker ネットワーク上で 4 つのコンテナー (`llm-agent-dev` (ポート 3003 で公開されている Flask チャット UI)、`agent-id-sidecar-dev` (Microsoft Entra ID認証 SDK サイドカー)、`weather-api-dev` (エージェント トークンを検証するダウンストリーム API)、`ollama-dev` (ローカル LLM) の 4 つのコンテナーを実行します。 チャット UI のみがホストに公開されます。サイドカーと天気 API は、Docker ネットワーク内からのみ到達できます。
-
-[Image: サイドカー アーキテクチャを示すダイアグラム: Microsoft Entra ID はサイドカーに TR トークンを発行し、エージェントはサイドカーに承認ヘッダーを要求します。その後、Bearer TR を使用して weather API を呼び出し、トークンが検証されてデータが返されます。]
-
-4 つのコンテナーはすべて、共有 Docker ブリッジ ネットワーク (`agent-network-dev`) 上で実行されます。 チャット UI (ポート 3003) のみがホストに公開されます。 サイドカー API と Weather API にはホスト ポートがないため、トークン エンドポイントは信頼境界内に保持されます。
-
-要求パスは次のように動作します。
-
-1. ブラウザーで `http://localhost:3003` を開き、クエリを送信します。
-2. エージェント (`llm-agent-dev`) はクエリを受け取り、 `get_weather` ツールを呼び出します。
-3. このツールは、サイドカーに `GET /AuthorizationHeader...?AgentIdentity={agentId}`で承認ヘッダーを要求します。
-4. サイドカー (`agent-id-sidecar-dev`) は、Microsoft Entra IDとの OAuth 2.0 交換を実行し、トークン (TR) を受け取ります。
-5. サイドカーは、 `Authorization: Bearer TR` ヘッダーをエージェントに返します。
-6. エージェントは、そのヘッダーを使用して weather API (`weather-api-dev`) を呼び出します。
-7. Weather API は、TR (JSON Web Key Set (JWKS)、RS256 署名アルゴリズム、発行者、有効期限、対象ユーザー) を検証し、気象データを返します。
-
-エージェントはMicrosoft Entra ID直接連絡を取ることはありません。また、資格情報は表示されません。 サイドカーに `Authorization` ヘッダーを要求し、 `Bearer` トークンを受け取り、そのトークンを weather API に渡します。 サイドカーのみが `login.microsoftonline.com`と通信します。
+テストする前に、[正常性チェック](https://learn.microsoft.com/ja-jp/entra/agent-id/microsoft-entra-sdk-for-agent-identities#verify-the-sidecar)を使用してサイドカーを確認します。 これは、サイドカーがリクエストを受け入れていることを確認するものであり、資格情報、同意、または API アクセスが正しく構成されていることを確認するものではありません。
 
 ### トークン フローを理解する
 
-自律フローでは、 **T1** (クライアント資格情報からのブループリント アプリ トークン) と **TR** (ダウンストリーム API のエージェント トークン) の 2 つのトークンが使用されます。 OBO フローでは、3 つ目の要素として **Tc**（MSAL.js のブラウザーサインインからのユーザー アクセス トークン）が追加されます。 サイドカーはすべてのトークンの取得とキャッシュを処理するため、エージェント コードが資格情報を直接管理することはありません。
+アプリのみの呼び出しの場合、サイドカーは構成済みのエージェント ID と API プロファイルを使用して、ダウンストリーム リソースのトークンを取得します。 委任された呼び出しの場合、エージェントはサインインしているユーザーのアクセス トークンをサイドカーに送信し、OAuth on-behalf-of フローを使用してダウンストリーム トークンと交換します。 エージェントは、認可ヘッダーを要求することも、サイドカーにダウンストリーム API 呼び出しをプロキシさせることもできます。
 
-#### 自律トークン フローを理解する
+### API アクセスのテスト
 
-ユーザーのサインインは必要ありません。 エージェントは、ブループリントのクライアント資格情報を使用してそれ自体として認証します。
+これらの操作を個別にテストします:
 
-[Image: エージェントからサイドカー、Microsoft Entra ID、天気APIへの自律フローシーケンスを示す図。]
+- **アプリのみ:** エージェントは、`AuthorizationHeaderUnauthenticated` クエリ パラメーターを指定せずに、名前付き API に対して `AgentIdentity` を呼び出します。
+- **ユーザー委任:** サンプル クライアントはユーザーをサインインさせ、アクセス トークンをエージェントに渡します。 エージェントは、それを OBO のために認証済みサイドカー エンドポイントに転送します。
+- **トークンの検証:** 保護された API は、アクセス トークンの署名、発行者、対象者、有効期限、およびエージェント ID クレームを検証します。
 
-1. ユーザーはチャット UI を介してクエリを送信します。
-2. エージェント (または LangGraph ReAct エージェント) は、 `get_weather` ツールの呼び出しを決定します。
-3. ツールは、`GET /AuthorizationHeaderUnauthenticated/graph-app?AgentIdentity={agentAppId}`のサイドカーから認証ヘッダーを要求します。
-4. サイドカーは、Microsoft Entra IDとのクライアント資格情報交換を実行し、TR (アプリ専用、`idtyp=app`) を受け取ります。
-5. このツールは、 `Authorization: Bearer TR`を使用して weather API を呼び出します。
-6. Weather API は、TR (署名、発行者、有効期限、対象ユーザー) を検証し、気象データを返します。
+アプリ専用トークンにアプリケーションのアクセス許可があり、委任されたトークンに想定されるユーザーとスコープの要求が含まれていることを確認します。
 
-#### On-Behalf-of (OBO) トークン フローを理解する
+### ホストされている環境に移動する
 
-エージェントは、サインインしているユーザーに代わって機能します。 サイドカーは、3 段階のトークン交換を実行します。
+デプロイ前:
 
-[Image: ブラウザーのサインインからサイドカー トークン交換を経て天気 API に至る On-Behalf-Of フローのシーケンスを示す図。]
-
-1. ユーザーはブラウザーで MSAL.js を介してサインインし、Tc (ユーザー アクセス トークン、対象ユーザー = `api://{BlueprintAppId}`) を受け取ります。
-2. ユーザーがクエリを送信します。 エージェントは、要求と共に Tc を受信します。
-3. ツールは `GET /AuthorizationHeader/graph` のサイドカーから承認ヘッダーを要求し、`Authorization: Bearer Tc` と `?AgentIdentity={agentAppId}` を渡します。
-4. サイドカーは Tc を検証し、T1 を取得するためにクライアント資格情報交換を実行した後、OBO 交換を実行して TR (委任、 `idtyp=user`) を取得します。 OBO 交換では、 `assertion=Tc`、 `client_assertion=T1`、および `grant_type=jwt-bearer`が使用されます。
-5. このツールは、 `Authorization: Bearer TR`を使用して weather API を呼び出します。
-6. Weather API は TR を検証し、気象データを返します。 TR は、サインインしているユーザーの代わりに機能します。
-
-### 環境変数を構成する
-
-ヒント
-
-`.env`、`TENANT_ID`、`BLUEPRINT_APP_ID`、`BLUEPRINT_CLIENT_SECRET`が設定された以前の実行の`AGENT_CLIENT_ID` ファイルが既にある場合は、「スタックの開始」に進みます。 Microsoft Entra オブジェクトは、コンテナーの再起動後も存続し、`docker compose down`。
-
-環境ファイルの例をコピーし、Microsoft Entra値を追加します。
-
-## [Bash](#tab/bash)
-テナントとアプリの登録値を入力できるように、サンプル テンプレートからローカル環境ファイルを作成します。
-
-```bash
-cp .env.example .env
-```
-
-## [PowerShell](#tab/powershell)
-サンプルの環境ファイルを `.env` にコピーして、テナントとアプリの登録値を設定できるようにします。
-
-```powershell
-Copy-Item .env.example .env
-```
-
----
-
-エディターで `.env` を開き、次の値を設定します。
-
-| Variable | 説明 |
-| --- | --- |
-| `TENANT_ID` | あなたの Microsoft Entra テナント ID。 |
-| `BLUEPRINT_APP_ID` | 設計図アプリ登録クライアントID。 サイドカーはこのアプリとして認証を行います。 |
-| `BLUEPRINT_CLIENT_SECRET` | ブループリント クライアント シークレット。 ローカル開発にのみ使用されます。 |
-| `AGENT_CLIENT_ID` | エージェント・アイデンティティ・クライアントID。 `AgentIdentity` クエリ パラメーターとしてサイドカーに渡されます。 |
-| `CLIENT_SPA_APP_ID` | SPA アプリ登録クライアント ID。 OBO フローにのみ必要です。 |
-| `OLLAMA_MODEL` | 使用する Ollama モデル。 既定値は `qwen2.5:1.5b` です。 |
-
-自律フローには、 `TENANT_ID`、 `BLUEPRINT_APP_ID`、 `BLUEPRINT_CLIENT_SECRET`、および `AGENT_CLIENT_ID`が必要です。 OBO フローには、 `CLIENT_SPA_APP_ID`も必要です。
-
-このサイドカー サンプルでは、資格情報ソースの種類として `ClientSecret` を使用します。 サイドカーは、`AzureAd__ClientCredentials__0__SourceType`の`docker-compose.yml`設定を使用して、次の資格情報の種類をサポートします。
-
-- **`ClientSecret`:** ローカル開発のみ。 この種類は、このサンプルの既定値です。
-- **`SignedAssertionFromManagedIdentity`:** Azure にデプロイされます。 ゼロ シークレット。運用環境に推奨されます。
-- **`KeyVault`:** Azure Key Vaultからの証明書。
-- **`StoreWithThumbprint`:** ローカル コンピューター ストアからの証明書。
-
-### OBO サインインを設定する (省略可能)
-
-代理フローをテストするには、SPA アプリを作成し、OBO の同意を構成します。 リポジトリ ルートから次のいずれかのスクリプト ペアを実行します。
-
-## [Bash](#tab/bash)
-```bash
-# Create the SPA app registration for MSAL.js browser sign-in
-bash ../../scripts/setup-obo-client-app.sh
-# → prints CLIENT_SPA_APP_ID
-
-# Wire up the OBO scope + admin consent on the Blueprint
-bash ../../scripts/setup-obo-blueprint.sh
-```
-
-## [PowerShell](#tab/powershell)
-```powershell
-# Create the SPA app registration for MSAL.js browser sign-in
-pwsh ../../scripts/setup-obo-client-app.ps1
-# → prints CLIENT_SPA_APP_ID (and writes it to .env)
-
-# Wire up the OBO scope + admin consent on the Blueprint
-pwsh ../../scripts/setup-obo-blueprint.ps1 `
-    -TenantId        '<TENANT_ID>' `
-    -BlueprintAppId  '<BLUEPRINT_APP_ID>' `
-    -AgentAppId      '<AGENT_CLIENT_ID>' `
-    -ClientSpaAppId  '<CLIENT_SPA_APP_ID>'
-```
-
----
-
-スクリプトを実行した後、`CLIENT_SPA_APP_ID` ファイルに`.env`値を追加します。
-
-### スタックを開始する
-
-次のコマンドを実行して、コンテナー イメージをビルドし、デタッチ モードで 4 つのサービスをすべて開始します。
-
-```bash
-docker compose up --build -d
-```
-
-最初の実行には約 30 秒かかりますが、Ollama は `qwen2.5:1.5b` モデルをプルします。 ローカル サンプル スタックが実行されていること、およびサイドカーや Ollama などのコンポーネントの準備ができていることを確認するには、状態エンドポイントに対してクエリを実行します。
-
-## [Bash](#tab/bash)
-```bash
-curl http://localhost:3003/api/status
-```
-
-## [PowerShell](#tab/powershell)
-サンプル アプリの状態エンドポイントにクエリを実行して、ローカル環境が正常で、すべてのサービスが実行されていることを確認します。
-
-```powershell
-Invoke-RestMethod http://localhost:3003/api/status
-```
-
----
-
-応答には、スタックの準備ができたときに `ollama_available: true` が表示されます。
-
-### チャット UI を使用してクエリを送信する
-
-チャット UI を介してテスト クエリを送信し、トークン フローを観察するには、次の手順を実行します。
-
-1. ブラウザーで `http://localhost:3003` を開きます。
-2. ヘッダー バーで、 **テナント ID** と **エージェント ID** が表示されることを確認します。
-3. 2 つのトグルを使用して、デモ構成を選択します。
-
-    - **実行モード**: **ダイレクト** を選択して LLM をスキップし、weather API を直接呼び出すか、 **Ollama** を選択して LangChain ReAct エージェントを使用します。
-    - **ID フロー**: アプリ専用トークンの場合は **[自律]** を選択し、サインインしているユーザーの代わりに **動作する OBO** を選択します。 OBO の場合は、[ **サインイン** ] を選択して、MSAL.js ポップアップを使用して認証します。
-4. 事前設定されたクエリ "Weather in Dallas?" を送信し、結果を確認します。
-5. 右側のパネルで、[ **ID トレース] を** 展開して、トークン フローの各ステップを調べます。
-
-    - `AgentIdentity` パラメーターを含むサイドカーへのトークン要求。
-    - トークンごとにデコードされた JWT 要求 (**Tc**、 **T1**、 **TR** for OBO; **T1** と **TR** (自律)。
-    - 署名 (JWKS、RS256)、発行者、有効期限、対象ユーザーのチェックなど、ダウンストリーム API 検証の結果。
-
-### 一般的な問題のトラブルシューティング
-
-| 現象 | 考えられる原因 | 固定 |
-| --- | --- | --- |
-| `/api/status` は `ollama_available: false` を返します。 | モデルはまだダウンロード中です。 | 約 30 秒待ちます。 `docker logs ollama-dev`を使用してログを確認します。 |
-| Weather API が返す `401 Unauthorized` | トークン テナントの不一致、期限切れのシークレット、または署名の確認に失敗しました。 | `TENANT_ID`がブループリントのテナントと一致するかどうかを確認します。 `docker logs agent-id-sidecar-dev`を使用してサイドカー ログを確認します。 |
-| LLM はツールを呼び出さずに天気を返します | `qwen2.5:1.5b` モデルは、信頼性の高いツール呼び出しには小さすぎます。 | `OLLAMA_MODEL`を、`qwen2.5:7b` ファイル内の`llama3.1:8b`または`.env`に変更します。 |
-| OBO サインイン ポップアップがブロックされている | ブラウザー ポップアップ ブロックがアクティブです。 | `localhost:3003`のポップアップを許可します。 |
-| OBO 中のサイドカーからの `4xx` エラー | `CLIENT_SPA_APP_ID` が見つからないか、SPA リダイレクト URI が一致しません。 | OBO セットアップ スクリプトを再実行します。 `http://localhost:3003` が SPA のリダイレクト URI に一覧表示されていることを確認します。 |
-
-スタートアップ、認証、またはダウンストリーム API の問題を診断するには、次のコマンドを実行して各コンテナーのログを表示します。
-
-```bash
-docker logs llm-agent-dev
-docker logs agent-id-sidecar-dev
-docker logs weather-api-dev
-```
-
-### リソースをクリーンアップする
-
-完了したら、コンテナーを停止します。 ニーズに合ったクリーンアップ レベルを選択します。 最初のコマンドは、後で再起動を高速化するために、ボリュームとイメージを保持しながらデモ コンテナーを停止します。
-
-```bash
-# Stop containers, keep volumes and images
-docker compose down
-
-# Stop containers and remove the Ollama model cache
-docker compose down -v
-
-# Remove containers, volumes, and images
-docker compose down -v --rmi all
-```
+- 開発シークレットをマネージド ID のフェデレーテッド資格情報に置き換えます。
+- 共有ネットワーク名前空間のループバックでサイドカー トラフィックを保持します。
+- 運用環境のリダイレクト URI と API の対象ユーザーを構成します。
+- 開発専用ポートとサンプル資格情報を削除します。
 <!-- /MSL-PAGE -->
 
 ---
@@ -9212,7 +8039,7 @@ docker compose down -v --rmi all
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/sign-in-audit-logs-agents
 - Service: entra-id / agent-id
-- Article date: 2026-04-28
+- Article date: 2026-11-06
 - Summary: エージェント ID に関連付けられている監査アクティビティとサインイン アクティビティが Microsoft Entra ID にどのように記録されるかについて説明します。
 
 AI エージェントの使用状況、機能、スコープが拡大するにつれて、エージェント ID に関連付けられているアクティビティが Microsoft Entra ID にどのように記録されるかを理解することが重要です。 IT 管理者は、監査ログとサインイン ログで使用できる情報と、その情報を使用してエージェントアクティビティを監視する方法を知る必要があります。 監査ログとサインイン ログは、次の種類のシナリオを調査する必要がある場合に役立ちます。
@@ -9226,9 +8053,9 @@ AI エージェントの使用状況、機能、スコープが拡大するに�
 
 エージェント アクティビティは、アクティビティの発生元のベース ID の種類でログに記録されます。 現在、監査ログに表示されるエージェント ID の種類は 3 つあり、それぞれが Microsoft Entra ID の既存の ID の種類に関連付けられます。
 
-- **エージェント ID ブループリント アクティビティは** 、 *アプリケーション イベント* ("アプリケーションの追加" や "アプリケーションの削除" など) として表示されます。
-- **エージェント ID アクティビティは** 、 *サービス プリンシパル イベント ("サービス プリンシパル* の追加" や "サービス プリンシパルの更新" など) として表示されます。
-- **エージェントのユーザー アカウント アクティビティは** 、 *ユーザー イベント* ("ユーザーの追加" など) として表示されます。
+- **エージェント ID ブループリント**のアクティビティは、*アプリケーション イベント* (たとえば、「アプリケーションの追加」または「アプリケーションの削除」) として表示されます。
+- **エージェント ID** のアクティビティは、*サービス プリンシパル イベント*（たとえば、"サービス プリンシパルの追加" や "サービス プリンシパルの更新"）として表示されます。
+- **エージェントのユーザー アカウント** アクティビティは、*ユーザー イベント* (「ユーザーの追加」など) として表示されます。
 
 監査イベントにエージェント ID が関係するかどうかを識別するには、`agentType`、`initiatedBy`、および`performedBy`フィールドの`targetResources` プロパティを確認します。 エージェント ID とエージェントのユーザー アカウントは、 `initiatedBy` イベントと `performedBy` イベントの両方で表すことができます。 `notAgentic`以外の値は、エージェントの関与を示します。
 
@@ -9293,13 +8120,13 @@ Microsoft Graph応答で `agentIdentityBlueprintPrincipal` 値と `agentIDuser` 
 1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[レポート閲覧者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#reports-reader)としてサインインします。
 2. **Entra ID**&gt;に移動し、**モニタリングとヘルス**&gt;の**サインイン ログ**を参照します。
 3. エージェントのサインインを表示するには、次のフィルター オプションを使用します。
-    - \*\* **エージェントの種類**: **エージェント ID ユーザー**、**エージェントの特性**、**エージェントの特性ブループリント**、または**非エージェント**から選択
-    - **エージェント:** **[いいえ**] または [**はい**] から選択
+    - **エージェントの種類**: **[エージェント ID ユーザー]**、**[エージェント ID]**、**[エージェント ID ブループリント]** または **[エージェント型ではない]** から選ぶ
+    - **[エージェントである]**: **[いいえ]** または **[はい]** から選ぶ
 
 ## [Microsoft Graph](#tab/microsoft-graph)
 Microsoft Entra エージェント ID ログは、 `/beta` エンドポイントで Microsoft Graph を使用して表示および管理できます。
 
-作業を開始するには、次の手順に従って、Graph エクスプローラーの Microsoft Graph を使用して推奨事項を操作します。
+開始するには、Graph Explorer を使用してサインイン ログのクエリを実行します。
 
 1. [グラフ エクスプローラー](https://developer.microsoft.com/graph/graph-explorer)にサインインします
 2. ドロップダウンから HTTP メソッドとして **GET** を選択します。
@@ -9307,7 +8134,7 @@ Microsoft Entra エージェント ID ログは、 `/beta` エンドポイント
 
 #### エージェント ID サインイン イベントを取得する
 
-Microsoft Entra エージェント ID が関係していたサインイン イベントのみを取得するには、エージェントの種類が `AgentIdentity`されているサービス プリンシパルによって開始されたイベントを検索する必要があります。 次の Microsoft Graph 要求を使用します。
+この要求は、エージェントの種類が `AgentIdentity` であるサービス プリンシパル サインイン イベントに限定されます。 エージェント関連のサインインの種類がすべて取得されるわけではありません。 Microsoft Graph APIでは、サインイン カテゴリ用の個別のイベントの種類のフィルターが文書化されているため、調査する必要があるサインイン フローに一致するフィルターを使用します。 たとえば、サービス プリンシパル カテゴリに対して次の要求を使用します。
 
 ```http
 GET https://graph.microsoft.com/beta/auditLogs/signIns?$filter=signInEventTypes/any(t: t eq 'servicePrincipal') and agent/agentType eq 'AgentIdentity'
@@ -9323,10 +8150,12 @@ GET https://graph.microsoft.com/beta/auditLogs/signIns?$filter=signInEventTypes/
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/sign-in-process
 - Service: entra-id / agent-id
-- Article date: 2025-11-04
+- Article date: 2026-11-06
 - Summary: 同意ページ、信頼条件、職場アカウントを使用して AI エージェントに安全にアクセスするためのエージェントのアクセス許可を管理する方法など、Microsoft Entra エージェント IDサインイン プロセスについて説明します。
 
-この記事は、Microsoft Entra エージェント IDサインイン プロセスの詳細を知りたい非技術ユーザーを対象としています。 認証とデータ アクセスにMicrosoft Entra エージェント IDを使用するエージェント、製品、またはサービスにサインインすると、次のような同意ページが表示されることがあります。
+Microsoft Entra エージェント IDを使用する AI エージェントにサインインすると、同意ページにエージェントが要求するアクセス許可が説明されます。 承認する前に、発行元と要求されたアクセス権を確認します。
+
+この記事では、その要求を評価し、承認するかどうかを決定し、エージェントが疑わしいと思われる場合にサポートを受ける方法について説明します。 次の図は、同意ページの例を示しています。
 
 [Image: AI エージェントにサインインするためのサンプル同意ページのスクリーンショット。]
 
@@ -9343,10 +8172,10 @@ AI エージェントは、自分またはチームのタスクを実行でき�
 
 ### 同意ページ
 
-同意ページが表示されるのは、エージェントが組織で運用する前にアクセス許可が必要であるためです。 このプロセスには、次の 2 つの手順があります。
+エージェントは、組織のデータにアクセスするにはアクセス許可が必要です。 組織のポリシーや過去の承認状況によっては、次のような要求が表示される場合があります:
 
-1. このエージェントを組織に追加します。 これにより、エージェントは組織のメンバーとして参加できます。 このページは、組織内のユーザーがエージェントに初めてログインしたときにのみ表示されます。
-2. エージェントにこのデータへのアクセスを許可します。 これにより、エージェントが要求している特定の種類の情報やアクション (プロファイルや電子メールの読み取りなど) が表示されます。 許可または拒否を選択します。
+- **このエージェントを組織に追加します。** これにより、組織でエージェントを使用できるようになります。 エージェントが既に追加されている場合は、もう一度追加する必要はありません。
+- **エージェントにデータへのアクセスを許可します。** この要求には、プロファイルや電子メールの読み取りなど、エージェントが必要とする情報またはアクションが一覧表示されます。 要求を許可または拒否できます。 組織で管理者の承認が必要な場合があります。
 
 このページでは、アクセス権を持つアカウントとデータを AI エージェントがどのように使用するかを制御できます。
 
@@ -9359,7 +8188,7 @@ AI エージェントは、自分またはチームのタスクを実行でき�
 - エージェントを発行した組織
 - エージェントがMicrosoftによってビルドされるかどうか
 
-同意ページの詳細については、 [この記事を参照してください](https://learn.microsoft.com/ja-jp/entra/identity-platform/application-consent-experience)。
+同意ページの詳細については、[アプリケーションの同意プロセス](https://learn.microsoft.com/ja-jp/entra/identity-platform/application-consent-experience)を参照してください。
 
 **このエージェントに意図的にサインインしなかった場合は、常にアクセスを拒否してください。 慣れていないアプリやエージェントにサインインしないでください。**
 
@@ -9367,11 +8196,9 @@ AI エージェントは、自分またはチームのタスクを実行でき�
 
 AI エージェントは、メンバーが承認しない限り、組織に参加できません。 組織にエージェントを追加すると、エージェントは、自分と他の従業員またはメンバーが使用できるようになります。 エージェントは、他のメンバーにサインインし、データと情報へのアクセスを要求できます。
 
-組織にエージェントを追加すると、エージェント アカウントを作成することもできます。 人間のユーザーと同様に、AI エージェントは組織内にアカウントを持つことができます。 これらのアカウントを使用して、組織内のアプリ、ツール、ファイル、システムにアクセスするためのアクセス権を AI エージェントに付与できます。 また、AI エージェントが実行するアクションを追跡するのにも役立ちます。
+エージェントは、専用のエージェント アカウントを使用して、メールボックスなどのユーザー アカウントを必要とするリソースにアクセスすることもできます。 エージェントを追加しても、アカウントを作成したりリソースにアクセスしたりするための無制限のアクセス許可は付与されません。 アカウントの作成とリソースアクセスは、管理者によって承認されたアクセス許可とポリシーの対象となります。 詳細については、「 [エージェントのユーザー アカウント」](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-users)を参照してください。
 
-エージェントを追加すると、エージェントは組織内で独自のアカウントを作成し、アクセスに使用できるようになります。 エージェントのアカウントは、ユーザーまたは管理者によって付与されるアクセス許可とアクセス権に常に制限されます。
-
-**組織にエージェントを追加するかどうかが不明な場合は、一時停止して管理者に問い合わせてください。**
+**組織にエージェントを追加すべきかどうか不明な場合は、一旦立ち止まって、管理者に連絡してください。**
 
 ### エージェントによるデータへのアクセスを許可する
 
@@ -9386,7 +8213,7 @@ AI エージェントは、メンバーが承認しない限り、組織に参�
 
 ### エージェントまたはそのアクセス許可を無効にする
 
-ユーザー (または管理者) は、エージェントまたはそのアクセス許可を削除または無効にすることができます。 詳細については、 [エンド ユーザー エクスペリエンスでのエージェントの管理に](https://learn.microsoft.com/ja-jp/entra/agent-id/manage-agent-identities-end-user)関するページを参照してください。 グローバル削除の場合、管理者は Microsoft Graph API または PowerShell Microsoft Entra使用してエージェント ID を削除できます。
+ユーザー (または管理者) は、エージェントまたはそのアクセス許可を削除または無効にすることができます。 詳細については、「 [エンド ユーザー エクスペリエンスでのエージェントの管理」を](https://learn.microsoft.com/ja-jp/entra/agent-id/manage-agent-identities-end-user)参照してください。 グローバル削除の場合、管理者は Microsoft Graph API または PowerShell Microsoft Entra使用してエージェント ID を削除できます。
 
 ### 疑わしいエージェントを報告する基準
 
@@ -9411,7 +8238,7 @@ AI エージェントは、メンバーが承認しない限り、組織に参�
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/what-are-agent-identities
 - Service: entra-id / agent-id
-- Article date: 2025-11-06
+- Article date: 2026-11-05
 - Summary: エージェント ID、エンタープライズ環境での AI エージェントのセキュリティで保護された認証と承認を可能にする特殊な ID コンストラクトについて説明します。
 
 エージェント ID は、AI エージェントに固有の ID と認証機能を提供するMicrosoft Entra ID内の ID アカウントです。 組織が自律 AI システムをデプロイするにつれて、人間のユーザーとアプリケーション向けに設計された ID モデルが不十分であることが証明されます。 エージェント ID は、エンタープライズ規模で動作する AI エージェントの固有の要件に特化して構築された特殊な ID コンストラクトを提供することで、このギャップに対処します。
@@ -9422,9 +8249,9 @@ AI エージェントは、メンバーが承認しない限り、組織に参�
 
 エージェントの主なコンポーネントは次のとおりです。
 
-- **モデル**: モデル ベースのエージェントには、エージェント プロセスの一元化された意思決定者として機能する言語モデルがあります。 モデルは、特定のエージェント アーキテクチャのニーズに基づいて汎用、マルチモーダル、または微調整できます。
+- **モデル**: モデル ベースのエージェントは、エージェントの処理における一元的な意思決定機関として機能する言語モデルを備えています。 モデルは、特定のエージェント アーキテクチャのニーズに基づいて汎用、マルチモーダル、または微調整できます。
 - **オーケストレーションレイヤー**: エージェントが情報を取り込み、内部推論を実行し、その推論を使用して次のアクションを通知する循環的なプロセス。 このループは、エージェントが目標または停止ポイントに達するまで続行されます。 複雑さは、単純な決定ルールからチェーンされたロジックまでさまざまです。
-- **メモリ**: エージェント内のメモリは、より動的で最新の情報をエージェントに提供し、応答が正確で関連性のあるものになるようにします。 このメモリを使用すると、開発者は、データ変換、モデルの再トレーニング、または微調整を必要とせずに、元の形式でより多くのデータをエージェントに提供できます。 静的な一般的な大規模言語モデル (LLM) とは異なり、最初にトレーニングされた知識のみが保持されます。
+- **メモリ**: エージェントにメモリを搭載することで、エージェントはより動的で最新の情報を得ることができ、正確かつ適切な応答が可能になります。 このメモリを使用すると、開発者は、データ変換、モデルの再トレーニング、または微調整を必要とせずに、元の形式でより多くのデータをエージェントに提供できます。 静的な一般的な大規模言語モデル (LLM) とは異なり、最初にトレーニングされた知識のみが保持されます。
 - **ツール**: ツールを使用すると、エージェントは自分の環境と対話し、機能を拡張できます。 ツールには、Web 検索、データベース アクセス、API、ファイル システム、または他のソフトウェアとの統合を含めることができます。 各ツールでは、セキュリティ、アクセス許可、およびエラー処理について慎重に検討する必要があります。 ツールを使用することで、エージェントは複雑なタスクを実行したり、情報にアクセスしたり、外部システムを制御したりできるため、より効果的で適応性が高くなります。
 
 エージェント ワークフローの全体または一部は、人間のユーザーとは無関係に、自律的に計画および駆動されます。 エージェント ワークフローには、ユーザーが直接開始するものから自律的に動作するものまで、さまざまな種類があります。 これらのワークフローで使用されるサブコンポーネント、スキル、ツール、または API は、それ自体がエージェントである場合とそうでない場合があります。
@@ -9456,17 +8283,17 @@ AI エージェントは、メンバーが承認しない限り、組織に参�
 
 エージェント ID は、いくつかの主要な機能を有効にすることで、セキュリティで保護されたスケーラブルな AI エージェントのデプロイの基盤を提供します。 他のアカウントと同様に、エージェント ID は、主に組織内のアプリ、Web サービス、およびその他のシステムにアクセスするための手段です。 AI エージェントは、エージェント ID を使用して次のことができます。
 
-- **Web サービスにアクセスします**。 エージェントは、Microsoft Entraからアクセス トークンを要求し、それらのトークンを使用して Web サービスにアクセスできます。 サービスには、Microsoft Graph、組織で構築されたサービス、サード パーティベンダーから購入したサービスなどのMicrosoft サービスを含めることができます。
-- **Autonomous access**。 エージェントは、エージェント ID に直接与えられたアクセス権を使用して自律的に動作できます。 アクセス権には、Microsoft Graphアクセス許可、AZURE RBAC ロール、Microsoft Entra ディレクトリ ロール、Microsoft Entra アプリ ロールなどが含まれます。
+- **Web サービスにアクセスする**。 エージェントは、Microsoft Entraからアクセス トークンを要求し、それらのトークンを使用して Web サービスにアクセスできます。 サービスには、Microsoft Graph、組織で構築されたサービス、サード パーティベンダーから購入したサービスなどのMicrosoft サービスを含めることができます。
+- **自律アクセス**。 エージェントは、エージェント ID に直接与えられたアクセス権を使用して自律的に動作できます。 アクセス権には、Microsoft Graphアクセス許可、AZURE RBAC ロール、Microsoft Entra ディレクトリ ロール、Microsoft Entra アプリ ロールなどが含まれます。
 - **委任されたアクセス**。 エージェントは、ユーザーに与えられたアクセス権を使用して、人間のユーザーに代わって行動できます。 ユーザーは、エージェント ID に委任される権限を制御できます。
-- **受信メッセージを認証**する: エージェントは、他のクライアント、ユーザー、およびエージェントからの要求を受け入れます。 これらの要求は、Microsoft Entra IDによって発行されたアクセス トークンを使用してセキュリティで保護できます。これにより、エージェントは呼び出し元を確実に識別し、承認の決定を行うことができます。
+- **受信メッセージを認証する**: エージェントは、他のクライアント、ユーザー、エージェントからの要求を受け付けることができます。 これらの要求は、Microsoft Entra IDによって発行されたアクセス トークンを使用してセキュリティで保護できます。これにより、エージェントは呼び出し元を確実に識別し、承認の決定を行うことができます。
 
 ### エージェント ID の実際の使用
 
 いくつかのMicrosoft製品では、AI エージェントの認証にエージェント ID が既に使用されています。 2 つの例を次に示します。
 
-- [**Entra 条件付きアクセス最適化エージェント**](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/agent-optimization): テナントでこのエージェントが有効になっている場合、エージェント ID が付与されます。 その後、Microsoft Entra条件付きアクセス最適化エージェントは、そのエージェント ID を使用してMicrosoft Entra システムに対してクエリを実行し、テナントの構成を検査します。 エージェントによって行われたすべてのクエリは、AI エージェントによって実行されたものとして記録されます。 エージェントのアクティビティは、エージェント ID に適用されるすべてのセキュリティ ポリシーの対象となります。 エージェントの ID は、**Agent ID** タブのMicrosoft Entra 管理センターで確認できます。
-- [**Copilot Studioで作成されたエージェント**](https://learn.microsoft.com/ja-jp/copilot/security/agents-overview): Copilot Studioを使用する組織では、ユーザーはCopilot Studioのローコードツールを活用してAIエージェントを迅速に作成することができます。 AI エージェントが作成されるたびに、エージェントは Microsoft Entra テナント内のエージェント ID を取得します。 エージェントを作成したユーザーは、そのスポンサーとして記録されます。 エージェントは、エージェント ID を使用してユーザーにチャット メッセージを送受信し、SharePointや Dataverse などのさまざまなシステムに接続できます。 これらのエージェントによって実行されるすべての認証は、AI エージェントとしてMicrosoft Entra IDにログインし、Microsoft Entra 管理センターを介して表示できます。
+- [**Microsoft Entra 条件付きアクセス最適化エージェント**](https://learn.microsoft.com/ja-jp/entra/security-copilot/conditional-access-agent-optimization): テナントでこのエージェントが有効化されると、エージェント ID が割り当てられます。 その後、Microsoft Entra条件付きアクセス最適化エージェントは、そのエージェント ID を使用してMicrosoft Entra システムに対してクエリを実行し、テナントの構成を検査します。 エージェントによって行われたすべてのクエリは、AI エージェントによって実行されたものとして記録されます。 エージェントのアクティビティは、エージェント ID に適用されるすべてのセキュリティ ポリシーの対象となります。 エージェントの ID は、**Agent ID** タブのMicrosoft Entra 管理センターで確認できます。
+- [**Copilot Studioに組み込まれているエージェント**](https://learn.microsoft.com/ja-jp/copilot/security/agents-overview): Copilot Studioを使用する組織では、ユーザーはCopilot Studioのローコード ツールを使用して AI エージェントをすばやく作成できます。 AI エージェントが作成されるたびに、エージェントは Microsoft Entra テナント内のエージェント ID を取得します。 エージェントを作成したユーザーは、そのスポンサーとして記録されます。 エージェントは、エージェント ID を使用してユーザーにチャット メッセージを送受信し、SharePointや Dataverse などのさまざまなシステムに接続できます。 これらのエージェントによって実行されるすべての認証は、AI エージェントとしてMicrosoft Entra IDにログインし、Microsoft Entra 管理センターを介して表示できます。
 
 ### 始め方
 
@@ -9475,6 +8302,8 @@ Microsoft Entra エージェント IDは、エージェント ID とエージェ
 [Microsoft Agent 365](https://learn.microsoft.com/ja-jp/microsoft-agent-365/overview) を使用すると、エージェントはMicrosoft 365サービスとエンタープライズ ワークフロー全体で動作できます。これには、ユーザーごとに **Microsoft Agent 365** ライセンスが必要です。 価格の詳細については、「[Microsoft Agent 365 のプランと価格](https://www.microsoft.com/microsoft-agent-365#plans-and-pricing)を参照してください。
 
 Microsoft Entraセキュリティ機能をエージェントに拡張するには、Microsoft Agent 365 が必要です。 エージェント 365 は Microsoft 365 E7 に含まれており、Microsoft E5/A5/Business Premium (または Microsoft Defender スイート + Microsoft Purview スイート) のアドオンとして使用できます。 詳細については、 [最新の Agent 365 製品条項を参照してください](https://www.microsoft.com/licensing/terms/productoffering/Agent365/EAEAS#clause-2755-h3-1)。
+
+エージェントに認証を追加するには、プラットフォームとホスティング環境の [統合パスを選択](https://learn.microsoft.com/ja-jp/entra/agent-id/choose-agent-integration-path) します。 テナント内にすでに存在する ID を管理するには、[エージェント ID の管理](https://learn.microsoft.com/ja-jp/entra/agent-id/manage-agent-identities-admin)を参照してください。
 <!-- /MSL-PAGE -->
 
 ---
@@ -9484,7 +8313,7 @@ Microsoft Entraセキュリティ機能をエージェントに拡張するに�
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/what-is-agent-id-platform
 - Service: entra-id / agent-id
-- Article date: 2025-10-24
+- Article date: 2026-11-05
 - Summary: Microsoft エージェント ID プラットフォーム、AI エージェント専用に設計された包括的な ID、および承認フレームワークについて説明します。 主要な概念には、エージェント レジストリ、認証プロトコル、トークン、クレーム、およびエージェント検出機能が含まれます。
 
 Microsoft エージェント ID プラットフォームは、エンタープライズ環境で動作する AI エージェントによってもたらされる一意の認証、承認、ガバナンスの課題に対処するために構築された ID および承認フレームワークです。
@@ -9501,13 +8330,15 @@ Microsoft Entra エージェント IDは、エージェント ID とエージェ
 
 Microsoft Entraセキュリティ機能をエージェントに拡張するには、Microsoft Agent 365 が必要です。 エージェント 365 は Microsoft 365 E7 に含まれており、Microsoft E5/A5/Business Premium (または Microsoft Defender スイート + Microsoft Purview スイート) のアドオンとして使用できます。 詳細については、 [最新の Agent 365 製品条項を参照してください](https://www.microsoft.com/licensing/terms/productoffering/Agent365/EAEAS#clause-2755-h3-1)。
 
+エージェントをビルドまたは接続するには、そのプラットフォームとホスティング環境に基づいて [統合パスを選択](https://learn.microsoft.com/ja-jp/entra/agent-id/choose-agent-integration-path) します。 既存の ID を管理するには、「 [エージェント ID の管理](https://learn.microsoft.com/ja-jp/entra/agent-id/manage-agent-identities-admin)」から始めます。
+
 ### プラットフォーム アーキテクチャの概要
 
 Microsoft エージェント ID プラットフォームは、AI エージェントの完全な ID と承認ソリューションを提供するために連携するいくつかの基本的な技術コンポーネントに基づいて構築されています。
 
-- **認証サービス**: OAuth 2.0 および OpenID Connect (OIDC) 標準に準拠した認証サービス。エージェントに対してセキュリティで保護された標準ベースの認証を可能にします。 このサービスは、エージェントがリソースと API に対する認証に使用するトークンを発行し、アプリケーション専用と委任されたアクセスの両方のシナリオをサポートします。 プラットフォームのコア ID コンストラクトを形成するオブジェクトは、エージェント ID ブループリント、エージェント ID、エージェントのユーザー アカウントの 3 つです。
+- **認証サービス**: OAuth 2.0 および OpenID Connect (OIDC) 標準準拠の認証サービス。エージェントに対してセキュリティで保護された標準ベースの認証が可能です。 このサービスは、エージェントがリソースと API に対する認証に使用するトークンを発行し、アプリケーション専用と委任されたアクセスの両方のシナリオをサポートします。 プラットフォームのコア ID コンストラクトを形成するオブジェクトは、エージェント ID ブループリント、エージェント ID、エージェントのユーザー アカウントの 3 つです。
 - **SDK**: 開発者が Microsoft エージェント ID プラットフォームと統合できるようにするソフトウェア開発キット。 SDK はトークン取得とプロトコル処理の複雑さを抽象化するため、エージェントを構築するプラットフォームでは ID 管理をアプリケーションに簡単に組み込むことができます。 Microsoft エージェント ID プラットフォームには、Microsoft Identity Web (.NET) と Microsoft Entra ID 認証 SDK (サイドカー) の 2 つの SDK が含まれています。
-- **Agent management**: 管理者がエージェントを検出、表示、構成、および管理できるようにする、Microsoft Entra 管理センター内の包括的なエージェント メタデータ ストアと管理インターフェイス。 このプラットフォームは、組織全体のエージェントを登録および管理するための一元化されたリポジトリであるエージェント レジストリを提供します。
+- **エージェント管理**: Microsoft Entra 管理センターは、エージェント ID とブループリントの ID 管理ビューを提供します。 Microsoft Agent 365 は、より広範な組織エージェント レジストリを提供します。 使用するエクスペリエンスについては、「 [エージェント レジストリの収束](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-registry-convergence)」を参照してください。
 
 これらの技術コンポーネントは、次のセクションで説明する ID コンストラクトと連携して、完全なプラットフォーム機能を提供します。
 
@@ -9516,7 +8347,7 @@ Microsoft エージェント ID プラットフォームは、AI エージェン
 Microsoft エージェント ID プラットフォームでは、承認に OAuth を使用し、認証に OpenID Connect (OIDC) を使用します。
 
 - **OpenID Connect (OIDC)** を使用すると、エージェントは通信相手の他のエンティティの ID を認証および検証し、セキュリティで保護された信頼関係を確立できます。
-- **OAuth 2.0** を使用すると、エージェントは自身またはユーザーの代わりにリソースにアクセスすることを承認するアクセス トークンを要求でき、アプリケーション専用と委任されたアクセスの両方のシナリオをサポートします。
+- **OAuth 2.0** を使用すると、エージェントは自身またはユーザーに代わってリソースにアクセスすることを承認するアクセス トークンを要求でき、アプリケーション専用と委任されたアクセスの両方のシナリオをサポートします。
 
 詳細については、「 [OAuth プロトコル」](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-oauth-protocols)を参照してください。
 
@@ -9527,10 +8358,10 @@ Microsoft エージェント ID プラットフォームでは、承認に OAuth
 Microsoft エージェント ID プラットフォームは、Microsoft エコシステム以降でシームレスに動作するように設計されています。 次のと統合されます。
 
 - **Microsoft Entra ID**: プラットフォームは、既存の ID インフラストラクチャとポリシーを使用して、エージェント シナリオをサポートするためにMicrosoft Entra ID機能を拡張します。
-- **エージェントを作成するプラットフォームとサービス**: エージェントを作成および管理するプラットフォームは、Microsoft エージェント ID プラットフォームと統合してエージェントをセキュリティで保護できます。 これには、Copilot StudioやMicrosoft以外のプラットフォーム (Amazon Web Services (AWS) Bedrock、n8n など、OAuth 2.0 と OpenID Connect をサポートするその他のエージェント フレームワークなど、Microsoft所有のプラットフォームが含まれます。 組織は、プラットフォーム固有の資格情報管理を必要とせず、[Microsoft Entra ID認証 SDK (サイドカー)](https://learn.microsoft.com/ja-jp/entra/agent-id/authentication-with-auth-sdk-sidecar) または[ワークロード ID フェデレーション](https://learn.microsoft.com/ja-jp/entra/workload-id/workload-identity-federation)を使用して、これらのプラットフォームからエージェントをオンボードできます。
-- **Microsoft ID とセキュリティ製品**: 条件付きアクセス、ID 保護、ID ガバナンス、グローバル セキュリティ アクセス、およびその他のセキュリティ サービスとの統合により、包括的なエージェント セキュリティが可能になります。
+- **エージェントを作成するプラットフォームとサービス: エージェントを作成**および管理するプラットフォームは、エージェントをセキュリティで保護するために、Microsoft エージェント ID プラットフォームと統合できます。 これには、Copilot StudioやMicrosoft以外のプラットフォーム (Amazon Web Services (AWS) Bedrock、n8n など、OAuth 2.0 と OpenID Connect をサポートするその他のエージェント フレームワークなど、Microsoft所有のプラットフォームが含まれます。 組織は、プラットフォーム固有の資格情報管理を必要とせず、[Microsoft Entra ID認証 SDK (サイドカー)](https://learn.microsoft.com/ja-jp/entra/agent-id/authentication-with-auth-sdk-sidecar) または[ワークロード ID フェデレーション](https://learn.microsoft.com/ja-jp/entra/workload-id/workload-identity-federation)を使用して、これらのプラットフォームからエージェントをオンボードできます。
+- **拡張Microsoft ID とセキュリティ製品**: 条件付きアクセス、ID 保護、ID ガバナンス、Global Secure Access、およびその他のセキュリティ サービスとの統合により、包括的なエージェント セキュリティが実現されます。
 
-この相互運用性により、エージェントが作成またはデプロイされる場所に関係なく、組織はエージェント ID を一貫して構築、デプロイ、および管理できます。 Microsoft以外のエージェントの統合に関する詳細なガイダンスについては、「[サードパーティエージェントとMicrosoft Entra エージェント ID](https://learn.microsoft.com/ja-jp/entra/agent-id/configure-third-party-agents)を統合する」を参照してください。
+この相互運用性により、エージェントが作成またはデプロイされる場所に関係なく、組織はエージェント ID を一貫して構築、デプロイ、および管理できます。 Microsoft以外のエージェントの統合に関する詳細なガイダンスについては、「[エージェントの統合パスの選択](https://learn.microsoft.com/ja-jp/entra/agent-id/choose-agent-integration-path)」を参照してください。
 <!-- /MSL-PAGE -->
 
 ---
@@ -9545,7 +8376,7 @@ Microsoft エージェント ID プラットフォームは、Microsoft エコ�
 
 Microsoft Entra エージェント ID は、Microsoft Entra 機能を AI エージェントに拡張する ID とセキュリティ フレームワークです。 組織が支援型、自律型、ユーザー型のエージェントをデプロイする場合、これらの非人間的な ID を認証、承認、管理、保護するための専用の ID コンストラクトが必要です。 Microsoft Entra エージェント ID は、エンタープライズ規模でエージェント ID を管理するための統合プラットフォームを提供することで、これらのニーズに対応します。
 
-[Image: AI エージェントに提供Microsoft Entra エージェント ID ID 管理、アクセス保護、ガバナンス、コンプライアンス機能を示す図。]
+[Image: Microsoft Entra エージェント ID が AI エージェント向けに提供する ID 管理、アクセス保護、ガバナンス、コンプライアンス機能を示す図。]
 
 Microsoft Entra エージェント ID は、AI エージェントの ID 管理、アクセス保護、ガバナンス、コンプライアンスをまとめます。
 
@@ -9553,7 +8384,7 @@ Microsoft Entra エージェント ID は、AI エージェントの ID 管理�
 
 [Microsoft Entra エージェント ID プラットフォーム](https://learn.microsoft.com/ja-jp/entra/agent-id/what-is-agent-id-platform)を使用すると、開発者は AI エージェント用に構築された特殊な ID コンストラクトである [agent ID](https://learn.microsoft.com/ja-jp/entra/agent-id/what-are-agent-identities) を作成および管理できます。 エージェント ID ブループリントは、親子関係を持つ個々のエージェント ID を作成するためのテンプレートとして機能し、多数のエージェント間で一貫したセキュリティ ポリシーを有効にします。 このプラットフォームでは、認証とエージェント間通信のために、OAuth 2.0、モデル コンテキスト プロトコル (MCP)、エージェント間 (A2A) などの標準プロトコルがサポートされています。
 
-Microsoft Entra エージェント IDは、MicrosoftプラットフォームとMicrosoft以外のプラットフォーム上に構築されたエージェントで動作します。 組織は、Microsoft Entra ID認証 SDK (サイドカー) またはワークロード ID フェデレーションを使用して AWS Bedrock や n8n などのプラットフォームから[サードパーティのエージェントを統合](https://learn.microsoft.com/ja-jp/entra/agent-id/configure-third-party-agents)し、構築された場所に関係なくすべてのエージェントに管理 ID を付与できます。
+Microsoft Entra エージェント IDは、MicrosoftプラットフォームとMicrosoft以外のプラットフォーム上に構築されたエージェントで動作します。 組織は、Microsoft Entra ID認証 SDK (サイドカー) またはワークロード ID フェデレーションを使用して AWS Bedrock や n8n などのプラットフォームから[サードパーティのエージェントを統合](https://learn.microsoft.com/ja-jp/entra/agent-id/choose-agent-integration-path)し、構築された場所に関係なくすべてのエージェントに管理 ID を付与できます。
 
 ### エージェントのセキュリティとガバナンス
 
@@ -9561,9 +8392,9 @@ Microsoft Entra エージェント ID は、既存の Microsoft Entra のセキ�
 
 エージェントに対してこれらの機能がどのように機能するかの詳細については、以下を参照してください。
 
-- [AI 用 Microsoft Entra セキュリティの概要](https://learn.microsoft.com/ja-jp/entra/agent-id/security-for-ai-overview)
+- [AI のMicrosoft Entraセキュリティの概要](https://learn.microsoft.com/ja-jp/entra/agent-id/security-for-ai-overview)
 - [エージェントの条件付きアクセス](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/agent-id)
-- [エージェントのアイデンティティ保護](https://learn.microsoft.com/ja-jp/entra/id-protection/concept-risky-agents)
+- [エージェントの Identity Protection](https://learn.microsoft.com/ja-jp/entra/id-protection/concept-risky-agents)
 - [エージェントの ID ガバナンス](https://learn.microsoft.com/ja-jp/entra/id-governance/agent-id-governance-overview)
 - [エージェントのネットワーク制御](https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-secure-web-ai-gateway-agents)
 - [エージェントのサインインと監査ログ](https://learn.microsoft.com/ja-jp/entra/agent-id/sign-in-audit-logs-agents)
@@ -9574,7 +8405,9 @@ Microsoft Entra エージェント IDは、エージェント ID とエージェ
 
 [Microsoft Agent 365](https://learn.microsoft.com/ja-jp/microsoft-agent-365/overview) を使用すると、エージェントはMicrosoft 365サービスとエンタープライズ ワークフロー全体で動作できます。これには、ユーザーごとに **Microsoft Agent 365** ライセンスが必要です。 価格の詳細については、「[Microsoft Agent 365 のプランと価格](https://www.microsoft.com/microsoft-agent-365#plans-and-pricing)を参照してください。
 
-Microsoft Entraセキュリティ機能をエージェントに拡張するには、Microsoft Agent 365 が必要です。 エージェント 365 は Microsoft 365 E7 に含まれており、Microsoft E5/A5/Business Premium (または Microsoft Defender スイート + Microsoft Purview スイート) のアドオンとして使用できます。 詳細については、 [最新の Agent 365 製品条項を参照してください](https://www.microsoft.com/licensing/terms/productoffering/Agent365/EAEAS#clause-2755-h3-1)。
+Microsoft Entraセキュリティ機能をエージェントに拡張するには、Microsoft Agent 365 が必要です。 エージェント 365 は Microsoft 365 E7 に含まれており、Microsoft E5/A5/Business Premium (または Microsoft Defender スイート + Microsoft Purview スイート) のアドオンとして使用できます。 詳細については、[最新の Agent 365 製品条項を参照してください](https://www.microsoft.com/licensing/terms/productoffering/Agent365/EAEAS#clause-2755-h3-1)。
+
+エージェントをビルドまたは接続するには、 [統合パスを選択します](https://learn.microsoft.com/ja-jp/entra/agent-id/choose-agent-integration-path)。 既存のデプロイを管理するには、まず[エージェント ID を管理する](https://learn.microsoft.com/ja-jp/entra/agent-id/manage-agent-identities-admin)ことから始め、その所有者、スポンサー、アクセス制御を管理します。
 <!-- /MSL-PAGE -->
 
 ---
@@ -9584,12 +8417,32 @@ Microsoft Entraセキュリティ機能をエージェントに拡張するに�
 
 - Source: https://learn.microsoft.com/ja-jp/entra/agent-id/whats-new-agent-id
 - Service: entra-id / agent-id
-- Article date: 2026-05-01
+- Article date: 2026-10-23
 - Summary: Microsoft以外の統合、移行ガイド、エンタープライズ ガバナンスなど、一般提供時のMicrosoft Entra エージェント IDの新機能と更新プログラムについて説明します。
 
 Microsoft Entra エージェント IDが一般公開されました。 このリリースでは、AI エージェントにファースト クラスの ID とアクセス管理が提供され、組織は企業規模でエージェント ID の認証、承認、管理、保護を行うことができます。 Microsoft Entra エージェント IDは、専用の ID コンストラクト、特殊な OAuth フロー、包括的なセキュリティ制御を使用して、ゼロ トラスト原則を AI ワークロードに拡張します。
 
 この記事では、現在使用できる主な機能とドキュメントをまとめます。
+
+### ローカル エージェント認証 (プレビュー)
+
+Microsoft Entra エージェント IDは、OAuth パブリック クライアントとしてローカル エージェントをサポートするようになりました。 エンドポイント デバイスで実行されているエージェントは、クライアント資格情報を格納または提示することなく、PKCE で承認コード フローを使用して、Microsoft Entra ユーザーにサインインし、保護されたサービスへの委任されたアクセスを要求できます。
+
+- [Microsoft Entra IDを使用してローカル エージェントを認証する](https://learn.microsoft.com/ja-jp/entra/agent-id/authenticate-local-agent) - パブリック クライアント エージェント ID の登録、MSAL の構成、またはクライアント ID として CIMD URL の使用。
+
+### エージェント ID ブループリント インスタンス モード (プレビュー)
+
+エージェント ID ブループリントは、テナントごとに 1 つのエージェント ID または複数のエージェント ID に対して構成できます。 単一インスタンスのブループリントでは、ブループリントに同じ OAuth クライアント ID と、すべてのテナント内の 1 つのエージェント ID が使用されます。 マルチインスタンス ブループリントでは、個別のクライアント ID を持つエージェント ID のフリートを作成できます。
+
+- [エージェント ID ブループリント インスタンス モード](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-blueprint#instance-modes-preview) - 2 つのトポロジを比較し、変更できない `isSingleInstance` 設定を構成します。
+
+### クライアント ID メタデータ ドキュメントのサポート (プレビュー)
+
+Microsoft Entra IDはクライアント ID メタデータ ドキュメント (CIMD) をサポートするようになりました。 CIMD を使用すると、OAuth クライアントは、クライアント ID としてパブリック HTTPS メタデータ URL を使用できます。 このモデルにより、MCP クライアントは、すべてのクライアントを事前に Microsoft Entra ID に登録する必要なく、Entra で保護された MCP サーバーに接続できます。
+
+- [Microsoft Entra IDのクライアント ID メタデータ ドキュメント](https://learn.microsoft.com/ja-jp/entra/agent-id/client-id-metadata-documents) - CIMD のしくみ、使用するタイミング、および適用される制限について説明します。
+- [クライアント ID のメタデータ ドキュメントを使用するようにクライアントを構成する](https://learn.microsoft.com/ja-jp/entra/agent-id/configure-client-id-metadata-document) - クライアントのメタデータを公開し、委任アクセス トークンを要求します。
+- [Microsoft Entra ID で CIMD クライアントを管理する](https://learn.microsoft.com/ja-jp/entra/agent-id/manage-client-id-metadata-document-clients) - CIMD ベースのエージェント ID の追加、承認、監視、無効化、削除。
 
 ### 大規模な AI エージェントの管理
 
@@ -9598,20 +8451,19 @@ Microsoft Entra エージェント IDでは、AI エージェント専用に設�
 - [主要な概念](https://learn.microsoft.com/ja-jp/entra/agent-id/key-concepts) - コア エージェント ID の概念とその関係をさらに定義するために新しい概念が追加されました。
 - [管理関係](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-owners-sponsors-managers) - より深い定義と、エージェント ID、ブループリント、エージェントのユーザー アカウントの所有者、スポンサー、およびマネージャーの違いを明確にしました。
 - [設計パターン](https://learn.microsoft.com/ja-jp/entra/agent-id/concept-agent-id-design-patterns) (新規) - エージェント ID デプロイの一般的なアーキテクチャ パターン。
-- [ベスト プラクティス](https://learn.microsoft.com/ja-jp/entra/agent-id/best-practices-agent-id) (新規) - エージェント ID 管理に推奨される方法。
+- [ベストプラクティス](https://learn.microsoft.com/ja-jp/entra/agent-id/best-practices-agent-id) (新着) - エージェント ID 管理の推奨アプローチ。
 - [エージェント ID アーキテクチャを計画する](https://learn.microsoft.com/ja-jp/entra/agent-id/how-to-plan-agent-identity-architecture) (新規) - 大規模なエージェント ID のデプロイを計画するためのガイダンス。
-- [エージェント ID ブループリント](https://learn.microsoft.com/ja-jp/entra/agent-id/create-blueprint)および[エージェント ID の作成](https://learn.microsoft.com/ja-jp/entra/agent-id/create-delete-agent-identities) (プレビュー) - 新しい "ウィザード" を使用して、Microsoft Entra 管理センターにエージェント ID ブループリントとエージェント ID を作成します。
+- [エージェント ID ブループリントを作成](https://learn.microsoft.com/ja-jp/entra/agent-id/create-blueprint)し、[エージェント ID を作成](https://learn.microsoft.com/ja-jp/entra/agent-id/create-delete-agent-identities)する (プレビュー) - 新しい "ウィザード" を使用して、Microsoft Entra 管理センターにエージェント ID ブループリントとエージェント ID を作成します。
 - [AI ガイド付きセットアップ](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-id-ai-guided-setup) (新規) - ブループリントの作成、資格情報の構成、およびエージェント ID のプロビジョニングについて説明する AI コーディング エージェントによるオンボードを自動化します。
 - [エージェント ID の削除](https://learn.microsoft.com/ja-jp/entra/agent-id/concept-agent-identity-deletion) (新規) - エージェント ID の自動カスケード クリーンアップ プロセスと論理的な削除機能について説明します。
-- [Auth SDK (サイドカー) による認証 (](https://learn.microsoft.com/ja-jp/entra/agent-id/authentication-with-auth-sdk-sidecar) 新規) - エージェント認証のサイドカー パターンの概要。
-- [エージェント ID Microsoft Entra ID Auth SDK (サイドカー) を構成する](https://learn.microsoft.com/ja-jp/entra/agent-id/microsoft-entra-sdk-for-agent-identities) - トークン取得用の SDK 構成。
-- [ローカル開発用にサイドカーを実行](https://learn.microsoft.com/ja-jp/entra/agent-id/sidecar-local-development) する (新規) - Auth SDK のローカル開発セットアップ。
-- [ダウンストリーム API でエージェント トークンを検証する](https://learn.microsoft.com/ja-jp/entra/agent-id/how-to-validate-agent-tokens-downstream-api) (新規) - エージェント トークンを受信する API のトークン検証ガイダンス。
-- [エージェント ID を持つ非Microsoft エージェントの構成](https://learn.microsoft.com/ja-jp/entra/agent-id/configure-third-party-agents) (新規) - AWS、GCP、n8n などのプラットフォームの統合パターン (サイドカーとフェデレーション)。
+- [Auth SDK (サイドカー) による認証](https://learn.microsoft.com/ja-jp/entra/agent-id/authentication-with-auth-sdk-sidecar) (新規) - エージェント認証のサイドカー パターンの概要。
+- [エージェント ID 向けの Microsoft Entra ID Auth SDK (サイドカー) を構成する](https://learn.microsoft.com/ja-jp/entra/agent-id/microsoft-entra-sdk-for-agent-identities) - トークン取得用の SDK 構成。
+- [ローカル開発用にサイドカーを実行する](https://learn.microsoft.com/ja-jp/entra/agent-id/sidecar-local-development) (新規) - Auth SDK のローカル開発セットアップ。
+- [下流 API でエージェントトークンを検証する](https://learn.microsoft.com/ja-jp/entra/agent-id/how-to-validate-agent-tokens-downstream-api) (新規) - エージェントトークンを受信する API のトークンを検証するためのガイダンス。
 - [Amazon Bedrock エージェントをセキュリティで保護する](https://learn.microsoft.com/ja-jp/entra/agent-id/integrate-aws-bedrock-agent) (新規) - エージェント ID を使用して Bedrock エージェントをセキュリティで保護するためのステップ バイ ステップ ガイド。
-- [n8n エージェントをセキュリティで保護する](https://learn.microsoft.com/ja-jp/entra/agent-id/integrate-n8n-agent) (新規) - エージェント ID 統合を使用してAzureに n8n をデプロイします。
-- [カスタム アプリ登録の移行](https://learn.microsoft.com/ja-jp/entra/agent-id/migrate-custom-app-registrations-to-agent-id) (新規) - 標準アプリ登録を使用してエージェント ID にエージェントを移動します。
-- [Copilot Studio エージェントの移行](https://learn.microsoft.com/ja-jp/entra/agent-id/migrate-copilot-studio-agents-to-agent-id) (新規) - Microsoft Copilot Studio エージェントをエージェント ID に移動します。
+- [n8n エージェントをセキュリティで保護する](https://learn.microsoft.com/ja-jp/entra/agent-id/integrate-n8n-agent) (新規) - エージェント ID 統合を使用して、Azureに n8n をデプロイします。
+- [カスタム アプリ登録の移行](https://learn.microsoft.com/ja-jp/entra/agent-id/migrate-custom-app-registrations-to-agent-id) (新規) - 標準アプリ登録を使用するエージェントを Agent ID に移行します。
+- [Copilot Studio エージェントの移行](https://learn.microsoft.com/ja-jp/entra/agent-id/migrate-copilot-studio-agents-to-agent-id) (新規) - Microsoft Copilot Studio エージェントを Agent ID に移動します。
 
 企業全体のエージェント管理を簡略化するために、エージェント レジストリ エクスペリエンスは [Microsoft Agent 365](https://learn.microsoft.com/ja-jp/microsoft-365/admin/manage/agent-registry) に集約されています。 この変更により、すべてのエージェントを検出して管理する 1 つの場所が顧客に与えられますが、Microsoft Entraはエージェント ID を通じて ID 基盤を提供し続けます。 詳細については、「 [エージェント レジストリと Microsoft Agent 365 の統合](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-registry-convergence)」を参照してください。
 
@@ -9619,10 +8471,10 @@ Microsoft Entra エージェント IDでは、AI エージェント専用に設�
 
 Microsoft Entra ID ガバナンスは、ライフサイクルとアクセス管理機能をエージェント ID に拡張します。
 
-- [エージェント ID 管理の概要](https://learn.microsoft.com/ja-jp/entra/id-governance/agent-id-governance-overview) - Microsoft Entra がエージェント ID のライフサイクルとアクセスをどのように管理するかの概要。
-- [エージェント ID のアクセス パッケージ](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-access-packages) - ポリシー ベースのアクセス パッケージと、代理 (OBO) と自律 (OBO 以外) の両方のシナリオのアクセス許可の割り当てを通じてエージェント アクセスを管理します。
+- [エージェント ID の管理の概要](https://learn.microsoft.com/ja-jp/entra/id-governance/agent-id-governance-overview) - Microsoft Entra がエージェント ID のライフサイクルとアクセスを管理する方法の概要。
+- [エージェント ID のアクセス パッケージ](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-access-packages) - ポリシー ベースのアクセス パッケージと、On-Behalf-of (OBO) シナリオと自律 (OBO 以外) シナリオの両方のアクセス許可の割り当てを通じてエージェント アクセスを管理します。
 - [スポンサー ライフサイクル ワークフロー](https://learn.microsoft.com/ja-jp/entra/id-governance/agent-sponsor-tasks) (新規) - エージェントブループリントとエージェント ID のスポンサーメンテナンスと再割り当てを自動化します。
-- [エージェント ID の管理](https://learn.microsoft.com/ja-jp/entra/agent-id/manage-agent-identities-end-user) (新規) - 所有またはスポンサーのエージェント ID を表示および制御します。
+- [エージェント ID の管理](https://learn.microsoft.com/ja-jp/entra/agent-id/manage-agent-identities-end-user) (新規) - 自分が所有またはスポンサーしているエージェント ID を表示および制御します。
 - [エージェント ID スポンサー テンプレート](https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-templates) (新規) - 2 つの新しいライフサイクル ワークフロー テンプレート。マネージャーと共同スポンサーに通知し、エージェント ID スポンサーがロールを変更したり、組織を離れたりしたときにスポンサーシップを自動的に転送して、孤立したエージェントを防ぎます。
 
 ### リソースへのエージェント アクセスを保護する
@@ -9632,7 +8484,7 @@ Microsoft Entra ID ガバナンスは、ライフサイクルとアクセス管�
 - [エージェントの条件付きアクセス](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/agent-id) (更新) - 条件付きアクセス ポリシーのガイダンスと詳細なシナリオ、およびエージェント固有のポリシー用の新しいテンプレートが改善されました。
 - [リスクの高いエージェント ID のアクセスをブロックする](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-agent-block-high-risk) (新規) - 危険なエージェント ID からのサインインをブロックするための条件付きアクセス テンプレート。
 - [自律エージェント アクセス ポリシー](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-autonomous-agents) (新規) - ユーザー コンテキストのない自律エージェントの条件付きアクセス テンプレート。
-- [エージェント アクセス ポリシーの代理](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-on-behalf-of-agents) (新規) - ユーザーに代わって動作するエージェントの条件付きアクセス テンプレート。
+- [エージェントによる代理アクセス ポリシー](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-on-behalf-of-agents) (新規) - ユーザーに代わって動作するエージェントの条件付きアクセス テンプレート。
 <!-- /MSL-PAGE -->
 
 ---
@@ -10383,4 +9235,121 @@ mpca.getPreferredAuthConfiguration()
 - QR コードのスキャン フローは、マネージド デバイスに対してより合理化されます。
 
 この構成は、デバイスが管理され、IT 管理者がカメラのアクセス許可を事前に構成できるエンタープライズ環境で役立ちます。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity-platform/app-objects-and-service-principals"} -->
+## Microsoft Entra ID のアプリケーションとサービス プリンシパル - Microsoft identity platform
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/app-objects-and-service-principals
+- Service: identity-platform
+- Article date: 2024-10-01
+- Summary: Microsoft Entra ID におけるアプリケーションとサービス プリンシパルの各オブジェクト間のリレーションシップについて説明します。
+
+この記事では、Microsoft Entra ID のアプリケーション登録、アプリケーション オブジェクト、およびサービス プリンシパルの概要、使用方法、相互関係について説明します。 アプリケーションのアプリケーション オブジェクトと対応するサービス プリンシパル オブジェクトの間の関係を示すために、マルチテナントのシナリオ例も紹介します。
+
+### アプリケーションの登録
+
+ID およびアクセス管理の機能を Microsoft Entra ID に委任するには、アプリケーションを Microsoft Entra テナントに登録する必要があります。 アプリケーションを Microsoft Entra ID に登録するとき、アプリケーションの ID 構成を作成します。これによって Microsoft Entra ID との統合が可能になります。 アプリを登録するときに、そのアプリが[シングル テナント](https://learn.microsoft.com/ja-jp/entra/identity-platform/single-and-multi-tenant-apps#who-can-sign-in-to-your-app)か[マルチテナント](https://learn.microsoft.com/ja-jp/entra/identity-platform/single-and-multi-tenant-apps#who-can-sign-in-to-your-app)かを選択し、必要に応じて[リダイレクト URI](https://learn.microsoft.com/ja-jp/entra/identity-platform/reply-url) を設定します。 アプリを登録する手順については、[アプリの登録に関するクイックスタート](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app)を参照してください。
+
+アプリの登録が完了すると、ホーム テナントまたはディレクトリ内に存在するアプリ (アプリケーション オブジェクト) のグローバルに一意なインスタンスが作成されます。 また、アプリにグローバルに一意な ID (アプリまたはクライアント ID) も割り当てられます。 シークレットまたは証明書とスコープを追加してアプリを機能させたり、サインイン ダイアログでアプリのブランド化をカスタマイズしたりすることができます。
+
+アプリケーションを登録すると、ホーム テナントにアプリケーション オブジェクトとサービス プリンシパル オブジェクトが自動的に作成されます。 Microsoft Graph API を使用してアプリケーションを登録または作成する場合、サービス プリンシパル オブジェクトの作成は別の手順です。
+
+### アプリケーション オブジェクト
+
+Microsoft Entra アプリケーションは、その唯一のアプリケーション オブジェクトによって定義されます。アプリケーション オブジェクトは、アプリケーションの登録先の Microsoft Entra テナント (アプリケーションの "ホーム" テナントという) 内にあります。 アプリケーション オブジェクトは、1 つ以上のサービス プリンシパル オブジェクトを作成するためのテンプレートまたはブループリントとして使用されます。 サービス プリンシパルは、アプリケーションが使用されるすべてのテナントに作成されます。 オブジェクト指向プログラミングのクラスと同様に、アプリケーション オブジェクトには、作成されたすべてのサービス プリンシパル (またはアプリケーション インスタンス) に適用されるいくつかの静的プロパティがあります。
+
+アプリケーション オブジェクトでは、アプリケーションの 3 つの側面について説明します。
+
+- サービスがアプリケーションにアクセスするためにトークンを発行する方法
+- アプリケーションがアクセスする必要があるリソース
+- アプリケーションが実行できるアクション
+
+**Microsoft Entra 管理センター**の [\[アプリの登録\]](https://entra.microsoft.com) ページを使用して、ホーム テナントのアプリケーション オブジェクトを一覧表示し、管理することができます。
+
+[Image: [アプリの登録] ブレード]
+
+アプリケーション オブジェクトのプロパティのスキーマは、Microsoft Graph [Application エンティティ](https://learn.microsoft.com/ja-jp/graph/api/resources/application)によって定義されています。
+
+### サービス プリンシパル オブジェクト
+
+Microsoft Entra テナントによってセキュリティ保護されているリソースにアクセスするには、アクセスを必要とするエンティティをセキュリティ プリンシパルで表す必要があります。 この要件は、ユーザー (ユーザー プリンシパル) とアプリケーション (サービス プリンシパル) の両方に当てはまります。 セキュリティ プリンシパルは、その Microsoft Entra テナント内のユーザー/アプリケーションのアクセス ポリシーとアクセス許可を定義します。 これにより、サインイン時のユーザー/アプリケーションの認証、リソースへのアクセス時の承認などのコア機能を利用できるようになります。
+
+サービス プリンシパルには、次の 3 種類があります。
+
+- **アプリケーション** - この種類のサービス プリンシパルは、単一のテナントまたはディレクトリ内のグローバル アプリケーション オブジェクトのローカル表現、つまりアプリケーション インスタンスです。 この場合、サービス プリンシパルは、アプリケーション オブジェクトから作成された具象インスタンスであり、そのアプリケーション オブジェクトから特定のプロパティが継承されます。 サービス プリンシパルは、アプリケーションが使用される各テナントで作成され、グローバルに一意なアプリ オブジェクトが参照されます。 サービス プリンシパル オブジェクトには、特定のテナント内でアプリが実際に実行できること、アプリにアクセスできるユーザー、アプリからアクセスできるリソースを定義します。
+
+    アプリケーションが (登録または同意によって) テナント内のリソースへのアクセス許可を与えられると、サービス プリンシパル オブジェクトが作成されます。 アプリケーションを登録すると、サービス プリンシパルが自動的に作成されます。 Azure PowerShell、Azure CLI、Microsoft Graph、およびその他のツールを使用して、テナントにサービス プリンシパル オブジェクトを作成することもできます。
+- **マネージド ID** - この種類のサービス プリンシパルは、[マネージド ID](https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/overview) を表す目的で使用されます。 マネージド ID により、開発者は資格情報を管理する必要がなくなります。 マネージド ID は、Microsoft Entra 認証をサポートするリソースに接続するときに使う ID をアプリケーションに提供します。 マネージド ID が有効になっている場合、そのマネージド ID を表すサービス プリンシパルがテナントに作成されます。 マネージド ID を表すサービス プリンシパルには、権利やアクセス許可を付与できますが、直接更新したり変更を加えたりすることはできません。 マネージド ID を表すサービス プリンシパルには、(上記のアプリケーションの種類とは異なり) アプリ オブジェクトが関連付けられません。
+- **レガシ** - この種類のサービス プリンシパルは、レガシ アプリを表します。これは、アプリの登録前に作成されたアプリ、またはレガシ エクスペリエンスを使用して作成されたアプリです。 レガシ サービス プリンシパルには、資格情報、サービス プリンシパル名、応答 URL など、許可されているユーザーが編集できるプロパティを割り当てることができますが、アプリの登録は関連付けられません。 このサービス プリンシパルは、その作成元のテナントでのみ使用できます。
+
+サービス プリンシパル オブジェクトのプロパティのスキーマは、Microsoft Graph [ServicePrincipal エンティティ](https://learn.microsoft.com/ja-jp/graph/api/resources/serviceprincipal)によって定義されています。
+
+Microsoft Entra 管理センターの **[エンタープライズ アプリケーション]** ページを使用して、テナントのサービス プリンシパルを一覧表示および管理することができます。 サービス プリンシパルのアクセス許可、ユーザーが同意したアクセス許可、その同意を行ったユーザー、サインイン情報などを確認できます。
+
+[Image: エンタープライズ アプリ ブレード]
+
+### アプリケーション オブジェクトとサービス プリンシパル間のリレーションシップ
+
+アプリケーション オブジェクトは、すべてのテナントで使用するアプリケーションの "*グローバル*" 表現であり、サービス プリンシパルは、特定のテナントで使用する "*ローカル*" 表現です。 アプリケーション オブジェクトは、対応するサービス プリンシパル オブジェクトの作成に使用するために、一般的な既定のプロパティが*派生*するテンプレートとして機能します。
+
+アプリケーション オブジェクトには以下があります。
+
+- ソフトウェア アプリケーションとの 1 対 1 の関係
+- 対応するサービス プリンシパル オブジェクトとの 1 対多のリレーションシップ。
+
+サービス プリンシパルは、テナントによってセキュリティ保護されているリソースにサインインまたはアクセスするための ID を確立できるように、アプリケーションが使用される各テナントで作成する必要があります。 シングルテナント アプリケーションには、アプリケーション登録中に作成され、使用が同意されたサービス プリンシパルが (そのホーム テナントに) 1 つだけあります。 マルチテナント アプリケーションには、そのテナントのユーザーが使用に同意した各テナントで作成されたサービス プリンシパルもあります。
+
+#### アプリに関連するサービス プリンシパルを一覧表示する
+
+アプリケーション オブジェクトに関連するサービス プリンシパルを見つけることができます。
+
+## [ブラウザー](#tab/browser)
+Microsoft Entra 管理センターで、アプリケーション登録の概要に移動します。 **[ローカル ディレクトリでのマネージド アプリケーション]** を選びます。
+
+[Image: 概要の [ローカル ディレクトリでのマネージド アプリケーション] オプションを示すスクリーン ショット。]
+
+## [PowerShell](#tab/azure-powershell)
+Microsoft Graph PowerShell を使用する:
+
+```azurepowershell
+Get-MgServicePrincipal -Filter "appId eq '{AppId}'"
+```
+
+## [Azure CLI](#tab/azure-cli)
+Azure CLI の使用:
+
+```azurecli
+az ad sp list --filter "appId eq '{AppId}'"
+```
+
+---
+
+#### アプリケーションの変更と削除の結果
+
+アプリケーション オブジェクトに加えたすべての変更は、アプリケーションのホーム テナント (アプリケーションが登録されたテナント) にだけ存在するサービス プリンシパル オブジェクトにも反映されます。 つまり、アプリケーション オブジェクトを削除すると、そのホーム テナントのサービス プリンシパル オブジェクトも削除されます。 ただし、アプリの登録 UI からそのアプリケーション オブジェクトを復元しても、対応するサービス プリンシパルは復元されません。
+
+完全削除ではなく一時的な中断が必要なアプリケーションの場合は、 [アプリケーションを非アクティブ化](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/deactivate-application-portal)できます。 非アクティブ化により、調査または将来の再アクティブ化のためにアプリケーション オブジェクトとサービス プリンシパルを保持しながら、新しいトークンの発行が防止されます。
+
+アプリケーションとそのサービス プリンシパル オブジェクトの削除と復元について詳しくは、[アプリケーションとサービス プリンシパル オブジェクトの削除と復元](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/delete-recover-faq)に関する記事を参照してください。
+
+### 例
+
+次の図は、**HR アプリ**という名前のサンプル マルチテナント アプリケーションを基に、アプリケーションのアプリケーション オブジェクトと、対応するサービス プリンシパル オブジェクトの間のリレーションシップを表しています。 このサンプル シナリオには、次の 3 つの Microsoft Entra テナントがあります。
+
+- **Adatum** - **HR アプリ**を開発した会社が使用するテナント
+- **Contoso** - **HR アプリ**のコンシューマーである Contoso という組織が使用するテナント
+- **Fabrikam** - Contoso と同じく **HR アプリ**のコンシューマーである Fabrikam という組織が使用するテナント
+
+[Image: アプリ オブジェクトとサービス プリンシパル オブジェクトの間のリレーションシップ]
+
+このサンプル シナリオの内容:
+
+| 手順 | 説明 |
+| --- | --- |
+| 1 | アプリケーションとサービス プリンシパル オブジェクトを、アプリケーションのホーム テナント内に作成するプロセスです。 |
+| 2 | Contoso と Fabrikam の管理者が同意を終えると、それぞれの会社の Microsoft Entra テナント内にサービス プリンシパル オブジェクトが作成され、それに管理者が付与したアクセス許可が割り当てられます。 HR アプリは、個々のユーザー用として、ユーザーによる同意を許可するように構成/設計することができる点にも注目してください。 |
+| 3 | HR アプリケーション (Contoso と Fabrikam) のコンシューマー テナントにそれぞれ独自のサービス プリンシパル オブジェクトが作成されます。 それぞれ実行時におけるアプリケーションのインスタンスの使用を表し、それぞれの管理者によって同意されたアクセス許可によって管理されます。 |
 <!-- /MSL-PAGE -->

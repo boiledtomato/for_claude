@@ -7520,7 +7520,7 @@ Microsoft Entra ユーザーが TOPdesk - Secure にログインできるよう�
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/torii-provisioning-tutorial
 - Service: entra-id / saas-apps
-- Article date: 2026-04-09
+- Article date: 2026-11-18
 - Summary: ユーザー アカウントを Torii に対して自動的にプロビジョニングおよびプロビジョニング解除するように Microsoft Entra ID を構成する方法について説明します。
 
 この記事では、自動的なユーザー プロビジョニングを構成するために、Torii と Microsoft Entra ID の両方で実行する必要がある手順について説明します。 構成が完了すると、Microsoft Entra ID は Microsoft Entra プロビジョニング サービスを使用して、[Torii](https://toriihq.com) に対してユーザーの自動プロビジョニングおよび自動プロビジョニング解除を行うようになります。 このサービスが実行する内容、しくみ、よく寄せられる質問の重要な詳細については、「[Microsoft Entra ID による SaaS アプリケーションへのユーザー プロビジョニングとプロビジョニング解除の自動化](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning)」を参照してください。
@@ -7530,7 +7530,7 @@ Microsoft Entra ユーザーが TOPdesk - Secure にログインできるよう�
 - Torii でユーザーを作成する。
 - Toriiでアクセスが不要になったユーザーを削除します。
 - Microsoft Entra ID と Torii 間でユーザー属性の同期を維持する。
-- Torii への[シングル サインオン](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/torii-tutorial) (推奨)。
+- [Torii へのシングル サインオン](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/torii-tutorial)（推奨）。
 
 ### 前提条件
 
@@ -7555,17 +7555,20 @@ Microsoft Entra ユーザーが TOPdesk - Secure にログインできるよう�
 3. **[API アクセス]** タブに移動します。ここから、Torii API キーと SCIM を表示および管理できます。
 4. [ **API キーの生成]** を選択して新しい SCIM を生成します。
 
-    [Image: [API キーの生成] のスクリーンショット。]
+    [Image: Generate API Key のスクリーンショット。]
 5. 種類 (**[SCIM]**) を選択します。
 6. **[説明]** を追加し、**[有効期限]** を設定します。 セキュリティ上の理由から、新しいキーを生成するときに有効期限を設定することをお勧めします。
 7. [ **キーの生成] を選択します**。
 8. API キーは次回から表示できないため、コピーして保存しておきます。 この値は、お使いの Torii アプリケーションの [プロビジョニング] タブの [ **シークレット トークン** ] フィールドに入力されます。
 9. **[了解]** を選択します。
 
-    [Image: [API キーの作成] のスクリーンショット。]
+    [Image: API キーの作成のスクリーンショット。]
 
-    [Image: [API キーのコピー] のスクリーンショット。]
-10. **Torii テナント URL:**`https://api.toriihq.com/v1.0/scim/v2` は、お使いの Torii アプリケーションの [プロビジョニング] タブの [ **テナント URL** ] フィールドに入力します。
+    [Image: API キーのコピーのスクリーンショット。]
+10. お使いの Torii アプリケーションの [プロビジョニング] タブの [**テナントの URL**] フィールドに、お使いの Torii リージョンの URL を入力します。
+
+    - 米国: `https://api.toriihq.com/v1.0/scim/v2`。
+    - EU: `https://api.euc.toriihq.com/v1.0/scim/v2`。
 
 ### ステップ 3: Microsoft Entra アプリケーション ギャラリーから Torii を追加する
 
@@ -7590,7 +7593,7 @@ Microsoft Entra プロビジョニング サービスを使用すると、アプ
     [Image: [エンタープライズ アプリケーション] ブレードのスクリーンショット。]
 3. アプリケーションの一覧で **[Torii]** を選択します。
 
-    [Image: アプリケーション リストの Torii リンクのスクリーンショット。]
+    [Image: アプリケーションの一覧の [Torii] リンクのスクリーンショット。]
 4. **[プロビジョニング]** タブを選択します。
 
     [Image: [プロビジョニング] タブのスクリーンショット。]
@@ -7618,8 +7621,8 @@ Microsoft Entra プロビジョニング サービスを使用すると、アプ
 
     Note
 
-    - **userName** は、有効なドメインを持つ有効なメール アドレスである必要があります。
-    - **userType**(Torii のロール):
+    - **userName** は、有効なドメインを持つ有効な電子メール アドレスである必要があります。
+    - **userType**(Toriiでの役割):
     - これは、Torii に表示されるとおりに指定する必要があります
     - **userType** が空の場合、ユーザーは**従業員**ロールを既定値として取得します。
     - ユーザーの種類 (ロール) は[こちら](https://support.toriihq.com/hc/en-us/articles/6174005637787#h_01G6FRWNXDJG89HCBD93PNYW4H)で確認できます。

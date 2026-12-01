@@ -1366,7 +1366,7 @@ Clear-ADSyncToolsDirSyncOverridesUser 'User1@Contoso.com'
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-adconnectivitytools
 - Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
+- Article date: 2026-11-16
 - Summary: このドキュメントでは、新しい ADConnectivity PowerShell モジュールと、それを使用してトラブルシューティングを行う方法について説明します。
 
 ADConnectivity ツールは、次のいずれかで使用される PowerShell モジュールです。
@@ -1374,7 +1374,7 @@ ADConnectivity ツールは、次のいずれかで使用される PowerShell �
 - インストール中に、ネットワーク接続の問題によって Active Directory 資格情報の検証が正常に行えない場合。
 - PowerShell セッションから関数を呼び出すユーザーによるインストール後。
 
-このツールは、**C:\Program Files\Microsoft Entra Connect\Tools\ADConnectivityTool.psm1**にあります。
+このツールは **C:\Program Files\Microsoft Azure Active Directory Connect\Tools\ADConnectivityTool.psm1** にあります。
 
 ### インストール時の ADConnectivityTool
 
@@ -1619,13 +1619,13 @@ Install-WindowsFeature "RSAT-AD-Tools"
 ADSyncConfig の使用を開始するには、Windows PowerShell ウィンドウにモジュールを読み込む必要があります。
 
 ```powershell
-Import-Module "C:\Program Files\Microsoft Azure Active Directory Connect\AdSyncConfig\AdSyncConfig.psm1" 
+Import-Module "C:\Program Files\Microsoft Azure Active Directory Connect\AdSyncConfig\AdSyncConfig.psm1"
 ```
 
 このモジュールに含まれているすべてのコマンドレットを確認するには、次のように入力できます。
 
 ```powershell
-Get-Command -Module AdSyncConfig  
+Get-Command -Module AdSyncConfig
 ```
 
 [Image: チェック]
@@ -1659,7 +1659,7 @@ AdminSDHolder コンテナーに対するアクセス許可を変更する場合
 Microsoft Entra Connect が既にインストールされていて、Microsoft Entra Connect で現在使用中の AD DS コネクタ アカウントを確認したい場合は、次のコマンドレットを実行できます。
 
 ```powershell
-Get-ADSyncADConnectorAccount 
+Get-ADSyncADConnectorAccount
 ```
 
 #### アクセス許可の継承が無効になっている AD DS オブジェクトの検索
@@ -1667,13 +1667,13 @@ Get-ADSyncADConnectorAccount
 アクセス許可の継承が無効になっている AD DS オブジェクトがあるかどうかを確認する場合は、次のコマンドを実行できます。
 
 ```powershell
-Get-ADSyncObjectsWithInheritanceDisabled -SearchBase '<DistinguishedName>' 
+Get-ADSyncObjectsWithInheritanceDisabled -SearchBase '<DistinguishedName>'
 ```
 
 既定では、このコマンドレットは継承が無効になっている OU のみを検索しますが、次のように、`-ObjectClass` パラメーターで他の AD DS オブジェクト クラスを指定することも、すべてのオブジェクト クラスに '\*' を使用することもできます。
 
 ```powershell
-Get-ADSyncObjectsWithInheritanceDisabled -SearchBase '<DistinguishedName>' -ObjectClass * 
+Get-ADSyncObjectsWithInheritanceDisabled -SearchBase '<DistinguishedName>' -ObjectClass *
 ```
 
 #### オブジェクトの AD DS アクセス許可の表示
@@ -1681,7 +1681,7 @@ Get-ADSyncObjectsWithInheritanceDisabled -SearchBase '<DistinguishedName>' -Obje
 次のコマンドレットを使用すると、その DistinguishedName を指定することで、Active Directory オブジェクトに現在設定されているアクセス許可の一覧を表示できます。
 
 ```powershell
-Show-ADSyncADObjectPermissions -ADobjectDN '<DistinguishedName>' 
+Show-ADSyncADObjectPermissions -ADobjectDN '<DistinguishedName>'
 ```
 
 ### AD DS コネクタ アカウントのアクセス許可の構成
@@ -1691,13 +1691,13 @@ Show-ADSyncADObjectPermissions -ADobjectDN '<DistinguishedName>'
 Microsoft Entra Connect 機能を使用しない場合に、AD DS コネクタ アカウントに対して基本的な読み取り専用のアクセス許可を設定するには、次のコマンドを実行します。
 
 ```powershell
-Set-ADSyncBasicReadPermissions -ADConnectorAccountName <String> -ADConnectorAccountDomain <String> [-IncludeAdminSdHolders] [<CommonParameters>] 
+Set-ADSyncBasicReadPermissions -ADConnectorAccountName <String> -ADConnectorAccountDomain <String> [-IncludeAdminSdHolders] [<CommonParameters>]
 ```
 
 または;
 
 ```powershell
-Set-ADSyncBasicReadPermissions -ADConnectorAccountDN <String> [-ADobjectDN <String>] [<CommonParameters>] 
+Set-ADSyncBasicReadPermissions -ADConnectorAccountDN <String> [-ADobjectDN <String>] [<CommonParameters>]
 ```
 
 このコマンドレットは、次のアクセス許可を設定します。
@@ -1718,13 +1718,13 @@ Set-ADSyncBasicReadPermissions -ADConnectorAccountDN <String> [-ADobjectDN <Stri
 ソース アンカーとして ms-Ds-Consistency-Guid 属性を使用している (「自分のソース アンカーを Azure で管理できるようにする」オプションとも言います) ときに、AD DS コネクタ アカウントのアクセス許可を設定するには、次のように実行します。
 
 ```powershell
-Set-ADSyncMsDsConsistencyGuidPermissions -ADConnectorAccountName <String> -ADConnectorAccountDomain <String> [-IncludeAdminSdHolders] [<CommonParameters>] 
+Set-ADSyncMsDsConsistencyGuidPermissions -ADConnectorAccountName <String> -ADConnectorAccountDomain <String> [-IncludeAdminSdHolders] [<CommonParameters>]
 ```
 
 または、
 
 ```powershell
-Set-ADSyncMsDsConsistencyGuidPermissions -ADConnectorAccountDN <String> [-ADobjectDN <String>] [<CommonParameters>] 
+Set-ADSyncMsDsConsistencyGuidPermissions -ADConnectorAccountDN <String> [-ADobjectDN <String>] [<CommonParameters>]
 ```
 
 このコマンドレットは、次のアクセス許可を設定します。
@@ -1738,13 +1738,13 @@ Set-ADSyncMsDsConsistencyGuidPermissions -ADConnectorAccountDN <String> [-ADobje
 パスワード ハッシュ同期を使用しているときに、AD DS コネクタ アカウントのアクセス許可を設定するには、次のように実行します。
 
 ```powershell
-Set-ADSyncPasswordHashSyncPermissions -ADConnectorAccountName <String> -ADConnectorAccountDomain <String> [<CommonParameters>] 
+Set-ADSyncPasswordHashSyncPermissions -ADConnectorAccountName <String> -ADConnectorAccountDomain <String> [<CommonParameters>]
 ```
 
 または、
 
 ```powershell
-Set-ADSyncPasswordHashSyncPermissions -ADConnectorAccountDN <String> [<CommonParameters>] 
+Set-ADSyncPasswordHashSyncPermissions -ADConnectorAccountDN <String> [<CommonParameters>]
 ```
 
 このコマンドレットは、次のアクセス許可を設定します。
@@ -1759,13 +1759,13 @@ Set-ADSyncPasswordHashSyncPermissions -ADConnectorAccountDN <String> [<CommonPar
 パスワード ライトバックを使用しているときに、AD DS コネクタ アカウントのアクセス許可を設定するには、次のように実行します。
 
 ```powershell
-Set-ADSyncPasswordWritebackPermissions -ADConnectorAccountName <String> -ADConnectorAccountDomain <String> [-IncludeAdminSdHolders] [<CommonParameters>] 
+Set-ADSyncPasswordWritebackPermissions -ADConnectorAccountName <String> -ADConnectorAccountDomain <String> [-IncludeAdminSdHolders] [<CommonParameters>]
 ```
 
 または;
 
 ```powershell
-Set-ADSyncPasswordWritebackPermissions -ADConnectorAccountDN <String> [-ADobjectDN <String>] [<CommonParameters>] 
+Set-ADSyncPasswordWritebackPermissions -ADConnectorAccountDN <String> [-ADobjectDN <String>] [<CommonParameters>]
 ```
 
 このコマンドレットは、次のアクセス許可を設定します。
@@ -1781,7 +1781,7 @@ Set-ADSyncPasswordWritebackPermissions -ADConnectorAccountDN <String> [-ADobject
 グループの書き戻しを使用しているときに、AD DS コネクタ アカウントのアクセス許可を設定するには、次のように実行します。
 
 ```powershell
-Set-ADSyncUnifiedGroupWritebackPermissions -ADConnectorAccountName <String> -ADConnectorAccountDomain <String> [-IncludeAdminSdHolders] [<CommonParameters>] 
+Set-ADSyncUnifiedGroupWritebackPermissions -ADConnectorAccountName <String> -ADConnectorAccountDomain <String> [-IncludeAdminSdHolders] [<CommonParameters>]
 ```
 
 または;
@@ -1803,13 +1803,13 @@ Set-ADSyncUnifiedGroupWritebackPermissions -ADConnectorAccountDN <String> [-ADob
 Exchange ハイブリッドのデプロイを使用しているときに、AD DS コネクタ アカウントのアクセス許可を設定するには、次のように実行します。
 
 ```powershell
-Set-ADSyncExchangeHybridPermissions -ADConnectorAccountName <String> -ADConnectorAccountDomain <String> [-IncludeAdminSdHolders] [<CommonParameters>] 
+Set-ADSyncExchangeHybridPermissions -ADConnectorAccountName <String> -ADConnectorAccountDomain <String> [-IncludeAdminSdHolders] [<CommonParameters>]
 ```
 
 または;
 
 ```powershell
-Set-ADSyncExchangeHybridPermissions -ADConnectorAccountDN <String> [-ADobjectDN <String>] [<CommonParameters>] 
+Set-ADSyncExchangeHybridPermissions -ADConnectorAccountDN <String> [-ADobjectDN <String>] [<CommonParameters>]
 ```
 
 このコマンドレットは、次のアクセス許可を設定します。
@@ -1826,13 +1826,13 @@ Set-ADSyncExchangeHybridPermissions -ADConnectorAccountDN <String> [-ADobjectDN 
 Exchange メールのパブリック フォルダー機能を使用しているときに、AD DS コネクタ アカウントのアクセス許可を設定するには、次のように実行します。
 
 ```powershell
-Set-ADSyncExchangeMailPublicFolderPermissions -ADConnectorAccountName <String> -ADConnectorAccountDomain <String> [-IncludeAdminSdHolders] [<CommonParameters>] 
+Set-ADSyncExchangeMailPublicFolderPermissions -ADConnectorAccountName <String> -ADConnectorAccountDomain <String> [-IncludeAdminSdHolders] [<CommonParameters>]
 ```
 
 または;
 
 ```powershell
-Set-ADSyncExchangeMailPublicFolderPermissions -ADConnectorAccountDN <String> [-ADobjectDN <String>] [<CommonParameters>] 
+Set-ADSyncExchangeMailPublicFolderPermissions -ADConnectorAccountDN <String> [-ADobjectDN <String>] [<CommonParameters>]
 ```
 
 このコマンドレットは、次のアクセス許可を設定します。
@@ -1851,14 +1851,14 @@ Set-ADSyncExchangeMailPublicFolderPermissions -ADConnectorAccountDN <String> [-A
     `-ADConnectorAccountDN` パラメーターは、アクセス許可を強化する必要がある AD アカウントです。 これは通常、AD DS コネクタで構成されているMSOL\_nnnnnnnnnnnn ドメイン アカウントです (AD DS コネクタ アカウントの決定を参照)。 `-Credential` パラメーターは、ターゲット AD オブジェクトに対する Active Directory アクセス許可を制限するために必要な特権を持つ管理者アカウントを指定するために必要です (このアカウントは ADConnectorAccountDN アカウントとは異なる必要があります)。 これは通常、企業またはドメインの管理者です。
 
 ```powershell
-Set-ADSyncRestrictedPermissions [-ADConnectorAccountDN] <String> [-Credential] <PSCredential> [-DisableCredentialValidation] [-WhatIf] [-Confirm] [<CommonParameters>] 
+Set-ADSyncRestrictedPermissions [-ADConnectorAccountDN] <String> [-Credential] <PSCredential> [-DisableCredentialValidation] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 たとえば次のようになります。
 
 ```powershell
-$credential = Get-Credential 
-Set-ADSyncRestrictedPermissions -ADConnectorAccountDN 'CN=ADConnectorAccount,OU=Users,DC=Contoso,DC=com' -Credential $credential  
+$credential = Get-Credential
+Set-ADSyncRestrictedPermissions -ADConnectorAccountDN 'CN=ADConnectorAccount,OU=Users,DC=Contoso,DC=com' -Credential $credential
 ```
 
 このコマンドレットは、次のアクセス許可を設定します。
@@ -5572,7 +5572,7 @@ Microsoft Entra Connect のインストールが G-SQL コネクタまたは G-L
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-install-automatic-upgrade
 - Service: entra-id / hybrid-connect
-- Article date: 2024-12-19
+- Article date: 2025-04-09
 - Summary: このトピックでは、Microsoft Entra Connect Sync の組み込みの自動アップグレード機能について説明します。
 
 Microsoft Entra Connect の自動アップグレードは、Microsoft Entra Connect の新しいバージョンを定期的にチェックする機能です。 サーバーで自動アップグレードが有効になっている場合、新しいバージョンが利用可能になると自動的にアップグレードされます。 セキュリティ上の理由により、自動アップグレードを実行するエージェントでは、ダウンロードされたバージョンのデジタル署名に基づいて Microsoft Entra Connect の新しいビルドが検証されます。
@@ -5583,46 +5583,47 @@ Microsoft Entra Connect は[モダン ライフサイクル ポリシー](https:
 
 モダン ポリシーによって管理される製品は、[継続的なサポートとサービス モデル](https://learn.microsoft.com/ja-jp/lifecycle/overview/product-end-of-support-overview)に従います。 サポートを維持するには、最新の更新プログラムを使用する必要があります。
 
-モダン ライフサイクル ポリシーによって管理される製品とサービスの場合、Microsoft のポリシーでは、顧客がアクションを実行する必要があるときに、製品またはサービスの通常の効用が大幅に低下しないように、少なくとも 30 日前に通知を提供します。
+モダン ライフサイクル ポリシーによって管理される製品とサービスの場合、Microsoft のポリシーでは、顧客に対応が求められる場合に、製品またはサービスの通常の使用に重大な支障が出るのを避けるため、少なくとも 30 日前に通知を提供します。
 
 ### 概要
 
 Microsoft Entra Connect のインストールを常に最新の状態に保つことは、**自動アップグレード** 機能によって、これまでよりも簡単になりました。 この機能は、高速インストールと DirSync のアップグレード用に既定で有効になっています。 インストールは新しいバージョンのリリース時に自動的にアップグレードされます。 自動アップグレードは、次の場合に既定で有効です。
 
-- 簡単設定インストールと DirSync のアップグレード。
-- SQL Express LocalDB (簡単設定で常に使用されます)。 SQL Express を使用した DirSync でも、LocalDB が使用されます。
-- AD アカウントが、簡単設定と DirSync によって作成される既定の MSOL\_ アカウントである場合。
-- メタバース内のオブジェクト数が 100,000 未満。
+- Express 設定のインストールと DirSync のアップグレード。
+- SQL Express LocalDB (Expressの設定では常に使用されるものです)。 SQL Express を使用した DirSync でも、LocalDB が使用されます。
+- AD アカウントが、簡単設定と DirSync によって作成される既定の MSOL\_ アカウントです。
+- メタバース内のオブジェクト数が 100,000 未満であること。
 
 自動アップグレードの現在の状態は、PowerShell コマンドレット `Get-ADSyncAutoUpgrade`で表示できます。 次のような状態があります。
 
-| State | 解説 |
+| 状態 | コメント |
 | --- | --- |
-| Enabled | 自動アップグレードが有効です。 |
-| Suspended | システムによる設定だけが可能です。 システムは、自動アップグレードを**現在受け付けることができません**。 |
+| 有効 | 自動アップグレードが有効です。 |
+| Suspended | システムによってのみ設定されます。 システムは、自動アップグレードを受ける**現在は対象ではありません**。 |
 | 無効 | 自動アップグレードが無効です。 |
 
-`Set-ADSyncAutoUpgrade` を使用して、**有効**と**無効**を切り替えることができます。 システムだけが、状態を **保留**に設定することができます。 バージョン 1.1.750.0 より前は、自動アップグレードの状態が一時停止に設定されている場合に、Set-ADSyncAutoUpgrade コマンドレットによって Autoupgrade がブロックされていました。 本機能は、自動アップグレードをブロックしないようにアップデートされました。
+**有効** と **無効** は `Set-ADSyncAutoUpgrade` を使用して切り替えることができます。 システムだけが、状態を **Suspended** に設定することができます。 バージョン 1.1.750.0 より前は、自動アップグレードの状態が一時停止に設定されている場合に、Set-ADSyncAutoUpgrade コマンドレットによって Autoupgrade がブロックされていました。 本機能は、自動アップグレードをブロックしないようにアップデートされました。
 
 自動アップグレードでは、アップグレード インフラストラクチャに Microsoft Entra Connect Health を使用しています。 自動アップグレードを動作させるには、「**Office 365 URL および IP アドレス範囲**」に記載されているように、[Microsoft Entra Connect Health](https://support.office.com/article/Office-365-URLs-and-IP-address-ranges-8548a211-3fe7-47cb-abb1-355ea5aa88a2) 用にプロキシ サーバーで URL を許可しておく必要があります。
 
 **Synchronization Service Manager** UI がサーバーで実行されている場合は、UI が閉じられるまで、アップグレードが中断されます。
 
-Note
+注
 
 Microsoft Entra Connect のすべてのリリースが自動アップグレードに対応しているわけではありません。 リリースの状態により、リリースが自動アップグレードに対応しているか、ダウンロードにのみ対応しているかが示されます。 Microsoft Entra Connect サーバーに対して自動アップグレードが有効になっており、自動アップグレードの**適格性が構成**にある場合、そのサーバーは、自動アップグレードのためにリリースされた Microsoft Entra Connect の最新バージョンに自動的にアップグレードされます。 詳細については、記事「[Microsoft Entra Connect: バージョンのリリース履歴](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/reference-connect-version-history)」を参照してください。
 
 ### 自動アップグレードの適格性
 
-以下のいずれかの条件が満たされている場合、自動アップグレードは続行できません。
+以下の条件のいずれかに該当する場合、自動アップグレードは実行できません:
 
 | 結果メッセージ | 説明 |
 | --- | --- |
-| UpgradeNotSupportedCustomizedSyncRules | Microsoft Entra Connect では、カスタム同期ルールが構成されています。 **注:** バージョン 2.2.1.0 以降、この条件によって自動アップグレードが妨げられることはなくなりました。 |
+| UpgradeNotSupportedTLSVersionIncorrect | TLS バージョンが 1.2 未満です。 TLS を更新するには、[当社のガイド](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/reference-connect-tls-enforcement)に従ってください。 |
+| UpgradeNotSupportedCustomizedSyncRules | Microsoft Entra Connect では、カスタム同期ルールが構成されています。 **注:** バージョン 2.2.1.0 以降では、この条件によって自動アップグレードが禁止されなくなります。 |
 | UpgradeNotSupportedInvalidPersistedState | インストールが簡易設定でも DirSync のアップグレードでもありません。 |
 | UpgradeNotSupportedNonLocalDbInstall | SQL Server Express LocalDB データベースが使用されていません。 |
 | UpgradeNotSupportedLocalDbSizeExceeded | ローカル DB のサイズが 8 GB 以上です。 |
-| UpgradeNotSupportedAADHealthUploadDisabled | 現時点では、正常性データのアップロードがポータルから無効になっています |
+| UpgradeNotSupportedAADHealthUploadDisabled | 現時点では、正常性データのポータルからのアップロードは無効になっています |
 
 ### トラブルシューティング
 
@@ -5636,21 +5637,21 @@ Microsoft Entra Connect のすべてのリリースが自動アップグレー�
 
 UpgradeResult 以外の結果が返されることもあります。たとえば、*AADHealthEndpointNotDefined* や *DirSyncInPlaceUpgradeNonLocalDb* などです。
 
-その後、プロキシまたはファイアウォールで必要な URL を許可していることを確認してください。 自動更新は、「概要」で説明されているように、Microsoft Entra Connect Health が使用されています。 プロキシを使用する場合は、 [プロキシ サーバー](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-health-agent-install#configure-azure-ad-connect-health-agents-to-use-http-proxy)を使用するよう Health が構成されていることを確認します。 また、Microsoft Entra ID への[正常性接続](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-health-agent-install#test-connectivity-to-azure-ad-connect-health-service)もテストします。
+その後、プロキシまたはファイアウォールで必要な URL を許可していることを確認してください。 自動更新では、「概要」で説明されているように、Microsoft Entra Connect Health を使用します。 プロキシを使用する場合は、Health が [プロキシ サーバー](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-health-agent-install#configure-azure-ad-connect-health-agents-to-use-http-proxy)を使用するように構成されていることを確認してください。 また、Microsoft Entra ID への[Health 接続](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-health-agent-install#test-connectivity-to-azure-ad-connect-health-service)もテストします。
 
-Microsoft Entra ID への接続が確認されたら、イベント ログを調査します。 イベント ビューアーを起動し、 **[アプリケーション]** イベントログを確認します。 ソースとして **[Microsoft Entra Connect のアップグレード]** を選択し、イベント ID 範囲に **[300-399]** を指定したイベント ログ フィルターを追加します。[Image: [現在のログをフィルター] ウィンドウで、[Event sources](イベント ソース) および [Include/Exclude Event IDs](含める/除外するイベント ID) が強調表示されているスクリーンショット。]
+Microsoft Entra ID への接続が確認されたら、イベント ログを調査します。 イベント ビューアーを起動し、 **[アプリケーション]** イベントログを確認します。 ソースとして **Microsoft Entra Connect Upgrade** を選択し、イベント ID 範囲に **[300-399]** を指定したイベント ログ フィルターを追加します。 [Image: [イベント ソース] と [Include/Exclude] イベント ID ボックスが強調表示された [現在のログのフィルター] ウィンドウを示すスクリーンショット。]
 
-これで、自動アップグレードの状態に関連するイベント ログが表示されます。[Image: 自動アップグレードのイベントログ フィルター]
+これで、自動アップグレードの状態に関連するイベント ログが表示されます。 [Image: 自動アップグレードのイベント ログ フィルター]
 
 結果コードには、状態についての概要を含むプレフィックスが付加されています。
 
 | 結果コードのプレフィックス | 説明 |
 | --- | --- |
-| Success | 正常にアップグレードしました。 |
+| 成功 | インストールは正常にアップグレードされました。 |
 | UpgradeAborted | 一時的な状況により、アップグレードが停止しました。 再試行され、後ほど成功する見込みです。 |
 | UpgradeNotSupported | システム内に、自動アップグレードをブロックしている構成があります。 状態が変更中であるかどうかを確認するためにもう一度試行されますが、システムを手動でアップグレードする必要があると考えられます。 |
 
-特によく表示されるメッセージの一覧を次に示します。 結果メッセージには、問題のすべての詳細が記載されているわけではありませんが、何が問題となっているかが明確に示されます。
+特によく表示されるメッセージの一覧を次に示します。 これですべてではありませんが、結果メッセージを見ると、何が問題となっているかが把握しやすくなります。
 
 | 結果メッセージ | 説明 |
 | --- | --- |
@@ -5658,16 +5659,16 @@ Microsoft Entra ID への接続が確認されたら、イベント ログを調
 | UpgradeAbortedCouldNotSetUpgradeMarker | レジストリへの書き込みに失敗しました。 |
 | UpgradeAbortedInsufficientDatabasePermissions | 組み込みの管理者グループにデータベースへのアクセス許可がありません。 これを解決するには、最新バージョンの Microsoft Entra Connect に手動でアップグレードしてください。 |
 | UpgradeAbortedInsufficientDiskSpace | アップグレードに必要なディスク容量が不足しています。 |
-| UpgradeAbortedSecurityGroupsNotPresent | 同期エンジンが使用しているセキュリティ グループの一部が見つからず、解決できませんでした。 |
-| UpgradeAbortedServiceCanNotBeStarted | NT サービス **Microsoft Entra Sync** を起動できませんでした。 |
-| UpgradeAbortedServiceCanNotBeStopped | NT サービス **Microsoft Entra Sync** を停止できませんでした。 |
-| UpgradeAbortedServiceIsNotRunning | NT サービス **Microsoft Entra Sync** が実行されていません。 |
+| UpgradeAbortedSecurityGroupsNotPresent | 同期エンジンで使用されるすべてのセキュリティ グループが見つからず、解決できません。 |
+| UpgradeAbortedServiceCanNotBeStarted | NT サービス **Microsoft Entra ID Sync** を起動できませんでした。 |
+| UpgradeAbortedServiceCanNotBeStopped | NT サービス **Microsoft Entra ID Sync** は停止に失敗しました。 |
+| UpgradeAbortedServiceIsNotRunning | NT サービス **Microsoft Entra ID Sync** が実行されていません。 |
 | UpgradeAbortedSyncCycleDisabled | [スケジューラ](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-sync-feature-scheduler)の SyncCycle オプションは現在無効になっています。 |
-| UpgradeAbortedSyncExeInUse | サーバーで [Sychronization Service Manager UI](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-sync-service-manager-ui) が開いています。 |
+| UpgradeAbortedSyncExeInUse | サーバーで [Synchronization Service Manager UI](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-sync-service-manager-ui) が開いています。 |
 | UpgradeAbortedSyncOrConfigurationInProgress | インストール ウィザードが実行されているか、同期がスケジューラ以外の場所でスケジュールされました。 |
 | **UpgradeNotSupported** |  |
 | UpgradeNotSupportedCustomizedSyncRules | Microsoft Entra Connect では、カスタム同期ルールが構成されています。 |
-| UpgradeNotSupportedInvalidPersistedState | インストールが簡易設定でも DirSync のアップグレードでもありません。 |
+| UpgradeNotSupportedInvalidPersistedState | このインストールは、Express 設定や DirSync のアップグレードではありません。 |
 | UpgradeNotSupportedNonLocalDbInstall | SQL Server Express LocalDB データベースが使用されていません。 |
 | UpgradeNotSupportedLocalDbSizeExceeded | ローカル DB のサイズが 8 GB 以上です。 |
 | UpgradeNotSupportedAADHealthUploadDisabled | 現時点では、正常性データのアップロードがポータルから無効になっています |
@@ -7562,7 +7563,7 @@ Active Directory ドメイン サービスは、実際のユーザー パスワ�
 
 パスワード ハッシュ同期処理の実際のデータ フローは、ユーザー データの同期と似ています。 ただし、パスワードは、他の属性に対する標準のディレクトリ同期ウィンドウよりも頻繁に同期されます。 パスワード ハッシュ同期プロセスは 2 分間隔で実行されます。 このプロセスの頻度を変更することはできません。 パスワードを同期すると、既存のクラウド パスワードが上書きされます。
 
-パスワード ハッシュ同期機能を初めて有効にすると、スコープ内のすべてのユーザーの初期同期が実行されます。 [段階的ロールアウト](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-staged-rollout) を使用すると、ドメインをクラウド認証に切り替える前に、選択したユーザー グループでクラウド認証機能 (Microsoft Entra 多要素認証、条件付きアクセス、Identity Protection、ID ガバナンスなど) をテストできます。 同期するユーザー パスワードのサブセットを明示的に定義することはできません。 ただし、複数のコネクタが存在する場合、[Set-ADSyncAADPasswordSyncConfiguration](https://learn.microsoft.com/ja-jp/entra/identity/domain-services/tutorial-configure-password-hash-sync) コマンドレットを使って、一部のコネクタについてはパスワード ハッシュ同期を無効にし、それ以外についてはそうしないことができます。
+パスワード ハッシュ同期機能を初めて有効にすると、スコープ内のすべてのユーザーの初期同期が実行されます。 [段階的ロールアウト](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-staged-rollout)を使用すると、ドメインをクラウド認証に切り替える前に、選択したユーザー グループでクラウド認証機能 (Microsoft Entra多要素認証、条件付きアクセス、Identity Protection、ID ガバナンスなど) をテストできます。 同期するユーザー パスワードのサブセットを明示的に定義することはできません。 ただし、複数のコネクタが存在する場合、[Set-ADSyncAADPasswordSyncConfiguration](https://learn.microsoft.com/ja-jp/entra/identity/domain-services/tutorial-configure-password-hash-sync) コマンドレットを使って、一部のコネクタについてはパスワード ハッシュ同期を無効にし、それ以外についてはそうしないことができます。
 
 オンプレミス パスワードを変更すると、更新されたパスワードは、多くの場合、ほんの数分で同期されます。 同期の試行に失敗すると、パスワード ハッシュ同期機能により自動的に再試行が行われます。 パスワード同期の試行中にエラーが発生した場合、イベント ビューアーにエラーが記録されます。
 
@@ -7583,7 +7584,7 @@ Active Directory では、パスワード同期がサポートされるのは、
 
 次のセクションでは、Active Directory と Microsoft Entra ID の間でパスワード ハッシュ同期がどのように行われるのかを詳しく説明します。
 
-[Image: パスワードの詳細なフロー]
+[Image: 詳細なパスワード フロー]
 
 1. AD Connect サーバー上のパスワード ハッシュ同期エージェントは、保存されたパスワード ハッシュ (unicodePwd 属性) を 2 分ごとに DC に要求します。 この要求は、DC 間でデータを同期するために使用される標準の [MS-DRSR](https://learn.microsoft.com/ja-jp/openspecs/windows_protocols/ms-drsr/f977faaa-673e-4f66-b9bf-48c640241d47) レプリケーション プロトコルを介して行われます。 パスワード ハッシュを取得するために、Active Directory Domain Services (ADDS) Connector では、ディレクトリの変更のレプリケートと、ディレクトリの変更をすべての AD にレプリケートの権限が必要になります (インストール時に既定で付与されます)。
 2. DC は、送信前に、リモート プロシージャ コール (RPC) セッション キーの MD5 ハッシュと salt キーを使用して [MD4](https://www.rfc-editor.org/rfc/rfc1321.txt) パスワード ハッシュを暗号化します。 次に、この結果を RPC 経由でパスワード ハッシュ同期エージェントに送信します。 DC は、DC レプリケーション プロトコルを使って同期エージェントにソルトも渡すので、エージェントはエンベロープの暗号化を解除できます。
@@ -7689,7 +7690,7 @@ Update-MgUser -UserId "<UPN or Object ID>" -PasswordPolicies None
 Update-MgDomain -DomainId "<domain name>" -PasswordValidityPeriodInDays <Int32> [-PasswordNotificationWindowInDays <Int32>]
 ```
 
-**警告：** Microsoft Entra ID に有効期限が切れていないパスワードが必要な同期アカウント (対話型サインインに使用されていないサービス アカウントなど) がある場合は、Microsoft Entra ID のユーザーの PasswordPolicies 属性に `DisablePasswordExpiration` 値を明示的に追加する必要があります。 この値は、次のコマンドを実行して追加できます。
+**注意事項:**対話型サインインに使用されていないサービス アカウントなど、Microsoft Entra IDに有効期限が切れていないパスワードが必要な同期されたアカウントがある場合は、Microsoft Entra IDでユーザーの PasswordPolicies 属性に`DisablePasswordExpiration`値を明示的に追加する必要があります。 この値は、次のコマンドを実行して追加できます。
 
 ```powershell
 Update-MgUser -UserID "<UPN or Object ID>" -PasswordPolicies "DisablePasswordExpiration"
@@ -7713,7 +7714,7 @@ $OnPremSync.Features.UserForcePasswordChangeOnLogonEnabled = $true
 
 Update-MgDirectoryOnPremiseSynchronization `
   -OnPremisesDirectorySynchronizationId $OnPremSync.Id `
-  -Features $OnPremSync.Features 
+  -Features $OnPremSync.Features
 ```
 
 注
@@ -7724,7 +7725,7 @@ Update-MgDirectoryOnPremiseSynchronization `
 
 次の表は、機能の組み合わせと想定される動作を示しています。
 
-| **Sync Client PasswordHashSync** | **AD "ユーザーは次回ログオン時にパスワードを変更する必要があります"** | **Entra ユーザー強制パスワード変更ログオン有効** | **Entra ID におけるサインイン動作の結果** |
+| **Sync Client PasswordHashSync** | **AD "ユーザーは次回ログオン時にパスワードを変更する必要があります"** | **Entra UserForcePasswordChangeOnLogonEnabled** | **Entra ID での結果としてのサインイン動作** |
 | --- | --- | --- | --- |
 | False (無効) | N/A (PHS が無効になっている場合、クラウドには影響しません) | N/A (PHS が無効になっている場合、クラウドには影響しません) | エラー: アカウントにパスワードがないため、"アカウントまたはパスワードが正しくありません"。 クラウド管理者は、アカウントのパスワードを設定する必要があります。 |
 | True (有効) | Enabled | True (有効) | ユーザーは、最初のサインイン時にパスワードの変更を求められます (一時パスワードが Entra ID に同期されました)。 |
@@ -7784,15 +7785,15 @@ Microsoft Entra テナントに対して Microsoft Entra Domain Services を有�
 
 1. Microsoft Entra Connect は、テナントの Microsoft Entra Domain Services インスタンスの公開キーを取得します。
 2. ユーザーがパスワードを変更すると、オンプレミスのドメイン コントローラーは、パスワード変更 (ハッシュ) の結果を次の 2 つの属性に格納します。
-    - *unicodePwd*: NTLM パスワード ハッシュ。
-    - *supplementalCredentials* は Kerberos のパスワードハッシュ用です。
+    - *unicodePwd* は NTLM パスワード ハッシュ用です。
+    - *supplementalCredentials* は Kerberos パスワード ハッシュ用です。
 3. Microsoft Entra Connect は、ディレクトリ レプリケーション チャネル通してパスワードの変更を検出します (他のドメイン コントローラーにレプリケートする必要がある属性の変更)。
 4. パスワードが変更されたユーザーごとに、Microsoft Entra Connect によって次の手順が実行されます。
     - ランダムな AES 256 ビット対称キーを生成します。
     - 暗号化の最初のラウンドに必要なランダムな初期化ベクターを生成します。
     - Kerberos パスワードハッシュを *supplementalCredentials* 属性から抽出します。
     - Microsoft Entra Domain Services セキュリティ構成の *SyncNtlmPasswords*の設定を調べます。
-        - この設定が無効になっている場合、ランダムな高エントロピ NTLM ハッシュ (ユーザーのパスワードとは異なる) が生成されます。 このハッシュは、*supplementalCrendetials* 属性から抽出された Kerberos パスワード ハッシュと結合されて 1 つのデータ構造になります。
+        - この設定が無効になっている場合、ランダムな高エントロピ NTLM ハッシュ (ユーザーのパスワードとは異なる) が生成されます。 このハッシュは、 *supplementalCredentials* 属性の正確な Kerberos パスワード ハッシュと 1 つのデータ構造に結合されます。
         - 有効になっている場合は、*unicodePwd*属性の値と *supplementalCredentials* から抽出された Kerberos パスワード ハッシュが結合されて 1 つのデータ構造になります。
     - AES 対称キーを使用して 1 つのデータ構造を暗号化します。
     - テナントの Microsoft Entra Domain Services の公開キーを使って、AES 対称キーを暗号化します。
@@ -7816,13 +7817,13 @@ AD FS (または他のフェデレーション テクノロジ) からパスワ�
 
 Microsoft Entra Connect のインストール時にカスタム設定を使うと、ユーザー サインイン ページでパスワード ハッシュ同期を使用できるようになります。 詳しくは、「[Microsoft Entra Connect のカスタム インストール](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-install-custom)」をご覧ください。
 
-[Image: パスワード ハッシュ同期を有効にする]
+[Image: パスワード ハッシュ同期の有効化]
 
 #### パスワード ハッシュ同期と FIPS
 
 Federal Information Processing Standard (FIPS) に従ってサーバーがロックされた場合、MD5 は無効になります。
 
-**パスワード ハッシュ同期で MD5 を有効にするには、次の手順を実行します。**
+**パスワード ハッシュ同期で MD5 を有効にするには、次の手順に従います。**
 
 1. %programfiles%\Microsoft Azure AD Sync\Bin に移動します。
 2. miiserver.exe.config を開きます。

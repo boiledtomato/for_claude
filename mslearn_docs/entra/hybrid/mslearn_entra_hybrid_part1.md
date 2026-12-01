@@ -980,7 +980,7 @@ Microsoft Entra Cloud Sync のディレクトリ拡張機能は、識別子 URI 
     Content-type: application/json
     
     {
-    "appId": 
+    "appId":
     "<application appId>"
     }
     ```
@@ -999,7 +999,7 @@ Microsoft Entra Cloud Sync のディレクトリ拡張機能は、識別子 URI 
       "targetObjects": [
           "Group"
       ]
-    }    
+    }
     ```
 
 ---
@@ -1493,7 +1493,7 @@ MICROSOFT 365 グループを AD DS にプロビジョニングする場合は�
 
 この記事では、Active Directory Domain Services (AD DS) と統合されたオンプレミス アプリケーションに Microsoft Entra ID ガバナンスを使用するシナリオについて説明します。
 
-**対象となるシナリオ:** クラウドからプロビジョニングされ、クラウドで管理される Active Directory グループを使用して、オンプレミス アプリケーションを管理します。 Microsoft Entra Cloud Sync を使用すると、Microsoft Entra ID ガバナンス機能を利用してアクセス関連の要求を制御および修復しながら、AD DS でのアプリケーションの割り当てを完全に管理できます。
+**対象となるシナリオ:**クラウドからプロビジョニングされ、クラウドで管理されるActive Directory グループを使用して、オンプレミス アプリケーションを管理します。 Microsoft Entra Cloud Sync を使用すると、Microsoft Entra ID ガバナンス機能を利用してアクセス関連の要求を制御および修復しながら、AD DS でのアプリケーションの割り当てを完全に管理できます。
 
 AD DS と統合されていないアプリケーションを管理する方法の詳細については、「 [環境内のアプリケーションのアクセス権を管理する」を参照してください](https://learn.microsoft.com/ja-jp/entra/id-governance/identity-governance-applications-prepare)。
 
@@ -1552,7 +1552,7 @@ Microsoft Entra ID のアプリケーション プロキシ サービスを使�
 - 割り当てられたメンバーシップ グループまたは動的メンバーシップ グループ。
 - オンプレミスの同期されたユーザーまたはクラウドで作成されたセキュリティ グループが含まれます。
 - クラウドで作成されたセキュリティ グループのメンバーであるオンプレミス同期ユーザーは、同じドメインまたは同じフォレストの他のドメインから取得できます
-- クラウドで作成されたセキュリティ グループはユニバーサル グループ スコープを使用して AD DS に書き戻されるため、フォレストは[ユニバーサル グループ](https://learn.microsoft.com/ja-jp/windows-server/identity/ad-ds/manage/understand-security-groups#group-scope)をサポートする必要があります
+- クラウドで作成されたセキュリティ グループは[ユニバーサル グループ スコープ](https://learn.microsoft.com/ja-jp/windows-server/identity/ad-ds/manage/understand-security-groups#group-scope)を使用して AD DS に書き戻されるため、フォレストはユニバーサル グループをサポートする必要があります
 - メンバー数は 50,000 人以下
 - 参照グループにおいて、直接の子グループはそれぞれ1つのメンバーとしてカウントされます。
 
@@ -1921,7 +1921,7 @@ Microsoft Entra ID への誤削除防止の 4 つのグループ プロビジョ
 ---
 
 <!-- MSL-PAGE {"url":"entra/identity/hybrid/cloud-sync/how-to-active-directory-object-enforcement"} -->
-## Microsoft Entra AD オブジェクトの強制 - Microsoft Entra ID
+## Microsoft Entra AD オブジェクトの適用 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-active-directory-object-enforcement
 - Service: entra-id / hybrid-cloud-sync
@@ -1939,8 +1939,8 @@ Microsoft Entra Cloud Sync では、クラウド ユーザーとグループを 
 | 前提条件 | Details |
 | --- | --- |
 | Microsoft Entra ライセンス | ユーザーとグループを AD にプロビジョニングするために必要なライセンスを持つMicrosoft Entra テナント。 [「ライセンスの要件」を](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/overview-provision-entra-id-to-active-directory#license-requirements)参照してください。 |
-| AD ロール | ポリシー オブジェクトを作成して管理する PowerShell コマンドを実行するには、ドメイン管理者。 この特権は、ポリシーのインストールまたは変更中にのみ使用してください。 組織の Just-In-Time 特権アクセス プロセスに従って、完了したら特権アクセスを削除または非アクティブ化します。 |
-| すべての書き込み可能 DC でサポートされているドメイン コントローラー OS と更新レベル | 強制を有効にする前に、すべての書き込み可能なドメイン コントローラーを更新する必要があります。**Windows Server 2022**には 2026 年 10 月 13 日 — **KB5126655** (**OS ビルド 20348.5761**) 以降が必要です。**Windows Server 2025** には、2026 年 10 月 13 日 — **KB5126646** (**OS ビルド 26100.33650**) 以降が必要です。 |
+| AD ロール | ドメイン管理者 (ポリシー オブジェクトを作成して管理する PowerShell コマンドを実行する)。 この特権は、ポリシーのインストールまたは変更中にのみ使用してください。 組織の Just-In-Time 特権アクセス プロセスに従って、完了したら特権アクセスを削除または非アクティブ化します。 |
+| すべての書き込み可能 DC でサポートされているドメイン コントローラー OS と更新レベル | 強制を有効にする前に、すべての書き込み可能なドメイン コントローラーを更新する必要があります: **Windows Server 2022** には 2026 年 10 月 13 日 — **KB5126655** (**OS ビルド 20348.5761**) 以降が必要です。**Windows Server 2025** には 2026 年 10 月 13 日 — **KB5126646** (**OS ビルド 26100.33650**) 以降が必要です。 |
 | エージェント ホストをプロビジョニングする | [クラウド同期エージェントの要件](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-prerequisites#cloud-provisioning-agent-requirements)を満たすドメイン参加済みサーバー。 Windows Server 2025 または Windows Server 2022 をお勧めします。 エージェントはドメイン コントローラーで実行する必要はありません。 |
 | ADSyncTools PowerShell モジュール | ポリシー コマンドレットを実行するコンピューターに **ADSyncTools** バージョン **2.6.0** 以降をインストールしてインポートしてください。 |
 | ドメイン機能レベルの要件なし | 強制では、ドメインまたはフォレストの機能レベルを上げる必要はありません。 機能レベルの設定ではなく、すべての書き込み可能なドメイン コントローラーを有効にすることが運用上の要件です。 |
@@ -1950,7 +1950,7 @@ Microsoft Entra Cloud Sync では、クラウド ユーザーとグループを 
 
 Warning
 
-書き込み可能なドメイン コントローラーをサポートされている OS および更新レベルに持ち込めない場合、そのコントローラーは参加できず、ドメインに対して適用を構成することはできません。
+書き込み可能なドメイン コントローラーのいずれかを、サポートされている OS および更新レベルに引き上げることができない場合、そのドメイン コントローラーは参加できません。その結果、ドメインに対して強制を構成できなくなります。
 
 プロビジョニング エージェントの前提条件の完全な一覧については、「[Microsoft Entra IDからActive Directoryへのプロビジョニングの前提条件](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-prerequisites-provision-entra-to-active-directory)」を参照してください。
 
@@ -1965,7 +1965,7 @@ Warning
 
 | Mode | Behavior |
 | --- | --- |
-| **強制適用** | ポリシーで許可されている SID のみが、適用されたユーザーとグループを変更できます。 このポリシーは、LDAP の変更、modify DN 操作、ごみ箱からの復元をブロックし、削除操作をブロックします。 ポリシーでは、追加に `msDS-ObjectSoa` 属性が含まれている場合でも、LDAP 追加操作が許可されます。 |
+| **強制適用** | ポリシーで許可されている SID のみが、適用されたユーザーとグループを変更できます。 このポリシーは、LDAP の変更操作と変更 DN 操作、ごみ箱からの復元、削除操作をブロックします。 ポリシーでは、追加に `msDS-ObjectSoa` 属性が含まれている場合でも、LDAP 追加操作が許可されます。 |
 | **監査** | 変更は、既存の AD ロールベースのアクセス制御 (RBAC) ごとに許可されます。 承認されていない ID が適用されたオブジェクトを変更すると、ポリシーによって **ディレクトリ サービス** ログにイベントが書き込まれます。 [適用] に切り替える前に、監査モードを使用して帯域外の変更を検出します。 イベントを表示するには、セキュリティ診断ログを有効にします ( イベント ログの適用イベントの表示を参照してください)。 |
 
 AD オブジェクトの適用は、既存の AD RBAC モデルに **追加** されます。 追加のアクセス権を付与することなく、現在のアクセス制御の上に追加の制限を設定します。
@@ -1984,7 +1984,7 @@ Warning
 
 ### 書き込み可能なすべてのドメイン コントローラーを更新して有効にする
 
-ドメイン全体で適用エンジンをオンラインにします。 **書き込み可能なドメイン コントローラーごとに**繰り返してください。
+ドメイン全体で適用エンジンをオンラインにします。 **書き込み可能なドメイン コントローラーごとに**繰り返します。
 
 1. ドメイン内の書き込み可能なドメイン コントローラーを列挙します。
 
@@ -1995,8 +1995,8 @@ Warning
 3. メッセージが表示されたら、各ドメイン コントローラーを再起動してください。
 4. 更新レベルの確認:
 
-    - Windows Server 2022: **KB5126655 / OS ビルド 20348.5761 以降** またはそれ以降
-    - Windows Server 2025: **KB5126646/ OS ビルド 26100.33650** または以降
+    - Windows Server 2022: **KB5126655 / OS ビルド 20348.5761** 以降
+    - Windows Server 2025: **KB5126646 / OS ビルド 26100.33650** 以降
 5. enforcement バイナリのバージョンを確認します。
 
     ```powershell
@@ -2054,13 +2054,13 @@ Function        Test-ADSyncToolsCloudSyncSOAPolicy                 2.6.0      AD
 
 コマンドレットは、現在サインインしているアカウント (必要な権限がある場合) または明示的なドメイン管理者資格情報を使用できます。
 
-`-Credential`を使用する予定の場合は、1回キャプチャし、後続の例で`$cred`を再利用します。
+`-Credential`を使用する予定の場合は、それを 1 回だけキャプチャし、後続の例で `$cred` を再利用します。
 
 ```powershell
 $cred = Get-Credential -Message "Enter Domain Admin credentials (format: DOMAIN\Username)"
 ```
 
-- Cloud Sync がインストールされているサーバーから実行する場合は、`-Credential` を使用しないで (現在のログオン資格情報が使用されます)。
+- `-Credential` を使用せずに、Cloud Sync がインストールされているサーバーから実行する場合 (現在のログオン資格情報を使用):
 
     ```powershell
     Set-ADSyncToolsCloudSyncSOAPolicy -EnforcementMode Enforced
@@ -2209,7 +2209,7 @@ Important
 
 ### 適用ポリシーのトラブルシューティング
 
-AD オブジェクトの強制適用が想定どおりに動作しない場合 (たとえば、ブロックされるべきオンプレミスの変更が引き続き処理される場合)、`Test-ADSyncToolsCloudSyncSOAPolicy` を使用してポリシーの状態とドメイン コントローラーの診断を検証します。
+AD オブジェクトの強制が想定どおりに動作しない場合 (ブロックされるべきオンプレミスの変更が引き続き処理されるなど) は、`Test-ADSyncToolsCloudSyncSOAPolicy` を使用してポリシーの状態とドメイン コントローラーの診断を検証します。
 
 1. 検証するドメイン コントローラーにサインインします。
 2. PowerShell を管理者として開きます。
@@ -2219,7 +2219,7 @@ AD オブジェクトの強制適用が想定どおりに動作しない場合 (
     Import-Module ADSyncTools -MinimumVersion 2.6.0 -Force
     Test-ADSyncToolsCloudSyncSOAPolicy
     ```
-4. Cloud Sync エージェント サービスがないマシンからチェックを実行する場合は、Cloud Sync gMSA を明示的に指定します。
+4. Cloud Sync エージェント サービスがインストールされていないマシンでチェックを実行する場合は、Cloud Sync gMSA を明示的に指定します。
 
     ```powershell
     Test-ADSyncToolsCloudSyncSOAPolicy -Credential $cred -CloudSyncGmsa "CONTOSO\provAgentgMSA$"
@@ -2227,12 +2227,12 @@ AD オブジェクトの強制適用が想定どおりに動作しない場合 (
 
 ブロックする必要がある変更が引き続き成功する場合は、次の点を確認します。
 
-- 変更は、**更新されておらず**有効になっていないドメイン コントローラーに書き込まれました。 **すべての書き込み可能なドメイン コントローラー**に必要な更新レベルがあり、その後再起動されたことを確認します。 クライアントが使用するドメイン コントローラーを見つけるには、 `nltest /dsgetdc:<your domain>`を実行します。
+- 変更は、**更新されておらず**有効になっていないドメイン コントローラーに書き込まれました。 **すべての書き込み可能なドメイン コントローラー**に必要な更新レベルがあり、その後再起動されていることを確認します。 クライアントが使用するドメイン コントローラーを見つけるには、 `nltest /dsgetdc:<your domain>`を実行します。
 - ポリシーは、強制ではなく **監査** モード **です**。
 - `SOA-Policies` コンテナーは、`CN=System,DC=<your domain>`の下に存在します。
 - `msDS-ObjectSoa`属性は、ターゲット ユーザーまたはグループに設定されます。 そうでない場合は、該当するユーザーまたはグループ属性のマッピングを確認し、プロビジョニング サイクルを実行します。
 
-承認された変更が予期せずブロックされた場合は、動作するアカウント SID がポリシーの `msDS-Settings` 属性に存在し、変更が書き込みを処理するドメイン コントローラーにレプリケートされていることを確認してください。
+承認済みの変更が予期せずにブロックされる場合は、操作を実行しているアカウント SID がポリシーの `msDS-Settings` 属性に含まれており、その変更が、書き込みを処理するドメイン コントローラーにレプリケートされていることを確認します。
 
 ### ポリシーをテストする
 
@@ -2520,7 +2520,7 @@ Azure Monitor を使用すると、プロビジョニングに関連する主要
 - Article date: 2026-03-30
 - Summary: この記事では、クラウド同期をインストールする方法について説明します。
 
-次のドキュメントでは、Active Directory から Microsoft Entra ID へのプロビジョニング用に Microsoft Entra Cloud Sync を構成する方法について説明します。 Microsoft Entra ID から AD へのプロビジョニングの詳細については、「構成 - Microsoft Entra [Cloud Sync を使用して Active Directory を Microsoft Entra ID にプロビジョニング](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-configure-entra-to-active-directory)する」を参照してください。
+次のドキュメントでは、Active Directory から Microsoft Entra ID へのプロビジョニング用に Microsoft Entra Cloud Sync を構成する方法について説明します。 Microsoft Entra ID から AD へのプロビジョニングに関する情報をお探しの場合は、「[構成 - Microsoft Entra Cloud Sync を使用して Active Directory から Microsoft Entra ID へプロビジョニングする](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-configure-entra-to-active-directory)」を参照してください。
 
 次のドキュメントでは、Microsoft Entra Cloud Sync の新しいガイド付きユーザー エクスペリエンスを示します。
 
@@ -2533,7 +2533,7 @@ Azure Monitor を使用すると、プロビジョニングに関連する主要
 1. 少なくとも[ハイブリッド ID 管理者](https://entra.microsoft.com)として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#hybrid-identity-administrator)にサインインします。
 2. **Entra ID**&gt;、**Entra Connect**&gt;、そして**Cloud 同期**にアクセスします。
 
-    Microsoft Entra Connect Cloud Sync のホームページを示すスクリーンショット。
+    [Image: Microsoft Entra Connect Cloud Sync のホーム ページを示すスクリーンショット。]
 
 1. [ **新しい構成]** を選択します。
 2. **AD から Microsoft Entra ID の同期を**選択します。[Image: 構成の追加のスクリーンショット。]
@@ -2543,7 +2543,7 @@ Azure Monitor を使用すると、プロビジョニングに関連する主要
 
 1. [ **作業の開始** ] 画面が開きます。 ここから、クラウド同期の構成を続行できます。
 
-[Image: 作業の開始画面のスクリーンショット。]
+[Image: 開始画面のスクリーンショット。]
 
 1. 構成は、次の 5 つのセクションに分かれています。
 
@@ -2653,7 +2653,7 @@ Microsoft Entra Cloud Sync では、これらの変更を 1 人のユーザー�
 1. 少なくとも[ハイブリッド ID 管理者](https://entra.microsoft.com)として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#hybrid-identity-administrator)にサインインします。
 2. **Entra ID**&gt;、**Entra Connect**&gt;、そして**Cloud 同期**にアクセスします。
 
-    Microsoft Entra Connect Cloud Sync のホームページを示すスクリーンショット。
+    [Image: Microsoft Entra Connect Cloud Sync のホーム ページを示すスクリーンショット。]
 
 1. [ **構成]** で、構成を選択します。
 
@@ -2668,7 +2668,7 @@ Microsoft Entra Cloud Sync では、これらの変更を 1 人のユーザー�
 1. 少なくとも[ハイブリッド ID 管理者](https://entra.microsoft.com)として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#hybrid-identity-administrator)にサインインします。
 2. **Entra ID**&gt;、**Entra Connect**&gt;、そして**Cloud 同期**にアクセスします。
 
-    Microsoft Entra Connect Cloud Sync のホームページを示すスクリーンショット。
+    [Image: Microsoft Entra Connect Cloud Sync のホーム ページを示すスクリーンショット。]
 
 1. [ **構成]** で、構成を選択します。
 
@@ -3717,8 +3717,8 @@ Note
 
 既定では、Microsoft Entra プロビジョニング エージェントは既定の Azure 環境にインストールされます。
 
-1. Azure portal で、**Microsoft Entra ID** を選択します。
-2. 左側のウィンドウで、[ **Microsoft Entra Connect**] を選択し、[ **クラウド同期**] を選択します。
+1. [ハイブリッド ID の管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#hybrid-identity-administrator)にサインインします。
+2. 左側のウィンドウで、[ **Entra Connect**] を選択し、[ **クラウド同期**] を選択します。
 
     [Image: [作業の開始] 画面を示すスクリーンショット。]
 3. 左側のウィンドウで、[エージェント] を選択 **します**。
@@ -3728,16 +3728,16 @@ Note
 5. Microsoft Entra Connect プロビジョニング エージェント パッケージをダウンロードしたら、ダウンロード フォルダーから *AADConnectProvisioningAgentSetup.exe* インストール ファイルを実行します。
 6. 開いた画面で、[ **ライセンス条項に同意** する] チェック ボックスをオンにし、[ **インストール**] を選択します。
 
-    [Image: Microsoft Entra Provisioning Agent Package のライセンス条項を示すスクリーンショット。]
+    [Image: Microsoft Entra プロビジョニング エージェント パッケージのライセンス条項を示すスクリーンショット。]
 7. インストールが完了すると、構成ウィザードが開きます。 **[次へ]** を選択して構成を開始します。
 
     [Image: ようこそ画面を示すスクリーンショット。]
 8. 少なくとも [ハイブリッド ID 管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#hybrid-identity-administrator) ロールを持つアカウントでサインインします。 Internet Explorer のセキュリティ強化が有効になっている場合は、サインインがブロックされます。 その場合は、インストールを閉じ、 [Internet Explorer のセキュリティ強化を無効に](https://learn.microsoft.com/ja-jp/troubleshoot/developer/browsers/security-privacy/enhanced-security-configuration-faq)して、Microsoft Entra Provisioning Agent パッケージのインストールを再起動します。
 
-    [Image: [Microsoft Entra ID の接続] 画面を示すスクリーンショット。]
+    [Image: [接続] Microsoft Entra ID画面を示すスクリーンショット。]
 9. **[サービス アカウントの構成]** 画面で、グループ管理サービス アカウント (gMSA) を選択します。 このアカウントはエージェント サービスの実行に使用されます。 マネージド サービス アカウントが別のエージェントによってドメインに既に構成されていて、2 つ目のエージェントをインストールしている場合は、[ **gMSA の作成**] を選択します。 システムは既存のアカウントを検出し、gMSA アカウントを使用するために新しいエージェントに必要なアクセス許可を追加します。 メッセージが表示されたら、次の 2 つのオプションのいずれかを選択します。
 
-    - **gMSA の作成**: エージェントが **provAgentgMSA$** マネージド サービス アカウントを作成できるようにします。 グループ管理サービス アカウント ( `CONTOSO\provAgentgMSA$` など) は、ホスト サーバーが参加したのと同じ Active Directory ドメインに作成されます。 このオプションを使用するには、Active Directory ドメイン管理者の資格情報を入力します (推奨)。
+    - **gMSA の作成**: エージェントが **provAgentgMSA$** マネージド サービス アカウントを作成します。 グループ管理サービス アカウント ( `CONTOSO\provAgentgMSA$` など) は、ホスト サーバーが参加したのと同じ Active Directory ドメインに作成されます。 このオプションを使用するには、Active Directory ドメイン管理者の資格情報を入力します (推奨)。
     - **カスタム gMSA の使用**: このタスク用に手動で作成したマネージド サービス アカウントの名前を指定します。
 
     [Image: グループの管理対象サービス アカウントを構成する方法を示すスクリーンショット。]
@@ -3760,12 +3760,11 @@ Note
 
 Microsoft Entra ID によってエージェントが登録されていることを確認するには、次の手順に従います。
 
-1. [Azure portal](https://portal.azure.com) にサインインします。
-2. **[Microsoft Entra ID]** を選びます。
-3. **[Microsoft Entra Connect**] を選択し、[**クラウド同期**] を選択します。
+1. [ハイブリッド ID の管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#hybrid-identity-administrator)にサインインします。
+2. **[Entra Connect**] を選択し、[**クラウド同期**] を選択します。
 
     [Image: [作業の開始] 画面を示すスクリーンショット。]
-4. [ **クラウド同期** ] ページに、インストールしたエージェントが表示されます。 エージェントが表示され、状態が **正常**であることを確認します。
+3. [ **クラウド同期** ] ページで、[ **エージェント** ] をクリックして、インストールしたエージェントを表示します。 エージェントが表示され、状態が **アクティブ**であることを確認します。
 
 #### ローカル サーバー上のエージェントを確認する
 
@@ -3773,7 +3772,7 @@ Microsoft Entra ID によってエージェントが登録されていること�
 
 1. 管理者アカウントでサーバーにサインインします。
 2. **[サービス**] に移動します。 *Start/Run/Services.msc* を使用してアクセスすることもできます。
-3. [ **サービス**] で、 **Microsoft Entra Connect エージェント アップデーター** と **Microsoft Entra Connect プロビジョニング エージェント** が存在し、状態が **[実行中**] であることを確認します。
+3. [ **サービス**] で、 **Microsoft Azure AD Connect エージェント アップデーター** と **Microsoft Azure AD Connect プロビジョニング エージェント** が存在し、状態が **[実行中**] であることを確認します。
 
     [Image: Windows サービスを示すスクリーンショット。]
 
@@ -3809,11 +3808,11 @@ Microsoft Entra ID によってエージェントが登録されていること�
 "パスワード ライトバック" を使って、セルフサービス パスワード リセット (SSPR) サービスでクラウド同期エージェントを検出するには、 コマンドレットとテナントのグローバル管理者資格情報を使う必要があります。`Set-AADCloudSyncPasswordWritebackConfiguration`
 
 ```
- Import-Module "C:\\Program Files\\Microsoft Azure AD Connect Provisioning Agent\\Microsoft.CloudSync.Powershell.dll" 
+ Import-Module "C:\\Program Files\\Microsoft Azure AD Connect Provisioning Agent\\Microsoft.CloudSync.Powershell.dll"
  Set-AADCloudSyncPasswordWritebackConfiguration -Enable $true -Credential $(Get-Credential)
 ```
 
-Microsoft Entra クラウド同期でパスワード ライトバックを使用する方法の詳細については、「[チュートリアル: クラウド同期セルフサービス パスワード リセットのオンプレミス環境へのライトバックを有効にする (プレビュー)](https://learn.microsoft.com/ja-jp/entra/identity/authentication/tutorial-enable-cloud-sync-sspr-writeback)」を参照してください。
+Microsoft Entra Cloud Sync でパスワード ライトバックを使用する方法の詳細については、「[チュートリアル: オンプレミス環境へのクラウド同期のセルフサービス パスワード リセット ライトバックを有効にする](https://learn.microsoft.com/ja-jp/entra/identity/authentication/tutorial-enable-cloud-sync-sspr-writeback)」を参照してください。
 
 ### クラウド同期でのパスワード ハッシュ同期と FIPS
 
@@ -4054,7 +4053,7 @@ PowerShell コマンドレットを使用して Microsoft Entra プロビジョ�
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-on-demand-provision
 - Service: entra-id / hybrid-cloud-sync
-- Article date: 2025-04-09
+- Article date: 2026-11-17
 - Summary: この記事では、Microsoft Entra Connect のクラウド同期機能を使用して、構成の変更をテストする方法について説明します。
 
 Microsoft Entra Connect のクラウド同期機能を使用して、これらの変更を 1 人のユーザーに適用することで、構成の変更をテストできます。 このオンデマンド プロビジョニングは、構成に加えられた変更が正しく適用され、Microsoft Entra ID に正しく同期されていることを検証し、検証するのに役立ちます。
@@ -4069,18 +4068,22 @@ Microsoft Entra Connect のクラウド同期機能を使用して、これら�
 
 ### ユーザーを検証する
 
+Note
+
+Active Directoryから Microsoft Entra ID へのオンデマンド プロビジョニングでは、ユーザー オブジェクトのみがサポートされます。 グループ オブジェクトはサポートされていません。
+
 オンデマンド プロビジョニングを使用するには、次の手順に従います。
 
 1. 少なくとも[ハイブリッド ID 管理者](https://entra.microsoft.com)として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#hybrid-identity-administrator)にサインインします。
 2. **[Entra ID]**&gt;**[Entra Connect]**&gt;**[クラウド同期]** に移動します。
 
-    Microsoft Entra Connect Cloud Sync のホームページを示すスクリーンショット。
+    [Image: Microsoft Entra Connect Cloud Sync のホーム ページを示すスクリーンショット。]
 
 1. [ **構成]** で、構成を選択します。
 2. 左側の **オンデマンドプロビジョン** を選択します。
 3. ユーザーの識別名を入力し、[ **プロビジョニング** ] ボタンを選択します。
 
-[Image: ユーザー識別名のスクリーンショット。]
+[Image: ユーザー識別名 (DN) のスクリーンショット。]
 
 1. プロビジョニングが完了すると、4 つの緑色のチェック マークが付いた成功画面が表示されます。 エラーがある場合は、左側に表示されます。
 
@@ -4116,9 +4119,9 @@ Microsoft Entra Connect のクラウド同期機能を使用して、これら�
 
 一致する詳細には、次の 3 つの操作のいずれかを含むメッセージが表示されます。
 
-- **作成**: ユーザーは Microsoft Entra ID で作成されます。
+- **作成**: Microsoft Entra IDでユーザーが作成されます。
 - **更新**: ユーザーは、構成で行われた変更に基づいて更新されます。
-- **削除**: ユーザーは Microsoft Entra ID から削除されます。
+- **削除**: ユーザーがMicrosoft Entra IDから削除されます。
 
 実行した操作の種類によって、メッセージは異なります。
 
@@ -6331,7 +6334,7 @@ if ($duplicateGroups) {
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/reference-expressions
 - Service: entra-id / hybrid-cloud-sync
 - Article date: 2025-04-09
-- Summary: 参考
+- Summary: 参照
 
 クラウド同期を構成する場合、指定できる属性マッピングの種類の 1 つが式マッピングです。
 
@@ -6348,7 +6351,7 @@ if ($duplicateGroups) {
 - 関数には、次の 3 種類の引数を渡すことができます。
 
     1. 属性。角かっこで囲む必要があります。 例: [attributeName]
-    2. 文字列定数。二重引用符で囲む必要があります。 例: "United States"
+    2. 文字列定数。二重引用符で囲む必要があります。 例: "米国"
     3. その他の関数。 例: FunctionOne(`<<argument1>>`, FunctionTwo(`<<argument2>>`))
 - 文字列定数の場合、文字列に円記号 ( \ ) または引用符 ( " ) が必要な場合は、円記号 ( \ ) 記号でエスケープする必要があります。 例: "会社名: \"Contoso\""
 
@@ -6375,64 +6378,64 @@ if ($duplicateGroups) {
 | IsNullOrEmpty | 式が null または空の文字列の場合、IsNullOrEmpty 関数は true を返します。 |
 | IsPresent | 式の評価結果が Null でもなく、空でもない文字列の場合、IsPresent 関数は true を返します。 |
 | IsString | 式を文字列型として評価できる場合、IsString 関数の評価結果は True になります。 |
-| 項目 | Item 関数は複数値の文字列/属性から 1 つの項目を返します。 |
-| 参加 | Join() は Append() に似ていますが、複数の **ソース** 文字列値を 1 つの文字列に結合でき、各値は **区切り文字列** で区切られます。 |
+| アイテム | Item 関数は複数値の文字列/属性から 1 つの項目を返します。 |
+| 結合 | Join() は Append() に似ていますが、複数の **ソース** 文字列値を 1 つの文字列に結合でき、各値は **区切り文字列** で区切られます。 |
 | 左 | Left 関数は文字列の左端から数えて指定した文字数分の文字を返します。 |
-| 半ば | ソース値の部分文字列を返します。 部分文字列は、ソース文字列の一部の文字のみを含む文字列です。 |
+| Mid | ソース値の部分文字列を返します。 部分文字列は、ソース文字列の一部の文字のみを含む文字列です。 |
 | NormalizeDiacritics | 1 つの文字列引数が必要です。 文字列を返しますが、任意の分音文字を等価の非分音文字に置き換えます。 |
-| じゃない | ソースのブール値を反転 **します**。 **ソース**値が "*True" の*場合は、"*False"* を返します。 それ以外の場合は、"*True"* を返します。 |
+| Not | ソースのブール値を反転 **します**。 **ソース**値が "*True" の*場合は、"*False"* を返します。 それ以外の場合は、"*True"* を返します。 |
 | RemoveDuplicates | RemoveDuplicates 関数は複数値の文字列を受け取り、各値が一意になるように処理します。 |
-| 置換 | 文字列内の値を置き換えます。 |
+| 置き換え | 文字列内の値を置き換えます。 |
 | SelectUniqueValue | 少なくとも 2 つの引数が必要です。これは、式を使用して定義された一意の値生成規則です。 この関数は、各ルールを評価し、生成された値でターゲット アプリ/ディレクトリ内の一意性をチェックします。 |
-| 単一のアプリ役割の指定 | 特定のアプリケーションのユーザーに割り当てられているすべての appRoleAssignment の一覧から 1 つの appRoleAssignment を返します。 |
-| 割る | 指定した区切り文字を使用して、文字列を複数値配列に分割します。 |
+| SingleAppRoleAssignment | 特定のアプリケーションのユーザーに割り当てられているすべての appRoleAssignment の一覧から 1 つの appRoleAssignment を返します。 |
+| 分割 | 指定した区切り文字を使用して、文字列を複数値配列に分割します。 |
 | StringFromSID | StringFromSid 関数は、セキュリティ識別子が含まれるバイト配列を文字列に変換します。 |
 | StripSpaces | ソース文字列からすべてのスペース (" ") 文字を削除します。 |
 | スイッチ | **ソース**値がキーと一致する場合は、その**キー**の**値**を返**します**。 |
 | ToLower | 指定されたカルチャ 規則を使用して *、ソース* 文字列値を受け取り、小文字に変換します。 |
 | ToUpper | 指定されたカルチャ ルールを使用して *、ソース* 文字列値を受け取り、大文字に変換します。 |
-| 刈る | Trim 関数は、文字列の先頭と末尾の空白文字を削除します。 |
-| 言葉 | Word 関数は、使用する区切り記号と返す単語の番号を表すパラメーターに基づいて、文字列内に含まれる単語を返します。 |
+| トリム | Trim 関数は、文字列の先頭と末尾の空白文字を削除します。 |
+| Word | Word 関数は、使用する区切り記号と返す単語の番号を表すパラメーターに基づいて、文字列内に含まれる単語を返します。 |
 
 #### 追加
 
-**機能：** Append(source, suffix)
+**関数:** Append(source, suffix)
 
 **説明:** ソース文字列値を受け取り、サフィックスを末尾に追加します。
 
-**パラメーター:**
+**パラメータ:**
 
 | 名前 | 必須/繰り返し | タイプ | 注記 |
 | --- | --- | --- | --- |
-| **ソース** | 必須 | 糸 | 通常、ソース オブジェクトの属性の名前。 |
-| **接尾辞** | 必須 | 糸 | ソース値の末尾に追加する文字列。 |
+| **source** | 必須 | 糸 | 通常、ソース オブジェクトの属性の名前。 |
+| **suffix** | 必須 | 糸 | ソース値の末尾に追加する文字列。 |
 
 #### BitAnd
 
-**説明:** BitAnd 関数は、値に指定のビットを設定します。
+**説明:** BitAnd 関数は、指定されたビットを値に設定します。
 
-**構文 :**`num BitAnd(num value1, num value2)`
+**構文:**`num BitAnd(num value1, num value2)`
 
 - value1, value2: ともに AND になる数値
 
-**備考:** この関数は両方のパラメーターをバイナリ表現に変換し、ビットを次に設定します。
+**備考:** この関数は、両方のパラメーターをバイナリ表現に変換し、ビットを次に設定します。
 
 - 0 - *value1* と *value2* 内の対応するビットの 1 つまたは両方が 0 の場合
 - 1 - 対応するビットの両方が 1 の場合。
 
 つまり、両方のパラメーターの対応するビットが 1 の場合を除くすべてのケースで 0 を返します。
 
-**例:**
+**Example:**
 
 `BitAnd(&HF, &HF7)` 16 進数の "F" と "F7" がこの値に評価されるため、7 を返します。
 
 #### CBool
 
-**説明:** CBool 関数は、式の評価結果に基づいてブール値を返します。
+**説明:** CBool 関数は、評価された式に基づいてブール値を返します。
 
-**構文 :**`bool CBool(exp Expression)`
+**構文:**`bool CBool(exp Expression)`
 
-**備考:** 式の評価結果が 0 以外の値の場合は CBool によって True が返され、それ以外の場合は False が返されます。
+**備考:** 式が 0 以外の値に評価された場合、CBool は True を返し、それ以外の場合は False を返します。
 
 **例:**`CBool([attrib1] = [attrib2])`
 
@@ -6440,9 +6443,9 @@ if ($duplicateGroups) {
 
 #### ConvertFromBase64
 
-**説明:** ConvertFromBase64 関数は、指定した base64 でエンコードされた値を正規の文字列に変換します。
+**説明:** ConvertFromBase64 関数は、指定された base64 でエンコードされた値を通常の文字列に変換します。
 
-**構文 :**`str ConvertFromBase64(str source)` - エンコードには Unicode を想定しています`str ConvertFromBase64(str source, enum Encoding)`
+**Syntax:**`str ConvertFromBase64(str source)` - エンコード用の Unicode を想定 `str ConvertFromBase64(str source, enum Encoding)`
 
 - source:Base64 でエンコードされた文字列
 - Encoding:Unicode、ASCII、UTF8
@@ -6453,102 +6456,102 @@ if ($duplicateGroups) {
 
 #### ConvertToBase64
 
-**説明:** ConvertToBase64 関数は、文字列を Unicode の base64 文字列に変換します。 整数の配列の値を、base 64 桁でエンコードされているそれと同等の文字列表現に変換します。
+**説明:** ConvertToBase64 関数は、文字列を Unicode base64 文字列に変換します。 整数の配列の値を、base 64 桁でエンコードされているそれと同等の文字列表現に変換します。
 
-**構文 :**`str ConvertToBase64(str source)`
+**構文:**`str ConvertToBase64(str source)`
 
 **例:**`ConvertToBase64("Hello world!")` "SABlAGwAbABvACAAdwBvAHIAbABkACEA" を返します。
 
 #### ConvertToUTF8Hex
 
-**説明:** ConvertToUTF8Hex 関数は、文字列を UTF8 の 16 進数でエンコードされた値に変換します。
+**説明:** ConvertToUTF8Hex 関数は、文字列を UTF8 Hex エンコード値に変換します。
 
-**構文 :**`str ConvertToUTF8Hex(str source)`
+**構文:**`str ConvertToUTF8Hex(str source)`
 
-**備考:** この関数の出力形式は、DN 属性の形式として Microsoft Entra ID で使用されます。
+**備考:**この関数の出力形式は、DN 属性形式としてMicrosoft Entra IDによって使用されます。
 
 **例:**`ConvertToUTF8Hex("Hello world!")` 48656C6C6F20776F726C6421 を返します。
 
 #### 数える
 
-**説明:** Count 関数は、複数値の属性内の要素数を返します。
+**説明:** Count 関数は、複数値属性内の要素の数を返します。
 
-**構文 :**`num Count(mvstr attribute)`
+**構文:**`num Count(mvstr attribute)`
 
 #### CStr
 
 **説明:** CStr 関数は、文字列データ型に変換します。
 
-**構文 :**`str CStr(num value)``str CStr(ref value)``str CStr(bool value)`
+**構文:**`str CStr(num value)``str CStr(ref value)``str CStr(bool value)`
 
 - value: 数値、参照属性、ブール値を指定できます。
 
-**例:**`CStr([dn])` "cn=Joe,dc=contoso,dc=com" を返します。
+**例:**`CStr([dn])` "cn=Joe,dc=contoso,dc=com" を返す可能性があります
 
 #### DateFromNum
 
 **説明:** DateFromNum 関数は、AD の日付形式の値を DateTime 型に変換します。
 
-**構文 :**`dt DateFromNum(num value)`
+**構文:**`dt DateFromNum(num value)`
 
 **例:**`DateFromNum([lastLogonTimestamp])``DateFromNum(129699324000000000)` 2012-01-01 23:00:00 を表す DateTime を返します。
 
 #### DNComponent
 
-**説明:** DNComponent 関数は、指定した DN コンポーネントの値を左から返します。
+**説明:** DNComponent 関数は、指定された DN コンポーネントの値を左から返します。
 
-**構文 :**`str DNComponent(ref dn, num ComponentNumber)`
+**構文:**`str DNComponent(ref dn, num ComponentNumber)`
 
 - dn: 解釈する参照属性
 - ComponentNumber:返される DN のコンポーネント
 
-**例:**`DNComponent(CRef([dn]),1)` dn が "cn=Joe,ou=…," の場合は、Joe が返されます。
+**例:**`DNComponent(CRef([dn]),1)` dn が "cn=Joe,ou=..." の場合は Joe を返します
 
 #### エラー
 
-**説明:** Error 関数は、カスタム エラーを返すために使用します。
+**説明:** Error 関数は、カスタム エラーを返すために使用されます。
 
-**構文 :**`void Error(str ErrorMessage)`
+**構文:**`void Error(str ErrorMessage)`
 
-**例:**`IIF(IsPresent([accountName]),[accountName],Error("AccountName is required"))` 属性 accountName が存在しない場合は、オブジェクトでエラーをスローします。
+**例:**`IIF(IsPresent([accountName]),[accountName],Error("AccountName is required"))` 属性 accountName が存在しない場合は、オブジェクトにエラーをスローします。
 
 #### 日付と時間のフォーマット
 
-**機能：** FormatDateTime(source, inputFormat, outputFormat)
+**関数:** FormatDateTime(source, inputFormat, outputFormat)
 
 **説明:** 1 つの形式から日付文字列を受け取り、別の形式に変換します。
 
-**パラメーター:**
+**パラメータ:**
 
 | 名前 | 必須/繰り返し | タイプ | 注記 |
 | --- | --- | --- | --- |
-| **ソース** | 必須 | 糸 | 通常、ソース オブジェクトの属性の名前。 |
+| **source** | 必須 | 糸 | 通常、ソース オブジェクトの属性の名前。 |
 | **inputFormat** | 必須 | 糸 | ソース値の形式が必要です。 サポートされている形式については、 [/dotnet/standard/base-types/custom-date-and-time-format-strings](https://learn.microsoft.com/ja-jp/dotnet/standard/base-types/custom-date-and-time-format-strings) を参照してください。 |
 | **outputFormat** | 必須 | 糸 | 出力日の形式。 |
 
 #### Guid
 
-**説明:** GUID 関数は、新しいランダムな GUID を生成します。
+**説明:** 関数 Guid は新しいランダム GUID を生成します。
 
-**構文 :**`str Guid()`
+**構文:**`str Guid()`
 
 #### IIF
 
-**説明:** IIF 関数は、指定した条件に基づいて、使用できる一連の値のうち、いずれかを返します。
+**説明:** IIF 関数は、指定された条件に基づいて、使用可能な値のセットの 1 つを返します。
 
-**構文 :**`var IIF(exp condition, var valueIfTrue, var valueIfFalse)`
+**構文:**`var IIF(exp condition, var valueIfTrue, var valueIfFalse)`
 
 - condition: 評価結果が true または false になる任意の値または式。
 - valueIfTrue:条件の評価結果が true の場合に返される値。
 - valueIfFalse:条件の評価結果が false の場合に返される値。
 
-**例:**`IIF([employeeType]="Intern","t-" & [alias],[alias])` ユーザーがインターンの場合はユーザーのエイリアスの先頭に "t-" を付けて返し、そうでない場合はユーザーのエイリアスをそのまま返します。
+**例:**`IIF([employeeType]="Intern","t-" & [alias],[alias])` ユーザーがインターンの場合は、"t-" が先頭に追加されたユーザーのエイリアスを返します。それ以外の場合は、ユーザーのエイリアスをそのまま返します。
 
 #### InStr（文字列内検索関数）
 
-**説明:** InStr 関数は文字列内の最初の部分文字列を検索します。
+**説明:** InStr 関数は、文字列内の部分文字列の最初の出現箇所を検索します。
 
-**構文 :**
+**構文:**
 
 `num InStr(str stringcheck, str stringmatch)``num InStr(str stringcheck, str stringmatch, num start)``num InStr(str stringcheck, str stringmatch, num start, enum compare)`
 
@@ -6559,50 +6562,50 @@ if ($duplicateGroups) {
 
 **備考:** 部分文字列が見つかった位置を返します。見つからなかった場合は 0 を返します。
 
-**例:**`InStr("The quick brown fox","quick")` 評価結果は 5 になります。
+**例:**`InStr("The quick brown fox","quick")` 5 に評価されます
 
-`InStr("repEated","e",3,vbBinaryCompare)` 評価結果は 7 になります。
+`InStr("repEated","e",3,vbBinaryCompare)` 7 に評価されます
 
 #### IsNull
 
-**説明:** 式の評価結果が Null の場合、IsNull 関数は true を返します。
+**説明:** 式が Null に評価された場合、IsNull 関数は true を返します。
 
-**構文 :**`bool IsNull(var Expression)`
+**構文:**`bool IsNull(var Expression)`
 
-**備考:** 属性の場合、Null は属性の不在によって表されます。
+**備考:** 属性の場合、Null は属性が存在しないことで表されます。
 
-**例:**`IsNull([displayName])` CS または MV に属性がない場合は True を返します。
+**例:**`IsNull([displayName])` 属性が CS または MV に存在しない場合は True を返します。
 
 #### IsNullOrEmpty
 
 **説明:** 式が null または空の文字列の場合、IsNullOrEmpty 関数は true を返します。
 
-**構文 :**`bool IsNullOrEmpty(var Expression)`
+**構文:**`bool IsNullOrEmpty(var Expression)`
 
-**備考:** 属性の場合は、属性がないか、存在しても空の文字列の場合、評価結果は True になります。 この関数の逆の関数は IsPresent です。
+**備考:** 属性の場合、属性が存在しないか、存在するが空の文字列の場合、これは True に評価されます。 この関数の逆の関数は IsPresent です。
 
-**例:**`IsNullOrEmpty([displayName])` CS または MV に属性がないか、空の文字列の場合は True を返します。
+**例:**`IsNullOrEmpty([displayName])` 属性が存在しないか、CS または MV に空の文字列である場合は True を返します。
 
 #### IsPresent
 
-**説明:** 式の評価結果が Null でもなく、空でもない文字列の場合、IsPresent 関数は true を返します。
+**説明:** 式が Null ではなく空でない文字列に評価された場合、IsPresent 関数は true を返します。
 
-**構文 :**`bool IsPresent(var expression)`
+**構文:**`bool IsPresent(var expression)`
 
-**備考:** この関数の逆関数は IsNullOrEmpty です。
+**備考:** この関数の逆関数の名前は IsNullOrEmpty です。
 
 **例:**`Switch(IsPresent([directManager]),[directManager], IsPresent([skiplevelManager]),[skiplevelManager], IsPresent([director]),[director])`
 
 #### アイテム
 
-**説明:** Item 関数は複数値の文字列/属性から 1 つの項目を返します。
+**説明:** Item 関数は、複数値の文字列/属性から 1 つの項目を返します。
 
-**構文 :**`var Item(mvstr attribute, num index)`
+**構文:**`var Item(mvstr attribute, num index)`
 
 - attribute: 複数値の属性
 - index: 複数値の文字列内の項目へのインデックス。
 
-**備考:** Contains 関数は複数値の属性内の項目に対するインデックスを返すため、Item 関数を Contains 関数と共に使用すると便利です。
+**備考:** Item 関数は Contains 関数と共に便利です。後者の関数は複数値属性の項目にインデックスを返すので便利です。
 
 インデックスが範囲外にある場合は、エラーをスローします。
 
@@ -6610,37 +6613,37 @@ if ($duplicateGroups) {
 
 #### IsString
 
-**説明:** 式を文字列型として評価できる場合、IsString 関数の評価結果は True になります。
+**説明:** 式を文字列型に評価できる場合、IsString 関数は True に評価されます。
 
-**構文 :**`bool IsString(var expression)`
+**構文:**`bool IsString(var expression)`
 
-**備考:** CStr() が式の解析に成功するかどうかを判断するために使用します。
+**備考:** CStr() が式の解析に成功できるかどうかを判断するために使用されます。
 
 #### 参加する
 
-**機能：** Join(separator, source1, source2, ...)
+**関数:** Join(separator, source1, source2, ...)
 
 **説明:** Join() は Append() に似ていますが、複数の **ソース** 文字列値を 1 つの文字列に結合でき、各値は **区切り文字列** で区切られます。
 
 ソース値の 1 つが複数値属性の場合、その属性内のすべての値が区切り記号の値で区切って結合されます。
 
-**パラメーター:**
+**パラメータ:**
 
 | 名前 | 必須/繰り返し | タイプ | 注記 |
 | --- | --- | --- | --- |
-| **分離器** | 必須 | 糸 | ソース値を 1 つの文字列に連結するときに、ソース値を区切るために使用される文字列。 区切り記号が必要ない場合は、"" にすることができます。 |
+| **separator** | 必須 | 糸 | ソース値を 1 つの文字列に連結するときに、ソース値を区切るために使用される文字列。 区切り記号が必要ない場合は、"" にすることができます。 |
 | **source1 ... sourceN** | 必須、可変回数 | 糸 | 結合する文字列値。 |
 
 #### 左
 
-**説明:** Left 関数は文字列の左端から数えて指定した文字数分の文字を返します。
+**説明:** Left 関数は、文字列の左側から指定した文字数を返します。
 
-**構文 :**`str Left(str string, num NumChars)`
+**構文:**`str Left(str string, num NumChars)`
 
 - string: 返される文字を含む文字列
 - NumChars: 文字列の左端から数えて返される文字数を指定する数値
 
-**備考:** string 内の最初の numChars 文字分の文字を含む文字列。
+**備考:** 文字列内の最初の numChars 文字を含む文字列:
 
 - numChars = 0 の場合、空の文字列を返します。
 - numChars &lt; 0 の場合、入力文字列を返します。
@@ -6648,57 +6651,57 @@ if ($duplicateGroups) {
 
 string に含まれる文字数が numChars で指定した数より少ない場合は、string と同一の文字列 (パラメーター 1 のすべての文字が含まれる) が返されます。
 
-**例:**`Left("John Doe", 3)``Joh` を返します。
+**例:**`Left("John Doe", 3)``Joh`を返します。
 
 #### 中間
 
-**機能：** Mid(source, start, length)
+**関数:** Mid(source, start, length)
 
 **説明:** ソース値の部分文字列を返します。 部分文字列は、ソース文字列の一部の文字のみを含む文字列です。
 
-**パラメーター:**
+**パラメータ:**
 
 | 名前 | 必須/繰り返し | タイプ | 注記 |
 | --- | --- | --- | --- |
-| **ソース** | 必須 | 糸 | 通常、属性の名前。 |
-| **を開始** | 必須 | 整数 | 部分文字列を開始する **ソース** 文字列内のインデックス。 文字列の最初の文字のインデックスは 1 になり、2 番目の文字はインデックス 2 になります。 |
+| **source** | 必須 | 糸 | 通常、属性の名前。 |
+| **開始** | 必須 | 整数 | 部分文字列を開始する **ソース** 文字列内のインデックス。 文字列の最初の文字のインデックスは 1 になり、2 番目の文字はインデックス 2 になります。 |
 | **長さ** | 必須 | 整数 | 部分文字列の長さ。 長さが **ソース** 文字列の外側で終わる場合、関数は **開始** インデックスから **ソース** 文字列の末尾まで部分文字列を返します。 |
 
 #### NormalizeDiacritics
 
-**機能：** NormalizeDiacritics(source)
+**関数:** NormalizeDiacritics(source)
 
 **説明:** 1 つの文字列引数が必要です。 文字列を返しますが、任意の分音文字を等価の非分音文字に置き換えます。 通常、ユーザー プリンシパル名、SAM アカウント名、電子メール アドレスなど、さまざまなユーザー識別子で使用できる有効な値に、分音記号 (アクセント 記号) を含む名と姓を変換するために使用されます。
 
-**パラメーター:**
+**パラメータ:**
 
 | 名前 | 必須/繰り返し | タイプ | 注記 |
 | --- | --- | --- | --- |
-| **ソース** | 必須 | 糸 | 通常は、名または姓の属性です。 |
+| **source** | 必須 | 糸 | 通常は、名または姓の属性です。 |
 
 #### じゃない
 
-**機能：** Not(source)
+**関数:** Not(source)
 
 **説明:** ソースのブール値を反転 **します**。 **ソース**値が "*True" の*場合は、"*False"* を返します。 それ以外の場合は、"*True"* を返します。
 
-**パラメーター:**
+**パラメータ:**
 
 | 名前 | 必須/繰り返し | タイプ | 注記 |
 | --- | --- | --- | --- |
-| **ソース** | 必須 | ブール値文字列 | 想定される **ソース** 値は "True" または "False" です。 |
+| **source** | 必須 | ブール値文字列 | 想定される **ソース** 値は "True" または "False" です。 |
 
 #### RemoveDuplicates
 
-**説明:** RemoveDuplicates 関数は複数値の文字列を受け取り、各値が一意になるように処理します。
+**説明:** RemoveDuplicates 関数は、複数値の文字列を受け取り、各値が一意であることを確認します。
 
-**構文 :**`mvstr RemoveDuplicates(mvstr attribute)`
+**構文:**`mvstr RemoveDuplicates(mvstr attribute)`
 
-**例:**`RemoveDuplicates([proxyAddresses])` 重複する値がすべて削除された、校正済みの proxyAddress 属性を返します。
+**例:**`RemoveDuplicates([proxyAddresses])` 重複するすべての値が削除されたサニタイズされた proxyAddress 属性を返します。
 
 #### 取り替える
 
-**機能：** Replace(source, oldValue, regexPattern, regexGroupName, replacementValue, replacementAttributeName, template)
+**関数:** Replace(source, oldValue, regexPattern, regexGroupName, replacementValue, replacementAttributeName, template)
 
 **説明:** 文字列内の値を置き換えます。 これは、指定されたパラメーターによって動作が異なります。
 
@@ -6719,11 +6722,11 @@ string に含まれる文字数が numChars で指定した数より少ない場
     - **source** に値がない場合は、**source** が返されます。
     - **source** に値がある場合、関数は **regexPattern** を**ソース**文字列に適用し、**regexGroupName に**一致するすべての値を **replacementAttributeName** に関連付けられた値に置き換えます。
 
-**パラメーター:**
+**パラメータ:**
 
 | 名前 | 必須/繰り返し | タイプ | 注記 |
 | --- | --- | --- | --- |
-| **ソース** | 必須 | 糸 | 通常、 **ソース** オブジェクトの属性の名前。 |
+| **source** | 必須 | 糸 | 通常、 **ソース** オブジェクトの属性の名前。 |
 | **oldValue** | オプション | 糸 | **ソース**または**テンプレート**で置き換える値。 |
 | **regexPattern** | オプション | 糸 | **ソース**で置き換えられる値の正規表現パターン。 または、 **replacementPropertyName** を使用する場合は、 **replacementPropertyName** から値を抽出するパターン。 |
 | **regexGroupName** | オプション | 糸 | **regexPattern** 内のグループの名前。 **replacementPropertyName** が使用されている場合にのみ、**replacementPropertyName** から **replacementValue** としてこのグループの値を抽出します。 |
@@ -6733,7 +6736,7 @@ string に含まれる文字数が numChars で指定した数より少ない場
 
 #### SelectUniqueValue
 
-**機能：** SelectUniqueValue(uniqueValueRule1, uniqueValueRule2, uniqueValueRule3, ...)
+**関数:** SelectUniqueValue(uniqueValueRule1, uniqueValueRule2, uniqueValueRule3, ...)
 
 **説明:** 少なくとも 2 つの引数が必要です。これは、式を使用して定義された一意の値生成規則です。 この関数は、各ルールを評価し、生成された値でターゲット アプリ/ディレクトリ内の一意性をチェックします。 最初に見つかった一意の値が返されます。 すべての値がターゲットに既に存在する場合、エントリはエスクローされ、理由は監査ログに記録されます。 指定できる引数の数に上限はありません。
 
@@ -6744,7 +6747,7 @@ string に含まれる文字数が numChars で指定した数より少ない場
 - この関数は、エントリの作成にのみ使用されます。 属性と共に使用する場合は、オブジェクトの作成時に [ **マッピングの適用** ] プロパティを **[のみ]** に設定します。
 - この関数は現在、"Workday と SuccessFactors to Active Directory User Provisioning" でのみサポートされています。 他のプロビジョニング アプリケーションでは使用できません。
 
-**パラメーター:**
+**パラメータ:**
 
 | 名前 | 必須/繰り返し | タイプ | 注記 |
 | --- | --- | --- | --- |
@@ -6752,11 +6755,11 @@ string に含まれる文字数が numChars で指定した数より少ない場
 
 #### SingleAppRoleAssignment
 
-**機能：** SingleAppRoleAssignment([appRoleAssignments])
+**関数:** SingleAppRoleAssignment([appRoleAssignments])
 
 **説明:** 特定のアプリケーションのユーザーに割り当てられているすべての appRoleAssignment の一覧から 1 つの appRoleAssignment を返します。 この関数は、appRoleAssignments オブジェクトを 1 つのロール名文字列に変換するために必要です。 ベスト プラクティスは、一度に 1 人の appRoleAssignment のみが 1 人のユーザーに割り当てられるようにすることです。また、複数のロールが割り当てられている場合、返されるロール文字列は予測できない可能性があることに注意してください。
 
-**パラメーター:**
+**パラメータ:**
 
 | 名前 | 必須/繰り返し | タイプ | 注記 |
 | --- | --- | --- | --- |
@@ -6764,97 +6767,97 @@ string に含まれる文字数が numChars で指定した数より少ない場
 
 #### 割る
 
-**機能：** Split(source, delimiter)
+**関数:** Split(source, delimiter)
 
 **説明:** 指定した区切り文字を使用して、文字列を複数値配列に分割します。
 
-**パラメーター:**
+**パラメータ:**
 
 | 名前 | 必須/繰り返し | タイプ | 注記 |
 | --- | --- | --- | --- |
-| **ソース** | 必須 | 糸 | **更新するソース** 値。 |
-| **デリミタ** | 必須 | 糸 | 文字列の分割に使用する文字を指定します (例: ",") |
+| **source** | 必須 | 糸 | **更新するソース** 値。 |
+| **delimiter** | 必須 | 糸 | 文字列の分割に使用する文字を指定します (例: ",") |
 
 #### StringFromSid
 
-**説明:** StringFromSid 関数は、セキュリティ識別子が含まれるバイト配列を文字列に変換します。
+**説明:** StringFromSid 関数は、セキュリティ識別子を含むバイト配列を文字列に変換します。
 
-**構文 :**`str StringFromSid(bin ObjectSID)`
+**構文:**`str StringFromSid(bin ObjectSID)`
 
 #### StripSpaces
 
-**機能：** StripSpaces(source)
+**関数:** StripSpaces(source)
 
 **説明:** ソース文字列からすべてのスペース (" ") 文字を削除します。
 
-**パラメーター:**
+**パラメータ:**
 
 | 名前 | 必須/繰り返し | タイプ | 注記 |
 | --- | --- | --- | --- |
-| **ソース** | 必須 | 糸 | **更新するソース** 値。 |
+| **source** | 必須 | 糸 | **更新するソース** 値。 |
 
 #### スイッチ
 
-**機能：** Switch(source, defaultValue, key1, value1, key2, value2, ...)
+**関数:** Switch(source, defaultValue, key1, value1, key2, value2, ...)
 
 **説明:** **ソース**値がキーと一致する場合は、その**キー**の**値**を返**します**。 **ソース**値がキーと一致しない場合は、**defaultValue** を返します。 **キー** と **値** のパラメーターは常にペアである必要があります。 この関数は常に偶数のパラメーターを受け取ります。
 
-**パラメーター:**
+**パラメータ:**
 
 | 名前 | 必須/繰り返し | タイプ | 注記 |
 | --- | --- | --- | --- |
-| **ソース** | 必須 | 糸 | チェックする**ソース**値。 |
+| **source** | 必須 | 糸 | チェックする**ソース**値。 |
 | **defaultValue** | オプション | 糸 | ソースがキーと一致しない場合に使用される既定値。 空の文字列 ("") を指定できます。 |
-| キー **の** | 必須 | 糸 | **ソース**値を比較する**キー**。 |
-| **の値** | 必須 | 糸 | キーに一致する **ソース** の置換値。 |
+| **key** | 必須 | 糸 | **ソース**値を比較する**キー**。 |
+| **value** | 必須 | 糸 | キーに一致する **ソース** の置換値。 |
 
 #### ToLower関数
 
-**機能：** ToLower(source, culture)
+**関数:** ToLower(source, culture)
 
 **説明:** 指定されたカルチャ 規則を使用して *、ソース* 文字列値を受け取り、小文字に変換します。 *カルチャ*情報が指定されていない場合は、インバリアント カルチャが使用されます。
 
-**パラメーター:**
+**パラメータ:**
 
 | 名前 | 必須/繰り返し | タイプ | 注記 |
 | --- | --- | --- | --- |
-| **ソース** | 必須 | 糸 | 通常、ソース オブジェクトの属性の名前 |
-| **文化** | オプション | 糸 | RFC 4646 に基づくカルチャ名の形式は *languagecode2-country/regioncode2* です。 *languagecode2 は 2* 文字の言語コードで、 *country/regioncode2 は 2* 文字のサブカルチャ コードです。 たとえば、日本語 (日本) の場合は ja-JP、英語 (米国) の場合は en-US となります。 2 文字の言語コードを使用できない場合は、ISO 639-2 から派生した 3 文字のコードが使用されます。 |
+| **source** | 必須 | 糸 | 通常、ソース オブジェクトの属性の名前 |
+| **culture** | オプション | 糸 | RFC 4646 に基づくカルチャ名の形式は *languagecode2-country/regioncode2* です。 *languagecode2 は 2* 文字の言語コードで、 *country/regioncode2 は 2* 文字のサブカルチャ コードです。 たとえば、日本語 (日本) の場合は ja-JP、英語 (米国) の場合は en-US となります。 2 文字の言語コードを使用できない場合は、ISO 639-2 から派生した 3 文字のコードが使用されます。 |
 
 #### ToUpper
 
-**機能：** ToUpper(source, culture)
+**関数:** ToUpper(source, culture)
 
 **説明:** 指定されたカルチャ ルールを使用して *、ソース* 文字列値を受け取り、大文字に変換します。 *カルチャ*情報が指定されていない場合は、インバリアント カルチャが使用されます。
 
-**パラメーター:**
+**パラメータ:**
 
 | 名前 | 必須/繰り返し | タイプ | 注記 |
 | --- | --- | --- | --- |
-| **ソース** | 必須 | 糸 | 通常、ソース オブジェクトの属性の名前。 |
-| **文化** | オプション | 糸 | RFC 4646 に基づくカルチャ名の形式は *languagecode2-country/regioncode2* です。 *languagecode2 は 2* 文字の言語コードで、 *country/regioncode2 は 2* 文字のサブカルチャ コードです。 たとえば、日本語 (日本) の場合は ja-JP、英語 (米国) の場合は en-US となります。 2 文字の言語コードを使用できない場合は、ISO 639-2 から派生した 3 文字のコードが使用されます。 |
+| **source** | 必須 | 糸 | 通常、ソース オブジェクトの属性の名前。 |
+| **culture** | オプション | 糸 | RFC 4646 に基づくカルチャ名の形式は *languagecode2-country/regioncode2* です。 *languagecode2 は 2* 文字の言語コードで、 *country/regioncode2 は 2* 文字のサブカルチャ コードです。 たとえば、日本語 (日本) の場合は ja-JP、英語 (米国) の場合は en-US となります。 2 文字の言語コードを使用できない場合は、ISO 639-2 から派生した 3 文字のコードが使用されます。 |
 
 #### トリミング
 
-**説明:** Trim 関数は、文字列の先頭と末尾の空白文字を削除します。
+**説明:** Trim 関数は、文字列から先頭と末尾の空白を削除します。
 
-**構文 :**`str Trim(str value)`
+**構文:**`str Trim(str value)`
 
-**例:**`Trim(" Test ")` "test" を返します。
+**例:**`Trim(" Test ")` "Test" を返します。
 
-`Trim([proxyAddresses])` proxyAddress 属性の値ごとに先頭と末尾の空白文字を削除します。
+`Trim([proxyAddresses])` proxyAddress 属性の各値の先頭と末尾のスペースを削除します。
 
 #### ワード
 
-**説明:** Word 関数は、使用する区切り記号と返す単語の番号を表すパラメーターに基づいて、文字列内に含まれる単語を返します。
+**説明:**Word関数は、使用する区切り記号と返すword数を記述するパラメーターに基づいて、文字列内に含まれるwordを返します。
 
-**構文 :**`str Word(str string, num WordNumber, str delimiters)`
+**構文:**`str Word(str string, num WordNumber, str delimiters)`
 
 - string: 返される単語を含む文字列。
 - WordNumber: 返すべき単語の番号を指定する数値。
 - delimiters: 単語を識別するために使用される区切り記号を表す文字列
 
-**備考:** delimiters 内のいずれかの文字で区切られた string 内の各文字列が、単語として識別されます。
+**備考:** 区切り記号のいずれかの文字で区切られた文字列内の文字の各文字列は、単語として識別されます。
 
 - 数値 &lt; 1 の場合、空の文字列を返します。
 - string が null の場合、空の文字列を返します。
@@ -6863,7 +6866,7 @@ string に含まれる単語の数が指定より少ないか、区切り記号�
 
 **例:**`Word("The quick brown fox",3," ")` "brown" を返します。
 
-`Word("This,string!has&many separators",3,",!&#")` "has" を返します。
+`Word("This,string!has&many separators",3,",!&#")` "has" を返します
 
 ### 例示
 
@@ -6871,7 +6874,7 @@ string に含まれる単語の数が指定より少ないか、区切り記号�
 
 ユーザー名を取得するには、ユーザーの電子メールから既知のドメイン名を削除する必要があります。  たとえば、ドメインが "contoso.com" の場合は、次の式を使用できます。
 
-**式:**`Replace([mail], "@contoso.com", , ,"", ,)`
+**表現:**`Replace([mail], "@contoso.com", , ,"", ,)`
 
 **サンプルの入力/出力:**
 
@@ -6882,7 +6885,7 @@ string に含まれる単語の数が指定より少ないか、区切り記号�
 
 Salesforce サンドボックスを使用している場合は、同期する前に、すべてのユーザー名に追加のサフィックスを追加することが必要になる場合があります。
 
-**式:**`Append([userPrincipalName], ".test")`
+**表現:**`Append([userPrincipalName], ".test")`
 
 **サンプルの入力/出力:**
 
@@ -6893,7 +6896,7 @@ Salesforce サンドボックスを使用している場合は、同期する前
 
 ユーザーの名の最初の 3 文字とユーザーの姓の最初の 5 文字を使用して、ユーザー エイリアスを生成する必要があります。
 
-**式:**`Append(Mid([givenName], 1, 3), Mid([surname], 1, 5))`
+**表現:**`Append(Mid([givenName], 1, 3), Mid([surname], 1, 5))`
 
 **サンプルの入力/出力:**
 
@@ -6905,7 +6908,7 @@ Salesforce サンドボックスを使用している場合は、同期する前
 
 アクセント 記号を含む文字を、アクセント 記号を含まない同等の文字に置き換える必要があります。
 
-**式:** NormalizeDiacritics([givenName])
+**表現:** NormalizeDiacritics([givenName])
 
 **サンプルの入力/出力:**
 
@@ -6916,7 +6919,7 @@ Salesforce サンドボックスを使用している場合は、同期する前
 
 文字列のコンマ区切りのリストを取得し、Salesforce の PermissionSets 属性のような複数値属性に接続できる配列に分割する必要があります。 この例では、Microsoft Entra ID の extensionAttribute5 にアクセス許可セットの一覧が設定されています。
 
-**式:** Split([extensionAttribute5], ",")
+**表現:** Split([extensionAttribute5], ",")
 
 **サンプルの入力/出力:**
 
@@ -6927,7 +6930,7 @@ Salesforce サンドボックスを使用している場合は、同期する前
 
 特定の形式で SaaS アプリケーションに日付を送信する場合。  たとえば、ServiceNow の日付を書式設定します。
 
-**式:**
+**表現:**
 
 `FormatDateTime([extensionAttribute1], "yyyyMMddHHmmss.fZ", "yyyy-MM-dd")`
 
@@ -6940,7 +6943,7 @@ Salesforce サンドボックスを使用している場合は、同期する前
 
 Microsoft Entra ID に格納されている状態コードに基づいて、ユーザーのタイム ゾーンを定義する必要があります。  状態コードが定義済みのオプションのいずれとも一致しない場合は、既定値の "Australia/Sydney" を使用します。
 
-**式:**`Switch([state], "Australia/Sydney", "NSW", "Australia/Sydney","QLD", "Australia/Brisbane", "SA", "Australia/Adelaide")`
+**表現:**`Switch([state], "Australia/Sydney", "NSW", "Australia/Sydney","QLD", "Australia/Brisbane", "SA", "Australia/Adelaide")`
 
 **サンプルの入力/出力:**
 
@@ -6951,7 +6954,7 @@ Microsoft Entra ID に格納されている状態コードに基づいて、ユ�
 
 正規表現の値に一致する文字を見つけて削除する必要があります。
 
-**式:**
+**表現:**
 
 Replace([mailNickname], , "[a-zA-Z\_]\*", "", , )
 
@@ -6976,11 +6979,11 @@ Replace([mailNickname], , "[a-zA-Z\_]\*", "", , )
 
 ユーザーの名、ミドル ネーム、姓に基づいて、UPN 属性の値を生成し、その値を UPN 属性に割り当てる前に、ターゲット AD ディレクトリでその一意性を確認する必要があります。
 
-**式:**
+**表現:**
 
 ```ad
-    SelectUniqueValue( 
-        Join("@", NormalizeDiacritics(StripSpaces(Join(".",  [PreferredFirstName], [PreferredLastName]))), "contoso.com"), 
+    SelectUniqueValue(
+        Join("@", NormalizeDiacritics(StripSpaces(Join(".",  [PreferredFirstName], [PreferredLastName]))), "contoso.com"),
         Join("@", NormalizeDiacritics(StripSpaces(Join(".",  Mid([PreferredFirstName], 1, 1), [PreferredLastName]))), "contoso.com"),
         Join("@", NormalizeDiacritics(StripSpaces(Join(".",  Mid([PreferredFirstName], 1, 2), [PreferredLastName]))), "contoso.com")
     )
@@ -6991,7 +6994,7 @@ Replace([mailNickname], , "[a-zA-Z\_]\*", "", , )
 - **INPUT** (PreferredFirstName): "John"
 - **INPUT** (PreferredLastName): "Smith"
 - **OUTPUT**: John.Smith@contoso.comの UPN 値がまだディレクトリに存在しない場合は "John.Smith@contoso.com"
-- **OUTPUT**: J.Smith@contoso.comの UPN 値がディレクトリに既に存在する場合は "John.Smith@contoso.com"
+- **OUTPUT**: John.Smith@contoso.comの UPN 値がディレクトリに既に存在する場合は "J.Smith@contoso.com"
 - **OUTPUT**: "Jo.Smith@contoso.com" (上記の 2 つの UPN 値がディレクトリに既に存在する場合)
 <!-- /MSL-PAGE -->
 
@@ -7254,6 +7257,14 @@ AD オブジェクトの適用は、既存の RBAC モデルに追加されま�
 
 URL `https://aka.ms/cloudsyncrss` をコピーして、お使いの [Image: RSS フィード リーダー アイコン] フィード リーダーに貼り付け、更新内容を確認するためにこのページに再度アクセスするタイミングに関する通知を受け取るようにしてください。
 
+### 1.1.2509.0
+
+**リリース日:** 2026 年 11 月 23 日
+
+#### セキュリティ強化
+
+- ECMA2Host と PHS のセキュリティ強化の強化を追加で実装しました。
+
 ### 1.1.2507.0
 
 **リリース日:** 2026 年 10 月 8 日
@@ -7368,7 +7379,7 @@ URL `https://aka.ms/cloudsyncrss` をコピーして、お使いの [Image: RSS 
 
 - プロビジョニング エージェントへのアプリケーションの Kerberos キー同期のサポートを追加しました
 - Web サービス、Windows PowerShell、カスタム ECMA2 コネクタのサポートを追加しました
-- ECMA2Host の**クエリ属性**は使用されなくなり、ECMA2 構成ウィザードから削除されました
+- ECMA2Host の**クエリ属性**が使用されなくなり、ECMA2 構成ウィザードから削除されました
 - DirSyncConfiguration の誤削除防止を無効にするための関数で AADCloudSyncTools モジュールを更新しました
 
 #### 修正された問題
@@ -7611,7 +7622,7 @@ $VHDPath = 'D:\VM\DC1\DC1.vhdx'
 $VHDSize = '64424509440'
 
 #Create New Virtual Machine
-New-VM -Name $VMName -MemoryStartupBytes 16GB -BootDevice VHD -Path $Path -NewVHDPath $VHDPath -NewVHDSizeBytes $VHDSize -Generation 2 -Switch $Switch 
+New-VM -Name $VMName -MemoryStartupBytes 16GB -BootDevice VHD -Path $Path -NewVHDPath $VHDPath -NewVHDSizeBytes $VHDSize -Generation 2 -Switch $Switch
 
 #Set the memory to be non-dynamic
 Set-VMMemory $VMName -DynamicMemoryEnabled $false
@@ -7623,7 +7634,7 @@ Add-VMDvdDrive -VMName $VMName -ControllerNumber 0 -ControllerLocation 1 -Path $
 $DVDDrive = Get-VMDvdDrive -VMName $VMName
 
 #Configure Virtual Machine to Boot from DVD
-Set-VMFirmware -VMName $VMName -FirstBootDevice $DVDDrive 
+Set-VMFirmware -VMName $VMName -FirstBootDevice $DVDDrive
 ```
 
 ### オペレーティング システムの展開を完了する
@@ -7650,31 +7661,31 @@ Set-VMFirmware -VMName $VMName -FirstBootDevice $DVDDrive
 
 ```powershell
 #Declare variables
-$ipaddress = "10.0.1.117" 
-$ipprefix = "24" 
-$ipgw = "10.0.1.1" 
+$ipaddress = "10.0.1.117"
+$ipprefix = "24"
+$ipgw = "10.0.1.1"
 $ipdns = "10.0.1.117"
-$ipdns2 = "8.8.8.8" 
-$ipif = (Get-NetAdapter).ifIndex 
-$featureLogPath = "c:\poshlog\featurelog.txt" 
+$ipdns2 = "8.8.8.8"
+$ipif = (Get-NetAdapter).ifIndex
+$featureLogPath = "c:\poshlog\featurelog.txt"
 $newname = "DC1"
-$addsTools = "RSAT-AD-Tools" 
+$addsTools = "RSAT-AD-Tools"
 
 #Set static IP address
-New-NetIPAddress -IPAddress $ipaddress -PrefixLength $ipprefix -InterfaceIndex $ipif -DefaultGateway $ipgw 
+New-NetIPAddress -IPAddress $ipaddress -PrefixLength $ipprefix -InterfaceIndex $ipif -DefaultGateway $ipgw
 
 # Set the DNS servers
 Set-DnsClientServerAddress -InterfaceIndex $ipif -ServerAddresses ($ipdns, $ipdns2)
 
-#Rename the computer 
-Rename-Computer -NewName $newname -force 
+#Rename the computer
+Rename-Computer -NewName $newname -force
 
-#Install features 
-New-Item $featureLogPath -ItemType file -Force 
-Add-WindowsFeature $addsTools 
-Get-WindowsFeature | Where installed >>$featureLogPath 
+#Install features
+New-Item $featureLogPath -ItemType file -Force
+Add-WindowsFeature $addsTools
+Get-WindowsFeature | Where installed >>$featureLogPath
 
-#Restart the computer 
+#Restart the computer
 Restart-Computer
 ```
 
@@ -7694,16 +7705,16 @@ $DomainNetBIOSName = "CONTOSO"
 $ForestMode = "WinThreshold"
 $LogPath = "c:\windows\NTDS"
 $SysVolPath = "c:\windows\SYSVOL"
-$featureLogPath = "c:\poshlog\featurelog.txt" 
+$featureLogPath = "c:\poshlog\featurelog.txt"
 $Password = "Pass1w0rd"
 $SecureString = ConvertTo-SecureString $Password -AsPlainText -Force
 
-#Install AD DS, DNS and GPMC 
-start-job -Name addFeature -ScriptBlock { 
-Add-WindowsFeature -Name "ad-domain-services" -IncludeAllSubFeature -IncludeManagementTools 
-Add-WindowsFeature -Name "dns" -IncludeAllSubFeature -IncludeManagementTools 
-Add-WindowsFeature -Name "gpmc" -IncludeAllSubFeature -IncludeManagementTools } 
-Wait-Job -Name addFeature 
+#Install AD DS, DNS and GPMC
+start-job -Name addFeature -ScriptBlock {
+Add-WindowsFeature -Name "ad-domain-services" -IncludeAllSubFeature -IncludeManagementTools
+Add-WindowsFeature -Name "dns" -IncludeAllSubFeature -IncludeManagementTools
+Add-WindowsFeature -Name "gpmc" -IncludeAllSubFeature -IncludeManagementTools }
+Wait-Job -Name addFeature
 Get-WindowsFeature | Where installed >>$featureLogPath
 
 #Create New AD Forest
@@ -7723,11 +7734,11 @@ Active Directory 環境が整ったら、テスト アカウントを作成す�
 #       the Azure AD Connect password hash sync tutorial.
 #
 # DISCLAIMER:
-# Copyright (c) Microsoft Corporation. All rights reserved. This 
-# script is made available to you without any express, implied or 
-# statutory warranty, not even the implied warranty of 
-# merchantability or fitness for a particular purpose, or the 
-# warranty of title or non-infringement. The entire risk of the 
+# Copyright (c) Microsoft Corporation. All rights reserved. This
+# script is made available to you without any express, implied or
+# statutory warranty, not even the implied warranty of
+# merchantability or fitness for a particular purpose, or the
+# warranty of title or non-infringement. The entire risk of the
 # use or the results from the use of this script remains with you.
 #
 #
@@ -7800,7 +7811,7 @@ $VHDPath = 'D:\VM\CP1\CP1.vhdx'
 $VHDSize = '64424509440'
 
 #Create New Virtual Machine
-New-VM -Name $VMName -MemoryStartupBytes 16GB -BootDevice VHD -Path $Path -NewVHDPath $VHDPath -NewVHDSizeBytes $VHDSize -Generation 2 -Switch $Switch 
+New-VM -Name $VMName -MemoryStartupBytes 16GB -BootDevice VHD -Path $Path -NewVHDPath $VHDPath -NewVHDSizeBytes $VHDSize -Generation 2 -Switch $Switch
 
 #Set the memory to be non-dynamic
 Set-VMMemory $VMName -DynamicMemoryEnabled $false
@@ -7843,42 +7854,42 @@ Set-VMFirmware -VMName $VMName -FirstBootDevice $DVDDrive
 #       the Azure AD Connect password hash sync tutorial.
 #
 # DISCLAIMER:
-# Copyright (c) Microsoft Corporation. All rights reserved. This 
-# script is made available to you without any express, implied or 
-# statutory warranty, not even the implied warranty of 
-# merchantability or fitness for a particular purpose, or the 
-# warranty of title or non-infringement. The entire risk of the 
+# Copyright (c) Microsoft Corporation. All rights reserved. This
+# script is made available to you without any express, implied or
+# statutory warranty, not even the implied warranty of
+# merchantability or fitness for a particular purpose, or the
+# warranty of title or non-infringement. The entire risk of the
 # use or the results from the use of this script remains with you.
 #
 #
 #
 #
 #Declare variables
-$ipaddress = "10.0.1.118" 
-$ipprefix = "24" 
-$ipgw = "10.0.1.1" 
+$ipaddress = "10.0.1.118"
+$ipprefix = "24"
+$ipgw = "10.0.1.1"
 $ipdns = "10.0.1.118"
-$ipdns2 = "8.8.8.8" 
-$ipif = (Get-NetAdapter).ifIndex 
-$featureLogPath = "c:\poshlog\featurelog.txt" 
+$ipdns2 = "8.8.8.8"
+$ipif = (Get-NetAdapter).ifIndex
+$featureLogPath = "c:\poshlog\featurelog.txt"
 $newname = "CP1"
-$addsTools = "RSAT-AD-Tools" 
+$addsTools = "RSAT-AD-Tools"
 
 #Set static IP address
-New-NetIPAddress -IPAddress $ipaddress -PrefixLength $ipprefix -InterfaceIndex $ipif -DefaultGateway $ipgw 
+New-NetIPAddress -IPAddress $ipaddress -PrefixLength $ipprefix -InterfaceIndex $ipif -DefaultGateway $ipgw
 
 #Set the DNS servers
 Set-DnsClientServerAddress -InterfaceIndex $ipif -ServerAddresses ($ipdns, $ipdns2)
 
-#Rename the computer 
-Rename-Computer -NewName $newname -force 
+#Rename the computer
+Rename-Computer -NewName $newname -force
 
-#Install features 
-New-Item $featureLogPath -ItemType file -Force 
-Add-WindowsFeature $addsTools 
-Get-WindowsFeature | Where installed >>$featureLogPath 
+#Install features
+New-Item $featureLogPath -ItemType file -Force
+Add-WindowsFeature $addsTools
+Get-WindowsFeature | Where installed >>$featureLogPath
 
-#Restart the computer 
+#Restart the computer
 Restart-Computer
 ```
 
@@ -7895,11 +7906,11 @@ VM を作成して名前を変更し、静的 IP アドレスが設定できた�
 #       the Azure AD Connect password hash sync tutorial.
 #
 # DISCLAIMER:
-# Copyright (c) Microsoft Corporation. All rights reserved. This 
-# script is made available to you without any express, implied or 
-# statutory warranty, not even the implied warranty of 
-# merchantability or fitness for a particular purpose, or the 
-# warranty of title or non-infringement. The entire risk of the 
+# Copyright (c) Microsoft Corporation. All rights reserved. This
+# script is made available to you without any express, implied or
+# statutory warranty, not even the implied warranty of
+# merchantability or fitness for a particular purpose, or the
+# warranty of title or non-infringement. The entire risk of the
 # use or the results from the use of this script remains with you.
 #
 #
@@ -7909,20 +7920,20 @@ VM を作成して名前を変更し、静的 IP アドレスが設定できた�
 $DatabasePath = "c:\windows\NTDS"
 $DomainMode = "WinThreshold"
 $DomainName = "fabrikam.com"
-$DomaninNetBIOSName = "FABRIKAM"
+$DomainNetBIOSName = "FABRIKAM"
 $ForestMode = "WinThreshold"
 $LogPath = "c:\windows\NTDS"
 $SysVolPath = "c:\windows\SYSVOL"
-$featureLogPath = "c:\poshlog\featurelog.txt" 
+$featureLogPath = "c:\poshlog\featurelog.txt"
 $Password = "Pass1w0rd"
 $SecureString = ConvertTo-SecureString $Password -AsPlainText -Force
 
-#Install AD DS, DNS and GPMC 
-start-job -Name addFeature -ScriptBlock { 
-Add-WindowsFeature -Name "ad-domain-services" -IncludeAllSubFeature -IncludeManagementTools 
-Add-WindowsFeature -Name "dns" -IncludeAllSubFeature -IncludeManagementTools 
-Add-WindowsFeature -Name "gpmc" -IncludeAllSubFeature -IncludeManagementTools } 
-Wait-Job -Name addFeature 
+#Install AD DS, DNS and GPMC
+start-job -Name addFeature -ScriptBlock {
+Add-WindowsFeature -Name "ad-domain-services" -IncludeAllSubFeature -IncludeManagementTools
+Add-WindowsFeature -Name "dns" -IncludeAllSubFeature -IncludeManagementTools
+Add-WindowsFeature -Name "gpmc" -IncludeAllSubFeature -IncludeManagementTools }
+Wait-Job -Name addFeature
 Get-WindowsFeature | Where installed >>$featureLogPath
 
 #Create New AD Forest
@@ -7942,11 +7953,11 @@ Active Directory 環境を作成したところで、テスト アカウント�
 #       the Azure AD Connect password hash sync tutorial.
 #
 # DISCLAIMER:
-# Copyright (c) Microsoft Corporation. All rights reserved. This 
-# script is made available to you without any express, implied or 
-# statutory warranty, not even the implied warranty of 
-# merchantability or fitness for a particular purpose, or the 
-# warranty of title or non-infringement. The entire risk of the 
+# Copyright (c) Microsoft Corporation. All rights reserved. This
+# script is made available to you without any express, implied or
+# statutory warranty, not even the implied warranty of
+# merchantability or fitness for a particular purpose, or the
+# warranty of title or non-infringement. The entire risk of the
 # use or the results from the use of this script remains with you.
 #
 #

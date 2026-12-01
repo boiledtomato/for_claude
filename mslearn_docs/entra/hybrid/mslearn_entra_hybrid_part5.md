@@ -840,7 +840,7 @@ Kerberos の絶叫テストを実行するには、次の手順に従います�
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/how-to-group-source-of-authority-configure
 - Service: entra-id / hybrid-cloud-sync
-- Article date: 2025-10-13
+- Article date: 2026-11-02
 - Summary: グループソースオブオーソリティ (SOA) を使用して、グループ管理を Active Directory Domain Services から Microsoft Entra ID に変換する方法について説明します。
 
 この記事では、Group Source of Authority (SOA) を構成するための前提条件と手順、変更を元に戻す方法、および制限について説明します。 グループ SOA の詳細については、「 [クラウド優先の体制を採用する: グループの権限ソースをクラウドに変換する](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/concept-source-of-authority-overview)」を参照してください。
@@ -893,6 +893,23 @@ Microsoft Entra 管理センターまたは Graph Explorer でアクセス許可
 
 [Image: Group-OnPremisesSyncBehavior.ReadWrite アクセス許可に同意する方法のスクリーンショット。]
 
+#### Microsoft Graph PowerShell を使用して接続する
+
+Graph エクスプローラーの代わりに、Microsoft Graph PowerShell を使用します。 最初に、`Microsoft.Graph.Groups` モジュールを含む [Microsoft Graph PowerShell をインストール](https://learn.microsoft.com/ja-jp/powershell/microsoftgraph/installation)します。
+
+Microsoft Graphを呼び出すアプリケーションにアクセス許可が付与されます。 Graph Explorer に付与された同意は、Microsoft Graph PowerShell アプリケーションへのアクセス許可を付与しません。 アプリケーション管理者またはクラウド アプリケーション管理者に依頼し、`Group-OnPremisesSyncBehavior.ReadWrite.All` という委任されたアクセス許可を、同意手順を使用して PowerShell アプリケーションに付与してもらいます。
+
+ハイブリッド管理者としてサインインして、SOA 操作を実行してください。 `<tenant-id>` を実際のテナント ID に置き換えます。
+
+```powershell
+Import-Module Microsoft.Graph.Groups
+Connect-MgGraph -TenantId "<tenant-id>" -Scopes "Group-OnPremisesSyncBehavior.ReadWrite.All"
+```
+
+既定では、接続はグローバル クラウドを対象としています。 別のクラウドの場合は、必要に応じて、 `-Environment China`、 `-Environment USGov`、または `-Environment USGovDoD`を追加します。 再接続するたびに、同じテナントとクラウドの設定を使用します。 詳細については、[Microsoft Graph PowerShell のクラウド認証](https://learn.microsoft.com/ja-jp/powershell/microsoftgraph/authentication-commands#use-get-mgenvironment)を参照してください。
+
+SOA アクセス許可では、 `displayName`などのグループ プロパティを更新するアクセス許可は付与されません。 次の手順の表示名テストでは、これらのテストに使用するアプリケーションに同意が付与された `Group.ReadWrite.All` も必要です。
+
 ### グループ SOA の変換とプロビジョニングのためのグループの準備
 
 グループを AD DS にプロビジョニングし直す場合は、次の手順を実行して OU パスを保持し、適切なマッピングを使用 **してグループの AD へのプロビジョニング** 構成に設定します。
@@ -917,7 +934,7 @@ Microsoft Entra 管理センターまたは Graph Explorer でアクセス許可
     Start-ADSyncSyncCycle
     ```
 3. グループが Microsoft Entra 管理センターに同期されたグループとして表示されることを確認します。
-4. Microsoft Graph API を使用して、グループ オブジェクトの SOA を変換します (*isCloudManaged*=true)。 [Microsoft Graph エクスプローラー](https://developer.microsoft.com/graph/graph-explorer)を開き、グループ管理者などの適切なユーザー ロールでサインインします。
+4. Microsoft Graph API を使用して、グループ オブジェクトの SOA を変換します (*isCloudManaged*=true)。 [Microsoft Graph エクスプローラーを](https://developer.microsoft.com/graph/graph-explorer)開き、[ハイブリッド管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#hybrid-administrator)としてサインインします。 または、Microsoft Graph PowerShell を使用して、関連コンテンツにリンクされているコマンドレットを使用して次の操作を実行します。
 5. 既存の SOA の状態を確認してみましょう。 SOA はまだ更新していないので、 *isCloudManaged* 属性値は false にする必要があります。 次の例の *{ID} を* グループのオブジェクト ID に置き換えます。 この API の詳細については、「 [Get onPremisesSyncBehavior](https://learn.microsoft.com/ja-jp/graph/api/onpremisessyncbehavior-get)」を参照してください。
 
     ```https
@@ -929,7 +946,7 @@ Microsoft Entra 管理センターまたは Graph Explorer でアクセス許可
 
     注
 
-    この API が 403 で失敗した場合は、[ **アクセス許可の変更** ] タブを使用して、必要な Group.ReadWrite.All アクセス許可に同意を付与します。
+    この API が 403 で失敗した場合、raph エクスプローラーで **[アクセス許可の変更]** タブを使用して、`Group.ReadWrite.All` に同意を与えます。 Microsoft Graph PowerShell の場合は、管理者に PowerShell アプリケーションに対する `Group.ReadWrite.All` への同意を付与してもらう必要があります。 次に、`Disconnect-MgGraph` を実行し、該当する場合は同じ `-Environment` 設定を含めて `Connect-MgGraph -TenantId "<tenant-id>" -Scopes "Group-OnPremisesSyncBehavior.ReadWrite.All", "Group.ReadWrite.All"` に再接続します。 これらのアクセス許可により、表示名テストを実行できるようになります。オンプレミスで管理されているグループの更新に関する制限は削除されません。
 
     ```https
     PATCH https://graph.microsoft.com/v1.0/groups/{ID}/
@@ -944,7 +961,7 @@ Microsoft Entra 管理センターまたは Graph Explorer でアクセス許可
     [Image: 基本的なグループ プロパティのスクリーンショット。]
 
     [Image: 高度なグループ プロパティのスクリーンショット。]
-8. これで、グループの SOA をクラウドで管理するように更新できます。 クラウドに変換するグループ オブジェクトに対して、Microsoft Graph Explorer で次の操作を実行します。 この API の詳細については、「 [Update onPremisesSyncBehavior](https://learn.microsoft.com/ja-jp/graph/api/onpremisessyncbehavior-update)」を参照してください。
+8. これで、グループの SOA をクラウド管理に更新できます。 Microsoft Graph エクスプローラーで次の HTTP 操作を実行するか、Microsoft Graph PowerShell で`Update-MgGroupOnPremiseSyncBehavior -GroupId "<group-object-id>" -BodyParameter @{ isCloudManaged = $true }`を使用してください。 `<group-object-id>` は、クラウドに変換するグループのオブジェクト ID に置き換えてください。 この API の詳細については、「 [Update onPremisesSyncBehavior](https://learn.microsoft.com/ja-jp/graph/api/onpremisessyncbehavior-update)」を参照してください。
 
     ```https
     PATCH https://graph.microsoft.com/v1.0/groups/{ID}/onPremisesSyncBehavior
@@ -1534,7 +1551,7 @@ Microsoft Entra のセキュリティ グループは、ガバナンス機能と
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/how-to-user-source-of-authority-configure
 - Service: entra-id / hybrid-cloud-sync
-- Article date: 2026-04-15
+- Article date: 2026-11-02
 - Summary: ユーザー Source of Authority (SOA) を使用して、管理を Active Directory Domain Services (AD DS) から Microsoft Entra ID に移行する方法について説明します。
 
 この記事では、権限ソース (SOA) のユーザーと連絡先の両方を構成するための前提条件と手順について説明します。 この記事では、変更を元に戻す方法と、現在の機能制限についても説明します。 ユーザー SOA の完全な概要については、「 [クラウド優先の体制を採用する: ユーザーの権限ソースをクラウドに転送する](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/user-source-of-authority-overview)」を参照してください。
@@ -1595,6 +1612,23 @@ Microsoft Entra 管理センターでアクセス許可を同意できます。 
 2. プロファイル アイコンを選択し、[ **アクセス許可に同意する**] を選択します。
 3. User-OnPremisesSyncBehavior を検索し、アクセス許可の **[同意** ] を選択します。 [Image: グラフのアクセス許可のスクリーンショット。]
 
+#### Microsoft Graph PowerShell を使用して接続する
+
+Graph エクスプローラーの代わりに、Microsoft Graph PowerShell を使用します。 まず、`Microsoft.Graph.Users`します。
+
+Microsoft Graphを呼び出すアプリケーションにアクセス許可が付与されます。 Graph Explorer に付与された同意は、Microsoft Graph PowerShell アプリケーションへのアクセス許可を付与しません。 アプリケーション管理者またはクラウド アプリケーション管理者に依頼し、`User-OnPremisesSyncBehavior.ReadWrite.All` という委任されたアクセス許可を、同意手順を使用して PowerShell アプリケーションに付与してもらいます。
+
+ハイブリッド管理者としてサインインし、SOA 操作を実行します。 `<tenant-id>` を実際のテナント ID に置き換えます。
+
+```powershell
+Import-Module Microsoft.Graph.Users
+Connect-MgGraph -TenantId "<tenant-id>" -Scopes "User-OnPremisesSyncBehavior.ReadWrite.All"
+```
+
+既定では、接続はグローバル クラウドを対象としています。 別のクラウドの場合は、必要に応じて、 `-Environment China`、 `-Environment USGov`、または `-Environment USGovDoD`を追加します。 再接続するたびに、同じテナントとクラウドの設定を使用してください。 詳細については、[Microsoft Graph PowerShell クラウド認証](https://learn.microsoft.com/ja-jp/powershell/microsoftgraph/authentication-commands#use-get-mgenvironment)を参照してください。
+
+SOA アクセス許可は、 `displayName`などのユーザー プロパティを更新するアクセス許可を付与しません。 次の手順の表示名テストでは、これらのテストに使用するアプリケーションに同意が付与された `User.ReadWrite.All` も必要です。
+
 ### テスト ユーザーの SOA の転送
 
 注
@@ -1610,7 +1644,7 @@ Microsoft Entra 管理センターでアクセス許可を同意できます。 
     Start-ADSyncSyncCycle
     ```
 3. ユーザーが Microsoft Entra 管理センターに同期されたユーザーとして表示されることを確認します。
-4. Microsoft Graph API を使用して、ユーザー オブジェクトの SOA を転送します (*isCloudManaged*=true)。 [Microsoft Graph エクスプローラー](https://developer.microsoft.com/graph/graph-explorer)を開き、ユーザー管理者などの適切なユーザー ロールでサインインします。
+4. Microsoft Graph API を使用して、ユーザー オブジェクトの SOA を転送します (*isCloudManaged*=true)。 [Microsoft Graph エクスプローラーを](https://developer.microsoft.com/graph/graph-explorer)開き、[ハイブリッド管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#hybrid-administrator)としてサインインします。 または、Microsoft Graph PowerShell を使用して、関連コンテンツにリンクされているコマンドレットで次の操作を実行します。
 5. 既存の SOA の状態を確認してみましょう。 SOA はまだ更新していないので、 *isCloudManaged* 属性値は false にする必要があります。 次の例の *{ID} を* 、ユーザーのオブジェクト ID に置き換えます。 この API の詳細については、「 [Get onPremisesSyncBehavior](https://learn.microsoft.com/ja-jp/graph/api/onpremisessyncbehavior-get)」を参照してください。 /graph/api/onpremisessyncbehavior-update
 
     ```https
@@ -1622,7 +1656,7 @@ Microsoft Entra 管理センターでアクセス許可を同意できます。 
 
     注
 
-    この API が 403 で失敗した場合は、[ **アクセス許可の変更** ] タブを使用して、必要な User.ReadWrite.All アクセス許可に同意を付与します。
+    この API が 403 で失敗した場合、raph エクスプローラーで **[アクセス許可の変更]** タブを使用して、`User.ReadWrite.All` に同意を与えます。 Microsoft Graph PowerShell の場合は、管理者に PowerShell アプリケーションに対する `User.ReadWrite.All` への同意を付与してもらう必要があります。 次に、`Disconnect-MgGraph` を実行し、該当する場合は同じ `-Environment` 設定を含めて `Connect-MgGraph -TenantId "<tenant-id>" -Scopes "User-OnPremisesSyncBehavior.ReadWrite.All", "User.ReadWrite.All"` に再接続します。 これらのアクセス許可により、表示名テストを実行できるようになります。オンプレミスで管理されているユーザーの更新に関する制限は削除されません。
 
     ```https
     PATCH https://graph.microsoft.com/v1.0/users/{ID}/
@@ -1633,7 +1667,7 @@ Microsoft Entra 管理センターでアクセス許可を同意できます。 
 
     [Image: 読み取り専用であることを確認するためにユーザーを更新しようとする試みのスクリーンショット。]
 7. Microsoft Entra 管理センターでユーザーを検索します。 すべてのユーザー フィールドがグレー表示されていること、およびソースが Windows Server AD DS であることを確認します。
-8. これで、クラウドで管理されるようにユーザーの SOA を更新できます。 クラウドに転送するユーザー オブジェクトに対して、Microsoft Graph Explorer で次の操作を実行します。 この API の詳細については、「 [Update onPremisesSyncBehavior](https://learn.microsoft.com/ja-jp/graph/api/onpremisessyncbehavior-update)」を参照してください。
+8. これで、クラウドで管理されるようにユーザーの SOA を更新できます。 Microsoft Graph エクスプローラーで次の HTTP 操作を実行するか、Microsoft Graph PowerShell で`Update-MgUserOnPremiseSyncBehavior -UserId "<user-object-id>" -BodyParameter @{ isCloudManaged = $true }`を使用します。 `<user-object-id>`を、クラウドに転送したいユーザーのオブジェクト ID に置き換えます。 この API の詳細については、「 [Update onPremisesSyncBehavior](https://learn.microsoft.com/ja-jp/graph/api/onpremisessyncbehavior-update)」を参照してください。
 
     ```https
     PATCH https://graph.microsoft.com/v1.0/users/{ID}/onPremisesSyncBehavior

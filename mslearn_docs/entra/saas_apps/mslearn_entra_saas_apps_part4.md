@@ -1194,7 +1194,7 @@ Azure のグループを Box にプッシュし、そのグループを同期す
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/box-userprovisioning-tutorial
 - Service: entra-id / saas-apps
-- Article date: 2026-03-02
+- Article date: 2026-10-30
 - Summary: Microsoft Entra ID と Box の間でシングル サインオンを構成する方法について説明します。
 
 この記事の目的は、Microsoft Entra IDから Box にユーザーアカウントを自動的にプロビジョニングおよびプロビジョニング解除する手順を示すことです。
@@ -1235,7 +1235,7 @@ Microsoft Entra IDでは、"割り当て" という概念を使用して、選�
 
 プロビジョニング サービスを構成して有効にする前に、Box アプリにアクセスする必要があるユーザーを表すMicrosoft Entra ID内のユーザーやグループを決定する必要があります。 決定し終えたら、次の手順でこれらのユーザーを Box アプリに割り当てることができます。
 
-[エンタープライズ アプリにユーザーまたはグループを割り当て](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/assign-user-or-group-access-portal)
+[エンタープライズ アプリにユーザーまたはグループを割り当てる](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/assign-user-or-group-access-portal)
 
 ### 手順 2: ユーザーとグループを割り当てる
 
@@ -1272,20 +1272,24 @@ Azure ポータルの **Box &gt; Users and Groups** タブでは、Box へのア
 
 このセクションの目的は、Box へのActive Directoryユーザー アカウントのプロビジョニングを有効にする方法について説明することです。
 
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に少なくとも [Cloud アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
-2. **Entra ID**&gt;**Enterprise アプリケーション**に移動します。
+1. [Azure ポータル](https://portal.azure.com)に、少なくとも[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
+2. **Microsoft Entra ID**&gt;**Enterprise アプリケーション** に移動します。
 3. シングル サインオンのために Box を既に構成している場合は、検索フィールドで Box のインスタンスを検索します。 それ以外の場合は、[ **追加]** を選択し、アプリケーション ギャラリーで **Box** を検索します。 検索結果から Box を選択してアプリケーションの一覧に追加します。
 4. Box のインスタンスを選択し、[プロビジョニング] タブ **を** 選択します。
 5. [ **+ 新しい構成**] を選択します。
 
-    [Image: ボックス内の新しい構成手順のスクリーンショット。]
+    [Image: 新しい構成手順のスクリーンショットをボックス内に表示します。]
+
+    Important
+
+    [Azure ポータル](https://portal.azure.com)で対話型の同意を必要とする OAuth ベースのプロビジョニング管理者資格情報を構成します。 Microsoft Entra 管理センターは現在、この承認フローをサポートしていません。 Azure ポータルで、**Microsoft Entra ID**&gt;**Enterprise アプリケーション**に移動し、アプリケーションを選択し、アクセスを承認する前に **[プロビジョニング**] を選択します。
 6. [ **管理者資格情報** ] セクションで、[ **承認** ] を選択して、新しいブラウザー ウィンドウで Box ログイン ダイアログを開きます。
 7. 「ログインして Box へのアクセス権を付与」ページで、必要な資格情報を入力し、認証 を選択します。
 
-    [Image: ボックス画面へアクセスを許可するためのログイン画面のスクリーンショット。電子メールとパスワードの入力フィールド、および[承認] ボタンが表示されています。]
+    [Image: [ログインして Box へのアクセスを許可する] 画面のスクリーンショット。[電子メールとパスワード] の入力欄と [承認] ボタンが表示されています。]
 8. ** Box** へのアクセス許可を選択して、この操作を承認し、Azure ポータルに戻ります。
 
-    [Image: Box の承認access画面のスクリーンショット。説明メッセージと [Box へのaccessの許可] ボタンが表示されます。]
+    [Image: Box の [アクセスの承認] 画面のスクリーンショット。説明メッセージと [Box へのアクセス権の付与] ボタンが表示されています。]
 9. **Test Connection** を選択して、Microsoft Entra IDが Box アプリに接続できることを確認します。 接続に失敗した場合は、Box アカウントにチーム管理者のアクセス許可があることを確認し、もう一度 **"承認"** 手順を試してください。
 10. [ **作成]** を選択して構成を作成します。
 11. [**概要**] ページで **[プロパティ**] を選択します。
@@ -1302,7 +1306,7 @@ Microsoft Entra プロビジョニング ログを読み取る方法の詳細に
 
 Box テナントでは、同期されたユーザーが**管理コンソール**の **[管理対象ユーザー**] の下に一覧表示されます。
 
-[Image: 統合ステータス]
+[Image: 統合状態]
 <!-- /MSL-PAGE -->
 
 ---
@@ -3169,7 +3173,7 @@ Britive では、自動ユーザー プロビジョニングもサポートさ�
     - [Cloud アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
     - [アプリケーション所有者](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions#owned-enterprise-applications)。
 
-- [Brivo Onair Identity Connector のテナント](https://www.brivo.com/contact/)
+- [Brivo Onair Identity Connector テナント](https://www.brivo.com/contact/)
 - 上級管理者アクセス許可を持つ Brivo Onair Identity Connector のユーザー アカウント。
 
 ### Brivo Onair Identity Connector へのユーザーの割り当て

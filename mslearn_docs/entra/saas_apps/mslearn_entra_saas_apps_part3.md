@@ -2090,7 +2090,7 @@ Microsoft Entra SSO を有効にするには、以下の手順に従います。
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/aws-single-sign-on-provisioning-tutorial
 - Service: entra-id / saas-apps
-- Article date: 2026-05-26
+- Article date: 2026-11-16
 - Summary: Microsoft Entra IDから AWS IAM Identity Center に対してユーザー アカウントを自動的にプロビジョニングおよびプロビジョニング解除する方法について説明します。
 
 この記事では、AWS IAM Identity Center (AWS シングル サインオンの後継) と、自動ユーザー プロビジョニングを構成するためにMicrosoft Entra IDの両方で実行する必要がある手順について説明します。 構成されたMicrosoft Entra IDは、Microsoft Entraプロビジョニングサービスを使用して、ユーザーとグループを[AWS IAM Identity Center](https://console.aws.amazon.com/singlesignon)に自動的にプロビジョニングおよび解除します。 このサービスの機能、しくみ、よく寄せられる質問の詳細については、「[Microsoft Entra ID](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning) を使用した SaaS アプリケーションへの自動ユーザー プロビジョニングとプロビジョニング解除」を参照してください。
@@ -2101,7 +2101,7 @@ Microsoft Entra SSO を有効にするには、以下の手順に従います。
 - ACCESSが不要になった場合に AWS IAM Identity Center でユーザーを削除する
 - Microsoft Entra IDと AWS IAM Identity Center の間でユーザー属性の同期を維持する
 - AWS IAM Identity Center でグループとグループ メンバーシップをプロビジョニングする
-- AWS IAM Identity Center への [AWS Single Sign-On ドキュメント](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/aws-single-sign-on-tutorial)
+- [AWS シングル サインオンのドキュメント](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/aws-single-sign-on-tutorial) から AWS IAM Identity Center へ
 - 有効期間が長いベアラー トークン認証がサポートされています。
 
 AWS IAM Identity Center は、次の [国内クラウドデプロイ](https://learn.microsoft.com/ja-jp/graph/deployments)で利用できます。
@@ -2117,7 +2117,7 @@ AWS IAM Identity Center は、次の [国内クラウドデプロイ](https://le
 - アクティブなサブスクリプションを持つ Microsoft Entra ユーザー アカウント。 アカウントをまだお持ちでない場合は、[無料でアカウントを作成](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)。
 - 次のいずれかのロール:
     - [アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
+    - [クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
     - [アプリケーション所有者](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions#owned-enterprise-applications)。
 
 - [チュートリアル](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/aws-single-sign-on-tutorial)の説明に従って、Microsoft Entra アカウントから AWS IAM Identity Center への SAML 接続
@@ -2134,7 +2134,7 @@ AWS IAM Identity Center は、次の [国内クラウドデプロイ](https://le
 2. 左側のナビゲーション ペインで、 **[Settings](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/設定)** を選択します。
 3. **[設定]** で、[自動プロビジョニング] セクションで [有効] を選択します。
 
-    [Image: 自動プロビジョニングを有効にする画面のスクリーンショット。]
+    [Image: 自動プロビジョニングを有効にするスクリーンショット。]
 4. [受信自動プロビジョニング] ダイアログ ボックスで、**SCIM エンドポイント**と**Access トークン**をコピーして保存します ([トークンの表示] を選択した後に表示されます)。 これらの値は、AWS IAM Identity Center アプリケーションの [プロビジョニング] タブの [ **テナント URL** ] フィールドと [ **シークレット トークン** ] フィールドに入力されます。 [Image: プロビジョニング構成の抽出のスクリーンショット。]
 
 ### 手順 3: Microsoft Entra アプリケーション ギャラリーから AWS IAM Identity Center を追加する
@@ -2184,18 +2184,18 @@ Microsoft Entra プロビジョニング サービスを使用すると、アプ
     | 活動中 | ブール値 |  |
     | displayName | 糸 |  |
     | タイトル | 糸 |  |
-    | emails[type eq "仕事"].value | 糸 |  |
+    | emails[type eq "work"].value | 糸 |  |
     | 優先言語 | 糸 |  |
     | name.givenName | 糸 |  |
     | name.familyName | 糸 |  |
     | name.formatted | 糸 |  |
-    | addresses[type eq "work"].フォーマット済み | 糸 |  |
-    | アドレス[タイプ eq "作業"].ストリートアドレス | 糸 |  |
+    | addresses[type eq "work"].formatted | 糸 |  |
+    | addresses[type eq "work"].streetAddress | 糸 |  |
     | アドレス[タイプ eq "職場"].ローカリティ | 糸 |  |
-    | アドレス[タイプが"仕事"に等しい].地域 | 糸 |  |
-    | addresses[タイプ eq "work"].郵便番号 | 糸 |  |
-    | アドレス[タイプ Eq "仕事"].国 | 糸 |  |
-    | phoneNumbers[タイプが "職場" の場合].値 | 糸 |  |
+    | addresses[type eq "work"].region | 糸 |  |
+    | addresses[type eq "work"].postalCode | 糸 |  |
+    | addresses[type eq "work"].country | 糸 |  |
+    | phoneNumbers[type eq "work"].value | 糸 |  |
     | externalId | 糸 |  |
     | ロケール | 糸 |  |
     | タイムゾーン | 糸 |  |
@@ -2237,7 +2237,7 @@ PIM for Groups を使用すると、Amazon Web Services のグループに Just-
 4. AWS IAM Identity Center アプリケーションにグループを割り当てます。
 5. 前の手順で作成したグループの直接メンバーとしてテスト ユーザーを割り当てるか、access パッケージを使用してグループにaccessを提供します。 このグループは、AWS の永続的な非管理者accessに使用できます。
 
-**グループの PIM を有効にする**
+**グループに対して PIM を有効にする**
 
 1. Microsoft Entra IDで 2 つ目のグループを作成します。 このグループは、AWS の管理者権限へのアクセスを提供します。
 2. グループを Microsoft Entra PIM の [management](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/groups-discover-groups) の下に移動>。
@@ -2248,7 +2248,7 @@ PIM for Groups を使用すると、Amazon Web Services のグループに Just-
 
 PIM でグループの対象となったエンド ユーザーは、グループ メンバーシップを[アクティブ化することで、AWS のグループに JIT access](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/groups-activate-roles#activate-a-role)を取得できるようになりました。
 
-**重要な考慮事項**
+**主な考慮事項**
 
 - ユーザーがアプリケーションにプロビジョニングされるまでにかかる時間
     - Microsoft Entra ID Privileged Identity Management (PIM) を使用してグループ メンバーシップをアクティブ化する以外のMicrosoft Entra IDのグループにユーザーが追加された場合:
@@ -2259,7 +2259,7 @@ PIM でグループの対象となったエンド ユーザーは、グループ
         - 特定のアプリケーションのグループ メンバーシップをアクティブにしようとするユーザーのうち、10 秒の期間内の 6 人目以降については、次の同期サイクルの間にアプリケーションでグループ メンバーシップがプロビジョニングされます。 同期サイクルは 40 分ごとに実行されます。 エンタープライズ アプリケーションごとに調整の制限が適用されます。
 - ユーザーが AWS で必要なグループをaccessできない場合は、以下のトラブルシューティングのヒント、PIM ログ、プロビジョニング ログを確認して、グループ メンバーシップが正常に更新されたことを確認してください。 ターゲット アプリケーションの設計方法によっては、グループ メンバーシップがアプリケーションで有効になるのにさらに時間がかかる場合があります。
 - [Azure Monitor](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/application-provisioning-log-analytics) を使用して、エラーのアラートを作成できます。
-- 非アクティブ化は、通常の増分サイクル中に行われます。 オンデマンド プロビジョニングによってすぐには処理されません。
+- スケジュールされた有効期限が切れる前にユーザーがアクティブな PIM グループ メンバーシップを手動で終了した場合、高速プロビジョニング解除はトリガーされません。 メンバーシップの削除は、次の定期的なプロビジョニング同期サイクル中に処理できます。最大で約 40 分かかる場合があります。 アクティブ化がスケジュールされた有効期限に達した場合、この早期終了の遅延は適用されません。
 
 ### トラブルシューティングのヒント
 

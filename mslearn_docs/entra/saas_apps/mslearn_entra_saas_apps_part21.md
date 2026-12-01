@@ -3397,7 +3397,7 @@ Secure Cloud User Integration エンタープライズ アプリケーション�
 7. **保存** を選択します。 [**プランの詳細 - Microsoft Entraプロビジョニング プラン**] ページが開きます。
 
     [Image: [プランの詳細 - Microsoft Entra プロビジョニング プラン] ページのスクリーンショット。]
-8. [**Microsoft Entra管理センター**] セクションで、次の値をコピーします。 Microsoft Entra ID で、手順 5 でそれらを入力します。
+8. [**Microsoft Entra管理センター**] セクションで、次の値をコピーします。 手順 5のMicrosoft Entra IDにそれらを入力します。
 
     | セキュア クラウド ユーザー統合値 | Microsoft Entra フィールド |
     | --- | --- |
@@ -3435,7 +3435,7 @@ Secure Cloud User Integration エンタープライズ アプリケーション�
     [Image: [フォールバック ユーザー パスワード] オプションのスクリーンショット。]
 5. **保存** を選択します。
 
-#### サインインして同意する
+#### サインインして同意を付与する
 
 1. Secure Cloud User Integration からサインアウトするか、別のブラウザーを使用して、[Secure Cloud User Integration のサインイン ページに](https://account.appriver.com/)移動してください。
 
@@ -3453,7 +3453,7 @@ Secure Cloud User Integration エンタープライズ アプリケーション�
 6. 必要に応じて、ユーザーが最初のサインイン時に同意を求められないように、**組織に代わって同意する** を選択します。 詳細については、「 [ユーザーと管理者の同意の概要](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/user-admin-consent-overview)」を参照してください。
 
     [Image: 組織に代わって [同意] が選択されている [アクセス許可の要求] ページのスクリーンショット。]
-7. **[Accept](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/承認)** を選択します。 Microsoft Entra ID は、お客様のテナントに **Secure Cloud User Integration** エンタープライズ アプリケーションを作成し、サインインした状態の Secure Cloud User Integration にリダイレクトします。
+7. **[Accept](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/承認)** を選択します。 Microsoft Entra ID は、お客様のテナントに **セキュア クラウド ユーザー統合** エンタープライズ アプリケーションを作成し、サインインした状態のセキュア クラウド ユーザー統合にリダイレクトします。
 8. 確認するには、[Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインし、**Entra ID**&gt;**Enterprise アプリ**を参照して、**Secure Cloud User Integration** を検索します。
 
     [Image: [Secure Cloud User Integration] が強調表示されている [エンタープライズ アプリケーション] の一覧のスクリーンショット。]
@@ -3501,35 +3501,35 @@ Microsoft Entra プロビジョニング サービスを使用すると、アプ
 13. [**属性マッピング**] を選択し、[**ユーザー**] を選択します。
 14. Microsoft Entra IDから Secure Cloud ユーザー統合に同期されるユーザー属性を確認します。 既定のユーザー一致属性は `userName`で、 `userPrincipalName`から取得されます。 **照合**プロパティとして選択された属性は、更新操作のために Secure Cloud User Integration でユーザー アカウントを照合するために使用されます。 [一致するターゲット属性](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/customize-application-attributes)を変更する場合は、Secure Cloud User Integration API で、その属性によるユーザーのフィルター処理がサポートされていることを確認します。 すべての変更をコミットするには、 **[保存]** を選択します。
 
-    | 特性 | タイプ | 照合/フィルタリングに対応 | セキュリティで保護されたクラウド ユーザー統合で必要とされる | Notes |
+    | 特性 | タイプ | 照合/フィルタリングに対応 | セキュア クラウド ユーザー統合値の要件 | Notes |
     | --- | --- | --- | --- | --- |
-    | `userName` | String | Yes | Yes | `userPrincipalName`から対応付けられます。 |
+    | `userName` | String | Yes | Yes | `userPrincipalName`からマッピングされます。 |
     | `active` | ブール値 |  |  | `Switch([IsSoftDeleted], , "False", "True", "True", "False")` からマッピングされます。 |
     | `displayName` | String |  |  | `displayName`から対応付けられます。 |
     | `title` | String |  |  | `jobTitle`からマッピングされます。 |
     | `emails[type eq "work"].value` | String |  |  | `mail`からマッピングされます。 |
     | `name.givenName` | String |  |  | `givenName`からマップされます。 |
-    | `name.familyName` | String |  |  | `surname`から対応付けられます。 |
-    | `externalId` | String |  |  | `mailNickname`から対応付けられます。 |
-    | `phoneNumbers[type eq "work"].value` | String |  |  | `telephoneNumber`からマップされています。 |
-    | `phoneNumbers[type eq "mobile"].value` | String |  |  | `mobile`から対応付けられます。 |
-    | `phoneNumbers[type eq "fax"].value` | String |  |  | `facsimileTelephoneNumber`から対応付けられます。 |
+    | `name.familyName` | String |  |  | `surname`からマッピングされます。 |
+    | `externalId` | String |  |  | `mailNickname`からマッピングされます。 |
+    | `phoneNumbers[type eq "work"].value` | String |  |  | `telephoneNumber`からマッピングされます。 |
+    | `phoneNumbers[type eq "mobile"].value` | String |  |  | `mobile`からマッピングされます。 |
+    | `phoneNumbers[type eq "fax"].value` | String |  |  | `facsimileTelephoneNumber`からマッピングされます。 |
     | `addresses[type eq "work"].streetAddress` | String |  |  | `streetAddress`からマッピングされます。 |
     | `addresses[type eq "work"].locality` | String |  |  | `city`からマッピングされます。 |
     | `addresses[type eq "work"].region` | String |  |  | `state`からマッピングされます。 |
     | `addresses[type eq "work"].postalCode` | String |  |  | `postalCode`からマッピングされます。 |
-    | `addresses[type eq "work"].country` | String |  |  | `country`から対応付けられます。 |
+    | `addresses[type eq "work"].country` | String |  |  | `country`からマッピングされます。 |
     | `urn:ietf:params:scim:schemas:extension:enterprise:2.0:User:department` | String |  |  | `department`からマッピングされます。 |
     | `urn:ietf:params:scim:schemas:extension:opentext:2.0:Mailbox:proxyAddresses` | String |  |  | `Join(",", [proxyAddresses])`からマッピングされます。 |
 15. [ **属性マッピング**] を選択し、[ **グループ**] を選択します。
 16. Microsoft Entra IDから Secure Cloud User Integration に同期されるグループ属性を確認します。 既定のグループ一致属性は `displayName`。 **照合**プロパティとして選択された属性は、更新操作時に Secure Cloud User Integration でグループを照合するために使用されます。 すべての変更をコミットするには、 **[保存]** を選択します。
 
-    | 特性 | タイプ | 照合/フィルタリングに対応 | Secure Cloud User Integration に必要 | Notes |
+    | 特性 | タイプ | 照合/フィルタリングに対応 | セキュア クラウド ユーザー統合値の要件 | Notes |
     | --- | --- | --- | --- | --- |
     | `displayName` | String | Yes | Yes | `displayName`からマッピングされます。 |
-    | `members` | Reference |  |  | `members`から対応付けられます。 |
+    | `members` | Reference |  |  | `members`からマッピングされます。 |
     | `externalId` | String |  |  | `objectId` からマッピングされます。 |
-    | `urn:ietf:params:scim:schemas:extension:opentext:2.0:Mailbox:proxyAddresses` | String |  |  | `Join(",", [proxyAddresses])`から割り当てられます。 |
+    | `urn:ietf:params:scim:schemas:extension:opentext:2.0:Mailbox:proxyAddresses` | String |  |  | `Join(",", [proxyAddresses])`からマッピングされます。 |
 17. **[スコープ]** を [**割り当てられたユーザーとグループのみを同期**する] に設定します (推奨)。 **[すべてのユーザーとグループの同期]** を使用する場合は、スコープ フィルターを使用して、プロビジョニングされるオブジェクトを制限します。 スコープ フィルターを構成するには、[スコープ フィルターを使用した属性ベースのアプリケーション プロビジョニング](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/define-conditional-rules-for-provisioning-user-accounts)の手順に従います。
 18. より広範にデプロイする前に、[オンデマンド プロビジョニング](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/provision-on-demand)を使用して、少数のテスト ユーザーとの初期同期を検証します。 プロビジョニング解除テスト用の破棄可能なテスト アカウントを含めます。
 19. プロビジョニングスコープをテスト ユーザーとグループに限定し、[**概要**] ページで **[プロビジョニングの開始]** を選択します。

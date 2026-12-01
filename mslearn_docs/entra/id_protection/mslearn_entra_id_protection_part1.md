@@ -112,12 +112,12 @@ B2B コラボレーション ユーザーのユーザー リスクは、ホー�
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-protection/concept-identity-protection-policies
 - Service: entra-id-protection
-- Article date: 2026-05-15
+- Article date: 2026-11-03
 - Summary: リスクに基づく条件付きアクセス ポリシーを識別する
 
 リスクベースのアクセス制御ポリシーを適用して、サインインまたはユーザーが危険にさらされていることが検出されたときに組織を保護できます。
 
-[Image: 概念的なリスクベースの条件付きアクセス ポリシーを示す図。]
+[Image: ID 検証を含め、条件付きアクセスの決定に情報を提供する、ユーザー、場所、デバイス、アプリケーション、リスク シグナルの図解。]
 
 Microsoft Entra 条件付きアクセスには、Microsoft Entra ID 保護 シグナルを利用した 2 つのユーザー固有のリスク条件 ( **[サインイン リスク](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-conditions#sign-in-risk)** と **[ユーザー リスク) が](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-conditions#user-risk)**用意されています。 組織は、これら 2 つのリスク条件を構成し、アクセス制御方法を選択することで、リスクベースの条件付きアクセス ポリシーを作成できます。 各サインイン時に、ID Protection は検出されたリスク レベルを条件付きアクセスに送信し、ポリシー条件が満たされた場合はリスクベースのポリシーが適用されます。
 
@@ -131,7 +131,7 @@ Microsoft Entra 条件付きアクセスには、Microsoft Entra ID 保護 シ�
 
 注
 
-[Microsoft Entra ID P2](https://www.microsoft.com/security/business/microsoft-entra-pricing) は、リスクベースのアクセス ポリシーを使用するために必要です。
+[Microsoft Entra ID P2](https://www.microsoft.com/security/business/microsoft-entra-pricing) は、リスクベースのアクセス ポリシーを使用するために必要になります。
 
 ### ユーザー リスクに基づく条件付きアクセス ポリシー
 
@@ -140,6 +140,7 @@ ID Protection は、ユーザー アカウントに関するシグナルを分�
 1. リスクの修復が必要: ID Protection は、すべての認証方法に対して適切な修復フローを管理します。
 2. パスワードの変更が必要: ID 保護は、ユーザーが安全なパスワードの変更を完了するまでアクセスをブロックします。
 3. アクセスをブロックする: ID 保護は、リスクが対処されるまでユーザーをブロックします。
+4. **ID 検証を必須とする (プレビュー)**: ユーザーは、サポート対象のシナリオにおいてリスクを軽減するために ID 検証を完了します。
 
 #1 または #2 を必要とするポリシーでは、エンド ユーザーはユーザーのリスクを修復し、ブロックを解除する必要があります。
 
@@ -147,19 +148,41 @@ ID Protection は、ユーザー アカウントに関するシグナルを分�
 
 このコントロールでは、アダプティブ リスク修復を使用して、パスワードベースやパスワードレスなど、すべての認証方法に対応する条件付きアクセス リスク ポリシーを作成できます。 つまり、ポリシーの付与コントロールで [リスクの修復が必要] を選択すると、Microsoft Entra ID 保護 は、観察された脅威とユーザーの認証方法に基づいて適切な修復フローを管理します。 アダプティブ リスク修復を有効にする方法の詳細な手順については、「 [リスク ポリシーの構成」](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-configure-risk-policies#microsoft-recommendations)を参照してください。
 
-- **パスワード認証**: 危険なユーザーには、漏洩した資格情報、パスワード スプレー、侵害されたパスワードを含むセッション履歴など、アクティブなリスク検出があります。 ユーザーは、セキュリティで保護されたパスワードの変更を実行するように求められます。完了すると、以前のセッションは取り消されます。
-- **パスワードレス認証**: 危険なユーザーはアクティブなリスク検出を行いますが、パスワードが侵害されることはありません。 考えられるリスク検出には、異常なトークン、あり得ない移動、または未知のサインイン プロパティが含まれます。 ユーザーのセッションは取り消され、もう一度サインインするように求められます。
+- **パスワード認証**: 危険なユーザーには、資格情報の漏洩、パスワード スプレー攻撃、または侵害されたパスワードが関与するセッション履歴など、アクティブなリスクが検出されています。 ユーザーは、セキュリティで保護されたパスワードの変更を実行するように求められます。完了すると、以前のセッションは取り消されます。
+- **パスワードレス認証**: 危険なユーザーにアクティブなリスク検出がありますが、侵害されたパスワードは関係しません。 考えられるリスク検出には、異常なトークン、あり得ない移動、または未知のサインイン プロパティが含まれます。 ユーザーのセッションは取り消され、もう一度サインインするように求められます。
 - **攻撃者が追加したデバイス**: 危険なユーザーは、Microsoftの脅威インテリジェンスによって、攻撃者によってデバイスが追加されたとしてフラグが設定されます。 Entra デバイス オブジェクトが無効になっているので、新しいトークンの発行がブロックされます。 ユーザーのセッションは取り消され、再度サインインするように求められます。
 
 ##### 特別な考慮事項
 
-- **リスク修復が要求される**のは、サインインのリスクではなく、ユーザーのリスクです。
+- **リスク修復が必要** は、サインインのリスクではなく、ユーザー リスクを修復します。
 - ユーザーが複数のポリシーに割り当てられている場合、優先順位が適用されます。 **[Require risk remediation** overrides **Require password change]\(リスク**修復のオーバーライドを要求する\) と **[ブロック]** は、他のすべてのポリシーをオーバーライドします。 競合を回避するには、各ユーザーを一度に 1 つのポリシーにのみ割り当てます。
-- **認証の強度** と **サインインの頻度** が必要 - セッションの失効後に、エンド ユーザーが指定された認証強度で再認証をすぐに求められるように、ポリシーに自動的に適用されます。
-- **Require risk remediation** は、外部ユーザーとゲスト ユーザーではサポートされていません。これは、Microsoft Entra IDがそれらのユーザーのセッション失効をサポートしていないためです。
+- **認証の強度** と **サインインの頻度 - 毎回** は、セッションの失効後にエンド ユーザーが指定された認証強度で直ちに再認証を求められるように、ポリシーに自動的に適用されます。
+- 外部ユーザーおよびゲスト ユーザーでは、Microsoft Entra ID がこれらのユーザーのセッションの取り消しをサポートしていないため、**リスク修復を要求する**ことはサポートされていません。
 - リスクの修復中、Microsoft Entra IDは専用の安全なフローを使用して、セッションの失効などのアクションを実行します。 修復がブロックされないようにするために、このフローは他の条件付きアクセス ポリシーの影響を受けずに続行できます。
-    - `AppId`: パブリック クラウド = `93625bc8-bfe2-437a-97e0-3d0060024faa`、米国政府のAzure = `00001111-aaaa-2222-bbbb-3333cccc4444`
+    - `AppId`: パブリック クラウド = `93625bc8-bfe2-437a-97e0-3d0060024faa`、米国政府のAzure =`00001111-aaaa-2222-bbbb-3333cccc4444`
     - `ResourceId`: `00000003-0000-0000-c000-000000000000`
+
+### リスク管理のための ID 検証
+
+**ID 検証の必須化 (プレビュー)** のアクセス制御機能により、ユーザーはサポート対象のシナリオで ID 検証を行うことで、リスクを軽減できます。 検出されたリスクがポリシーと一致したときに ID 検証を要求するには、 **ユーザー リスク** または **サインイン リスク** 条件を持つ条件付きアクセス ポリシーでこのコントロールを使用します。 2 つのリスク条件に対して個別のポリシーを作成します。
+
+適格な ID 検証プロファイルは、この付与コントロールを使用して機能するポリシーの前提条件です。 ポリシーを構成する前に、**ID 検証プロファイルを作成して構成**し、**プロファイルの目的**を **すべて** または [検証](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-verified-id#create-and-manage-identity-verification-profiles) に設定するとともに、リスク シナリオをサポートするプロバイダーと資格情報の種類を選択します。 テナントが発行した資格情報の場合は、[ **Verification**] を選択します。 リスク ベースのリソース アクセスポリシーには、**オンボーディング**や**復旧**を目的としたプロファイルを使用しないでください。
+
+- **ポリシーの構成:** リスク シナリオをサポートする ID 検証プロファイルと資格情報の種類を選択し、リスクベースのポリシーに ID 検証許可の制御を適用します。
+- **ユーザー エクスペリエンス:** ポリシーが適用されると、ユーザーは必要な ID 検証チャレンジを完了します。 Microsoft Entra ID 保護 は、検証が成功した結果を利用して、該当するリスクを修復できます。
+- **修復の結果:** 検証結果、アクセスの決定、および関連するリスク レコードを個別に確認して、シナリオの結果を確認します。
+
+ID 検証が成功すると、トリガー ポリシーで **ユーザー リスク** 条件が使用されている場合はユーザー リスクが軽減され、**サインイン リスク** 条件が使用されている場合はサインイン リスクが軽減されます。 検証に失敗しても、リスクは解消されません。
+
+注
+
+**ID 検証を必須にする (プレビュー)** は、前に説明した **リスク修復を必須にする** 制御とは無関係です。 **リスク修復を必須にする** は、検出された脅威と認証方法に基づいてアダプティブ修復を管理します。これを選択しても、ID 検証チャレンジが自動的に要求されるわけではありません。
+
+既存のガイダンスに従って、[リスク対応のための ID 検証を構成](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-configure-risk-policies#configure-identity-verification-for-risk)し、[ID 検証プロセスを完了](https://learn.microsoft.com/ja-jp/entra/id-protection/concept-identity-protection-user-experience#identity-verification-for-risk)させ、[修復の結果を検証](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-remediate-unblock#validate-identity-verification-remediation)してください。 トリガー ポリシーの対象となるリスクを確認します。すべてのリスクがクリアされたことを推測しないでください。
+
+この統合に関するライセンスについては、[ID 検証ライセンス](https://learn.microsoft.com/ja-jp/entra/fundamentals/licensing#identity-verification)を参照してください。
+
+[Image: 条件付きアクセス許可ペインのスクリーンショット: 「アクセスの許可」が選択され、「ID 検証を必須にする」にチェックが入っている。]
 
 ### サインイン時のリスクに基づく条件付きアクセス ポリシー
 
@@ -169,6 +192,7 @@ ID Protection は、ユーザー アカウントに関するシグナルを分�
 - アクセスを許可
 - 多要素認証を要求する
 - 再認証が必要 (サインイン頻度)
+- **本人確認を必須にする (プレビュー)**: ユーザーは本人確認を完了して、サポートされているシナリオでリスクを解消します。
 
 サインインでリスクが検出された場合、ユーザーは多要素認証などの必要なアクセス制御を実行して自己修復し、危険なサインイン イベントを閉じて管理者の不要なノイズを防ぐことができます。
 
@@ -176,7 +200,7 @@ ID Protection は、ユーザー アカウントに関するシグナルを分�
 
 注
 
-ユーザーは、サインイン リスク ポリシーをトリガーする前に、Microsoft Entra 多要素認証を満たすことができる認証方法を登録しておく必要があります。
+サインイン リスク ポリシーで多要素認証が必要な場合、ユーザーはポリシーをトリガーする前に、その要件を満たす認証方法を登録しておく必要があります。
 
 ### ID Protection リスク ポリシーを条件付きアクセスに移行する
 
@@ -232,23 +256,23 @@ Note
 | --- | --- | --- | --- |
 | 匿名 IP アドレスからのアクティビティ | Offline | Premium | riskyIPAddress |
 | 疑わしい MFA 認証の承認 | Real-time | Premium | authenticatorPhishing |
-| 検出された追加のリスク (サインイン) | リアルタイムまたはオフライン | Nonpremium | ジェネリック^ |
-| ユーザーに対する管理者確認済みのセキュリティ侵害 | Offline | Nonpremium | adminConfirmedUserCompromised |
+| 追加のリスクが検出されました (サインイン) | リアルタイムまたはオフライン | Nonpremium | ジェネリック^ |
+| 管理者がユーザーの侵害を確認しました | Offline | Nonpremium | adminConfirmedUserCompromised |
 | 異常なトークン (サインイン) | リアルタイムまたはオフライン | Premium | anomalousToken |
 | 匿名 IP アドレス | Real-time | Nonpremium | anonymizedIPAddress |
 | 非定型旅行 | Real-time | Premium | unlikelyTravel |
-| 不可能な移動 | Offline | Premium | mcasImpossibleTravel |
+| あり得ない移動 | Offline | Premium | mcasImpossibleTravel |
 | 悪意のある IP アドレス | Offline | Premium | maliciousIPAddress |
-| 機密ファイルへの大量アクセス | Offline | Premium | mcasFinSuspiciousFileAccess |
-| Microsoft Entra の脅威インテリジェンス (サインイン) | リアルタイムまたはオフライン | Nonpremium | investigationsThreatIntelligence |
+| 機密ファイルへの一括アクセス | Offline | Premium | mcasFinSuspiciousFileAccess |
+| 脅威インテリジェンスのMicrosoft Entra (サインイン) | リアルタイムまたはオフライン | Nonpremium | investigationsThreatIntelligence |
 | 新しい国 | Offline | Premium | newCountry |
 | パスワード スプレー | リアルタイムまたはオフライン | Premium | passwordSpray |
 | 疑わしいブラウザー | Offline | Premium | suspiciousBrowser |
-| 受信トレイからの疑わしい転送 | Offline | Premium | suspiciousInboxForwarding |
-| 受信トレイに対する疑わしい操作ルール | Offline | Premium | mcasSuspiciousInboxManipulationRules |
+| 疑わしい受信トレイの転送 | Offline | Premium | suspiciousInboxForwarding |
+| 疑わしい受信トレイ操作ルール | Offline | Premium | mcasSuspiciousInboxManipulationRules |
 | トークン発行者の異常 | Offline | Premium | tokenIssuerAnomaly |
-| 見慣れないサインイン プロパティ | Real-time | Premium | unfamiliarFeatures |
-| 検証済み脅威アクター IP | Real-time | Premium | nationStateIP |
+| 不慣れなサインイン プロパティ | Real-time | Premium | unfamiliarFeatures |
+| 検証済みの脅威アクターの IP | Real-time | Premium | nationStateIP |
 
 ^ **追加のリスク検出** の riskEventType は、Microsoft Entra ID Free または Microsoft Entra ID P1 を持つテナントの *汎用* です。 危険なものが検出されましたが、Microsoft Entra ID P2 ライセンスがないと詳細は利用できません。
 
@@ -258,17 +282,17 @@ Note
 
 | ユーザー リスク検出 | 検出の種類 | タイプ | riskEventType |
 | --- | --- | --- | --- |
-| 検出された追加のリスク (ユーザー) | リアルタイムまたはオフライン | Nonpremium | ジェネリック^ |
+| 追加のリスクが検出されました (ユーザー) | リアルタイムまたはオフライン | Nonpremium | ジェネリック^ |
 | 異常なトークン (ユーザー) | リアルタイムまたはオフライン | Premium | anomalousToken |
 | 異常なユーザー アクティビティ | Offline | Premium | anomalousUserActivity |
-| 中間攻撃者 | Offline | Premium | attackerinTheMiddle |
+| 中間にいる攻撃者 | Offline | Premium | attackerinTheMiddle |
 | 漏洩した資格情報 | Offline | Nonpremium | leakedCredentials |
-| Microsoft Entra の脅威インテリジェンス (ユーザー) | リアルタイムまたはオフライン | Nonpremium | investigationsThreatIntelligence |
+| Microsoft Entra脅威インテリジェンス (ユーザー) | リアルタイムまたはオフライン | Nonpremium | investigationsThreatIntelligence |
 | プライマリ更新トークン (PRT) へのアクセス試行の可能性 | Offline | Premium | attemptedPrtAccess |
-| 不審な API トラフィック | Offline | Premium | suspiciousAPITraffic |
+| 疑わしい API トラフィック | Offline | Premium | suspiciousAPITraffic |
 | 疑わしい資格情報の追加 | Real-time | Premium | suspiciousCredentialAddition |
 | 疑わしい送信パターン | Offline | Premium | suspiciousSendingPatterns |
-| ユーザーから報告された疑わしいアクティビティ | Offline | Premium | userReportedSuspiciousActivity |
+| ユーザーが疑わしいアクティビティを報告しました | Offline | Premium | userReportedSuspiciousActivity |
 
 ^ **追加のリスク検出** の riskEventType は、Microsoft Entra ID Free または Microsoft Entra ID P1 を持つテナントの *汎用* です。 危険なものが検出されましたが、Microsoft Entra ID P2 ライセンスがないと詳細は利用できません。
 
@@ -312,7 +336,7 @@ Note
 
 - リアルタイムまたはオフラインで計算
 - ライセンス要件: Microsoft Entra ID P2
-- [異常なトークンの検出の調査に関するヒント。](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-investigate-risk#anomalous-token-and-token-issuer-anomaly-detections)
+- [異常なトークン検出を調査するためのヒント。](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-investigate-risk#anomalous-token-and-token-issuer-anomaly-detections)
 
 #### 匿名 IP アドレス
 
@@ -329,7 +353,7 @@ Note
 
 - リアルタイムで計算
 - ライセンス要件: Microsoft Entra ID P2
-- [通常とは異なる移動の検出の調査に関するヒント。](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-investigate-risk#atypical-travel-detections)
+- [非定型の移動検出を調査するためのヒント。](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-investigate-risk#atypical-travel-detections)
 
 #### あり得ない移動
 
@@ -346,7 +370,7 @@ Note
 
 - オフラインで計算される
 - ライセンス要件: Microsoft Entra ID P2
-- [悪意のある IP アドレスの検出の調査に関するヒント。](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-investigate-risk#malicious-ip-address-detections)
+- [悪意のある IP アドレス検出を調査するためのヒント。](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-investigate-risk#malicious-ip-address-detections)
 
 #### 機密ファイルへの大量アクセス
 
@@ -363,7 +387,7 @@ Microsoft Entra 脅威インテリジェンスは、ユーザーにとって通�
 
 - リアルタイムまたはオフラインで計算
 - ライセンス要件: Microsoft Entra ID Free または Microsoft Entra ID P1
-- [Microsoft Entra 脅威インテリジェンスの検出の調査に関するヒント。](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-investigate-risk#microsoft-entra-threat-intelligence)
+- [脅威インテリジェンス検出Microsoft Entra調査するためのヒント。](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-investigate-risk#microsoft-entra-threat-intelligence)
 
 #### 初めての国
 
@@ -388,7 +412,7 @@ Microsoft Entra 脅威インテリジェンスは、ユーザーにとって通�
 
 - オフラインで計算される
 - ライセンス要件: Microsoft Entra ID P2
-- [疑わしいブラウザーの検出の調査に関するヒント。](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-investigate-risk#suspicious-browser-detections)
+- [疑わしいブラウザーの検出を調査するためのヒント。](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-investigate-risk#suspicious-browser-detections)
 
 #### 受信トレイからの疑わしい転送
 
@@ -414,7 +438,7 @@ Microsoft Entra 脅威インテリジェンスは、ユーザーにとって通�
 
 - オフラインで計算される
 - ライセンス要件: Microsoft Entra ID P2
-- [トークン発行者の異常検出の調査に関するヒント。](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-investigate-risk#anomalous-token-and-token-issuer-anomaly-detections)
+- [トークン発行者の異常検出を調査するためのヒント。](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-investigate-risk#anomalous-token-and-token-issuer-anomaly-detections)
 
 #### 見慣れないサインイン プロパティ
 
@@ -453,7 +477,7 @@ Microsoft Entra 脅威インテリジェンスは、ユーザーにとって通�
 
 - リアルタイムまたはオフラインで計算
 - ライセンス要件: Microsoft Entra ID P2
-- [異常なトークンの検出の調査に関するヒント。](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-investigate-risk#anomalous-token-and-token-issuer-anomaly-detections)
+- [異常なトークン検出を調査するためのヒント。](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-investigate-risk#anomalous-token-and-token-issuer-anomaly-detections)
 
 #### 異常なユーザー アクティビティ
 
@@ -477,7 +501,7 @@ Microsoft Entra 脅威インテリジェンスは、ユーザーにとって通�
 - オフラインで計算される
 - ライセンス要件: Microsoft Entra ID Free または Microsoft Entra ID P1
 - オンプレミス [のパスワードにパスワード ハッシュ同期 (PHS)](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-password-hash-synchronization) が必要
-- [漏洩した資格情報の検出の調査に関するヒント。](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-investigate-risk#leaked-credentials-detections)
+- [漏洩した資格情報の検出を調査するためのヒント。](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-investigate-risk#leaked-credentials-detections)
 
 #### Microsoft Entra の脅威インテリジェンス (ユーザー)
 
@@ -485,7 +509,7 @@ Microsoft Entra 脅威インテリジェンスは、ユーザーにとって通�
 
 - オフラインで計算される
 - ライセンス要件: Microsoft Entra ID Free または Microsoft Entra ID P1
-- [Microsoft Entra 脅威インテリジェンスの検出の調査に関するヒント。](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-investigate-risk#microsoft-entra-threat-intelligence)
+- [脅威インテリジェンス検出Microsoft Entra調査するためのヒント。](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-investigate-risk#microsoft-entra-threat-intelligence)
 
 #### プライマリ更新トークン (PRT) へのアクセス試行の可能性
 
@@ -530,24 +554,24 @@ Microsoft Entra 脅威インテリジェンスは、ユーザーにとって通�
 ---
 
 <!-- MSL-PAGE {"url":"entra/id-protection/concept-identity-protection-unified-risk"} -->
-## Microsoft Entra ID 保護の統合されたリスクシグナル - Microsoft Entra ID Protection
+## Microsoft Entra ID 保護での統一されたユーザー リスクシグナル - Microsoft Entra ID Protection
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-protection/concept-identity-protection-unified-risk
 - Service: entra-id-protection
 - Article date: 2026-06-30
-- Summary: 統合リスクシグナルがMicrosoft Entra ID 保護とMicrosoft Defender全体で ID リスクを関連付け、複合ユーザー リスクを計算する方法について説明します。
+- Summary: 統合されたユーザー リスクシグナルが、複合ユーザー リスクを計算するためにMicrosoft Entra ID 保護とMicrosoft Defender全体の ID リスクを関連付ける方法について説明します。
 
-Microsoft Entra ID 保護は、Microsoft Entra ID 保護、Microsoft Defender、およびその他のMicrosoftセキュリティ製品からの相関リスク信号を集計することで、ユーザー リスク評価を強化します。 統一されたリスクシグナルは、個別にアラートを評価する代わりに、製品間で ID 関連のシグナルを関連付け、同じ時間枠内でまとめて評価します。 この複合アプローチは、個々のアラートが見逃す可能性がある調整された攻撃またはステルス攻撃を検出します。
+Microsoft Entra ID 保護は、Microsoft Entra ID 保護、Microsoft Defender、およびその他のMicrosoftセキュリティ製品からの相関リスク信号を集計することで、ユーザー リスク評価を強化します。 統一されたユーザー リスクシグナルは、アラートを分離して評価する代わりに、製品間で ID 関連のシグナルを関連付け、同じ時間枠内でまとめて評価します。 この複合アプローチは、個々のアラートが見逃す可能性がある調整された攻撃またはステルス攻撃を検出します。
 
 その結果、分離されたシグナルに基づいて以前は中程度のリスクとして表示されていたユーザーは、複数の関連する検出を組み合わせると、高リスクに昇格する可能性があります。 これにより、高度または低シグナル攻撃の検出が向上し、特定されたリスクの高いユーザーの数が増え、リスクベースの条件付きアクセス ポリシーが自動的にトリガーされる可能性があります。
 
 ### 前提条件
 
-統合リスク シグナルには、次のものが必要です。
+統合ユーザー リスクシグナルには、次のものが必要です。
 
 - **Microsoft Entra ID P2** — ユーザー リスクとサインイン リスク検出、ID 保護ポリシー、リスクベースの条件付きアクセス、高度な ID 分析を有効にします。
-- **Microsoft 365 E5**（推奨）— Microsoft Entra ID P2 に加え、Microsoft Defender for Endpoint、Microsoft Defender for Identity、Microsoft Defender for Office 365、および製品横断のシグナルを完全に関連付けるための Microsoft Purview が含まれます。
-- **Microsoft Defender for Identity** — 構成する必要があります。 Microsoft Defender for Identityなしで統合されたリスクシグナルを有効にしても、ユーザー リスクが複合化されることはありません。
+- **Microsoft 365 E5**（推奨）— Microsoft Entra ID P2 に加え、Microsoft Defender for Endpoint、Microsoft Defender for Identity、Microsoft Defender for Office 365、および完全なクロスプロダクト シグナル相関のための Microsoft Purview が含まれます。
+- **Microsoft Defender for Identity** — 構成する必要があります。 Microsoft Defender for Identityなしで統一されたユーザー リスクシグナルを有効にしても、ユーザー リスクが複合化されることはありません。
 
 #### 必須のロール
 
@@ -555,7 +579,7 @@ Microsoft Entra ID 保護は、Microsoft Entra ID 保護、Microsoft Defender、
 | --- | --- |
 | [セキュリティ管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#security-administrator) | ID 保護とリスク ポリシーの管理 |
 | [条件付きアクセス管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#conditional-access-administrator) | リスクに基づいて適用を構成する |
-| [セキュリティ オペレーター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#security-operator) または [セキュリティ閲覧者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#security-reader) | アラートとインシデントを調査する |
+| [セキュリティ オペレーター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#security-operator)または[セキュリティ閲覧者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#security-reader) | アラートとインシデントを調査する |
 
 ### 複合リスクのしくみ
 
@@ -578,13 +602,13 @@ Microsoft Entra ID 保護は、Microsoft Entra ID 保護、Microsoft Defender、
 相関関係では、次の 4 つの重要な要因が使用されます。
 
 - **キル チェーンの幅** — 複数の攻撃段階 (偵察、資格情報アクセス、横移動) にまたがるアラートは、意図を持つ攻撃者であり、事故ではないことを示します。
-- **アラートの種類** — 異なる製品の複数の異なるアラートの種類によって、誤検知が発生する可能性は低いです。
-- **時間的な集中** — 短い間隔で発生するアラートは、数週間にわたってばらばらに発生するアラートよりも、相互に関連している可能性が高くなります。
-- **製品間の相関関係** — 各製品には、現実の部分的なビューが表示されます。 それらを関連付けると、ギャップが解消され、誤った仮定が減ります。
+- **アラートの多様性** — 異なる製品から複数の異なる種類のアラートが出ている場合、誤検知である可能性は低いです。
+- **時間的収束** — 近い時期に発生するアラートは、数週間にわたって分散して発生するアラートよりも、互いに関連している可能性が高くなります。
+- **製品間の相関関係** — 各製品には、現実の一部しか見えていません。 それらを関連付けると、ギャップが解消され、誤った仮定が減ります。
 
 #### 以前の動作と比較した変更点
 
-以前は、システムは時間の経過と同時にリスクを軽減できましたが、非高度なアラートの蓄積のみに基づいてユーザーのリスク レベルを上げることはできませんでした。 統合されたリスクシグナルを使用すると、Microsoft Entra ID 保護は、同時に発生する複数の中または低信頼信号に基づいて、ユーザーのリスクを**高**に昇格できるようになりました。
+以前は、システムは時間の経過と同時にリスクを軽減できましたが、非高度なアラートの蓄積のみに基づいてユーザーのリスク レベルを上げることはできませんでした。 統合されたユーザー リスク シグナルを使用すると、Microsoft Entra ID 保護は、同時に発生する複数の中または低信頼信号に基づいて、ユーザーのリスクを**高**に昇格できるようになりました。
 
 ### アカウントセットとリンク済みアカウント
 
@@ -596,7 +620,7 @@ Microsoft Defender for Identityは、Microsoft Entra IDアカウント自体だ�
 
 これらのリンクされたアカウントのいずれかがアクティブな攻撃を受けている場合、Microsoft Defender for Identityは引き続き疑わしいアクティビティを検出し、アカウント セットの新しい ID リスクシグナルを発生させます。 これらのシグナルはMicrosoft Entra ID 保護に送り返され、ユーザーの全体的なリスク スコアに再集計されます。
 
-リンクされたMicrosoft Entra アカウントの場合、統合リスクでは、リンクされているすべてのアカウントで**最大リスク レベル**が使用されます。
+リンクされたMicrosoft Entra アカウントの場合、統合ユーザー リスクでは、リンクされているすべてのアカウントで**最大リスク レベル**が使用されます。
 
 Note
 
@@ -614,8 +638,8 @@ Microsoft Entra ID アカウント自体が変更されていない場合でも�
     - ユーザー リスクは**、統合されたリスク シグナル**によって**高**に昇格されました。
 5. リスク **検出の詳細を**表示するには、リスクの高いイベントに関連付けられている [リスク検出] リンクを選択します。
     - **検出の種類**: 統合されたリスクシグナル
-    - **リスク レベル**: 高 (複合)
-    - **リスクの詳細**: Microsoft Entra ID 保護 によりユーザー リスクが引き上げられました
+    - **リスク レベル**: 高（複合）
+    - **リスクの詳細**: Microsoft Entra ID 保護 によりユーザー リスクが昇格しました
 
 Microsoft Defenderでユーザーのアカウントへのリンクを表示するには、[**ユーザー検出**] セクションで **[列の追加と削除**] を選択し、[**追加情報**] を有効にします。
 
@@ -635,9 +659,9 @@ Important
 
 リスクの減衰ロジックが原因で、一部のアラートの同期の問題が発生する可能性があります。 これにより、アラートがMicrosoft EntraまたはMicrosoft Defenderで表示されますが、他のアラートは表示されません。 これにより、24 時間以内に両側でアラートが減衰すると、自動的に解決されます。
 
-リスク検出イベントは、既存のデータ フローに変更を加えずにMicrosoft DefenderおよびMicrosoft Sentinelにストリーミングされます。 統合リスク シグナルが展開されるにつれて、**条件付きアクセスによりブロック** イベントが増えていることに気付くかもしれません。 これは、アラートが個別に評価されたときに、以前は無害と見なされていた調整された攻撃アクティビティをシステムが正しく識別して停止していることを示します。
+リスク検出イベントは、既存のデータ フローに変更を加えずにMicrosoft DefenderおよびMicrosoft Sentinelにストリーミングされます。 統合ユーザー リスクシグナルがロールアウトされると、**Conditional Access によりブロック** イベントが増加する可能性があります。 これは、アラートが個別に評価されたときに、以前は無害と見なされていた調整された攻撃アクティビティをシステムが正しく識別して停止していることを示します。
 
-### 統合リスクシグナルのトラブルシューティング
+### 統合ユーザー リスクシグナルのトラブルシューティング
 
 #### 無視されたリスクが返され続ける
 
@@ -665,16 +689,16 @@ Microsoft Entraでユーザーのリスクを無視しても戻り続ける場�
 
 | シナリオ | アラートが検出されました | 複合なし | 複合あり |
 | --- | --- | --- | --- |
-| セッション Cookie の盗難 | 異常なトークン (Microsoft Entra) + 疑わしい OAuth アプリ (Microsoft Defender for Cloud Apps) | 中程度のリスク (各アラートは個別に評価されます) | **高リスク**（製品間の相関 + キルチェーンの広さ） |
-| マルチステージ攻撃 | 通常とは異なるサインイン (Microsoft Entra ID) + Kerberoasting (Microsoft Defender for Identity) + NTDS.dit のダンプ (Microsoft Defender for Endpoint) | 中程度のリスク (単一の信頼度の高いアラートなし) | **高リスク**（キルチェーンの3段階 + 時間的収束） |
-| 中間者攻撃型 (AiTM) フィッシング | 匿名 IP (Microsoft Entra ID) + AiTM 経由で侵害されたユーザー (Microsoft Defender for Office 365) | 中程度のリスク (Microsoft Entraアラートだけでは信頼度が低い) | **高リスク** (Microsoft Defender アラートによって侵害が確認されます) |
+| セッション Cookie の盗難 | 異常なトークン (Microsoft Entra) + 疑わしい OAuth アプリ (Microsoft Defender for Cloud Apps) | 中程度のリスク (各アラートは個別に評価されます) | **高リスク** (製品間の相関関係 + キル チェーンの幅) |
+| マルチステージ攻撃 | 通常とは異なるサインイン (Microsoft Entra ID) + Kerberoasting (Microsoft Defender for Identity) + NTDS.dit のダンプ (Microsoft Defender for Endpoint) | 中程度のリスク (単一の信頼度の高いアラートなし) | **高リスク** (3 つのキル チェーン ステージ + 時間的収束) |
+| 中間者攻撃型 (AiTM) フィッシング | 匿名 IP (Microsoft Entra ID) + AiTM 経由で侵害されたユーザー (Microsoft Defender for Office 365) | 中程度のリスク (Microsoft Entraアラートだけでは信頼度が低い) | **高リスク** (Microsoft Defender アラートによって侵害が確認されています) |
 
 ### サポートの範囲
 
-統合されたリスクシグナルは、Microsoft Entra ID 保護とMicrosoft Defenderにまたがる。 ケースは、顧客が開始する場所に基づいてトリアージされます。
+統合されたユーザー リスクシグナルは、Microsoft Entra ID 保護とMicrosoft Defenderにまたがる。 ケースは、顧客が開始する場所に基づいてトリアージされます。
 
-- **Microsoft Entra** (ID 保護、条件付きアクセス) 以降: Identity Protection サービス チームが所有しています。
-- **Microsoft Defender以降**: リスク計算にMicrosoft Entra ID 保護シグナルが含まれている場合でも、Defender サポート チームが所有しています。
+- **Microsoft Entra から開始する場合** (ID 保護、条件付きアクセス): ID 保護サービス チームが担当します。
+- **Microsoft Defender から開始した場合**: リスク計算に Microsoft Entra ID 保護 シグナルが含まれている場合でも、Defender サポート チームが所有しています。
 
 調査によって、リンクされたオンプレミスアカウントアクティビティを含むMicrosoft Defenderシグナルによってユーザーリスクが駆動されていることが確認されると、Microsoft Defenderは調査と解決のための所有チームになります。
 <!-- /MSL-PAGE -->
@@ -686,7 +710,7 @@ Microsoft Entraでユーザーのリスクを無視しても戻り続ける場�
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-protection/concept-identity-protection-user-experience
 - Service: entra-id-protection
-- Article date: 2025-10-30
+- Article date: 2026-11-03
 - Summary: 管理者がリスクを許可する場合、ユーザーはどのようにしてリスクを自己修復できますか? そうでない場合のエクスペリエンスは何ですか?
 
 Microsoft Entra ID 保護 と条件付きアクセスを使うと、次のことができます。
@@ -718,13 +742,32 @@ Microsoft Entra ID 保護 と条件付きアクセスを使うと、次のこと
 
 サインインだけでなく、ユーザーが危険にさらされている場合、管理者は条件付きアクセスでユーザー リスク ポリシーを構成して、多要素認証に加えてパスワードの変更を要求できます。 その場合、ユーザーには次の追加画面が表示されます。
 
-[Image: ユーザーのリスクが検出された場合、パスワード変更を示すスクリーンショットがプロンプトで要求されます。]
+[Image: ユーザー リスクが検出されたときにパスワードの変更が必要なプロンプトを示すスクリーンショット。]
 
-#### アダプティブ リスク修復
+#### 適応型リスク修復
 
 アダプティブ リスク修復ポリシーは、パスワード ベースとパスワードレスを含むすべての認証方法に対応します。 このポリシーの許可コントロールには、自動的に**認証の強度を要求する**ことと**サインインの頻度 - 毎回**が含まれています。これにより、セッションが取り消されるたびにユーザーに再認証を求めるメッセージが表示されます。 詳細については、「concept-identity-protection-policies#require-risk-remediation-control-preview」を参照してください。
 
 ユーザーがこのポリシーを有効にしてリスクを修復する必要がある場合、ユーザーはセッションが取り消された直後にサインインする必要があります。 ユーザーがサインインしたばかりで、危険にさらされている場合は、もう一度サインインするように求められます。 リスクは、ユーザーが 2 回目に正常にサインインした後に修復されます。
+
+#### リスク管理のための ID 検証
+
+リスクベースの条件付きアクセス ポリシーで **Identity Verification を必須にする (プレビュー)**を使用する場合、構成されたユーザー リスクまたはサインイン リスク条件を満たすユーザーは、ID 検証チャレンジを完了します。 適切な [ID 確認プロファイル](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-verified-id#create-and-manage-identity-verification-profiles)プロバイダー、および資格情報の種類が前提条件となります。 復旧プロファイルは、リスク修復の対象として自動的には対象にはなりません。
+
+次の例は、**追加認証が必要な**割り込みを示しています。 シナリオのプロファイルでサポートされている資格情報の種類を使用します。
+
+[Image: ユーザーに対し、Microsoft Authenticator で手続きを継続するよう促す john.doe@contoso.com における ID 確認の中断の例。]
+
+このフローは、アダプティブ **Require risk remediation** フローとは無関係です。 検証チャレンジによってセッションが無効化されたり、適応型修復と同様の再認証手順が求められたりすると想定しないでください。
+
+承認済みのテスト ユーザーで体験を検証するには:
+
+1. 想定されるリスク ポリシーが適用され、意図した検証チャレンジが提示されることを確認します。
+2. 要求された資格情報の提示と検証を完了してください。 資格情報が必要な場合は、その資格情報の種類でサポートされている発行パスに従います。 資格情報の発行だけでは、検証は完了しません。
+3. ジャーニーの指示にしたがって、元のアクセス試行に戻るか、再開します。 取り消し、検証エラー、資格情報の不足または使用不可といったケースを個別にテストします。
+4. アクセスの決定と検証の結果を個別に確認します。 確認を完了できない場合は、組織のサポート窓口を利用してください。
+
+検証が成功すると、トリガー ポリシーのリスク条件に応じて、ユーザー のリスクまたはサインイン リスクが軽減されます。 検証に失敗しても、リスクは解消されません。 管理者は、 [対象となるリスク レコードを個別に確認](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-remediate-unblock#validate-identity-verification-remediation)します。アクセスまたは検証が成功しても、すべてのリスクがクリアされたとは限りません。
 
 #### 管理者による危険なサインインの解除
 
@@ -1624,7 +1667,7 @@ Microsoft Entra ID 保護 では、ユーザー リスクとリスク検出の�
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-configure-risk-policies
 - Service: entra-id-protection
-- Article date: 2025-10-30
+- Article date: 2026-10-08
 - Summary: Microsoft Entra ID 保護 でリスク ポリシーを有効にし、構成します。
 
 Microsoft Entra 条件付きアクセスには、2 つの種類の設定可能な[リスク ポリシー](https://learn.microsoft.com/ja-jp/entra/id-protection/concept-identity-protection-policies)があります。 これらのポリシーを使用すると、リスクへの対応を自動化し、リスクが検出されたときにユーザーが自己修復を行えるようにできます。
@@ -1641,8 +1684,16 @@ Microsoft Entra 条件付きアクセスには、2 つの種類の設定可能�
 ### [前提条件]
 
 - Microsoft Entra ID 保護 機能へのフル アクセスには、Microsoft Entra ID P2 または Microsoft Entra スイート ライセンスが必要です。
+
     - 各ライセンスレベルの機能の詳細な一覧については、「 [Microsoft Entra ID 保護 とは」を](https://learn.microsoft.com/ja-jp/entra/id-protection/overview-identity-protection)参照してください。
 - [条件付きアクセス管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#conditional-access-administrator)ロールは、**条件付きアクセス ポリシーを作成または編集**するために必要な最小限の特権ロールです。
+- ポリシーで ID 検証が必要な場合は、ポリシーを構成する前に[適格な ID 検証プロファイルを作成](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-verified-id#create-and-manage-identity-verification-profiles)してください。 **プロファイルの目的**を**すべて**または**検証**に設定し、リスク シナリオに対応したプロバイダーと資格情報の種類を選択します。 **すべて**は、本人確認サービス プロバイダーをすべてサポートしています。テナントが発行した資格情報については、**検証**を選択します。 このリソース アクセス ポリシーには、**Onboarding** または **Recovery** 目的のプロファイルを使用しないでください。
+- ID 検証テストを行うには、対象となるテストユーザー、ID 検証と調査用ビューへのアクセス許可、および該当する [ID 検証ライセンス](https://learn.microsoft.com/ja-jp/entra/fundamentals/licensing#identity-verification)を準備してください。
+- 検証中の検証状態や履歴を確認するには、検証データの収集を有効にしてください。 [検証済み ID 認証方法の前提条件を参照してください](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-verified-id#prerequisites)。
+
+    Note
+
+    本人確認プロファイルを自動的に作成すると、**[本人確認履歴の収集]** が有効になります。それ以外の場合は、認証方法ポリシーの **[確認済み ID]**&gt;**[構成]**&gt;**[データ コレクション]** で有効にします。
 
 ### 許容されるリスク レベルの選択
 
@@ -1672,14 +1723,16 @@ Microsoft は、以下のリスク ポリシー構成で組織を保護するこ
 
 [ **リスクの修復が必要]** を選択すると、次の 2 つの設定が自動的に適用されます。
 
-- **認証強度を要求する**は、承認制御として自動的に選択されます。
+- 許可コントロールとして、**認証の強度を要求する**が自動的に選択されます。
 - **サインインの頻度 - 毎回** 、セッション コントロールとして自動的に適用されます。
 
 #### サインインのリスク ポリシー
 
 サインイン リスク レベルが **中** または **高**の場合は、Microsoft Entra 多要素認証が必要です。 この構成により、ユーザーは、登録済みの認証方法のいずれかを使用して、自分自身であることを証明し、サインイン リスクを軽減できます。
 
-また、危険なサインインの再認証を要求するために、 [サインイン頻度セッション制御](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-session-lifetime#require-reauthentication-every-time) を含めることもできます。通常、多要素認証またはパスワードレス認証を使用して成功した "強力な認証" は、リスク レベルに関係なく、サインイン リスクを自己修復する唯一の方法です。
+また、危険なサインインの再認証を要求するために、 [サインイン頻度セッション制御](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-session-lifetime#require-reauthentication-every-time) を含めることもできます。多要素認証を必要とするポリシーの場合、多要素認証またはパスワードレス認証によって強力な認証が成功すると、サインイン リスクが修復されます。
+
+個別の ID 検証の修復手順については、リスクに応じた ID 検証の構成を参照してください。
 
 ### ポリシーを有効にする
 
@@ -1708,7 +1761,7 @@ Microsoft は、以下のリスク ポリシー構成で組織を保護するこ
     3. **完了** を選択します。
 6. [ **ターゲット リソース**&gt;**Include**] で、[ **すべてのリソース ] (以前の [すべてのクラウド アプリ])** を選択します。
 7. **[条件]**&gt;**[ユーザー リスク]** で、**[構成]** を **[はい]**に設定します。
-    1. **[ポリシーを適用するために必要なユーザー リスク レベルを構成する]** で、**[高]** を選びます。 [このガイダンスは Microsoft の推奨事項に基づいており、組織ごとに異なる場合があります](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-configure-risk-policies#choosing-acceptable-risk-levels)
+    1. **[ポリシーを適用するために必要なユーザー リスク レベルを構成する]** で、**[高]** を選びます。 [このガイダンスは、Microsoftの推奨事項に基づいており、組織ごとに異なる場合があります](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-configure-risk-policies#choosing-acceptable-risk-levels)
     2. **完了** を選択します。
 8. **[アクセス制御]**&gt;**[許可]** で、 **[アクセス権の付与]**を選択します。
     1. **リスク修正を要求**を選択します。 **[Require authentication strength** grant control]\(認証強度付与の制御が必要\) が自動的に選択されます。 組織に適した強度を選択します。
@@ -1731,7 +1784,7 @@ Microsoft は、以下のリスク ポリシー構成で組織を保護するこ
     3. **完了** を選択します。
 6. **[Cloud アプリまたはアクション]**&gt;**[含める]** で、**[すべてのリソース] (旧称 "すべてのクラウド アプリ")** を選択します。
 7. **[条件]**&gt;**[ログイン リスク]** で、**[構成]** を **[はい]**に設定します。
-    1. **[このポリシーを適用するサインイン リスク レベルを選択します]** で、 **[高]** と **[中]** を選択します。 [このガイダンスは Microsoft の推奨事項に基づいており、組織ごとに異なる場合があります](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-configure-risk-policies#choosing-acceptable-risk-levels)
+    1. **[このポリシーを適用するサインイン リスク レベルを選択します]** で、 **[高]** と **[中]** を選択します。 [このガイダンスは、Microsoftの推奨事項に基づいており、組織ごとに異なる場合があります](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-configure-risk-policies#choosing-acceptable-risk-levels)
     2. **完了** を選択します。
 8. **[アクセス制御]**&gt;**[許可]** で、 **[アクセス権の付与]**を選択します。
     1. **[認証強度を要求する]** を選択し、一覧から組み込みの認証強度である **[多要素認証]** を選択します。
@@ -1752,7 +1805,7 @@ Microsoft は、以下のリスク ポリシー構成で組織を保護するこ
 ##### パスワードレス サインイン リスク ポリシーを更新する
 
 1. **[ユーザー]**で:
-    1. **含める**、**ユーザーとグループ**を選択し、パスワードレスのユーザーを選択します。
+    1. **[含める]** で、**ユーザーとグループ** を選択し、パスワードなしのユーザーを対象にします。
     2. **[除外]** で、 **[ユーザーとグループ]** を選択し、組織の緊急アクセス用または非常用アカウントを選択します。
     3. **完了** を選択します。
 2. **[クラウド アプリまたは操作]**&gt;**[対象]** で、**[すべてのリソース]** (旧称 [すべてのクラウド アプリ]) を選択します。
@@ -1767,6 +1820,34 @@ Microsoft は、以下のリスク ポリシー構成で組織を保護するこ
     2. **[毎回]** が選択されていることを確認します。
     3. **[選択]** を選びます。
 
+### リスクに対する ID 検証を構成する
+
+**ID 検証の必須化 (プレビュー)**を**ユーザー リスク**または**サインインのリスク**の条件と組み合わせて使用し、リスク修復アクションとして ID 検証を必須にします。 検証が成功すると、トリガーとなったポリシーが対象とするリスク (ユーザーリスクまたはサインイン リスク) が解消されます。 検証に失敗しても、リスクは解消されません。 検証の完了、アクセスの判定、およびリスク レコードをそれぞれ個別に確認します。
+
+独立した**リスク修復の要求**コントロールは、検知された脅威と認証方法に基づいて、適応型の修復を管理します。 本人確認固有のチャレンジではありません。 これら 2 つのコントロールを交換可能なコントロールとして扱ったり、セッションの失効と再認証の動作を一方から他方にコピーしたりしないでください。
+
+展開前には、範囲を限定したテストを実施してください:
+
+1. シナリオのリスク条件、テスト ユーザー、保護されたリソースを定義します。 ユーザー リスクとサインイン リスクには、それぞれ個別のポリシーを作成してください。1 つのポリシーで両方の条件を組み合わせないでください。
+2. そのシナリオに適した ID 検証プロファイルと資格情報の種類を構成します。 **[プロファイルの目的]** を **[すべて]** または **[本人確認]** に設定し、プロファイルがパイロット ユーザーに適用されることを確認します。
+3. [条件付きアクセス管理者](https://entra.microsoft.com)以上として **Microsoft Entra 管理センター**にサインインします。
+4. **Entra ID**&gt;**Conditional Access** に移動し、[**新しいポリシー**] を選択して、わかりやすいポリシー名を入力します。
+5. **[割り当て]** で、 **[ユーザーまたはワークロード ID]** を選択します。 承認されたパイロット ユーザーまたはグループを含め、組織の緊急アクセス アカウントを除外します。
+6. [ **ターゲット リソース**&gt;**含める**] で、パイロットのリソースを選択します。 これはリソースへのアクセス ポリシーであり、**アカウントのオンボードや復旧**などのユーザー アクションを対象としたポリシーではありません。
+7. **条件** で、1 つのリスク条件を設定します。
+
+    - **ユーザー リスク**の場合は、[**構成**] を [**はい**] に設定し、パイロットのユーザー リスク レベルを選択します。
+    - **サインイン リスク**の場合は、[**構成**] を [**はい**] に設定し、パイロットのサインイン リスク レベルを選択します。
+
+    **完了** を選択します。 1 つのポリシーに 2 つのリスク条件を組み合わせないでください。 許容されるリスク レベルの選択を使用して、選択を計画します。
+8. [ **条件**&gt;**Client アプリ**] で、**[構成]** を **[はい]** に設定し、[ **ブラウザー** と **モバイル アプリとデスクトップ クライアント**のみ] を選択します。 レガシ クライアントの種類は、ID 検証のステップアップではサポートされていません。
+9. **アクセス制御**&gt;**許可**で、 **アクセス権の付与**、**ID 検証を要求する**の順に選択し、**選択する**を選択します。 [ **リスクの修復が必要** ] に置き換えたり、コントロールの自動許可とセッション設定が適用されることを想定したりしないでください。
+10. 既存のポリシーとの相互作用と安全なロールアウト ガイダンスを確認します。 資格情報の発行に関する回避策として、広範なリソース除外を設定しないでください。 オンボードと復旧のユーザー アクション構成をリスクベースのリソース アクセス ポリシーにコピーしないでください。
+11. **[ポリシーを有効にする]** を **[レポートのみ]** に設定し、[**作成**] を選択して初期ポリシーへの影響評価を行います。 シナリオの境界については、[リスクベースの ID 検証ポリシーを構成する](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-require-identity-verification#configure-a-risk-based-policy)を参照してください。
+12. 検証の完了、アクセスの可否判定、および予想されるリスクの結果について、それぞれ個別の成功基準を記録します。 このフローに対して、セッションの失効、再認証、またはその他の措置が適用されるかどうかを確認してください。
+13. レポートのみの評価を使用して、適用できるポリシーを確認します。 レポート専用モードでは ID 検証は行われません。 テスト環境において、承認済みのテストケースを用いて、対話型の検証プロセスを個別にテストしてください。ブロックしない評価を行った場合でも、ユーザーが修復を完了したことを証明するわけではありません。 運用環境のユーザーに不必要なリスクを負わせないでください。
+14. [ユーザーの検証プロセス](https://learn.microsoft.com/ja-jp/entra/id-protection/concept-identity-protection-user-experience#identity-verification-for-risk)を確認し、[修復の結果を検証](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-remediate-unblock#validate-identity-verification-remediation)してから、ポリシーを拡大してください。
+
 ### リスク ポリシーを条件付きアクセスに移行
 
 Microsoft Entra ID 保護で有効なレガシ リスク ポリシーが存在する場合は、次のようにそれらを条件付きアクセスに移行することを計画する必要があります。
@@ -1777,9 +1858,9 @@ Microsoft Entra ID 保護 で構成された従来のリスク ポリシーは�
 
 #### 条件付きアクセスへの移行
 
-1. レポート専用モードの条件付きアクセスで、**ユーザー リスクベース**とサインイン リスクベースの同等のポリシーを作成します。 Microsoft の推奨事項と組織の要件に基づき、前の手順または[条件付きアクセス テンプレート](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-policy-common)を使用してポリシーを作成することができます。
+1. 同等のユーザー リスクベース と **サインイン リスクベース** のポリシーを、条件付きアクセスでレポート専用モードのまま作成します。 Microsoft の推奨事項と組織の要件に基づき、前の手順または[条件付きアクセス テンプレート](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-policy-common)を使用してポリシーを作成することができます。
     1. 管理者は、[レポート専用モード](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/howto-conditional-access-insights-reporting)を使用して設定を確認したら、**[ポリシーの有効化]** トグルを **[レポートのみ]** から **[オン]** に移動できます。
-2. ID Protection の古いリスク ポリシーを**無効にします**。
+2. ID Protection で古いリスク ポリシーを**無効にします**。
     1. **ID Protection**&gt;**Dashboard** に移動&gt;**ユーザー リスク**ポリシーまたは**サインイン リスク ポリシーを**選択します。
     2. **[ポリシーの適用]** を **[無効]** に設定します。
 3. [条件付きアクセス](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-policy-common)で必要な場合は、他のリスク ポリシーを作成します。
@@ -1893,7 +1974,7 @@ Invoke-MgDismissRiskyUser -UserIds $riskyUsers.Id
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-investigate-risk
 - Service: entra-id-protection
-- Article date: 2026-05-27
+- Article date: 2026-10-08
 - Summary: Microsoft Entra ID 保護で危険なユーザー、検出、およびサインインを調査する方法について説明します。
 
 Microsoft Entra ID 保護 には、環境内の ID リスクを調査するために使用できる複数のリスク [レポート](https://learn.microsoft.com/ja-jp/entra/id-protection/concept-risk-reports) が用意されています。 イベントの調査は、セキュリティ戦略の弱点を理解して識別するための鍵です。 ID Protection レポートは、ストレージ用にアーカイブすることも、セキュリティ情報およびイベント管理 (SIEM) ツールと統合してさらに分析することもできます。 組織は、Microsoft Defender、Microsoft Sentinel、および Microsoft Graph API の統合を利用して、他のソースとデータを集計することもできます。
@@ -1902,7 +1983,7 @@ Microsoft Entra ID 保護 には、環境内の ID リスクを調査するた�
 
 ### [前提条件]
 
-- Microsoft Entra ID 保護 機能へのフル アクセスには、[Microsoft Entra ID P2 または](https://learn.microsoft.com/ja-jp/entra/id-protection/overview-identity-protection) Microsoft Entra スイート ライセンスが必要です。
+- Microsoft Entra ID 保護機能へのフル アクセスには[、Microsoft Entra ID P2 または Microsoft Entra スイート ライセンス](https://learn.microsoft.com/ja-jp/entra/id-protection/overview-identity-protection)が必要です。
 - [グローバル閲覧者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#global-reader) は、 **リスク レポートを表示**するために必要な最小限の特権ロールです。
 - [レポート閲覧者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#reports-reader) は、 **サインイン ログと監査ログを表示**するために必要な最小限の特権ロールです。
 
@@ -1928,7 +2009,7 @@ Microsoft Entra ID 保護 には、環境内の ID リスクを調査するた�
 
 自己修復がオプションでない場合、管理者はリスクを修復する必要があります。 修復は、パスワード リセットを呼び出し、ユーザーに MFA の再登録、ユーザーのブロック、またはユーザー セッションの取り消しを要求することで行われます。 次のフローチャートは、リスクが検出された後の推奨フローを示しています。
 
-[Image: リスク修復フローを示す図。]
+[Image: リスク修復のフローを示す図。]
 
 リスクが封じ込められたら、リスクを「安全」、「損なわれた」、または「問題なし」としてマークするために、さらに調査が必要になる場合があります。
 
@@ -1939,7 +2020,7 @@ Microsoft Entra ID 保護 には、環境内の ID リスクを調査するた�
         - デバイス - デバイスは登録または準拠していますか?
         - 場所 - ユーザーは別の場所に移動したり、複数の場所からデバイスにアクセスしたりしますか?
         - IP アドレス
-        - **[ユーザ エージェント文字列]**
+        - **ユーザー エージェント文字列**
 2. 使用可能な場合は、他のセキュリティ ツールを使用して調査します。
 
     - [Microsoft Sentinel](https://learn.microsoft.com/ja-jp/azure/sentinel/overview) がある場合は、より大きな問題を示す可能性のある対応するアラートを確認します。
@@ -1953,8 +2034,26 @@ Microsoft Entra ID 保護 には、環境内の ID リスクを調査するた�
         - デバイス
         - 場所
         - IP アドレス
-4. 調査の結果に応じて、ユーザーまたはサインインを侵害の確認済み、安全確認済み、またはリスクの無視としてマークします。 Microsoft Entra 管理センターまたは [Microsoft Graph を使用してプログラムによって](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-simulate-risk#confirm-compromise-using-microsoft-graph)、侵害を確認できます。
-5. [リスクベースの条件付きアクセス ポリシーを設定し](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-configure-risk-policies#enable-policies) 同様の攻撃を防いだり、カバレッジのギャップに対処したりします。
+4. 調査の結果に応じて、ユーザーまたはサインインを侵害の確認済み、安全確認済み、またはリスクの無視としてマークします。 Microsoft Entra 管理センターで、または [Microsoft Graph をプログラムで使用して](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-simulate-risk#confirm-compromise-using-microsoft-graph)、侵害を確認できます。
+5. [リスクベースの条件付きアクセス ポリシーを設定](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-configure-risk-policies#enable-policies)して、同様の攻撃を防いだり、カバレッジのギャップに対処したりします。
+
+### ID 検証の結果を調査する
+
+**Id 検証が必要 (プレビュー)** を使用するリスクベースのポリシーの場合は、検証の完了、ポリシーのアクセス決定、および関連するリスク レコードを個別の結果として調査します。 発行された資格情報、成功したアクセス試行、または登録されたパスキーだけでは、リスクが修復された証拠にはなりません。
+
+ユーザーの確認状態と履歴を表示するには、「[確認済み ID 認証方法の前提条件](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-verified-id#prerequisites)」の説明に従って、確認用データ コレクションを有効にします。
+
+Note
+
+本人確認プロファイルを自動的に作成すると、**[本人確認履歴の収集]** が有効になります。それ以外の場合は、**[認証方法]**&gt;**[ポリシー]**&gt;**[確認済み ID]**&gt;**[構成]**&gt;**[データ コレクション]** にある認証方法ポリシーで有効にします。
+
+1. テストしたアクセス試行に該当するリスク条件、ポリシー、サインイン結果を確認します。
+2. 利用可能な[本人確認の状態と履歴](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-methods-manage#identity-verification-status-and-history)を確認します。 資格情報の発行と提示を、完了した確認の成果と区別します。
+3. 想定される修復の成果について、関連するユーザーリスクまたはサインインリスクのレコードを確認します。 確認が成功すると、サポートされているシナリオでリスクを修復できますが、すべてのリスクがクリアされたという証拠にはなりません。
+4. 検証が成功してもリスクが残っている場合は、調査を続行し、両方の結果を記録します。 検証が成功したという理由だけでリスクを無視しないでください。
+5. 取り消し、検証の失敗、資格情報の欠落または使用不能、元のアクセス試行への戻りを個別のテスト結果として記録します。 自己修復が完了しない場合は、[既存の修復プロセス](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-remediate-unblock#validate-identity-verification-remediation)を使用してください。
+
+[資格情報の来歴](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-passkeys-fido2#credential-provenance)を確認する場合は、プレビュー中はパスキーにのみ適用されることに注意してください。 これは、検証履歴やリスク記録の代わりになるものではありません。 承認された診断証拠のみを収集します。
 
 ### 特定の検出を調査する
 
@@ -2017,7 +2116,7 @@ Microsoft Entra 脅威インテリジェンス リスク検出を調査するに
 
     1. サインインが侵害されていることを確認し、自己修復によってまだ実行されていない場合はパスワード リセットを呼び出します。
     2. 攻撃者がパスワードをリセットしたり、MFA を実行してパスワードをリセットしすべてのトークンを取り消すためのアクセス権を持っている場合は、ユーザーをブロックします。
-    3. [リスクベースの条件付きアクセス ポリシーを設定して、](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-configure-risk-policies#enable-policies) パスワードのリセットを要求するか、リスクの高いすべてのサインインに対して MFA を実行します。
+    3. [リスクベースの条件付きアクセス ポリシーを設定](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-configure-risk-policies#enable-policies)して、リスクの高いすべてのサインインに対し、パスワードのリセットまたは MFA を要求します。
 - ユーザーが職務の範囲で IP アドレスを使用 *することを* 確認した場合は、サインインが安全であることを確認します。
 
 #### パスワード スプレーの検出
@@ -2038,7 +2137,7 @@ Microsoft Entra 脅威インテリジェンス リスク検出を調査するに
 
 #### 漏洩した資格情報の検出
 
-漏洩した資格情報の検出は、確認された資格情報の公開を表すので、常に高リスクです。 この検出が発生したら、すぐに調査してください。
+漏洩した資格情報の検出は、確認された資格情報の公開を表すので、常に高リスクです。 この検出が作動したら、すぐに調査してください。
 
 この検出でユーザーの資格情報が漏洩した場合:
 
@@ -2062,7 +2161,7 @@ Microsoft Entra 脅威インテリジェンス リスク検出を調査するに
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-remediate-unblock
 - Service: entra-id-protection
-- Article date: 2026-05-15
+- Article date: 2026-10-08
 - Summary: ユーザーの自己修復を構成し、Microsoft Entra ID 保護で危険なユーザーを手動で修復する方法について説明します。
 
 [リスク調査](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-investigate-risk)を完了したら、リスクの高いユーザーを修復したり、ブロックを解除したりするアクションを実行する必要があります。 [リスクベースのポリシー](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-configure-risk-policies)を設定して、自動修復を有効にしたり、ユーザーのリスク状態を手動で更新したりできます。 Microsoftは、リスクを扱うときに時間が重要であるため、迅速に行動することをお勧めします。
@@ -2082,7 +2181,7 @@ Microsoft Entra 脅威インテリジェンス リスク検出を調査するに
 
 この記事では、次の 2 つの異なるパスワード変更フローを区別します。
 
-- **パスワードの変更 (リスクの修復)**: ユーザーは現在のパスワードを認識し、多要素認証 (MFA) を使用して認証を行い、パスワードを変更します。 これは、リスクベースの条件付きアクセス ポリシーで使用されるメカニズムです。これには、[ **パスワードの変更を要求する]** や [ **リスクの修復** の許可を要求する] の制御が含まれます。 このフローでは、セルフサービス パスワード リセット (SSPR) は使用されません。
+- **パスワードの変更 (リスクの是正)**: ユーザーは現在のパスワードを把握しており、多要素認証 (MFA) で認証した後、パスワードを変更します。 これは、リスクベースの条件付きアクセス ポリシーで使用されるメカニズムです。これには、[ **パスワードの変更を要求する]** や [ **リスクの修復** の許可を要求する] の制御が含まれます。 このフローでは、セルフサービス パスワード リセット (SSPR) は使用されません。
 - **パスワード リセット (SSPR/回復)**: ユーザーは自分のパスワードを認識せず、セルフサービス パスワード リセット (SSPR) または管理者が開始したリセットを使用してアクセスを回復します。 このフローは、アカウントの復旧を目的としています。 SSPR を使用したパスワード リセットによって、ユーザー リスクも修復されます。
 
 ### リスク修復のしくみ
@@ -2098,9 +2197,24 @@ Microsoft Entra 脅威インテリジェンス リスク検出を調査するに
 リスクベースの条件付きアクセス ポリシーを構成すると、ユーザーのリスクとサインイン リスクを修復することが、ユーザーのセルフサービス プロセスになる可能性があります。 この自己修復により、ユーザーはヘルプ デスクまたは管理者に問い合わせる必要なく、自分のリスクを解決できます。 IT 管理者は、リスクを修復するためのアクションを実行する必要がない場合がありますが、自己修復を許可するポリシーを構成する方法と、関連レポートに表示される内容を知る必要があります。 詳細については、以下を参照してください。
 
 - [リスク ポリシーを構成して有効にする](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-configure-risk-policies)
-- [Microsoft Entra ID 保護と条件付きアクセスを使用した自己修復エクスペリエンス](https://learn.microsoft.com/ja-jp/entra/id-protection/concept-identity-protection-user-experience)
+- [Microsoft Entra ID 保護 と条件付きアクセスを使用したセルフ修復エクスペリエンス](https://learn.microsoft.com/ja-jp/entra/id-protection/concept-identity-protection-user-experience)
 - [すべてのユーザーに多要素認証を要求する](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-all-users-mfa-strength)
 - [パスワード ハッシュ同期を実装する](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-password-hash-synchronization)
+
+ID 検証ベースの修復の場合は、[リスク ポリシーを構成](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-configure-risk-policies#configure-identity-verification-for-risk)する前に、リスク シナリオをサポートする[適格な ID 検証プロファイルを作成](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-verified-id#create-and-manage-identity-verification-profiles)します。 **ID 検証を必須にする (プレビュー)** は、ユーザー リスクまたはサインイン リスクのいずれかで使用します。 このコントロールは、「**リスクの修復を要求する**」とは無関係です。アダプティブ コントロールでは本人確認が自動的に要求されることはありません。
+
+#### 本人確認の修復を検証する
+
+ID 検証が成功すると、トリガー ポリシーのリスク条件に応じて、ユーザー リスクまたはサインイン リスクが解消されます。 検証に失敗しても、リスクは解消されません。 資格情報の発行やアクセスをリスクがクリアされた証拠として扱うのではなく、修復の証拠を確認してテストを完了します。
+
+1. テストされたアクセス試行について、該当するポリシーとサインインの結果を確認します。 想定どおりのポリシーが適用され、意図した検証チャレンジが提示されたことを確認します。
+2. ユーザーが[資格情報の提示と確認の体験](https://learn.microsoft.com/ja-jp/entra/id-protection/concept-identity-protection-user-experience#identity-verification-for-risk)を完了したことを確認します。 発行、検証、およびクレデンシャル登録の結果を個別に保持します。
+3. 調査中に利用可能な [検証証拠](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-investigate-risk#investigate-identity-verification-outcomes) と、結果として得られるアクセスの決定を個別に確認します。
+4. 想定される修復の成果について、関連するユーザーリスクまたはサインインリスクのレコードを確認します。 検証によってすべてのリスクが自動的にクリアされると想定しないでください。
+5. 検証が成功してもリスクが残っている場合は、テスト結果でその区別を維持し、調査を続けます。 テストを成功させるためだけにリスクを軽視しないでください。
+6. 検証に失敗した場合、資格情報がない場合、またはサポートされていない修復ケースの場合は、この記事の既存の調査プロセスと管理者による支援を伴う修復プロセスを利用してください。
+
+ポリシーのターゲット設定、検証、アクセス、リスク修復がそれぞれ成功基準を満たしているかどうかを記録します。 ポリシーを展開する前に、資格情報の適格性、アクセス許可、ライセンス、サポートされている修復の成果を確認します。 このコントロールで「**リスクの修復を要求する**」というアダプティブ コントロールのセッション失効または再認証の動作が使用されるものとと想定しないでください。
 
 #### サインイン リスクの自己修復
 
@@ -2131,8 +2245,8 @@ Microsoft Entra 脅威インテリジェンス リスク検出を調査するに
 
 場合によっては、Microsoft Entra ID 保護はユーザーのリスク状態を自動的に無視することもできます。 リスク検出と対応するリスクの高いサインインの両方が、ID Protection によってセキュリティ上の脅威を与えなくなったと識別されます。 この自動介入は、ユーザーが第 2 の要素 (多要素認証 (MFA) など) を提供した場合、またはリアルタイムとオフラインの評価でサインインが危険ではなくなったと判断された場合に発生する可能性があります。 この自動修復により、リスク監視のノイズが軽減されるため、注意が必要な項目に集中できます。
 
-- **リスクの状態**: "リスクあり" -&gt; "却下"
-- **リスクの詳細**: "-" -&gt; 「評価された Microsoft Entra ID 保護 サインイン セーフ"
+- **リスクの状態**: [リスクあり] -&gt; [無視]
+- **リスクの詳細**: "-" -&gt; "Microsoft Entra ID 保護 によりサインインは安全と評価されました"
 
 #### Microsoft による脅威の情報に基づいた修復
 
@@ -2192,8 +2306,8 @@ Microsoft Entra 脅威インテリジェンス リスク検出を調査するに
 
 リスクを修復するために、危険なユーザーにパスワードの変更を要求できます。 これらのユーザーは、リスクベースのポリシーによってパスワードの変更を求められないため、パスワードを変更してもらうには、それらのユーザーに連絡する必要があります。 パスワードの変更方法は、ユーザーの種類によって異なります。
 
-- **Microsoft Entra参加済みデバイスを持つクラウド ユーザーとハイブリッド ユーザー**: MFA サインインが成功した後、セキュリティで保護されたパスワードの変更を実行します。 ユーザーは既に MFA に登録されている必要があります。
-- **オンプレミスまたはハイブリッドに参加しているWindows デバイスを持つHybrid ユーザー**: Windows デバイスの Ctrl-Alt-Delete 画面で、セキュリティで保護されたパスワードの変更を実行します。
+- **Microsoft Entra に参加しているデバイスを持つクラウド ユーザーとハイブリッド ユーザー**: MFA サインインが成功した後、セキュリティで保護されたパスワードの変更を実行します。 ユーザーは既に MFA に登録されている必要があります。
+- **オンプレミスまたはハイブリッドに参加しているWindows デバイスを持つハイブリッド ユーザー**: Windows デバイスの Ctrl -Alt-Delete 画面で、セキュリティで保護されたパスワードの変更を実行します。
     - [ ユーザー リスクのリセットをオンプレミスのパスワード変更を許可する ] 設定を有効にする必要があります。
     - **ユーザーが次回ログオン時にパスワードを変更する必要がある場合**設定がActive Directoryで有効になっている場合、ユーザーは次回サインイン時にパスワードの変更を求められます。 このオプションは、[ クラウドとハイブリッド ユーザーの考慮事項 ] セクションの設定が設定されている場合にのみ使用できます。
 
@@ -2223,9 +2337,9 @@ Microsoft Entra 脅威インテリジェンス リスク検出を調査するに
 
 1. **危険なサインイン**や**危険なユーザー**のレポートからイベントやユーザーを選び、**セキュリティ侵害の確認**を選択します。
 2. リスクベースのポリシーがトリガーされておらず、この記事で説明されているいずれかの方法を使用してリスクが自己修復されなかった場合は、次の 1 つ以上のアクションを実行します。
-    1. パスワードの変更を要求します。
+    1. パスワードの変更を要求する。
     2. 攻撃者がパスワードのリセットやユーザーの多要素認証を実行できると考えられる場合は、ユーザーをブロックします。
-    3. [更新トークンを取り消します](https://learn.microsoft.com/ja-jp/entra/identity/users/users-revoke-access)。
+    3. [リフレッシュ トークンを取り消します](https://learn.microsoft.com/ja-jp/entra/identity/users/users-revoke-access)。
     4. 侵害されたと考えられる [デバイスを無効にします](https://learn.microsoft.com/ja-jp/entra/identity/devices/manage-device-identities)。
     5. [継続的アクセス評価](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-continuous-access-evaluation)を使用している場合は、すべてのアクセス トークンを取り消します。
 
@@ -2266,7 +2380,7 @@ Microsoft Entra ID 保護は、リスクが非常に高い信頼性を持つサ�
 信頼度の高いサインイン リスクに基づいてアカウントのブロックを解除するには、次のオプションがあります。
 
 - **信頼できる場所の設定へのサインインに使用する IP を追加**します。会社の既知の場所からサインインが実行された場合は、信頼できる一覧に IP を追加できます。 詳細については、「 [条件付きアクセス: ネットワーク割り当て](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-assignment-network#trusted-locations)」を参照してください。
-- **先進認証プロトコルを使用**する: サインインがレガシ プロトコルを使用して実行される場合、最新の方法に切り替えると、試行のブロックが解除されます。
+- **モダン認証プロトコルを使用**: サインインがレガシ認証プロトコルを使用して実行される場合、モダン認証方式に切り替えると、そのサインイン試行のブロックが解除されます。
 
 ### オンプレミスのパスワード リセットを許可してユーザー リスクを修復する
 
@@ -2285,7 +2399,7 @@ Microsoft Entra ID 保護は、リスクが非常に高い信頼性を持つサ�
 2. **Protection**&gt;**Identity Protection**&gt;**Settings** に移動します。
 3. [ **オンプレミスのパスワード変更を許可してユーザー リスクをリセットする** ] チェック ボックスをオンにし、[保存] を選択 **します**。
 
-[Image: [オンプレミスのパスワード変更を許可してユーザー リスクをリセットする] のチェックボックスの場所を示すスクリーンショット。]
+[Image: [Allow on-premises password change to reset user risk](ユーザー リスクのリセットをオンプレミスのパスワード変更を許可する) チェックボックスの場所を示すスクリーンショット。]
 
 ### 削除済みのユーザー
 

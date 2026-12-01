@@ -1,7 +1,7 @@
 # Microsoft Learn — Microsoft Entra / External ID・Verified ID (part 2)
 
 Source: https://learn.microsoft.com/ja-jp/entra/
-Pages in this file: 61
+Pages in this file: 60
 
 ---
 
@@ -1253,16 +1253,19 @@ JIT 移行では、アプリケーションは既に外部 ID エンドポイン
 
 - Source: https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-multifactor-authentication-customers
 - Service: entra-external-id / external
-- Article date: 2025-09-16
-- Summary: 多要素認証 (MFA) を消費者および法人顧客向け (CIAM) アプリケーションに追加する方法について説明します。 たとえば、2 つ目の認証要素としてメール ワンタイム パスコードを CIAM サインアップおよびサインイン ユーザー フローに追加します。
+- Article date: 2026-11-11
+- Summary: メール ワンタイム パスコード、SMS、時間ベースのワンタイム パスワード (TOTP) などの多要素認証 (MFA) メソッドを顧客アプリに追加する方法について説明します。
 
-**適用対象**: [Image: 次の内容が外部テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] 外部テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
+多要素認証 (MFA) では、ユーザーがサインアップまたはサインイン中に ID を検証するための 2 つ目の方法を提供するように要求することで、アプリケーションにセキュリティのレイヤーが追加されます。
 
-多要素認証 (MFA) では、ユーザーがサインアップまたはサインイン中に ID を検証するための 2 つ目の方法を提供するように要求することで、アプリケーションにセキュリティのレイヤーが追加されます。 外部テナントでは、2 番目の要素として次の認証方法がサポートされています。
+**外部テナントに適用されます。** 機能のサポートは、認証方法と API または SDK のバージョンによって異なります。 認証[方法の概要](https://learn.microsoft.com/ja-jp/entra/external-id/customers/concept-choose-authentication-approach)で、Microsoftホスト型認証、埋め込みネイティブ認証、Bring Your Own UX (BYO UX) を比較します。 [認証サポート マトリックス](https://learn.microsoft.com/ja-jp/entra/external-id/customers/concept-supported-features-customers#authentication-approach-supportability)で機能の可用性を確認します。
 
-- **ワンタイム パスコードをメール**で送信する: ユーザーが自分のメールとパスワードでサインインすると、電子メールに送信されるパスコードの入力を求められます。 MFA の電子メール ワンタイム パスコードの使用を許可するには、ローカル アカウントの認証方法を *[Email with password]\(パスワード付き電子メール\*) に設定します。 *ワンタイム パスコードを含む電子メール*を選択した場合、プライマリ サインインにこの方法を使用しているお客様は、MFA のセカンダリ検証に使用できません。
-- **SMS ベースの認証**: SMS は第 1 要素認証のオプションではありませんが、MFA の 2 番目の要素として使用できます。 メールとパスワード、電子メールとワンタイム パスコード、または Google、Facebook、Apple などのソーシャル ID を使用してサインインするユーザーは、SMS を使用して 2 回目の検証を求められます。 SMS による MFA には、自動詐欺行為チェックが含まれています。 詐欺の疑いがある場合は、確認のために SMS コードを送信する前に、CAPTCHA を完了して相手がロボットではないことを確認するようにユーザーに依頼します。 また、 [テレフォニー詐欺](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-region-code-opt-in)に対するセーフガードも提供します。 SMS はアドオン機能です。 テナントは、アクティブで有効なサブスクリプションに [リンク](https://learn.microsoft.com/ja-jp/entra/external-id/external-identities-pricing#link-an-external-tenant-to-a-subscription) されている必要があります。 [詳細情報](https://learn.microsoft.com/ja-jp/entra/external-id/customers/concept-multifactor-authentication-customers#sms-based-authentication)
-- **パスキー (FIDO2):**パスキーは、1 つのジェスチャ (顔、指紋、PIN、またはセキュリティ キー) で MFA を満たす、フィッシングに対する耐性のあるパスワードレス認証を提供します。 ユーザーは、パスワードレスのプライマリ サインイン 方法としてパスキーを使用することもできます。 セットアップについては、 [パスキーを使用したサインインに関する説明を](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-sign-in-with-passkey)参照してください。
+以下のユーザー エクスペリエンスでは、Microsoft がホストする認証について説明しています。 テナント ポリシーの構成は共有されますが、ランタイムメソッドと登録のサポートは統合によって異なります。
+
+- **メールのワンタイム パスコード**: ユーザーがメール アドレスとパスワードでサインインすると、メール アドレスに送信されたパスコードの入力を求められます。 MFA の電子メール ワンタイム パスコードの使用を許可するには、ローカル アカウントの認証方法を *[Email with password]\(パスワード付き電子メール\*) に設定します。 *ワンタイム パスコードを含む電子メール*を選択した場合、プライマリ サインインにこの方法を使用しているお客様は、MFA のセカンダリ検証に使用できません。
+- **SMS ベースの認証**: SMS は第 1 要素認証のオプションではありませんが、MFA の 2 番目の要素として使用できます。 メールとパスワード、電子メールとワンタイム パスコード、または Google、Facebook、Apple などのソーシャル ID を使用してサインインするユーザーは、SMS を使用して 2 回目の検証を求められます。 SMS MFA には、自動不正行為チェックが含まれます。 Microsoft がホストするページでは、これらの確認手続きにおいて、SMS コードが送信される前に CAPTCHA の入力が必要になる場合があります。 また、 [テレフォニー詐欺](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-region-code-opt-in)に対するセーフガードも提供します。 SMS はアドオン機能です。 テナントは、アクティブで有効なサブスクリプションに [リンク](https://learn.microsoft.com/ja-jp/entra/external-id/external-identities-pricing#link-an-external-tenant-to-a-subscription) されている必要があります。 [詳細情報](https://learn.microsoft.com/ja-jp/entra/external-id/customers/concept-multifactor-authentication-customers#sms-based-authentication)
+- **時間ベースのワンタイム パスワード (TOTP):** ユーザーは、Microsoft Authenticator または対応しているサードパーティ製認証アプリを登録します。 MFA が必要な場合は、アプリから一時的な確認コードを入力します。
+- **パスキー (FIDO2):**パスキーは、1 つのジェスチャ (顔、指紋、PIN、またはセキュリティ キー) で MFA を満たす、フィッシングに強いパスワードレス認証を提供します。 ユーザーは、パスワードレスのプライマリ サインイン 方法としてパスキーを使用することもできます。 セットアップについては、 [パスキーを使用したサインインに関する説明を](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-sign-in-with-passkey)参照してください。
 
 この記事では、Microsoft Entra 条件付きアクセス ポリシーを作成し、サインアップとサインインのユーザー フローに MFA を追加することで、顧客に MFA を適用する方法について説明します。
 
@@ -1322,6 +1325,24 @@ JIT 移行では、アプリケーションは既に外部 ID エンドポイン
     [Image: 電子メールワンタイム パスコードを有効にするスクリーンショット。]
 6. **[保存] を選択します**。
 
+### MFA メソッドとして TOTP を有効にする
+
+顧客が使用する認証アプリに適用される認証方法ポリシーを有効にします。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に少なくとも[認証ポリシー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#authentication-policy-administrator)としてサインインします。
+2. **[Entra ID]**&gt;**[Authentication メソッド]** に移動します。
+3. Microsoft Authenticatorからの TOTP を許可するには:
+
+    1. **[方法]** で **[Microsoft Authenticator]** を選択します。
+    2. **有効化とターゲット** で、**有効** トグルをオンにし、この方法を使用できるユーザーを含めます。
+    3. [**構成]** で、[**MICROSOFT AUTHENTICATOR OTP の使用を許可**する] を **[はい**] に設定します。
+    4. **[保存] を選択します**。
+4. サポートされているサードパーティ認証アプリの TOTP を許可するには:
+
+    1. **方法** リストで、**サード パーティ製ソフトウェア OATH トークン** を選択します。
+    2. **有効化とターゲット** で、**有効** トグルをオンにし、この方法を使用できるユーザーを含めます。
+    3. **[保存] を選択します**。
+
 ### MFA メソッドとして SMS を有効にする
 
 すべてのユーザーに対して、外部テナントでの SMS 認証方法を有効にします。
@@ -1354,7 +1375,7 @@ JIT 移行では、アプリケーションは既に外部 ID エンドポイン
 - Source: https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-region-code-opt-in
 - Service: entra-external-id / external
 - Article date: 2026-04-17
-- Summary: 顧客を保護するために、一部のリージョンでは、Microsoft Entra External ID の外部テナント向けに SMS テレフォニー検証を受けるため、国コードを有効にする必要があります。
+- Summary: 顧客を保護するために、一部のリージョンでは、Microsoft Entra 外部 ID の外部テナント向けに SMS テレフォニー検証を受けるため、国コードを有効にする必要があります。
 
 **適用対象**: [Image: 次の内容が外部テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] 外部テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
 
@@ -1366,7 +1387,7 @@ Microsoft Graph API `onPhoneMethodLoadStart` イベント ポリシーを使用�
 
 重要
 
-現在、この機能はプレビュー段階にあります。 ベータ版、プレビュー版>一般公開されていないAzureの機能とサービスに適用される法律条項については、[Universal License Terms for Online Services](https://www.microsoft.com/licensing/terms/product/ForOnlineServices/all) を参照してください。
+この機能はプレビュー中です。 プレビュー機能に適用される法的条件については、[Microsoft Azure プレビューの追加使用条件](https://azure.microsoft.com/support/legal/preview-supplemental-terms/)を参照してください。
 
 ### オプトインが必要な国コード
 
@@ -1685,12 +1706,12 @@ HTTP/1.1 201 Created
 
 - Source: https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-sign-in-alias
 - Service: entra-external-id / external
-- Article date: 2026-01-13
+- Article date: 2026-11-11
 - Summary: 顧客 ID とアクセス管理 (CIAM) の外部 ID を使用して、エイリアス/ユーザー名でサインインおよびサインアップする方法について説明します。 ユーザー名をサインイン識別子として有効にし、メール アドレスとユーザー名の両方を持つユーザーを作成する詳細な手順を説明します。
 
-**適用対象**: [Image: 次の内容が外部テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] 外部テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
-
 メール アドレスとパスワードを使用してサインインするユーザーも、ユーザー名とパスワードでサインアップまたはサインインできます。 代替サインイン識別子とも呼ばれるユーザー名には、顧客 ID、アカウント番号、または選択した別の識別子を指定できます。
+
+**外部テナントに適用されます。** 機能のサポートは、認証方法と API または SDK のバージョンによって異なります。 認証[方法の概要](https://learn.microsoft.com/ja-jp/entra/external-id/customers/concept-choose-authentication-approach)で、Microsoftホスト型認証、埋め込みネイティブ認証、Bring Your Own UX (BYO UX) を比較します。 [認証サポート マトリックス](https://learn.microsoft.com/ja-jp/entra/external-id/customers/concept-supported-features-customers#authentication-approach-supportability)で機能の可用性を確認します。
 
 [Image: ユーザー名サインイン オプションのスクリーンショット。]
 
@@ -1698,8 +1719,8 @@ HTTP/1.1 201 Created
 
 - 独自の Microsoft Entra 外部テナントをまだ作成していない場合は、 [今すぐ作成](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-create-external-tenant-portal)します。
 - [アプリを登録します](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app)。
-- [ユーザー フローを作成します](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-user-flow-sign-up-sign-in-customers)。
-- ユーザー フローに[アプリケーションを追加](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-user-flow-add-application)します。
+- [ユーザーフローの作成](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-user-flow-sign-up-sign-in-customers)。
+- [アプリケーションを](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-user-flow-add-application) ユーザー フローに追加します。
 
 ### サインイン識別子ポリシーでユーザー名を有効にする
 
@@ -1746,10 +1767,10 @@ Microsoft Entra 管理センターで既存の外部ユーザーにユーザー�
 6. [ **ID** ] タブの [ **ID** ] セクションで、[ **+ ID の追加**] を選択します。
 7. ドロップダウンから **[ユーザー名]** を選択し、ユーザーに割り当てるユーザー名を入力します。
 
-    [Image: Microsoft Entra 管理センターで既存のユーザーにユーザー名を追加するスクリーンショット。]
+    [Image: Microsoft Entra 管理センターの既存のユーザーにユーザー名を追加するスクリーンショット。]
 8. **[保存]** をクリックして変更を適用します。
 
-## [マイクロソフト グラフ API](#tab/graph-api)
+## [Microsoft Graph API](#tab/graph-api)
 #### Microsoft Graph API を使用してユーザー名を持つユーザーを作成する
 
 [MS Graph エクスプローラー](https://developer.microsoft.com/en-us/graph/graph-explorer)にサインインした後、[Users API](https://learn.microsoft.com/ja-jp/graph/api/user-post-users) を使用して、電子メール アドレスとユーザー名の両方をサインイン識別子として持つユーザーを作成できます。 次の要求例は、電子メール アドレスとユーザー名の両方をサインイン識別子として持つユーザーを作成する方法を示しています。
@@ -1937,14 +1958,14 @@ Content-type: application/json
 
 - Source: https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-sign-in-with-passkey
 - Service: entra-external-id / external
-- Article date: 2026-10-24
+- Article date: 2026-11-11
 - Summary: Microsoft Entra 外部 IDを使用して、コンシューマーおよびビジネス顧客アプリでフィッシングに強く、パスワードなしのサインインに対してパスキー (FIDO2) を有効にする方法について説明します。
-
-**適用対象**: [Image: 次の内容が外部テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] 外部テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
 
 パスキーを使用すると、Microsoft Entra 外部 ID上に構築されたコンシューマー アプリケーションにサインインするためのフィッシングに強い方法が顧客に提供されます。 お客様は、パスワードを記憶したり、ワンタイム コードを入力したりする代わりに、顔、指紋、PIN、またはセキュリティ キーを使用できます。
 
-外部テナントでは、次の 2 つの方法でパスキーを使用できます。
+**外部テナントに適用されます。** 機能のサポートは、認証方法と API または SDK のバージョンによって異なります。 認証[方法の概要](https://learn.microsoft.com/ja-jp/entra/external-id/customers/concept-choose-authentication-approach)で、Microsoftホスト型認証、埋め込みネイティブ認証、Bring Your Own UX (BYO UX) を比較します。 [認証サポート マトリックス](https://learn.microsoft.com/ja-jp/entra/external-id/customers/concept-supported-features-customers#authentication-approach-supportability)で機能の可用性を確認します。
+
+外部テナントでMicrosoftホストされる認証の場合は、次の 2 つの方法でパスキーを使用できます。
 
 - **パスワードなしのサインイン。** ユーザーが自分のメールまたはユーザー名を入力します。 パスキーを使用できる場合は、顔、指紋、PIN、またはセキュリティ キーを使用してサインインするように求められます。 パスキーは第 1 要素認証を完了し、多要素認証 (MFA) 要件も満たします。
 - **MFA 用のパスキー。** ユーザーは、メールまたはユーザー名とパスワードを使用してサインインします。 パスキーが登録されている場合、パスキーを使用して MFA を完了します。これは、従来の検証方法に代わるフィッシング対策の代替手段です。 MFA オプションの詳細については、 [外部テナントでの MFA に関するページを](https://learn.microsoft.com/ja-jp/entra/external-id/customers/concept-multifactor-authentication-customers)参照してください。
@@ -1953,7 +1974,6 @@ Content-type: application/json
 
 - Microsoft Entra の外部テナント。 [無料試用版を作成](https://aka.ms/ciam-free-trial) するか、既存の外部テナントを使用します。
 - パスキー ポリシーを構成するための少なくとも [認証ポリシー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#authentication-policy-administrator) ロールを持つアカウント。
-- テナント用に構成された [カスタム URL ドメイン](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-custom-url-domain) 。 パスキーは、カスタム URL を証明書利用者として登録されます。
 - アプリケーションに関連付けられている [サインアップとサインインのユーザー フロー](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-user-flow-sign-up-sign-in-customers) 。
 - 外部テナントに[登録](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app)され、サインアップおよびサインインのユーザー フローに追加されたアプリ。
 
@@ -1985,8 +2005,8 @@ Content-type: application/json
 3. **[既定のパスキー プロファイル**] を選択するか、[**+ パスキー プロファイルの追加]** を選択して新しいパスキー プロファイルを作成します。
 4. プロファイルを構成します。
 
-    - **パスキーの種類** - 柔軟性を最大限 **に高めるために、[同期済み** ] と [ **デバイスバインド** ] の両方を選択します。
-    - **構成証明を強制する** — コンシューマー向けのシナリオでは **いいえ** に設定します (同期済みのパスキーを許可します)。 規制対象環境の場合のみ **、[はい** ] に設定します。
+    - **パスキーの種類** — 最大限の柔軟性を得るには、**同期済み** と **デバイスバインド** の両方を選択します。
+    - **構成証明の適用** — コンシューマー シナリオでは **いいえ** に設定します (同期されたパスキーを許可します)。 規制対象環境の場合のみ **、[はい** ] に設定します。
     - **キーの制限** - AAGUID によって特定の認証子を許可またはブロックする必要がない限り、無効のままにします。
 5. [ **ターゲット]** で、プロファイルを適切なユーザー グループに割り当てます。
 6. **保存**を選びます。
@@ -2002,13 +2022,7 @@ Content-type: application/json
 - 登録されているパスキーを表示します。
 - パスキーを削除します。
 
-委任されたアクセス許可を持つセルフサービス削除には、[Delete a credential method](https://learn.microsoft.com/ja-jp/entra/identity-platform/reference-credential-management-api#delete-a-credential-method) エンドポイントを使用します。
-
-アプリでパスキー管理をサポートするには、[パスキー認証情報管理サンプル アプリ](https://github.com/Azure-Samples/ms-identity-ciam-native-javascript-samples/tree/main/passkey-sample)を使用します。 このサンプルでは、委任されたアクセス許可を持つ資格情報管理 API を使用して、サインインしているユーザーが自分のパスキーを一覧表示して登録する方法を示します。 サンプルのREADMEの手順に従って、アプリを設定して実行してください。
-
-Important
-
-サンプルの削除フローでは、依然として、高い特権を持つアプリケーションのアクセス許可とブラウザー コード内のクライアント シークレットを使用する Microsoft Graph が使用されています。 テスト テナントでのみサンプルを実行します。 運用環境にデプロイしないでください。
+アプリでパスキー管理をサポートするには、[パスキー認証情報管理サンプル アプリ](https://github.com/Azure-Samples/ms-identity-ciam-native-javascript-samples/tree/main/passkey-sample)を使用します。 このサンプルでは、委任されたアクセス許可を持つ資格情報管理 API を使用して、サインインしているユーザーが自分のパスキーを一覧表示、登録、削除する方法を示します。 サンプルのREADMEの手順に従って、アプリを設定して実行してください。
 
 ### ユーザー エクスペリエンス
 
@@ -2022,7 +2036,7 @@ Important
 2. ユーザーは設定ページに移動して資格情報を管理し、パスキーを追加するオプションを選択します。
 3. ユーザーが MFA を完了します。 直近 5 分以内に MFA を完了している必要があります。
 4. ブラウザーには、ネイティブパスキー作成ダイアログが表示されます。 ユーザーは、次のいずれかのオプションを選択します。
-    - **Same device** — Windows Hello、iCloud キーチェーン、Google パスワード マネージャー、または 1Password や Bitwarden などのサードパーティ プロバイダー。
+    - **同じデバイス** - Windows Hello、iCloud キーチェーン、Google パスワード マネージャー、または 1Password や Bitwarden などのサードパーティプロバイダー。
     - **デバイス間** — QR コードをスキャンして、電話またはタブレットから登録します。
     - **セキュリティ キー** - FIDO2 ハードウェア キーを挿入またはタップします。
 5. ユーザーは、顔、指紋、PIN、またはセキュリティ キーを使用して検証を完了します。
@@ -2075,7 +2089,7 @@ Important
 
 | タイプ | サポートされているプロバイダー |
 | --- | --- |
-| **デバイス固定** | Windows Hello、FIDO2 セキュリティ キー (YubiKey、Feitian など) |
+| **デバイスバインド** | Windows Hello、FIDO2 セキュリティ キー (YubiKey、Feitian など) |
 | **同期済み** | Apple iCloud キーチェーン、Google パスワード マネージャー、1Password、Bitwarden |
 
 デバイスに紐づけられたパスキーは、1台の物理デバイスのみに保存され、そのデバイスから外に出ることはありません。 同期されたパスキーは暗号化され、クラウド プロバイダーにリンクされているすべてのデバイスで使用できます。
@@ -2403,28 +2417,28 @@ Azure ポータルを使用してアプリケーション ロールにユーザ�
 ---
 
 <!-- MSL-PAGE {"url":"entra/external-id/customers/how-to-user-flow-sign-up-sign-in-customers"} -->
-## ユーザー フローを作成する - Microsoft Entra External ID
+## サインアップとサインインのユーザー フローを作成する - Microsoft Entra External ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-user-flow-sign-up-sign-in-customers
 - Service: entra-external-id / external
-- Article date: 2025-09-16
-- Summary: コンシューマーやビジネス顧客向けにサインアップとサインインのユーザー フローを追加します。 外部テナントのアプリ向けに、ブランド化されたカスタマイズ済みのユーザー エクスペリエンスを作成します。
+- Article date: 2026-11-11
+- Summary: Microsoft Entra 外部 ID ユーザー フローを作成して、サインアップとサインインの方法を構成し、外部テナント内のアプリの顧客属性を収集します。
 
-**適用対象**: [Image: 次の内容が外部テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] 外部テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
+ユーザー フローは、顧客がアプリケーションにサインアップしてサインインする方法と、収集する属性を定義します。
 
-ヒント
+**外部テナントに適用されます。** 機能のサポートは、認証方法と API または SDK のバージョンによって異なります。 認証[方法の概要](https://learn.microsoft.com/ja-jp/entra/external-id/customers/concept-choose-authentication-approach)で、Microsoftホスト型認証、埋め込みネイティブ認証、Bring Your Own UX (BYO UX) を比較します。 [認証サポート マトリックス](https://learn.microsoft.com/ja-jp/entra/external-id/customers/concept-supported-features-customers#authentication-approach-supportability)で機能の可用性を確認します。
 
-ユーザー フローは、Microsoft Entra 管理センター両方の認証方法で同じ方法で作成されます。 この記事の手順では、アプリで**ブラウザー委任認証** (Microsoft ホスト型サインイン ページ) または**ネイティブ認証** (アプリに組み込まれているサインイン UI) のどちらを使用するかが適用されます。 実行時にアプリをユーザー フローと統合する方法は、アプローチによって異なります。 詳細については、「 [認証方法の選択」を](https://learn.microsoft.com/ja-jp/entra/external-id/customers/concept-choose-authentication-approach)参照してください。
+メールとパスワード、ワンタイム パスコード、 [Google](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-google-federation-customers)、 [Facebook](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-facebook-federation-customers)、 [Apple](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-apple-federation-customers) のソーシャル アカウント、カスタム [OpenID Connect (OIDC) フェデレーション](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-custom-oidc-federation-customers)などの方法を構成します。 [方法と体験の比較](https://learn.microsoft.com/ja-jp/entra/external-id/customers/concept-supported-features-customers#methods-and-journeys-by-approach)で、統合の利用可否を確認します。
 
-アプリケーションにユーザー フローを追加することで、顧客向けの簡単なサインアップとサインインのエクスペリエンスを作成できます。 ユーザー フローでは、ユーザーが従う一連のサインアップ手順と、使用できる一連のサインイン方法 (電子メールとパスワード、ワンタイム パスコード、Google、facebook、Apple) のソーシャル アカウント、またはカスタム OIDC フェデレーションを定義します。 また、一連のユーザー組み込み属性から選択するか、独自のカスタム属性を追加することで、サインアップ時に顧客から情報を収集することもできます。
+この記事に記載されているページ レイアウトの設定と**サインインを維持しますか？**のガイダンスは、Microsoft がホストするページに適用されます。
 
-この記事では、サインインとサインアップのユーザー フローを作成する方法について説明します。 ユーザー フローを作成したら、次の手順として [、アプリケーションをユーザー フローに追加](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-user-flow-add-application)します。 顧客に提供する複数のアプリケーションがある場合は、複数のユーザー フローを作成できます。 または、多くのアプリケーションで同じユーザー フローを使用できます。 ただし、アプリケーションに指定できるユーザー フローは 1 つだけです。
+開始する前に、外部テナントの前提条件とオプションのサインイン方法を確認します。 ユーザー フローを作成したら、 [アプリケーションをユーザー フローに追加します](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-user-flow-add-application)。 複数のアプリケーションで 1 つのユーザーフローを共有することは可能ですが、各アプリケーションが持つことができるユーザーフローは 1 つだけです。
 
 ### 前提条件
 
-- **Microsoft Entra 外部テナント**: 開始する前に、Microsoft Entra 外部テナントを作成します。 [無料試用版](https://aka.ms/ciam-free-trial?wt.mc_id=ciamcustomertenantfreetrial_linkclick_content_cnl)を設定することも、Microsoft Entra ID で新しい外部テナントを作成することもできます。
-- **電子メールワンタイム パスコードが有効 (省略可能)**: ユーザーがサインインするたびにメール アドレスとワンタイム パスコードを使用する場合は、テナント レベルで電子メール ワンタイム パスコードが有効になっていることを確認します ( [Microsoft Entra 管理センター](https://entra.microsoft.com/)で、 **外部 ID**&gt;**All Identity Providers**&gt;**Email One-time-passcode** に移動します)。
-- **定義されたカスタム属性 (省略可能):** ユーザー属性は、セルフサービス サインアップ時にユーザーから収集された値です。 Microsoft Entra ID には組み込みの属性セットが付属していますが、 [サインアップ時に収集するカスタム属性を定義](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-define-custom-attributes)できます。 カスタム属性を事前に定義して、ユーザー フローを設定するときに使用できるようにします。 または、後で作成して追加することもできます。
+- **Microsoft Entra外部テナント**: 開始する前に、Microsoft Entra外部テナントを作成します。 [無料試用版](https://aka.ms/ciam-free-trial?wt.mc_id=ciamcustomertenantfreetrial_linkclick_content_cnl)を設定することも、Microsoft Entra ID で新しい外部テナントを作成することもできます。
+- **電子メール ワンタイム パスコードを有効にする (省略可能):** ユーザーがサインインするたびにメール アドレスとワンタイム パスコードを使用する場合は、テナント レベルで電子メール ワンタイム パスコードが有効になっていることを確認します ([Microsoft Entra 管理センター](https://entra.microsoft.com/)で、**外部 ID**&gt;**All Identity Providers**&gt;**Email One-time-passcode** に移動します)。
+- **定義されたカスタム属性 (オプション)**: ユーザー属性とは、セルフサービスによる登録の際にユーザーから収集される値を指します。 Microsoft Entra ID には組み込みの属性セットが付属していますが、 [サインアップ時に収集するカスタム属性を定義](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-define-custom-attributes)できます。 カスタム属性を事前に定義して、ユーザー フローを設定するときに使用できるようにします。 または、後で作成して追加することもできます。
 - **定義されている ID プロバイダー (省略可能):**[Google](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-google-federation-customers)、 [Facebook](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-facebook-federation-customers) 、または [OIDC ID プロバイダー](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-custom-oidc-federation-customers) とのフェデレーションを事前に設定し、ユーザー フローを作成するときにサインイン オプションとして選択できます。
 
 ### ユーザーフローの作成とカスタマイズ
@@ -2432,6 +2446,8 @@ Azure ポータルを使用してアプリケーション ロールにユーザ�
 顧客がアプリケーションにサインインまたはサインアップするために使用できるユーザー フローを作成するには、次の手順に従います。 これらの手順では、新しいユーザー フローを追加し、収集する属性を選択し、サインアップ ページの属性の順序を変更する方法について説明します。
 
 #### 新しいユーザー フローを追加する
+
+外部テナントでユーザー フローを作成します:
 
 1. [Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインします。
 2. 複数のテナントにアクセスできる場合は、上部メニューの **[設定]** アイコン  を使用して、[ **ディレクトリ + サブスクリプション** ] メニューから外部テナントに切り替えます。
@@ -2442,12 +2458,12 @@ Azure ポータルを使用してアプリケーション ロールにユーザ�
 5. [ **作成** ] ページで、ユーザー フローの **名前** ("SignUpSignIn" など) を入力します。
 6. [ **ID プロバイダー**] の [ **電子メール アカウント** ] チェック ボックスをオンにし、次のいずれかのオプションを選択します。
 
-    - **パスワード付き電子メール**: 新しいユーザーがサインイン名として電子メール アドレスを使用してサインアップおよびサインインし、パスワードを第 1 要素認証方法として使用できるようにします。 また、サインイン ページでセルフサービス パスワード リセット リンクを表示、非表示、またはカスタマイズするためのオプションを構成することもできます ([詳細を参照](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-customize-branding-customers#to-customize-self-service-password-reset))。 多要素認証を必要とする場合、このオプションを使用すると、電子メールのワンタイム パスコード、SMS テキスト コード、またはその両方を第 2 要素方式として選択できます。
-    - **電子メール ワンタイム パスコード**: 新しいユーザーがサインイン名としてメール アドレスを使用してサインアップおよびサインインし、最初の要素認証方法として電子メール ワンタイム パスコードを使用できるようにします。 多要素認証を必要とする場合、第 2 要素方式として SMS テキスト コードを有効にすることができます。
+    - **パスワード付きメール**: 新しいユーザーがサインイン名として電子メール アドレスを使用してサインアップおよびサインインし、パスワードを第 1 要素認証方法として使用できるようにします。 Microsoft がホストするページでは、[セルフサービス パスワード リセット リンクをカスタマイズ](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-customize-branding-customers#to-customize-self-service-password-reset)することもできます。 多要素認証を必要とする場合、このオプションを使用すると、電子メールのワンタイム パスコード、SMS テキスト コード、またはその両方を第 2 要素方式として選択できます。
+    - **電子メール ワンタイム パスコード**: 新しいユーザーがサインイン名として電子メール アドレスを使用してサインアップおよびサインインし、最初の要素認証方法として電子メール ワンタイム パスコードを使用できるようにします。 多要素認証を必要とする場合、第 2 要素方式として SMS テキスト コードを有効にすることができます。
 
     注
 
-    **Microsoft Entra ID サインアップ** オプションは使用できません。これは、お客様が別の Microsoft Entra 組織からのメールを使用してローカル アカウントにサインアップできますが、Microsoft Entra フェデレーションは認証に使用されないためです。 **[Google](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-google-federation-customers)** と **[Facebook](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-facebook-federation-customers)** は、フェデレーションを設定した後でのみ利用できるようになります。 [認証方法と ID プロバイダーの詳細について説明します](https://learn.microsoft.com/ja-jp/entra/external-id/customers/concept-authentication-methods-customers)。
+    **Microsoft Entra ID サインアップ** オプションは使用できません。これは、お客様が別の Microsoft Entra 組織からのメールを使用してローカル アカウントにサインアップできますが、Microsoft Entra フェデレーションは認証に使用されないためです。 **[Google](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-google-federation-customers)** と **[Facebook](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-facebook-federation-customers)** は、フェデレーションを設定した後でのみ利用できるようになります。 [認証方法と ID プロバイダーの詳細を確認する](https://learn.microsoft.com/ja-jp/entra/external-id/customers/concept-authentication-methods-customers)。
 
     [Image: [ユーザー フローの作成] ページの ID プロバイダー オプションのスクリーンショット。]
 7. [ **ユーザー属性**] で、サインアップ時にユーザーから収集する属性を選択します。
@@ -2455,7 +2471,7 @@ Azure ポータルを使用してアプリケーション ロールにユーザ�
     [Image: [ユーザー フローの作成] ページのユーザー属性オプションのスクリーンショット。]
 8. [ **詳細を表示** ] を選択すると、 **役職**、 **表示名**、 **郵便番号**などの属性の完全な一覧から選択できます。
 
-    この一覧には、 [定義したカスタム属性](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-define-custom-attributes)も含まれます。 サインアップ時にユーザーから収集する属性については、それぞれの横にあるチェック ボックスをオンにします。
+    この一覧には、 [定義したカスタム属性](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-define-custom-attributes)も含まれます。 サインアップ時にユーザーから収集する各属性の横にあるチェック ボックスをオンにします。
 
     [Image: [詳細を表示] を選択した後のユーザー属性ペインのスクリーンショット。]
 9. [ **OK] を選択します**。
@@ -2463,9 +2479,9 @@ Azure ポータルを使用してアプリケーション ロールにユーザ�
 
 ### 「サインインしたままにする」を管理する ダイアログを表示する
 
-既定では、ユーザー フローを使用するアプリに顧客がサインインすると、ブラウザー セッション間 **でサインイン** したままにするかどうかを確認するプロンプトが表示されます。 ユーザーが **[はい**] を選択した場合、永続的な認証 Cookie が発行され、ブラウザー セッション間でサインインしたままになります。 [ **いいえ**] を選択すると、非永続的な Cookie が発行されます。
+Microsoftホスト型認証の場合、ユーザー フローを使用するアプリに顧客がサインインすると、既定で**サインインしたままにするプロンプト**が表示されます。 プロンプトは、ブラウザー セッション間でサインインしたままにするかどうかを確認します。 ユーザーが **[はい**] を選択した場合、永続的な認証 Cookie が発行され、ブラウザー セッション間でサインインしたままになります。 [ **いいえ**] を選択すると、非永続的な Cookie が発行されます。
 
-このプロンプトは、すべてのユーザー フローの既定の動作です。 ユーザー フローにカスタム ブランドを適用したり、多要素認証を要求したりしても、プロンプトが表示されるかどうかは変わりません。 条件付きアクセス ポリシーでオーバーライドしない限り、すべてのケースで表示されます。
+Microsoftホストされているページの場合、カスタム ブランド化を適用したり、多要素認証を要求したりしても、プロンプトが表示されるかどうかは変わりません。 既定のプロンプト動作をオーバーライドするには、条件付きアクセス ポリシーを使用します。
 
 プロンプトはユーザー フロー設定ではありません。 変更または抑制するには、顧客とアプリを対象とする条件付きアクセス ポリシーで **永続的なブラウザー セッション** セッション制御を構成します。
 
@@ -3770,10 +3786,10 @@ Important
 
 - Source: https://learn.microsoft.com/ja-jp/entra/external-id/customers/plan-your-migration-from-b2c-to-external-id
 - Service: entra-external-id / external
-- Article date: 2026-03-13
+- Article date: 2026-11-11
 - Summary: AZURE AD B2C から Microsoft Entra 外部 ID に移行する場合は、標準の移行アプローチとハイ スケール互換性 (HSC) モードを選択します。
 
-**適用対象**: [Image: 次の内容が外部テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] 外部テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
+**適用対象**: [Image: 次の内容が外部テナントに適用されることを示す、白いチェック マークが付いた緑色の円のアイコン。] 外部テナント ([詳細情報](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
 
 実装を開始する前に、Azure AD B2C テナントに適した移行アプローチを決定します。 この記事では、標準の移行モードと高スケール互換性 (HSC) モードの選択、重要な決定ポイントの理解、適切な次のステップの検索に役立ちます。 この記事は、移行を計画している Azure AD B2C の既存のお客様を対象としています。 Microsoft Entra 外部 IDを評価する新しい顧客は、[ソリューションの計画](https://learn.microsoft.com/ja-jp/entra/external-id/customers/concept-planning-your-solution)を参照する必要があります。
 
@@ -3800,7 +3816,7 @@ Important
 
 次のデシジョン ツリーを使用して、テナントが HSC モードの対象かどうかを確認します。
 
-[Image: HSC と標準の移行方法の手順を示す、Azure AD B2C の移行デシジョン ツリーのダイアグラム。]
+[Image: HSC および標準移行アプローチの手順を示した、Azure AD B2C の移行デシジョン ツリー図。]
 
 HSC モードの移行は、次 **の条件がすべて** 満たされている場合に適している可能性があります。
 
@@ -3812,7 +3828,7 @@ HSC モードの移行は、次 **の条件がすべて** 満たされている�
 
 | 標準移行 | ハイ スケール互換 (HSC) モードの移行 |
 | --- | --- |
-| **最適な対象:** ほとんどの入居者**一般的なトリガー**: 大規模しきい値未満**ID アプローチ**: 外部 ID への移行の一環として、ユーザー (および必要に応じて資格情報) を移行することを計画する**共存**:非常に大規模な長時間のサイドバイサイド操作用に設計されていません**機能カバレッジ**: 互換性が最も広範です。 | 最適な用途: 非常に大規模な Azure AD B2C テナント**一般的なトリガー**: 最大 500 万以上のディレクトリ オブジェクトとスケールドリブン制約**ID アプローチ**: フェーズでアプリケーションを移行する際に、既存のユーザーと資格情報を維持する**共存**: AZURE AD B2C と外部 ID が同じテナント内で並行して実行され、スキーマの更新が必要になる場合があります**機能の対象範囲**: 現在の重要な機能ギャップ - ソーシャル ID プロバイダーなし、パスキーなし、年齢制限なし、管理ポータル エクスペリエンスなし、制限付き条件付きアクセス。 HSC モードの制限事項を参照してください |
+| **最適**: ほとんどのテナント**一般的なトリガー**: 高スケールのしきい値を下回る**ID アプローチ**: 外部 ID への移行の一環として、ユーザー (および必要に応じて資格情報) の移行を計画します**共存**: 非常に大規模な環境での長期間にわたる並行運用向けには設計されていません**機能カバレッジ**: 最も広範な互換性 | **最適な用途**: 非常に大規模な Azure AD B2C テナント**一般的なトリガー**: 約 500 万以上のディレクトリ オブジェクトとスケールに起因する制約**ID アプローチ**: フェーズでアプリケーションを移行する際に、既存のユーザーと資格情報を維持する**共存**: Azure AD B2C と外部 ID は同じテナント内で並行して実行され、スキーマの更新が必要になる場合があります**機能対応範囲**: 現時点では大きな機能差があります — ソーシャル ID プロバイダーなし、パスキーなし、年齢制限なし、管理ポータル エクスペリエンスなし、条件付きアクセスは限定的です。 HSC モードの制限事項を参照してください |
 
 テナントが HSC モードの適格性条件を満たしている場合は、決定する前に、以下の両方の方法を確認してください。 機能の要件によっては、標準的なアプローチが適している可能性があります。
 
@@ -3835,26 +3851,26 @@ HSC モードの移行は、次 **の条件がすべて** 満たされている�
 #### 一般的な移行パターン
 
 - **ユーザーの一括移行、アプリのカットオーバー**: ユーザーは事前に外部 ID に移行され、アプリケーションは外部 ID に対して認証されるように更新されます。
-- **Just-In-Time (JIT) パスワード移行を使用したユーザーの一括移行**: ユーザーは最初に外部 ID に移行されます。その後、パスワードの検証/移行は、サインインまたはパスワードのリセット中に、時間ボックス化された共存期間にわたって行われます。
-- **Azure AD B2C によって開始された移行**: アプリケーションは、最初はレガシ B2C テナント経由で認証を続行しますが、パスワードはバックグラウンドで段階的に移行され、アプリケーションは外部 ID に切り捨てられます。
+- **Just-In-Time (JIT) パスワード移行を使用したユーザーの一括移行**: ユーザーは最初に外部 ID に移行されます。その後、パスワードの検証/移行は、サインインまたはパスワードのリセット中に、タイム ボックス化された共存期間にわたって行われます。
+- **Azure AD B2C 開始の移行**: アプリケーションは、最初はレガシ B2C テナント経由で認証を続行しますが、パスワードはバックグラウンドで段階的に移行され、その後アプリケーションは External ID に切り替わります。
 
 #### 考慮事項
 
 実装を開始する前に、大まかに次の領域を確認してください。
 
-- **カスタム ビジネス ロジック**: 再作成する必要があるカスタム ポリシー ロジック、トークン/要求の整形、ダウンストリームの依存関係を特定します。
+- **カスタム ビジネス ロジック**: 再作成する必要があるカスタム ポリシー ロジック、トークン/クレームの整形、およびダウンストリームの依存関係を特定します。
 - **ユーザー エクスペリエンス**: 現在のサインイン UX のカスタマイズを確認し、使用する外部 ID エクスペリエンスを決定します。
 - **ID プロバイダー**: ソーシャル ID プロバイダーとエンタープライズ ID プロバイダー、およびフェデレーション要件を一覧表示します。
 - **アクセス制御**: 移行後に同等である必要がある条件付きアクセス ポリシーと条件に注意してください。
 - **アプリケーション レベルの変更**: 移行には、テナント レベルだけでなく、アプリケーション レベルでの変更が必要です。 外部 ID エンドポイントを使用し、それに応じてトークンを検証するには、各アプリケーションを更新する必要があります。 テナントにサード パーティが所有するアプリケーション (顧客が自分のアプリを登録する ISV テナントなど) が含まれている場合は、早い段階でそれらのアプリ所有者と連携します。 すべてのアプリケーションが更新されるまで、移行を完了することはできません。
-- **自動化およびオペレーション**: Microsoft Graph を利用したライフサイクルオペレーション、監視、およびRunbookの計画を立てます。
+- **自動化と運用**: Microsoft Graph に基づくライフサイクル運用、監視、ランブックを計画します。
 
 #### 既知の制限
 
 一部のAzure AD B2C 機能は、Microsoft Entra 外部 IDで利用できない (または完全に利用できない) 場合があります。 移行計画にコミットする前に、これらを確認してください。
 
-- **Age gating**: カスタム ポリシーを使用して年齢ベースの属性（マイナー分類やメジャー分類など）を派生または格納する Azure AD B2C テナントは、代替アプローチを計画する必要があります。 現在、Microsoft Entra 外部 IDでは年齢制限はサポートされていません。
-- **カスタム ポリシー (IEF):** カスタム 認証拡張機能を使用してカスタム ポリシー ロジックを再作成する必要があります。 1 対 1 のパリティは保証されません。
+- **年齢制限**: カスタム ポリシーを使用して年齢に基づく属性 (未成年または成人の分類など) を導出または保存している Azure AD B2C テナントは、代替手段を検討する必要があります。 現在、Microsoft Entra 外部 IDでは年齢制限はサポートされていません。
+- **カスタム ポリシー (IEF)**: カスタム認証拡張機能を使用して、カスタム ポリシー ロジックを再現する必要があります。 1 対 1 のパリティは保証されません。
 
 サービスの制限と機能の違いの完全な一覧については、「 [サービスの制限と制限](https://learn.microsoft.com/ja-jp/entra/external-id/customers/reference-service-limits)」を参照してください。
 
@@ -3910,13 +3926,13 @@ HSC モードでアプリケーションを外部 ID に移行する場合は、
 
 HSC モードでは、Azure AD B2C と Microsoft Entra 外部 ID が同じテナント内で並列に実行されます。 既存のアプリケーションでは引き続き AZURE AD B2C エンドポイントが使用されますが、新規または移行されたアプリケーションでは外部 ID エンドポイントが使用されます。 ユーザーと資格情報は、両方のエクスペリエンスで共有されます。
 
-**ステージ 1:** B2C サービスで現在実行されているすべてのアプリ。
+**ステージ 1:** 現在の B2C サービス上で動作しているすべてのアプリ。
 
-**Stage 2:** 既存の Azure AD B2C テナントで HSC モードが有効になっています。 これは、アプリに影響を与えずに実行されます。 外部 ID サービスで実行するアプリを移行し、他のアプリは B2C に残すようになりました。
+**ステージ 2:** お客様のテナントは、既存の Azure AD B2C テナントで HSC モードが有効になっています。 これは、アプリに影響を与えずに実行されます。 外部 ID サービスで実行するアプリを移行し、他のアプリは B2C に残すようになりました。
 
 [Image: エンドポイントと成果物が一覧表示された B2C から外部 ID へのアプリの移行を示す HSC モード ワークフローの図。]
 
-**Stage 3:** すべてのアプリが完全に外部IDに移動され、あなたのテナントはAzure AD B2Cの廃止に準備が整いました。
+**ステージ 3:** すべてのアプリが完全に External ID に移行され、テナントは Azure AD B2C の提供終了に向けた準備ができています。
 
 Important
 
@@ -3936,9 +3952,9 @@ HSC モードを有効にする前に、これらの制限事項をよく確認�
 
 - 認証コンテキスト、ステップアップ認証、セッション ベースの制御など、高度な条件付きアクセス シナリオ。
 - グループを使用したアプリケーションの割り当て。
-- 現在、パスキー (FIDO2) は HSC モードでは使用できません。 これらは、標準のMicrosoft Entra 外部 IDデプロイで使用できます。 セットアップについては、 [パスキーを使用したサインインに関する説明を](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-sign-in-with-passkey)参照してください。
+- パスキー (FIDO2) は、現在 HSC モードでは利用できません。 これらは、標準のMicrosoft Entra 外部 IDデプロイで使用できます。 セットアップについては、 [パスキーを使用したサインインに関する説明を](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-sign-in-with-passkey)参照してください。
 
-**フェデレーションとエコシステムの統合**
+**フェデレーションとエコシステムの連携**
 
 - ソーシャル ID プロバイダー (Google、Facebook、Apple、および Azure AD B2C で構成されているその他のソーシャル ID プロバイダー)。
 - AZURE AD B2C カスタム ポリシーを使用して構成されたサード パーティの ID プロバイダー。
@@ -3946,13 +3962,13 @@ HSC モードを有効にする前に、これらの制限事項をよく確認�
 
 **セキュリティと不正行為の防止**
 
-- Web ホスト型 (ブラウザーベース) のサインインおよびサインアップ フローに対するサード パーティの不正アクセス防止の統合は、HSC モードではサポートされていません。 ネイティブ認証 API フローは、ネイティブ認証エンドポイントの前にある Web アプリケーション ファイアウォール (WAF) を使用して、サードパーティの不正アクセス保護と統合できます。 実装のガイダンスについては、 [サードパーティのボット保護をネイティブ認証と統合](https://learn.microsoft.com/ja-jp/entra/external-id/customers/tutorial-third-party-bot-protection-native-api-sign-up) し、 [サードパーティのアカウント引き継ぎ保護をネイティブ認証と統合](https://learn.microsoft.com/ja-jp/entra/external-id/customers/tutorial-third-party-account-take-over-protection-native-api)する方法に関する説明を参照してください。
+- Web ホスト型 (ブラウザーベース) のサインインおよびサインアップ フローに対するサード パーティの不正アクセス防止の統合は、HSC モードではサポートされていません。
 
 **ユーザー エクスペリエンスとコンプライアンス**
 
 - 年齢制限。 カスタムポリシーを使用して年齢ベースの属性（マイナー分類やメジャー分類など）を派生させたり、格納したりする Azure AD B2C テナントは、代替アプローチを計画する必要があります。
 
-**管理ポータルのエクスペリエンス**
+**管理者ポータルでの操作**
 
 - 現在、管理の構成と管理は、Microsoft Graphと自動化を使用してプログラムによって実行されます。
 
@@ -4420,7 +4436,7 @@ Visual Studio Code の Microsoft Entra External ID 拡張機能を使用する�
 
 - Source: https://learn.microsoft.com/ja-jp/entra/external-id/customers/reference-user-permissions
 - Service: entra-external-id / external
-- Article date: 2025-03-10
+- Article date: 2026-11-12
 - Summary: 外部テナントでのユーザーの既定のアクセス許可について説明します。
 
 **適用対象**: [Image: 次の内容が外部テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] 外部テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
@@ -4430,8 +4446,8 @@ Visual Studio Code の Microsoft Entra External ID 拡張機能を使用する�
 外部テナントのユーザーの一般的なユース ケースをよりよく理解するために、次のように分類できます。
 
 - **外部ユーザー** は、外部テナントに登録されているアプリを使用するコンシューマーおよびビジネス ユーザーです。 通常、ユーザーの既定のアクセス許可は保持されます。つまり、管理者ロールは割り当てられません。 通常、これらのユーザーはセルフサービス サインアップを通じて作成されますが、Microsoft Entra 管理センターまたは Microsoft Graph の [\[Create new external user](https://learn.microsoft.com/ja-jp/entra/fundamentals/how-to-create-delete-users#create-a-new-external-user)]\(新しい外部ユーザーの作成\) オプションを使用して作成できます。
-- **内部ユーザー** は、通常、Microsoft Entra ロール 割り当てる管理者です。 管理センターまたは Microsoft Graph の [新しいユーザー [の作成](https://learn.microsoft.com/ja-jp/entra/fundamentals/how-to-create-delete-users#create-a-new-user) オプションを使用して、内部ユーザーを作成し、ロールを割り当てることができます。
-- **招待されたユーザー** は、通常、外部テナントに招待する管理者であり、Microsoft Entra ロール 割り当てる管理者です。 ロールが割り当てられない場合は、既定のユーザー アクセス許可を持ちます。 管理センターまたは Microsoft Graph の [外部ユーザーの招待] [オプション](https://learn.microsoft.com/ja-jp/entra/fundamentals/how-to-create-delete-users#invite-an-external-user) 使用して、ユーザーを招待し、ロールを割り当てることができます。
+- **内部ユーザー**は、通常、[Microsoft Entraロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference)を割り当てる管理者です。 管理センターまたは Microsoft Graph の [新しいユーザー [の作成](https://learn.microsoft.com/ja-jp/entra/fundamentals/how-to-create-delete-users#create-a-new-user) オプションを使用して、内部ユーザーを作成し、ロールを割り当てることができます。
+- **招待されたユーザー**は、通常、外部テナントに招待し、[Microsoft Entraロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference)を割り当てる管理者です。 ロールが割り当てられない場合は、既定のユーザー アクセス許可を持ちます。 管理センターまたは Microsoft Graph の [外部ユーザーの招待] [オプション](https://learn.microsoft.com/ja-jp/entra/fundamentals/how-to-create-delete-users#invite-an-external-user) 使用して、ユーザーを招待し、ロールを割り当てることができます。
 
 ユーザーが外部テナントに作成されると、それらはすべて既定のアクセス許可で始まります。 ただし、外部テナント内 [管理タスクを実行する必要があるユーザーには、](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference) Microsoft Entra ロールを割り当てることができます。
 
@@ -4443,10 +4459,12 @@ Visual Studio Code の Microsoft Entra External ID 拡張機能を使用する�
 - 管理者によって作成されたユーザー
 - 招待されたユーザー
 
-| **領域** | **既定のユーザーアクセス許可** |
+| **領域** | **既定のユーザー権限** |
 | --- | --- |
 | ユーザーと連絡先 | - アプリ プロファイル管理エクスペリエンスを使用して独自のプロファイルを読み取って更新する<br>- 自分のパスワードを変更する<br>- ローカル アカウントまたはソーシャル アカウントでサインインする |
 | アプリケーション | - アプリケーションにアクセスする<br>- アプリケーションへの同意を取り消す |
+
+アプリの所有権はサポートされていますが、既定のアクセス許可は従業員テナントとは異なります。 所有者 (招待されたユーザーを含む) には、所有しているアプリ登録の資格情報やその他のプロパティを管理するために、アプリケーション開発者ロールを割り当てる必要があります。 アプリケーション管理者ロールとクラウド アプリケーション管理者ロールは、所有権に関係なく、より広範なアプリケーション管理アクセス許可を提供します。 所有しているアプリ登録のみを管理する必要があるユーザーの場合、Application Developer は最小特権の組み込みロールです。
 
 ### Microsoft Graph API とアクセス許可
 
@@ -4466,22 +4484,36 @@ Visual Studio Code の Microsoft Entra External ID 拡張機能を使用する�
 
 - Source: https://learn.microsoft.com/ja-jp/entra/external-id/customers/samples-ciam-all
 - Service: entra-external-id / external
-- Article date: 2026-10-06
+- Article date: 2026-11-17
 - Summary: サインアップ、サインイン、API を呼び出すアクセス トークンの取得などのシナリオで、アプリをビルドしてMicrosoft Entra 外部 IDと統合する方法について説明します。
 
-Microsoft では、さまざまな種類のアプリケーションを Microsoft Entra 外部 ID に統合する方法を示すコード サンプルを保持しています。 一般的な認証と承認のシナリオ、開発言語、プラットフォームに基づいて、サンプルをダウンロードして使用したり、独自のアプリを構築したりする手順について説明します。 プロジェクトをビルドし (該当する場合)、サンプル アプリケーションを実行する手順が含まれています。 サンプル コード内ではコメントにより、これらのライブラリをアプリケーション内でどのように使用して、外部テナント内で認証と認可を行うかを理解することができます。
+これらのサンプルとガイドを使用して、認証と承認を Microsoft Entra 外部 ID と統合します。 アプリの種類、言語、またはプラットフォームで選択します。 各ガイドでは、サンプルをビルドして実行する方法、または独自のアプリを開発する方法を、統合について説明するコード コメントを付けて示しています。
 
-Tip
+**外部テナントに適用**: 機能のサポートは、認証方法と API または SDK のバージョンによって異なります。 認証[方法の概要](https://learn.microsoft.com/ja-jp/entra/external-id/customers/concept-choose-authentication-approach)で、Microsoftホスト型認証、埋め込みネイティブ認証、Bring Your Own UX (BYO UX) を比較します。 [認証サポート マトリックス](https://learn.microsoft.com/ja-jp/entra/external-id/customers/concept-supported-features-customers#authentication-approach-supportability)で機能の可用性を確認します。
 
-Microsoft Entra 外部 IDでは、2 つの認証方法がサポートされています。**ブラウザー委任認証**は、ユーザーをMicrosoftホスト型サインイン ページにリダイレクトし、**ネイティブ認証を**使用してアプリで直接サインイン UI を構築できます。 この記事のサンプルには、両方が含まれています。 使用する方法がわからない場合は、「 [認証方法の選択」を](https://learn.microsoft.com/ja-jp/entra/external-id/customers/concept-choose-authentication-approach)参照してください。
+**サンプル インベントリ:**このインデックスには、Microsoftホスト型および埋め込みネイティブ認証の例が一覧表示されます。 ここでは、Bring Your Own UX (BYO UX) サンプルは示していません。
 
-Von Bedeutung
+埋め込みネイティブ認証の場合は、 [クイックスタート](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-native-authentication) と [アプリケーション構成ガイド](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-native-authentication-configure-app)から始めます。 既存の統合については、 [SDK の互換性と移行の要件を確認してください](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-migrate-native-authentication-v1-v2#sdk-compatibility)。
 
-パスキー資格情報管理サンプルでは、委任されたアクセス許可を使用して一覧表示と登録を行います。 削除フローでは、Microsoft Graph が使用されており、ブラウザのコード内には高権限のアプリケーション アクセス許可とクライアント シークレットが含まれています。 運用環境ではなく、テスト テナントでのみこのサンプルを実行してください。
+### 埋め込みネイティブ認証
+
+Microsoft Authentication Library (MSAL) インターフェイスには、次のオンボーディング ガイダンスを使用します。 ドキュメントに記載されているパッケージ バージョンとサポートされている継続インターフェイスについては、 [SDK 互換性テーブル](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-migrate-native-authentication-v1-v2#sdk-compatibility) を確認してください。 直接 HTTP 統合を行うには、 [ネイティブ認証 API リファレンス](https://learn.microsoft.com/ja-jp/entra/identity-platform/reference-native-authentication)を使用します。
+
+| プラットフォーム | SDK | Guidance |
+| --- | --- | --- |
+| **JavaScript と TypeScript** | [JavaScript 用 MSAL のリリース](https://github.com/AzureAD/microsoft-authentication-library-for-js/releases)、 `@azure/msal-browser` 5.29.1 以降。 | [JavaScript サンプル](https://github.com/Azure-Samples/ms-identity-ciam-native-javascript-samples)、 [React Next.js クイック スタート](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-native-authentication)、 [ブラウザーの CORS 要件](https://learn.microsoft.com/ja-jp/entra/identity-platform/concept-native-authentication-cors#proxy-contract)。 |
+| **Android** | [ANDROID 用 MSAL](https://github.com/AzureAD/microsoft-authentication-library-for-android/)、 `com.microsoft.identity.client:msal` 8.7.0 以降。 | [Android サンプル](https://github.com/Azure-Samples/ms-identity-ciam-native-auth-android-sample) と [Android SDK の互換性と移行](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-migrate-native-authentication-v1-v2#android-migration)。 |
+| **Apple** | [iOS および macOS リリースの MSAL](https://github.com/AzureAD/microsoft-authentication-library-for-objc/releases)、2.18.1 以降。 | [iOS サンプル](https://github.com/Azure-Samples/ms-identity-ciam-native-auth-ios-sample) と [Apple SDK の互換性と移行](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-migrate-native-authentication-v1-v2#ios-migration)。 |
+
+既存の V1 統合では、 [V1 API リファレンスと SDK ライブラリ リンクを](https://learn.microsoft.com/ja-jp/entra/identity-platform/reference-native-authentication-api-v1)使用できます。 パスキーのサンプルは、ネイティブ認証 API を介したパスキー サインインではなく、個別の資格情報管理統合です。
+
+CORS とプロキシのガイダンスは、埋め込みネイティブ認証と BYO UX Web サイトを使用した SPA からのクロスオリジン ブラウザー API 呼び出しに適用されます。 ネイティブ HTTP トランスポートを使用する Android アプリと iOS アプリでは、CORS プロキシは必要ありません。
 
 ### サンプルとガイド
 
 タブを使って、アプリの種類または優先される言語やプラットフォームでサンプルを並べ替えます。
+
+これらの表には、全体的な機能のサポートではなく、例が示されています。 サンプルが見つからない場合、機能がサポートされていないわけではありません。 可用性については、 [認証サポート マトリックス](https://learn.microsoft.com/ja-jp/entra/external-id/customers/concept-supported-features-customers#authentication-approach-supportability) を確認してください。
 
 ## [アプリの種類別](#tab/apptype)
 #### シングルページ アプリケーション (SPA)
@@ -4490,9 +4522,9 @@ Von Bedeutung
 
 | 言語/プラットフォーム | コード サンプル ガイド | ビルドと統合ガイド |
 | --- | --- | --- |
-| JavaScript | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-single-page-app-sign-in?pivots=external&tabs=javascript-external) • [パスキーの一覧表示と登録 (GitHub サンプル)](https://github.com/Azure-Samples/ms-identity-ciam-native-javascript-samples/tree/main/passkey-sample) | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/tutorial-single-page-app-javascript-prepare-app?tabs=external-tenant) • [パスキーを使用してサインインする](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-sign-in-with-passkey) |
+| JavaScript | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-single-page-app-sign-in?pivots=external&tabs=javascript-external) • [パスキーの一覧表示、登録、削除 (GitHubサンプル)](https://github.com/Azure-Samples/ms-identity-ciam-native-javascript-samples/tree/main/passkey-sample) | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/tutorial-single-page-app-javascript-prepare-app?tabs=external-tenant) • [パスキーを使用してサインインする](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-sign-in-with-passkey) |
 | Angular（アンギュラー） | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-single-page-app-sign-in?pivots=external&tabs=angular-external) | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/tutorial-single-page-apps-angular-prepare-app?tabs=external-tenant) |
-| 反応する | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-single-page-app-sign-in?pivots=external&tabs=react-external) • [パスキーの一覧表示と登録 (GitHub サンプル)](https://github.com/Azure-Samples/ms-identity-ciam-native-javascript-samples/tree/main/passkey-sample) | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/tutorial-single-page-app-react-prepare-app?tabs=external-tenant) • [パスキーを使用してサインインする](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-sign-in-with-passkey) |
+| 反応する | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-single-page-app-sign-in?pivots=external&tabs=react-external) • [パスキーの一覧表示、登録、削除 (GitHubサンプル)](https://github.com/Azure-Samples/ms-identity-ciam-native-javascript-samples/tree/main/passkey-sample) | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/tutorial-single-page-app-react-prepare-app?tabs=external-tenant) • [パスキーを使用してサインインする](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-sign-in-with-passkey) |
 
 #### Web アプリ
 
@@ -4523,7 +4555,7 @@ Von Bedeutung
 | ASP.NET (マウイ島) | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-desktop-app-sign-in?pivots=external&tabs=wpfdotnet-maui-external) | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/tutorial-desktop-app-maui-sign-in-prepare-app) |
 | .NET (MAUI) WPF | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-desktop-app-sign-in?pivots=external&tabs=wpfdotnet-wpf-external) | --- |
 
-#### モバイル: ブラウザー委任認証
+#### モバイル: Microsoftホスト型認証
 
 これらのサンプルと攻略ガイドでは、Microsoft Entra 外部 ID と統合する、ブラウザー委任認証を使用したパブリック クライアント モバイル アプリケーションを作成する方法を示します。
 
@@ -4533,22 +4565,18 @@ Von Bedeutung
 | Android (Kotlin) | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-mobile-app-sign-in?pivots=external&tabs=android-external) • [ユーザーのサインインと API の呼び出し](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-mobile-app-call-api?pivots=external&tabs=android-external) | • [ユーザーのサインイン、API の呼び出し](https://learn.microsoft.com/ja-jp/entra/external-id/customers/tutorial-mobile-app-android-kotlin-prepare-tenant) |
 | iOS (Swift) | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-mobile-app-sign-in?pivots=external&tabs=ios-macos-external) • [ユーザーのサインインと API の呼び出し](https://learn.microsoft.com/ja-jp/entra/external-id/customers/sample-mobile-app-ios-swift-sign-in-call-api) | • [ユーザーのサインイン、API の呼び出し](https://learn.microsoft.com/ja-jp/entra/identity-platform/tutorial-mobile-app-ios-swift-prepare-tenant?pivots=external) |
 
-#### デスクトップ: ネイティブ認証
+#### デスクトップ: 埋め込みネイティブ認証
 
-これらのサンプルと攻略ガイドでは、Microsoft Entra 外部 ID に統合するデスクトップ アプリケーションを記述する方法を示します。
+macOS の場合は、 [MSAL iOS/macOS SDK リファレンス](https://azuread.github.io/microsoft-authentication-library-for-objc/) と [Apple SDK の互換性と移行に](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-migrate-native-authentication-v1-v2#ios-migration)関するガイダンスを使用してください。
 
-| 言語/プラットフォーム | コード サンプル ガイド | ビルドと統合ガイド |
-| --- | --- | --- |
-| macOS (Swift) | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-native-authentication-macos-sign-in) | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/tutorial-native-authentication-prepare-ios-macos-app) |
+#### モバイル: 埋め込みネイティブ認証
 
-#### モバイル: ネイティブ認証
-
-これらのサンプルと攻略ガイドでは、Microsoft Entra 外部 ID と統合する、ネイティブ認証を使用したパブリック クライアント モバイル アプリケーションを作成する方法を示します。
+応答駆動型の統合を実装する場合は、オンボーディング ガイダンスと併せて、これらのサンプルを使用してください。
 
 | 言語/プラットフォーム | コード サンプル ガイド | ビルドと統合ガイド |
 | --- | --- | --- |
-| Android (Kotlin) | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-native-authentication-android-sign-in) • [ユーザーのサインインと API の呼び出し](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-native-authentication-android-call-api) | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/tutorial-native-authentication-prepare-android-app) |
-| iOS (Swift) | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-native-authentication-ios-sign-in) • [ユーザーのサインインと API の呼び出し](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-native-authentication-ios-call-api) | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/tutorial-native-authentication-prepare-ios-macos-app) |
+| Android (Kotlin) | • [Android サンプル](https://github.com/Azure-Samples/ms-identity-ciam-native-auth-android-sample) | • [SDK の互換性と移行](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-migrate-native-authentication-v1-v2#android-migration) |
+| iOS (Swift) | • [iOS サンプル](https://github.com/Azure-Samples/ms-identity-ciam-native-auth-ios-sample) | • [SDK の互換性と移行](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-migrate-native-authentication-v1-v2#ios-migration) |
 
 #### デーモン
 
@@ -4570,8 +4598,8 @@ Von Bedeutung
 
 | アプリの種類 | コード サンプル ガイド | ビルドと統合ガイド |
 | --- | --- | --- |
-| モバイル: ブラウザー委任認証 | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/external-id/customers/sample-mobile-app-android-kotlin-sign-in) • [ユーザーのサインインと API の呼び出し](https://learn.microsoft.com/ja-jp/entra/external-id/customers/sample-mobile-app-android-kotlin-sign-in-call-api) | • [ユーザーのサインイン、API の呼び出し](https://learn.microsoft.com/ja-jp/entra/external-id/customers/tutorial-mobile-app-android-kotlin-prepare-tenant) |
-| モバイル: ネイティブ認証 | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-native-authentication-android-sign-in) • [ユーザーのサインインと API の呼び出し](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-native-authentication-android-call-api) | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/tutorial-native-authentication-prepare-android-app) |
+| モバイル: Microsoftホスト型認証 | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/external-id/customers/sample-mobile-app-android-kotlin-sign-in) • [ユーザーのサインインと API の呼び出し](https://learn.microsoft.com/ja-jp/entra/external-id/customers/sample-mobile-app-android-kotlin-sign-in-call-api) | • [ユーザーのサインイン、API の呼び出し](https://learn.microsoft.com/ja-jp/entra/external-id/customers/tutorial-mobile-app-android-kotlin-prepare-tenant) |
+| モバイル: 埋め込みネイティブ認証 | • [Android サンプル](https://github.com/Azure-Samples/ms-identity-ciam-native-auth-android-sample) | • [SDK の互換性と移行](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-migrate-native-authentication-v1-v2#android-migration) |
 
 #### ASP.NET Core
 
@@ -4585,7 +4613,7 @@ Von Bedeutung
 | アプリの種類 | コード サンプル ガイド | ビルドと統合ガイド |
 | --- | --- | --- |
 | デスクトップ | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-desktop-app-sign-in?pivots=external&tabs=wpfdotnet-maui-external) | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/tutorial-desktop-app-maui-sign-in-prepare-app) |
-| モバイル: ブラウザー委任認証 | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-mobile-app-sign-in?pivots=external&tabs=android-netmaui-external) | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/external-id/customers/tutorial-mobile-app-maui-sign-in-prepare-tenant) |
+| モバイル: Microsoftホスト型認証 | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-mobile-app-sign-in?pivots=external&tabs=android-netmaui-external) | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/external-id/customers/tutorial-mobile-app-maui-sign-in-prepare-tenant) |
 
 #### Python、Django
 
@@ -4603,15 +4631,15 @@ Von Bedeutung
 
 | アプリの種類 | コード サンプル ガイド | ビルドと統合ガイド |
 | --- | --- | --- |
-| モバイル: ブラウザー委任認証 | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-mobile-app-sign-in?pivots=external&tabs=ios-macos-external) • [ユーザーのサインインと API の呼び出し](https://learn.microsoft.com/ja-jp/entra/external-id/customers/sample-mobile-app-ios-swift-sign-in-call-api) | • [ユーザーのサインイン、API の呼び出し](https://learn.microsoft.com/ja-jp/entra/identity-platform/tutorial-mobile-app-ios-swift-prepare-tenant?pivots=external) |
-| モバイル: ネイティブ認証 | • iOS (Swift) [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-native-authentication-ios-sign-in) • [ユーザーのサインインと API の呼び出し](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-native-authentication-ios-call-api) | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/tutorial-native-authentication-prepare-ios-macos-app) |
-| デスクトップ: ネイティブ認証 | • macOS (Swift) [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-native-authentication-macos-sign-in) | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/tutorial-native-authentication-prepare-ios-macos-app) |
+| モバイル: Microsoftホスト型認証 | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-mobile-app-sign-in?pivots=external&tabs=ios-macos-external) • [ユーザーのサインインと API の呼び出し](https://learn.microsoft.com/ja-jp/entra/external-id/customers/sample-mobile-app-ios-swift-sign-in-call-api) | • [ユーザーのサインイン、API の呼び出し](https://learn.microsoft.com/ja-jp/entra/identity-platform/tutorial-mobile-app-ios-swift-prepare-tenant?pivots=external) |
+| モバイル: 埋め込みネイティブ認証 | • [iOS サンプル](https://github.com/Azure-Samples/ms-identity-ciam-native-auth-ios-sample) | • [SDK の互換性と移行](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-migrate-native-authentication-v1-v2#ios-migration) |
+| デスクトップ: 埋め込みネイティブ認証 | --- | • [MSAL iOS/macOS SDK リファレンス](https://azuread.github.io/microsoft-authentication-library-for-objc/) • [SDK の互換性と移行](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-migrate-native-authentication-v1-v2#ios-migration) |
 
 #### JavaScript
 
 | アプリの種類 | コード サンプル ガイド | ビルドと統合ガイド |
 | --- | --- | --- |
-| シングルページ アプリケーション | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-single-page-app-sign-in?pivots=external&tabs=javascript-external) • [パスキーの一覧表示と登録 (GitHub サンプル)](https://github.com/Azure-Samples/ms-identity-ciam-native-javascript-samples/tree/main/passkey-sample) | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/tutorial-single-page-app-javascript-prepare-app?tabs=external-tenant) • [パスキーを使用してサインインする](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-sign-in-with-passkey) |
+| シングルページ アプリケーション | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-single-page-app-sign-in?pivots=external&tabs=javascript-external) • [パスキーの一覧表示、登録、削除 (GitHubサンプル)](https://github.com/Azure-Samples/ms-identity-ciam-native-javascript-samples/tree/main/passkey-sample) | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/tutorial-single-page-app-javascript-prepare-app?tabs=external-tenant) • [パスキーを使用してサインインする](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-sign-in-with-passkey) |
 
 #### JavaScript、Angular
 
@@ -4623,7 +4651,7 @@ Von Bedeutung
 
 | アプリの種類 | コード サンプル ガイド | ビルドと統合ガイド |
 | --- | --- | --- |
-| シングルページ アプリケーション | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-single-page-app-sign-in?pivots=external&tabs=react-external) • [パスキーの一覧表示と登録 (GitHub サンプル)](https://github.com/Azure-Samples/ms-identity-ciam-native-javascript-samples/tree/main/passkey-sample) | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/tutorial-single-page-app-react-prepare-app?tabs=external-tenant) • [パスキーを使用してサインインする](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-sign-in-with-passkey) |
+| シングルページ アプリケーション | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-single-page-app-sign-in?pivots=external&tabs=react-external) • [パスキーの一覧表示、登録、削除 (GitHubサンプル)](https://github.com/Azure-Samples/ms-identity-ciam-native-javascript-samples/tree/main/passkey-sample) | • [ユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/tutorial-single-page-app-react-prepare-app?tabs=external-tenant) • [パスキーを使用してサインインする](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-sign-in-with-passkey) |
 
 #### JavaScript、Node
 
@@ -4995,397 +5023,185 @@ AzureDiagnostics
 ---
 
 <!-- MSL-PAGE {"url":"entra/external-id/customers/tutorial-third-party-account-take-over-protection-native-api"} -->
-## サードパーティのアカウント引き継ぎ保護をネイティブ認証 API と統合する - Microsoft Entra External ID
+## 埋め込みネイティブ認証の概要 - Microsoft identity platform
 
 - Source: https://learn.microsoft.com/ja-jp/entra/external-id/customers/tutorial-third-party-account-take-over-protection-native-api
-- Service: entra-external-id / external
-- Article date: 2026-02-24
-- Summary: Web アプリケーション ファイアウォール (WAF) を使用して、サード パーティのアカウント引き継ぎ (ATO) 保護プロバイダーと Microsoft Entra 外部 ID のネイティブ API 認証を統合する方法について説明します。
+- Service: identity-platform / external
+- Article date: 2026-11-17
+- Summary: 埋め込みネイティブ認証によってアプリケーションがインターフェイスを制御し、Microsoft Entra 外部 ID が認証を制御する方法を理解します。
 
 **適用対象**: [Image: 次の内容が外部テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] 外部テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
 
-このチュートリアルでは、サード パーティのアカウント引き継ぎ (ATO) 保護プロバイダーと Microsoft Entra 外部 ID のネイティブ API 認証を統合する方法について説明します。 Web アプリケーション ファイアウォール (WAF) を使用して認証要求をインターセプトすることで、サインイン時にリスクベースの MFA チャレンジを実装して、自動攻撃やアカウントの侵害から保護することができます。
+**認証方法:** 埋め込みネイティブ認証。
+
+埋め込みネイティブ認証は、アプリケーションがサインアップ、サインイン、パスワード リセットを提示できる一方で、Microsoft Entra 外部 ID が資格情報を検証し、認証要件を適用する認証アプローチです。 アプリはインターフェイスを制御し、ネイティブ認証 API によって返されるアクション、使用可能なメソッド、およびリンクを処理します。
+
+### API バージョンの範囲
 
 Important
 
-ネイティブ認証に対するサード パーティの ATO 保護は、ネイティブ認証 API エンドポイントの前に配置された WAF を通じてサポートされます。 これは、ネイティブ API フローでサポートされているアーキテクチャです。 Microsoft Entra 外部 IDネイティブ認証用の `RiskPreventionProvider` スタイルの構成は公開されません。リスク評価は、WAF を介してサードパーティ プロバイダーによって実行され、Microsoft Entra条件付きアクセス認証コンテキストを通じて結果の MFA 要件が適用されます。 ブラウザー委任 (Web ホスト型) サインイン フローについては、このチュートリアルでは説明しません。
+ネイティブ認証 API V2 はプレビュー段階です。 [ネイティブ認証 API V1](https://learn.microsoft.com/ja-jp/entra/identity-platform/reference-native-authentication-api-v1) は一般提供されています。 プレビュー機能に適用される法的条件については、[Microsoft Azure プレビューの追加使用条件](https://azure.microsoft.com/support/legal/preview-supplemental-terms/)を参照してください。
 
-注
+プライマリ参照は、`/api/v2.0` などのネイティブなルートを備えた、レスポンス駆動型のネイティブ認証 API について説明します。 バージョンやパスを書き換えずに、サービスから返されるリンクに従います。 `/oauth2/v2.0` OAuth エンドポイント パスは、V1 統合でも使用されます。
 
-このチュートリアルでは、認証フローを実行するために生の HTTP 要求を手動で行うものとします。 可能な場合は、Microsoft が構築し、サポートされている認証 SDK を使用します。 「 [チュートリアル: ネイティブ認証用に Android モバイル アプリを準備する](https://learn.microsoft.com/ja-jp/entra/external-id/customers/tutorial-native-authentication-prepare-android-app) 」と [「チュートリアル: ネイティブ認証用に iOS/macOS モバイル アプリを準備する](https://learn.microsoft.com/ja-jp/entra/external-id/customers/tutorial-native-authentication-prepare-ios-macos-app)」を参照してください。
+既存の V1 統合では、 [V1 API リファレンス](https://learn.microsoft.com/ja-jp/entra/identity-platform/reference-native-authentication-api-v1) とその [SDK ライブラリ参照](https://learn.microsoft.com/ja-jp/entra/identity-platform/reference-native-authentication-api-v1#sdk-references)を引き続き使用できます。 従来の V1 ガイドとチュートリアルは、このドキュメントから削除されています。 このドキュメントの変更は、V1 またはその SDK の提供終了を発表するものではありません。 プラットフォームとパッケージの要件については [、SDK の互換性と移行](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-migrate-native-authentication-v1-v2#sdk-compatibility) に関する説明を参照してください。
 
-### 前提条件
+### アプリケーション所有のエクスペリエンス、サービスによって制御される認証
 
-- [外部テナント](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-create-external-tenant-portal)。 外部テナントをまだ作成していない場合は、ここで作成してください。
-- 次の構成で Microsoft Entra 管理センターに [登録されているアプリケーション](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app)。
-    - 記録されたアプリケーション (クライアント) ID とディレクトリ (テナント) ID。
-    - [管理者の同意が付与されました](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app#grant-admin-consent-external-tenants-only)。
-    - [パブリック クライアントとネイティブ認証フローが有効になっています](https://learn.microsoft.com/ja-jp/entra/identity-platform/concept-native-authentication#how-to-enable-native-authentication)。
-- Microsoft Entra 管理センターで作成され、[アプリケーションに関連付けられている](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-user-flow-sign-up-sign-in-customers)[ユーザー フロー](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-user-flow-add-application)。
-- サインイン フロー テストのために [テナントに登録されている](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-manage-customer-accounts#create-a-customer-account) テスト 顧客ユーザー。
-- 外部テナントの [認証機能拡張管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#authentication-extensibility-administrator) または [アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator) ロールを少なくとも持つアカウント。
-- 外部テナントに関連付けられている [カスタム ドメイン](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-custom-url-domain) 。
-- サードパーティの ATO 保護プロバイダー アカウント (このチュートリアルでは、LexisNexis Risk Solutions を例として使用) で、次の構成値を使用します。
-    - セッション クエリ API 資格情報。
-    - API アクセスを更新します。
-    - SDK 統合の詳細。
-- ドメイン管理者特権を持つ WAF プラットフォーム アカウント (このチュートリアルでは Cloudflare を使用します)。
+埋め込みネイティブ認証を使用すると、モバイル、デスクトップ、またはシングルページ アプリケーション (SPA) が独自のインターフェイス内で認証を行えます。 アプリケーションは、レイアウト、相互作用、検証のフィードバックを制御します。 Microsoft Entra 外部 IDは、資格情報の検証、認証要件の適用、トークンの発行を行います。
 
-### ATO 保護のしくみ
+テナントポリシーと条件付きアクセス ポリシーとアプリケーションのユーザー フローは、Microsoftホスト型認証、埋め込みネイティブ認証、Bring Your Own UX (BYO UX) に適用されます。 プレゼンテーションと統合の責任は異なります。 埋め込みネイティブ認証を使用すると、パスワード検証後の第 2 要素チャレンジや電子メール検証後の属性の収集など、必要な操作がアプリで処理されます。
 
-ユーザーがネイティブ認証を使用してサインインしようとすると、認証要求は /token エンドポイントをインターセプトする Web アプリケーション ファイアウォール (WAF) を通過します。 WAF は、リスク評価 API を使用して、サードパーティの ATO プロバイダーとの要求を評価します。 デバイスのフィンガープリント、行動分析、またはその他のリスクシグナルに基づいて要求に疑わしいフラグが設定されている場合、WAF は MFA を必要とする認証コンテキストを使用して条件付きアクセス ポリシーをトリガーします。 認証を続行する前に、ユーザーが MFA チャレンジを完了する必要があります。
+Microsoftホスト型認証では、アプリの代わりにページが表示されます。 チームがインターフェイスの制御を必要とし、応答処理とセキュリティの責任を実装できる場合は、埋め込みネイティブ認証を選択します。 より広範な比較については、「 [認証方法の選択](https://learn.microsoft.com/ja-jp/entra/external-id/customers/concept-choose-authentication-approach) 」を参照してください。
 
-このアプローチでは、ブラウザーベースのリダイレクトを必要とせずに、ネイティブ サインイン フロー中にリスクベースの保護を適用し、アカウント引き継ぎ攻撃から保護しながらネイティブ アプリのユーザー エクスペリエンスを維持することができます。
+### 顧客体験
 
-### アーキテクチャ コンポーネント
+各体験は、同じ承認トランザクションで囲まれています。 アプリが承認を開始し、返された認証操作を完了し、承認を再開して、承認コードをトークンと交換します。
 
-この統合には、リスクベースの認証を提供するために連携するいくつかの重要なコンポーネントが含まれます。
+| 旅路 | Behavior |
+| --- | --- |
+| **サインアップ** | パスワード付きメールまたはパスワードなしの電子メール ワンタイム パスコード (OTP) アカウントを作成します。 属性を収集し、ユーザーフローで要求される確認手順を完了します。 |
+| **サインイン** | 顧客の識別子と完全なパスワード、または提供されている方法を使用してメールによるワンタイムパスコード確認を送信します。 ユーザー名とパスワードによるサインインは、構成済みのローカル アカウントでも使用できます。 |
+| **パスワードのリセット** | 提供されたメールまたは SMS によるワンタイム パスコードを確認し、置換パスワードを送信して、パスワード更新ポーリング応答に従います。 サインイン検出の前に、またはパスワード メソッドの `recover` リンクから、回復を開始できます。 |
+| **多要素認証 (MFA) とインライン登録** | ポリシーで MFA が必要な場合は、メールまたは SMS による認証を完了します。 登録が必要な場合は、返された `enroll` および `activate` 操作を処理します。 電子メール OTP 第 1 要素アカウントでは、SMS などの別の第 2 要素が使用されます。 |
+| **サインアップまたはパスワードリセット後のポリシー要件** | トークンを要求する前に、MFA や条件付きアクセスなど、必要な認証を引き続き処理してください。 アカウントの作成またはパスワードの更新を完了しても、ポリシーはバイパスされません。 |
 
-- **外部テナント:** 外部 ID と顧客アクセスを管理するための専用の Microsoft Entra ID インスタンス。
-- **ネイティブ アプリケーション:** Microsoft Entra 外部 ID (ネイティブ認証) を使用してユーザーをサインアップしてサインインするモバイルまたはデスクトップ アプリケーション。
-- **ネイティブ API:** モバイル アプリとデスクトップ アプリがサインアップ、サインイン、セルフサービス パスワード リセット (SSPR) を実行できるようにするサービス エンドポイントは、ブラウザーリダイレクトなしでアプリ内でフローします。
-- **Web アプリケーション ファイアウォール (WAF):** 受信および送信 HTTP トラフィックを検査し、認証要求をインターセプトし、サードパーティ プロバイダーと連携してリスク評価を行うファイアウォール。
-- **サード パーティの ATO プロバイダー:** ボットの検出、デバイスのフィンガープリント、リスク評価サービスを提供するサード パーティのプロバイダー。
-- **条件付きアクセス (CA) ポリシー:** スコープ内のユーザー、アプリ、条件、および認証コンテキストによってトリガーされるアクセス権を付与するために必要なコントロールを指定するポリシー。
-- **認証コンテキスト:** アプリ レベルではなく、特定のアクションまたはシナリオに詳細なポリシーを適用できる条件付きアクセス機能。
+現在のトランザクションで使用できるジャーニーと方法を選択します。 アプリケーションでは、選択肢を提示したり、それらのオプション内でそのフロー ロジックを適用したりできます。
 
-[Image: ネイティブ アプリ、WAF、サード パーティ プロバイダー、MFA の手順を示すリスクベースの認証フローの図。]
+ネイティブ認証 API では、フェデレーション、第 1 要素としての電話番号、時間ベースのワンタイム パスワード (TOTP)、パスキー、プッシュ認証、または外部 MFA メソッドはサポートされていません。 後続の操作でのステップアップ認証と、プロファイルまたは資格情報管理 API でネイティブ発行トークンを使用することはサポートされていません。 Microsoftホスト型認証と BYO UX との比較については、[メソッドと統合のマトリックス](https://learn.microsoft.com/ja-jp/entra/external-id/customers/concept-supported-features-customers#methods-and-journeys-by-approach)を参照してください。
 
-### コンフィギュレーションの手順
+サポートされているカスタム認証拡張機能イベントについては、アプローチの [比較](https://learn.microsoft.com/ja-jp/entra/external-id/customers/concept-supported-features-customers#custom-authentication-extension-applicability)を参照してください。 構成については、「 [カスタム認証拡張機能](https://learn.microsoft.com/ja-jp/entra/external-id/customers/concept-custom-extensions)」を参照してください。
 
-1. 外部テナントのサインイン フローを作成します。
-2. WAF 構成を作成します。
-3. テナントの MFA を有効にします。
-4. 条件付きアクセス認証コンテキストを設定します。
-5. 認証コンテキストを使用して条件付きアクセス ポリシーを作成します。
-6. サインイン フロー中に特定の API 要求をインターセプトするように WAF レイヤーを更新します。
-7. ネイティブ アプリのサインイン API 呼び出しフローを更新して、MFA を導入します。
+### 統合の責任
 
-### 外部テナントの基本的なサインイン フローを構成する
+構成ガイドと API リファレンスを使用して直接統合するか、文書化された JavaScript、Android、または Apple SDK を使用します。 [SDK クイック スタート](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-native-authentication)は、React Next.js サンプルを構成します。 SDK エントリ ポイントとサポートされる継続インターフェイスは、パッケージとプラットフォームに固有です。
 
-1. 外部テナントをまだ作成していない場合は、[ここで作成してください](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-create-external-tenant-portal)。
-2. まだ登録していない場合は、 [Microsoft Entra 管理センターにアプリケーションを登録します](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app)。 次のことを確認します。
+| 責任 | アプリケーションが実装する内容 |
+| --- | --- |
+| **応答処理** | 最新の `state`、`action`、およびリンクを使用して、ユーザーの選択またはアプリケーション フロー ロジックを通じて許可された操作を選択します。 |
+| **メソッドの選択** | 返されたメソッドから選択し、必要に応じマスクされたヒントを使用し、選択したメソッドのリンクに従います。 |
+| **属性の収集** | 返されるフィールドの要件と検証メタデータに従って値を収集します。 ページ グループ化メタデータは必要ありません。 |
+| **トランザクションの継続性** | 最新の継続トークンをメモリ内に保持し、同じ応答からのリンクでのみ使用します。 |
+| **認可** | 最初に必要な範囲を要求し、最後の認証コードをトークンに交換します。 |
+| **回復** | 資格情報を自動的に再生することなく、検証エラー、スロットリング、期限切れ、サポートされていない対話、およびキャンセルを処理します。 個別に構成されたブラウザーのサインインによって、新しい認証の試行が開始されます。ネイティブ側で進行中の認証プロセスは再開されません。 |
 
-    - 後で使用するために、 **アプリケーション (クライアント) ID** と **ディレクトリ (テナント) ID を** 記録します。
-    - アプリケーション[に管理者の同意を付与](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app#grant-admin-consent-external-tenants-only)します。
-    - [パブリック クライアントとネイティブ認証フローを有効にします](https://learn.microsoft.com/ja-jp/entra/identity-platform/concept-native-authentication#how-to-enable-native-authentication)。
-3. まだ作成していない場合は、 [Microsoft Entra 管理センターでユーザー フローを作成します](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-user-flow-sign-up-sign-in-customers#to-add-a-new-user-flow)。 ユーザー フローを作成するときは、必要に応じて構成したユーザー属性を書き留めます。 これらの属性は、Microsoft Entra がアプリの提出を期待する属性です。
-4. [アプリの登録をユーザー フローに関連付けます](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-user-flow-add-application)。
-5. サインイン フローの場合は、テスト [に使用する顧客ユーザーを登録](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-manage-customer-accounts#create-a-customer-account) します。 または、サインアップ フローを実行した後に、このテスト ユーザーを取得できます。
+埋め込みネイティブ認証と BYO UX Web サイトを使用する SPA には、クロスオリジン ブラウザー API 呼び出し用のプロキシまたはエッジクロスオリジン リソース共有 (CORS) ポリシーが必要です。 ネイティブ HTTP トランスポートを使用する Android と iOS のアプリでは、CORS または CORS プロキシは必要ありません。 [ネイティブ認証 CORS の概念を](https://learn.microsoft.com/ja-jp/entra/identity-platform/concept-native-authentication-cors)参照してください。
 
-### WAF 構成を作成する
+Native Authentication API V2 では、クロスサイト 要求フォージェリ (CSRF) から保護するために、SPA などのブラウザー ベースのアプリには、テナント検証済みのカスタム ドメインが必要です。 ネイティブ HTTP トランスポートを使用する Android アプリや iOS アプリなどのブラウザー以外のクライアントでは、カスタム ドメインは必要ありません。 埋め込みブラウザーまたは Web ビューは、ネイティブ HTTP トランスポートではありません。 BYO UX Web サイトには、引き続きテナント検証カスタム ドメインが必要です。 ジャーニーを開始する前に、サービス認証情報を構成してください。[API 認証情報の構成](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-native-authentication-configure-app#configure-the-api-authority)を参照してください。
 
-リスク評価のために認証要求をインターセプトするには、WAF 構成が必要です。 このチュートリアルでは、Cloudflare を例として使用しますが、要求のインターセプトとカスタム ロジックの実行をサポートする任意の WAF を使用できます。
+### セキュリティの境界
 
-Important
+アプリケーションが資格情報を処理するため、パスワード、ワンタイム パスコード、継続トークン、承認コード、発行済みトークンを保護します。 HTTPS を使用します。認証の本文をログに記録したり、資格情報の応答をキャッシュしたりしないでください。 トランザクション データを送信する前に、返された URL 権限を検証します。
 
-WAF を構成する前に、カスタム ドメインを外部テナントに関連付ける必要があります。 カスタム ドメインがないと、WAF は認証要求をインターセプトできません。
+クライアント側の検証を使用して、お客様が入力を修正できるようにします。 サービスは認証要求を検証します。
 
-Cloudflare WAF のセットアップ手順の詳細については、「 [Microsoft Entra 外部 ID を使用して Cloudflare WAF を構成](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-configure-waf-integration)する」を参照してください。
+### セッション境界
 
-### テナントの多要素認証 (MFA) を有効にする
+埋め込みネイティブ認証では、埋め込み Web ビューのシングル サインオン (SSO) がサポートされます。 サインインしたネイティブ アプリは、Web リソースのアクセス トークンを要求し、Webview 要求の `Authorization` ヘッダーに含めます。 リソースはトークンを検証し、セッションを確立し、別のサインイン プロンプトなしでアクセスできるようにします。 「[ネイティブ アプリからの埋め込み Web ビューを認証する](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-native-authentication-webview-sso)」を参照してください。
 
-疑わしいサインイン試行が検出されたときに MFA チャレンジを適用するには、まずテナントに対して MFA を有効にします。 このチュートリアルでは、危険なサインイン時にユーザーの第 2 要素認証方法として電子メール OTP を使用します。
+ネイティブ アプリからサインアウトしても、他のアプリケーションまたはブラウザー セッションは終了しません。 サインアウト エクスペリエンスで必要な場合は、各アプリケーションのセッションを個別にクリアしてください。
 
-詳細なセットアップ手順については、「 [Microsoft Entra 多要素認証を有効にする](https://learn.microsoft.com/ja-jp/entra/identity/authentication/tutorial-enable-azure-mfa)」を参照してください。
+### 既存の V1 アプリケーション構成
 
-注
+既存の V1 アプリケーションの場合は、 [パブリック クライアントとネイティブ認証フローを有効](https://learn.microsoft.com/ja-jp/entra/identity-platform/reference-native-authentication-api-v1#enable-public-client-and-native-authentication-flows)にしてから、プラットフォーム構成を更新します。 [V1 API リファレンス](https://learn.microsoft.com/ja-jp/entra/identity-platform/reference-native-authentication-api-v1#v1-challenge-types-and-capabilities)では、チャレンジの種類と機能について説明します。 応答主導型の統合の場合は、「[アプリケーションの構成](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-native-authentication-configure-app)」に従って V2 エントリ ポイントを選択して構成します。
 
-現時点では、ネイティブ認証のリスクベースの MFA は、"パスワード付き電子メール" サインイン フローにのみ適用できます。 ユーザーは、強力な認証方法として電子メールを構成する必要があります。
+### 条件付きアクセスとサインインの頻度
 
-### 条件付きアクセス認証コンテキストを設定する
+Microsoft Entra 外部 IDでは、Microsoftホスト型認証とネイティブ認証の両方に対する条件付きアクセス [サインイン頻度 (SIF)](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-session-lifetime#user-sign-in-frequency) セッション制御がサポートされています。
 
-[条件付きアクセス認証コンテキスト](https://learn.microsoft.com/ja-jp/entra/identity-platform/developer-guide-conditional-access-authentication-context) (認証コンテキスト) を使用すると、アプリケーション レベルだけでなく、特定のアクションまたはデータの機密性に基づいて、詳細なレベルで条件付きアクセス ポリシーを適用できます。 このシナリオでは、認証コンテキストを使用して、すべてのサインイン試行に MFA を要求するのではなく、サインイン試行が危険であると WAF が判断した場合にのみ MFA をトリガーします。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com/)にサインインします。
-2. [ **条件付きアクセス** ] セクションで、[ **認証コンテキスト**] を選択し、[ **新しい認証コンテキスト**] を選択します。
-
-    [Image: [条件付きアクセス認証コンテキスト] ページを示すスクリーンショット。]
-
-    [Image: 新しい認証コンテキスト作成フォームを示すスクリーンショット。]
-3. **名前** (必須) と**説明** (省略可能) を追加します。
-4. 認証コンテキストの **ID を** 選択します。 ID の範囲は c1 から c99 です。 この例では、 **c3** を選択します。
-5. **を選択して**を作成します。
-
-ヒント
-
-認証コンテキスト ID は、ユーザーが特定の認証コンテキストを使用していることを示すために/token エンドポイントで使用されます。 WAF ワーカーの構成時に必要に応じて、選択した ID (c3 など) を書き留めておきます。
-
-### 認証コンテキストを使用して条件付きアクセス ポリシーを作成する
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com/)に、少なくとも[条件付きアクセス管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#conditional-access-administrator)としてサインインします。
-2. **Entra ID**&gt;**Conditional Access**&gt;**Policies** に移動し、[ **+ 新しいポリシー**] を選択します。
-
-    [Image: 新しいポリシー オプションが表示された [条件付きアクセス ポリシー] ページを示すスクリーンショット。]
-3. ポリシーの **名前** を入力し、ポリシーが影響を受ける特定の **ユーザーまたはユーザー グループ** (またはすべてのユーザー) を選択します。 ネイティブ認証 API で電子メール MFA を適用する場合は、強力な認証方法として電子メールを使用する必要があります。
-
-    [Image: ポリシー名とユーザー割り当てのオプションを示すスクリーンショット。]
-
-    [Image: 条件付きアクセス ポリシーのユーザー選択を示すスクリーンショット。]
-4. **[ターゲット リソース]** で、ドロップダウンで **[認証コンテキスト**] を選択し、前に作成した認証コンテキストを選択します。
-5. [ **許可]** で、ユーザーに適用するアクションを選択します (多要素認証が必要な場合など)。 [ **選択] を選択**し、[ **ポリシーの有効化]** を **[オン**] に設定し、[ **作成**] を選択します。
-
-    [Image: 許可コントロールとポリシー有効化設定を示すスクリーンショット。]
-
-この時点で、選択したユーザーがテナント アプリのいずれかにサインインするときに MFA を要求するように条件付きアクセス ポリシーが構成されています。
-
-### リスク評価用にWAFワーカーを構成する
-
-このセクションでは、/token 要求をインターセプトし、サードパーティの ATO プロバイダーでリスク評価を実行するように WAF を構成する方法について説明します。
-
-#### サインイン フロー中に特定の API 要求をインターセプトするように WAF レイヤーを更新する
-
-このチュートリアルでは、Cloudflare WAF を使用します。 Cloudflare WAF のセットアップ手順については、このチュートリアルの 「WAF 構成の作成 」セクションを参照してください。
-
-1. 少なくともドメイン**管理者**特権を持つ外部テナントに関連付けられている外部ドメイン (WAF 構成手順で説明) の **Cloudflare アカウント**にサインインします。
-2. **[Workers Routes**] に移動し、[**アプリケーションの作成**] を選択します。
-
-    [Image: Cloudflare Workers Routes ページを示すスクリーンショット。]
-
-    [Image: Cloudflare の [アプリケーションの作成] オプションを示すスクリーンショット。]
-3. [ **Hello World から開始] を選択します**。
-
-    [Image: GitHub、GitLab、Hello World、テンプレート、静的ファイルのアップロード ボタンを示す Cloudflare アプリケーション作成オプションのスクリーンショット。]
-4. ワーカーに名前を付け、[デプロイ] を選択 **します**。 [Image: Hello World セットアップの worker 名、コード プレビュー、デプロイ ボタンを示す Cloudflare Worker のデプロイ画面のスクリーンショット。]
-5. worker がデプロイされたら、[ **設定]** タブを選択します。[ **+ドメイン** と **ルート**に追加] を選択します。
-
-    [Image: [ドメイン] と [ルート] セクションの [設定] タブと、ルートを追加するための [+追加] リンクが表示されているスクリーンショット。]
-6. **ルーティング** を選択します。 [Image: Worker エンドポイントをマッピングするためのカスタム ドメインとルート オプションを含む [ドメイン] と [ルート] 設定のスクリーンショット。]
-7. **[ゾーン**] からドメインを選択します。 **[ルート**] フィールドに次の値を追加します。
-
-    `*<custom_domain>/<external_tenant_id(guid)>/oauth2/v2.0/token*`
-
-    失敗モードの場合は、[ **Fail Closed]\(失敗終了\)** を選択します。
-
-    [Image: ゾーンと障害モードの設定を含むルート構成を示すスクリーンショット。]
-8. [ **ルートの追加] を選択します**。
-
-WAF のセットアップが正しく構成されている場合、外部テナント /トークン エンドポイントに対するすべての要求がワーカーによってインターセプトされます。 MFA でチャレンジする要求を決定し、サードパーティのリスク プロバイダーでリスク評価を行う worker ロジックを構成します。
-
-#### リスク評価用のワーカーロジックを構成する
-
-ワーカー ロジックを次のように構成します。
-
-1. 認証要求 (デバイスのフィンガープリント、IP アドレス、動作データ) から関連情報を抽出します。
-2. このデータをサードパーティの ATO プロバイダーのリスク評価 API に送信します。
-3. プロバイダーによって返されるリスク スコアを評価します。
-4. リスク スコアがしきい値を超えた場合は、MFA をトリガーする認証コンテキストを含むように要求を変更します。
-5. 要求を Microsoft Entra /token エンドポイントに転送します。
-
-ヒント
-
-WAF ベースの ATO 保護を使用した完全な Android SDK の実装例については、 [LexisNexis Risk Solutions ATO 保護のサンプル アプリ](https://github.com/Azure-Samples/ms-identity-ciam-native-auth-android-sample/tree/feature/integrate-lnr-signin-ato-protection)を参照してください。
-
-#### サード パーティプロバイダーの統合
-
-このチュートリアルでは、サードパーティの ATO プロバイダーとして [LexisNexis Risk Solutions](https://risk.lexisnexis.com/) を使用します。 LexisNexis によって提供されるセッション クエリ API は、リスク評価に使用されます。 次の LexisNexis ドキュメントを参照してください。
-
-- [セッション クエリ API](https://portal.threatmetrix.com/kb-en/Implementation_Guides/APIs/Session_Query_API.htm)
-- [Update API](https://portal.threatmetrix.com/kb-en/Implementation_Guides/APIs/update_api.htm)
-- SDK ドキュメント: [ThreatMetrix SDK の概要と FAQ](https://portal.threatmetrix.com/kb-en/Implementation_Guides/ThreatMetrix%20SDK/introduction_to_threatmetrix_sdk_and_faq.htm)
-
-### MFA をサポートするようにネイティブ アプリサインイン API 呼び出しフローを更新する
-
-ネイティブ API エンドポイントを使用した標準サインイン フローについては、 [ネイティブ認証 API リファレンス ドキュメントを参照してください](https://learn.microsoft.com/ja-jp/entra/identity-platform/reference-native-authentication-api?tabs=emailOtp#api-reference-for-sign-in-flow)。 このフローでは、既定では MFA は呼び出されません。 このセクションでは、リスクベースの MFA をサポートするようにネイティブ アプリを更新する方法について説明します。
-
-このチュートリアルでは、前の手順で構成した認証コンテキストを使用して、リスクベースの MFA を呼び出します。
-
-注
-
-現時点では、リスクベースの MFA は"パスワード付き電子メール" フローにのみ適用できます。
-
-次のフローでは、レイヤーとして WAF を使用して、/token 呼び出しのリスクを評価します。
-
-#### MFA を開始するための論理フロー
-
-1. MFA フローに対して定義された認証コンテキストを使用して `/token` を呼び出します。
-2. `/initiate` エンドポイントは、第 1 要素認証フローの状態オブジェクトとして`CredentialToken`を引き続き使用します。
-3. `/challenge` エンドポイントは、第 1 要素認証フローの状態オブジェクトとして`CredentialToken`を引き続き使用します。
-4. `/token`では、WAF レイヤーでリスクが評価されます。 WAF レイヤーがチャレンジを使用して要求を確認することを決定した場合は、MFA フロー用に構成された`/token` (この例では "c3") を使用して、新しい`AuthContext`呼び出しが行われます。
-5. `/introspect` エンドポイントは、`CredentialVerificationInputState`からメソッドを読み取り、ユーザーに返します。
-6. `/challenge` エンドポイントは、`CredentialVerificationInputState`から強力な認証メソッドを読み取り、要求のチャレンジタイプと比較することで、認証チャレンジに使用される強力な認証メソッドを選択します。 メソッドが選択され、チャレンジ操作のために EC UCV に渡されると、選択したメソッドの ID と型が `CredentialVerificationIntermediateState`に書き込まれます。
-7. `/token` エンドポイントは、`CredentialVerificationIntermediateState`から強力な認証方法 ID と型を読み取り、要求からの oob 値と共に EC UCV 検証操作に渡します。 EC UCV が正常に戻ると、 `/token` ハンドラーはポップし、 `CredentialVerificationIntermediateState` を `CredentialToken`にマージします。 これにより、 `StsRequest` の FlowToken が MFA の詳細で更新されます。 `StsRequest` はパイプラインを実行して認証フローを完了します。
-
-ヒント
-
-トリガーされたときに MFA フローを処理するには、ネイティブ アプリを準備する必要があります。 アプリが `/introspect` エンドポイントを呼び出し、電子メール OTP の `/challenge` を処理し、最終的な `/token` 呼び出しで OTP 値を送信できることを確認します。
-
-#### エンド ツー エンド フローをテストする
-
-構成が完了したら、統合を検証します。
-
-1. リスクの低いコンテキスト (既知のデバイスや IP など) からテスト顧客ユーザーとサインインします。 サインインは MFA チャレンジなしで完了する必要があります。
-2. サードパーティの ATO プロバイダーが危険と分類するコンテキスト (プロバイダーのテスト ガイダンスに従って、新しいデバイス、匿名化された IP、シミュレートされたボット トラフィックなど) からサインインを繰り返します。 WAF は条件付きアクセス認証コンテキストをトリガーする必要があり、アプリはトークンを発行する前に電子メール OTP MFA を必要とするチャレンジを受け取る必要があります。
-3. MFA 後の `/token` 応答に予想されるアクセス トークンと ID トークンが含まれていること、およびテナントとプロバイダー ダッシュボードのサインイン テレメトリにリスクの決定が反映されていることを確認します。
-
-MFA が想定どおりにトリガーされない場合は、ユーザーが強力な認証方法として構成された電子メールを持っていることを確認し、条件付きアクセス ポリシーが適切な認証コンテキスト (たとえば、 `c3`) をターゲットにし、WAF ワーカーがプロバイダーのリスク API を呼び出し、 `/token` 呼び出しで認証コンテキストを転送していることを確認します。
+ネイティブ認証の場合、ポリシーで再認証が必要なとき、Microsoft Entra 外部 ID は、更新トークン付与時 (`grant_type=refresh_token`) のトークンの発行を防止します。 アプリは、失敗したトークンの更新を処理し、新しいトークンを取得する前に、もう一度サインインするようにユーザーに求める必要があります。 このポリシーでは、アプリのサインイン UI は表示されません。
 <!-- /MSL-PAGE -->
 
 ---
 
 <!-- MSL-PAGE {"url":"entra/external-id/customers/tutorial-third-party-bot-protection-native-api-sign-up"} -->
-## サードパーティのボット保護をネイティブ API サインアップと統合する - Microsoft Entra External ID
+## 埋め込みネイティブ認証の概要 - Microsoft identity platform
 
 - Source: https://learn.microsoft.com/ja-jp/entra/external-id/customers/tutorial-third-party-bot-protection-native-api-sign-up
-- Service: entra-external-id / external
-- Article date: 2026-02-24
-- Summary: Web アプリケーション ファイアウォールを使用して、サードパーティのボット保護プロバイダーと Microsoft Entra 外部 ID のネイティブ API サインアップ フローを統合する方法について説明します。
+- Service: identity-platform / external
+- Article date: 2026-11-17
+- Summary: 埋め込みネイティブ認証によってアプリケーションがインターフェイスを制御し、Microsoft Entra 外部 ID が認証を制御する方法を理解します。
 
 **適用対象**: [Image: 次の内容が外部テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] 外部テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
 
-このチュートリアルでは、Microsoft Entra 外部 ID でサードパーティのボット保護プロバイダーとネイティブ API サインアップ フローを統合する方法について説明します。 Web アプリケーション ファイアウォール (WAF) を使用してサインアップ要求をインターセプトすることで、ユーザー登録時にリスクベースのチャレンジ メカニズムを実装して、ボットの自動攻撃や偽のアカウント作成から保護することができます。
+**認証方法:** 埋め込みネイティブ認証。
 
-注
+埋め込みネイティブ認証は、アプリケーションがサインアップ、サインイン、パスワード リセットを提示できる一方で、Microsoft Entra 外部 ID が資格情報を検証し、認証要件を適用する認証アプローチです。 アプリはインターフェイスを制御し、ネイティブ認証 API によって返されるアクション、使用可能なメソッド、およびリンクを処理します。
 
-この統合は、ネイティブ認証 API フローにのみ適用されます。 WAF は、ネイティブ認証 `/start` エンドポイントをインターセプトして、ユーザー登録を続行する前に要求を評価します。 ブラウザー委任 (Web ホスト型) サインアップ フローについては、このチュートリアルでは説明せず、別の統合モデルを使用します。
-
-注
-
-このチュートリアルでは、サインアップ フローを実行するために生の HTTP 要求を手動で行うものとします。 可能な場合は、Microsoft が構築し、サポートされている認証 SDK を使用します。 「 [チュートリアル: ネイティブ認証用に Android モバイル アプリを準備する](https://learn.microsoft.com/ja-jp/entra/external-id/customers/tutorial-native-authentication-prepare-android-app) 」と [「チュートリアル: ネイティブ認証用に iOS/macOS モバイル アプリを準備する](https://learn.microsoft.com/ja-jp/entra/external-id/customers/tutorial-native-authentication-prepare-ios-macos-app)」を参照してください。
-
-### 前提条件
-
-- 外部テナント。 外部テナントをまだ作成していない場合は、[ここで作成してください](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-create-external-tenant-portal)。
-- 次の構成で Microsoft Entra 管理センターに [登録されているアプリケーション](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app)。
-    - 記録されたアプリケーション (クライアント) ID とディレクトリ (テナント) ID。
-    - [管理者の同意が付与されました](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app#grant-admin-consent-external-tenants-only)。
-    - [パブリック クライアントとネイティブ認証フローが有効になっています](https://learn.microsoft.com/ja-jp/entra/identity-platform/concept-native-authentication#how-to-enable-native-authentication)。
-- Microsoft Entra 管理センターで作成され、[アプリケーションに関連付けられている](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-user-flow-sign-up-sign-in-customers)[ユーザー フロー](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-user-flow-add-application)。
-- 外部テナントに関連付けられている [カスタム ドメイン](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-custom-url-domain) 。
-- 次の構成値を持つサードパーティのボット保護プロバイダー アカウント (このチュートリアルでは、例として HUMAN Security を使用します)。
-    - Enforcer API 資格情報
-    - SDK 統合の詳細
-- ドメイン管理者特権を持つ WAF プラットフォーム アカウント (このチュートリアルでは Cloudflare を使用します)。
-
-### ボット保護のしくみ
-
-ユーザーがネイティブ認証を使用してサインアップしようとすると、サインアップ要求は/start エンドポイントをインターセプトする Web アプリケーション ファイアウォール (WAF) を通過します。 WAF は、検出 API を使用して、サードパーティのボット保護プロバイダーとの要求を評価します。 デバイスのフィンガープリント、行動分析、またはボット署名に基づいて要求に疑わしいフラグが設定されている場合、WAF は要求をブロックしたり、ユーザーが人間であることを確認するためのチャレンジを提示したりできます。
-
-このアプローチを使用すると、ブラウザーベースのリダイレクトを必要とせずにネイティブ サインアップ フロー中にボット保護を適用でき、自動アカウント作成やボット攻撃から保護しながらネイティブ アプリのユーザー エクスペリエンスを維持できます。
-
-### アーキテクチャ コンポーネント
-
-この統合には、ボット保護を提供するために連携するいくつかの重要なコンポーネントが含まれます。
-
-- **外部テナント:** 外部 ID と顧客アクセスを管理するための専用の Microsoft Entra ID インスタンス。
-- **ネイティブ アプリケーション:** Microsoft Entra 外部 ID (ネイティブ認証) を使用してユーザーをサインアップしてサインインするモバイルまたはデスクトップ アプリケーション。
-- **ネイティブ API:** モバイル アプリとデスクトップ アプリがサインアップ、サインイン、セルフサービス パスワード リセット (SSPR) を実行できるようにするサービス エンドポイントは、ブラウザーリダイレクトなしでアプリ内でフローします。
-- **Web アプリケーション ファイアウォール (WAF):** 受信および送信 HTTP トラフィックを検査し、サインアップ要求をインターセプトし、ボット検出のためにサード パーティプロバイダーと調整するファイアウォール。
-- **サードパーティのボット保護プロバイダー:** ボットの検出、デバイスのフィンガープリント、リスク評価サービスを提供し、自動攻撃を識別するサード パーティのプロバイダー。
-
-[Image: ネイティブ アプリ、WAF、サードパーティ プロバイダー、OTP ベースの MFA 手順を示すリスクベースの認証フローの図。]
-
-### コンフィギュレーションの手順
-
-1. 外部テナントのサインアップ フローを作成します。
-2. WAF 構成を作成します。
-3. サインアップ フロー中に特定の API 要求をインターセプトするように WAF レイヤーを更新します。
-4. ネイティブ アプリのサインアップ API 呼び出しフローを更新します。
-
-### 外部テナントのサインアップ フローを作成する
-
-ボット保護を統合する前に、動作中のサインアップ フローが構成されていることを確認します。 前提条件の一部としてこのセットアップを既に完了している場合は、次のセクションに進むことができます。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com/)にサインインします。
-2. まだ登録していない場合は、 [Microsoft Entra 管理センターにアプリケーションを登録します](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app)。 次のことを確認してください。
-    - 後で使用するために、 **アプリケーション (クライアント) ID** と **ディレクトリ (テナント) ID を** 記録します。
-    - アプリケーション[に管理者の同意を付与](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app#grant-admin-consent-external-tenants-only)します。
-    - [パブリック クライアントとネイティブ認証フローを有効にします](https://learn.microsoft.com/ja-jp/entra/identity-platform/concept-native-authentication#how-to-enable-native-authentication)。
-3. まだ作成していない場合は、 [Microsoft Entra 管理センターでユーザー フローを作成します](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-user-flow-sign-up-sign-in-customers#to-add-a-new-user-flow)。 ユーザー フローを作成するときは、必要に応じて構成したユーザー属性を書き留めます。 これらの属性は、Microsoft Entra がアプリの提出を期待する属性です。
-4. [アプリの登録をユーザー フローに関連付けます](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-user-flow-add-application)。
-5. [顧客ユーザーを登録](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-manage-customer-accounts#create-a-customer-account)してサインアップ フローをテストします。 または、統合を完了した後でテストすることもできます。
-
-### サインアップ要求をインターセプトするように WAF を構成する
-
-ボット検出のサインアップ要求をインターセプトするように WAF を構成します。 このチュートリアルでは、Cloudflare を例として使用しますが、要求のインターセプトとカスタム ロジックの実行をサポートする任意の WAF を使用できます。
+### API バージョンの範囲
 
 Important
 
-WAF を構成する前に、カスタム ドメインを外部テナントに関連付ける必要があります。 カスタム ドメインがないと、WAF はサインアップ要求をインターセプトできません。
+ネイティブ認証 API V2 はプレビュー段階です。 [ネイティブ認証 API V1](https://learn.microsoft.com/ja-jp/entra/identity-platform/reference-native-authentication-api-v1) は一般提供されています。 プレビュー機能に適用される法的条件については、[Microsoft Azure プレビューの追加使用条件](https://azure.microsoft.com/support/legal/preview-supplemental-terms/)を参照してください。
 
-Cloudflare WAF のセットアップ手順の詳細については、「 [Microsoft Entra 外部 ID を使用して Cloudflare WAF を構成](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-configure-waf-integration)する」を参照してください。
+プライマリ参照は、`/api/v2.0` などのネイティブなルートを備えた、レスポンス駆動型のネイティブ認証 API について説明します。 バージョンやパスを書き換えずに、サービスから返されるリンクに従います。 `/oauth2/v2.0` OAuth エンドポイント パスは、V1 統合でも使用されます。
 
-### ボット検出用に WAF worker を構成する
+既存の V1 統合では、 [V1 API リファレンス](https://learn.microsoft.com/ja-jp/entra/identity-platform/reference-native-authentication-api-v1) とその [SDK ライブラリ参照](https://learn.microsoft.com/ja-jp/entra/identity-platform/reference-native-authentication-api-v1#sdk-references)を引き続き使用できます。 従来の V1 ガイドとチュートリアルは、このドキュメントから削除されています。 このドキュメントの変更は、V1 またはその SDK の提供終了を発表するものではありません。 プラットフォームとパッケージの要件については [、SDK の互換性と移行](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-migrate-native-authentication-v1-v2#sdk-compatibility) に関する説明を参照してください。
 
-このセクションでは、サインアップ/開始要求をインターセプトし、サード パーティのプロバイダーでボット検出を実行するように WAF を構成します。
+### アプリケーション所有のエクスペリエンス、サービスによって制御される認証
 
-#### サインアップ フロー中に特定の API 要求をインターセプトするように WAF レイヤーを更新する
+埋め込みネイティブ認証を使用すると、モバイル、デスクトップ、またはシングルページ アプリケーション (SPA) が独自のインターフェイス内で認証を行えます。 アプリケーションは、レイアウト、相互作用、検証のフィードバックを制御します。 Microsoft Entra 外部 IDは、資格情報の検証、認証要件の適用、トークンの発行を行います。
 
-前のセクションで作成した Cloudflare WAF を使用します。
+テナントポリシーと条件付きアクセス ポリシーとアプリケーションのユーザー フローは、Microsoftホスト型認証、埋め込みネイティブ認証、Bring Your Own UX (BYO UX) に適用されます。 プレゼンテーションと統合の責任は異なります。 埋め込みネイティブ認証を使用すると、パスワード検証後の第 2 要素チャレンジや電子メール検証後の属性の収集など、必要な操作がアプリで処理されます。
 
-1. 少なくともドメイン**管理者**特権を持つ外部テナントに関連付けられている外部ドメイン (WAF 構成手順で説明) の **Cloudflare アカウント**にサインインします。
-2. **Workers Routes** に移動し、[**アプリケーションの作成**] を選択します。
+Microsoftホスト型認証では、アプリの代わりにページが表示されます。 チームがインターフェイスの制御を必要とし、応答処理とセキュリティの責任を実装できる場合は、埋め込みネイティブ認証を選択します。 より広範な比較については、「 [認証方法の選択](https://learn.microsoft.com/ja-jp/entra/external-id/customers/concept-choose-authentication-approach) 」を参照してください。
 
-    [Image: Cloudflare の [Workers Routes] ページを示すスクリーンショット。]
+### 顧客体験
 
-    [Image: [アクセス]、[速度]、[キャッシュ]、[ルール]、[エラー ページ] メニュー オプションが表示されている[Workers Routes](ワーカー ルート) が選択されている Cloudflare ダッシュボード サイドバーのスクリーンショット。]
-3. [ **Hello World から開始] を選択します**。
+各体験は、同じ承認トランザクションで囲まれています。 アプリが承認を開始し、返された認証操作を完了し、承認を再開して、承認コードをトークンと交換します。
 
-    [Image: [Hello World で開始] テンプレート オプションを示すスクリーンショット。]
-4. ワーカーに名前を付け、[デプロイ] を選択 **します**。
+| 旅路 | Behavior |
+| --- | --- |
+| **サインアップ** | パスワード付きメールまたはパスワードなしの電子メール ワンタイム パスコード (OTP) アカウントを作成します。 属性を収集し、ユーザーフローで要求される確認手順を完了します。 |
+| **サインイン** | 顧客の識別子と完全なパスワード、または提供されている方法を使用してメールによるワンタイムパスコード確認を送信します。 ユーザー名とパスワードによるサインインは、構成済みのローカル アカウントでも使用できます。 |
+| **パスワードのリセット** | 提供されたメールまたは SMS によるワンタイム パスコードを確認し、置換パスワードを送信して、パスワード更新ポーリング応答に従います。 サインイン検出の前に、またはパスワード メソッドの `recover` リンクから、回復を開始できます。 |
+| **多要素認証 (MFA) とインライン登録** | ポリシーで MFA が必要な場合は、メールまたは SMS による認証を完了します。 登録が必要な場合は、返された `enroll` および `activate` 操作を処理します。 電子メール OTP 第 1 要素アカウントでは、SMS などの別の第 2 要素が使用されます。 |
+| **サインアップまたはパスワードリセット後のポリシー要件** | トークンを要求する前に、MFA や条件付きアクセスなど、必要な認証を引き続き処理してください。 アカウントの作成またはパスワードの更新を完了しても、ポリシーはバイパスされません。 |
 
-    [Image: Worker 名、コード プレビュー、デプロイ ボタンを示す Cloudflare Worker のデプロイ画面のスクリーンショット。]
-5. worker がデプロイされたら、[ **設定]** タブを選択します。[ **+ドメイン** と **ルート**に追加] を選択します。
+現在のトランザクションで使用できるジャーニーと方法を選択します。 アプリケーションでは、選択肢を提示したり、それらのオプション内でそのフロー ロジックを適用したりできます。
 
-    [Image: ワーカー ルートを構成するための [ドメインとルート] セクションと [追加] ボタンを含む [設定] タブのスクリーンショット。]
-6. **ルーティング** を選択します。
+ネイティブ認証 API では、フェデレーション、第 1 要素としての電話番号、時間ベースのワンタイム パスワード (TOTP)、パスキー、プッシュ認証、または外部 MFA メソッドはサポートされていません。 後続の操作でのステップアップ認証と、プロファイルまたは資格情報管理 API でネイティブ発行トークンを使用することはサポートされていません。 Microsoftホスト型認証と BYO UX との比較については、[メソッドと統合のマトリックス](https://learn.microsoft.com/ja-jp/entra/external-id/customers/concept-supported-features-customers#methods-and-journeys-by-approach)を参照してください。
 
-    [Image: [ルート] オプションを示すスクリーンショット。]
-7. **[ゾーン**] からドメインを選択します。 **[ルート**] フィールドに次を追加します。
+サポートされているカスタム認証拡張機能イベントについては、アプローチの [比較](https://learn.microsoft.com/ja-jp/entra/external-id/customers/concept-supported-features-customers#custom-authentication-extension-applicability)を参照してください。 構成については、「 [カスタム認証拡張機能](https://learn.microsoft.com/ja-jp/entra/external-id/customers/concept-custom-extensions)」を参照してください。
 
-    `*<custom_domain>/<external_tenant_id(guid)>/*signup/v1.0/start*`
+### 統合の責任
 
-    失敗モードの場合は、[ **Fail Closed]\(失敗終了\)** を選択します。
+構成ガイドと API リファレンスを使用して直接統合するか、文書化された JavaScript、Android、または Apple SDK を使用します。 [SDK クイック スタート](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-native-authentication)は、React Next.js サンプルを構成します。 SDK エントリ ポイントとサポートされる継続インターフェイスは、パッケージとプラットフォームに固有です。
 
-    [Image: [ゾーン] フィールドと [ルート] フィールドを含むルート構成を示すスクリーンショット。]
-8. [ **ルートの追加] を選択します**。
+| 責任 | アプリケーションが実装する内容 |
+| --- | --- |
+| **応答処理** | 最新の `state`、`action`、およびリンクを使用して、ユーザーの選択またはアプリケーション フロー ロジックを通じて許可された操作を選択します。 |
+| **メソッドの選択** | 返されたメソッドから選択し、必要に応じマスクされたヒントを使用し、選択したメソッドのリンクに従います。 |
+| **属性の収集** | 返されるフィールドの要件と検証メタデータに従って値を収集します。 ページ グループ化メタデータは必要ありません。 |
+| **トランザクションの継続性** | 最新の継続トークンをメモリ内に保持し、同じ応答からのリンクでのみ使用します。 |
+| **認可** | 最初に必要な範囲を要求し、最後の認証コードをトークンに交換します。 |
+| **回復** | 資格情報を自動的に再生することなく、検証エラー、スロットリング、期限切れ、サポートされていない対話、およびキャンセルを処理します。 個別に構成されたブラウザーのサインインによって、新しい認証の試行が開始されます。ネイティブ側で進行中の認証プロセスは再開されません。 |
 
-WAF のセットアップが正しく構成されている場合、外部テナント /開始エンドポイントに対するすべての要求がワーカーによってインターセプトされます。
+埋め込みネイティブ認証と BYO UX Web サイトを使用する SPA には、クロスオリジン ブラウザー API 呼び出し用のプロキシまたはエッジクロスオリジン リソース共有 (CORS) ポリシーが必要です。 ネイティブ HTTP トランスポートを使用する Android と iOS のアプリでは、CORS または CORS プロキシは必要ありません。 [ネイティブ認証 CORS の概念を](https://learn.microsoft.com/ja-jp/entra/identity-platform/concept-native-authentication-cors)参照してください。
 
-#### ボット検出用の worker ロジックを構成する
+Native Authentication API V2 では、クロスサイト 要求フォージェリ (CSRF) から保護するために、SPA などのブラウザー ベースのアプリには、テナント検証済みのカスタム ドメインが必要です。 ネイティブ HTTP トランスポートを使用する Android アプリや iOS アプリなどのブラウザー以外のクライアントでは、カスタム ドメインは必要ありません。 埋め込みブラウザーまたは Web ビューは、ネイティブ HTTP トランスポートではありません。 BYO UX Web サイトには、引き続きテナント検証カスタム ドメインが必要です。 ジャーニーを開始する前に、サービス認証情報を構成してください。[API 認証情報の構成](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-native-authentication-configure-app#configure-the-api-authority)を参照してください。
 
-ワーカー ロジックは、次のように構成する必要があります。
+### セキュリティの境界
 
-- サインアップ要求から関連情報 (デバイスのフィンガープリント、IP アドレス、ユーザー エージェント、行動データ) を抽出します。
-- このデータをサードパーティのボット保護プロバイダーの検出 API に送信します。
-- プロバイダーによって返されるボット検出スコアを評価します。
-- 要求がしきい値に基づいてボットとして識別される場合は、要求をブロックするか、チャレンジを提示します。
-- 要求が正当と思われる場合は、Microsoft Entra /start エンドポイントに転送します。
+アプリケーションが資格情報を処理するため、パスワード、ワンタイム パスコード、継続トークン、承認コード、発行済みトークンを保護します。 HTTPS を使用します。認証の本文をログに記録したり、資格情報の応答をキャッシュしたりしないでください。 トランザクション データを送信する前に、返された URL 権限を検証します。
 
-##### サード パーティプロバイダーの統合
+クライアント側の検証を使用して、お客様が入力を修正できるようにします。 サービスは認証要求を検証します。
 
-このチュートリアルでは、サードパーティのボット保護プロバイダーとして [HUMAN Security](https://docs.humansecurity.com/home) を使用します。 HUMAN Security によって提供される Enforcer API は、ボットの検出に使用されます。 次の HUMAN セキュリティ ドキュメントを参照してください。
+### セッション境界
 
-- [HTTP 要求を強制する |HUMAN ドキュメント](https://docs.humansecurity.com/applications/reference/request)
-- SDK ドキュメント: [概要 |HUMAN ドキュメント](https://docs.humansecurity.com/applications/mobile-sdk-intro)
+埋め込みネイティブ認証では、埋め込み Web ビューのシングル サインオン (SSO) がサポートされます。 サインインしたネイティブ アプリは、Web リソースのアクセス トークンを要求し、Webview 要求の `Authorization` ヘッダーに含めます。 リソースはトークンを検証し、セッションを確立し、別のサインイン プロンプトなしでアクセスできるようにします。 「[ネイティブ アプリからの埋め込み Web ビューを認証する](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-native-authentication-webview-sso)」を参照してください。
 
-注
+ネイティブ アプリからサインアウトしても、他のアプリケーションまたはブラウザー セッションは終了しません。 サインアウト エクスペリエンスで必要な場合は、各アプリケーションのセッションを個別にクリアしてください。
 
-ワーカー コードの実装は、選択したボット保護プロバイダーの API と検出しきい値に固有です。 特定のプロバイダーのワーカー ロジックの実装に関するガイダンスについては、Microsoft サポートにお問い合わせください。
+### 既存の V1 アプリケーション構成
 
-### ネイティブ アプリのサインアップ API 呼び出しフローを更新する
+既存の V1 アプリケーションの場合は、 [パブリック クライアントとネイティブ認証フローを有効](https://learn.microsoft.com/ja-jp/entra/identity-platform/reference-native-authentication-api-v1#enable-public-client-and-native-authentication-flows)にしてから、プラットフォーム構成を更新します。 [V1 API リファレンス](https://learn.microsoft.com/ja-jp/entra/identity-platform/reference-native-authentication-api-v1#v1-challenge-types-and-capabilities)では、チャレンジの種類と機能について説明します。 応答主導型の統合の場合は、「[アプリケーションの構成](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-native-authentication-configure-app)」に従って V2 エントリ ポイントを選択して構成します。
 
-ネイティブ API エンドポイントを使用した標準のサインアップ フローについては、 [ネイティブ認証 API リファレンス ドキュメントを参照してください](https://learn.microsoft.com/ja-jp/entra/identity-platform/reference-native-authentication-api?tabs=emailOtp#api-reference-for-sign-up)。 ボット保護を有効にすると、ネイティブ アプリのサインアップ フローが WAF レイヤーと透過的に対話します。
+### 条件付きアクセスとサインインの頻度
 
-#### ボット保護を使用したサインアップ フロー
+Microsoft Entra 外部 IDでは、Microsoftホスト型認証とネイティブ認証の両方に対する条件付きアクセス [サインイン頻度 (SIF)](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-session-lifetime#user-sign-in-frequency) セッション制御がサポートされています。
 
-WAF は、 `/start` 要求をインターセプトし、ボットからの要求と判断した場合、要求を完全にブロックするか、チャレンジを提示することができます。 フローは次のように動作します。
-
-1. **アプリがサインアップを開始します。** ネイティブ アプリは、 `/start` エンドポイントを呼び出してサインアップ フローを開始します。
-2. **WAF は要求をインターセプトします。** WAF は要求を受信し、デバイスと動作のシグナルを抽出します。
-3. **ボット検出の評価:** WAF は、分析のためにボット保護プロバイダーにシグナルを送信します。
-4. **決定ポイント:**
-    - 正当な場合: 要求は Microsoft Entra `/start` エンドポイントに転送されます。
-    - 疑わしい場合: 構成に基づいて要求がブロックまたはチャレンジされます。
-5. **サインアップは続行されます。** 許可されている場合、標準のサインアップ フローは、 `/challenge`、 `/continue`、およびその他のエンドポイントで続行されます。
-
-ヒント
-
-ボット検出の精度を高めるために、プロバイダーの SDK をネイティブ アプリに統合して、デバイスのフィンガープリントと行動シグナルを収集します。 カスタム ヘッダーまたは要求パラメーターを使用して、これらのシグナルを WAF に渡します。
-
-ヒント
-
-WAF ベースのボット保護を使用した完全な Android SDK の実装例については、 [HUMAN Security ボット保護のサンプル アプリ](https://github.com/Azure-Samples/ms-identity-ciam-native-auth-android-sample/tree/feature/integrate-human-signup-bot-protection)を参照してください。
+ネイティブ認証の場合、ポリシーで再認証が必要なとき、Microsoft Entra 外部 ID は、更新トークン付与時 (`grant_type=refresh_token`) のトークンの発行を防止します。 アプリは、失敗したトークンの更新を処理し、新しいトークンを取得する前に、もう一度サインインするようにユーザーに求める必要があります。 このポリシーでは、アプリのサインイン UI は表示されません。
 <!-- /MSL-PAGE -->
 
 ---
@@ -5932,7 +5748,7 @@ Microsoft Entra アカウントは、セルフサービス サインアップ �
 
 - Source: https://learn.microsoft.com/ja-jp/entra/external-id/direct-federation
 - Service: entra-external-id / external
-- Article date: 2026-04-08
+- Article date: 2026-11-05
 - Summary: ユーザーが職場アカウントでサインインできるように、SAML 2.0 または WS-Fed ID プロバイダーとの直接フェデレーションを設定します。 フェデレーションの属性と要求について理解します。
 
 **適用対象**: [Image: 次の内容が従業員テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] 従業員テナント [Image: :次の内容が外部テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] 外部テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
@@ -6036,11 +5852,11 @@ Microsoft Entra 外部 ID には、外部 IdP からの WS-Fed メッセージ�
 
 #### 手順 3: Microsoft Entra 外部 ID で SAML/WS-Fed IdP フェデレーションを構成する
 
-次に、Microsoft Entra 外部 ID で手順 1 で構成した IdP とのフェデレーションを構成します。 Microsoft Entra 管理センターまたは [Microsoft Graph API](https://learn.microsoft.com/ja-jp/graph/api/resources/samlorwsfedexternaldomainfederation) を使用できます。 フェデレーション ポリシーが有効になるまで 5 分から 10 分かかる場合があります。 この間、セルフサービス サインアップを完了したり、フェデレーション ドメインの招待を利用したりしないでください。 次の属性は必須です。
+パートナーが手順 2 で IdP を構成したら、Microsoft Entra 外部 IDでフェデレーションを構成します。 Microsoft Entra 管理センター、Microsoft Graph、またはMicrosoft Graph PowerShellを使用できます。 フェデレーション ポリシーが有効になるまで 5 分から 10 分かかる場合があります。 この間、セルフサービス サインアップを完了したり、フェデレーション ドメインの招待を利用したりしないでください。 次の属性は必須です。
 
-- パートナーの IdP の発行者 URI
-- パートナー IdP のパッシブ認証エンドポイント (サポートされているのは https のみ)
-- 証明書
+- パートナーの IdP の発行者 URI。
+- パートナーの IdP のパッシブ認証エンドポイント。 HTTPS のみがサポートされています。
+- IdP のトークン署名証明書のパブリック部分。
 
 ##### Microsoft Entra 管理センターでテナントに IdP を追加するには
 
@@ -6054,15 +5870,15 @@ Microsoft Entra 外部 ID には、外部 IdP からの WS-Fed メッセージ�
 
     - **表示名** - パートナーの IdP を識別するのに役立つ名前を入力します。
     - **ID プロバイダー プロトコル** - **SAML** または **WS-Fed** を選択します。
-    - **ドメインレス** - **ドメインレス** を選択すると、ユーザーのメール アドレスのドメイン チェックは適用されません。 詳細については、「 [ドメインレス SAML IdP フェデレーション](https://learn.microsoft.com/ja-jp/entra/external-id/direct-federation#domainless-saml-idp-federation)」を参照してください。
-    - **フェデレーション IdP のドメイン名 - フェデレーション** のパートナーの IdP ターゲット ドメイン名を入力します。 この初期構成時に、ドメイン名を 1 つだけ入力します。 ドメインは後からさらに追加できます。
+    - **ドメインレス** - ドメイン ベースのフェデレーションの場合は、このオプションをオフのままにします。 ユーザーの電子メール ドメインと一致せずに SAML IdP を構成するには、「 ドメインレス SAML IdP フェデレーションの構成」を参照してください。
+    - **フェデレーション IdP のドメイン名** - フェデレーション用のパートナーの IdP ターゲット ドメイン名を入力します。 この初期構成時に、ドメイン名を 1 つだけ入力します。 ドメインは後からさらに追加できます。
 
     [Image: 新しい SAML または WS-Fed IdP ページを示すスクリーンショット。]
 6. メタデータを設定する方法を選択します。 メタデータを含むファイルがある場合は、[メタデータ ファイルの解析] を選択して **ファイル** を参照することで、フィールドを自動的に設定できます。 または、[ **入力メタデータ] を手動で** 選択し、次の情報を入力できます。
 
     - パートナーの SAML IdP の **発行者 URI** 、またはパートナーの WS-Fed IdP の **エンティティ ID** 。
     - パートナーの SAML IdP の **パッシブ認証エンドポイント** 、またはパートナーの WS-Fed IdP の **パッシブ リクエスタ エンドポイント** 。
-    - **証明書** - 署名証明書 ID。
+    - **証明書** - IdP のトークン署名証明書の Base64 でエンコードされたパブリック部分を入力します。
     - **メタデータ URL** - 署名証明書の自動更新のための IdP のメタデータの場所。
 
     [Image: メタデータ フィールドを示すスクリーンショット。]
@@ -6084,7 +5900,262 @@ Microsoft Entra 外部 ID には、外部 IdP からの WS-Fed メッセージ�
 
 ##### Microsoft Graph API を使用してフェデレーションを構成する方法
 
-Microsoft Graph API [samlOrWsFedExternalDomainFederation](https://learn.microsoft.com/ja-jp/graph/api/resources/samlorwsfedexternaldomainfederation?view=graph-rest-beta&preserve-view=true) リソースの種類を使用して、SAML または WS-Fed プロトコルをサポートする ID プロバイダーとのフェデレーションを設定できます。
+Microsoft Graph v1.0 [samlOrWsFedExternalDomainFederation](https://learn.microsoft.com/ja-jp/graph/api/resources/samlorwsfedexternaldomainfederation?view=graph-rest-1.0&preserve-view=true) リソースを使用して、フェデレーション構成を取得または作成します。 このセクションの例では SAML を使用します。 WS-Fed IdP を構成するには、パートナーの WS-Fed 設定を使用し、 `preferredAuthenticationProtocol` を `wsFed` に設定します。
+
+委任アクセスを行うには、少なくとも[外部 ID プロバイダー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#external-identity-provider-administrator)の権限を持つアカウントでサインインしてください。 アクセス トークンには、操作に必要なアクセス許可が必要です。
+
+| Operation | Microsoft Graph のアクセス許可 |
+| --- | --- |
+| フェデレーション構成を一覧表示または取得します。 | `Domain.Read.All` |
+| フェデレーション構成を作成します。 | `IdentityProvider.ReadWrite.All` |
+| フェデレーション構成を削除します。 | `Domain.ReadWrite.All` または `IdentityProvider.ReadWrite.All` |
+
+`{token}` を Microsoft Graph のアクセストークンに置き換えてください。 サンプル応答は、読みやすくするために例示され、短縮されています。 ID と構成値はお使いのテナントでは異なり、証明書プレースホルダーは使用できる証明書ではありません。
+
+###### SAML/WS-Fed IdP フェデレーションを一覧表示する
+
+次の要求を使用して、テナント内の [SAML/WS-Fed フェデレーション構成を一覧表示](https://learn.microsoft.com/ja-jp/graph/api/samlorwsfedexternaldomainfederation-list?view=graph-rest-1.0&preserve-view=true) します。
+
+```http
+GET https://graph.microsoft.com/v1.0/directory/federationConfigurations/graph.samlOrWsFedExternalDomainFederation
+Authorization: Bearer {token}
+```
+
+要求が成功すると、`200 OK` が返され、`value` にコレクションが格納されます:
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "value": [
+    {
+      "@odata.type": "#microsoft.graph.samlOrWsFedExternalDomainFederation",
+      "id": "11111111-2222-3333-4444-555555555555",
+      "displayName": "Contoso SAML IdP",
+      "issuerUri": "https://idp.contoso.com/saml",
+      "passiveSignInUri": "https://idp.contoso.com/sso/saml",
+      "metadataExchangeUri": "https://idp.contoso.com/metadata",
+      "preferredAuthenticationProtocol": "saml",
+      "signingCertificate": "<Base64-encoded-signing-certificate>",
+      "domains": [
+        {
+          "id": "contoso.com"
+        }
+      ]
+    }
+  ]
+}
+```
+
+応答に `@odata.nextLink` が含まれている場合は、その URL に要求を送信して次のページを取得します。 次のリンクが返されなくなるまで続行します。 詳細については、[Microsoft Graph データのページング](https://learn.microsoft.com/ja-jp/graph/paging)を参照してください。
+
+###### ドメイン別のフェデレーションを検索する
+
+`domains/any` フィルターを使用して、[特定のドメインのフェデレーション構成を検索します](https://learn.microsoft.com/ja-jp/graph/api/samlorwsfedexternaldomainfederation-get?view=graph-rest-1.0&preserve-view=true)。 以下の要求は `contoso.com` をフィルターします。
+
+```http
+GET https://graph.microsoft.com/v1.0/directory/federationConfigurations/graph.samlOrWsFedExternalDomainFederation?$filter=domains/any(x:x/id%20eq%20'contoso.com')
+Authorization: Bearer {token}
+```
+
+1 つのフェデレーションのみが一致する場合でも、応答は引き続きコレクションです。
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "value": [
+    {
+      "@odata.type": "#microsoft.graph.samlOrWsFedExternalDomainFederation",
+      "id": "11111111-2222-3333-4444-555555555555",
+      "displayName": "Contoso SAML IdP",
+      "issuerUri": "https://idp.contoso.com/saml",
+      "passiveSignInUri": "https://idp.contoso.com/sso/saml",
+      "metadataExchangeUri": "https://idp.contoso.com/metadata",
+      "preferredAuthenticationProtocol": "saml",
+      "signingCertificate": "<Base64-encoded-signing-certificate>",
+      "domains": [
+        {
+          "id": "contoso.com"
+        }
+      ]
+    }
+  ]
+}
+```
+
+ドメインと一致するフェデレーションがない場合、 `value` は空の配列です。
+
+###### ID でフェデレーションを取得する
+
+1 つのフェデレーション構成を取得するには、リストまたはドメイン フィルターの応答からその `id` を使用します:
+
+```http
+GET https://graph.microsoft.com/v1.0/directory/federationConfigurations/graph.samlOrWsFedExternalDomainFederation/11111111-2222-3333-4444-555555555555
+Authorization: Bearer {token}
+```
+
+応答には、 `value` コレクションではなく、1 つのフェデレーション オブジェクトが含まれています。
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "@odata.type": "#microsoft.graph.samlOrWsFedExternalDomainFederation",
+  "id": "11111111-2222-3333-4444-555555555555",
+  "displayName": "Contoso SAML IdP",
+  "issuerUri": "https://idp.contoso.com/saml",
+  "passiveSignInUri": "https://idp.contoso.com/sso/saml",
+  "metadataExchangeUri": "https://idp.contoso.com/metadata",
+  "preferredAuthenticationProtocol": "saml",
+  "signingCertificate": "<Base64-encoded-signing-certificate>",
+  "domains": [
+    {
+      "id": "contoso.com"
+    }
+  ]
+}
+```
+
+###### ドメインベースの SAML IdP を作成する
+
+`contoso.com` の [SAML フェデレーション構成を作成する](https://learn.microsoft.com/ja-jp/graph/api/samlorwsfedexternaldomainfederation-post?view=graph-rest-1.0&preserve-view=true)には、次の要求を使用します。
+
+```http
+POST https://graph.microsoft.com/v1.0/directory/federationConfigurations/microsoft.graph.samlOrWsFedExternalDomainFederation
+Authorization: Bearer {token}
+Content-Type: application/json
+
+{
+  "@odata.type": "microsoft.graph.samlOrWsFedExternalDomainFederation",
+  "displayName": "Contoso SAML IdP",
+  "issuerUri": "https://idp.contoso.com/saml",
+  "passiveSignInUri": "https://idp.contoso.com/sso/saml",
+  "metadataExchangeUri": "https://idp.contoso.com/metadata",
+  "preferredAuthenticationProtocol": "saml",
+  "signingCertificate": "<Base64-encoded-signing-certificate>",
+  "domains": [
+    {
+      "@odata.type": "microsoft.graph.externalDomainName",
+      "id": "contoso.com"
+    }
+  ]
+}
+```
+
+例の値をパートナーの IdP 設定に置き換えてください。
+
+| プロパティ | 値と目的の例 |
+| --- | --- |
+| `displayName` | `Contoso SAML IdP`は、プロバイダーを識別するのに役立つ名前です。 |
+| `issuerUri` | `https://idp.contoso.com/saml`: パートナーの IdP を識別する発行者 URI。 |
+| `passiveSignInUri` | `https://idp.contoso.com/sso/saml`: ブラウザー ベースのサインイン用の HTTPS エンドポイント。 |
+| `metadataExchangeUri` | `https://idp.contoso.com/metadata`、IdP メタデータ URLです。 |
+| `preferredAuthenticationProtocol` | SAML IdP 用の `saml`。 |
+| `signingCertificate` | 証明書 ID または秘密キーではなく、IdP のトークン署名証明書の Base64 でエンコードされた公開部分。 |
+| `domains` | IdP に関連付けられている外部ドメイン ( `contoso.com`など)。 |
+
+要求が成功すると、 `201 Created` と結果のフェデレーション オブジェクトが返されます。 次の応答は、その ID と表示名を示しています。
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{
+  "id": "11111111-2222-3333-4444-555555555555",
+  "displayName": "Contoso SAML IdP"
+}
+```
+
+メール ドメインでユーザーを照合しない SAML IdP を作成するには、「Microsoft Graphを使用してドメインレス SAML IdP を作成する」を参照してください。
+
+##### Microsoft Graph PowerShell を使用したフェデレーションの構成
+
+[Microsoft Graph PowerShell SDK](https://learn.microsoft.com/ja-jp/powershell/microsoftgraph/installation) をインストールします。 これらの例では、 モジュールの `Microsoft.Graph.Authentication` を使用して、同じ v1.0 エンドポイントを呼び出します。
+
+少なくとも外部 ID プロバイダー管理者ロールを持つアカウントを使用します。 サンプルとして記載されているテナント ID、ドメイン、フェデレーション ID、URL、証明書を、各自の値に置き換えてください。
+
+###### PowerShell を使用してフェデレーションを一覧表示する
+
+`Domain.Read.All`とのフェデレーションを構成するテナントに接続します。 次の例では、SAML/WS-Fed フェデレーション構成の各ページを取得します。
+
+```powershell
+Connect-MgGraph -TenantId "<tenant-id>" -Scopes "Domain.Read.All"
+
+$uri = "https://graph.microsoft.com/v1.0/directory/federationConfigurations/graph.samlOrWsFedExternalDomainFederation"
+
+do {
+    $result = Invoke-MgGraphRequest -Method GET -Uri $uri
+    $result.value | Format-List *
+    $uri = $result.'@odata.nextLink'
+} while ($uri)
+```
+
+###### PowerShell を使用してドメイン別のフェデレーションを検索する
+
+次の例では、フィルタを URL エンコードし、`contoso.com` に関連付けられた構成を取得します。
+
+```powershell
+Connect-MgGraph -TenantId "<tenant-id>" -Scopes "Domain.Read.All"
+
+$domain = "contoso.com"
+$filter = [Uri]::EscapeDataString("domains/any(x:x/id eq '$domain')")
+$uri = "https://graph.microsoft.com/v1.0/directory/federationConfigurations/graph.samlOrWsFedExternalDomainFederation?`$filter=$filter"
+
+$result = Invoke-MgGraphRequest -Method GET -Uri $uri
+$result.value | Format-List *
+```
+
+###### PowerShell を使用して ID によるフェデレーションを取得する
+
+リストまたはドメイン フィルターの応答に含まれるフェデレーション ID を使用します:
+
+```powershell
+Connect-MgGraph -TenantId "<tenant-id>" -Scopes "Domain.Read.All"
+
+$federationId = "11111111-2222-3333-4444-555555555555"
+$uri = "https://graph.microsoft.com/v1.0/directory/federationConfigurations/graph.samlOrWsFedExternalDomainFederation/$federationId"
+
+$result = Invoke-MgGraphRequest -Method GET -Uri $uri
+$result | Format-List *
+```
+
+###### PowerShell を使用してドメインベースの SAML IdP を作成する
+
+`IdentityProvider.ReadWrite.All`に接続し、要求本文を準備し、フェデレーション構成を作成します。
+
+```powershell
+Connect-MgGraph -TenantId "<tenant-id>" -Scopes "IdentityProvider.ReadWrite.All"
+
+$body = @{
+    "@odata.type" = "microsoft.graph.samlOrWsFedExternalDomainFederation"
+    displayName = "Contoso SAML IdP"
+    issuerUri = "https://idp.contoso.com/saml"
+    passiveSignInUri = "https://idp.contoso.com/sso/saml"
+    metadataExchangeUri = "https://idp.contoso.com/metadata"
+    preferredAuthenticationProtocol = "saml"
+    signingCertificate = "<Base64-encoded-signing-certificate>"
+    domains = @(
+        @{
+            "@odata.type" = "microsoft.graph.externalDomainName"
+            id = "contoso.com"
+        }
+    )
+} | ConvertTo-Json -Depth 10
+
+$result = Invoke-MgGraphRequest `
+    -Method POST `
+    -Uri "https://graph.microsoft.com/v1.0/directory/federationConfigurations/microsoft.graph.samlOrWsFedExternalDomainFederation" `
+    -Body $body `
+    -ContentType "application/json"
+
+$result | Format-List *
+```
+
+代わりにドメインレス SAML IdP を作成するには、「 PowerShell を使用してドメインレス SAML IdP を作成する」を参照してください。
 
 #### 手順 4: 引き換え順序を構成する (従業員テナントでの B2B コラボレーション)
 
@@ -6122,15 +6193,267 @@ SAML ID プロバイダーとのドメインレス SAML フェデレーション
 
 ユーザーは、外部 SAML IdP を使用してサインインするときに、任意のドメインの電子メール アドレス (yahoo.com や gmail.com など) を使用して正常に認証できます。
 
-新しい SAML IdP に対してドメインレス フェデレーションを有効にするには、次の手順に従います。
+重要
 
-- [ **新しい SAML/WS-Fed IdP** ] ページで、[ **ドメインレス**] を選択します。 [ **ドメインレス]** を選択すると、ユーザーのメール アドレスのドメイン チェックは適用されません。
+テナントごとに構成できるワイルドカード IdP は 1 つだけです。 Microsoft Graphでは、ドメインレス SAML IdP には、`*` が `domains` である単一のエントリを含む `id` コレクションがあります。 ワイルドカードを特定のドメイン名と組み合わせないでください。
 
-    [Image: ドメインレス構成を含む SAML/WS-Fed ID プロバイダーの一覧を示すスクリーンショット。]
+##### Microsoft Entra 管理センターで新しいドメインレス SAML IdP を作成する
+
+新しいドメインレス SAML IdP を作成するには:
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[外部 ID プロバイダー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#external-identity-provider-administrator)としてサインインします。
+2. **Microsoft Entra ID**&gt;**External Identities**&gt;**すべての ID プロバイダーを表示する**。
+3. [ **カスタム** ] タブを選択し、[ **Add new**&gt;**SAML/WS-Fed**] を選択します。
+4. **新しい SAML/WS-Fed IdP** ページで、`Contoso SAML IdP` などの**表示名**を入力し、**ID プロバイダー プロトコル**で **SAML** を選択し、**ドメインなし**を選択します。 特定のフェデレーション ドメインを入力する必要はありません。
+
+    [Image: ドメインレスが選択された新しい SAML/WS-Fed ID プロバイダー ページを示すスクリーンショット。]
+5. 「idP をMicrosoft Entra 管理センターのテナントに追加するには」の説明に従って、メタデータ ファイルを解析するか、発行者 URI、パッシブ認証エンドポイント、署名証明書、およびメタデータ URL を手動で入力します。
+6. **[保存] を選択します**。
+
+##### Microsoft Graphを使用してドメインレス SAML IdP を作成する
+
+ドメインベースの SAML IdP の場合と同じ作成エンドポイントと `IdentityProvider.ReadWrite.All` アクセス許可を使用してください。 ドメイン エントリの `id` を `*` に設定します:
+
+```http
+POST https://graph.microsoft.com/v1.0/directory/federationConfigurations/microsoft.graph.samlOrWsFedExternalDomainFederation
+Authorization: Bearer {token}
+Content-Type: application/json
+
+{
+  "@odata.type": "microsoft.graph.samlOrWsFedExternalDomainFederation",
+  "displayName": "Contoso SAML IdP",
+  "issuerUri": "https://idp.contoso.com/saml",
+  "passiveSignInUri": "https://idp.contoso.com/sso/saml",
+  "metadataExchangeUri": "https://idp.contoso.com/metadata",
+  "preferredAuthenticationProtocol": "saml",
+  "signingCertificate": "<Base64-encoded-signing-certificate>",
+  "domains": [
+    {
+      "@odata.type": "microsoft.graph.externalDomainName",
+      "id": "*"
+    }
+  ]
+}
+```
+
+要求が成功すると、 `201 Created` と新しいフェデレーション オブジェクトが返されます。 次の応答は短縮されています。
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{
+  "id": "66666666-7777-8888-9999-000000000000",
+  "displayName": "Contoso SAML IdP"
+}
+```
+
+返された ID で構成を取得し、 `domains` にワイルドカード エントリが含まれていることを確認します。
+
+##### PowerShell を使用してドメインレス SAML IdP を作成する
+
+Microsoft Graph PowerShell とのフェデレーションの構成 で説明されているように、`Microsoft.Graph.Authentication` モジュールと少なくとも外部 ID プロバイダー管理者ロールを持つアカウントを使用します。 次の例では、ドメインレス SAML IdP を直接作成します。 同じプロバイダーに対して、この例とドメイン ベースの作成例の両方を実行しないでください。
+
+```powershell
+Connect-MgGraph -TenantId "<tenant-id>" -Scopes "IdentityProvider.ReadWrite.All"
+
+$body = @{
+    "@odata.type" = "microsoft.graph.samlOrWsFedExternalDomainFederation"
+    displayName = "Contoso SAML IdP"
+    issuerUri = "https://idp.contoso.com/saml"
+    passiveSignInUri = "https://idp.contoso.com/sso/saml"
+    metadataExchangeUri = "https://idp.contoso.com/metadata"
+    preferredAuthenticationProtocol = "saml"
+    signingCertificate = "<Base64-encoded-signing-certificate>"
+    domains = @(
+        @{
+            "@odata.type" = "microsoft.graph.externalDomainName"
+            id = "*"
+        }
+    )
+} | ConvertTo-Json -Depth 10
+
+$result = Invoke-MgGraphRequest `
+    -Method POST `
+    -Uri "https://graph.microsoft.com/v1.0/directory/federationConfigurations/microsoft.graph.samlOrWsFedExternalDomainFederation" `
+    -Body $body `
+    -ContentType "application/json"
+
+$result | Format-List *
+```
+
+#### ドメインベースの SAML フェデレーションをドメインレス フェデレーションに更新する
+
+ドメイン ベースの SAML IdP をドメインレスに変更するには、Microsoft Entra 管理センター、Microsoft Graph、または Microsoft Graph PowerShell を使用します。 変換を行った後は、関連するユーザーフローを更新します。
 
 重要
 
-**[ドメインレス**] フィールドが選択されている場合、フェデレーションはドメインレスとして構成されます。 Microsoft Entra IDでは、ドメイン ベースのルーティングではなく、**Issuer URI** を使用して受信認証要求を照合します。 現時点では、テナントごとに構成できるワイルドカード IdP は **1 つだけ** です。
+変更後に既存のゲストがサインインできない場合、または IdP 発行者 URI が変更された場合は、 [引き換えの状態をリセットします](https://learn.microsoft.com/ja-jp/entra/external-id/reset-redemption-status)。
+
+##### Microsoft Entra 管理センターで既存の SAML IdP を変換する
+
+管理センターでドメインベースの SAML IdP をドメインレスに変更するには:
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[外部 ID プロバイダー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#external-identity-provider-administrator)としてサインインします。
+2. **Microsoft Entra ID**&gt;**External Identities**&gt;**すべての ID プロバイダーを表示する**。
+3. [**すべての ID プロバイダー**] で、[**カスタム**] タブを選択し、SAML IdP を見つけます。
+4. [ **ドメイン** ] 列のリンクを選択して、ドメインの詳細ウィンドウを開きます。
+5. [**ドメインレス**] を選択し、[**完了**] を選択します。
+
+    [Image: ドメインレス オプションを含むドメインの詳細ペインのスクリーンショット。]
+
+##### Microsoft Graph を使用して、ドメイン ベースの SAML IdP を変換する
+
+ドメインベースの SAML IdP を Microsoft Graph でドメインレスに変換するには、設定を取得して保存し、既存の構成を削除して、ワイルドカード ドメインで置き換え用の構成を作成します。
+
+重要
+
+フェデレーション構成を削除すると、既存のフェデレーション ゲストがサインインできなくなる可能性があります。 運用環境で使用する前に変更を計画してテストし、削除前に既存の設定を保存して、必要に応じて元の構成を再作成できるようにします。 代替 IdP には新しい ID があります。 削除する前に、ユーザー フローの関連付けを記録します。 外部テナントで、代替 IdP を適切な [ユーザー フロー](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-add-identity-provider-to-user-flow-customers)に追加します。
+
+`Domain.Read.All`を使用して構成を取得し、`IdentityProvider.ReadWrite.All`を使用して置換を作成します。 後者のアクセス許可では、削除も許可されます。 委任されたアクセスの場合、管理者は少なくとも外部 ID プロバイダー管理者ロールを持っている必要があります。
+
+1. 既存の SAML IdP を ID で取得します。
+
+    ```http
+    GET https://graph.microsoft.com/v1.0/directory/federationConfigurations/graph.samlOrWsFedExternalDomainFederation/11111111-2222-3333-4444-555555555555
+    Authorization: Bearer {token}
+    ```
+2. 応答内容を保存し、それが置き換えようとしている SAML IdP の説明と一致していることを確認します。 次の応答は、 `contoso.com`に関連付けられている IdP を示しています。
+
+    ```http
+    HTTP/1.1 200 OK
+    Content-Type: application/json
+    
+    {
+      "@odata.type": "#microsoft.graph.samlOrWsFedExternalDomainFederation",
+      "id": "11111111-2222-3333-4444-555555555555",
+      "displayName": "Contoso SAML IdP",
+      "issuerUri": "https://idp.contoso.com/saml",
+      "passiveSignInUri": "https://idp.contoso.com/sso/saml",
+      "metadataExchangeUri": "https://idp.contoso.com/metadata",
+      "preferredAuthenticationProtocol": "saml",
+      "signingCertificate": "<Base64-encoded-signing-certificate>",
+      "domains": [
+        {
+          "id": "contoso.com"
+        }
+      ]
+    }
+    ```
+3. 既存の IdP を削除する前に、置換要求を準備してください。 IdP の構成値を保持し、読み取り専用の `id` と応答専用の OData 注釈を削除し、`domains` コレクションを、`id` が `*` である 1 つのエントリに置き換えます。 テナントにすでに別のワイルドカード IdP が存在しないことを確認します。
+4. [既存のフェデレーション構成を削除する](https://learn.microsoft.com/ja-jp/graph/api/samlorwsfedexternaldomainfederation-delete?view=graph-rest-1.0&preserve-view=true)。 リクエスト URL にその ID を含めてください。コレクション URL に DELETE を送信しないでください。
+
+    ```http
+    DELETE https://graph.microsoft.com/v1.0/directory/federationConfigurations/11111111-2222-3333-4444-555555555555
+    Authorization: Bearer {token}
+    ```
+
+    正常に削除されると、次の結果が返されます。
+
+    ```http
+    HTTP/1.1 204 No Content
+    ```
+5. 保存された設定とワイルドカード ドメインを使用して、置換 IdP を作成します。
+
+    ```http
+    POST https://graph.microsoft.com/v1.0/directory/federationConfigurations/microsoft.graph.samlOrWsFedExternalDomainFederation
+    Authorization: Bearer {token}
+    Content-Type: application/json
+    
+    {
+      "@odata.type": "microsoft.graph.samlOrWsFedExternalDomainFederation",
+      "displayName": "Contoso SAML IdP",
+      "issuerUri": "https://idp.contoso.com/saml",
+      "passiveSignInUri": "https://idp.contoso.com/sso/saml",
+      "metadataExchangeUri": "https://idp.contoso.com/metadata",
+      "preferredAuthenticationProtocol": "saml",
+      "signingCertificate": "<Base64-encoded-signing-certificate>",
+      "domains": [
+        {
+          "@odata.type": "microsoft.graph.externalDomainName",
+          "id": "*"
+        }
+      ]
+    }
+    ```
+
+    成功した要求は、`201 Created` と置換フェデレーション オブジェクトを返します。 以下の回答は要約されています:
+
+    ```http
+    HTTP/1.1 201 Created
+    Content-Type: application/json
+    
+    {
+      "id": "66666666-7777-8888-9999-000000000000",
+      "displayName": "Contoso SAML IdP"
+    }
+    ```
+6. 新しい ID で置換を取得し、 `domains` に `*`が含まれていることを確認します。 ドメインレス SAML IdP フェデレーションのユーザー フローの説明に従って、ユーザー フローの関連付けを復元し、構成済みの発行者 URI を使用してサインインをテストします。
+
+##### PowerShell を使用してドメインベースの SAML IdP を変換する
+
+`Microsoft.Graph.Authentication` モジュールと、少なくとも外部 ID プロバイダー管理者ロールを持つアカウントを使用します。 この手順では、フェデレーション構成を削除して再作成します。 実行する前に、削除の影響と置換 ID を含むMicrosoft Graph変換ガイダンスを確認してください。
+
+1. 読み取りと書き込みのアクセス許可を持つターゲット テナントに接続し、既存の SAML IdP を取得し、その構成を保存します。 サンプルとして記載されているテナント ID とフェデレーション ID を、ご利用の値に置き換えてください。
+
+    ```powershell
+    Connect-MgGraph -TenantId "<tenant-id>" -Scopes "Domain.Read.All", "IdentityProvider.ReadWrite.All"
+    
+    $federationId = "11111111-2222-3333-4444-555555555555"
+    $readUri = "https://graph.microsoft.com/v1.0/directory/federationConfigurations/graph.samlOrWsFedExternalDomainFederation/$federationId"
+    $federation = Invoke-MgGraphRequest -Method GET -Uri $readUri -ErrorAction Stop
+    
+    if ($federation.preferredAuthenticationProtocol -ne "saml") {
+        throw "Select a SAML federation configuration."
+    }
+    
+    $federation | ConvertTo-Json -Depth 10 |
+        Set-Content -Path ".\contoso-saml-idp-backup.json" -Encoding utf8 -ErrorAction Stop
+    ```
+2. 保存しておいた IdP の設定とワイルドカード ドメインを使用して、代替環境を準備します。 作成要求に既存のフェデレーション ID を含めないでください。 続行する前に、バックアップと要求本文を確認し、そのテナントにすでに別のワイルドカード IdP が存在しないことを確認します。
+
+    ```powershell
+    $body = @{
+        "@odata.type" = "microsoft.graph.samlOrWsFedExternalDomainFederation"
+        displayName = $federation.displayName
+        issuerUri = $federation.issuerUri
+        passiveSignInUri = $federation.passiveSignInUri
+        metadataExchangeUri = $federation.metadataExchangeUri
+        preferredAuthenticationProtocol = $federation.preferredAuthenticationProtocol
+        signingCertificate = $federation.signingCertificate
+        domains = @(
+            @{
+                "@odata.type" = "microsoft.graph.externalDomainName"
+                id = "*"
+            }
+        )
+    } | ConvertTo-Json -Depth 10
+    
+    $body
+    ```
+3. 既存の構成を削除し、置き換え用の構成を作成します。 これらのコマンドを実行すると、代替アカウントが作成されるまでフェデレーションが中断されます。 削除後に作成が失敗した場合は、保存した設定を使用して、元のドメイン ベースの構成を再作成します。
+
+    ```powershell
+    $deleteUri = "https://graph.microsoft.com/v1.0/directory/federationConfigurations/$federationId"
+    Invoke-MgGraphRequest -Method DELETE -Uri $deleteUri -ErrorAction Stop
+    
+    $result = Invoke-MgGraphRequest `
+        -Method POST `
+        -Uri "https://graph.microsoft.com/v1.0/directory/federationConfigurations/microsoft.graph.samlOrWsFedExternalDomainFederation" `
+        -Body $body `
+        -ContentType "application/json" `
+        -ErrorAction Stop
+    
+    $result | Format-List *
+    ```
+4. 新しい ID で置換対象を取得し、そのドメイン エントリが `*` であることを確認します。
+
+    ```powershell
+    $newFederationId = $result.id
+    $uri = "https://graph.microsoft.com/v1.0/directory/federationConfigurations/graph.samlOrWsFedExternalDomainFederation/$newFederationId"
+    Invoke-MgGraphRequest -Method GET -Uri $uri -ErrorAction Stop | Format-List *
+    ```
+5. 関連付けられているユーザー フローを更新 し、 サインインをテストします。
 
 #### ドメインレス SAML IdP フェデレーションのユーザー フロー
 
@@ -6147,9 +6470,10 @@ SAML ID プロバイダーとのドメインレス SAML フェデレーション
 
 #### 既知の問題
 
-次の既知の問題に積極的に対処中であり、このセクションは修正プログラムが利用可能になった後に更新されます。
+ドメインレス SAML IdP フェデレーションを構成する場合は、次の既知の問題を考慮してください。
 
 - IdP 構成が保存されていない場合でも、無効なドメイン名が入力された場合、IdP 構成は削除されます。
+- SAML IdP をドメインベースからドメインレスに変換するたびに、関連付けられているユーザー フローを更新してください。 IdP を削除して再作成する場合は、まず、各ユーザー フローに代替 IdP を追加します。 次に、ユーザー フローで IdP を無効にし、保存し、IdP を再度有効にして、もう一度保存します。 ユーザー フローの更新手順については、「 [既知の制限事項」](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-custom-oidc-federation-customers#known-limitations)を参照してください。
 
 ### 証明書または構成の詳細を更新する方法
 
@@ -6166,7 +6490,7 @@ SAML ID プロバイダーとのドメインレス SAML フェデレーション
         - **表示名** - パートナーの組織の表示名。
         - **ID プロバイダー プロトコル** - **SAML** または **WS-Fed** を選択します。
         - **パッシブ認証エンドポイント** - パートナー IdP のパッシブ リクエスタ エンドポイント。
-        - **証明書** - 署名証明書の ID。 更新するには、新しい証明書 ID を入力します。
+        - **証明書** - IdP のトークン署名証明書の Base64 でエンコードされたパブリック部分。 更新するには、新しい署名証明書を入力します。
         - **メタデータ URL** - 署名証明書の自動更新に使用されるパートナーのメタデータを含む URL。
     - **[保存] を選択します**。
 
@@ -6178,13 +6502,12 @@ SAML ID プロバイダーとのドメインレス SAML フェデレーション
     - 完了したら、[ **完了]** を選択します。
 
     [Image: ドメイン構成ページのスクリーンショット。]
-7. ドメインレス フェデレーションに切り替えるには、[ **ドメインレス** ] チェック ボックスをオンにし、[ **完了]** を選択します。
 
-    [Image: ドメインレスのドメイン構成ページのスクリーンショット。]
+ドメインレス フェデレーションに切り替えるには、Microsoft Entra 管理センターの既存の SAML IdP の変換に関する記事を参照してください。
 
-    注
+注
 
-    パートナーとのフェデレーションを削除するには、最初に 1 つを除くすべてのドメインを削除してから、次のセクション の手順に従います。
+パートナーとのフェデレーションを削除するには、最初に 1 つを除くすべてのドメインを削除してから、「 フェデレーションを削除する方法」の手順に従います。
 
 ### フェデレーションを削除する方法
 
@@ -6601,10 +6924,10 @@ B2B ユーザーが共同作業を行うリソース テナントにサインイ
 
 - Source: https://learn.microsoft.com/ja-jp/entra/external-id/external-identities-overview
 - Service: entra-external-id / external
-- Article date: 2026-04-24
-- Summary: Microsoft Entra External ID を使用して、B2B コラボレーションや Azure AD B2C など、組織外のユーザーと連携するためのソリューションを比較します。
+- Article date: 2026-11-11
+- Summary: Microsoft Entra 外部 ID を使用して、B2B コラボレーションや Azure AD B2C など、組織外のユーザーと連携するためのソリューションを比較します。
 
-Microsoft Entra External ID は、組織外のユーザーと連携するための強力なソリューションを組み合わせたものです。 外部 ID 機能を使用すると、外部 ID がアプリとリソースに安全にアクセスできるようにすることができます。
+Microsoft Entra 外部 ID は、組織外のユーザーと連携するための強力なソリューションを組み合わせたものです。 外部 ID 機能を使用すると、外部 ID がアプリとリソースに安全にアクセスできるようにすることができます。
 
 外部パートナー、コンシューマー、ビジネス顧客のいずれと連携している場合でも、ユーザーは自分の ID を持ち込むことができます。 これらの ID には、企業または政府が発行したアカウントや、Google や Facebook などのソーシャル ID プロバイダーを含めることができます。
 
@@ -6624,10 +6947,12 @@ Microsoft Entra External ID は、組織外のユーザーと連携するため�
 
 組織や開発者は、コンシューマーやビジネス顧客にアプリを発行するときに、[外部テナントの外部 ID](https://learn.microsoft.com/ja-jp/entra/external-id/customers/overview-customers-ciam) を CIAM ソリューションとして使用できます。
 
-外部構成で個別の Microsoft Entra テナントを作成して、従業員とは別にアプリとユーザー アカウントを管理できます。 このテナント内で、カスタム ブランドのサインアップ エクスペリエンスとユーザー管理機能を構成できます。
+外部構成で個別の Microsoft Entra テナントを作成して、従業員とは別にアプリとユーザー アカウントを管理できます。 カスタマー アプリ認証の場合は、Microsoftホスト型認証、埋め込みネイティブ認証、または Bring Your Own UX (BYO UX) を選択します。 選択基準と現在の可用性については、「[認証アプローチを選択する](https://learn.microsoft.com/ja-jp/entra/external-id/customers/concept-choose-authentication-approach)」を参照してください。
+
+このテナント内で、アプリの認証設定とユーザー管理を構成します:
 
 - 顧客が従うサインアップ手順と、ユーザーが使用できるサインイン方法を定義するセルフサービス登録フローを設定します。 これらの方法には、メールとパスワード、ワンタイム パスコード、Google または Facebook のソーシャル アカウントが含まれます。
-- テナントのブランド設定を構成して、アプリにサインインするユーザー向けのカスタム エクスペリエンスを作成します。 これらの設定を使用すると、アプリ全体にサインインするための独自の背景画像、色、会社のロゴ、テキストを追加できます。
+- Microsoftホスト型認証の場合は、テナントの会社のブランディングを構成してサインイン ページをカスタマイズします。 各アプリのサインイン用の独自の背景画像、色、会社のロゴ、テキストを追加します。
 - 組み込みのユーザー属性から選択するか、独自のカスタム属性を追加して、サインアップ時に顧客から情報を収集します。
 - ユーザー アクティビティとエンゲージメント データを分析して、戦略的な意思決定を支援し、ビジネスの成長を促進できる貴重な分析情報を明らかにします。
 
@@ -6637,7 +6962,7 @@ Microsoft Entra External ID は、組織外のユーザーと連携するため�
 
 ### ビジネス ゲストとコラボレーションする
 
-[外部 ID B2B コラボレーション](https://learn.microsoft.com/ja-jp/entra/external-id/what-is-b2b)を使用すると、従業員は外部のビジネス パートナーと共同作業を行うことができます。 自分の資格情報を使用して Microsoft Entra 組織にサインインするようにすべてのユーザーを招待して、共有するアプリやリソースにアクセスできるようにします。
+[外部 ID B2B コラボレーション](https://learn.microsoft.com/ja-jp/entra/external-id/what-is-b2b) を使用すると、従業員は外部のビジネス パートナーと共同作業を行うことができます。 自分の資格情報を使用して Microsoft Entra 組織にサインインするようにすべてのユーザーを招待して、共有するアプリやリソースにアクセスできるようにします。
 
 ビジネス ゲストが Office 365 アプリ、サービスとしてのソフトウェア (SaaS) アプリ、および基幹業務アプリにアクセスできるようにする必要がある場合は、B2B コラボレーションを使用します。 ビジネス ゲストに関連付けられている資格情報はありません。 代わりに、ホーム組織または ID プロバイダーで認証を行い、組織はゲスト コラボレーションの資格を確認します。
 
@@ -6664,13 +6989,13 @@ Microsoft Entra External ID は、組織外のユーザーと連携するため�
 
 次の表は、外部 ID で有効にできるシナリオを比較したものです。
 
-| シナリオ | ワークフォース テナントの外部 ID | 外部テナントの外部 ID |
+| シナリオ | 従業員テナントにおける外部 ID | 外部テナントの外部 ID |
 | --- | --- | --- |
-| 主なシナリオ | 従業員がビジネス ゲストと共同作業できるようにします。 ゲストが優先 ID を使用して、Microsoft Entra 組織内のリソースにサインインできるようにします。 外部 ID を使用すると、SaaS アプリやカスタム開発アプリなど、Microsoft アプリケーションまたは独自のアプリケーションにアクセスできます。  "例": 外部ユーザーを Microsoft アプリにサインインするか、Teams 内でゲスト メンバーになるよう招待します。 | ID エクスペリエンスに外部 ID を使用して、外部コンシューマーとビジネス 顧客にアプリを発行します。 外部 ID は、最新の SaaS またはカスタム開発アプリ (Microsoft アプリではなく) の ID とアクセス管理を提供します。  "例": コンシューマー モバイル アプリのユーザー向けにカスタマイズされたサインイン エクスペリエンスを作成し、アプリの使用状況を監視します。 |
-| 対象: | サプライヤー、パートナー、ベンダーなどの外部組織のビジネス パートナーとの共同作業。 これらのユーザーは、Microsoft Entra ID または管理された IT を持っている場合もあり、持っていない場合もあります。 | アプリのコンシューマーとビジネス ユーザー。 これらのユーザーは、外部アプリとユーザー用に構成された Microsoft Entra テナントで管理されます。 |
+| 主なシナリオ | 従業員がビジネス ゲストと共同作業できるようにします。 ゲストが優先 ID を使用して、Microsoft Entra 組織内のリソースにサインインできるようにします。 外部 ID を使用すると、SaaS アプリやカスタム開発アプリなど、Microsoft アプリケーションまたは独自のアプリケーションにアクセスできます。 *例: *ゲストを招待して、Microsoft アプリへのサインインを依頼するか、Teams のゲストメンバーになってもらうことができます。 | ID エクスペリエンスに外部 ID を使用して、外部コンシューマーとビジネス 顧客にアプリを発行します。 外部 ID は、最新の SaaS またはカスタム開発アプリ (Microsoft アプリではなく) の ID とアクセス管理を提供します。 *例:* コンシューマー モバイル アプリのユーザー向けにカスタマイズされたサインイン エクスペリエンスを作成し、アプリの使用状況を監視します。 |
+| 対象者 | サプライヤー、パートナー、ベンダーなどの外部組織のビジネス パートナーとの共同作業。 これらのユーザーは、Microsoft Entra ID または管理された IT を持っている場合もあり、持っていない場合もあります。 | アプリのコンシューマーとビジネス ユーザー。 これらのユーザーは、外部アプリとユーザー用に構成された Microsoft Entra テナントで管理されます。 |
 | ユーザー管理 | 従業員と同じ従業員テナントで B2B コラボレーション ユーザーを管理しますが、通常はゲスト ユーザーとして注釈を付けます。 ゲスト ユーザーは、従業員と同じ方法で管理し、同じグループに追加できます。 [クロステナント アクセス設定](https://learn.microsoft.com/ja-jp/entra/external-id/cross-tenant-access-overview)を使用して、B2B コラボレーションにアクセスできるユーザーを決定できます。 | アプリケーションのコンシューマー用に作成する外部テナントでアプリ ユーザーを管理します。 外部テナントのユーザーには、従業員テナントのユーザーとは異なる[既定のアクセス許可](https://learn.microsoft.com/ja-jp/entra/external-id/customers/reference-user-permissions)があります。 外部テナントは、組織の従業員ディレクトリとは別です。 |
 | シングル サインオン (SSO) | Microsoft Entra に接続されているすべてのアプリへの SSO がサポートされています。 たとえば、Microsoft 365 またはオンプレミスのアプリケーションや、Salesforce、Workday などの SaaS アプリへのアクセスを提供できます。 | 外部テナントに登録されているアプリへの SSO がサポートされています。 Microsoft 365 やその他の Microsoft SaaS アプリへの SSO はサポートされていません。 |
-| 会社のブランド化 | 認証エクスペリエンスの既定の状態は、Microsoft の設計です。 管理者は、会社のブランドを使用してゲスト サインイン エクスペリエンスをカスタマイズできます。 | 外部テナントの既定のブランド化はニュートラルであり、既存の Microsoft ブランドは含まれません。 管理者は、組織またはアプリケーションごとにブランドをカスタマイズできます。 [詳細情報。](https://learn.microsoft.com/ja-jp/entra/external-id/customers/concept-branding-customers) |
+| 会社のブランド化 | 認証エクスペリエンスの既定の状態は、Microsoft の設計です。 管理者は、会社のブランドを使用してゲスト サインイン エクスペリエンスをカスタマイズできます。 | Microsoftホスト型認証の場合、既定のブランド表示は中立的であり、既存のMicrosoftブランド要素は含まれません。 管理者は、組織またはアプリケーションごとにブランドをカスタマイズできます。 [詳細はこちら](https://learn.microsoft.com/ja-jp/entra/external-id/customers/concept-branding-customers)。 |
 | Microsoft クラウド設定 | [サポートされています](https://learn.microsoft.com/ja-jp/entra/external-id/cross-cloud-settings)。 | 該当なし。 |
 | 権利管理 | [サポートされています](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-overview)。 | 該当なし。 |
 
@@ -6682,7 +7007,7 @@ Microsoft Entra External ID は、組織外のユーザーと連携するため�
 
 B2B 直接接続を使用して、他の Microsoft Entra 組織との双方向の信頼関係を作成し、Teams Connect 共有チャネル機能を有効にすることができます。 この機能を使用すると、ユーザーはチャット、通話、ファイル共有、アプリ共有のために Teams 共有チャネルにシームレスにサインインできます。
 
-2 つの組織が相互に B2B 直接接続を有効にした場合、ユーザーはホーム組織で認証を行い、アクセスのためにリソース組織からトークンを受け取ります。 B2B コラボレーションとは異なり、B2B 直接接続ユーザーはワークフォース ディレクトリにゲストとして追加されません。 [Microsoft Entra External ID での B2B 直接接続の詳細について説明します](https://learn.microsoft.com/ja-jp/entra/external-id/b2b-direct-connect-overview)。
+2 つの組織が相互に B2B 直接接続を有効にした場合、ユーザーはホーム組織で認証を行い、アクセスのためにリソース組織からトークンを受け取ります。 B2B コラボレーションとは異なり、B2B 直接接続ユーザーはワークフォース ディレクトリにゲストとして追加されません。 [Microsoft Entra 外部 ID での B2B 直接接続の詳細情報をご覧ください](https://learn.microsoft.com/ja-jp/entra/external-id/b2b-direct-connect-overview)。
 
 外部組織との B2B 直接接続を設定すると、Teams 共有チャネルに対して次の機能が利用できるようになります。
 
@@ -6693,7 +7018,7 @@ B2B 直接接続を使用して、他の Microsoft Entra 組織との双方向�
 
 Teams 共有チャネル経由で B2B 直接接続のユーザーが利用できるリソース、ファイル、アプリケーションの詳細については、 [Microsoft Teamsのチャット、チーム、チャネル、アプリを](https://learn.microsoft.com/ja-jp/microsoftteams/deploy-chat-teams-channels-microsoft-teams-landing-page)参照してください。
 
-ライセンスと課金は、月間アクティブ ユーザー (MAU) に基づいています。 [Microsoft Entra External ID の課金モデルの詳細について説明します](https://learn.microsoft.com/ja-jp/entra/external-id/external-identities-pricing)。
+ライセンスと課金は、月間アクティブ ユーザー (MAU) に基づいています。 [Microsoft Entra 外部 IDの課金モデルの詳細を見る](https://learn.microsoft.com/ja-jp/entra/external-id/external-identities-pricing)。
 
 #### Azure Active Directory B2C (Azure AD B2C)
 
@@ -6719,10 +7044,12 @@ Azure AD B2C テナントと Microsoft Entra テナントの違いについて�
 
 ##### 外部テナントの条件付きアクセスと MFA
 
-外部テナントでは、組織は条件付きアクセス ポリシーを作成し、MFA を追加してサインアップとサインインのユーザー フローを作成することで、顧客に MFA を適用できます。 外部テナントでは、2 つ目の要素として認証のための 2 つの方法がサポートされています。
+外部テナントでは、組織は条件付きアクセス ポリシーを作成し、MFA を追加してサインアップとサインインのユーザー フローを作成することで、顧客に MFA を適用できます。 外部テナントは次の認証方法による MFA をサポートしています。
 
-- **ワンタイム パスコードを電子メールで送信します**。 ユーザーは、メールとパスワードでサインインすると、メールに送信されるパスコードの入力を求められます。
+- **メールのワンタイム パスコード**。 ユーザーは、メールとパスワードでサインインすると、メールに送信されるパスコードの入力を求められます。
 - **SMS ベースの認証**。 SMS は、外部テナントのユーザーに対する MFA の第 2 要素認証方法として使用できます。 メールとパスワード、メールとワンタイム パスコード、Google や Facebook などのソーシャル ID を使用してサインインしたユーザーは、SMS を使用して 2 回目の確認を求められます。
+- **時間ベースのワンタイム パスワード (TOTP)。** ユーザーは、Microsoft Authenticatorまたはサポートされているサード パーティの認証アプリを登録し、MFA が必要なときにアプリから一時的な確認コードを入力します。
+- **Passkey (FIDO2)**。 パスキーは、1 つのジェスチャで MFA を満たし、パスワードレス サインインを有効にできる、フィッシングに強い認証情報です。
 
 [外部テナントの認証方法の詳細について説明します](https://learn.microsoft.com/ja-jp/entra/external-id/customers/concept-multifactor-authentication-customers)。
 
@@ -6730,7 +7057,7 @@ Azure AD B2C テナントと Microsoft Entra テナントの違いについて�
 
 従業員テナントでは、組織は、組織のフルタイムの従業員とメンバーに対して有効にしたのと同じ方法で、外部の B2B コラボレーションおよび B2B 直接接続ユーザーに条件付きアクセス ポリシーを適用できます。 Microsoft Entra テナント間シナリオでは、条件付きアクセス ポリシーで MFA またはデバイス コンプライアンスが要求される場合、外部ユーザーのホーム組織からの MFA 要求とデバイス コンプライアンス要求を信頼できるようになりました。
 
-信頼設定が有効になっている場合、Microsoft Entra ID では、認証時に、MFA 要求のユーザーの資格情報またはデバイス ID を確認して、ポリシーが既に満たされているかどうかを判断します。 その場合、外部ユーザーには共有リソースへのシームレスなサインオンが許可されます。 そうでない場合、ユーザーのホーム テナントで MFA またはデバイスのチャレンジが開始されます。 [従業員テナントの外部ユーザーの認証フローと条件付きアクセスの詳細について説明します](https://learn.microsoft.com/ja-jp/entra/external-id/authentication-conditional-access)。
+信頼設定が有効になっている場合、Microsoft Entra ID では、認証時に、MFA 要求のユーザーの資格情報またはデバイス ID を確認して、ポリシーが既に満たされているかどうかを判断します。 その場合、外部ユーザーには共有リソースへのシームレスなサインオンが許可されます。 そうでない場合、ユーザーのホーム テナントで MFA またはデバイスのチャレンジが開始されます。 [従業員テナントの外部ユーザーの認証フローと条件付きアクセスの詳細を見る](https://learn.microsoft.com/ja-jp/entra/external-id/authentication-conditional-access)。
 
 #### マルチテナント アプリケーション
 
@@ -6754,7 +7081,7 @@ SaaS アプリケーションを多くの組織に提供する場合は、任意
 
 | 外部 ID 機能 | サポート対象 : | 自動化の回避策 |
 | --- | --- | --- |
-| [所属する組織を特定する](https://learn.microsoft.com/ja-jp/entra/external-id/leave-the-organization#what-organizations-do-i-belong-to) | 労働者テナント | 「テナント - Azure Resource Manager API の [一覧表示](https://learn.microsoft.com/ja-jp/rest/api/resources/tenants/list) 」を参照してください。 Teams 共有チャネルと B2B 直接接続の場合は、 [Get `tenantReferences`](https://learn.microsoft.com/ja-jp/graph/api/outboundshareduserprofile-list-tenants) Microsoft Graph API を使用します。 |
+| [所属する組織を特定する](https://learn.microsoft.com/ja-jp/entra/external-id/leave-the-organization#what-organizations-do-i-belong-to) | 従業員テナント | 「テナント - Azure Resource Manager API の [一覧表示](https://learn.microsoft.com/ja-jp/rest/api/resources/tenants/list) 」を参照してください。 Teams 共有チャネルと B2B 直接接続の場合は、 [Get `tenantReferences`](https://learn.microsoft.com/ja-jp/graph/api/outboundshareduserprofile-list-tenants) Microsoft Graph API を使用します。 |
 
 #### B2B コラボレーション用の Microsoft Graph API
 
@@ -8558,324 +8885,4 @@ Content-Type: application/json
 ### Microsoft Entra B2B 招待 API
 
 組織は、[Microsoft Graph 招待マネージャー API](https://learn.microsoft.com/ja-jp/graph/api/resources/invitation) を使用して、B2B ゲスト ユーザー向けの独自のオンボード エクスペリエンスを構築できます。 セルフサービス B2B ゲスト ユーザーのサインアップを提供する場合は、[Microsoft Entra のエンタイトルメント管理](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-overview)を使用することをお勧めします。 ただし、独自のエクスペリエンスを構築する場合は、 [招待 API](https://learn.microsoft.com/ja-jp/graph/api/invitation-post?tabs=http) を使用して、たとえば、カスタマイズした招待メールを B2B ユーザーに直接自動的に送信できます。 また、アプリは、作成応答で返された inviteRedeemUrl を使用して、(選択した通信メカニズムを介して) 招待するユーザーに対して独自の招待状を作成できます。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/external-id/self-service-sign-up-add-api-connector"} -->
-## セルフサービスのサインアップ フローに API コネクタを追加する - Microsoft Entra External ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/external-id/self-service-sign-up-add-api-connector
-- Service: entra-external-id / external
-- Article date: 2025-04-15
-- Summary: ユーザー フローで使用するように Web API を構成します。
-
-**適用対象**: [Image: 次の内容が従業員テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] ワークフォース テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
-
-[API コネクタ](https://learn.microsoft.com/ja-jp/entra/external-id/api-connectors-overview)を使用するには、まず API コネクタを作成してから、ユーザー フローで有効にします。
-
-重要
-
-- **2021 年 7 月 12 日の時点**で、Microsoft Entra B2B のお客様がカスタムまたは基幹業務アプリケーションのセルフサービス サインアップで使用する新しい Google 統合を設定した場合、認証がシステム Web ビューに移動されるまで、Google ID による認証は機能しません。 [詳細については、こちらをご覧ください](https://learn.microsoft.com/ja-jp/entra/external-id/google-federation#deprecation-of-web-view-sign-in-support)。
-- **2021 年 9 月 30 日**、Google は [埋め込み Web ビュー サインインのサポートを非推奨にしました](https://developers.googleblog.com/2016/08/modernizing-oauth-interactions-in-native-apps.html)。 アプリで Web ビューが埋め込まれたユーザーを認証し、[外部ユーザーの招待](https://learn.microsoft.com/ja-jp/azure/active-directory-b2c/identity-provider-google)または[セルフサービス サインアップ](https://learn.microsoft.com/ja-jp/entra/external-id/google-federation)に [Azure AD B2C](https://learn.microsoft.com/ja-jp/entra/external-id/identity-providers) または Microsoft Entra B2B との Google フェデレーションを使用している場合、Google Gmail ユーザーは認証できません。 [詳細については、こちらをご覧ください](https://learn.microsoft.com/ja-jp/entra/external-id/google-federation#deprecation-of-web-view-sign-in-support)。
-
-### API コネクタを作成する
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[ユーザー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#user-administrator)としてサインインします。
-2. **[Entra ID]**&gt;**[外部 ID]**&gt;**[概要]** に移動します。
-3. **[すべての API コネクタ**] を選択し、[**新しい API コネクタ**] を選択します。
-
-    [Image: 外部 ID に新しい API コネクタを追加するスクリーンショット。]
-4. 呼び出しの表示名を指定します。 たとえば、 **承認の状態を確認します**。
-5. API 呼び出しの **エンドポイント URL を** 指定します。
-6. 認証の **種類** を選択し、API を呼び出すための認証情報を構成します。 [API コネクタをセキュリティで保護](https://learn.microsoft.com/ja-jp/entra/external-id/self-service-sign-up-secure-api-connector)する方法について説明します。
-
-    [Image: API コネクタの構成のスクリーンショット。]
-7. **[保存] を選択します**。
-
-### API に送信される要求
-
-API コネクタは **HTTP POST** 要求として具体化され、JSON 本文でキーと値のペアとしてユーザー属性 ('claims') を送信します。 属性は、 [Microsoft Graph](https://learn.microsoft.com/ja-jp/graph/api/resources/user#properties) のユーザー プロパティと同様にシリアル化されます。
-
-**要求の例**
-
-```http
-POST <API-endpoint>
-Content-type: application/json
-
-{
- "email": "johnsmith@fabrikam.onmicrosoft.com",
- "identities": [ // Sent for Google, Facebook, and Email One Time Passcode identity providers 
-     {
-     "signInType":"federated",
-     "issuer":"facebook.com",
-     "issuerAssignedId":"0123456789"
-     }
- ],
- "displayName": "John Smith",
- "givenName":"John",
- "surname":"Smith",
- "jobTitle":"Supplier",
- "streetAddress":"1000 Microsoft Way",
- "city":"Seattle",
- "postalCode": "12345",
- "state":"Washington",
- "country":"United States",
- "extension_<extensions-app-id>_CustomAttribute1": "custom attribute value",
- "extension_<extensions-app-id>_CustomAttribute2": "custom attribute value",
- "ui_locales":"en-US"
-}
-```
-
-**[Entra ID]**&gt;**[外部ID]**&gt;**[概要]**&gt;**[カスタムのユーザー属性]** のエクスペリエンスで一覧表示されるユーザー プロパティとカスタム属性だけが、要求で送信できます。
-
-カスタム属性は、ディレクトリ内の **extension\_&lt;extensions-app-id&gt;\_AttributeName** 形式に存在します。 API では、これと同じシリアル化された形式で要求を受け取ることを想定しています。 カスタム属性の詳細については、 [セルフサービス サインアップ フローのカスタム属性の定義](https://learn.microsoft.com/ja-jp/entra/external-id/user-flow-add-custom-attributes)に関するページを参照してください。
-
-さらに、通常、要求はすべての要求で送信されます。
-
-- **UI ロケール ('ui\_locales')** - デバイスで構成されているエンドユーザーのロケール。API は、国際化された応答を返すために使用できます。
-
-- **電子メール アドレス ('email')** または [**ID ('id')**](https://learn.microsoft.com/ja-jp/graph/api/resources/objectidentity) - これらの要求は、アプリケーションに対して認証されているエンド ユーザーを識別するために API によって使用できます。
-
-重要
-
-API エンドポイントが呼び出された時点でクレームに値がない場合、その要求は API に送信されません。 要求が要求に含まれていないケースを明示的にチェックして処理するように API を設計する必要があります。
-
-### ユーザー フローで API コネクタを有効にする
-
-セルフサービス サインアップ ユーザー フローに API コネクタを追加するには、次の手順を実行します。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[ユーザー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#user-administrator)としてサインインします。
-2. **[Entra ID]**&gt;**[外部 ID]**&gt;**[概要]** に移動します。
-3. [ **ユーザー フロー**] を選択し、API コネクタを追加するユーザー フローを選択します。
-4. **API コネクタを**選択し、ユーザー フローの次の手順で呼び出す API エンドポイントを選択します。
-
-    - **サインアップ中に ID プロバイダーとフェデレーションした後**
-    - **ユーザーを作成する前に**
-
-    [Image: ユーザー フローのステップに使用する API コネクタを選択します (例:]
-5. **[保存] を選択します**。
-
-### サインアップ時に ID プロバイダーとのフェデレーションを行った後
-
-サインアップ プロセスのこのステップでの API コネクタは、ID プロバイダー (Google、Facebook、Microsoft Entra ID など) でユーザーが認証された直後に呼び出されます。 この手順は、 ***ユーザー属性を収集***するためにユーザーに表示されるフォームである属性コレクション ページの前にあります。
-
-#### この手順で API に送信される要求の例
-
-```http
-POST <API-endpoint>
-Content-type: application/json
-
-{
- "email": "johnsmith@fabrikam.onmicrosoft.com",
- "identities": [ // Sent for Google, Facebook, and Email One Time Passcode identity providers 
-     {
-     "signInType":"federated",
-     "issuer":"facebook.com",
-     "issuerAssignedId":"0123456789"
-     }
- ],
- "displayName": "John Smith",
- "givenName":"John",
- "lastName":"Smith",
- "ui_locales":"en-US"
-}
-```
-
-API に送信される正確な要求は、ID プロバイダーによって提供される情報によって異なります。 "email" は常に送信されます。
-
-#### この手順での Web API からの予期される応答の種類
-
-ユーザー フロー中に Web API で Microsoft Entra ID から HTTP 要求を受信すると、次の応答が返されることがあります。
-
-- 継続応答
-- ブロック応答
-
-##### 継続応答
-
-継続応答は、ユーザー フローが次の手順 (属性収集ページ) に進む必要があることを示します。
-
-継続応答では、API は次の要求を返すことができます。
-
-- 属性収集ページの入力フィールドに事前入力します。
-
-継続応答の例を参照してください。
-
-##### ブロック応答
-
-ブロック応答によって、ユーザー フローは終了します。 API は意図的にブロック応答を発行し、ブロック ページをユーザーに表示することで、ユーザー フローの継続を停止できます。 ブロック ページには、API によって提供された `userMessage` が表示されます。
-
-ブロック応答の例を参照してください。
-
-### ユーザーを作成する前
-
-サインアップ プロセスのこのステップでの API コネクタは、属性コレクション ページが含まれている場合、その後に呼び出されます。 このステップは、Microsoft Entra ID でユーザー アカウントが作成される前に必ず呼び出されます。
-
-#### この手順で API に送信される要求の例
-
-```http
-POST <API-endpoint>
-Content-type: application/json
-
-{
- "email": "johnsmith@fabrikam.onmicrosoft.com",
- "identities": [ // Sent for Google, Facebook, and Email One Time Passcode identity providers 
-     {
-     "signInType":"federated",
-     "issuer":"facebook.com",
-     "issuerAssignedId":"0123456789"
-     }
- ],
- "displayName": "John Smith",
- "givenName":"John",
- "surname":"Smith",
- "jobTitle":"Supplier",
- "streetAddress":"1000 Microsoft Way",
- "city":"Seattle",
- "postalCode": "12345",
- "state":"Washington",
- "country":"United States",
- "extension_<extensions-app-id>_CustomAttribute1": "custom attribute value",
- "extension_<extensions-app-id>_CustomAttribute2": "custom attribute value",
- "ui_locales":"en-US"
-}
-```
-
-API に送信される正確な要求は、ユーザーから収集される情報または ID プロバイダーによって提供される情報によって異なります。
-
-#### この手順での Web API からの予期される応答の種類
-
-ユーザー フロー中に Web API で Microsoft Entra ID から HTTP 要求を受信すると、次の応答が返されることがあります。
-
-- 継続応答
-- ブロック応答
-- 検証応答
-
-##### 継続応答
-
-継続応答は、ユーザー フローが次の手順 (ディレクトリでのユーザーの作成) に進む必要があることを示します。
-
-継続応答では、API は次の要求を返すことができます。
-
-- 属性コレクション ページから要求に既に割り当てられている値をオーバーライドします。
-
-継続応答の例を参照してください。
-
-##### ブロック応答
-
-ブロック応答によって、ユーザー フローは終了します。 API は意図的にブロック応答を発行し、ブロック ページをユーザーに表示することで、ユーザー フローの継続を停止できます。 ブロック ページには、API によって提供された `userMessage` が表示されます。
-
-ブロック応答の例を参照してください。
-
-#### 検証エラー応答
-
-API が検証エラー応答で応答すると、ユーザー フローは属性収集ページにとどまり、`userMessage` がユーザーに表示されます。 これで、ユーザーはフォームを編集して再送信することができます。 この種類の応答は、入力の検証に使用できます。
-
-検証エラー応答の例を参照してください。
-
-### 応答の例
-
-#### 継続応答の例
-
-```http
-HTTP/1.1 200 OK
-Content-type: application/json
-
-{
-    "version": "1.0.0",
-    "action": "Continue",
-    "postalCode": "12349", // return claim
-    "extension_<extensions-app-id>_CustomAttribute": "value" // return claim
-}
-```
-
-| パラメーター | タイプ | 必須 | 説明 |
-| --- | --- | --- | --- |
-| バージョン | 糸 | あり | API のバージョン。 |
-| アクション | 糸 | あり | 値は `Continue` とする必要があります。 |
-| &lt;組み込みユーザー属性&gt; | &lt;属性タイプ&gt; | いいえ | 値は、API コネクタ構成で **受信する要求** として選択され、ユーザー フローの **ユーザー属性** として選択されている場合は、ディレクトリに格納できます。 値は、 **アプリケーション要求**として選択されている場合、トークンで返すことができます。 |
-| &lt;extension\_{extensions-app-id}\_CustomAttribute&gt; | &lt;属性タイプ&gt; | いいえ | `_<extensions-app-id>_` は "省略可能" であり、要求に含める必要はありません。 戻り値を使用すると、ユーザーから収集された値を上書きすることができます。 |
-
-#### ブロック応答の例
-
-```http
-HTTP/1.1 200 OK
-Content-type: application/json
-
-{
-    "version": "1.0.0",
-    "action": "ShowBlockPage",
-    "userMessage": "There was an error with your request. Please try again or contact support.",
-}
-
-```
-
-| パラメーター | タイプ | 必須 | 説明 |
-| --- | --- | --- | --- |
-| バージョン | 糸 | あり | API のバージョン。 |
-| アクション | 糸 | あり | 値は `ShowBlockPage` とする必要があります |
-| ユーザーメッセージ | 糸 | あり | ユーザーに表示するメッセージ。 |
-
-**ブロック応答を使用したエンド ユーザー エクスペリエンス**
-
-[Image: API がブロック応答を返した後のエンド ユーザー エクスペリエンスの例。]
-
-#### 検証エラー応答の例
-
-```http
-HTTP/1.1 400 Bad Request
-Content-type: application/json
-
-{
-    "version": "1.0.0",
-    "status": 400,
-    "action": "ValidationError",
-    "userMessage": "Please enter a valid Postal Code.",
-}
-```
-
-| パラメーター | タイプ | 必須 | 説明 |
-| --- | --- | --- | --- |
-| バージョン | 糸 | あり | API のバージョン。 |
-| アクション | 糸 | あり | 値は `ValidationError` とする必要があります。 |
-| 状態 | Integer/String | あり | ValidationError 応答の値は、`400` または `"400"` である必要があります。 |
-| ユーザーメッセージ | 糸 | あり | ユーザーに表示するメッセージ。 |
-
-Note
-
-HTTP 状態コードは、応答の本文で、"status" 値であることに加え、"400" である必要があります。
-
-**検証エラー応答を使用したエンド ユーザー エクスペリエンス**
-
-[Image: API が検証エラー応答を返した後のエンド ユーザー エクスペリエンスの例。]
-
-### ベスト プラクティスとトラブルシューティングの方法
-
-#### サーバーレス クラウド機能の使用
-
-[Azure Functions の HTTP トリガー](https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-bindings-http-webhook-trigger)などのサーバーレス関数は、API コネクタで使用する API エンドポイントを作成する方法を提供します。 たとえば [、サーバー](https://learn.microsoft.com/ja-jp/entra/external-id/code-samples-self-service-sign-up#api-connector-azure-function-quickstarts)レス クラウド関数を使用して検証ロジックを実行し、サインアップを特定の電子メール ドメインに制限することができます。 複雑なシナリオには、サーバーレス クラウド機能を使用して、他の Web API、データ ストア、および他のクラウド サービスを呼び出して起動することもできます。
-
-#### ベスト プラクティス
-
-次のことを確認します。
-
-- API は、前に説明したように API 要求と応答のコントラクトに従います。
-- API コネクタの **エンドポイント URL** は、正しい API エンドポイントを指します。
-- API によって、それが依存する受信済み要求の null 値が明示的に確認されます。
-- API には、セキュリティで [保護された API コネクタ](https://learn.microsoft.com/ja-jp/entra/external-id/self-service-sign-up-secure-api-connector)に記載されている認証方法が実装されています。
-- API が可能な限り迅速に応答することで、スムーズなユーザー エクスペリエンスが保証されます。
-    - Microsoft Entra ID 側は、応答を受信するために最大 *20 秒間*待機します。 何も受信しない場合は、API の呼び出しが *もう一度実行 (再試行)* されます。
-    - サーバーレス機能またはスケーラブルな Web サービスを使用している場合は、API を運用環境で "起動状態" または "ウォーム状態" に保つホスティング プランを使用します。 Azure Functions の場合は、少なくとも [Premium プラン](https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-scale#overview-of-plans)を使用することをお勧めします。
-- API の高可用性を保証します。
-- ダウンストリームの API、データベース、または API のその他の依存関係のパフォーマンスを監視し、最適化します。
-- エンドポイントは、Microsoft Entra TLS と暗号のセキュリティ要件に準拠している必要があります。 詳細については、「 [TLS と暗号スイートの要件](https://learn.microsoft.com/ja-jp/azure/active-directory-b2c/https-cipher-tls-requirements)」を参照してください。
-
-#### ログの使用
-
-一般に、 [Application Insights](https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-monitoring) などの Web API サービスによって有効になっているログ ツールを使用して、API で予期しないエラー コード、例外、パフォーマンス低下を監視すると便利です。
-
-- HTTP 200 または 400 以外の HTTP 状態コードを監視します。
-- 401 または 403 HTTP 状態コードは、通常、認証に問題があることを示しています。 API コネクタで API の認証レイヤーとそれに対応する構成を再確認します。
-- 開発では、必要に応じて、より積極的なログ レベル ("トレース" や "デバッグ" など) を使用します。
-- 長い応答時間について API を監視します。
 <!-- /MSL-PAGE -->

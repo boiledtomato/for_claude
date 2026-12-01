@@ -1,7 +1,7 @@
 # Microsoft Learn — Microsoft Entra / ID ガバナンス (PIM・アクセスレビュー等) (part 1)
 
 Source: https://learn.microsoft.com/ja-jp/entra/
-Pages in this file: 47
+Pages in this file: 46
 
 ---
 
@@ -11,9 +11,9 @@ Pages in this file: 47
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance
 - Service: entra-id-governance / entitlement-management
 - Article date: 2024-11-25
-- Summary: 社員の生産性を維持しながら、重要な資産へのアクセスを保護、監視、監査する方法について説明します。
+- Summary: 重要な資産へのアクセスを保護、監視、監査する方法について説明します。
 
-Microsoft Entra ID ガバナンスは、社員の生産性を維持しながら、重要な資産へのアクセスを保護、監視、監査するために役立ちます。
+Microsoft Entra ID ガバナンスは、重要な資産へのアクセスを保護、監視、監査するのに役立ちます。
 
 ### ID ガバナンスについて
 
@@ -24,12 +24,12 @@ Microsoft Entra ID ガバナンスは、社員の生産性を維持しながら�
 
 #### video
 
-- [Microsoft Entra ID Governance の概要](https://youtu.be/NxSu3JEsxmY?si=fuY8nV4Fg5DbMArd)
+- [Microsoft Entra ID ガバナンス の概要](https://youtu.be/NxSu3JEsxmY?si=fuY8nV4Fg5DbMArd)
 
 #### リファレンス
 
 - [Microsoft Entra ID ガバナンス ライセンスの基礎](https://learn.microsoft.com/ja-jp/entra/id-governance/licensing-fundamentals)
-- [Identity Governance ダッシュボード (プレビュー)](https://learn.microsoft.com/ja-jp/entra/id-governance/governance-dashboard)
+- [ID ガバナンス ダッシュボード](https://learn.microsoft.com/ja-jp/entra/id-governance/governance-dashboard)
 - [ID ガバナンス サービスの制限](https://learn.microsoft.com/ja-jp/entra/id-governance/governance-service-limits)
 
 ### シナリオ
@@ -40,6 +40,7 @@ Microsoft Entra ID ガバナンスは、社員の生産性を維持しながら�
 - [従業員とゲストのライフサイクルを管理する](https://learn.microsoft.com/ja-jp/entra/id-governance/scenarios/govern-the-employee-lifecycle)
 - [ビジネス パートナーと外部ユーザー向けの新しいガバナンス シナリオの計画](https://learn.microsoft.com/ja-jp/entra/id-governance/scenarios/govern-guest-lifecycle-new-project)
 - [環境内のアプリケーションのアクセスを制御する](https://learn.microsoft.com/ja-jp/entra/id-governance/identity-governance-applications-prepare)
+- [エージェント ID とそのアクセスを管理する](https://learn.microsoft.com/ja-jp/entra/id-governance/agent-id-governance-overview)
 
 ### グループ、アプリ、およびサイトへのアクセスのライフサイクルを管理する
 
@@ -56,7 +57,7 @@ Microsoft Entra ID ガバナンスは、社員の生産性を維持しながら�
 
 - [委任と役割](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-delegate)
 
-### グループ、アプリ、特権ロールへのアクセスの再認定
+### アプリへのアクセス、グループとロールのメンバーシップを再認定する
 
 #### 概要
 
@@ -67,7 +68,7 @@ Microsoft Entra ID ガバナンスは、社員の生産性を維持しながら�
 - [アクセス レビューを作成して、ユーザーが過剰なアクセスを保持しないようにする](https://learn.microsoft.com/ja-jp/entra/id-governance/create-access-review)
 - [グループまたはアプリのアクセスをレビューする](https://learn.microsoft.com/ja-jp/entra/id-governance/perform-access-review)
 
-### 組織でのユーザーの参加、移動、脱退のライフサイクルを管理する
+### ユーザーが組織に参加し、組織内に移動し、組織を離れるにつれて、ユーザーのライフサイクルを管理する
 
 #### 概要
 
@@ -75,7 +76,7 @@ Microsoft Entra ID ガバナンスは、社員の生産性を維持しながら�
 
 #### チュートリアル
 
-- [Microsoft Entra 管理センターのライフサイクル ワークフローを使用した組織へのユーザーの参加](https://learn.microsoft.com/ja-jp/entra/id-governance/tutorial-onboard-custom-workflow-portal)
+- [Microsoft Entra 管理センターでライフサイクル ワークフローを使用してユーザーを組織にオンボードする](https://learn.microsoft.com/ja-jp/entra/id-governance/tutorial-onboard-custom-workflow-portal)
 - [Microsoft Graph でライフサイクル ワークフローを使用してユーザーを組織にオンボードする](https://learn.microsoft.com/ja-jp/graph/tutorial-lifecycle-workflows-onboard-custom-workflow)
 
 #### 概念
@@ -333,7 +334,7 @@ Microsoft Entra ID でさまざまなアプリケーションや IT 要件に対
 ---
 
 <!-- MSL-PAGE {"url":"entra/id-governance/access-reviews-external-users"} -->
-## Microsoft Entra ID Governance を使用し、リソースへのアクセス権がなくなった外部ユーザーを確認し削除する - Microsoft Entra ID Governance
+## Microsoft Entra ID ガバナンス を使用し、リソースへのアクセス権がなくなった外部ユーザーを確認し削除する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/access-reviews-external-users
 - Service: entra-id-governance / access-reviews
@@ -344,7 +345,7 @@ Microsoft Entra ID でさまざまなアプリケーションや IT 要件に対
 
 注
 
-Microsoft Entra アクセス レビューを使用するには、有効な Microsoft Entra ID P2 または Microsoft Entra ID Governance、Enterprise Mobility + Security E5 の有料版、または試用版ライセンスが必要です。 詳しくは、[Microsoft Entra のエディション](https://learn.microsoft.com/ja-jp/entra/fundamentals/licensing)をご参照ください。
+Microsoft Entra アクセス レビューを使用するには、有効な Microsoft Entra ID P2 または Microsoft Entra ID ガバナンス、Enterprise Mobility + Security E5 の有料版、または試用版ライセンスが必要です。 詳しくは、[Microsoft Entra のエディション](https://learn.microsoft.com/ja-jp/entra/fundamentals/licensing)をご参照ください。
 
 ### テナント内の外部組織からのユーザーを確認する理由
 
@@ -359,7 +360,7 @@ Microsoft Entra アクセス レビューを使用するには、有効な Micro
 従業員が外部ユーザーとの共同作業を承認されている場合は、組織外からユーザーを何人でも招待することができます。 外部のパートナーを探して会社と連携した動的メンバーシップ グループにグループ化し、それらをレビューすることは現実的ではない場合があります。これは、レビューする必要がある個別の会社が多すぎる場合や、組織の所有者やスポンサーが存在しない場合があるためです。 Microsoft では、テナントでの外部 ID の使用を分析するために役立つサンプルの PowerShell スクリプトを提供しています。 このスクリプトは、外部 ID を列挙して分類します。 このスクリプトは、不要になった可能性がある外部 ID を識別してクリーンアップするために役立ちます。 スクリプトの出力の一部として、スクリプト サンプルでは、詳細な分析と Microsoft Entra アクセス レビューでの使用のために、識別されたグループに所属していない外部パートナーを含むセキュリティ グループの自動作成をサポートしています。 このスクリプトは [GitHub](https://github.com/microsoft/access-reviews-samples/tree/master/ExternalIdentityUse) で入手できます。 スクリプトの実行が完了すると、次のような外部 ID の概要を示す HTML 出力ファイルが生成されます。
 
 - テナントにおいてグループメンバーシップがなくなった
-- テナント内の特権ロールの割り当てを持っている
+- テナントの特権ロールに割り当てられている
 - テナント内のアプリケーションへの割り当てがある
 
 出力には、これらの各外部 ID の個別のドメインも含まれています。
@@ -381,12 +382,12 @@ Microsoft Entra アクセス レビューを使用するには、有効な Micro
 外部 ID のアクセス レビューを作成するには、次の手順のようにします。
 
 1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に [Identity Governance 管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#identity-governance-administrator)以上としてサインインします。
-2. **Entra ID**&gt;**Groups**&gt;**All groups** に移動します。
+2. **[Entra ID]**&gt;**[グループ]**&gt;**[すべてのグループ]** に移動します。
 3. テナント内のリソースにアクセスできない外部 ID であるメンバーを含むグループを検索し、このグループを記録しておきます。 この条件に合うメンバーを含むグループの作成を自動化するには、[外部 ID の急増についての情報の収集](https://github.com/microsoft/access-reviews-samples/tree/master/ExternalIdentityUse)に関するページをご覧ください。
 4. **ID ガバナンス**&gt;**アクセス レビュー**を参照します。
 5. **+ 新しいアクセスレビュー** を選択します。
 6. **[チームとグループ]** を選んでから、前に記録した外部 ID を含むグループを選んで、**[範囲の確認]** を設定します。
-7. **[範囲]** を **[ゲスト ユーザーのみ]** に設定します。 [Image: 確認の範囲をゲスト ユーザーのみに制限しているスクリーンショット。]
+7. **[範囲]** を **[ゲスト ユーザーのみ]** に設定します。 [Image: レビューのスコープをゲスト ユーザーのみに制限するスクリーンショット。]
 8. **[設定完了時]** セクションでは、**[拒否されたユーザーに適用するアクション]** オプションの **[ユーザーのサインインを 30 日間ブロックした後、テナントからユーザーを削除します]** を選択できます。 詳細については、「[Microsoft Entra アクセス レビューを使用して外部 ID の無効化および削除を行う](https://learn.microsoft.com/ja-jp/entra/id-governance/access-reviews-external-users#disable-and-delete-external-identities-with-microsoft-entra-access-reviews)」を参照してください。
 9. アクセス レビューが作成された後、ゲスト ユーザーはレビューが完了する前にアクセス権を認定する必要があります。 これは、ゲストがマイ アクセス ポータル内でアクセスを承認するか、承認しないことによって行われます。 詳細なステップ バイ ステップ ガイドについては、「アクセス [レビューでグループとアプリケーションへのアクセスを確認する](https://learn.microsoft.com/ja-jp/entra/id-governance/perform-access-review)」を参照してください。
 
@@ -555,9 +556,9 @@ Important
 
 1. 上記でサポートされているロールのいずれかを使用して[、Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインします。
 2. **ID ガバナンス**&gt; > **Lifecycle ワークフロー**&gt; > **Lifecycle ポリシー**&gt; > **Agent ID (プレビュー)** に移動します。
-3. **既定のエージェント ID の非アクティブなライフサイクル ポリシー**を選択
-4. **ポリシーの構成** タブを選択します。
-5. **ポリシーの有効化**を切り替えます。
+3. **[既定のエージェント ID の非アクティブなライフサイクル ポリシー]** を選択します。
+4. **ポリシー構成** タブを選択します。
+5. **[ポリシーの有効化]** を切り替えます。
 6. 構成を確認し、[ **保存]** を選択します。
 
 ポリシーが有効になると、Microsoft Entra エージェント IDはスコープ内のエージェント ID を定期的に評価します。 エージェント ID が 60 日間非アクティブになっている場合、ID は通知と適用プロセスに入ります。
@@ -593,11 +594,11 @@ Important
 
 #### フォールバック通知の受信者
 
-通知は、エージェント ID が少なくとも 60 日間非アクティブになったときに、責任者に通知します。 スポンサーまたは所有者がエージェント ID で利用可能になると、スポンサーまたは所有者に通知されます。 スポンサーまたは所有者が存在しない場合、システムは管理者が指定したフォールバック受信者に通知します。
+エージェント ID が少なくとも 60 日間非アクティブになったときに、責任者に通知します。 スポンサーまたは所有者がエージェント ID で利用可能になると、スポンサーまたは所有者に通知します。 スポンサーまたは所有者が存在しない場合、システムは管理者が指定したフォールバック受信者に通知します。
 
 フォールバック受信者を指定するには、スペース、コンマ、またはセミコロンで区切って 1 つ以上のメール アドレスを入力し、**[保存]** を選択します。 グループ メールボックスがサポートされていることに注意してください。
 
-### ポリシー優先順位
+### ポリシーの優先度
 
 適切なライセンスをお持ちのお客様は、スコープ、ルール、アクションが異なる複数のエージェント ID ライフサイクル ポリシーを作成できます。 ポリシーの優先順位は、エージェント ID が複数のポリシーに含まれている場合に適用されるポリシーを決定します。
 
@@ -609,16 +610,18 @@ Important
 ---
 
 <!-- MSL-PAGE {"url":"entra/id-governance/agent-id-governance-overview"} -->
-## エージェント ID の管理 - Microsoft Entra ID Governance
+## エージェントの ID とアクセスの管理 - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/agent-id-governance-overview
 - Service: entra-id-governance
-- Article date: 2026-06-05
+- Article date: 2026-11-16
 - Summary: この記事では、エージェント ID の管理について説明します。
 
-Microsoft Entraを使用すると、適切なユーザーが適切なアプリとサービスに適切なタイミングで適切なアクセス権を持っていることを確認できます。 Microsoft エージェント ID プラットフォームを追加することで、同じ方法でエージェントのアクセス権を管理することは、組織の ID のガバナンス ライフサイクルでも同様に重要です。 Microsoft エージェント ID プラットフォームでは、エージェント ID (ID) の概念が導入されています。 エージェント ID は、AI エージェントに固有の ID と認証機能を提供するMicrosoft Entra ID内のアカウントです。
+Microsoft Entraを使用すると、適切なユーザーが適切なアプリとサービスに適切なタイミングで適切なアクセス権を持っていることを確認できます。 Microsoft Entra ID ガバナンス の機能では、従業員とビジネスゲストの ID とアクセスのライフサイクルを管理できます。 Microsoft エージェント ID プラットフォームを追加することで、同じ方法でエージェントのアクセス権を管理することは、組織の ID のガバナンス ライフサイクルでも同様に重要です。 Microsoft エージェント ID プラットフォームでは、エージェント ID (ID) の概念が導入されています。 エージェント ID は、AI エージェントの一意の識別、認証、および承認機能を提供するMicrosoft Entra ID内のアカウントです。
 
-これにより、エージェント ID は、人間の ID を管理するのと同じスタイルでMicrosoft Entra機能を使用して管理できます。 エージェント ID を使用すると、エージェントの ID とアクセス ライフサイクルを管理し、エージェントのライフサイクル全体を監視する責任者がエージェントに存在し、エージェントのアクセスが必要以上に長く保持されないようにすることができます。 この記事では、Microsoft Entraを使用してエージェント ID を管理する方法の概要について説明します。
+これにより、エージェント ID は、人間の ID を管理するのと同じスタイルでMicrosoft Entra機能を使用して管理できます。 エージェント ID を使用すると、エージェントのID およびアクセス管理のライフサイクルを管理できます。これにより、エージェントのライフサイクル全体を監督する責任者がエージェントに割り当てられ、エージェントのアクセスが必要以上に長く保持されないようにすることができます。 この記事では、Microsoft Entraを使用してエージェントの ID とアクセスをガバナンスする方法の概要について説明します。
+
+Microsoft Entra エージェント ID プラットフォームを使用しているエージェントに加えて、Microsoft Entra は、アプリケーション内で過剰な特権を持つエージェントの人間以外に与えられる ID も検出できます。 詳細については、「[過剰な特権を持つエージェント ID の検出と修復 (プレビュー)](https://learn.microsoft.com/ja-jp/entra/id-governance/dynamic-permissions-overview)」を参照してください。
 
 ### ライセンス要件
 
@@ -627,25 +630,29 @@ Microsoft Entraを使用すると、適切なユーザーが適切なアプリ�
 - **Microsoft 365 E7** (エージェント 365 とMicrosoft Entra スイートを含む) は、ユーザー ID とエージェント ID のガバナンスを提供します。
 - **Microsoftエージェント 365** ライセンスは、少なくとも Microsoft Entra P1 または Microsoft 365 E3 とペアリングされています。
 
-詳細については、「[Microsoft Agent 365 のプランと価格](https://www.microsoft.com/microsoft-agent-365#plans-and-pricing)」を参照してください。 エージェント固有の機能の完全な一覧については、**Microsoft Entra ID ガバナンス ライセンス表**の [Microsoft Agent 365](https://learn.microsoft.com/ja-jp/entra/id-governance/licensing-fundamentals) 列を参照してください。
+詳細については、「[Microsoft Agent 365 および Microsoft 365 E7 のプランと価格](https://www.microsoft.com/microsoft-agent-365#plans-and-pricing)」を参照してください。 一般提供されているエージェント固有の ID ガバナンス機能のリストについては、「[Microsoft Entra ID ガバナンス ライセンス テーブル](https://learn.microsoft.com/ja-jp/entra/id-governance/licensing-fundamentals)」を参照してください。
 
 ### エージェント ID の基本
 
-これまで、AI エージェントは、さまざまなアプリケーションやシステムと対話するツールに依存していました。また、これらの各ツールは、それらのアプリケーションとシステムで独自の ID を持つことになります。 これらのツールの中には、サービス プリンシパルを使用して、Microsoft GraphまたはMicrosoft Azure API を介してMicrosoft サービスに対する認証を行うものもあります。 [Microsoft Entra エージェント ID](https://learn.microsoft.com/ja-jp/entra/agent-id/what-are-agent-identities) では、エージェント自体の ID のサポートが導入され、エージェント ID ブループリント、エージェント ID ブループリント プリンシパル、エージェント ID、エージェント ユーザーの 4 つの新しい種類のオブジェクトが導入されています。 [エージェント ID ブループリント](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-blueprint)を使用して、エージェントは 1 つ以上のエージェント ID、および必要に応じてエージェント ID ごとにエージェント ユーザーを作成できます。 各エージェント ID とエージェント ユーザーは、個別のアクセス権を持つことができます。
+従来、AI エージェントは、さまざまなアプリケーションやその他のリソースと対話するためのツールに依存してきました。 支援エージェントの場合、ツールは、支援している人間のユーザーの認証済み ID を活用できます。 または、ツールはそれぞれ、これらのアプリケーションとリソースに独自の ID を持つ場合があります。 たとえば、ツールは、これまでサービス プリンシパルを使用して、Microsoft Graph または Microsoft Azure API を介してエージェントを Microsoft サービス に対して認証してきました。
+
+[Image: ターゲット リソースへのエージェント アクセス、エージェント 365 を使用したエージェント プラットフォームの登録、およびMicrosoft Entraへの接続の図。]
+
+[Microsoft Entra エージェント IDでは、](https://learn.microsoft.com/ja-jp/entra/agent-id/what-are-agent-identities)エージェント ID ブループリント、エージェント ID ブループリント プリンシパル、エージェント ID、エージェント ユーザーの 4 種類の新しい種類のオブジェクトを使用して、Microsoft Entraおよび接続されたアプリケーションでのエージェント自体の ID のサポートが導入されています。 [エージェント ID ブループリント](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-blueprint)を使用して、エージェントは1つ以上のエージェントIDを作成でき、必要に応じて各エージェントIDに対してエージェント ユーザーを作成できます。このエージェント ユーザーは、Microsoft、サード パーティ、および基幹業務アプリケーションへの認証に使用できます。 各エージェント ID とエージェント ユーザーは、個別のアクセス権を持つことができます。 次の図は、Microsoft Entra テナント内の新しいオブジェクト間の関係を示しています。
 
 [Image: 1つのテナント内のMicrosoft Entra エージェント IDオブジェクトの関係図。]
 
-マルチテナント対応エージェントの場合、マルチテナント アプリケーションが各テナントにサービス プリンシパルを持つ方法と同様に、エージェント ID ブループリント プリンシパルをリソースを使用してテナントに取り込んで、そのテナントにエージェント ID を作成できます。
+マルチテナント対応エージェントの場合、あるテナントで作成されたエージェント ID ブループリント プリンシパルを別のテナントに取り込むことができます。エージェントがアクセスする必要があるリソースを持つテナントは、マルチテナント アプリケーションが各テナントにサービス プリンシパルを持つ方法と同様に、そのリソース テナントにエージェント ID を作成できます。 次の図は、エージェント ブループリントがリソースとは別のテナントにある場合における Microsoft Entra ID オブジェクト間の関係を示しています。
 
 [Image: 複数のテナント内のMicrosoft Entra エージェント IDオブジェクトの関係のダイアグラム]
 
-エージェント ID とエージェント ユーザーは、AI エージェントがMicrosoft Entra内でデジタル ID を引き受けることができるようにします。 エージェント ID が作成されると、これらのエージェント ID はライフサイクルとアクセス機能を使用して管理できます。 スポンサーは、作成後にエージェント ID に割り当てることができます。 エージェント ID のスポンサーは、ライフサイクルとアクセスに関する意思決定を行う人間のユーザーです。 エージェント ID のスポンサーの役割の詳細については、「エージェント ID の [管理関係](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-owners-sponsors-managers)」を参照してください。
+エージェント ID とエージェント ユーザーは、AI エージェントがMicrosoft Entra内でデジタル ID を引き受けることができるようにします。 エージェント ID が作成されると、これらのエージェント ID はライフサイクルとアクセス機能を使用して管理できます。 スポンサーは、作成後にエージェント ID に割り当てることができます。 エージェント ID のスポンサーは、ライフサイクルとアクセスに関する意思決定を行う人間のユーザーです。 エージェント ID のスポンサーの役割の詳細については、「エージェント ID の [管理関係](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-owners-sponsors-managers)」を参照してください。 エージェント ユーザーをアプリケーションにプロビジョニングすることもできます。
 
 #### 他のMicrosoft製品とポータルのエージェント ID
 
-- **Microsoft Foundry** は、エージェントのライフサイクル全体にわたってエージェント ID を自動的にプロビジョニングおよび管理します。 Foundry プロジェクトの最初のエージェントが作成されると、Microsoft Foundry はプロジェクトの既定のエージェント ID ブループリントと既定のエージェント ID をプロビジョニングし、プロジェクト内のエージェントは共有プロジェクトのエージェント ID を使用して認証します。 エージェントを発行すると、専用のエージェント ID ブループリントとエージェント ID が自動的に作成され、エージェントは一意のエージェント ID を使用して認証されます。 Foundry では、モデル コンテキスト プロトコル (MCP) およびエージェント間 (A2A) ツールでの認証にエージェント ID の使用がサポートされています。 詳細については、[Microsoft Foundry のエージェント ID 概念](https://learn.microsoft.com/ja-jp/azure/ai-foundry/agents/concepts/agent-identity) を参照してください。
+- **Microsoft Foundry** は、エージェントのライフサイクル全体にわたってエージェント ID を自動的にプロビジョニングおよび管理します。 Foundry プロジェクトの最初のエージェントが作成されると、Microsoft Foundry はプロジェクトの既定のエージェント ID ブループリントと既定のエージェント ID をプロビジョニングし、プロジェクト内のエージェントは共有プロジェクトのエージェント ID を使用して認証します。 エージェントを発行すると、専用のエージェント ID ブループリントとエージェント ID が自動的に作成され、エージェントは一意のエージェント ID を使用して認証されます。 Foundry では、[モデル コンテキスト プロトコル (MCP)](https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/mcp-authentication) および [Agent-to-Agent (A2A) ツール](https://learn.microsoft.com/ja-jp/azure/foundry/agents/concepts/agent-to-agent-authentication) での認証にエージェント ID を使用できます。 Foundry でオートパイロットを構築することもできます。このオートパイロットは、エージェント ユーザー アカウントを追加してエージェント ID を拡張します。 詳細については、「[Microsoft Foundry のエージェント ID の概念](https://learn.microsoft.com/ja-jp/azure/ai-foundry/agents/concepts/agent-identity)」および「[Microsoft Foundry のオートパイロットとは?](https://learn.microsoft.com/ja-jp/azure/foundry/agents/concepts/autopilot-overview)」を参照してください。
 - Microsoft Entra エージェント ID プラットフォームを使用してリソースにエージェントとして安全に接続するように、**Azure App ServiceまたはAzure Functions アプリ**を構成できます。 詳細については、「 App Service および Azure Functionsを参照してください。
-- **Microsoft Copilot Studio** で作成されたエージェントは、エージェント ID に自動的に割り当てされるように構成できます。 この設定を有効にした後、Power Platform 環境でエージェント ID が最初に作成されると、Microsoft Copilot Studio エージェント ID ブループリントとエージェント ID ブループリント プリンシパルが自動的に作成されます。 詳細については、[Copilot Studio エージェント用の Microsoft Entra Agent ID](https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/admin-use-entra-agent-identities) を参照してください。
+- **Microsoft Copilot Studio** で作成されたエージェントは、エージェント ID に自動的に割り当てされるように構成できます。 この設定を有効にした後、Power Platform 環境でエージェント ID が最初に作成されると、Microsoft Copilot Studio エージェント ID ブループリントとエージェント ID ブループリント プリンシパルが自動的に作成されます。 詳細については、[Copilot Studio エージェントの Microsoft Entra Agent IDs](https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/admin-use-entra-agent-identities)および[Copilot Studio のエージェントのIDと認証](https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/govern-agents-identities-overview)を参照してください。
 - **Microsoft Teams** プラットフォームのエージェントの場合、開発者は Teams の開発者ポータルでエージェント ID ブループリントを作成および管理できます。 詳細については、「 [開発者ポータルでのアプリの管理」を参照してください](https://learn.microsoft.com/ja-jp/microsoftteams/platform/concepts/build-and-test/manage-your-apps-in-developer-portal)。
 - **Microsoft Agent 365** は、ID、ライフサイクル、アクセス管理のために、各 AI エージェントに独自のMicrosoft Entra エージェント IDを提供します。 詳細については、 [エージェント 365 のエージェント ID プラットフォーム機能を](https://learn.microsoft.com/ja-jp/microsoft-agent-365/admin/capabilities-entra)参照してください。
 
@@ -661,9 +668,9 @@ Microsoft Entraを使用すると、適切なユーザーが適切なアプリ�
 
 注
 
-エージェントが Microsoft Entra エージェント ID を使用していない場合は、**All Service principals** オプションを使用してアクセス パッケージ割り当てポリシーを作成し、ディレクトリ内のサービス プリンシパルがこのアクセス パッケージを要求できるようにします。
+エージェントがMicrosoft Entraエージェント ID を使用していないが、サービス プリンシパルを使用している場合は、ディレクトリ内のサービス プリンシパルがこのアクセス パッケージを要求できるように、[**すべてのサービス プリンシパル**] オプションを使用してアクセス パッケージの割り当てポリシーも作成します。
 
-エージェントは、3 つの異なる要求経路を介してアクセス パッケージを割り当てることができます。
+その後、アクセス パッケージは、3 つの異なる要求経路を通じて、エージェント ID に割り当てることができます。
 
 - エージェント ID 自体は、 [accessPackageAssignmentRequest](https://learn.microsoft.com/ja-jp/graph/api/entitlementmanagement-post-assignmentrequests?tabs=http) を作成することで、操作に必要なときにプログラムでアクセス パッケージを要求できます。
 - エージェントのスポンサーは、エージェント ID に代わってアクセスを要求し、アクセス要求プロセスで人間による監視を提供できます。 詳細については、「 [エージェント ID に代わってアクセス パッケージを要求する」を](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-request-behalf#request-an-access-package-on-behalf-of-an-agent-identity)参照してください。
@@ -671,9 +678,9 @@ Microsoft Entraを使用すると、適切なユーザーが適切なアプリ�
 
 送信後、アクセス要求は、アクセス パッケージの構成に基づいて指定された承認者にルーティングされます。
 
-エージェント ID が有効期限付きのアクセス パッケージの割り当てを受け取り、有効期限が近づくにつれて、スポンサーがエージェント ID に設定されている場合、スポンサーは保留中の有効期限に関する通知を受け取ります。 スポンサーには次の 2 つのオプションがあります。アクセス パッケージの延長を要求するか (ポリシーで許可されている場合)、アクセス パッケージの割り当ての期限切れを許可できます。 スポンサーが延長を要求した場合、この要求は新しい承認サイクルをトリガーできます。承認者は、継続的なアクセスが適切かどうかを再び確認します。 スポンサーがアクションを実行しない場合、アクセス パッケージの割り当ては終了日に自動的に期限切れになり、エージェント ID はターゲット リソースへのアクセスを失います。
+エージェント ID が有効期限のあるアクセス パッケージの割り当てを受け取り、エージェント ID にスポンサーが設定されている場合、有効期限が近づくにつれて、スポンサーは期限切れが近づいていることに関する通知を受け取ります。 スポンサーには次の 2 つのオプションがあります。アクセス パッケージの延長を要求するか (ポリシーで許可されている場合)、アクセス パッケージの割り当ての期限切れを許可できます。 スポンサーが延長を要求した場合、この要求は新しい承認サイクルをトリガーできます。承認者は、継続的なアクセスが適切かどうかを再び確認します。 スポンサーがアクションを実行しない場合、アクセス パッケージの割り当ては終了日に自動的に期限切れになり、エージェント ID はターゲット リソースへのアクセスを失います。
 
-エージェント用のアクセス パッケージの作成ガイドについては、[Microsoft Entra エージェント ID のエージェント ID のアクセス パッケージ](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-access-packages)を参照してください。 既存のアクセス パッケージに ID を割り当てる方法のガイドについては、「 [エンタイトルメント管理でのアクセス パッケージの割り当てを表示、追加、および削除](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-assignments)する」を参照してください。
+エージェント用のアクセス パッケージの作成ガイドについては、[Microsoft Entra エージェント ID のエージェント ID のアクセス パッケージ](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-access-packages)を参照してください。 既存のアクセス パッケージに ID を割り当てる方法のガイドについては、「 [エンタイトルメント管理でのアクセス パッケージの割り当てを表示、追加、および削除](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-assignments)する」を参照してください。 セキュリティグループに依存するAzureデータベースなどのアプリケーションでアクセスパッケージをどのように使用できるかについては、[Azure Database for PostgreSQL フレキシブル サーバーにおけるエージェントのデータアクセス制御](https://learn.microsoft.com/ja-jp/entra/agent-id/govern-agent-access-azure-postgresql)を参照してください。
 
 ### エージェント ID の条件付きアクセス
 
@@ -681,7 +688,7 @@ Microsoft Entraを使用すると、適切なユーザーが適切なアプリ�
 
 詳細については、[エージェントの条件付きアクセス](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/agent-id)および[エージェントの ID 保護](https://learn.microsoft.com/ja-jp/entra/id-protection/concept-risky-agents)を参照してください。
 
-### エージェントの管理
+### エージェント ID とアクセスの委任された管理
 
 エージェント ID が作成されると、エージェントの所有者とスポンサーは、マイ アカウント ポータルとマイ アクセス ポータルの両方を使用して、エージェント ID の決定を手動で行うことができます。
 
@@ -689,9 +696,17 @@ Microsoft Entraを使用すると、適切なユーザーが適切なアプリ�
 
 [マイ アクセス ポータル](https://myaccess.microsoft.com/)から、エージェント ID のスポンサーと所有者は、エージェント ID に代わってアクセス パッケージを要求できます。 アクセス パッケージの要求に関するガイドについては、「 [エージェント ID に代わってアクセス パッケージを要求する](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-request-behalf#request-an-access-package-on-behalf-of-an-agent-identity)」を参照してください。
 
-### エージェント ID のスポンサー管理
+### エージェント ID のスポンサー ライフサイクル
 
-エージェント ID を管理する最も重要な部分の 1 つは、エージェント ID のリソースへのアクセスが最新であることを確認するために、委任された人間のユーザーが常に割り当てられていることを確認することです。 スポンサーが組織を離れる場合、エージェント ID のスポンサーシップは自動的にマネージャーに転送されます。 スポンサーシップが移転された場合、エージェント ID のアクセスとライフサイクルを管理すべき責任を負う人間のユーザーが常に存在します。 Microsoft Entra ID ガバナンス機能は、組織内でこのプロセスを効率化するのに役立ちます。 ライフサイクル ワークフローには、スポンサープランの変更が迫っていることを共同スポンサーやスポンサーのマネージャーに通知する複数のタスクが含まれます。 エージェント ID スポンサーのワークフローの設定に関するガイドについては、「 [ライフサイクル ワークフローのエージェント ID スポンサー タスク」を](https://learn.microsoft.com/ja-jp/entra/id-governance/agent-sponsor-tasks)参照してください。
+エージェント ID を管理するうえで最も重要なことの 1 つは、エージェント ID のリソースへのアクセスが適切であることを確保するために、指定された人間のユーザーが常にスポンサーとして割り当てられているようにすることです。 スポンサーが組織を離れる場合は、エージェント ID のスポンサーシップをその人のマネージャーに自動的に転送できます。 スポンサーシップが移転された場合、エージェント ID のアクセスとライフサイクルを管理すべき責任を負う人間のユーザーが常に存在します。 Microsoft Entra ID ガバナンス機能は、組織内でこのプロセスを効率化するのに役立ちます。 ライフサイクル ワークフローには、スポンサープランの変更が迫っていることを共同スポンサーやスポンサーのマネージャーに通知する複数のタスクが含まれます。 エージェント ID スポンサーのワークフローの設定に関するガイドについては、「 [ライフサイクル ワークフローのエージェント ID スポンサー タスク」を](https://learn.microsoft.com/ja-jp/entra/id-governance/agent-sponsor-tasks)参照してください。
+
+### エージェント ID ライフサイクルの自動化
+
+Microsoftユーザーのエージェント ID のセキュリティと管理性を確保するために、Microsoft Entra エージェント IDはすべてのテナントに既定の非アクティブ ポリシーを提供します。 このポリシーは、非アクティブなエージェント ID を識別し、関連するユーザーに通知した後、新しいアクティビティが検出されない場合は ID の無効化に進みます。 詳細については、[既定Microsoft Entra エージェント ID非アクティブ ポリシー](https://learn.microsoft.com/ja-jp/entra/id-governance/agent-default-inactivity-policy)と[Entra エージェント IDライフサイクル ポリシー](https://learn.microsoft.com/ja-jp/entra/id-governance/agent-lifecycle-policies)に関するページを参照してください。
+
+### 動的アクセス許可 (プレビュー)
+
+Microsoft Entra エージェント ID プラットフォームを使用しているエージェントに加えて、Microsoft Entraは、過剰な特権を持つアプリケーションでエージェントの非人間 ID を検出することもできます。 詳細については、[「過剰特権エージェント ID の検出と修復 (プレビュー)」](https://learn.microsoft.com/ja-jp/entra/id-governance/dynamic-permissions-overview)を参照してください。
 <!-- /MSL-PAGE -->
 
 ---
@@ -719,7 +734,7 @@ Important
 - **Microsoft 365 E7** (エージェント 365 とMicrosoft Entra スイートを含む) は、ユーザー ID とエージェント ID のガバナンスを提供します。
 - **Microsoftエージェント 365** ライセンスは、少なくとも Microsoft Entra P1 または Microsoft 365 E3 とペアリングされています。
 
-詳細については、「[Microsoft Agent 365 のプランと価格](https://www.microsoft.com/microsoft-agent-365#plans-and-pricing)」を参照してください。 エージェント固有の機能の完全な一覧については、**Microsoft Entra ID ガバナンス ライセンス表**の [Microsoft Agent 365](https://learn.microsoft.com/ja-jp/entra/id-governance/licensing-fundamentals) 列を参照してください。
+詳細については、「[Microsoft Agent 365 および Microsoft 365 E7 のプランと価格](https://www.microsoft.com/microsoft-agent-365#plans-and-pricing)」を参照してください。 一般公開されているエージェント固有の ID ガバナンス機能の一覧については、[Microsoft Entra ID ガバナンスライセンスの表を](https://learn.microsoft.com/ja-jp/entra/id-governance/licensing-fundamentals)参照してください。
 
 #### 役割
 
@@ -836,7 +851,7 @@ Important
 1. **スコープの評価:** ポリシー スコープに含まれるエージェント ID を識別します。
 2. **ルールの評価:** 有効になっている各ポリシー ルールを評価します。 エージェント ID は、有効なルールに違反すると非準拠になります。
 3. **通知:** 該当するスポンサー、所有者、またはフォールバック受信者に通知します。
-4. **強制:** 構成された期間内に違反が修復されない場合、ライフサイクル ワークフローはポリシー構成に従ってエージェント ID を無効化、削除、または無効化してから削除します。
+4. **強制:** 構成された期間内に違反が修復されない場合、ライフサイクル ワークフローはポリシー構成に従ってエージェント ID を無効、削除、または削除します。
 
 | 規則違反 | 通知の受信者 | 必要なアクション |
 | --- | --- | --- |
@@ -859,9 +874,9 @@ Important
 
 現在、ライフサイクル ワークフローには、エージェント ID のスポンサーの管理に関連する次のタスクが含まれています。
 
-- [スポンサー プランの変更に関するメールをマネージャーに送信する](https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-tasks#send-email-to-manager-about-sponsorship-changes)
-- [スポンサーの変更に関するメールを共同主催者に送信する](https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-tasks#send-email-to-co-sponsors-about-sponsor-changes)
-- [エージェントのアイデンティティスポンサーシップをマネージャーに譲渡する](https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-tasks#transfer-agent-identity-sponsorships-to-manager)
+- [スポンサー変更に関するメールをマネージャーに送信する](https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-tasks#send-email-to-manager-about-sponsorship-changes)
+- [スポンサーの変更に関するメールを共同スポンサーに送信する](https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-tasks#send-email-to-co-sponsors-about-sponsor-changes)
+- [エージェント ID スポンサーシップをマネージャーに譲渡する](https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-tasks#transfer-agent-identity-sponsorships-to-manager)
 
 これらのタスクにより、エージェントのスポンサーがロールを変更したり、組織を離れたりしたときのスポンサーシップの継続性が確保されます。 3 つのタスクはすべて **mover タスクと leaver** タスクとして分類され、mover または leaver ワークフロー テンプレートでのみ使用できます。
 
@@ -874,7 +889,7 @@ Important
 - **Microsoft 365 E7** (エージェント 365 とMicrosoft Entra スイートを含む) は、ユーザー ID とエージェント ID のガバナンスを提供します。
 - **Microsoftエージェント 365** ライセンスは、少なくとも Microsoft Entra P1 または Microsoft 365 E3 とペアリングされています。
 
-詳細については、「[Microsoft Agent 365 のプランと価格](https://www.microsoft.com/microsoft-agent-365#plans-and-pricing)」を参照してください。 エージェント固有の機能の完全な一覧については、**Microsoft Entra ID ガバナンス ライセンス表**の [Microsoft Agent 365](https://learn.microsoft.com/ja-jp/entra/id-governance/licensing-fundamentals) 列を参照してください。
+詳細については、「[Microsoft Agent 365 および Microsoft 365 E7 のプランと価格](https://www.microsoft.com/microsoft-agent-365#plans-and-pricing)」を参照してください。 一般公開されているエージェント固有の ID ガバナンス機能の一覧については、[Microsoft Entra ID ガバナンスライセンスの表を](https://learn.microsoft.com/ja-jp/entra/id-governance/licensing-fundamentals)参照してください。
 
 ### Microsoft Entra管理センターを使用してスポンサー ワークフローを作成する
 
@@ -903,7 +918,7 @@ Important
 - Article date: 2025-12-03
 - Summary: このページでは、プロビジョニングとガバナンスの制御を自動化するために使用できる Microsoft Entra ID ガバナンス統合の概要について説明します。
 
-[Microsoft Entra ID ガバナンス](https://learn.microsoft.com/ja-jp/entra/id-governance/identity-governance-applications-prepare) を使うと、セキュリティや従業員の生産性に対する組織のニーズと、適切なプロセスや可視性とのバランスを取ることができます。 このページでは、利用可能な数百の Microsoft Entra ID ガバナンス統合の概要について説明します。 これらのアプリケーション統合は、従業員 [アイデンティティ ライフサイクル管理](https://learn.microsoft.com/ja-jp/entra/id-governance/scenarios/govern-the-employee-lifecycle) を自動化して組織全体にガバナンス制御を実装するために使用されます。 これらの豊富な統合により、ユーザーに対する[アプリケーションへのアクセス権](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-overview)付与の自動化、アプリケーションへのアクセス権を持つユーザーの[定期的なレビュー](https://learn.microsoft.com/ja-jp/entra/id-governance/access-reviews-overview)の実行、多要素認証などの機能によるセキュリティ保護が可能になります。 また、Microsoft Entra ID ガバナンスを拡張して、ここに記載されていないオンプレミスおよびプライベート クラウド アプリケーションなど、追加のアプリケーションに適用範囲を拡張することもできます。
+[Microsoft Entra ID ガバナンス](https://learn.microsoft.com/ja-jp/entra/id-governance/identity-governance-applications-prepare) を使うと、セキュリティや従業員の生産性に対する組織のニーズと、適切なプロセスや可視性とのバランスを取ることができます。 このページでは、利用可能な数百の Microsoft Entra ID ガバナンス統合の概要について説明します。 これらのアプリケーション連携は、従業員の [ID ライフサイクル管理](https://learn.microsoft.com/ja-jp/entra/id-governance/scenarios/govern-the-employee-lifecycle)を自動化し、組織全体にわたるガバナンス管理を実施するために活用されます。 これらの豊富な統合により、ユーザーに対する[アプリケーションへのアクセス権](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-overview)付与の自動化、アプリケーションへのアクセス権を持つユーザーの[定期的なレビュー](https://learn.microsoft.com/ja-jp/entra/id-governance/access-reviews-overview)の実行、多要素認証などの機能によるセキュリティ保護が可能になります。 また、Microsoft Entra ID ガバナンスを拡張して、ここに記載されていないオンプレミスおよびプライベート クラウド アプリケーションなど、追加のアプリケーションに適用範囲を拡張することもできます。
 
 ### おすすめの統合
 
@@ -927,7 +942,7 @@ Important
 
 ### Microsoft Entra ID ガバナンス アプリケーションの統合
 
-次の一覧は、自動ユーザー プロビジョニングまたはシングル サインオン (SSO) の Just-In-Time ユーザー プロビジョニングをサポートする、Microsoft Entra ID ガバナンスとさまざまなアプリケーションの統合をまとめたものです。 Microsoft Entra ID が SSO 向けに統合するその他のアプリケーションの一覧については、[Microsoft Entra ID の SaaS アプリ構成ガイド](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/tutorial-list)を参照してください。
+以下のリストは、Microsoft Entra ID ガバナンス と、自動ユーザー プロビジョニングとシングル サインオン (SSO) によるジャスト イン タイムのユーザー プロビジョニングのいずれかをサポートする各種アプリケーションとの連携をまとめたものです。 Microsoft Entra ID が SSO に対応しているその他のアプリケーションの一覧については、[Microsoft Entra ID 向け SaaS アプリ構成ガイド](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/tutorial-list)を参照してください。
 
 これらのアプリケーションに加えて、Microsoft Entra ID ガバナンスは、OpenID Connect、SAML、SCIM、SQL、LDAP などの標準を使用して、他の多くのアプリケーションと統合できます。 一覧にないアプリケーションを使用していて、SaaS である場合は、 [SaaS ベンダーにオンボードを依頼](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/v2-howto-app-gallery-listing)してください。 他のアプリケーションとの統合については、[アプリケーションと Microsoft Entra ID の統合](https://learn.microsoft.com/ja-jp/entra/id-governance/identity-governance-applications-integrate)をご覧ください。
 
@@ -2065,7 +2080,7 @@ Microsoft Entra ID ガバナンス、カタログ アクセス レビュー (プ
 ### Prerequisites
 
 - Microsoft Entra ID ガバナンスまたはMicrosoft Entra スイート サブスクリプション。 詳細については、「[Microsoft Entra ID ガバナンス ライセンスの基礎](https://learn.microsoft.com/ja-jp/entra/id-governance/licensing-fundamentals)」を参照してください。
-- カタログ アクセス レビューを作成するには、少なくとも [ID ガバナンス管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#identity-governance-administrator) ロールが必要です。
+- カタログ アクセス レビューを作成するには、少なくとも [ID ガバナンス管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#identity-governance-administrator)ロールが必要です。
 - 確認するアクセス パッケージを含むカタログ。
 
 ### レビューにアクセス パッケージを含める
@@ -2074,7 +2089,7 @@ Microsoft Entra ID ガバナンス、カタログ アクセス レビュー (プ
 
 1. [Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインします。
 2. **ID ガバナンス**&gt;**アクセス レビュー**&gt;**新しいアクセス レビュー**に移動します。
-3. **1 つのカタログ内の複数のリソースの種類にまたがるユーザー アクセスの確認** を選択します。
+3. **[1 つのカタログ内の複数のリソースの種類にまたがるユーザー アクセスを確認する]** を選択します。
 4. レビューの基本情報を入力し、[ **次へ**] を選択します。
 5. [ **リソース** ] タブで、[ **カタログの選択** ] を使用して、確認するアクセス パッケージを含むカタログを選択します。
 6. **[アクセス パッケージを含める (プレビュー)]**を選択します。
@@ -3096,19 +3111,21 @@ Graph を使用してアクセス レビューを作成するには、Graph API 
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/create-lifecycle-workflow
 - Service: entra-id-governance / lifecycle-workflows
-- Article date: 2026-08-21
-- Summary: この記事では、ライフサイクル ワークフローの作成について説明します。
+- Article date: 2026-11-03
+- Summary: テンプレートからライフサイクル ワークフローを作成するか、既存のワークフローを複製するか、Microsoft Graphを使用します。 本人確認テンプレートのプロファイルを構成します。
 
 ライフサイクル ワークフローを使用すると、ライフサイクル プロセスに関連付けられているタスクを、組織内で自分のライフサイクルを進めているユーザーに対して自動的に実行できます。 ワークフローは次のもので構成されます。
 
 - **タスク**: ワークフローがトリガーされたときに実行されるアクション。
-- **実行条件**: ワークフローの対象者とタイミングを定義します。 これらの条件により、このワークフローを実行するユーザーと、ワークフローを実行するタイミング (トリガー) が定義されます。
+- **実行条件**: ワークフローの対象者とタイミング。 これらの条件により、このワークフローを実行するユーザーと、ワークフローを実行するタイミング (トリガー) が定義されます。
 
 Microsoft Entra 管理センターでは、組み込みのテンプレートを使用するか、既存のワークフローを複製することで、一般的なシナリオのワークフローを作成およびカスタマイズできます。 テンプレートや既存のワークフローを使用せずにワークフローをゼロから構築するには、Microsoft Graphを使用します。
 
 ### 前提条件
 
 この機能を使用するには、Microsoft Entra ID ガバナンス または Microsoft Entra スイートのライセンスが必要です。 要件に適したライセンスを見つけるには、「[Microsoft Entra ID ガバナンス ライセンスの基礎](https://learn.microsoft.com/ja-jp/entra/id-governance/licensing-fundamentals)」をご覧ください。
+
+- ID 検証テンプレート (プレビュー) を使用する場合は、目的が `all` または `onboarding` に設定されている ID 検証プロファイル。 開始する前にプロファイルを作成するか、ワークフローの作成中に **[新しい確認プロファイルの作成]** を選択できます。 プロファイルの構成については、「 [ID 検証プロファイルの作成」を](https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-create-id-verification-profile)参照してください。
 
 ### Microsoft Entra 管理センターで既存のワークフローを複製してライフサイクル ワークフローを作成する
 
@@ -3136,7 +3153,7 @@ Microsoft Entra 管理センターでは、組み込みのテンプレートを�
 
 ### Microsoft Entra 管理センターでテンプレートを使用してライフサイクル ワークフローを作成する
 
-Microsoft Entra 管理センターを使用してワークフローを作成する場合は、組織のニーズに合わせて既存のテンプレートをカスタマイズできます。 これらのテンプレートには、一般的な採用前シナリオ用のテンプレートが含まれています。
+ワークフローの開始点として組み込みのテンプレートを使用し、組織のニーズに合わせてカスタマイズします。 使用可能なテンプレートとその既定の設定については、「 [ライフサイクル ワークフロー テンプレート](https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-templates)」を参照してください。
 
 テンプレートに基づいてワークフローを作成するには、次の手順を実行します。
 
@@ -3144,33 +3161,52 @@ Microsoft Entra 管理センターを使用してワークフローを作成す�
 2. **ID ガバナンス**&gt;**ライフ サイクル ワークフロー**&gt;**ワークフローの作成**に移動します。
 3. **[ワークフローの選択]** ページで、使用するワークフロー テンプレートを選択します。
 
-    [Image: ライフサイクル ワークフロー テンプレートの一覧のスクリーンショット。]
-4. [ **基本** ] タブで、ワークフローの一意の表示名、説明、 [および管理スコープ](https://learn.microsoft.com/ja-jp/entra/id-governance/manage-delegate-workflow) を入力し、[ **次へ**] を選択します。
+    本人確認のオンボードの場合は、**[事前雇用の本人確認の開始 (プレビュー)]** または **[本人確認による新入社員のオンボード (プレビュー)]** を選択します。 [ライフサイクル ワークフロー テンプレートを](https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-templates)参照してください。
 
-    [Image: ワークフロー テンプレートの基本情報のスクリーンショット。]
-5. **[スコープの構成]** タブで、このワークフローに使用されるトリガーの種類と実行条件を選択します。 構成できる内容について詳しくは、「[実行条件](https://learn.microsoft.com/ja-jp/entra/id-governance/understanding-lifecycle-workflows#execution-conditions)」を参照してください。
+    [Image: プレビュー段階の 2 つの ID 検証テンプレートを含む、ワークフロー テンプレート ギャラリーのスクリーンショット。]
+4. [ **基本** ] タブで、ワークフローの一意の表示名、説明、および [管理スコープ](https://learn.microsoft.com/ja-jp/entra/id-governance/manage-delegate-workflow) を入力します。
+
+    いずれかの ID 検証テンプレートを選択した場合は、このタブの **[トリガーの種類** ] も選択します。完了したら、[ **次へ**] を選択します。
+
+    [Image: ワークフロー テンプレートに関する基本情報のスクリーンショット。]
+5. [ **スコープの構成** ] タブで、ワークフローの実行条件を構成します。 他のテンプレートの場合は、このタブでトリガーの種類も選択します。構成できる内容の詳細については、「 [実行条件](https://learn.microsoft.com/ja-jp/entra/id-governance/understanding-lifecycle-workflows#execution-conditions)」を参照してください。
 6. **[ルール]** で、**[プロパティ]**、**[演算子]**、**[値]** の値を入力します。 次のスクリーンショットは、販売部門で設定されているルールの例を示しています。 ライフサイクル ワークフローでサポートされるユーザー プロパティの完全な一覧については、「[サポートされているユーザー プロパティとクエリ パラメーター](https://learn.microsoft.com/ja-jp/graph/api/resources/identitygovernance-rulebasedsubjectset?view=graph-rest-beta&preserve-view=true#supported-user-properties-and-query-parameters)」を参照してください。
 
     [Image: ライフサイクル ワークフロー テンプレートのスコープ構成オプションのスクリーンショット。]
 7. ルール構文を表示するには、**[ルール構文の表示]** ボタンを選択します。 表示されるパネルでは、複数のユーザー プロパティ ルールをコピーして貼り付けることができます。 含めることができるプロパティの詳細については、[ユーザー プロパティ](https://learn.microsoft.com/ja-jp/graph/aad-advanced-queries?tabs=http#user-properties)に関するページを参照してください。 ルールの追加が完了したら、**[次へ]** を選択します。
 
-    [Image: ワークフローのルール構文のスクリーンショット。]
-8. **[タスクの確認]** タブで、**[タスクの追加]** を選択して、テンプレートにタスクを追加できます。 一覧の既存のタスクを有効にするには、**[有効化]** を選択します。 タスクを無効にするには、**[無効化]** を選択します。 テンプレートからタスクを削除するには、**[削除]** を選択します。
+    [Image: ワークフロー ルールの構文のスクリーンショット。]
+8. いずれかの ID 検証テンプレートを選択した場合は、[ **ID 検証プロファイルの選択** ] タブで、 **検証済み ID プロファイル**からプロファイルを選択します。 新しいプロファイルが必要な場合は、[ **新しい確認プロファイルの作成**] を選択します。 プロファイルの目的は、`all` または `onboarding` に設定する必要があります。 [ **次へ: タスクの確認**] を選択します。
+
+    他のテンプレートの場合は、この手順をスキップして、 **タスクの確認**に進みます。
+
+    [Image: [検証済み ID プロファイル] ドロップダウンと [新しい検証プロファイルの作成] リンクが表示された [ID 検証プロファイルの選択] タブのスクリーンショット。]
+9. **[タスクの確認]** タブで、**[タスクの追加]** を選択して、テンプレートにタスクを追加できます。 一覧の既存のタスクを有効にするには、**[有効化]** を選択します。 タスクを無効にするには、**[無効化]** を選択します。 テンプレートからタスクを削除するには、**[削除]** を選択します。
+
+    ID 検証タスクの場合は、タスク設定ではなく、ワークフローの [ **ID 検証プロファイルの選択** ] タブでプロファイルを選択または変更します。 タスクの設定と電子メールの要件については、「 [ライフサイクル ワークフロー タスク](https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-tasks)」を参照してください。
 
     ワークフローのタスクが完了したら、**[次へ: 確認と作成]** を選択します。
 
     [Image: テンプレートへのタスクの追加のスクリーンショット。]
-9. **[確認と作成]** タブで、ワークフローの設定を確認します。 ワークフローのスケジュールを有効にするかどうかを選択することもできます。 **[作成]** を選択して、ワークフローを作成します。
+10. **[確認と作成]** タブで、ワークフローの設定を確認します。 自動処理を開始する前にワークフローをテストするには、スケジュール 設定チェックボックスをオフのままにします。 スケジュールされた実行を有効にする準備ができたら、それを選択します。 **[作成]** を選択して、ワークフローを作成します。
 
     [Image: ワークフローの確認と作成のスクリーンショット。]
 
 重要
 
-既定では、新しく作成したワークフローは、最初に少ない対象ユーザーでテストできるよう、無効になっています。 多くのユーザーにロールアウトする前にワークフローをテストする場合の詳細については、[オンデマンド ワークフローの実行](https://learn.microsoft.com/ja-jp/entra/id-governance/on-demand-workflow)に関するページを参照してください。
+Microsoft Entra 管理センターでは、新しく作成されたワークフローが有効になります (`isEnabled`は`true`)。ただし、スケジュール設定のチェック ボックスをオンにしない限り、スケジュール設定は無効 (`isSchedulingEnabled`は`false`)。 これにより、[ワークフローをオンデマンドで実行](https://learn.microsoft.com/ja-jp/entra/id-governance/on-demand-workflow)し、スケジュール処理を有効にする前に、少数の対象ユーザーに対して試すことができます。 ワークフロー自体を無効にすると（`isEnabled` は `false`）、スケジュールされた実行とオンデマンド実行の両方ができなくなります。
 
 ### Microsoft Graph を使用してライフサイクル ワークフローを作成する
 
 Microsoft Graph API を使用してライフサイクル ワークフローを作成するには、「[ワークフローの作成](https://learn.microsoft.com/ja-jp/graph/api/identitygovernance-lifecycleworkflowscontainer-post-workflows)」を参照してください。
+
+API で作成する場合は、目的の実行モードに合わせて `isEnabled` と `isSchedulingEnabled` を明示的に設定します。 設定した値は、ワークフローの実行とスケジュールを制御します。管理センターのチェックボックスの既定値が API 要求に適用されるとは想定しないでください。
+
+2 つの ID 検証テンプレートで使用される 3 つのプレビュー タスクは、`/v1.0`ではなく、Microsoft Graph `/beta`でのみ使用できます。 これらのタスクを含むワークフローを作成するには、[「ワークフローの作成 (ベータ版)」](https://learn.microsoft.com/ja-jp/graph/api/identitygovernance-lifecycleworkflowscontainer-post-workflows?view=graph-rest-beta&preserve-view=true)を参照してください。 タスクの定義と引数については、「 [ライフサイクル ワークフロー タスク](https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-tasks)」を参照してください。
+
+Note
+
+Microsoft Graphベータ API は変更される可能性があります。 運用アプリケーションでのこれらの API の使用はサポートされていません。
 <!-- /MSL-PAGE -->
 
 ---
@@ -5890,7 +5926,7 @@ if ($results.Count -eq 0) {
 
 すべてのアクセス パッケージには、ID を割り当てるためのポリシーが少なくとも 1 つ必要です。 ポリシーは、アクセス パッケージを要求できるユーザーを指定するほか、承認とライフサイクルの設定、またはアクセスを自動的に割り当てる方法も指定します。 アクセス パッケージを作成するときに、ディレクトリ内の ID、ディレクトリにない ID、または管理者の直接割り当て専用の初期ポリシーを作成できます。
 
-[Image: マーケティング カタログの例 (そのリソースとアクセス パッケージを含む) の図。]
+[Image: リソースとそのアクセス パッケージを含むマーケティング カタログの例を示す図。]
 
 初期ポリシーを使用してアクセス パッケージを作成する手順の概要を次に示します。
 
@@ -5912,7 +5948,7 @@ if ($results.Count -eq 0) {
 2. **ID ガバナンス**&gt;**エンタイトルメント管理**&gt;**アクセスパッケージ**に移動します。
 3. **[新しいアクセス パッケージ]** を選択します。
 
-    [Image: Microsoft Entra で新しいアクセス パッケージを作成するためのボタンを示すスクリーンショット。]
+    [Image: Microsoft Entra 管理センターで新しいアクセス パッケージを作成するためのボタンを示すスクリーンショット。]
 
 ### 基本設定
 
@@ -5939,7 +5975,7 @@ if ($results.Count -eq 0) {
 1. 追加するリソースの種類 (**グループとチーム**、 **アプリケーション**、 **SharePoint サイト**、 **Microsoft Entra ロール (プレビュー)**、または **API アクセス許可 (プレビュー)** を選択します。
 2. 表示される **[アプリケーションの選択]** パネルで、一覧から 1 つ以上のリソースを選択します。
 
-    [Image: 新しいアクセス パッケージでリソース ロールのアプリケーションを選択するためのパネルを示すスクリーンショット。]
+    [Image: 新しいアクセス パッケージ内のリソース ロールのアプリケーションを選択するためのパネルを示すスクリーンショット。]
 
     一般カタログまたは新しいカタログにアクセス パッケージを作成する場合は、自分が所有するディレクトリから任意のリソースを選択できます。 少なくとも ID ガバナンス管理者またはカタログ作成者である必要があります。
 
@@ -5952,10 +5988,10 @@ if ($results.Count -eq 0) {
     少なくとも ID ガバナンス管理者またはカタログ所有者である場合は、まだカタログには存在しないが自分が所有または管理するリソースを選択する追加のオプションがあります。 ディレクトリ内に存在するけれども、選択されたカタログ内に現在存在しないリソースを選択した場合、それらのリソースもカタログに追加され、他のカタログ管理者がアクセス パッケージの構築に使用できるようになります。 カタログに追加できるディレクトリ内のすべてのリソースを表示するには、パネルの上部にある **[すべて表示]** チェック ボックスを選択します。 現在、選択したカタログ内にあるリソースのみを選択する場合は、**[すべて表示]** チェック ボックスをオフのままにします (既定の状態)。
 3. [ **ロール** ] ボックスの一覧で、リソースに ID を割り当てるロールを選択します。 リソースに適したロールを選択する方法の詳細については、「[アクセス パッケージに含めるリソース ロールを決定する方法](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-resources#determine-which-resource-roles-to-include-in-an-access-package)」を参照してください。
 
-    [Image: 新しいアクセス パッケージのリソース ロールの選択を示すスクリーンショット。]
+    [Image: 新しいアクセス パッケージ用のリソース ロール選択を示すスクリーンショット。]
 
     多数のロールを持つ SharePoint Online サイトの場合は、検索ボックスを使用して、アクセス パッケージに追加するロールを見つけます。 検索では、使用可能なすべてのロールが最初に一覧に表示されない場合でも、一致するSharePointロールが返されます。
-4. [Privileged Identity Management によって管理されるグループ](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/groups-discover-groups)の場合、アクティブロールと有資格ロールの両方をオプションとして使用できます。 [Image: アクセス パッケージ内のグループ リソースに対して PIM に割り当てられる使用可能なロールのスクリーンショット。]
+4. [Privileged Identity Management によって管理されるグループ](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/groups-discover-groups)の場合、アクティブロールと有資格ロールの両方をオプションとして使用できます。 [Image: アクセス パッケージで グループ リソースの PIM に割り当てる使用可能なロールのスクリーンショット。]
 5. [Microsoft Entra ロールを割り当てる](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-roles)場合は、アクティブなメンバーと資格のあるメンバーの両方の割り当てをオプションとして使用できます。
 6. サービス プリンシパルまたはエージェント ID のアクセス パッケージのリソース ロールとして [API アクセス許可を含める](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-resources#add-an-api-permission) 場合は、一覧から 1 つ以上の API アクセス許可を選択します。 API のアクセス許可は、エージェントがユーザーと共に動作しているか、単独で自律的に動作しているかに応じて、委任またはアプリケーションのアクセス許可のいずれかになります。 [Image: アクセス パッケージにリソース ロールとして API アクセス許可を追加するスクリーンショット。]
 7. **[Next: Requests](次へ: 要求)** を選択します。
@@ -5964,26 +6000,27 @@ if ($results.Count -eq 0) {
 
 **[Requests](https://learn.microsoft.com/ja-jp/entra/id-governance/要求)** タブで、最初のポリシーを作成して、アクセス パッケージを要求できるユーザーを指定します。 そのポリシーの承認設定も構成します。 その後、この初期ポリシーを使用してアクセス パッケージを作成した後、 [追加のポリシーを追加](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-request-policy) して、追加の ID グループが独自の承認設定でアクセス パッケージを要求したり、アクセスを自動的に割り当てたりすることができます。
 
-[Image: 新しいアクセス パッケージの [Requests](https://learn.microsoft.com/ja-jp/entra/id-governance/要求) タブを示すスクリーンショット。]
+[Image: 新しいアクセス パッケージの [要求] タブを示すスクリーンショット。]
 
-このアクセス パッケージを要求できる ID に応じて、次のいずれかのセクションの手順を実行します。 ディレクトリ内のユーザー、サービス プリンシパル、エージェント ID にアクセス パッケージの要求を許可し、ディレクトリ にない ID にアクセス パッケージの要求を許可 するか、 管理者の直接割り当てを許可します。 必要な要求または承認の設定がわからない場合は、基になるリソースに既にアクセスできる ID の割り当てを作成するか、アクセス パッケージの自動割り当てポリシーを使用してアクセスを自動化する予定です。その後、 最初のポリシーとして直接割り当てポリシー を選択します。
+このアクセス パッケージを要求できるようにしたい ID に応じて、次のいずれかのセクションのステップを実行します。ディレクトリ内のユーザー、エージェント ユーザー、サービス プリンシパル、およびエージェント ID がアクセス パッケージを要求できるようにする、ディレクトリに存在しない ID がアクセス パッケージを要求できるようにする、または管理者による直接割り当てのみを許可する。 必要な要求または承認の設定がわからない場合は、基になるリソースに既にアクセスできる ID の割り当てを作成するか、アクセス パッケージの自動割り当てポリシーを使用してアクセスを自動化する予定です。その後、 最初のポリシーとして直接割り当てポリシー を選択します。
 
-### ディレクトリ内のユーザー、サービス プリンシパル、およびエージェント ID にアクセス パッケージの要求を許可する
+### ディレクトリ内のユーザー、エージェント ユーザー (プレビュー)、サービス プリンシパル、およびエージェント ID がアクセス パッケージを要求できるようにする
 
 ディレクトリ内の ID がこのアクセス パッケージを要求できるようにする場合は、次の手順を使用します。 要求ポリシーを定義する場合は、個々の ID または (より一般的に) ID のグループを指定できます。 たとえば、組織には**すべての従業員**のようなグループが既に存在している場合があります。 アクセスを要求できる ID のポリシーにそのグループが追加された場合、そのグループのメンバーはアクセスを要求できます。
 
-1. [ **アクセス権を取得できるユーザー** ] セクション **で、ディレクトリ内のユーザー、サービス プリンシパル、およびエージェント ID を選択します**。
+1. **[アクセスを取得できるユーザー]** セクションで、**[ディレクトリ内のユーザー、エージェント ユーザー (プレビュー)、サービス プリンシパル、およびエージェント ID 用]** を選択します。
 
     このオプションを選択すると、新しいオプションが表示され、ディレクトリ内でこのアクセス パッケージを要求できるユーザーをさらに絞り込めるようになります。
 
-    [Image: ディレクトリ内のユーザーとグループがアクセス パッケージを要求することを許可するためのオプションを示すスクリーンショット。]
+    [Image: [すべてのエージェント ユーザー (プレビュー)] オプションなど、アクセス パッケージにアクセスできるユーザーを示すスクリーンショット。]
 2. 以下のオプションの 1 つを選択します。
 
     | Option | Description |
     | --- | --- |
     | **特定のユーザーとグループ** | 指定したディレクトリ内のユーザーとグループのみがこのアクセス パッケージを要求できるようにする場合は、このオプションを選択します。 |
-    | **All members (excluding guests) (すべてのメンバー (ゲストを除く))** | ディレクトリ内のすべてのメンバー ユーザーがこのアクセス パッケージを要求できるようにする場合は、このオプションを選択します。 このオプションには、ディレクトリに招待したゲスト ユーザーは含まれません。 |
-    | **All users (including guests) (すべてのユーザー (ゲストを含む))** | ディレクトリ内のすべてのメンバー ユーザーとゲスト ユーザーがこのアクセス パッケージを要求できるようにする場合は、このオプションを選択します。 |
+    | **すべてのメンバー (ゲストを除く)** | ディレクトリ内のすべてのメンバー ユーザーがこのアクセス パッケージを要求できるようにする場合は、このオプションを選択します。 このオプションには、ディレクトリに招待したゲスト ユーザーは含まれません。 |
+    | **すべてのユーザー（ゲストを含む）** | ディレクトリ内のすべてのメンバー ユーザーとゲスト ユーザーがこのアクセス パッケージを要求できるようにする場合は、このオプションを選択します。 |
+    | **すべてのエージェント ユーザー (プレビュー)** | ディレクトリ内のすべてのエージェント ユーザーにアクセスが割り当てられるようにするには、このオプションを選択します。 |
     | **すべてのサービス プリンシパル** | ディレクトリ内のすべてのサービス プリンシパルがこのアクセス パッケージを要求できるようにする場合は、このオプションを選択します。 |
     | **すべてのエージェント** | ディレクトリ内のすべてのエージェントにアクセス権を割り当てることができるようにする場合は、このオプションを選択します。 |
 
@@ -5993,7 +6030,7 @@ if ($results.Count -eq 0) {
 3. **[特定のユーザーとグループ]** を選択した場合は、**[ユーザーとグループの追加]** を選択します。
 4. **[ユーザーとグループの選択]** ウィンドウで、追加するユーザーとグループを選択します。
 
-    [Image: アクセス パッケージのユーザーとグループを選択するためのウィンドウを示すスクリーンショット。]
+    [Image: アクセス パッケージのユーザーとグループを選択するためのペインを示すスクリーンショット。]
 5. **[選択]** を選択して、ユーザーとグループを追加します。
 6. 「承認設定を指定する」セクションまでスキップします。
 
@@ -6011,20 +6048,20 @@ if ($results.Count -eq 0) {
 
     このオプションを選択すると、新しいオプションが表示されます。
 
-    [Image: ディレクトリ内にいないユーザーとグループがアクセス パッケージを要求することを許可するためのオプションを示すスクリーンショット。]
+    [Image: ディレクトリにないユーザーとグループにアクセス パッケージの要求を許可するオプションを示すスクリーンショット。]
 2. 以下のオプションの 1 つを選択します。
 
     | Option | Description |
     | --- | --- |
-    | **Specific connected organizations (特定の接続済み組織)** | 管理者が以前に追加した組織の一覧から選択する場合は、このオプションを選択します。 選択された組織のすべてのユーザーは、このアクセス パッケージを要求できます。 |
-    | **All connected organizations (すべての接続済み組織)** | 構成済みのすべての接続済み組織のすべてのユーザーがこのアクセス パッケージを要求できるようにする場合は、このオプションを選択します。 |
-    | **すべてのユーザー (すべての接続済み組織 + 新しい外部ユーザー)** | どのユーザーでもこのアクセス パッケージを要求でき、その場合、B2B 許可リストまたはブロック リストの設定が新しい外部ユーザーに対して優先されるべきであれば、このオプションを選択します。 |
+    | **特定の接続済み組織** | 管理者が以前に追加した組織の一覧から選択する場合は、このオプションを選択します。 選択された組織のすべてのユーザーは、このアクセス パッケージを要求できます。 |
+    | **接続されているすべての組織** | 構成済みのすべての接続済み組織のすべてのユーザーがこのアクセス パッケージを要求できるようにする場合は、このオプションを選択します。 |
+    | **すべてのユーザー (接続されているすべての組織 + 新しい外部ユーザー)** | どのユーザーでもこのアクセス パッケージを要求でき、その場合、B2B 許可リストまたはブロック リストの設定が新しい外部ユーザーに対して優先されるべきであれば、このオプションを選択します。 |
 
     接続されている組織とは、ご自身と関係のある外部 Microsoft Entra ディレクトリまたはドメインです。
 3. **[Specific connected organizations](https://learn.microsoft.com/ja-jp/entra/id-governance/特定の接続済み組織)** を選択した場合は、**[Add directories](https://learn.microsoft.com/ja-jp/entra/id-governance/ディレクトリの追加)** を選択して、管理者が以前に追加した、接続済み組織の一覧から選択します。
 4. 以前に接続されていた組織を検索するには、名前またはドメイン名を入力します。
 
-    [Image: アクセス パッケージへの要求用のディレクトリを選択するための検索ボックスを示すスクリーンショット。]
+    [Image: アクセス パッケージ要求用のディレクトリを選択するための検索ボックスを示すスクリーンショット。]
 
     共同作業したい組織が一覧にない場合、接続済み組織としてそれを追加することを管理者に依頼することができます。 詳細については、[接続されている組織の追加](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-organization)に関する記事を参照してください。
 5. **[すべての接続済み組織]** を選択した場合は、スコープ内に配置する予定の、現在構成されている接続済み組織のリストを確認してください。
@@ -6040,7 +6077,7 @@ if ($results.Count -eq 0) {
 
 1. [**アクセス権を取得できるユーザー**] セクションで、[なし] を選択します **(管理者の直接割り当てのみ)。**
 
-    [Image: アクセス パッケージの管理者直接割り当てのみを許可するためのオプションを示すスクリーンショット。]
+    [Image: アクセス パッケージで、管理者による直接割り当てのみを許可するオプションを示すスクリーンショット。]
 
     アクセス パッケージを作成した後、それに特定の内部および外部ユーザーを直接割り当てることができます。 外部ユーザーを指定すると、ゲスト ユーザー アカウントがディレクトリ内に作成されます。 ユーザーの直接割り当てについては、[アクセス パッケージに対する割り当ての表示、追加、削除](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-assignments)に関する記事を参照してください。
 2. [ アクセスを要求できるユーザー ] セクションまでスキップします。
@@ -6065,7 +6102,7 @@ if ($results.Count -eq 0) {
 2. アクセス パッケージを要求するための正当な理由を ID に提供するよう要求するには、[ **要求者の理由を要求** する] トグルを **[はい**] に設定します。
 3. 要求で 1 段階または 2 段階のどちらの承認を必要とするかを決定します。 **[ステージの数]** トグルを、1 段階の承認の場合は **[1]** に設定し、2 段階の承認の場合は **[2]** に設定し、3 段階承認の場合は **[3]** に設定します。
 
-    [Image: アクセス パッケージへの要求に対する承認設定を示すスクリーンショット。]
+    [Image: アクセス パッケージへの要求の承認設定を示すスクリーンショット。]
 
 次の手順を使用して、段階の数を選択した後に承認者を追加します。
 
@@ -6080,7 +6117,7 @@ if ($results.Count -eq 0) {
         [Image: ポリシーがディレクトリ内のユーザーに設定されている場合の最初の承認者のオプションを示すスクリーンショット。]
     - ポリシーが **[自分のディレクトリ内以外のユーザーの場合]** に設定されている場合は、**[外部スポンサー]** または **[内部スポンサー]** を選択できます。 または、**[特定の承認者の選択]** を選択してから **[承認者の追加]** を選択して、特定のユーザーを追加できます。
 
-        [Image: ポリシーがディレクトリ内にいないユーザーに設定されている場合の最初の承認者のオプションを示すスクリーンショット。]
+        [Image: ポリシーがディレクトリにないユーザーに設定されている場合の最初の承認者のオプションを示すスクリーンショット。]
 2. 最初の承認者として **[マネージャー]** を選択した場合は、**[フォールバックの追加]** を選択して、フォールバック承認者として指定する、ディレクトリ内のユーザーまたはグループを 1 つ以上選択します。 エンタイトルメント管理でアクセスを要求しているユーザーのマネージャーが見つからなかった場合、フォールバック承認者が要求を受け取ります。
 
     エンタイトルメント管理では、**[マネージャー]** 属性を使用してマネージャーを検索します。 属性は、Microsoft Entra ID のユーザーのプロファイルにあります。 詳細については、「[ユーザーのプロファイル情報と設定を追加または更新する](https://learn.microsoft.com/ja-jp/entra/fundamentals/how-to-manage-user-profile-info)」を参照してください。
@@ -6106,7 +6143,7 @@ if ($results.Count -eq 0) {
         [Image: ポリシーがディレクトリ内のユーザーに設定されている場合の 2 番目の承認者のオプションを示すスクリーンショット。]
     - ユーザーがディレクトリ内にいない場合は、2 番目の承認者として **[内部スポンサー]** または **[外部スポンサー]** を選択します。 承認者を選択した後、フォールバック承認者を追加します。
 
-        [Image: ポリシーがディレクトリ内にいないユーザーに設定されている場合の 2 番目の承認者のオプションを示すスクリーンショット。]
+        [Image: ポリシーがディレクトリにないユーザーに設定されている場合の 2 番目の承認者のオプションを示すスクリーンショット。]
 2. **[決定は何日以内に行わなければなりませんか?]** ボックスで、2 番目の承認者が要求を承認しなければならない日数を指定します。
 3. **[承認者からの理由が必要]** トグルを **[はい]** または **[いいえ]** に設定します。
 
@@ -6136,11 +6173,11 @@ if ($results.Count -eq 0) {
 
 1. **[1 番目の承認者]**、**[2 番目の承認者]**、またはその両方で、**[詳細な要求の設定を表示する]** を選択します。
 
-    [Image: 詳細な要求の設定を表示するための選択のスクリーンショット。]
+    [Image: 要求の詳細設定を表示するための選択のスクリーンショット。]
 2. **[アクションが実行されない場合は、別の承認者に転送しますか?]** トグルを **[はい]**に設定します。
 3. **[別の承認者の追加]** を選択して、一覧から代理承認者を選択します。
 
-    [Image: 代理承認者を追加するためのリンクを含む、詳細な要求の設定を示すスクリーンショット。]
+    [Image: 代理承認者の追加リンクを含む、要求の詳細設定を示すスクリーンショット。]
 
     最初の承認者として **[マネージャー]** を選択すると、**[代理承認者]** ボックスに追加のオプション **[第 2 レベル マネージャーを代理承認者とする]** が表示されます。 このオプションを選択した場合は、システムが第 2 レベルのマネージャーを見つけられない場合に、要求の転送先のフォールバック承認者を追加する必要があります。
 4. **[Forward to alternate approver(s) after how many days](https://learn.microsoft.com/ja-jp/entra/id-governance/別の承認者へ転送するまでの日数)** ボックスに、承認者が要求を承認または拒否する必要がある日数を入力します。 要求期間内にどの承認者も要求を承認または拒否しなかった場合、要求の有効期限が切れます (タイムアウト)。 その場合、ユーザーは、アクセス パッケージに対して新たな要求を送信する必要があります。
@@ -6169,7 +6206,7 @@ Note
 
 **[なし] (管理者の直接割り当てのみ)** を選択し、[**いいえ**] に設定した場合、管理者はこのアクセス パッケージを直接割り当てることはできません。
 
-[Image: 新しい要求と割り当てを有効にするためのオプションを示しているスクリーンショット。]
+[Image: 新しい要求と割り当てを有効にするオプションを示すスクリーンショット。]
 
 1. アクセス パッケージに確認済み ID 要件を追加する方法については、次のセクションを参照してください。 その以外の場合は、 **[次へ]** を選択します。
 
@@ -6181,10 +6218,10 @@ Note
 
 1. **[+ 発行者の追加]** を選択し、Microsoft Entra Verified ID ネットワークから発行者を選択します。 ユーザーに独自の資格情報を発行する場合は、「[アプリケーションから Microsoft Entra 確認済み ID の資格情報を発行する](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-configure-issuer)」で手順を確認できます。
 
-    [Image: アクセス パッケージの発行者を選択するためのウィンドウを示すスクリーンショット。]
+    [Image: アクセス パッケージの発行者を選択するためのペインを示すスクリーンショット。]
 2. 要求プロセス中にユーザーに提示を求める資格情報の種類を選択します。
 
-    [Image: アクセス パッケージの資格情報の種類を選択するための領域を示すスクリーンショット。]
+    [Image: アクセス パッケージの資格情報の種類を選択する領域を示すスクリーンショット。]
 
     1 つの発行者から複数の資格情報の種類を選択すると、ユーザーは選択したすべての種類の資格情報の提示を求められます。 同様に、複数の発行者を含めると、ユーザーはポリシーに含めた各発行者の資格情報の提示を求められます。 さまざまな発行者の異なる資格情報を提示するオプションをユーザーに提供するには、受け入れる発行者または資格情報の種類ごとに別個のポリシーを構成します。
 3. **[追加]** を選択して、アクセス パッケージ ポリシーに確認済み ID 要件を追加します。
@@ -6195,7 +6232,7 @@ Note
 2. **[質問]** ボックスに、要求元に確認したい質問を入力します。 この質問は、表示文字列とも呼ばれます。
 3. 独自のローカライズ オプションを追加する場合は、**[add localization](https://learn.microsoft.com/ja-jp/entra/id-governance/ローカリゼーションの追加)** を選択します。
 
-    [Image: 要求元に対する質問を入力するためのボックスを示すスクリーンショット。]
+    [Image: リクエスタの質問を入力するためのボックスを示すスクリーンショット。]
 
     **[Add localizations for question](https://learn.microsoft.com/ja-jp/entra/id-governance/質問のローカリゼーションの追加)** ウィンドウで、次の操作を行います。
 
@@ -6203,11 +6240,11 @@ Note
     2. **[Localized Text](https://learn.microsoft.com/ja-jp/entra/id-governance/ローカライズされたテキスト)** ボックスに、構成した言語で質問を入力します。
     3. 必要なすべてのローカライズの追加が完了したら、**[保存]** を選択します。
 
-    [Image: 質問のローカライズ セクションを示すスクリーンショット。]
+    [Image: 質問のローカライズの選択を示すスクリーンショット。]
 4. **[回答形式]** で、要求元が回答する形式を選択します。 回答形式には、**[短いテキスト]**、**[複数選択]**、**[長いテキスト]** などがあります。
 5. 複数選択を選択した場合は、**[編集およびローカライズ]** ボタンを選択して回答オプションを構成します。
 
-    [Image: 回答形式として複数選択が選択され、回答オプションを編集およびローカライズするためのボタンが示されているスクリーンショット。]
+    [Image: 回答形式として選択された複数の選択肢と、回答オプションを編集およびローカライズするためのボタンを示すスクリーンショット。]
 
     **質問を表示/編集** ペインで、次の操作を行います。
 
@@ -6238,7 +6275,7 @@ Note
 2. アクセス権について特定の開始日と終了日をユーザーに要求するようにする場合は、**[ユーザーは特定のタイムラインを要求できる]** トグルで **[はい]** を選択します。
 3. **[詳細な有効期限の設定を表示する]** を選択して、他の設定を表示します。
 
-    [Image: アクセス パッケージのライフサイクル有効期限設定を示すスクリーンショット。]
+    [Image: アクセス パッケージのライフサイクルの有効期限の設定を示すスクリーンショット。]
 4. ユーザーが割り当てを延長できるようにするには、**[ユーザーがアクセス権を延長することを許可する]** を **[はい]** に設定します。
 
     ポリシーで延長が許可されている場合、アクセス パッケージの割り当ての有効期限が切れる 14 日前と 1 日前にユーザーにメールが送信されます。 この電子メールで、ユーザーに割り当ての延長を求めるメッセージが表示されます。 ユーザーは、延長を要求する時点で、引き続きポリシーのスコープ内にいる必要があります。
@@ -6258,7 +6295,7 @@ Note
 
 1. アクセス パッケージの設定を確認します。
 
-    [Image: アクセス パッケージ構成の概要を示すスクリーンショット。]
+    [Image: アクセス パッケージの構成の概要を示すスクリーンショット。]
 2. **[作成]** を選択して、アクセス パッケージとその初期ポリシーを作成します。
 
     新しいアクセス パッケージがアクセス パッケージの一覧に表示されます。
@@ -6273,11 +6310,11 @@ Note
 
 Microsoft Graph を使用してアクセス パッケージを作成できます。 委任された `EntitlementManagement.ReadWrite.All` アクセス許可を持つアプリケーションを有する適切なロールのユーザーは、API を呼び出して、次のことを行うことができます。
 
-1. [カタログ内のリソースを一覧表示し](https://learn.microsoft.com/ja-jp/graph/api/accesspackagecatalog-list-resources?view=graph-rest-1.0&tabs=http&preserve-view=true)、カタログにまだ存在しないすべてのリソースに対して [accessPackageResourceRequest](https://learn.microsoft.com/ja-jp/graph/api/entitlementmanagement-post-resourcerequests?view=graph-rest-1.0&tabs=http&preserve-view=true) を作成します。
+1. [カタログ内のリソースを一覧表示](https://learn.microsoft.com/ja-jp/graph/api/accesspackagecatalog-list-resources?view=graph-rest-1.0&tabs=http&preserve-view=true) し、カタログにまだ含まれていないリソースの [accessPackageResourceRequest を作成](https://learn.microsoft.com/ja-jp/graph/api/entitlementmanagement-post-resourcerequests?view=graph-rest-1.0&tabs=http&preserve-view=true) します。
 2. [カタログ内の各リソースのロールとスコープを取得します](https://learn.microsoft.com/ja-jp/graph/api/accesspackagecatalog-list-resources?view=graph-rest-1.0&tabs=http&preserve-view=true)。 このロールの一覧は、後で resourceRoleScope を作成するときにロールを選択するために使用されます。
 3. [accessPackage を作成します](https://learn.microsoft.com/ja-jp/graph/api/entitlementmanagement-post-accesspackages?view=graph-rest-1.0&preserve-view=true)。
-4. アクセス パッケージ内で必要なリソース ロールごとに [resourceRoleScope](https://learn.microsoft.com/ja-jp/graph/api/accesspackage-post-resourcerolescopes?view=graph-rest-1.0&preserve-view=true) を作成します。
-5. アクセス パッケージで必要となるポリシーごとに [assignmentPolicy を作成します](https://learn.microsoft.com/ja-jp/graph/api/entitlementmanagement-post-assignmentpolicies?view=graph-rest-1.0&preserve-view=true)。
+4. アクセス パッケージに必要なリソース ロールごとに [resourceRoleScope を作成](https://learn.microsoft.com/ja-jp/graph/api/accesspackage-post-resourcerolescopes?view=graph-rest-1.0&preserve-view=true)します。
+5. アクセス パッケージに必要なポリシーごとに [assignmentPolicy を作成](https://learn.microsoft.com/ja-jp/graph/api/entitlementmanagement-post-assignmentpolicies?view=graph-rest-1.0&preserve-view=true)します。
 
 #### Microsoft PowerShell を使用してアクセス パッケージを作成する
 
@@ -7948,59 +7985,4 @@ New-MgEntitlementManagementAssignmentPolicy -BodyParameter $params
 要求できるユーザーに関するポリシー チェックに加えて、グループまたは別のアクセス パッケージを介して既にアクセス権を持っている ID が過剰なアクセスを取得しないように、アクセスをさらに制限することが必要になる場合があります。
 
 ID がアクセス パッケージを要求できないことを構成する場合、既に別のアクセス パッケージへの割り当てがある場合、またはグループのメンバーである場合は、「 [アクセス パッケージの職務の分離チェックを構成する」の手順を](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-incompatible)使用します。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/entitlement-management-access-package-requests"} -->
-## エンタイトルメント管理でアクセス パッケージの要求を確認および削除する - Microsoft Entra - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-requests
-- Service: entra-id-governance / entitlement-management
-- Article date: 2025-06-25
-- Summary: エンタイトルメント管理で、アクセス パッケージの要求を確認および削除する方法について説明します。
-
-エンタイトルメント管理では、アクセス パッケージを要求したユーザー、その要求のポリシー、およびその要求の状態を確認できます。 この記事では、アクセス パッケージの要求を表示し、不要になった要求を削除する方法について説明します。
-
-### 要求を表示する
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に [Identity Governance 管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#identity-governance-administrator)以上としてサインインします。
-
-    ヒント
-
-    このタスクを完了できる他の最小特権ロールには、カタログ所有者、アクセス パッケージ マネージャー、アクセス パッケージ割り当てマネージャーがあります。
-2. **ID ガバナンス**&gt;**エンタイトルメント管理**&gt;**アクセスパッケージ**に移動します。
-3. [アクセス パッケージ] ページで、要求を表示するアクセス パッケージを開きます。
-4. **[要求]** を選択します。
-5. 特定の要求を選択すると、その他の詳細が表示されます。
-
-    [Image: アクセス パッケージの要求の一覧]
-6. **[要求履歴の詳細]** を選択すると、要求を承認したユーザー、承認の妥当性、アクセスが配信された日時を確認できます。
-
-要求が "部分的に配信済み" または "失敗" の状態にあるユーザーのセットがある場合は、[再処理機能](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-reprocess-access-package-requests)を使用してこれらの要求を再試行できます。
-
-#### Microsoft Graph を使用して要求を表示する
-
-Microsoft Graph を使用して、アクセス パッケージの要求を取得することもできます。 適切なロールのユーザーは、委任された `EntitlementManagement.Read.All` または `EntitlementManagement.ReadWrite.All` アクセス許可を持つアプリケーションを使用して、API を呼び出し、[assignmentRequests をリストする](https://learn.microsoft.com/ja-jp/graph/api/entitlementmanagement-list-assignmentrequests?view=graph-rest-1.0&preserve-view=true)ことができます。 ID ガバナンス管理者は複数のカタログからアクセス パッケージ要求を取得できますが、ユーザーまたはアプリケーションのサービス プリンシパルがカタログ固有の委任された管理者ロールにのみ割り当てられている場合は、特定のアクセス パッケージを示すためのフィルターを要求で指定する必要があります (例: `$expand=accessPackage&$filter=accessPackage/id eq 'aaaabbbb-0000-cccc-1111-dddd2222eeee'`)。 また、アプリケーションのアクセス許可 `EntitlementManagement.Read.All` または `EntitlementManagement.ReadWrite.All` のアクセス許可があるアプリケーションもこの API を使用して、すべてのカタログにまたがる要求を取得できます。
-
-Microsoft Graph では結果をページ単位で返し、結果のすべてのページが読み取られるまで、各応答で `@odata.nextLink` プロパティの結果の次のページへの参照を返し続けます。 すべての結果を読み取るには、`@odata.nextLink` プロパティが返されなくなるまで、各応答で返された `@odata.nextLink` プロパティを使用して Microsoft Graph を呼び出し続ける必要があります。これは、「[アプリで Microsoft Graph データをページングする](https://learn.microsoft.com/ja-jp/graph/paging)」で説明しています。
-
-### 要求の削除
-
-完了して不要になった要求を削除することもできます。 要求を削除するには:
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に [Identity Governance 管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#identity-governance-administrator)以上としてサインインします。
-2. **ID ガバナンス**&gt;**エンタイトルメント管理**&gt;**アクセスパッケージ**に移動します。
-3. [アクセス パッケージ] ページで、要求を削除するアクセス パッケージを開きます。
-4. **[要求]** を選択します。
-5. アクセスパッケージから削除する要求を見つけます。
-6. [削除] ボタンを選択します。
-
-注意
-
-完了した要求をアクセス パッケージから削除しても、アクティブな割り当ては削除されず、要求のデータのみが削除されます。 そのため、要求元は引き続きアクセスできます。 また、割り当てとそのアクセス パッケージからのアクセス権を削除する必要がある場合は、左側のメニューで **[割り当て]** をクリックし、割り当てを見つけてから[割り当てを削除](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-assignments)します。
-
-#### Microsoft Graph で要求を削除する
-
-Microsoft Graph を使用して要求を削除することもできます。 委任された `EntitlementManagement.ReadWrite.All` アクセス許可を持つアプリケーション、カタログ ロールを持つアプリケーション、または `EntitlementManagement.ReadWrite.All` アプリケーションのアクセス許可を持つアプリケーションを持つ適切なロールのユーザーは、API を呼び出して [accessPackageAssignmentRequest を削除](https://learn.microsoft.com/ja-jp/graph/api/accesspackageassignmentrequest-delete)できます。
 <!-- /MSL-PAGE -->

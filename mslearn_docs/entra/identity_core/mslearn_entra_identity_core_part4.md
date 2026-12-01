@@ -795,9 +795,9 @@ Microsoft Entra ID P2 ライセンスと [Privileged Identity Management (PIM)](
 
 | 方式 | 情報 |
 | --- | --- |
-| Microsoft Entra 管理センター | [PIM](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-add-role-to-user#update-or-remove-an-existing-role-assignment) で既存のロールの割り当てを更新または削除する |
-| Microsoft Graph PowerShell | [適格な割り当て](https://learn.microsoft.com/ja-jp/powershell/microsoftgraph/tutorial-pim#step-6-admin-removes-an-eligible-assignment) を削除する |
-| Microsoft Graph API | [PIM API を使用して Microsoft Entra ロールの割り当てを管理する](https://learn.microsoft.com/ja-jp/graph/api/resources/privilegedidentitymanagementv3-overview)[Microsoft Graph API](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-add-role-to-user#remove-eligible-assignment-via-microsoft-graph-api) を使用して適格な割り当てを削除する |
+| Microsoft Entra 管理センター | [PIM で、既存のロールの割り当てを更新または削除する](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-add-role-to-user#update-or-remove-an-existing-role-assignment) |
+| Microsoft Graph PowerShell | [的確な割り当てを削除する](https://learn.microsoft.com/ja-jp/powershell/microsoftgraph/tutorial-pim#step-6-admin-removes-an-eligible-assignment) |
+| Microsoft Graph API | [PIM API を使用して Microsoft Entra のロール割り当てを管理する](https://learn.microsoft.com/ja-jp/graph/api/resources/privilegedidentitymanagementv3-overview)[Microsoft Graph API を使用して適格な割り当てを削除する](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-add-role-to-user?pivots=api#remove-eligible-assignment-via-microsoft-graph-api) |
 
 ### 前提条件
 
@@ -811,7 +811,7 @@ Microsoft Entra ID P2 ライセンスと [Privileged Identity Management (PIM)](
 ### Microsoft Entra ロールの割り当てを削除する
 
 ## [管理センター](#tab/admin-center)
-1. [特権ロール管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#privileged-role-administrator)以上として [Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインします。
+1. [特権ロール管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#privileged-role-administrator)にサインインします。
 2. **Entra ID**&gt;**役割と管理者**に移動します。
 3. ロール名を選択してロールを開きます。
 4. ロールの割り当てを削除するユーザーまたはグループの横にチェック マークを追加します。
@@ -819,7 +819,7 @@ Microsoft Entra ID P2 ライセンスと [Privileged Identity Management (PIM)](
 
     次のスクリーンショットとエクスペリエンスが異なる場合は、Microsoft Entra ID P2 と PIM を使用している可能性があります。 詳細については、「[PIM](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-add-role-to-user#update-or-remove-an-existing-role-assignment)で既存のロールの割り当てを更新または削除する」を参照してください。
 
-    [Image: ロールの割り当てを削除する [割り当て] ページのスクリーンショット。]
+    [Image: ロールの割り当てを削除する、割り当てページのスクリーンショット。]
 6. アクションを確認するよう求められたら、 **[はい]** を選択します。
 
 ## [PowerShell](#tab/ms-powershell)
@@ -1162,12 +1162,12 @@ Microsoft Entra ID P2 ライセンスと [Privileged Identity Management (PIM)](
 | --- | --- |
 | Microsoft Entra 管理センター | [Privileged Identity Management で Microsoft Entra ロールを割り当てる](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-add-role-to-user) |
 | Microsoft Graph PowerShell | [チュートリアル: Microsoft Graph PowerShell を使用して Privileged Identity Management で Microsoft Entra ロールを割り当てる](https://learn.microsoft.com/ja-jp/powershell/microsoftgraph/tutorial-pim) |
-| Microsoft Graph API | [PIM API を使用して Microsoft Entra ロールの割り当てを管理する](https://learn.microsoft.com/ja-jp/graph/api/resources/privilegedidentitymanagementv3-overview)[Privileged Identity Management で Microsoft Entra ロールを割り当てる](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-add-role-to-user#assign-a-role-using-microsoft-graph-api) |
+| Microsoft Graph API | [PIM API を使用してMicrosoft Entraロールの割り当てを管理する](https://learn.microsoft.com/ja-jp/graph/api/resources/privilegedidentitymanagementv3-overview)[Privileged Identity ManagementでMicrosoft Entraロールを割り当てる](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-add-role-to-user?pivots=api#assign-a-role-using-microsoft-graph-api) |
 
 ### 前提 条件
 
 - 特権ロール管理者
-- [PowerShell](https://learn.microsoft.com/ja-jp/powershell/microsoftgraph/installation) を使用する場合の Microsoft Graph PowerShell モジュール
+- PowerShell を使用する場合の [Microsoft Graph PowerShell](https://learn.microsoft.com/ja-jp/powershell/microsoftgraph/installation) モジュール
 - Microsoft Graph API 用 Graph エクスプローラーを使用する場合の管理者の同意
 
 詳細については、「powerShell または Graph Explorerを使用するための 前提条件」を参照してください。
@@ -1188,11 +1188,11 @@ Microsoft Entra ID P2 ライセンスと [Privileged Identity Management (PIM)](
 
     ロール割り当て可能なグループのみが表示されます。 グループが一覧にない場合は、ロール割り当て可能なグループを作成する必要があります。 詳細については、「 [Microsoft Entra ID でロール割り当て可能なグループを作成](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/groups-create-eligible)する」を参照してください。
 
-    エージェント ID に割り当てることができるロールの一覧については、「 [Microsoft Entra Agent ID での承認](https://learn.microsoft.com/ja-jp/entra/agent-id/identity-professional/authorization-agent-id)」を参照してください。
+    エージェント ID に割り当てることができるロールの一覧については、「 [Microsoft Entra エージェント ID での承認](https://learn.microsoft.com/ja-jp/entra/agent-id/identity-professional/authorization-agent-id)」を参照してください。
 
     次のスクリーンショットとエクスペリエンスが異なる場合は、Microsoft Entra ID P2 と PIM を使用している可能性があります。 詳細については、「[Privileged Identity Management で Microsoft Entra ロールを割り当てる](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-add-role-to-user)」を参照してください。
 
-    [Image: 選択したロールの [割り当ての追加] ウィンドウのスクリーンショット。]
+    [Image: 選択したロールの [割り当ての追加] ペインのスクリーンショット。]
 5. [ **追加]** を選択してロールを割り当てます。
 
 ## [PowerShell](#tab/ms-powershell)
@@ -1327,10 +1327,10 @@ PowerShell を使用して Microsoft Entra ロールを割り当てるには、�
 
     テナント内のアプリ登録の完全な一覧を表示するには、[すべてのアプリケーションを選択する必要がある場合があります。
 
-    [Image: Microsoft Entra ID のアプリ登録のスクリーンショット。]
+    [Image: Microsoft Entra IDのアプリの登録のスクリーンショット。]
 4. 左側のナビゲーション メニューから [ **ロールと管理者** ] を選択すると、アプリの登録で割り当てることができるすべてのロールの一覧が表示されます。
 
-    [Image: Microsoft Entra ID でのアプリ登録のロールのスクリーンショット。]
+    [Image: Microsoft Entra IDでのアプリ登録のロールのスクリーンショット。]
 5. 目的のロールを選択します。
 
     ヒント
@@ -1338,7 +1338,7 @@ PowerShell を使用して Microsoft Entra ロールを割り当てるには、�
     Microsoft Entra の組み込みロールまたはカスタム ロールの一覧はここには表示されません。 これは想定されています。 アプリの登録の管理にのみ関連するアクセス許可を持つロールが表示されます。
 6. [ **割り当ての追加]** を選択し、このロールを割り当てるユーザーまたはグループを選択します。
 
-    [Image: Microsoft Entra ID でのアプリ登録をスコープとするロール割り当てを追加するスクリーンショット。]
+    [Image: Microsoft Entra IDでのアプリの登録をスコープにしたロールの割り当ての追加のスクリーンショット。]
 7. [ **追加]** を選択して、アプリの登録をスコープにしたロールを割り当てます。
 
 ## [PowerShell](#tab/ms-powershell)
@@ -1459,7 +1459,7 @@ Microsoft Entra ID では、より詳細な管理制御のために、1 つ以�
 | [パスワード管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#password-administrator) | 割り当てられた管理単位内の管理者以外のパスワードのみをリセットできます。 |
 | [プリンター管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#printer-administrator) | プリンターとプリンター コネクタを管理できます。 詳細については、「 [ユニバーサル印刷でのプリンターの管理の委任](https://learn.microsoft.com/ja-jp/universal-print/portal/delegated-admin#scoped-admin-vs-tenant-printer-admin)」を参照してください。 |
 | [特権認証管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#privileged-authentication-administrator) | 任意のユーザー (管理者または非管理者を含む) の認証方法の情報を表示、設定、リセットするためにアクセスできます。 |
-| [SharePoint 管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#sharepoint-administrator) | 割り当てられた管理単位でのみ、Microsoft 365 グループを管理できます。 管理単位の Microsoft 365 グループに関連付けられている SharePoint サイトの場合、Microsoft 365 管理センターを使用してサイトのプロパティ (サイト名、URL、外部共有ポリシー) を更新することもできます。 SharePoint 管理センターまたは SharePoint API を使用してサイトを管理することはできません。 |
+| [SharePoint管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#sharepoint-administrator) | 割り当てられた管理単位でのみ、Microsoft 365 グループを管理できます。 管理単位の Microsoft 365 グループに関連付けられている SharePoint サイトの場合、Microsoft 365 管理センターを使用してサイトのプロパティ (サイト名、URL、外部共有ポリシー) を更新することもできます。 SharePoint 管理センターまたは SharePoint API を使用してサイトを管理することはできません。 |
 | [Teams 管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#teams-administrator) | 割り当てられた管理単位でのみ、Microsoft 365 グループを管理できます。 割り当てられた管理単位内のグループに関連付けられているチームの Microsoft 365 管理センターでチーム メンバーを管理できます。 Teams 管理センターを使用できません。 |
 | [Teams デバイス管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#teams-devices-administrator) | Teams 認定デバイスで管理関連のタスクを実行できます。 |
 | [ユーザー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#user-administrator) | 割り当てられた管理単位内の制限付き管理者のパスワードのリセットなど、ユーザーとグループのすべての側面を管理できます。 現在、ユーザーのプロフィール写真を管理することはできません。 |
@@ -1495,10 +1495,10 @@ Microsoft Entra ID では、より詳細な管理制御のために、1 つ以�
 2. **Entra ID**&gt;**役割と管理者**&gt;**管理単位**を閲覧する。
 3. 管理単位を選択します。
 
-    [Image: Microsoft Entra ID の管理単位のスクリーンショット。]
+    [Image: Microsoft Entra IDの管理単位のスクリーンショット。]
 4. 左側のナビゲーション メニューから [ **ロールと管理者** ] を選択すると、管理単位で割り当てることができるすべてのロールの一覧が表示されます。
 
-    [Image: Microsoft Entra ID の管理単位の下にある [ロールと管理者] メニューのスクリーンショット。]
+    [Image: Microsoft Entra IDの管理単位の下にある [ロールと管理者] メニューのスクリーンショット。]
 5. 目的のロールを選択します。
 
     ヒント
@@ -1814,7 +1814,7 @@ Microsoft Entra 管理センターでは、マイ スタッフにおいて行わ
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference
 - Service: entra-id / role-based-access-control
-- Article date: 2026-07-17
+- Article date: 2026-11-03
 - Summary: グローバル管理者からレポート閲覧者まで、各Microsoft Entra組み込みロールでできることについて説明します。 ロールの説明、アクセス許可、テンプレート ID を検索します。
 
 Microsoft Entra ID では、別の管理者または管理者以外の管理者が Microsoft Entra リソースを管理する必要がある場合は、必要なアクセス許可を提供する Microsoft Entra ロールを割り当てます。 たとえば、ユーザーの追加または変更、ユーザーのパスワードのリセット、ユーザーのライセンスの管理、ドメイン名の管理を行えるように、ロールを割り当てることができます。
@@ -1827,29 +1827,29 @@ Microsoft Entra ID では、別の管理者または管理者以外の管理者�
 
 | Role | Description | テンプレート ID |
 | --- | --- | --- |
-| エージェントID管理者 | エージェント ブループリントの ID ライフサイクル操作、エージェント ID ブループリント プリンシパル、エージェント ID、エージェント ユーザーなど、テナント内のエージェントのすべての側面を管理します。[Image: 特権ラベル アイコン。] | DB506228-D27E-4B7D-95E5-295956D6615f |
-| エージェントIDデベロッパー | テナントにエージェント ID ブループリントとそのエージェント ID ブループリント プリンシパルを作成します。 作成されたエージェント ID ブループリントとそのエージェント ID ブループリント プリンシパルの所有者としてユーザーが追加されます。 | ADB2368D-A9BE-41B5-8667-D96778E081B0 |
-| エージェント・レジストリ管理者 | Microsoft Entra IDにおけるエージェントレジストリサービスのすべての側面を管理 | 6b942400-691f-4bf0-9d12-d8a254a2baf5 |
+| エージェント ID 管理者 | エージェント ブループリントの ID ライフサイクル操作、エージェント ID ブループリント プリンシパル、エージェント ID、エージェント ユーザーなど、テナント内のエージェントのすべての側面を管理します。[Image: 特権ラベル アイコン。] | DB506228-D27E-4B7D-95E5-295956D6615f |
+| エージェント ID 開発者 | テナントにエージェント ID ブループリントとそのエージェント ID ブループリント プリンシパルを作成します。 作成されたエージェント ID ブループリントとそのエージェント ID ブループリント プリンシパルの所有者としてユーザーが追加されます。 | ADB2368D-A9BE-41B5-8667-D96778E081B0 |
+| エージェント レジストリ管理者 | Microsoft Entra IDにおけるエージェントレジストリサービスのすべての側面を管理 | 6b942400-691f-4bf0-9d12-d8a254a2baf5 |
 | AI 管理者 | Microsoft 365でMicrosoft Copilotおよび AI 関連のエンタープライズ サービスのすべての側面を管理します。[Image: 特権ラベル アイコン。] | d2562ede-74db-457e-a7b6-544e236ebb61 |
 | AI リーダー | Microsoft 365のMicrosoft Copilotおよび AI 関連のエンタープライズ サービスのすべての側面を読み取る。[Image: 特権ラベル アイコン。] | 1fe13547-53f6-408d-ac04-7f8eed167b38 |
 | アプリケーション管理者 | アプリ登録とエンタープライズ アプリのすべての側面を作成して管理できます。[Image: 特権ラベル アイコン。] | 9b895d92-2cd3-44c7-9d02-a6ac2d5ea5c3 |
 | アプリケーション開発者 | "ユーザーはアプリケーションを登録できます" 設定に依存しないアプリケーション登録を作成し、所有するアプリケーションを更新できます。[Image: 特権ラベル アイコン。] | cf1c38e5-3621-4004-a7cb-879624dced7c |
-| 攻撃のペイロードの作成者 | 管理者が後で開始できる攻撃のペイロードを作成できます。 | 9c6df0f2-1e7c-4dc3-b195-66dfbd24aa8f |
-| 攻撃のシミュレーションの管理者 | 攻撃のシミュレーション キャンペーンのすべての側面を作成および管理できます。 | c430b396-e693-46cc-96f3-db01bf8bb62a |
+| 攻撃ペイロード作成者 | 管理者が後で開始できる攻撃のペイロードを作成できます。 | 9c6df0f2-1e7c-4dc3-b195-66dfbd24aa8f |
+| 攻撃シミュレーション管理者 | 攻撃のシミュレーション キャンペーンのすべての側面を作成および管理できます。 | c430b396-e693-46cc-96f3-db01bf8bb62a |
 | 属性割り当て管理者 | サポートされている Microsoft Entra オブジェクトにカスタム セキュリティ属性のキーと値を割り当てます。 | 58a13ea3-c632-46ae-9ee0-9c0d43cd7f3d |
-| 属性割り当て閲覧者 | サポートされている Microsoft Entra オブジェクトのカスタム セキュリティ属性のキーと値を読み取ります。 | ffd52fa5-98dc-465c-991d-fc073eb59f8f |
+| 属性の割り当て閲覧者 | サポートされている Microsoft Entra オブジェクトのカスタム セキュリティ属性のキーと値を読み取ります。 | ffd52fa5-98dc-465c-991d-fc073eb59f8f |
 | 属性定義管理者 | カスタム セキュリティ属性を定義して管理します。 | 8424c6f0-a189-499e-bbd0-26c1753c96d4 |
 | 属性定義閲覧者 | カスタム セキュリティ属性の定義を読み取ります。 | 1d336d2c-4ae8-42ef-9711-b3604ce3fc2c |
 | 属性ログ管理者 | 監査ログを読み取り、カスタム セキュリティ属性に関連するイベントの診断設定を構成します。 | 5b784334-f94b-471a-a387-e7219fc49ca2 |
-| 属性ログ閲覧者 | カスタム セキュリティ属性に関連する監査ログを読み取ります。 | 9c99539d-8186-4804-835f-fd51ef9e2dcd |
+| 属性ログ リーダー | カスタム セキュリティ属性に関連する監査ログを読み取ります。 | 9c99539d-8186-4804-835f-fd51ef9e2dcd |
 | 属性プロビジョニング管理者 | アプリケーションのすべてのアクティブなカスタム セキュリティ属性のプロビジョニング構成を読み取って編集します。[Image: 特権ラベル アイコン。] | ecb2c6bf-0ab6-418e-bd87-7986f8d63bbe |
 | 属性プロビジョニング 閲覧者 | アプリケーションのすべてのアクティブなカスタム セキュリティ属性のプロビジョニング構成を読み取ります。[Image: 特権ラベル アイコン。] | 422218e4-db15-4ef9-bbe0-8afb41546d79 |
 | 認証管理者 | 管理者以外のユーザーの認証方法の情報を表示、設定、リセットするためにアクセスできます。[Image: 特権ラベル アイコン。] | c4e39bd9-1100-46d3-8c65-fb160da0071f |
-| 認証拡張性の管理者 | カスタム認証拡張機能を作成および管理することで、ユーザーのサインインとサインアップのエクスペリエンスをカスタマイズします。[Image: 特権ラベル アイコン。] | 25a516ed-2fa0-40ea-a2d0-12923a21473a |
+| 認証機能拡張管理者 | カスタム認証拡張機能を作成および管理することで、ユーザーのサインインとサインアップのエクスペリエンスをカスタマイズします。[Image: 特権ラベル アイコン。] | 25a516ed-2fa0-40ea-a2d0-12923a21473a |
 | 認証機能拡張パスワード管理者 | カスタム認証のパスワード送信イベントをトリガーします。[Image: 特権ラベル アイコン。] | 0b00bede-4072-4d22-b441-e7df02a1ef63 |
 | 認証ポリシー管理者 | 認証方法のポリシー、テナント全体の MFA 設定、パスワード保護ポリシー、検証可能な資格情報を作成および管理できます。 | 0526716b-113d-4c15-b2c8-68e3c22b9f80 |
-| Azure DevOps 管理者 | Azure DevOpsポリシーと設定を管理します。 | e3973bdf-4987-49ae-837a-ba8e231c7286 |
-| Azure Information Protection 管理者 | Azure Information Protection 製品のすべての側面を管理できます。 | 7495fdc4-34c4-4d15-a289-98788ce399fd |
+| Azure DevOps管理者 | Azure DevOpsポリシーと設定を管理します。 | e3973bdf-4987-49ae-837a-ba8e231c7286 |
+| Azure Information Protection管理者 | Azure Information Protection 製品のすべての側面を管理できます。 | 7495fdc4-34c4-4d15-a289-98788ce399fd |
 | B2C IEF キーセット管理者 | Identity Experience Framework (IEF) でフェデレーションおよび暗号化のシークレットを管理できます。[Image: 特権ラベル アイコン。] | aaf43236-0c0d-4d5f-883a-6955382ac081 |
 | B2C IEF ポリシー管理者 | Identity Experience Framework (IEF) で信頼フレームワーク ポリシーを作成および管理できます。 | 3edaf663-341e-4475-9f94-5c398ef6c070 |
 | 課金管理者 | 支払情報の更新など、よく利用する課金関連タスクを実行できます。 | b0f54661-2d74-4c50-afa3-1ec803f12efe |
@@ -1861,64 +1861,64 @@ Microsoft Entra ID では、別の管理者または管理者以外の管理者�
 | 条件付きアクセス管理者 | 条件付きアクセスの機能を管理できます。[Image: 特権ラベル アイコン。] | b1be1c3e-b65d-4f19-8427-f6fa0d97feb9 |
 | 顧客代理管理者リレーションシップ管理者 | 顧客テナントの詳細な委任された管理者特権 (GDAP) リレーションシップのすべての側面を管理します。 | fc8ad4e2-40e4-4724-8317-bcda7503ecbf |
 | カスタマー ロックボックス アクセス承認者 | Microsoft サポートがお客様の組織データにアクセスする要求を承認することができます。 | 5c4f9dcd-47dc-4cf7-8c9a-9e4207cbfc91 |
-| デスクトップ Analytics 管理者 | デスクトップの管理ツールとサービスにアクセスして管理できます。 | 38a96431-2bdf-4b4c-8b6e-5d3d8abac1a4 |
+| Desktop Analytics管理者 | デスクトップの管理ツールとサービスにアクセスして管理できます。 | 38a96431-2bdf-4b4c-8b6e-5d3d8abac1a4 |
 | ディレクトリ 閲覧者 | 基本的なディレクトリ情報を読み取ることができます 通常、アプリケーションとゲストへのディレクトリ 読み取りアクセスを許可するために使用されます。 | 88d8e3e3-8f55-4a1e-953a-9b9898b8876b |
 | ディレクトリ同期アカウント | Microsoft Entra Connect サービスでのみ使用されます。 | d29b2b05-8046-44ba-8758-1e26182fcf32 |
 | ディレクトリ ライター | 基本的なディレクトリ情報の読み取りと書き込みを実行できます。 ユーザーではなく、アプリケーションへのアクセスを許可する場合。[Image: 特権ラベル アイコン。] | 9360feb5-f418-4baa-8175-e2a00bac4301 |
 | ドメイン名管理者 | クラウドおよびオンプレミスのドメイン名を管理できます。[Image: 特権ラベル アイコン。] | 8329153b-31d0-4727-b945-745eb3bc5f31 |
-| ドラゴン管理者 | Microsoft Dragon 管理センターのすべての側面を管理します。 | e93e3737-fa85-474a-aee4-7d3fb86510f3 |
-| Dynamics 365 管理者 | Dynamics 365 製品のすべての側面を管理できます。 | 44367163-eba1-44c3-98af-f5787879f96a |
-| Dynamics 365 Business Central 管理者 | Dynamics 365 Business Central 環境にアクセスし、すべての管理タスクを実行します。 | 963797fb-eb3b-4cde-8ce3-5878b3f32a3f |
+| Dragon Administrator | Microsoft Dragon 管理センターのすべての側面を管理します。 | e93e3737-fa85-474a-aee4-7d3fb86510f3 |
+| Dynamics 365管理者 | Dynamics 365 製品のすべての側面を管理できます。 | 44367163-eba1-44c3-98af-f5787879f96a |
+| Dynamics 365 Business Central管理者 | Dynamics 365 Business Central 環境にアクセスし、すべての管理タスクを実行します。 | 963797fb-eb3b-4cde-8ce3-5878b3f32a3f |
 | Edge 管理者 | Microsoft Edge のすべての側面を管理します。 | 3f1acade-1e04-4fbc-9b69-f0302cd84aef |
 | Entra Backup Administrator | 復旧ジョブの作成やバックアップ スナップショットの管理など、Microsoft Entra Backup のすべての側面を管理します。 | b6a27b2b-f905-4b2e-81b5-0d90e0ef1fdb |
 | Entra Backup Reader | すべてのプレビュー ジョブ、復旧ジョブ、バックアップ スナップショットの一覧表示、プレビュー ジョブの作成など、Microsoft Entra Backup のすべての側面を読み取ります。 | f42252d9-5400-4d7b-b9ef-cc582dbb8577 |
 | Entra SOC Identity Responder | ユーザーの無効化、アクティブなサインイン セッションの取り消し、パスワードのリセットなど、SOC インシデント対応の ID 包含アクションを実行します。[Image: 特権ラベル アイコン。] | 58f930cc-fcf4-4152-852c-1d7dbf502139 |
-| Exchange 管理者 | Exchange 製品のすべての側面を管理できます。 | 29232cdf-9323-42fd-ade2-1d097af3e4de |
+| Exchange管理者 | Exchange 製品のすべての側面を管理できます。 | 29232cdf-9323-42fd-ade2-1d097af3e4de |
 | Exchange バックアップ管理者 | Microsoft 365 バックアップ での Exchange のコンテンツのバックアップと復元 (詳細な復元を含む) | 49eb8f75-97e9-4e37-9b2b-6c3ebfcffa31 |
-| Exchange 受信者管理者 | Exchange Online 組織内で Exchange Online 受信者を作成または更新できます。 | 31392ffb-586c-42d1-9346-e59415a2cc4e |
+| 受信者管理者Exchange | Exchange Online 組織内で Exchange Online 受信者を作成または更新できます。 | 31392ffb-586c-42d1-9346-e59415a2cc4e |
 | 拡張ディレクトリ ユーザー管理者 | Teams の拡張ディレクトリで外部ユーザー プロファイルのすべての側面を管理します。 | dd13091a-6207-4fc0-82ba-3641e056ab95 |
 | 外部 ID ユーザー フロー管理者 | ユーザー フローのすべての側面を作成および管理できます。 | 6e591065-9bad-43ed-90f3-e9424366d2f0 |
 | 外部 ID ユーザー フロー属性管理者 | すべてのユーザー フローに対して使用可能な属性スキーマを作成および管理できます。 | 0f971eea-41eb-4569-a71e-57bb8a3eff1e |
 | 外部 ID プロバイダー管理者 | 直接フェデレーションで使用する ID プロバイダーを構成できます。[Image: 特権ラベル アイコン。] | be2f45a1-457d-42af-a067-6ec1fa63bc45 |
-| ファブリック管理者 | FabricおよびPower BI製品のすべての側面を管理します。 | a9ea8996-122f-4c74-9520-8edcd192826c |
+| Fabric管理者 | FabricおよびPower BI製品のすべての側面を管理します。 | a9ea8996-122f-4c74-9520-8edcd192826c |
 | グローバル管理者 | Microsoft Entra ID のすべての側面と、Microsoft Entra の ID が使用される Microsoft サービスを管理できます。[Image: 特権ラベル アイコン。] | 62e90394-69f5-4237-9190-012177145e10 |
 | グローバル閲覧者 | グローバル管理者が読み取れるものすべての読み取りが可能ですが、更新することはできません。[Image: 特権ラベル アイコン。] | f2ef992c-3afb-46b9-b7cf-a126ee74c451 |
-| Global Secure Access 管理者 | パブリックおよびプライベート エンドポイントへのアクセスの管理を含め、グローバル セキュリティで保護されたインターネット アクセスと Microsoft Global Secure Private Access のすべての側面を作成および管理します。 | ac434307-12b9-4fa1-a708-88bf58caabc1 |
-| グローバル セキュリティで保護されたアクセス ログ リーダーの を する | 詳細な分析のために、指定されたセキュリティ担当者に Microsoft Entra Internet Access と Microsoft Entra Private Access のネットワーク トラフィック ログへの読み取り専用アクセスを提供します。 | 843318fb-79a6-4168-9e6f-aa9a07481cc4 |
+| グローバルセキュリティで保護されたアクセス管理者 | パブリックおよびプライベート エンドポイントへのアクセスの管理を含め、グローバル セキュリティで保護されたインターネット アクセスと Microsoft Global Secure Private Access のすべての側面を作成および管理します。 | ac434307-12b9-4fa1-a708-88bf58caabc1 |
+| グローバルなセキュリティで保護されたアクセス ログ 閲覧者 | 詳細な分析のために、指定されたセキュリティ担当者に Microsoft Entra Internet Access と Microsoft Entra Private Access のネットワーク トラフィック ログへの読み取り専用アクセスを提供します。 | 843318fb-79a6-4168-9e6f-aa9a07481cc4 |
 | グループ管理者 | このロールのメンバーは、グループの作成と管理、名前付けと有効期限ポリシーなどのグループ設定の作成と管理、グループのアクティビティと監査レポートの表示を行うことができます。 | fdd7a751-b60b-444a-984c-02652fe8fa1c |
 | ゲスト招待元 | 「メンバーはゲストを招待できます」の設定とは関係なく、ゲストユーザーを招待できます。 | 95e79109-95c0-4d8e-aee3-d01accf2d47b |
 | ヘルプデスク管理者 | 管理者以外のユーザーとヘルプデスク管理者のパスワードをリセットできます。[Image: 特権ラベル アイコン。] | 729827e3-9c14-49f7-bb1b-9608f156bbb8 |
-| ハイブリッド ID の管理者 | Active Directory を管理して、Microsoft Entra クラウド プロビジョニング、Microsoft Entra Connect、パススルー認証 (PTA)、パスワード ハッシュ同期 (PHS)、シームレス シングル サインオン (シームレス SSO)、フェデレーション設定を行います。 Microsoft Entra Connect Health を管理するアクセス権がありません。[Image: 特権ラベル アイコン。] | 8ac3fc64-6eca-42ea-9e69-59f4c7b60eb2 |
-| Identity Governance 管理者 | ID ガバナンス シナリオで Microsoft Entra ID を使用してアクセスを管理します。[Image: 特権ラベル アイコン。] | 45d8d3c5-c802-45c6-b32a-1d70b5e1e86e |
+| ハイブリッド ID 管理者 | Active Directory を管理して、Microsoft Entra クラウド プロビジョニング、Microsoft Entra Connect、パススルー認証 (PTA)、パスワード ハッシュ同期 (PHS)、シームレス シングル サインオン (シームレス SSO)、フェデレーション設定を行います。 Microsoft Entra Connect Health を管理するアクセス権がありません。[Image: 特権ラベル アイコン。] | 8ac3fc64-6eca-42ea-9e69-59f4c7b60eb2 |
+| ID ガバナンス管理者 | ID ガバナンス シナリオで Microsoft Entra ID を使用してアクセスを管理します。[Image: 特権ラベル アイコン。] | 45d8d3c5-c802-45c6-b32a-1d70b5e1e86e |
 | Insights 管理者 | Microsoft 365 Insights アプリへの管理アクセス権があります。 | eb1f4a8d-243a-41f0-9fbd-c7cdf6c5ef7c |
 | 分析情報アナリスト | Microsoft Viva Insights の分析機能にアクセスし、カスタム クエリを実行します。 | 25df335f-86eb-4119-b717-0ff02de207e9 |
 | Insights ビジネス リーダー | Microsoft Viva Insights アプリを使用してダッシュボードと分析情報を表示および共有します。 | 31e939ad-9672-4796-9c2e-873181342d2d |
 | Intune 管理者 | Intune 製品のすべての側面を管理できます。[Image: 特権ラベル アイコン。] | 3a2c62db-5318-420d-8d74-23affee5d9d5 |
-| IoT デバイス管理者 を する | 新しい IoT デバイスのプロビジョニング、ライフサイクルの管理、証明書の構成、デバイス テンプレートの管理を行います。 | 2ea5ce4c-b2d8-4668-bd81-3680bd2d227a |
+| IoT デバイス管理者 | 新しい IoT デバイスのプロビジョニング、ライフサイクルの管理、証明書の構成、デバイス テンプレートの管理を行います。 | 2ea5ce4c-b2d8-4668-bd81-3680bd2d227a |
 | Kaizala 管理者 | Microsoft Kaizala の設定を管理できます。 | 74ef975b-6605-40af-a5d2-b9539d836353 |
 | ナレッジ管理者 | 知識、学習、その他のインテリジェントな機能を構成できます。 | b5a8dcf3-09d5-43a9-a639-8e29ef291470 |
-| ナレッジマネージャー | トピックと知識を整理、作成、管理、および昇格します。 | 744ec460-397e-42ad-a462-8b3f9747a02c |
+| Knowledge Manager | トピックと知識を整理、作成、管理、および昇格します。 | 744ec460-397e-42ad-a462-8b3f9747a02c |
 | ライセンス管理者 | ユーザーおよびグループの製品ライセンスを管理できます。 | 4d6ac14f-3453-41d0-bef9-a3e0c569773a |
 | ライフサイクル ワークフロー管理者 | Microsoft Entra ID のライフサイクル ワークフローに関連付けられているワークフローとタスクのすべての側面を作成および管理します。[Image: 特権ラベル アイコン。] | 59d46f88-662b-457b-bceb-5c3809e5908f |
 | メッセージ センターのプライバシー閲覧者 | Office 365 メッセージ センター内でのみセキュリティ メッセージと更新情報を閲覧することができます。 | ac16e43d-7b2d-40e0-ac05-243ff356ab5b |
 | メッセージ センター閲覧者 | Office 365 メッセージ センター内でのみ自分の組織のメッセージと更新情報を閲覧することができます。 | 790c1fb9-7f7d-4f88-86a1-ef1f95c05c1b |
 | Microsoft 365 バックアップ管理者 | Microsoft 365 バックアップ でサポートされているサービス (SharePoint、OneDrive、Exchange Online) 間でコンテンツをバックアップおよび復元する | 1707125e-0aa2-4d4d-8655-a7c786c76a25 |
-| Microsoft 365 移行管理者 | 移行マネージャーを使用してコンテンツを Microsoft 365 に移行するには、すべての移行機能を実行します。 | 8c8b803f-96e1-4129-9349-20738d9f9652 |
-| Microsoft Entra 参加済みデバイスのローカル管理者 | このロールに割り当てられたユーザーは、Microsoft Entra 参加済みデバイスのローカル管理者グループに追加されます。 | 9f06204d-73c1-4d4c-880a-6edb90606fd8 |
-| Microsoft Graph データ接続管理者 | テナント内の Microsoft Graph データ接続サービスの側面を管理します。 | ee67aa9c-e510-4759-b906-227085a7fd4d |
+| 移行管理者Microsoft 365 | 移行マネージャーを使用してコンテンツを Microsoft 365 に移行するには、すべての移行機能を実行します。 | 8c8b803f-96e1-4129-9349-20738d9f9652 |
+| 参加済みデバイスのローカル管理者をMicrosoft Entraする | このロールに割り当てられたユーザーは、Microsoft Entra 参加済みデバイスのローカル管理者グループに追加されます。 | 9f06204d-73c1-4d4c-880a-6edb90606fd8 |
+| Microsoft Graph Data Connect 管理者 | テナント内の Microsoft Graph データ接続サービスの側面を管理します。 | ee67aa9c-e510-4759-b906-227085a7fd4d |
 | Microsoft ハードウェア保証管理者 | Surface や HoloLens などの Microsoft 製ハードウェアに関するすべての側面の保証請求と権利を作成および管理します。 | 1501b917-7653-4ff9-a4b5-203eaf33784f |
-| Microsoft ハードウェア保証スペシャリスト | Surface や HoloLens などの Microsoft 製ハードウェアの保証請求を作成して読み取ります。 | 281fe777-fb20-4fbb-b7a3-ccebce5b0d96 |
+| Microsoftハードウェア保証スペシャリスト | Surface や HoloLens などの Microsoft 製ハードウェアの保証請求を作成して読み取ります。 | 281fe777-fb20-4fbb-b7a3-ccebce5b0d96 |
 | ネットワーク管理者 | ネットワークの場所を管理し、Microsoft 365 SaaS アプリケーションのエンタープライズ ネットワーク設計の分析情報を確認できます。 | d37c8bed-0711-4417-ba38-b4abe66ce4c2 |
 | Office アプリ管理者 | Office アプリのクラウド サービスを管理すること (ポリシーと設定の管理を含む) や、"新機能" のコンテンツを選択、選択解除、エンドユーザーのデバイスに公開する機能を管理できます。 | 2b745bdf-0803-4d80-aa65-822c4493daac |
-| 組織ブランド化管理者 | テナントにおける組織のブランド化の全側面を管理します。 | 92ed04bf-c94a-4b82-9729-b799a7a4c178 |
+| 組織ブランド管理者 | テナントにおける組織のブランド化の全側面を管理します。 | 92ed04bf-c94a-4b82-9729-b799a7a4c178 |
 | 組織データ ソース管理者 | Microsoft 365 への組織データの取り込みを設定および管理します。 | 9d70768a-0cbc-4b4c-aea3-2e124b2477f4 |
-| 組織メッセージ承認者 | Microsoft 365 管理センターで配信する新しい組織メッセージがユーザーに送信される前に、確認、承認、または拒否します。 | e48398e2-f4bb-4074-8f31-4586725e205b |
-| 組織メッセージ ライター | Microsoft 製品でエンド ユーザーに対して表示される組織のメッセージの書き込み、発行、管理、レビューを行います。 | 507f53e4-4e52-4077-abd3-d2e1558b6ea2 |
-| パートナー レベル 1 のサポート | 使用しないでください。一般的な使用は想定されていません。[Image: 特権ラベル アイコン。] | 4ba39ca4-527c-499a-b93d-d9b492c50246 |
-| パートナー レベル 2 のサポート | 使用しないでください。一般的な使用は想定されていません。[Image: 特権ラベル アイコン。] | e00e864a-17c5-4a4b-9c06-f5b95a8d5bd8 |
+| 組織のメッセージ承認者 | Microsoft 365 管理センターで配信する新しい組織メッセージがユーザーに送信される前に、確認、承認、または拒否します。 | e48398e2-f4bb-4074-8f31-4586725e205b |
+| 組織のメッセージ ライター | Microsoft 製品でエンド ユーザーに対して表示される組織のメッセージの書き込み、発行、管理、レビューを行います。 | 507f53e4-4e52-4077-abd3-d2e1558b6ea2 |
+| パートナーレベル 1 のサポート | 使用しないでください。一般的な使用は想定されていません。[Image: 特権ラベル アイコン。] | 4ba39ca4-527c-499a-b93d-d9b492c50246 |
+| パートナー層 2 のサポート | 使用しないでください。一般的な使用は想定されていません。[Image: 特権ラベル アイコン。] | e00e864a-17c5-4a4b-9c06-f5b95a8d5bd8 |
 | パスワード管理者 | 管理者以外とパスワード管理者のパスワードをリセットできます。[Image: 特権ラベル アイコン。] | 966707d0-3269-4727-9be2-8c3a10f19b9d |
-| 人事管理者 | 組織内のすべてのユーザーのユーザーとユーザー設定のプロファイル写真を管理します。 | 024906de-61e5-49c8-8572-40335f1e0e10 |
-| Permissions Management の管理者 | Microsoft Entra Permissions Management のすべての側面を管理します。 | af78dc32-cf4d-46f9-ba4e-4428526346b5 |
+| People Administrator | 組織内のすべてのユーザーのユーザーとユーザー設定のプロファイル写真を管理します。 | 024906de-61e5-49c8-8572-40335f1e0e10 |
+| アクセス許可管理管理者 | Microsoft Entra Permissions Management のすべての側面を管理します。 | af78dc32-cf4d-46f9-ba4e-4428526346b5 |
 | 管理者の配置 | Microsoft Places サービスのすべての側面を管理します。 | 78b0ccd1-afc2-4f92-9116-b41aedd09592 |
 | Power Platform 管理者 | Microsoft Dynamics 365、Power Apps、Power Automateのすべての側面を管理します。 | 11648597-926c-4cf3-9c36-bcebb0ba8dcc |
 | プリンター管理者 | プリンターとプリンター コネクタのすべての側面を管理できます。 | 644ef478-e28f-4e28-b9dc-3fdde9aa0b1f |
@@ -1929,19 +1929,22 @@ Microsoft Entra ID では、別の管理者または管理者以外の管理者�
 | Purview ワークロード コンテンツ 閲覧者 | Microsoft Purview ポータルからアクセスするときに、Microsoft 365からデータを読み取る。 | e07494ad-1654-4dd2-922e-6f81a71bf00f |
 | Purview ワークロード コンテンツ ライター | Microsoft Purview ポータルからアクセスするときに、Microsoft 365からデータを読み取り、編集します。 | 02d5655b-c1cf-4e5f-98da-5fb919085bf6 |
 | レポート閲覧者 | サインインと監査のレポートを読み取ることができます。 | 4a5d8f65-41da-4de4-8968-e035b65339cf |
+| リソース ポリシー管理者 | リソース ポリシー定義、割り当て、テナント全体の構成、および評価を管理できます。 | c0c46a03-c257-4f91-ab71-3c7e59c89d97 |
+| リソース ポリシー エバリュエーター | ポリシー定義や割り当てを読み取ったり変更したりすることなく、指定されたリソース ポリシーを評価できます。 | 1dae4b79-8aea-40ab-9ad0-30d3ab1fa9c1 |
+| リソース ポリシー閲覧者 | リソース ポリシー定義、割り当て、テナント全体の構成を読み取り、変更を加えずにポリシーを評価できます。 | 311877b7-9a2e-4337-81c2-068a250eaa22 |
 | 管理者の検索 | Microsoft Search 設定のすべての側面を作成および管理できます。 | 0964bb5e-9bdb-4d7b-ac29-58e794862a40 |
 | 検索エディター | ブックマーク、Q&A、場所、フロアプランなどの編集コンテンツを作成および管理することができます。 | 8835291a-918c-4fd7-a9ce-faa49f0cf7d9 |
 | セキュリティ管理者 | セキュリティ情報とレポートを読み取り、Microsoft Entra ID と Office 365 で構成を管理することができます。[Image: 特権ラベル アイコン。] | 194ae4cb-b126-40b2-bd5b-6091b380977d |
 | セキュリティ オペレーター | セキュリティ イベントを作成および管理し、セキュリティ インシデント中に ID 封じ込めアクションを実行します。[Image: 特権ラベル アイコン。] | 5f2222b1-57c3-48ba-8ad5-d4759f1fde6f |
 | セキュリティ閲覧者 | Microsoft Entra ID と Office 365 のセキュリティ情報とレポートを読み取ることができます。[Image: 特権ラベル アイコン。] | 5d6b6bb7-de71-4623-b4af-96380a352509 |
 | サービス サポート管理者 | サービス正常性に関する情報を読み取り、サポート チケットを管理することができます。 | f023fd81-a637-4b56-95fd-791ac0226033 |
-| SharePoint 管理者 | SharePoint サービスのすべての側面を管理できます。 | f28a1f50-f6e7-4571-818b-6a12f2af6b6c |
-| SharePoint 高度な管理 管理者 | SharePoint 高度な管理のすべての側面を管理します。 | 99009C4a-3B3F-4957-82a9-9d35E12db77e |
+| SharePoint管理者 | SharePoint サービスのすべての側面を管理できます。 | f28a1f50-f6e7-4571-818b-6a12f2af6b6c |
+| SharePoint 高度な管理管理者 | SharePoint 高度な管理のすべての側面を管理します。 | 99009C4a-3B3F-4957-82a9-9d35E12db77e |
 | SharePoint バックアップ管理者 | Microsoft 365 バックアップ での SharePoint および OneDrive のコンテンツのバックアップと復元 (詳細な復元を含む) | 9d3e04ba-3ee4-4d1b-a3a7-9aef423a09be |
-| SharePoint Embedded 管理者 | SharePoint Embedded コンテナーのすべての側面を管理します。 | 1a7d78b6-429f-476b-b8eb-35fb715fffd4 |
-| Skype for Business 管理者 | Skype for Business 製品のすべての側面を管理できます。 | 75941009-915a-4869-abe7-691bff18279e |
+| SharePoint埋め込み管理者 | SharePoint Embedded コンテナーのすべての側面を管理します。 | 1a7d78b6-429f-476b-b8eb-35fb715fffd4 |
+| Skype for Business管理者 | Skype for Business 製品のすべての側面を管理できます。 | 75941009-915a-4869-abe7-691bff18279e |
 | Teams 管理者 | Microsoft Teams サービスを管理できます。 | 69091246-20e8-4a56-aa4d-066075b2a7a8 |
-| Teams 通信管理者 | Microsoft Teams サービス内での通話と会議の機能を管理できます。 | baf37b3a-610e-45da-9e62-d9d1e5e8914b |
+| Teams コミュニケーション管理者 | Microsoft Teams サービス内での通話と会議の機能を管理できます。 | baf37b3a-610e-45da-9e62-d9d1e5e8914b |
 | Teams コミュニケーション サポート エンジニア | 高度なツールを使用して、Teams 内の通信の問題のトラブルシューティングを行えます。 | f70938a0-fc10-4177-9e90-2178f8765737 |
 | Teams コミュニケーション サポート スペシャリスト | 基本的なツールを使用して、Teams 内の通信の問題のトラブルシューティングを行えます。 | fcf91098-03e3-41a9-b5ba-6f0ec8188a12 |
 | Teams デバイス管理者 | Teams 認定デバイスで管理関連タスクを実行できます。 | 3d762c5a-1b6c-493f-843e-55a3b42923d4 |
@@ -1953,15 +1956,15 @@ Microsoft Entra ID では、別の管理者または管理者以外の管理者�
 | テナント ガバナンス閲覧者 | すべてのテナント ガバナンス データを読み取ることができます。 | e0a4caa6-fe82-443f-b92f-d87341d17b2e |
 | テナント ガバナンス関係管理者 | ガバナンス関係を開始し、それらを終了できます。 | b8e31d83-1534-480f-9b10-0338ded51b7e |
 | テナント ガバナンス関係閲覧者 | テナント ガバナンスの関係と関連オブジェクトを読み取ることができます。 | 124577f8-48ed-456a-839f-13b419002e33 |
-| 使用状況の概要のレポート閲覧者 | 使用状況レポートと導入スコアを読むことができますが、ユーザーの詳細にアクセスすることはできません。 | 75934031-6c7e-415a-99d7-48dbd49e875e |
+| 使用状況の概要レポート閲覧者 | 使用状況レポートと導入スコアを読むことができますが、ユーザーの詳細にアクセスすることはできません。 | 75934031-6c7e-415a-99d7-48dbd49e875e |
 | ユーザー管理者 | ユーザーとグループのすべての側面を、制限付きの管理者のパスワードをリセットすることも含めて、管理できます。[Image: 特権ラベル アイコン。] | fe930be7-5e62-47db-91af-98c3a49a38b1 |
-| ユーザー エクスペリエンス サクセス マネージャー | 製品のフィードバック、アンケートの結果、およびレポートを表示して、トレーニングやコミュニケーションの機会を見つけます。 | 27460883-1df1-4691-b032-3b79643e5e63 |
+| User Experience Success Manager | 製品のフィードバック、アンケートの結果、およびレポートを表示して、トレーニングやコミュニケーションの機会を見つけます。 | 27460883-1df1-4691-b032-3b79643e5e63 |
 | 仮想アクセス管理者 | 管理センターまたはVirtual VisitsアプリからVirtual Visitsの情報とメトリックを管理および共有する。 | e300d9e7-4a2b-4295-9eff-f1c78b36cc98 |
 | Viva Glint テナント管理者 | Microsoft 365 管理センターで Microsoft Viva Glint 設定を管理および構成します。 | 0ec3f692-38d6-4d14-9e69-0377ca7797ad |
-| Viva Goals 管理者 | Microsoft Viva Goals のあらゆる側面を管理および構成します。 | 92b086b3-e367-4ef2-b869-1de128fb986e |
-| Viva Pulse 管理者 | Microsoft Viva Pulse アプリのすべての設定を管理できます。 | 87761b17-1ed2-4af3-9acd-92a150038160 |
-| Windows 365 管理者 | クラウド PC のすべての側面をプロビジョニングして管理できます。 | 11451d60-acb2-45eb-a7d6-43d0f0125c13 |
-| Windows Update デプロイ管理者 | Windows Update for Business のデプロイ サービスを使用して、Windows Update デプロイのすべての側面を作成および管理できます。 | 32696413-001a-46ae-978c-ce0f6b3620d2 |
+| Viva Goals管理者 | Microsoft Viva Goals のあらゆる側面を管理および構成します。 | 92b086b3-e367-4ef2-b869-1de128fb986e |
+| Viva Pulse Administrator | Microsoft Viva Pulse アプリのすべての設定を管理できます。 | 87761b17-1ed2-4af3-9acd-92a150038160 |
+| Windows 365管理者 | クラウド PC のすべての側面をプロビジョニングして管理できます。 | 11451d60-acb2-45eb-a7d6-43d0f0125c13 |
+| Windows Update 展開管理者 | Windows Update for Business のデプロイ サービスを使用して、Windows Update デプロイのすべての側面を作成および管理できます。 | 32696413-001a-46ae-978c-ce0f6b3620d2 |
 | Yammer 管理者 | Yammer サービスのすべての側面を管理します。 | 810a2642-a034-447f-a5e8-41beaa378541 |
 
 ### エージェントID管理者
@@ -2347,8 +2350,8 @@ Important
 
 詳細については、次の記事を参照してください。
 
-- [攻撃シミュレーション トレーニング](https://learn.microsoft.com/ja-jp/defender-office-365/attack-simulation-training-get-started) の使用を開始する
-- [Microsoft Defender ポータルでのアクセス許可のMicrosoft Defender for Office 365](https://learn.microsoft.com/ja-jp/microsoft-365/security/office-365-security/mdo-portal-permissions)
+- [攻撃シミュレーション トレーニングの使用を開始する](https://learn.microsoft.com/ja-jp/defender-office-365/attack-simulation-training-get-started)
+- [Microsoft Defender ポータルでアクセス許可をMicrosoft Defender for Office 365する](https://learn.microsoft.com/ja-jp/microsoft-365/security/office-365-security/mdo-portal-permissions)
 - [Microsoft Purview ポータルのアクセス許可](https://learn.microsoft.com/ja-jp/purview/purview-permissions)
 
 | Actions | Description |
@@ -2362,7 +2365,7 @@ Important
 
 詳細については、次の記事を参照してください。
 
-- [Microsoft Defender ポータルでのアクセス許可のMicrosoft Defender for Office 365](https://learn.microsoft.com/ja-jp/microsoft-365/security/office-365-security/mdo-portal-permissions)
+- [Microsoft Defender ポータルでアクセス許可をMicrosoft Defender for Office 365する](https://learn.microsoft.com/ja-jp/microsoft-365/security/office-365-security/mdo-portal-permissions)
 - [Microsoft Purview ポータルのアクセス許可](https://learn.microsoft.com/ja-jp/purview/purview-permissions)
 
 | Actions | Description |
@@ -3611,12 +3614,12 @@ Note
 グローバル閲覧者ロールには、次の制限があります。
 
 - OneDrive 管理センター - OneDrive 管理センターでは、グローバル閲覧者ロールはサポートされていません。
-- [Microsoft Defender ポータル](https://learn.microsoft.com/ja-jp/microsoft-365/security/defender/microsoft-365-defender-portal) - グローバル 閲覧者はコンテンツ検索を実行したり、セキュリティ スコアを表示したりできません。
-- [Teams 管理センター](https://learn.microsoft.com/ja-jp/microsoftteams/manage-teams-in-modern-portal) - グローバル閲覧者は、**Teams ライフサイクル**、**分析およびレポート**、**IP 電話デバイス管理**、**アプリ カタログ**を閲覧できません。 詳細については、「[Teams の管理に Microsoft Teams 管理者ロールを使用する](https://learn.microsoft.com/ja-jp/microsoftteams/using-admin-roles)」を参照してください。
+- [Microsoft Defender ポータル](https://learn.microsoft.com/ja-jp/microsoft-365/security/defender/microsoft-365-defender-portal) - グローバル閲覧者はコンテンツ検索を実行したり、セキュリティ スコアを表示したりできません。
+- [Teams 管理センター](https://learn.microsoft.com/ja-jp/microsoftteams/manage-teams-in-modern-portal) - グローバル閲覧者は、 **Teams のライフサイクル**、 **分析とレポート**、 **IP 電話デバイス管理**、 **アプリ カタログ**を読み取ることができません。 詳細については、「[Teams の管理に Microsoft Teams 管理者ロールを使用する](https://learn.microsoft.com/ja-jp/microsoftteams/using-admin-roles)」を参照してください。
 - [Privileged Access Management](https://learn.microsoft.com/ja-jp/purview/privileged-access-management) では、グローバル閲覧者ロールはサポートされていません。
-- [Azure Information Protection](https://learn.microsoft.com/ja-jp/azure/information-protection/what-is-information-protection) - グローバル閲覧者は、[中央レポート](https://learn.microsoft.com/ja-jp/azure/information-protection/reports-aip)のみでサポートされ、Microsoft Entra 組織が[統合ラベル付けプラットフォーム](https://learn.microsoft.com/ja-jp/azure/information-protection/faqs#how-can-i-determine-if-my-tenant-is-on-the-unified-labeling-platform)にない場合にサポートされます。
+- [Azure Information Protection](https://learn.microsoft.com/ja-jp/azure/information-protection/what-is-information-protection) - グローバル閲覧者は、[中央レポート](https://learn.microsoft.com/ja-jp/azure/information-protection/reports-aip)でのみサポートされ、Microsoft Entra組織が[統合ラベル付けプラットフォーム](https://learn.microsoft.com/ja-jp/azure/information-protection/faqs#how-can-i-determine-if-my-tenant-is-on-the-unified-labeling-platform)上にない場合にのみサポートされます。
 - [SharePoint](https://learn.microsoft.com/ja-jp/sharepoint/get-started-new-admin-center) - グローバル 閲覧者は、SharePoint Online PowerShell コマンドレットと読み取り API への読み取りアクセス権を持っています。
-- [Power Platform 管理センター](https://learn.microsoft.com/ja-jp/power-platform/admin/admin-documentation) - グローバル閲覧者は、Power Platform 管理センターではまだサポートされていません。
+- [Power Platform 管理センター](https://learn.microsoft.com/ja-jp/power-platform/admin/admin-documentation) - グローバル 閲覧者は、Power Platform 管理センターではまだサポートされていません。
 - Microsoft Purview では、グローバル閲覧者ロールはサポートされていません。
 
 | Actions | Description |
@@ -4730,6 +4733,45 @@ Microsoft Purviewは、ロール グループを使用して、ユーザーがMi
 | microsoft.office365.usageReports/allEntities/allProperties/read | Office 365 の使用状況レポートを読み取る |
 | microsoft.office365.webPortal/allEntities/standard/read | Microsoft 365 管理センターですべてのリソースの基本プロパティを読み取る |
 
+### リソース ポリシー管理者
+
+このロールを持つユーザーは、Microsoft Graphでリソース ポリシーの定義と割り当てを作成、読み取り、更新、および削除できます。 また、テナント全体のリソース ポリシー構成の読み取りと更新、およびポリシーの評価を行うこともできます。
+
+| Actions | Description |
+| --- | --- |
+| microsoft.directory/resourcePolicy/assignments/basic/update | リソース ポリシーの割り当ての基本プロパティを更新します。 |
+| microsoft.directory/resourcePolicy/assignments/create | リソース ポリシーの割り当てを作成します。 |
+| microsoft.directory/resourcePolicy/assignments/delete | リソース ポリシーの割り当てを削除します。 |
+| microsoft.directory/resourcePolicy/assignments/standard/read | リソース ポリシーの割り当ての標準プロパティを読み取ります。 |
+| microsoft.directory/resourcePolicy/configuration/basic/update | 特権読み取りアプリ ID など、テナント全体のリソース ポリシー構成の基本プロパティを更新します。 |
+| microsoft.directory/resourcePolicy/configuration/standard/read | 特権読み取りアプリ ID など、テナント全体のリソース ポリシー構成の標準プロパティを読み取ります。 |
+| microsoft.directory/resourcePolicy/definitions/basic/update | リソース ポリシー定義の基本プロパティを更新します。 |
+| microsoft.directory/resourcePolicy/definitions/create | リソース ポリシー定義を作成します。 |
+| microsoft.directory/resourcePolicy/definitions/delete | リソース ポリシー定義を削除します。 |
+| microsoft.directory/resourcePolicy/definitions/standard/read | リソース ポリシー定義の標準プロパティを読み取ります。 |
+| microsoft.directory/resourcePolicy/evaluateAssignedPolicies | リソースに割り当てられているすべてのポリシーを評価します。 |
+| microsoft.directory/resourcePolicy/evaluatePolicy | 指定されたリソースに対して特定のリソース ポリシーを評価します。 |
+
+### リソース ポリシー エバリュエーター
+
+このロールを持つユーザーは、`evaluatePolicy`を使用して、Microsoft Graphで指定されたリソース ポリシーを評価できます。 このロールは、ポリシー定義または割り当てに対する読み取りまたは書き込みアクセス権を付与しません。
+
+| Actions | Description |
+| --- | --- |
+| microsoft.directory/resourcePolicy/evaluatePolicy | 指定されたリソースに対して特定のリソース ポリシーを評価します。 |
+
+### リソース ポリシー閲覧者
+
+このロールを持つユーザーは、Microsoft Graphでリソース ポリシーの定義、割り当て、テナント全体の構成を読み取ることができます。 指定されたポリシーと割り当てられたポリシーを評価できますが、ポリシー定義、割り当て、または構成を変更することはできません。
+
+| Actions | Description |
+| --- | --- |
+| microsoft.directory/resourcePolicy/assignments/standard/read | リソース ポリシーの割り当ての標準プロパティを読み取ります。 |
+| microsoft.directory/resourcePolicy/configuration/standard/read | 特権読み取りアプリ ID など、テナント全体のリソース ポリシー構成の標準プロパティを読み取ります。 |
+| microsoft.directory/resourcePolicy/definitions/standard/read | リソース ポリシー定義の標準プロパティを読み取ります。 |
+| microsoft.directory/resourcePolicy/evaluateAssignedPolicies | リソースに割り当てられているすべてのポリシーを評価します。 |
+| microsoft.directory/resourcePolicy/evaluatePolicy | 指定されたリソースに対して特定のリソース ポリシーを評価します。 |
+
 ### 管理者の検索
 
 このロールのユーザーには、Microsoft 365 管理センター内のすべての Microsoft Search 管理機能へのフル アクセスがあります。 さらに、これらのユーザーは、メッセージ センターを表示し、サービス正常性を監視し、サービス要求を作成することができます。
@@ -4762,13 +4804,13 @@ Microsoft Purviewは、ロール グループを使用して、ユーザーがMi
 | --- | --- |
 | [Microsoft Defender ポータル](https://learn.microsoft.com/ja-jp/microsoft-365/security/defender/microsoft-365-defender-portal) | Microsoft 365サービス全体のセキュリティ関連ポリシーの監視セキュリティ脅威とアラートの管理レポートを表示する |
 | [Microsoft Entra ID 保護](https://learn.microsoft.com/ja-jp/entra/id-protection/overview-identity-protection) | セキュリティ閲覧者ロールのすべてのアクセス許可パスワードのリセットを除く Identity Protection のすべての操作を実行します |
-| [特権アイデンティティ管理](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-configure) | セキュリティ閲覧者ロールのすべてのアクセス許可Microsoft Entra ロールの割り当てまたは設定を管理**できない** |
+| [Privileged Identity Management](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-configure) | セキュリティ閲覧者ロールのすべてのアクセス許可 Microsoft Entraロールの割り当てまたは設定を管理**できません** |
 | [Microsoft Purview ポータル](https://learn.microsoft.com/ja-jp/purview/purview-portal) | セキュリティ ポリシーの管理セキュリティの脅威の表示、調査、対応レポートを表示する |
 | Azure 高度な脅威保護 | 疑わしいセキュリティ アクティビティの監視と対応 |
 | [Microsoft Defender for Endpoint](https://learn.microsoft.com/ja-jp/microsoft-365/security/defender-endpoint/prepare-deployment) | ロールの割り当てコンピューター グループを管理するエンドポイントの脅威の検出と自動修復の構成アラートの表示、調査、対応マシンまたはデバイス インベントリを表示する |
 | [Intune](https://learn.microsoft.com/ja-jp/mem/intune/fundamentals/role-based-access-control) | [Intune Endpoint Security Manager ロール](https://learn.microsoft.com/ja-jp/mem/intune/fundamentals/role-based-access-control-reference)にマップする |
 | [Microsoft Defender for Cloud Apps](https://learn.microsoft.com/ja-jp/defender-cloud-apps/manage-admins) | 管理者の追加、ポリシーと設定の追加、ログのアップロード、ガバナンス アクションの実行 |
-| [Microsoft 365 サービス正常性](https://learn.microsoft.com/ja-jp/microsoft-365/enterprise/view-service-health) | Microsoft 365 サービスの正常性の表示 |
+| [Microsoft 365 サービスの正常性](https://learn.microsoft.com/ja-jp/microsoft-365/enterprise/view-service-health) | Microsoft 365 サービスの正常性の表示 |
 | [スマート ロックアウト](https://learn.microsoft.com/ja-jp/entra/identity/authentication/howto-password-smart-lockout) | サインイン イベントが失敗したときのロックアウトのしきい値と期間を定義します。 |
 | [パスワード保護](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-password-ban-bad) | カスタムの禁止パスワードの一覧またはオンプレミスのパスワード保護を構成します。 |
 | [テナント間同期](https://learn.microsoft.com/ja-jp/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-overview) | 別のテナント内のユーザーのテナント間アクセス設定を構成します。 セキュリティ管理者は、ユーザーを直接作成および削除することはできませんが、両方のテナントでテナント間同期 (特権アクセス許可) が構成されている場合、同期ユーザーを別のテナントから間接的に作成および削除することはできます。 |
@@ -4867,12 +4909,12 @@ Microsoft Purviewは、ロール グループを使用して、ユーザーがMi
 | --- | --- |
 | [Microsoft Defender ポータル](https://learn.microsoft.com/ja-jp/microsoft-365/security/defender/microsoft-365-defender-portal) | セキュリティ閲覧者ロールのすべてのアクセス許可セキュリティの脅威アラートの表示、調査、対応セキュリティ インシデントに対して ID 包含アクションを実行する  Microsoft Defender ポータルでセキュリティ設定を管理する |
 | [Microsoft Entra ID 保護](https://learn.microsoft.com/ja-jp/entra/id-protection/overview-identity-protection) | セキュリティ閲覧者ロールのすべてのアクセス許可リスクベースのポリシーの構成または変更、パスワードのリセット、アラート メールの構成を除く、Identity Protection のすべての操作の実行 |
-| [特権アイデンティティ管理](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-configure) | セキュリティ閲覧者ロールのすべてのアクセス許可 |
+| [Privileged Identity Management](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-configure) | セキュリティ閲覧者ロールのすべてのアクセス許可 |
 | [Microsoft Purview ポータル](https://learn.microsoft.com/ja-jp/purview/purview-portal) | セキュリティ閲覧者ロールのすべてのアクセス許可セキュリティ アラートの表示、調査、対応 |
 | [Microsoft Defender for Endpoint](https://learn.microsoft.com/ja-jp/microsoft-365/security/defender-endpoint/prepare-deployment) | セキュリティ閲覧者ロールのすべてのアクセス許可セキュリティ アラートの表示、調査、対応Microsoft Defender for Endpoint でロールベースのアクセス制御を有効にすると、セキュリティ閲覧者ロールなどの読み取り専用アクセス許可を持つユーザーは、Microsoft Defender for Endpoint ロールが割り当てられるまでアクセスできなくなります。 |
 | [Intune](https://learn.microsoft.com/ja-jp/mem/intune/fundamentals/role-based-access-control) | セキュリティ閲覧者ロールのすべてのアクセス許可 |
 | [Microsoft Defender for Cloud Apps](https://learn.microsoft.com/ja-jp/defender-cloud-apps/manage-admins) | セキュリティ閲覧者ロールのすべてのアクセス許可セキュリティ アラートの表示、調査、対応 |
-| [Microsoft 365 サービス正常性](https://learn.microsoft.com/ja-jp/microsoft-365/enterprise/view-service-health) | Microsoft 365 サービスの正常性の表示 |
+| [Microsoft 365 サービスの正常性](https://learn.microsoft.com/ja-jp/microsoft-365/enterprise/view-service-health) | Microsoft 365 サービスの正常性の表示 |
 
 | Actions | Description |
 | --- | --- |
@@ -4904,12 +4946,12 @@ Microsoft Purviewは、ロール グループを使用して、ユーザーがMi
 | --- | --- |
 | [Microsoft Defender ポータル](https://learn.microsoft.com/ja-jp/microsoft-365/security/defender/microsoft-365-defender-portal) | Microsoft 365 サービス全体のセキュリティ関連ポリシーの表示セキュリティの脅威とアラートの表示レポートを表示する |
 | [Microsoft Entra ID 保護](https://learn.microsoft.com/ja-jp/entra/id-protection/overview-identity-protection) | すべての Identity Protection レポートと [概要] を表示する |
-| [特権アイデンティティ管理](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-configure) | Microsoft Entra Privileged Identity Management で表示されるすべての情報への読み取り専用アクセス権があります: Microsoft Entra ロールの割り当てとセキュリティ レビューのポリシーとレポート。Microsoft Entra Privileged Identity Management にサインアップしたり、変更を加えたり**することはできません**。 このロールのユーザーは、追加のロール (特権ロール管理者など) の資格がある場合、Privileged Identity Management ポータルまたは PowerShell からそれらのロールを有効化することができます。 |
+| [Privileged Identity Management](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-configure) | Microsoft Entra Privileged Identity Management で表示されるすべての情報への読み取り専用アクセス権があります: Microsoft Entra ロールの割り当てとセキュリティ レビューのポリシーとレポート。 Microsoft Entra Privileged Identity Managementにサインアップしたり、変更を加えたり**することはできません**。 このロールのユーザーは、追加のロール (特権ロール管理者など) の資格がある場合、Privileged Identity Management ポータルまたは PowerShell からそれらのロールを有効化することができます。 |
 | [Microsoft Purview ポータル](https://learn.microsoft.com/ja-jp/purview/purview-portal) | セキュリティ ポリシーの表示セキュリティの脅威の表示および調査レポートを表示する |
 | [Microsoft Defender for Endpoint](https://learn.microsoft.com/ja-jp/microsoft-365/security/defender-endpoint/prepare-deployment) | アラートの表示と調査Microsoft Defender for Endpoint でロールベースのアクセス制御を有効にすると、セキュリティ閲覧者ロールなどの読み取り専用アクセス許可を持つユーザーは、Microsoft Defender for Endpoint ロールが割り当てられるまでアクセスできなくなります。 |
 | [Intune](https://learn.microsoft.com/ja-jp/mem/intune/fundamentals/role-based-access-control) | ユーザー、デバイス、登録、構成、アプリケーション情報の表示。 Intune に変更を加えることはできません。 |
 | [Microsoft Defender for Cloud Apps](https://learn.microsoft.com/ja-jp/defender-cloud-apps/manage-admins) | 読み取りアクセス許可があります。 |
-| [Microsoft 365 サービス正常性](https://learn.microsoft.com/ja-jp/microsoft-365/enterprise/view-service-health) | Microsoft 365 サービスの正常性の表示 |
+| [Microsoft 365 サービスの正常性](https://learn.microsoft.com/ja-jp/microsoft-365/enterprise/view-service-health) | Microsoft 365 サービスの正常性の表示 |
 
 | Actions | Description |
 | --- | --- |
@@ -5412,15 +5454,15 @@ Important
 | Permission | 詳細 |
 | --- | --- |
 | ユーザーの作成 |  |
-| すべてのユーザー (すべての管理者を含む) のほとんどのユーザー プロパティの更新 | [機密性の高いアクションを実行できるロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/privileged-roles-permissions#who-can-perform-sensitive-actions) |
-| 一部のユーザーの機密性の高いプロパティ (ユーザー プリンシパル名を含む) の更新 | [機密性の高いアクションを実行できるロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/privileged-roles-permissions#who-can-perform-sensitive-actions) |
-| 一部のユーザーの無効化または有効化 | [機密性の高いアクションを実行できるロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/privileged-roles-permissions#who-can-perform-sensitive-actions) |
-| 一部のユーザーの削除または復元 | [機密性の高いアクションを実行できるロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/privileged-roles-permissions#who-can-perform-sensitive-actions) |
+| すべてのユーザー (すべての管理者を含む) のほとんどのユーザー プロパティの更新 | [機密性の高いアクションを実行できるユーザー](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/privileged-roles-permissions#who-can-perform-sensitive-actions) |
+| 一部のユーザーの機密性の高いプロパティ (ユーザー プリンシパル名を含む) の更新 | [機密性の高いアクションを実行できるユーザー](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/privileged-roles-permissions#who-can-perform-sensitive-actions) |
+| 一部のユーザーの無効化または有効化 | [機密性の高いアクションを実行できるユーザー](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/privileged-roles-permissions#who-can-perform-sensitive-actions) |
+| 一部のユーザーの削除または復元 | [機密性の高いアクションを実行できるユーザー](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/privileged-roles-permissions#who-can-perform-sensitive-actions) |
 | ユーザー ビューの作成と管理 |  |
 | すべてのグループの作成と管理 |  |
 | すべての管理者を含むすべてのユーザーのライセンスの割り当ておよび読み取り |  |
-| パスワードのリセット | [パスワードをリセットできるロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/privileged-roles-permissions#who-can-reset-passwords) |
-| 更新トークンを無効にする | [パスワードをリセットできるロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/privileged-roles-permissions#who-can-reset-passwords) |
+| パスワードのリセット | [パスワードをリセットできるユーザー](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/privileged-roles-permissions#who-can-reset-passwords) |
+| 更新トークンを無効にする | [パスワードをリセットできるユーザー](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/privileged-roles-permissions#who-can-reset-passwords) |
 | (FIDO) デバイス キーを更新する |  |
 | パスワードの有効期限ポリシーを更新する |  |
 | Azure と Microsoft 365 管理センターでのサポート チケットの作成および管理 |  |
@@ -5709,18 +5751,18 @@ PowerShellやMicrosoft Graph APIから返されるすべてのロールがMicros
 | API 名 | Microsoft Entra 管理センター ポータル名 | Notes |
 | --- | --- | --- |
 | エージェントユーザー | エージェントのユーザーに暗的に割り当てられているため表示されません | NA |
-| デバイス参加 | Deprecated | 非推奨になったロールのドキュメント |
-| デバイス マネージャー | Deprecated | 非推奨になったロールのドキュメント |
-| デバイス ユーザー | Deprecated | 非推奨になったロールのドキュメント |
+| デバイス参加 | Deprecated | 非推奨のロールに関するドキュメント |
+| デバイス マネージャー | Deprecated | 非推奨のロールに関するドキュメント |
+| デバイス ユーザー | Deprecated | 非推奨のロールに関するドキュメント |
 | ディレクトリ同期アカウント | 使用するべきではないため、表示されません | ディレクトリ同期アカウントのドキュメント |
 | ゲスト ユーザー | 使用できないため、表示されません | NA |
 | Microsoft 365 サポート エンジニア | 使用するべきではないため、表示されません | Microsoft 365 サポート エンジニアのドキュメント |
-| Modern Commerce 管理者 | 使用できないため、表示されません | Modern Commerce 管理者 |
-| Partner Tier 1 サポート | 使用するべきではないため、表示されません | Partner Tier 1 サポートのドキュメント |
-| Partner Tier 2 サポート | 使用するべきではないため、表示されません | Partner Tier 2 サポートのドキュメント |
+| Modern Commerce 管理者 | 使用できないため、表示されません | Modern Commerce Administrator |
+| Partner Tier 1 サポート | 使用するべきではないため、表示されません | パートナー階層 1 のサポート ドキュメント |
+| Partner Tier 2 サポート | 使用するべきではないため、表示されません | パートナー層 2 のサポート ドキュメント |
 | 制限されたゲストユーザー | 使用できないため、表示されません | NA |
 | User | 使用できないため、表示されません | NA |
-| デバイスの社内参加 | Deprecated | 非推奨になったロールのドキュメント |
+| デバイスの社内参加 | Deprecated | 非推奨のロールに関するドキュメント |
 
 #### Microsoft 365 サポート エンジニア
 
@@ -5774,11 +5816,11 @@ Modern Commerce 管理者ロールは、特定のユーザーに Microsoft 365 �
 
 Modern Commerce Administrator ロールを持つユーザーは、通常、他の Microsoft 購入システムで管理アクセス許可を持ちますが、管理センターへのアクセスに使用されるグローバル管理者ロールや課金管理者ロールはありません。
 
-**Modern Commerce 管理者ロールはいつ割り当てられますか?**
+**Modern Commerce 管理者ロールが割り当てられるのはいつですか?**
 
-- **Microsoft 365 管理センターでのセルフサービス購入** – セルフサービス購入により、ユーザーは新製品を自分で購入またはサインアップして、新製品を試す機会が得られます。 これらの製品は管理センターで管理されています。 セルフサービス購入を行うユーザーには、コマース システムでのロールと Modern Commerce 管理者ロールが割り当てられ、これにより、管理センターで購入を管理できるようになります。 管理者は、 [PowerShell](https://learn.microsoft.com/ja-jp/microsoft-365/commerce/subscriptions/allowselfservicepurchase-powershell) を使用してセルフサービス購入 (Fabric、Power BI、Power Apps、Power Automate 用) をブロックできます。 詳細については、「[セルフサービスによる購入に関するよくあるご質問](https://learn.microsoft.com/ja-jp/microsoft-365/commerce/subscriptions/self-service-purchase-faq)」を参照してください。
-- **Microsoft コマーシャル マーケットプレースからの購入** – セルフサービス購入と同様に、ユーザーが Microsoft AppSource または Azure Marketplace から製品またはサービスを購入すると、グローバル管理者または課金管理者ロールがない場合、Modern Commerce 管理者ロールが割り当てられます。 場合によっては、ユーザーがこれらの購入をブロックされる場合があります。 詳細については、[Microsoft コマーシャル マーケットプレース](https://learn.microsoft.com/ja-jp/azure/marketplace/marketplace-faq-publisher-guide#what-could-block-a-customer-from-completing-a-purchase-)に関するページを参照してください。
-- **Microsoft からの提案** – 提案は、組織が Microsoft の製品やサービスを購入するための Microsoft からの正式なオファーです。 提案に同意するユーザーに Microsoft Entra ID のグローバル管理者または課金管理者ロールがない場合、提案を完了するためのコマース固有のロールと、管理センターにアクセスするための Modern Commerce 管理者ロールの両方が割り当てられます。 管理センターにアクセスすると、コマース固有のロールによって承認された機能のみを使用できます。
+- **Microsoft 365 管理センターでのセルフサービス購入** - セルフサービス購入により、ユーザーは自分で購入またはサインアップすることで、新しい製品を試すことができます。 これらの製品は管理センターで管理されています。 セルフサービス購入を行うユーザーには、コマース システムでのロールと Modern Commerce 管理者ロールが割り当てられ、これにより、管理センターで購入を管理できるようになります。 管理者は、 [PowerShell](https://learn.microsoft.com/ja-jp/microsoft-365/commerce/subscriptions/allowselfservicepurchase-powershell) を使用してセルフサービス購入 (Fabric、Power BI、Power Apps、Power Automate 用) をブロックできます。 詳細については、「[セルフサービスによる購入に関するよくあるご質問](https://learn.microsoft.com/ja-jp/microsoft-365/commerce/subscriptions/self-service-purchase-faq)」を参照してください。
+- **Microsoft コマーシャル マーケットプレースからの購入** – セルフサービス購入と同様に、ユーザーがMicrosoft AppSourceまたはAzure Marketplaceから製品またはサービスを購入すると、グローバル管理者または課金を持っていない場合、Modern Commerce 管理者ロールが割り当てられます。管理者ロール。 場合によっては、ユーザーがこれらの購入をブロックされる場合があります。 詳細については、[Microsoft コマーシャル マーケットプレース](https://learn.microsoft.com/ja-jp/azure/marketplace/marketplace-faq-publisher-guide#what-could-block-a-customer-from-completing-a-purchase-)に関するページを参照してください。
+- **Microsoftからの提案** – 提案とは、組織がMicrosoft製品やサービスを購入するためのMicrosoftからの正式なオファーです。 提案に同意するユーザーに Microsoft Entra ID のグローバル管理者または課金管理者ロールがない場合、提案を完了するためのコマース固有のロールと、管理センターにアクセスするための Modern Commerce 管理者ロールの両方が割り当てられます。 管理センターにアクセスすると、コマース固有のロールによって承認された機能のみを使用できます。
 - **コマース固有のロール** – 一部のユーザーには商取引固有のロールが割り当てられます。 ユーザーは、全体管理者または課金管理者でない場合、管理センターにアクセスできるように、Modern Commerce 管理者ロールを取得します。
 
 ユーザーから Modern Commerce 管理者ロールが割り当て解除されると、Microsoft 365 管理センターにアクセスできなくなります。 自分用または組織用の製品を管理している場合、それらの製品は管理できません。 これには、ライセンスの割り当て、支払い方法の変更、請求書の支払い、サブスクリプションを管理するためのその他のタスクが含まれます。
