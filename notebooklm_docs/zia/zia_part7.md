@@ -1,7 +1,7 @@
 # Zscaler Help — ZIA — Internet & SaaS (part 7)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-11-30 12:14 UTC
+Generated: 2026-12-04 00:46 UTC
 Articles in this file: 95
 
 ---
@@ -2479,24 +2479,24 @@ GRE tunnels configured on Virtual Service Edges are dynamically established with
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/understanding-geolocalization-ip","lastmod":"2026-06-25T10:50Z","nid":"1499521"} -->
+<!-- ZS-ARTICLE {"url":"/zia/understanding-geolocalization-ip","lastmod":"2026-12-02T06:15Z","nid":"1499521"} -->
 ## Understanding Geolocalization IP
 
 - Source: https://help.zscaler.com/zia/understanding-geolocalization-ip
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Forwarding Control > Geolocalization IP > Understanding Geolocalization IP
-- Last modified: 2026-06-25T10:50Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Forwarding Control > Geolocalization IP > Understanding Geolocalization IP
+- Last modified: 2026-12-02T06:15Z
 - Summary: Information on using the Zscaler Geolocalization IP in the Forwarding Control policy.
 
 For users in a country not serviced by Zscaler Point-of-Presence (PoP), the Geolocalization IP (GeoIP) feature can be used to access local content or destinations that restrict access based on the source IP address. However, you must consult with your compliance or legal team to ensure the configuration complies with applicable local laws.
 
 Organizations that are located across the globe often access destinations (local government websites or other restricted entities) that allow access only if the source IP address of the traffic is local to the country from where the traffic originates. When the users access these destinations through Zscaler, the client's source IP address reaching the destination is replaced with a Zscaler IP address. This leads to traffic being blocked if the Zscaler IP address is not native to the country.
 
-When Zscaler does not host a data center in a country and a user from that country accesses a local destination with source IP address-based access restrictions, the traffic is routed to the geographically closest Zscaler data center outside the country. As the egress source IP address is not local to the country from where the traffic originates, the user is either denied access to the destination or the results displayed are not localized to the user's location.
+When Zscaler does not host a service location in a country and a user from that country accesses a local destination with source IP address-based access restrictions, the traffic is routed to the geographically closest Zscaler service location outside the country. As the egress source IP address is not local to the country from where the traffic originates, the user is either denied access to the destination or the results displayed are not localized to the user's location.
 
-To avoid bypassing security checks when traffic is routed to Zscaler data centers outside the country, Zscaler offers a cloud-based service that allows organizations to forward their traffic via the egress source IP address (GeoIP address) mapped to the country from where the traffic originates for countries that Zscaler does not host a data center in. This ensures that the user is able to access specific destinations which have source IP address-based restrictions, and localized content is displayed if the destination renders content based on the country of the originating request.
+To avoid bypassing security checks when traffic is routed to Zscaler service locations outside the country, Zscaler offers a cloud-based service that allows organizations to forward their traffic via the egress source IP address (GeoIP address) mapped to the country from where the traffic originates for countries that Zscaler does not host a service location in. This ensures that the user is able to access specific destinations which have source IP address-based restrictions, and localized content is displayed if the destination renders content based on the country of the originating request.
 
-<p> <span style="background-color:#F79962;">Additionally, Zscaler also offers a service, dedicated geolocalized IP, that provides you with an egress source IP address that is both dedicated to your organization and mapped to countries of your choice. This enables users to access destinations with a dedicated geo-source IP address local to the country of the originating request. To learn more, see </span><a href="https://help.zscaler.com/zia/draft-understanding-dedicated-geolocalized-ip">Understanding Dedicated Geolocalized IP</a> </p>
+Additionally, Zscaler also offers a dedicated geolocalized IP, a feature that provides you with an egress source IP address that is both dedicated to your organization and mapped to countries of your choice. This enables users to access destinations with a dedicated geo-source IP address local to the country of the originating request. To learn more, see [Understanding Dedicated Geolocalized IP](https://help.zscaler.com/zia/understanding-dedicated-geolocalized-ip).
 
 The following steps are the primary process of using a GeoIP address to forward traffic:
 
@@ -2507,7 +2507,7 @@ The following steps are the primary process of using a GeoIP address to forward 
 
 The GeoIP feature leverages forwarding policies to steer traffic processed by Internet & SaaS to the destination servers, ensuring that the traffic is secure and that the egress source IP address is mapped to the source country. The Zscaler service determines the country that the user is in based on the user's source IP. You can configure granular policies in the Zscaler Admin Console to forward traffic using the GeoIP addresses to destinations that require an IP address native to the country of traffic's origin for access. To learn more about forwarding traffic via GeoIP, see [Configuring Forwarding Control Policy](https://help.zscaler.com/zia/configuring-forwarding-control-policy).
 
-For example, a GeoIP forwarding rule is applied to the traffic of a user located in Czechia, so the traffic is forwarded towards the destination with a Czechian source IP address. If the user moves to Serbia, then the traffic is forwarded to the destination with a Serbian local source IP address. The Zscaler service recognizes that the user is in Czechia or Serbia based on their source IP address. If the user is in a country which hosts a Zscaler data center, the traffic is serviced by the local data center and egresses with a country-local source IP address, and the GeoIP rule does not apply.
+For example, a GeoIP forwarding rule is applied to the traffic of a user located in Czechia, so the traffic is forwarded towards the destination with a Czechian source IP address. If the user moves to Serbia, then the traffic is forwarded to the destination with a Serbian local source IP address. The Zscaler service recognizes that the user is in Czechia or Serbia based on their source IP address. If the user is in a country which hosts a Zscaler service location, the traffic is serviced by the local service location and egresses with a country-local source IP address, and the GeoIP rule does not apply.
 
 When the GeoIP forwarding rule is triggered, Zscaler egresses the traffic with a local source IP address. In some cases, destination websites might not honor the source IP for country mapping to determine the location of the user and provide access. In such scenarios, you could deploy [App Connectors](https://help.zscaler.com/zpa/about-connectors) in the region for [Source IP Anchoring](https://help.zscaler.com/zia/understanding-source-ip-anchoring) with local IP addresses or deploy the Virtual Service Edges for Internet & SaaS or Private Service Edges for Internet & SaaS in the region for local IP addresses.
 
@@ -8315,28 +8315,26 @@ The Zscaler service marks the following user traffic against the user's location
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/understanding-zscaler-managed-business-continuity-cloud","lastmod":"2026-08-11T03:51Z","nid":"1529409"} -->
+<!-- ZS-ARTICLE {"url":"/zia/understanding-zscaler-managed-business-continuity-cloud","lastmod":"2026-12-02T06:15Z","nid":"1529409"} -->
 ## Understanding Zscaler-Managed Business Continuity Cloud
 
 - Source: https://help.zscaler.com/zia/understanding-zscaler-managed-business-continuity-cloud
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Traffic Forwarding > Business Continuity > Understanding Zscaler-Managed Business Continuity Cloud
-- Last modified: 2026-08-11T03:51Z
-- Summary: Information on the Zscaler-managed Business Continuity Cloud service and its components used to provide seamless business transactions during critical failures of Zscaler data centers.
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Business Continuity > Understanding Zscaler-Managed Business Continuity Cloud
+- Last modified: 2026-12-02T06:15Z
+- Summary: Information on the Zscaler-managed Business Continuity Cloud service and its components used to provide seamless business transactions during critical failures of Zscaler service locations.
 
 This feature is in limited availability. To learn more, contact your Zscaler Account team.
 
-Critical outages of cloud services, such as Zscaler data centers, might lead to interruption of business activities, resulting in financial and productivity issues, and damage to the company’s reputation. To maintain traffic flow during outages, organizations are focusing on business continuity planning (BCP) to ensure critical services are available at all times.
+Critical outages of cloud services, such as Zscaler service locations, might lead to interruption of business activities, resulting in financial and productivity issues, and damage to the company’s reputation. To maintain traffic flow during outages, organizations are focusing on business continuity planning (BCP) to ensure critical services are available at all times.
 
-To support BCP for organizations, Zscaler offers a secure service, Business Continuity Cloud, that allows users to access the internet and private applications when the Internet & SaaS (ZIA) and Private Access (ZPA) clouds are unreachable. The Business Continuity Cloud is a fully isolated and dedicated private cloud that is hosted in a third-party data center to ensure cyber and data protection during critical failures. This private cloud maintains your organization's entire traffic flow, adhering to the configured Zscaler policies, eliminating the need to maintain on-premises business continuity infrastructure.
+To support BCP for organizations, Zscaler offers a secure service, Business Continuity Cloud, that allows users to access the internet and private applications when the Internet & SaaS (ZIA) and Private Access (ZPA) clouds are unreachable. The Business Continuity Cloud is a fully isolated and dedicated private cloud that is hosted in a third-party service location to ensure cyber and data protection during critical failures. This private cloud maintains your organization's entire traffic flow, adhering to the configured Zscaler policies, eliminating the need to maintain on-premises business continuity infrastructure.
 
 This service has two components: a private data plane and a private control plane. The private data plane leverages the functionalities of Private Service Edges for Internet & SaaS and Private Service Edges for Private Access. The private control plane leverages the Zero Trust Exchange (ZTE) components, such as Private Policy Cache and Private PAC Server, and Private Cloud Controllers for Private Access.
 
-<p> <a class="image-icon" href="#two-components">See image.</a> </p>
-
 Failure scenarios of Zscaler cloud can be classified as follows:
 
-- **Blackouts**: Blackout scenarios include data center outages or severe connectivity issues in which organizations cannot forward traffic to the impacted Zscaler data center.
+- **Blackouts**: Blackout scenarios include service location outages or severe connectivity issues in which organizations cannot forward traffic to the impacted Zscaler service location.
 - **Brownouts**: Brownout scenarios include unexpected technical issues or internet failure that could be caused by events such as physical damage to the internet cable.
 - **Critical Failure**: Critical failure scenarios include global Zscaler cloud outages or other issues with Internet & SaaS and Private Access clouds. Though the probability of a critical failure is low, it could severely affect organizational operations. The Business Continuity Cloud service mainly helps organizations stay connected and protected during critical failure scenarios, where public clouds are unreachable.
 
@@ -8382,8 +8380,6 @@ For prerequisites and limitations, see [Understanding Business Continuity](https
 - **Private Access Private Cloud**: Private Access Private Clouds are the logical grouping of Private Cloud Controller groups, App Connector groups, Private Service Edge groups, and log receivers. It helps with uninterrupted access to applications without any manual intervention in business continuity mode. To learn more, see [About Private Clouds](https://help.zscaler.com/zpa/about-private-clouds).
 - **Private Service Edge**: Private Service Edges and App Connector leverage private clouds and Private Cloud Controller when the Private Access cloud is unavailable. The Private Service Edges contacts the Private Cloud Controller associated with the private cloud for the control channel, configuration updates, and logging.
 - **Private Cloud Controller**: Private Cloud Controller work with the Private Service Edges to keep services running when the Private Access cloud is unavailable. In business continuity mode, the Private Cloud Controller helps download and distribute customer configurations and redirect traffic to the private cloud. To learn more, see [About Private Cloud Controllers](https://help.zscaler.com/zpa/about-private-cloud-controllers).
-
-<div class="subc"> <img src="/downloads/zia/traffic-forwarding/understanding-zscaler-managed-business-continuity-cloud/zia-understanding-business-continuity-cloud-2-components.png" data-entity-uuid="0" data-entity-type="image" alt="Placeholder screenshot" title="Placeholder screenshot" width="1038" height="656"> <p> <a class="ck-anchor" id="two-components"></a> </p> </div>
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -10144,8 +10140,8 @@ When configuring the Sandbox policy, you also can enable AI Quarantine to analyz
 ## Viewing Sublocations
 
 - Source: https://help.zscaler.com/zia/viewing-sublocations
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Traffic Forwarding > Location Management > Viewing Sublocations
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Location Management > Viewing Sublocations
 - Last modified: 2026-10-30T21:06Z
 - Summary: Information on viewing the Sublocations table on the Locations page in the Zscaler Admin Console
 
@@ -10168,7 +10164,7 @@ To view the sublocations created for the location:
   - **Bandwidth**: Bandwidth limitations for the sublocation. If the **Enforce Bandwidth Control**option is enabled for the sublocation, the download and upload bandwidth limits are displayed in Mbps.
   - **IPS Control**: Whether the **IPS Control** feature is enabled for the sublocation.
   - **Group**: The location group assigned to the sublocation.
-  - **Location Type**: The primary traffic type of the sublocation. <li> <strong>Scope Type</strong>: The scope type of the sublocation. This field is only available for the <strong>Workload traffic type</strong> location type. </li>
+  - **Location Type**: The primary traffic type of the sublocation.
   - **Scope Type**: The scope type of the sublocation. This field is only available for the**Workload traffic type**location type.
 
 You can use the search bar to search for and select a specific sublocation.
@@ -10236,8 +10232,8 @@ See image.
 ## Virtual Service Edge for Internet & SaaS: Configuration Guide for Dual Arm Mode
 
 - Source: https://help.zscaler.com/zia/virtual-service-edge-internet-saas-configuration-guide-dual-arm-mode
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Traffic Forwarding > Service Edges > Virtual Service Edge > Virtual Service Edge for Internet & SaaS: Configuration Guide for Dual Arm Mode
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Service Edges > Virtual Service Edge > Virtual Service Edge for Internet & SaaS: Configuration Guide for Dual Arm Mode
 - Last modified: 2026-10-20T21:06Z
 - Summary: Information on how to create a dual arm configuration for Virtual Service Edges for Internet & SaaS (ZIA).
 
@@ -10624,8 +10620,6 @@ To restart the Virtual Service Edge:
 2. Enter the following command: `vzen restart`
 
 Ensure that the autostart for Virtual Service Edge services is enabled.
-
-<div class="subc"> <p> <a id="enable-ntpd" name="enable-ntpd" target="_blank"></a><img alt="Screenshot of the Sample Output of VZEN Enable NTPD" data-entity-type="image" data-entity-uuid="0" src="/downloads/zia/documentation-knowledgebase/traffic-forwarding/zscaler-enforcement-nodes/virtual-service-edge/configuring-virtual-service-edge-google-cloud-platform/GCP-Sample-Output-VZEN-Enable-NTPD.png" title="Sample Output of VZEN Enable NTPD Command" /> </p> </div>
 
 This deployment is used when you expect the following in a cluster mode:
 

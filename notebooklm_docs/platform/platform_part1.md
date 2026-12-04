@@ -1,8 +1,8 @@
 # Zscaler Help — Unified Platform / Admin / Logs (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-11-30 12:14 UTC
-Articles in this file: 254
+Generated: 2026-12-04 00:46 UTC
+Articles in this file: 255
 
 ---
 
@@ -4539,8 +4539,6 @@ Okta does not support SCIM provisioning for custom OIDC applications. However, i
   4. Click **Create Rule**.
   5. On the **Push Groups**tab, select the rule name created in the previous step under the **By rule**optionon the left-side navigation, and verify that all of your groups have been added. See image.
 
-<div class="subc"> <ol class="ckeditor-list-type-attribute" style="list-style-type:lower-roman;"> <li data-list-item-id="e35eef1144bdc0e519bb10b8126290b18"> <a class="ck-anchor" id="configure-group-scope-claim-okta"></a>In the Okta Admin Console, go to <strong>Security </strong>&gt; <strong>API</strong>. </li> <li data-list-item-id="ea5ae505ebff14742b35d20ee0a0a77a0"> <p> Click the <strong>Edit </strong>icon for the authorization server. </p> <p> <a class="image-icon" href="#api-edit-okta">See image.</a> </p> </li> <li data-list-item-id="e7c035109bc57c2c8244af6a374baf049"> On the <strong>Scopes </strong>tab: <ol class="ckeditor-list-type-attribute" style="list-style-type:decimal;"> <li data-list-item-id="ea07a0d31189c8788e8c0b531b15e5474"> <p> Click <strong>Add Scope</strong>. </p> <p> <a class="image-icon" href="#add-scope-button-okta">See image.</a> </p> </li> <li data-list-item-id="ee311024f3e47fdb19ecca372179b2fe5"> <p> Enter a name for the scope. For example, enter <code>Groups-Scope</code>. </p> <p> <a class="image-icon" href="#add-scope-okta">See image.</a> </p> </li> <li data-list-item-id="eeb69556d41af8e74c7cbdaf003624367"> <p> Click <strong>Create</strong>. </p> <p> The custom scope is added to the authorization server. </p> </li> </ol> </li> <li data-list-item-id="e414048e34f425211006eed73f2f27437"> On the <strong>Claims </strong>tab: <ol class="ckeditor-list-type-attribute" style="list-style-type:decimal;"> <li data-list-item-id="ecf23234531cac170100183080410379c"> <p> Click <strong>Add Claim</strong>. </p> <p> <a class="image-icon" href="#add-claim-button-okta">See image.</a> </p> </li> <li data-list-item-id="e44d571f2673c12f26e46c0c2c487a5a2"> Enter a name for the claim. For example, enter <code>Groups</code>. </li> <li data-list-item-id="e8743046a358cd833708717ac9ec31dfd"> <strong>Include in the Token Type</strong>: Select <strong>ID Token</strong> and select <strong>Always </strong>from the respective drop-down menus. </li> <li data-list-item-id="e27f8c701ccbfbff72d8e944d8cc8d6ef"> <strong>Value type</strong>: Select <strong>Groups </strong>from the drop-down menu. </li> <li data-list-item-id="e0730a1d04d2f0197b5ab2739edfc0a0c"> <strong>Filter</strong>: Select <strong>Match regex </strong>from the drop-down menu and enter <code>.*</code> to return all of the user's groups. </li> <li data-list-item-id="e2a0ef0c8a96e9eebd0f3a392f1334bef"> <p> <strong>Include in</strong>: Select <strong>The following scopes</strong> and add the scope created in step iii (i.e., <code>Groups-Scope</code>). </p> <p> <a class="image-icon" href="#add-claim-okta">See image.</a> </p> </li> <li data-list-item-id="ed9869d9880a265c063094598bf5ca78e"> <p> Click <strong>Create</strong>. </p> <p> The custom claim is added to the authorization server. </p> </li> </ol> </li> </ol> </div> </div>
-
 [Image: Configuring basic information for an IdP]
 
 [Image: List of applications with the option to create an app integration highlighted]
@@ -8410,16 +8408,16 @@ On the Role Management page (Administration > Role Management), you can do the f
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/about-saas-application-tenants","lastmod":"2026-10-07T21:50Z","nid":"1543330"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/about-saas-application-tenants","lastmod":"2026-12-02T05:43Z","nid":"1543330"} -->
 ## About SaaS Application Tenants
 
 - Source: https://help.zscaler.com/business-insights/about-saas-application-tenants
 - Product: Business Insights
 - Path: About SaaS Application Tenants
-- Last modified: 2026-10-07T21:50Z
+- Last modified: 2026-12-02T05:43Z
 - Summary: Information on SaaS application tenants for Workflow Automation integration.
 
-The integration of SaaS applications with Workflow Automation for the Business Insights service helps to align your organization's workflows. For example, you can integrate a ServiceNow tenant to create, manage, and track tickets for inactive users observed via [scheduled reports](https://help.zscaler.com/business-insights/about-scheduled-reports).. <ul style="list-style-type: disc;"> <li> Set up a <a href="/zia/configuring-microsoft-azure-virtual-wan-integration" target="_blank">Microsoft Azure Virtual WAN integration</a> to forward traffic to the Zscaler service </li> </ul> <p class="rteindent1"> Azure Virtual WAN (VWAN) is a networking service that provides optimized and automated branch connectivity to, and through, Azure. Azure regions serve as hubs that you can connect your branches to. To learn more, see the <a class="url-external" href="https://docs.microsoft.com/en-us/azure/virtual-wan/virtual-wan-about" target="_blank">Microsoft Azure VWAN documentation</a>. </p> <p class="rteindent1"> Zscaler's integration leverages Microsoft's Azure VWAN APIs to discover and configure Azure hubs. The integration provides a one-click configuration to create outbound IPSec tunnels from Azure hubs to Zscaler data centers. This allows you to secure internet bound traffic from virtual networks (VNets) and branch offices without needing to set up any security appliances or use virtualized alternatives on Azure internet-as-a-service (IaaS) platforms. </p>
+The integration of SaaS applications with Workflow Automation for the Business Insights service helps to align your organization's workflows. For example, you can integrate a ServiceNow tenant to create, manage, and track tickets for inactive users observed via [scheduled reports](https://help.zscaler.com/business-insights/about-scheduled-reports).
 
 SaaS Application Tenants provides the following benefits and allows you to:
 
@@ -15637,4 +15635,76 @@ To configure an asset aging rule:
 ## Rule Order in Asset Aging
 
 The rules' order of appearance doesn't affect the order of their application. Each data point is evaluated against all rules, even if one rule has already been satisfied.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/unified/assigning-content-permissions","lastmod":"2026-11-04T13:19Z","nid":"1545213"} -->
+## Assigning Content Permissions
+
+- Source: https://help.zscaler.com/unified/assigning-content-permissions
+- Product: Getting Started with Zscaler
+- Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Agentic Security Operations Platform Administration > Account Management > User Management > Assigning Content Permissions
+- Last modified: 2026-11-04T13:19Z
+- Summary: How to assign content permissions to users in the Agentic Security Operations Platform (Agentic SecOps Platform).
+
+Content permissions control access to data within the Agentic Security Operations Platform (Agentic SecOps Platform). To create content permission sets, see [Creating & Managing Content Permissions](https://help.zscaler.com/unified/creating-managing-content-permissions). After [creating users](https://help.zscaler.com/unified/creating-managing-users) in your account, you can assign content permissions to define the data they can access.
+
+Content permissions can only be assigned after a user is created and saved.
+
+## Assigning Content Permissions to Users
+
+To assign content permission sets to a single user:
+
+1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform%20), click the **Profile** menu in the top navigation bar, and click **Account Settings**. See image.
+2. In the left-side navigation, go to **User Management**. See image.
+3. Hover over the user and click the **Edit** icon, or select the checkbox next to the user and click **Edit**at the top of the page. See image.
+4. In the **Content Permissions** section, select the role permission sets you want to assign from the drop-down menu. To learn more, see [Creating & Managing Content Permissions](https://help.zscaler.com/unified/creating-managing-content-permissions). See image.
+5. Click **Save**. Assigned permission sets are applied on the user's next browser refresh.
+
+To assign content permissions to multiple users:
+
+1. Select the checkboxes next to the users you want to assign content permission to.
+2. Click the **Edit Permission Sets** drop-down menu, and select **Add Permission Set/s**. See image.
+3. In the **Add Permission Set/s**window, select the permission sets you want to assign to the selected users. See image.
+4. Click **Apply**. Assigned permission sets are applied on the user's next browser refresh.
+
+## Removing Content Permission Sets
+
+Removing content permission sets from users removes their access limit from the defined data. This means they'll no longer be limited to viewing only the data configured in the permission set.
+
+To remove a single user's content permissions:
+
+1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform%20), click the **Profile** menu in the top navigation bar, and click **Account Settings**. See image.
+2. In the left-side navigation, go to **User Management**. See image.
+3. Hover over the user and click the **Edit** icon, or select the checkbox next to the user and click**Edit**at the top of the page. The **Edit User** page appears.
+4. In the **Content Permissions** section, from the **Applied Permission Sets** drop-down menu, select the permission sets you want to remove.
+5. Click **Save**. Selected permission sets are removed on the user's next browser refresh.
+
+To remove multiple users' content permissions:
+
+1. Select the checkboxes next to the users you want to remove content permission from.
+2. Click the **Edit Permission Sets** drop-down menu, and select **Remove Permission Set/s**. See image.
+3. In the **Remove Permission Set/s**window, select the permission sets you want to remove from the selected users. See image.
+4. Click**Apply**. Assigned permission sets are applied on the user's next browser refresh.
+
+[Image: The Profile menu in the SecOps Platform Admin Portal]
+
+[Image: The Profile menu in the SecOps Platform Admin Portal]
+
+[Image: The User Management page]
+
+[Image: The User Management page]
+
+[Image: Editing a user from the User Management page]
+
+[Image: Adding permission sets to multiple users from the User Management page]
+
+[Image: The Add Permission Set/s window]
+
+[Image: The Remove Permission Set/s window]
+
+[Image: Select Permission Set/s to Remove]
+
+[Image: Select the role permission sets]
 <!-- /ZS-ARTICLE -->

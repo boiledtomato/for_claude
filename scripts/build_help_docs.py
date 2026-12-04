@@ -33,6 +33,7 @@ help.zscaler.com は React SPA のため、HTML を直接スクレイピング�
 """
 
 import argparse
+import collections
 import hashlib
 import json
 import re
@@ -45,7 +46,7 @@ from pathlib import Path
 from urllib.parse import quote, urljoin
 
 import requests
-from bs4 import BeautifulSoup, NavigableString, Tag
+from bs4 import BeautifulSoup, Comment, Doctype, NavigableString, ProcessingInstruction, Tag
 
 # ── 設定 ─────────────────────────────────────────────────────────────────────
 BASE_URL = "https://help.zscaler.com"
@@ -87,7 +88,11 @@ CATEGORIES: dict[str, tuple[str, list[str]]] = {
     ),
     "branch": (
         "Branch / Cellular / Cloud Connector",
-        ["cloud-branch-connector", "zero-trust-branch", "zscaler-cellular"],
+        # zero-trust-cloud は 2026-11 に cloud-branch-connector から改称されたもの。
+        # 旧パスは sitemap から消えたが、同じ製品なので同じカテゴリに入れる。
+        # 追加しないと 180 件超が other に流れ込む。
+        ["cloud-branch-connector", "zero-trust-cloud",
+         "zero-trust-branch", "zscaler-cellular"],
     ),
     "partners": ("Technology Partners", ["zscaler-technology-partners"]),
     "soc_workbench": ("SOC Workbench", ["soc-workbench"]),
@@ -121,12 +126,24 @@ SESSION.headers.update({
 
 # ── HTML → Markdown ──────────────────────────────────────────────────────────
 
+# Comment / Doctype / 処理命令は NavigableString のサブクラスなので、素朴に
+# isinstance(node, NavigableString) で受けると中身をそのまま本文に出してしまう。
+# help.zscaler.com の記事には本物のマークアップを丸ごと抱えたコメントが混ざって
+# おり（実測で 22,052 文字のものがあった）、そこだけ生HTMLが本文に漏れていた。
+# BeautifulSoup の get_text() は既定でこれらを除くので、同じ扱いに揃える。
+_SKIP_STRINGS = (Comment, Doctype, ProcessingInstruction)
+
+
+def _is_text(node) -> bool:
+    return isinstance(node, NavigableString) and not isinstance(node, _SKIP_STRINGS)
+
+
 _INLINE_TAGS = {"strong", "b", "em", "i", "code", "a", "span", "sup", "sub", "br"}
 
 
 def _inline_md(node) -> str:
     """インライン要素を Markdown 文字列に変換する。"""
-    if isinstance(node, NavigableString):
+    if _is_text(node):
         return re.sub(r"\s+", " ", str(node))
     if not isinstance(node, Tag):
         return ""
@@ -229,6 +246,8 @@ def _list_md(lst: Tag, depth: int = 0) -> str:
 def _block_md(node, out: list[str]) -> None:
     """ブロック要素を再帰的に走査して Markdown 行を out に積む。"""
     if isinstance(node, NavigableString):
+        if not _is_text(node):
+            return
         text = re.sub(r"\s+", " ", str(node)).strip()
         if text:
             out.append(text)
@@ -903,10 +922,15 @@ def main() -> int:
                     help="新規の取得失敗がこの件数を超えたら --health-check が失敗する (既定: 10)")
     ap.add_argument("--health-check", action="store_true",
                     help="取得はせず、前回実行で新規の取得失敗が多発していないかだけ判定する")
+    ap.add_argument("--recategorize", action="store_true",
+                    help="取得せず、現在の CATEGORIES で既存 part ファイルを振り直す")
     args = ap.parse_args()
 
     if args.health_check:
         return run_health_check(args.max_new_failures)
+
+    if args.recategorize:
+        return run_recategorize()
 
     start = time.time()
 
@@ -1155,6 +1179,55 @@ def main() -> int:
 
     write_step_summary(fetched, removed, failed, known,
                        revalidated, drifted, new_failures)
+    return 0
+
+
+def run_recategorize() -> int:
+    """既存の part ファイルを現在の CATEGORIES で振り直す（ネットワーク不要）。
+
+    part ファイルに入っているブロックが本文の唯一の保管場所なので、CATEGORIES を
+    変えても再クロールは要らない。Zscaler が製品セクションを改称したときに使う。
+    """
+    index = load_index()
+    known = index["articles"]
+
+    blocks: dict[str, str] = {}
+    for stem in list(CATEGORIES) + [OTHER]:
+        blocks.update(parse_existing(stem))
+    if not blocks:
+        print("[recategorize] part ファイルが見つかりません。先に取得を実行してください。")
+        return 1
+
+    before = {p: (known.get(p) or {}).get("category") for p in blocks}
+    buckets: dict[str, dict[str, str]] = {}
+    for path, block in blocks.items():
+        buckets.setdefault(categorize(path), {})[path] = block
+
+    moved = sum(1 for p in blocks if before.get(p) != categorize(p))
+    print(f"[recategorize] {len(blocks)} 記事 / 移動 {moved} 件")
+
+    # 移動元・移動先の両方を書き直す。空になったカテゴリは part ファイルごと消す。
+    for stem in sorted(set(list(CATEGORIES) + [OTHER])):
+        got = buckets.get(stem) or {}
+        if got:
+            print(f"[{stem}] {category_name(stem)}: {len(got)} 記事")
+            write_parts(stem, got)
+        elif (OUTPUT_DIR / stem).is_dir():
+            gone = purge_parts(stem)
+            if gone:
+                print(f"[{stem}] 記事が 1 件も残らないため part ファイル {gone} 件を削除")
+
+    for path in blocks:
+        if path in known:
+            known[path]["category"] = categorize(path)
+    index["articles"] = known
+    save_index(index)
+    write_readme(index)
+
+    counts = collections.Counter(categorize(p) for p in blocks)
+    print("\n振り直し後の分布:")
+    for stem, n in sorted(counts.items(), key=lambda x: -x[1]):
+        print(f"  {stem:16} {n}")
     return 0
 
 

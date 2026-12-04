@@ -1,50 +1,8 @@
 # Zscaler Help — ZIA — Internet & SaaS (part 2)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-11-30 12:14 UTC
+Generated: 2026-12-04 00:46 UTC
 Articles in this file: 115
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/about-virtual-service-edge-clusters-internet-saas","lastmod":"2026-11-12T01:29Z","nid":"1401231"} -->
-## About Virtual Service Edge Clusters for Internet & SaaS
-
-- Source: https://help.zscaler.com/zia/about-virtual-service-edge-clusters-internet-saas
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Service Edges > Virtual Service Edge > About Virtual Service Edge Clusters for Internet & SaaS
-- Last modified: 2026-11-12T01:29Z
-- Summary: Information on Virtual Service Edge clusters for Internet & SaaS (ZIA), which provide active-active redundancy and load balancing for the Zscaler service.
-
-For production environments, [Virtual Service Edge](https://help.zscaler.com/zia/about-virtual-service-edge) is deployed in a cluster. A cluster requires at least two Virtual Service Edges for active-active redundancy and load balancing. Each Virtual Service Edge cluster can contain a maximum of 16 Virtual Service Edge instances. Each Virtual Service Edge in a cluster requires a separate Virtual Service Edge subscription.
-
-As shown in the diagram below, each Virtual Service Edge has a load balancer (LB) bundled in. The load balancer is specifically designed to distribute user traffic evenly across the Virtual Service Edges.
-
-Zscaler does not recommend using external load balancers. However, if your organization must use an external load balancer, see [Using an External Load Balancer with Virtual Service Edges](https://help.zscaler.com/zia/using-external-load-balancer-virtual-service-edge-clusters).
-
-To ensure high availability, the Zscaler load balancers use the Common Address Redundancy Protocol (CARP) for active-passive fault tolerance. As shown in the diagram, all Virtual Service Edge instances in the cluster are active, and one load balancer instance is active at a time. The active load balancer receives ingress traffic through the cluster IP address and directs the traffic to the appropriate Virtual Service Edge. If the active load balancer fails, then the passive load balancer automatically takes over, ensuring no disruption in service. Virtual Service Edges also run in Direct Server Return (DSR) mode. DSR allows the requests to go through the load balancer to the Virtual Service Edge, but the response flows from the Virtual Service Edge to the user, skipping the load balancer on the return.
-
-[[Image: Virtual Service Edge Cluster for Internet & SaaS with Load Balancing]](https://help.zscaler.com/downloads/zia/documentation-knowledgebase/traffic-forwarding/zscaler-enforcement-nodes/virtual-service-edge/about-virtual-service-edge-clusters/ZIA-Virtual-Service-Edge-Traffic.png)
-
-For evaluation purposes with test traffic, you can configure a Virtual Service Edge in standalone mode, which does not support failover. Zscaler does not support standalone Virtual Service Edges for production environments with live user traffic.
-
-## About the Virtual Service Edge Clusters Page
-
-On the Virtual Service Edge Clusters page (Infrastructure > Internet & SaaS > Virtual Service Edges> Virtual Service EdgeClusters), you can:
-
-1. Search for a Virtual Service Edge cluster.
-2. [Add a Virtual Service Edge Cluster](https://help.zscaler.com/zia/adding-virtual-service-edge-clusters).
-3. [Modify the column options to view the Virtual Service Edge clusters accordingly](https://help.zscaler.com/unified/using-tables).
-4. View a list of all Virtual Service Edge clusters that were configured for your organization. For each Virtual Service Edge cluster, you can see the following information:
-  - **Name**: The name of the Virtual Service Edge cluster. You can sort this column.
-  - **Status**: Displays whether the Virtual Service Edge cluster is enabled or disabled. You can sort this column.
-  - **Virtual Service Edges**: The Virtual Service Edge instances that are included in the cluster. You can sort this column.
-  - **Cluster IP**: The cluster IP address. You can sort this column.
-  - **IPSec Local Termination**: The status of IPSec local termination for the Virtual Service Edge cluster. You can sort this column.
-5. [Edit or delete a Virtual Service Edge Cluster.](https://help.zscaler.com/zia/editing-deleting-duplicating-items)
-6. [View the Virtual Service Edges page](https://help.zscaler.com/zia/about-virtual-service-edges-internet-saas).
-
-[[Image: Different features on the Virtual Service Edge Clusters page.]](https://help.zscaler.com/downloads/zia/documentation-knowledgebase/traffic-forwarding/zscaler-enforcement-nodes/virtual-service-edge/about-virtual-service-edge-clusters/ZIA-Virtual-Service-Edge-Clusters-Page.png)
-<!-- /ZS-ARTICLE -->
 
 ---
 
@@ -238,8 +196,6 @@ On the Watermarking page (Data Security > DSPM > Rights Management > Watermarkin
 5. [Go to the Redaction page](https://help.zscaler.com/zia/about-redaction).
 
 [Image: About the Watermarking page]
-
-<p> <img src="/downloads/zia/policies/saas-security/data-rest-scanning-policies/rights-management/about-watermarking/watermarking-xc.png" data-entity-uuid="0" data-entity-type="image" alt="The Rights Management page includes the Watermarking page." title="Watermarking Page" width="1606" height="916"> </p>
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -4794,8 +4750,8 @@ To add domain profiles:
 ## Adding & Editing Redaction Profiles
 
 - Source: https://help.zscaler.com/zia/adding-editing-redaction-profiles
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > SaaS Security > Data at Rest Scanning Policies > Rights Management > Adding & Editing Redaction Profiles
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > SaaS Security > Data at Rest Scanning Policies > Rights Management > Adding & Editing Redaction Profiles
 - Last modified: 2026-09-29T11:23Z
 - Summary: How to add and edit redaction profiles in the Zscaler Admin Console.
 
@@ -4835,8 +4791,6 @@ You can use redaction profiles as part of your SaaS Security Data at Rest Scanni
 [Image: Adding Redaction Profile]
 
 [Image: Editing Redaction Profile]
-
-<div class="subc"> <p> <a class="ck-anchor" id="add-redaction-profile-dialog"></a><img src="/downloads/zia/policies/saas-security/data-rest-scanning-policies/rights-management/adding-editing-redaction-profiles/add-redact-xc.png" data-entity-uuid="0" data-entity-type="image" alt="The Add Redaction Profile window where you can add general information" title="Add Redaction Profile window" width="831" height="434"> </p> </div> <div class="subc"> <p> <a class="ck-anchor" id="edit-redaction-profile-dialog"></a><img src="/downloads/zia/policies/saas-security/data-rest-scanning-policies/rights-management/adding-editing-redaction-profiles/edit-redact-xc.png" data-entity-uuid="0" data-entity-type="image" alt="The Edit Redaction Profile window where you can edit general information" title="Edit Redaction Profile window" width="835" height="437"> </p> </div>
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -4857,7 +4811,7 @@ You can use watermark profiles as part of your SaaS Security Data at Rest Scanni
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Data Security > DSPM > Rights Management**.
 2. Select the**Watermarking** tab.
 3. Click **Add Profile**. The **Add Watermark Profile** drawer opens.
-4. In the **Add Watermark Profile** drawer, specify settings for the watermark profile: See image. The font style (i.e., color, size, style) is applied automatically and can't be configured. <p> <a class="image-icon" href="#add-watermark-profile-dialog">See image. </script> </p>
+4. In the **Add Watermark Profile** drawer, specify settings for the watermark profile: See image. The font style (i.e., color, size, style) is applied automatically and can't be configured.
   - **Profile Name**: Enter a name of up to 128 characters for the watermark profile.
   - **Header Text** (Optional): Enter up to 50 characters for the watermark header.
   - **Footer Text** (Optional): Enter up to 50 characters for the watermark footer.
@@ -4869,7 +4823,7 @@ You can use watermark profiles as part of your SaaS Security Data at Rest Scanni
 1. Go to **Data Security > DSPM > Rights Management**.
 2. Select the **Watermarking**tab.
 3. Locate the watermark profile in the list, then click the **Edit** icon. The **Edit Watermark Profile** drawer opens.
-4. In the **Edit Watermark Profile** drawer, specify settings for the watermark profile: See image. The font style (i.e., color, size, style) is applied automatically and can't be configured. <p> <a class="image-icon" href="#edit-watermark-profile-dialog">See image. </script> </p>
+4. In the **Edit Watermark Profile** drawer, specify settings for the watermark profile: See image. The font style (i.e., color, size, style) is applied automatically and can't be configured.
   - **Profile Name**: Enter a name of up to 128 characters for the watermark profile.
   - **Header Text** (Optional): Enter up to 50 characters for the watermark header.
   - **Footer Text** (Optional): Enter up to 50 characters for the watermark footer.
@@ -4879,10 +4833,6 @@ You can use watermark profiles as part of your SaaS Security Data at Rest Scanni
 [Image: Adding a watemark profile]
 
 [Image: Editing an existing watemark profile]
-
-<div class="subc"> <p> <a class="ck-anchor" id="edit-watermark-profile-dialog"></a><img src="/downloads/zia/policies/saas-security/data-rest-scanning-policies/rights-management/adding-editing-watermark-profiles/edit-watermark-xc.png" data-entity-uuid="0" data-entity-type="image" alt="The Edit Watermark Profile window where you can add details, header and footer, and watermark text" title="Edit Watermark Profile" width="795" height="796"> </p>
-
-<div class="subc"> <p> <a class="ck-anchor" id="add-watermark-profile-dialog"></a><img src="/downloads/zia/policies/saas-security/data-rest-scanning-policies/rights-management/adding-editing-watermark-profiles/add-watermark-xc.png" data-entity-uuid="0" data-entity-type="image" alt="The Add Watermark Profile window where you can add details, header and footer, and watermark text" title="Add Watermark Profile" width="800" height="795"> </p>
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -12407,4 +12357,58 @@ To configure a TCP NSS feed for Email DLP logs:
 
 - **Policy Action**: Use this filter to limit the logs to transactions that were either allowed or blocked by the Zscaler service. Select **Custom Header Insertion** to limit the logs to transactions that resulted in a different action (e.g., quarantine) taken by the email application (e.g., Microsoft Exchange) as defined by a custom header (e.g., X-Zscaler-Scan:Quarantine).
 - **Severity**: Use this filter to limit the logs to transactions associated with a specific DLP rule severity as configured in the Outbound Email Policy. Multiple selections are allowed.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/adding-tcp-nss-feeds-endpoint-dlp-logs","lastmod":"2026-11-11T20:06Z","nid":"1461931"} -->
+## Adding TCP NSS Feeds for Endpoint DLP Logs
+
+- Source: https://help.zscaler.com/zia/adding-tcp-nss-feeds-endpoint-dlp-logs
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Adding TCP NSS Feeds > Adding TCP NSS Feeds for Endpoint DLP Logs
+- Last modified: 2026-11-11T20:06Z
+- Summary: How to add TCP NSS feeds for Endpoint Data Loss Prevention (DLP) logs in the Zscaler Admin Console.
+
+You can configure up to 16 TCP Nanolog Streaming Service (NSS) feeds to specify the data from the Endpoint Data Loss Prevention (DLP) logs that the NSS sends to the security information and event management (SIEM) system.
+
+A large number of filters or complex filters, such as string searches, can impact the NSS performance. Before you start configuring a feed for Endpoint DLP logs, consider the [guidelines for configuring feeds](https://help.zscaler.com/zia/general-guidelines-nss-feeds-and-feed-formats).
+
+To configure a TCP NSS feed for Endpoint DLP logs:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer** > **Log Streaming** > **Internet Log Streaming** - **Nanolog Streaming Service**.
+2. On the **NSS Feeds** tab, click **Add TCP NSS Feed**. The **Add TCP NSS Feed** window appears.
+3. In the**Add TCP NSS Feed** window:
+  - **Feed Name:**Enter the name of the feed. Each feed is a connection between the NSS and your SIEM.
+  - **NSS Type**: **NSS for Web** is selected by default.
+  - **NSS Server**:Select an NSS server from the list. A [configured NSS server](https://help.zscaler.com/zia/adding-nss-servers) is required to add an NSS feed.
+  - **Status:**The NSS feed is **Enabled** by default. Select **Disabled** if you want to activate it at a later time.
+  - **SIEM Destination Type**: Select the type of destination:
+    - **SIEM IP Address**:Appears when **IP Address** is selected as the destination type.Enter the IP address of the SIEM to which the logs are streamed.
+    - **SIEM FQDN**: Appears when **FQDN** is selected as the destination type. Enter the destination for the TCP connection to which the logs are streamed. This allows failover from one IP to the other without manual intervention, but rather relying on updating the DNS entry. NSS re-resolves the FQDN only when the existing connection goes down. This feature cannot be used for DNS-based load balancing.
+  - **SIEM TCP Port**: Enter the port number of the SIEM to which the logs are streamed. Ensure that the SIEM is configured to accept the feed from the NSS.
+  - **SIEM Rate**: Leave as **Unlimited**, unless you need to throttle the output stream due to SIEM licensing or other constraints.
+    - **SIEM Rate Limit (Events per Second)**: Enter an appropriate rate limit for the events per second that you want to be streamed to your SIEM. A limit that is too low for the traffic volume causes log loss. This field is available only if you select **Limited** in the **SIEM Rate**field.
+  - **Log Type**:Select **Endpoint DLP**.
+  - **Feed Output Type**:The output is a comma-separated (**CSV**) list by default. Select **Tab-separated**to create a tab-separated list. Select **Custom**to use a different delimiter, such as a dash, and enter the delimiter when you specify the **Feed Output Format**.
+  - **Feed Escape Character**: The Zscaler service hex encodes all non-printable ASCII characters that are in URLs when it sends logs to the NSS. Any URL character that is less than 0x21, or above 0x7E, is encoded as `%HH`. This ensures that your SIEM is able to parse the URLs in case they contain non-printable characters. For example, a `\n` char in a URL is encoded as `%0A`, and a space is encoded as `%20`. In this field, you can specify additional characters that you want to encode. For example, enter a comma (`,`) to encode it as `%2C`. This is useful if you are using this character as your delimiter and want to ensure it does not cause erroneous delimitation. Note that the service encodes characters in URLs, hostnames, and referrer URLs only. If custom encoding is done for a record, the `%s{eedone}` field is `YES` for that record.
+  - **Feed Output Format**:These are the fields that display in the output. You can edit the default list and if you select **Custom**as the **Feed Output Type**, change the delimiter as well. To learn more about the available fields and their syntax, see [NSS Feed Output Format: Endpoint DLP Logs](https://help.zscaler.com/zia/nss-feed-output-format-endpoint-dlp-logs).
+  - **Time Zone**:By default, this is set to the organization's time zone. The time zone you set applies to the time field in the output file. The time zone automatically adjusts to changes in daylight saving in the specific time zone. The configured time zone can be output to the logs as a separate field. The list of time zones is derived from the IANA Time Zone database. Direct GMT offsets can also be specified.
+  - **Duplicate Logs**: To ensure that no logs are skipped during downtime, specify the number of minutes that the NSS sends duplicate logs. Zscaler recommends setting the number to 5 minutes, or more if required. This allows the NSS to send up to 60 minutes (one hour) of logs to the SIEM after the connection is restored. To learn more, see [General Guidelines for NSS Feeds and Feed Formats](https://help.zscaler.com/zia/general-guidelines-nss-feeds-and-feed-formats#duplicate-logs-example).
+4. Define the filters:
+  - Who
+  - File Type
+  - DLP
+5. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
+
+- **File Type Category**: Use this filter to limit the logs based on the [file type categories](https://help.zscaler.com/zia/about-file-type-control) that were detected from the content. Multiple selections are allowed.
+- **File Type**: Use this filter to limit the logs based on the [file types](https://help.zscaler.com/zia/about-file-type-control) that were detected from the content. Multiple selections are allowed.
+
+- **Users**: Use this filter to limit the logs to specific users who generated transactions. You can search for users by username or email address. Click **Select All** to select all results. Deleted users appear with a strikethrough line. Select **Hide Deleted** to hide these deleted users from the list.
+- **Departments**: Use this filter to limit the logs to specific departments that generated transactions. You can search for departments. Click **Select All** to select all results. Deleted departments appear with a strikethrough line. Select **Hide Deleted** to hide these deleted departments from the list.
+
+- **DLP Engines**: Use this filter to limit the logs to transactions in which data leakage was detected based on specific [DLP engines](https://help.zscaler.com/zia/about-dlp-engines). Multiple selections are allowed.
+- **DLP Dictionaries**: Use this filter to limit the logs to transactions in which data leakage was detected based on specific [DLP dictionaries](https://help.zscaler.com/zia/about-dlp-dictionaries). Multiple selections are allowed.
+- **Severity**: Use this filter to limit the logs based on the severity of the incidents detected by the [Endpoint DLP](https://help.zscaler.com/zia/about-endpoint-dlp) policy. Multiple selections are allowed.
+- **Record Type**: Use this filter to limit the logs based on record type. DLP incidents are user activities in which DLP policy rules were violated. Sensitive activities are activities in which movement of sensitive data was detected based on the file content. Multiple selections are allowed.
 <!-- /ZS-ARTICLE -->

@@ -1,62 +1,8 @@
 # Zscaler Help — ZIA — Internet & SaaS (part 3)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-11-30 12:14 UTC
-Articles in this file: 104
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/adding-tcp-nss-feeds-endpoint-dlp-logs","lastmod":"2026-11-11T20:06Z","nid":"1461931"} -->
-## Adding TCP NSS Feeds for Endpoint DLP Logs
-
-- Source: https://help.zscaler.com/zia/adding-tcp-nss-feeds-endpoint-dlp-logs
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Adding TCP NSS Feeds > Adding TCP NSS Feeds for Endpoint DLP Logs
-- Last modified: 2026-11-11T20:06Z
-- Summary: How to add TCP NSS feeds for Endpoint Data Loss Prevention (DLP) logs in the Zscaler Admin Console.
-
-You can configure up to 16 TCP Nanolog Streaming Service (NSS) feeds to specify the data from the Endpoint Data Loss Prevention (DLP) logs that the NSS sends to the security information and event management (SIEM) system.
-
-A large number of filters or complex filters, such as string searches, can impact the NSS performance. Before you start configuring a feed for Endpoint DLP logs, consider the [guidelines for configuring feeds](https://help.zscaler.com/zia/general-guidelines-nss-feeds-and-feed-formats).
-
-To configure a TCP NSS feed for Endpoint DLP logs:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer** > **Log Streaming** > **Internet Log Streaming** - **Nanolog Streaming Service**.
-2. On the **NSS Feeds** tab, click **Add TCP NSS Feed**. The **Add TCP NSS Feed** window appears.
-3. In the**Add TCP NSS Feed** window:
-  - **Feed Name:**Enter the name of the feed. Each feed is a connection between the NSS and your SIEM.
-  - **NSS Type**: **NSS for Web** is selected by default.
-  - **NSS Server**:Select an NSS server from the list. A [configured NSS server](https://help.zscaler.com/zia/adding-nss-servers) is required to add an NSS feed.
-  - **Status:**The NSS feed is **Enabled** by default. Select **Disabled** if you want to activate it at a later time.
-  - **SIEM Destination Type**: Select the type of destination:
-    - **SIEM IP Address**:Appears when **IP Address** is selected as the destination type.Enter the IP address of the SIEM to which the logs are streamed.
-    - **SIEM FQDN**: Appears when **FQDN** is selected as the destination type. Enter the destination for the TCP connection to which the logs are streamed. This allows failover from one IP to the other without manual intervention, but rather relying on updating the DNS entry. NSS re-resolves the FQDN only when the existing connection goes down. This feature cannot be used for DNS-based load balancing.
-  - **SIEM TCP Port**: Enter the port number of the SIEM to which the logs are streamed. Ensure that the SIEM is configured to accept the feed from the NSS.
-  - **SIEM Rate**: Leave as **Unlimited**, unless you need to throttle the output stream due to SIEM licensing or other constraints.
-    - **SIEM Rate Limit (Events per Second)**: Enter an appropriate rate limit for the events per second that you want to be streamed to your SIEM. A limit that is too low for the traffic volume causes log loss. This field is available only if you select **Limited** in the **SIEM Rate**field.
-  - **Log Type**:Select **Endpoint DLP**.
-  - **Feed Output Type**:The output is a comma-separated (**CSV**) list by default. Select **Tab-separated**to create a tab-separated list. Select **Custom**to use a different delimiter, such as a dash, and enter the delimiter when you specify the **Feed Output Format**.
-  - **Feed Escape Character**: The Zscaler service hex encodes all non-printable ASCII characters that are in URLs when it sends logs to the NSS. Any URL character that is less than 0x21, or above 0x7E, is encoded as `%HH`. This ensures that your SIEM is able to parse the URLs in case they contain non-printable characters. For example, a `\n` char in a URL is encoded as `%0A`, and a space is encoded as `%20`. In this field, you can specify additional characters that you want to encode. For example, enter a comma (`,`) to encode it as `%2C`. This is useful if you are using this character as your delimiter and want to ensure it does not cause erroneous delimitation. Note that the service encodes characters in URLs, hostnames, and referrer URLs only. If custom encoding is done for a record, the `%s{eedone}` field is `YES` for that record.
-  - **Feed Output Format**:These are the fields that display in the output. You can edit the default list and if you select **Custom**as the **Feed Output Type**, change the delimiter as well. To learn more about the available fields and their syntax, see [NSS Feed Output Format: Endpoint DLP Logs](https://help.zscaler.com/zia/nss-feed-output-format-endpoint-dlp-logs).
-  - **Time Zone**:By default, this is set to the organization's time zone. The time zone you set applies to the time field in the output file. The time zone automatically adjusts to changes in daylight saving in the specific time zone. The configured time zone can be output to the logs as a separate field. The list of time zones is derived from the IANA Time Zone database. Direct GMT offsets can also be specified.
-  - **Duplicate Logs**: To ensure that no logs are skipped during downtime, specify the number of minutes that the NSS sends duplicate logs. Zscaler recommends setting the number to 5 minutes, or more if required. This allows the NSS to send up to 60 minutes (one hour) of logs to the SIEM after the connection is restored. To learn more, see [General Guidelines for NSS Feeds and Feed Formats](https://help.zscaler.com/zia/general-guidelines-nss-feeds-and-feed-formats#duplicate-logs-example).
-4. Define the filters:
-  - Who
-  - File Type
-  - DLP
-5. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
-
-- **File Type Category**: Use this filter to limit the logs based on the [file type categories](https://help.zscaler.com/zia/about-file-type-control) that were detected from the content. Multiple selections are allowed.
-- **File Type**: Use this filter to limit the logs based on the [file types](https://help.zscaler.com/zia/about-file-type-control) that were detected from the content. Multiple selections are allowed.
-
-- **Users**: Use this filter to limit the logs to specific users who generated transactions. You can search for users by username or email address. Click **Select All** to select all results. Deleted users appear with a strikethrough line. Select **Hide Deleted** to hide these deleted users from the list.
-- **Departments**: Use this filter to limit the logs to specific departments that generated transactions. You can search for departments. Click **Select All** to select all results. Deleted departments appear with a strikethrough line. Select **Hide Deleted** to hide these deleted departments from the list.
-
-- **DLP Engines**: Use this filter to limit the logs to transactions in which data leakage was detected based on specific [DLP engines](https://help.zscaler.com/zia/about-dlp-engines). Multiple selections are allowed.
-- **DLP Dictionaries**: Use this filter to limit the logs to transactions in which data leakage was detected based on specific [DLP dictionaries](https://help.zscaler.com/zia/about-dlp-dictionaries). Multiple selections are allowed.
-- **Severity**: Use this filter to limit the logs based on the severity of the incidents detected by the [Endpoint DLP](https://help.zscaler.com/zia/about-endpoint-dlp) policy. Multiple selections are allowed.
-- **Record Type**: Use this filter to limit the logs based on record type. DLP incidents are user activities in which DLP policy rules were violated. Sensitive activities are activities in which movement of sensitive data was detected based on the file content. Multiple selections are allowed.
-<!-- /ZS-ARTICLE -->
+Generated: 2026-12-04 00:46 UTC
+Articles in this file: 106
 
 ---
 
@@ -5934,8 +5880,8 @@ Replace option `restart` with `stop` and `start` as required.
 ## Configuring Advanced Policy Settings
 
 - Source: https://help.zscaler.com/zia/configuring-advanced-policy-settings
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > URL Filtering > Configuring Advanced Policy Settings
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > URL Filtering > Configuring Advanced Policy Settings
 - Last modified: 2026-10-21T15:03Z
 - Summary: How to configure the advanced policy settings for Internet & SaaS (ZIA).
 
@@ -6024,8 +5970,6 @@ The Webex Connect application is not part of the Webex option.
 
 [Image: Advanced Policy Settings page - UCaaS]
 
-<p> <img src="/downloads/zia/policies/url-filtering/configuring-advanced-policy-settings/UCAAS.png" data-entity-uuid="0" data-entity-type="image" alt="UCaaS section with toggles for the available applications" title="UCaaS One Click Options" width="976" height="529"> </p>
-
 In the **Gen AI Prompt Configuration** section, you can categorize and store the prompts for Generative AI (Gen AI) applications:
 
 Gen AI prompts are a series of instructions that are provided as input to Gen AI applications to get the desired response from them. The Zscaler service categorizes and stores prompts for Gen AI applications. Enabling the following options allows Zscaler to categorize and store the prompts for the respective applications:
@@ -6059,8 +6003,6 @@ Zscaler inspects bidirectional WebSocket traffic carrying supported content acro
 Zscaler's DLP inspection and prompt capture capabilities are currently limited to Microsoft Copilot Chat. Support for Microsoft Copilot embedded within Microsoft Office applications is currently unavailable.
 
 [Image: Advanced Policy Settings page - Gen AI Prompt Configuration]
-
-<p> <img src="/downloads/zia/policies/url-filtering/configuring-advanced-policy-settings/Gen%20AI%20Prompt.png" data-entity-uuid="0" data-entity-type="image" alt="Gen AI Prompt Configuration section with toggles for the available applications" title="Generative AI Prompt Options" width="646" height="1013"> </p>
 
 [Image: Sign On tab allows you to sign in to an application]
 <!-- /ZS-ARTICLE -->
@@ -7492,8 +7434,8 @@ See image.
 ## Configuring Custom URL Categories
 
 - Source: https://help.zscaler.com/zia/configuring-custom-url-categories
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > URL Filtering > Configuring Custom URL Categories
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > URL Filtering > Configuring Custom URL Categories
 - Last modified: 2026-10-28T01:34Z
 - Summary: Information on how to create and configure custom URL categories in the Zscaler Admin Console.
 
@@ -7523,7 +7465,7 @@ To add a custom URL category:
   - **Keywords Retaining Parent Category**: Enter the keywords you want to add to this custom category and click **Add Items**. To add multiple entries, press `Enter` after each entry. For item lists, you can view up to 500 items on a page; filter the list by searching for a word, phrase, or number contained in an item; and remove all items from the list (**Remove All**) or only items from a specific page (**Remove Page**). If you select **Remove All** or **Remove Page**, a confirmation window appears. URLs that match the keywords are added to the custom category and also retained under their original parent category. For example, if you create a custom URL category that includes "gambling" as a keyword retaining parent category, a site like www.gambling.com is covered by policies that reference this custom category as well as by policies that reference its parent URL category (Gambling). Policies including keywords retaining parent category trigger if the keyword is a full or partial match of the URI. Keywords retaining parent category must be between 3 and 255 characters. Adding keywords in the URLs belonging to the **Miscellaneous or Unknown** category to the **Keywords retaining parent category** in a URL category only categorizes the URLs under the respective URL category and not under **Miscellaneous or Unknown**.
   - **Custom IP Ranges**:Enter the IP ranges you want to add to this custom category and click **Add Items**. This field is not available by default. Contact Zscaler Support to enable it. Also, IPv6 ranges are not supported for this field. Add IP ranges to this field if you want to override the category or to create your own denylist or allowlist of IP ranges. IP ranges added to custom IP ranges do not remain mapped to the category in the Zscaler URL database, also called the parent category. So these IP ranges are covered by policies that reference this specific custom category, but not by policies that reference their parent category. For example, if you enter `13.107.6.152/31` used for Microsoft 365 here, this IP range is no longer covered by policies that reference its parent URL category (Professional Services). To add multiple entries, press `Enter` after each entry. For item lists, you can view up to 500 items on a page; filter the list by searching for a word, phrase, or number contained in an item; and remove the first 25,000 items from the list (**Remove 25K Items**) or only items from a specific page (**Remove Page**). If you select **Remove 25K Items** or **Remove Page**, a confirmation window appears.
   - **IP Ranges Retaining Parent Category**: Enter the IP ranges you want to add to this custom category and click **Add Items**. IPv6 ranges are not supported for this field. IP ranges retaining parent category remain mapped to their parent category. So these IP ranges are covered by policies that reference the parent category and this custom category. For example, if you enter `13.107.6.152/31` used for Microsoft 365 here, this IP range is covered by policies that reference this custom category and its parent URL category (Professional Services). To add multiple entries, press `Enter` after each entry. For item lists, you can view up to 500 items on a page; filter the list by searching for a word, phrase, or number contained in an item; and remove the first 25,000 items from the list (**Remove 25K Items**) or only items from a specific page (**Remove Page**). If you select **Remove 25K Items** or **Remove Page**, a confirmation window appears. Adding IP ranges belonging to the **Miscellaneous or Unknown** category to the **IP Ranges Retaining Parent Category** in a URL category only categorizes the IP ranges under the respective URL category and not under **Miscellaneous or Unknown**.
-  - **Description**: (Optional) Enter additional notes or information. The description cannot exceed 256 characters. <li class="mb-1" data-list-item-id="e6569b5b054a10d56564c37a11abff96f"> <p> <strong>URL Type</strong>: Select one of the following URL types: </p> <ul class="triangle"> <li class="mb-1" data-list-item-id="ec2883d318cb63c8e8999844cbdbc867f"> <a href="#exact">Exact</a> </li> <li class="mb-1" data-list-item-id="e2189a7637a17151c62fff297bb88d975"> <a href="#regex">Regex</a> </li> </ul> <p class="note"> To enable the Regex feature, contact Zscaler Support. </p> </li>
+  - **Description**: (Optional) Enter additional notes or information. The description cannot exceed 256 characters.
 4. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
 
 ## Scope Examples
@@ -7546,8 +7488,6 @@ Test Category has the following **Administrator Operational Scope**:
 - **Location**: Selected locations are London and Paris.
 
 Admin A has a Location Group scope of England. The England location group contains London and Manchester. Admin A can edit all of Test Category, with the exception of its operational scope.
-
-<div class="subc"> <p> <a class="ck-anchor" id="exact"></a>Complete the following fields for the Exact URL type: </p> <ul> <li data-list-item-id="e120b4cb74936742676184dc82caa9af5"> <p> <strong>Custom URLs</strong>:<strong> </strong>Enter the URLs or IP addresses you want to add to this custom category and click <strong>Add Items</strong>. </p> <p class="note"> The IP addresses entered can only match if you directly access the IP address in the URL (e.g., https://192.168.1.10). This field supports IPv6 addresses either in full or short form (e.g., 2041:0000:140f:0000:0000:0000:875b:131b or 2041:0000:140f::875b:131b). </p> <p> Add URLs or IP addresses to this field if you want to override the category or to create your own denylist or allowlist of URLs or IP addresses. </p> <p> URLs or IP addresses added to Custom URLs do not remain mapped to the category in the Zscaler URL database, also called the parent category. So these URLs or IP addresses are covered by policies that reference this specific custom category, but not by policies that reference their parent category. For example, if you enter <code>www.amazon.com</code> here, this site is no longer covered by policies that reference its parent URL category (Online Shopping). </p> <p> To add multiple entries, press <code>Enter</code> after each entry. For item lists, you can view up to 500 items on a page; filter the list by searching for a word, phrase, or number contained in an item; and remove the first 25,000 items from the list (<strong>Remove 25K Items</strong>) or only items from a specific page (<strong>Remove Page</strong>). If you select <strong>Remove 25K Items</strong> or <strong>Remove Page</strong>, a confirmation window appears. </p> <p class="note"> To learn how to find the parent category of a given URL, see <a href="/zia/lookup-urls-admin-portal" target="_blank">Looking up URLs in the Zscaler Admin Console</a>.<span style="color:#ff0000;"> </span>For guidance on entering URLs, see the <a href="/zia/url-format-guidelines" target="_blank">URL format guidelines</a>. </p> </li> <li class="mb-1" data-list-item-id="e28f7ff47b9e251e0ac530c5df24702a1"> <p> <strong>URLs Retaining Parent Category</strong>: Enter the URLs or IP addresses you want to add to this custom category and click <strong>Add Items</strong>. </p> <p class="note"> The IP addresses entered can only match if you directly access the IP address in the URL (e.g., https://192.168.1.10). This field supports IPv6 addresses either in full or short form (e.g., 2041:0000:140f:0000:0000:0000:875b:131b or 2041:0000:140f::875b:131b). </p> <p> URLs retaining parent category remain mapped to their parent category. So these URLs or IP addresses are covered by policies that reference the parent category and this custom category. For example, if you enter <code>www.amazon.com</code> here, this site is covered by policies that reference this custom category and its parent URL category (Online Shopping). </p> <p> To add multiple entries, press <code>Enter</code> after each entry. For item lists, you can view up to 500 items on a page; filter the list by searching for a word, phrase, or number contained in an item; and remove the first 25,000 items from the list (<strong>Remove 25K Items</strong>) or only items from a specific page (<strong>Remove Page</strong>). If you select <strong>Remove 25K Items</strong> or <strong>Remove Page</strong>, a confirmation window appears. </p> <p> If you add already categorized URLs or IP addresses to the <strong>Miscellaneous or Unknown</strong> category in the <strong>URLs retaining parent category</strong> field, the system only categorizes URLs or IP addresses under the pre-existing URL category and not under the <strong>Miscellaneous or Unknown</strong> category. For example, if you add www.blogs.com belonging to the <strong>Blogs</strong> category to the <strong>Miscellaneous or Unknown</strong> category in the <strong>URLs retaining parent category</strong> field, and if you had a policy that blocked the <strong>Miscellaneous or Unknown</strong> category, then www.blogs.com is not blocked as it's categorized only under the <strong>Blogs</strong> category and not under the <strong>Miscellaneous or Unknown</strong> category. </p> </li> <li data-list-item-id="e39c3fc9a8859645bedba452993894873"> <p> <strong>Review Matches</strong>: Select this drop-down menu to see if either the URLs or wildcard domains added in this custom URL category match any other custom categories with either the corresponding wildcard or a specific match, respectively. Choose a matching category if you want to add the URLs or wildcard domains to it. </p> <p> For example, if you add a specific URL (test.example.com) to the custom category CAT A, and the custom category CAT B contains a wildcard URL (.example.com), then the system recognizes that the specific URL also matches the wildcard in the category CAT B and gives you the option to add it to CAT B, and vice versa. </p> <p class="note"> This drop-down menu appears when you add a URL or an IP address either to the <strong>Custom URLs </strong>or <strong>URLs Retaining Parent Category </strong>field. </p> </li> <li data-list-item-id="e10adb7d7f0f093ec7b95ae7d7d17471f"> <p> <strong>Custom Keywords</strong>: Enter keywords that you want to add to this custom category and click <strong>Add Items</strong>. </p> <p> To add multiple entries, press <code>Enter</code> after each entry. For item lists, you can view up to 500 items on a page; filter the list by searching for a word, phrase, or number contained in an item; and remove all items from the list (<strong>Remove All</strong>) or only items from a specific page (<strong>Remove Page</strong>). If you select <strong>Remove All</strong> or <strong>Remove Page</strong>, a confirmation window appears. </p> <p> URLs that match the keywords are added to the custom category but are not retained under their original parent category. For example, if you create a custom URL category that includes "gambling" as a custom keyword, a site like www.gambling.com is only covered by policies that reference this custom category. It's not covered by policies that reference its parent URL category (Gambling). </p> <p> Policies including custom keywords trigger if the keyword is a full or partial match of the URI. For example, if you had a policy that blocked a URL category that included "gambling", then www.gambling101.com and www.gambling.com would both be blocked. In addition, as custom keywords apply to the entire URI, if you went to www.google.com and searched for "gambling", the search results would also be blocked since the word gambling appears in the URI (https://www.google.com/search?q=<span style="color:#000000;"><em>gambling</em>&amp;oq=<em>gambling</em></span>&amp;aqs=chrome..69i57j0l4.2767j0j8&amp;sourceid=chrome&amp;ie=UTF-8). </p> <p> Custom keywords must be between 3 and 255 characters. </p> </li> <li data-list-item-id="ef2d88e6bf5491859607cd8e0dc4c0395"> <p> <strong>Keywords Retaining Parent Category</strong>: Enter the keywords you want to add to this custom category and click <strong>Add Items</strong>. </p> <p> To add multiple entries, press <code>Enter</code> after each entry. For item lists, you can view up to 500 items on a page; filter the list by searching for a word, phrase, or number contained in an item; and remove all items from the list (<strong>Remove All</strong>) or only items from a specific page (<strong>Remove Page</strong>). If you select <strong>Remove All</strong> or <strong>Remove Page</strong>, a confirmation window appears. </p> <p> URLs that match the keywords are added to the custom category and also retained under their original parent category. For example, if you create a custom URL category that includes "gambling" as a keyword retaining parent category, a site like www.gambling.com is covered by policies that reference this custom category as well as by policies that reference its parent URL category (Gambling). </p> <p> Policies including keywords retaining parent category trigger if the keyword is a full or partial match of the URI. </p> <p> Keywords retaining parent category must be between 3 and 255 characters. </p> <p class="note"> Adding keywords in the URLs belonging to the <strong>Miscellaneous or Unknown</strong> category to the <strong>Keywords retaining parent category</strong> in a URL category only categorizes the URLs under the respective URL category and not under <strong>Miscellaneous or Unknown</strong>. </p> </li> <li data-list-item-id="eb44f417343b4531cd4c14f9e2ace94fb"> <p> <strong>Custom IP Ranges</strong>:<strong> </strong>Enter the IP ranges you want to add to this custom category and click <strong>Add Items</strong>. </p> <p class="note"> This field is not available by default. Contact Zscaler Support to enable it. Also, IPv6 ranges are not supported for this field. </p> <p> Add IP ranges to this field if you want to override the category or to create your own denylist or allowlist of IP ranges. </p> <p> IP ranges added to custom IP ranges do not remain mapped to the category in the Zscaler URL database, also called the parent category. So these IP ranges are covered by policies that reference this specific custom category, but not by policies that reference their parent category. For example, if you enter <code>13.107.6.152/31</code> used for Microsoft 365 here, this IP range is no longer covered by policies that reference its parent URL category (Professional Services). </p> <p> To add multiple entries, press <code>Enter</code> after each entry. For item lists, you can view up to 500 items on a page; filter the list by searching for a word, phrase, or number contained in an item; and remove the first 25,000 items from the list (<strong>Remove 25K Items</strong>) or only items from a specific page (<strong>Remove Page</strong>). If you select <strong>Remove 25K Items</strong> or <strong>Remove Page</strong>, a confirmation window appears. </p> </li> <li data-list-item-id="eaaa1b4a7641332b3d88d5e0862572874"> <p> <strong>IP Ranges Retaining Parent Category</strong>: Enter the IP ranges you want to add to this custom category and click <strong>Add Items</strong>. </p> <p class="note"> IPv6 ranges are not supported for this field. </p> <p> IP ranges retaining parent category remain mapped to their parent category. So these IP ranges are covered by policies that reference the parent category and this custom category. For example, if you enter <code>13.107.6.152/31</code> used for Microsoft 365 here, this IP range is covered by policies that reference this custom category and its parent URL category (Professional Services). </p> <p> To add multiple entries, press <code>Enter</code> after each entry. For item lists, you can view up to 500 items on a page; filter the list by searching for a word, phrase, or number contained in an item; and remove the first 25,000 items from the list (<strong>Remove 25K Items</strong>) or only items from a specific page (<strong>Remove Page</strong>). If you select <strong>Remove 25K Items</strong> or <strong>Remove Page</strong>, a confirmation window appears. </p> <p class="note"> Adding IP ranges belonging to the <strong>Miscellaneous or Unknown</strong> category to the <strong>IP Ranges Retaining Parent Category</strong> in a URL category only categorizes the IP ranges under the respective URL category and not under <strong>Miscellaneous or Unknown</strong>. </p> </li> </ul> <p> <img src="/downloads/zia/policies/url-filtering/configuring-custom-url-categories/Add-URL-Category-Window-Exact.png" data-entity-uuid="0" data-entity-type="image" alt="Add URL Category Window" title="Add URL Category Window with Exact URL Type" width="754" height="1310"> </p> </div> <div class="subc"> <p> <a class="ck-anchor" id="regex"></a>Complete the following fields for the Regex URL type: </p> <ul> <li data-list-item-id="e5031546b0509868ca5f8bcf70f996c32"> <p> <strong>Patterns</strong>: Enter patterns that you want to add to this custom category and click <strong>Add Items</strong>. </p> <p> To add multiple entries, press <code>Enter</code> after each entry. For item lists, you can view up to 256 items on a page; filter the list by searching for a word, phrase, or number contained in an item; and remove the first 256 items from the list (<strong>Remove All</strong>) or only items from a specific page (<strong>Remove Page</strong>). If you select <strong>Remove All</strong> or <strong>Remove Page</strong>, a confirmation window appears. </p> <p> URLs that match the patterns are added to the custom category but are not retained under their original parent category. For example, if you create a custom URL category that includes "[0-9][0-9][0-9]" three-digit pattern as a URL subdomain in the URL <code>www.microsoft.[0-9][0-9][0-9].teams.com</code>, then <code>www.microsoft.</code><span style="color:#FD4239;"><code>&lt;with all possible three-digit combinations&gt;</code></span><code>.teams.com</code> like <code>www.microsoft.508.teams.com</code> are covered by policies that reference this custom category. It's not covered by policies that reference its parent URL category (Corporate Marketing). </p> <p> Policies including patterns trigger if the pattern is a full or partial match of the URI. For example, if you had a policy that blocked a URL category that included "[0-9][0-9][0-9]" as a subdomain pattern, then <code>www.microsoft.508.teams.com</code> and <code>www.microsoft.84.teams.com</code> would both be blocked. In addition, as patterns apply to the entire URI, if you went to <code>www.google.com</code> and searched for <code>www.microsoft.508.teams.com</code>, then the search results would also be blocked since the three-digit number appears in the URI (https://www.google.com/search?q=www.microsoft.<span style="color:hsl(107,69%,36%);">508</span>.teams.com&amp;safe=active&amp;sca_esv=60584680c5ec3be5&amp;rlz=1C1GCEA_enIN990IN990&amp;oq=www.microsoft.<span style="color:hsl(107,69%,36%);">508</span>.teams.com&amp;sclient=gws-wiz-serp). </p> <p> Patterns must be between 3 and 255 characters. </p> </li> <li data-list-item-id="effd6387236037bcde734681b895055c9"> <p> <strong>Patterns Retaining Parent Category</strong>: Enter the patterns you want to add to this custom category and click <strong>Add Items</strong>. </p> <p> To add multiple entries, press <code>Enter</code> after each entry. For item lists, you can view up to 256 items on a page; filter the list by searching for a word, phrase, or number contained in an item; and remove the first 256 items from the list (<strong>Remove All</strong>) or only items from a specific page (<strong>Remove Page</strong>). If you select <strong>Remove All</strong> or <strong>Remove Page</strong>, a confirmation window appears. </p> <p> URLs that match the patterns are added to the custom category and also retained under their original parent category. For example, if you create a custom URL category that includes <code>www.microsoft.[0-9][0-9][0-9].teams.com</code> as a pattern retaining parent category, a site like <code>www.microsoft.508.teams.com</code> is covered by policies that reference this custom category as well as by policies that reference its parent URL category (Corporate Marketing). </p> <p> Policies including patterns retaining parent category trigger if the pattern is a full or partial match of the URI. </p> <p> Patterns retaining parent category must be between 3 and 255 characters. </p> <ul class="triangle"> <li data-list-item-id="eaf8051863b090286b1f9f60c8fa71428"> <a href="#regex-req-table">Regex Support Requirements</a> </li> </ul> </li> </ul> <p> <img src="/downloads/zia/policies/url-filtering/configuring-custom-url-categories/Add-URL-Category-Window-Regex.png" data-entity-uuid="0" data-entity-type="image" alt="Add URL Category Window" title="Add URL Category Window with Regex URL Type" width="767" height="947"> </p> </div> <div class="subc"> <table class="table"> <thead> <tr> <th> <a class="ck-anchor" id="regex-req-table"></a>Regex Type </th> <th> Syntax </th> <th> Example </th> </tr> </thead> <tbody> <tr> <td> Character classes </td> <td> \w (alphanumeric), \d (digits), \s (whitespace), [^...] (negated sets) </td> <td> N/A </td> </tr> <tr> <td> Quantifiers </td> <td> *, +, ?, {n}, {n,m} (repetition patterns) </td> <td> N/A </td> </tr> <tr> <td> Assets </td> <td> ^/assets/(?:images|css|js)/(?:\S+?)(?:\.\w+)?$ </td> <td> N/A </td> </tr> <tr> <td> Domain names </td> <td> [a-z0-9-]+\.[a-z]{2,} </td> <td> wikipedia.org - matches any website with alphanumeric characters, hyphens, and TLD </td> </tr> <tr> <td> Subdomains </td> <td> ([a-z0-9-]+\.)+?[a-z]{2,} or ^test\d{3}\.example\.com$ </td> <td> news.bbc.com or test123.example.com </td> </tr> <tr> <td> Paths and parameters </td> <td> /[^?]* </td> <td> /articles/technology - matches basic path without parameters </td> </tr> <tr> <td> File extensions </td> <td> \.[a-z]+$ </td> <td> .pdf - matches an extension at the end of a URL </td> </tr> <tr> <td> Directories </td> <td> /directory/ </td> <td> /images/ - matches a specific directory within the path </td> </tr> </tbody> </table> </div>
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -9742,8 +9682,8 @@ echo "🎉 All steps completed successfully! The combined PEM file is located at
 ## Configuring DLP Notification Templates
 
 - Source: https://help.zscaler.com/zia/configuring-dlp-notification-templates
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Data Loss Prevention > Notification Templates > Configuring DLP Notification Templates
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > Notification Templates > Configuring DLP Notification Templates
 - Last modified: 2026-11-05T08:30Z
 - Summary: How to configure Data Loss Prevention (DLP) notification templates within the Zscaler Admin Console.
 
@@ -11976,4 +11916,200 @@ In the **What is being accessed**section:
 [Image: Enabling or disabling notification for an Endpoint DLP rule and selecting Notification message]
 
 [Image: Screenshot of an Endpoint Policy exception rule using predefined Zscaler DLP engines]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/configuring-euns-cloud-app-control","lastmod":"2026-09-15T12:36Z","nid":"1486501"} -->
+## Configuring EUNs for Cloud App Control
+
+- Source: https://help.zscaler.com/zia/configuring-euns-cloud-app-control
+- Product: Internet & SaaS
+- Path: Internet & SaaS Help > Authentication & Administration > End User Notifications (EUNs) > Zscaler Client Connector EUNs > Configuring EUNs for Cloud App Control
+- Last modified: 2026-09-15T12:36Z
+- Summary: How to customize notification messages for Zscaler Client Connector-based EUNs triggered by Cloud App Control policy in the Zscaler Admin Console.
+
+You can customize the Zscaler Client Connector-based notifications displayed to end users when a [Cloud App Control policy](https://help.zscaler.com/zia/about-cloud-app-control) is triggered by their activity. For example, if your policy blocks users from interacting with or uploading files to AI and ML applications, you can display a notification to users explaining the policy violation when the block occurs. The end user notifications (EUN) are supported only for Block rules under specific conditions where application access is allowed, but certain interactions with the application are blocked (for example, viewing a social networking site is allowed, but posting content is blocked).
+
+These EUNs are triggered by Zscaler service based on your policy configuration and are delivered by Zscaler Client Connector installed on users' endpoints. The Zscaler service provides a default notification for the Cloud App Control policy. You can also create custom messages and associate distinct notifications with individual Cloud App Control rules based on context. To learn more, see [About Zscaler Client Connector-Based End User Notifications](https://help.zscaler.com/zia/about-zscaler-client-connector-based-end-user-notifications).
+
+To create a custom notification message:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **End User Notification** > **End User Notifications**.
+2. Select the **Client Connector** tab.
+3. Click **Add Custom Message**. The **Add Custom Message** drawer appears.
+4. In the **Add Custom Message** drawer: See image.
+  1. Under **General**:
+    - **Name**: Enter a unique name for the custom message.
+    - **Channel**: Select **Cloud Application**.
+  2. Under **Message**, select the language in which you want to customize the notification message from the drop-down menu. A preconfigured message appears for the **Block** policy action in the selected language. In the **Block** field, you can customize the notification message that appears when an end user's activity triggers a Cloud App Control rule and the service blocks the activity. The EUN is supported only for Block rules of the Cloud App Control policy under specific conditions. To learn more, see [Adding Rules to the Cloud App Control Policy](https://help.zscaler.com/zia/adding-rules-cloud-app-control-policy). You can embed links in the message content by using the following format: `__url[Link text | example.com]` (note the double underscore at the beginning). For example, `__url[Learn more | https://acme.com/policy]`. You can also introduce line breaks in the message content by using the `//n` character. When the preconfigured message is modified, a **Reset All** option that allows you to restore the original message appears.
+  3. Under **Additional Information**, select the matched rule details that you want to display in the notification:
+    - **Destination**: Include the destination IP address or domain name that triggered the rule.
+    - **Rule Name**: Include the name of the triggered rule.
+    - **App Activity**: Include the user activity performed in the cloud application that triggered the rule.
+    - **URL**: Include the URL that triggered the rule.
+    - **App Category**: Include the cloud application's category that triggered the rule.
+  4. Under **Preview**, you can view your configured notification message. You can view the full notification by clicking **Show more**. The notification preview also includes the customization made under [Settings](https://help.zscaler.com/zia/configuring-settings-zscaler-client-connector-based-euns), which are general settings applicable to all Zscaler Client Connector-based EUNs.
+5. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
+
+You can edit custom notification messages, but the **Channel** field cannot be modified.
+
+After customizing the notification message, you must enable the EUN for a [Cloud App Control rule](https://help.zscaler.com/zia/adding-rules-cloud-app-control-policy) and associate the appropriate notification message. To learn more, see the [Step-by-Step Configuration Guide for Zscaler Client Connector-Based EUNs](https://help.zscaler.com/zia/step-step-configuration-guide-zscaler-client-connector-based-euns).
+
+[Image: Custom Zscaler Client Connector-based EUN for Cloud Application]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/configuring-euns-dns-control","lastmod":"2026-09-15T12:38Z","nid":"1532833"} -->
+## Configuring EUNs for DNS Control
+
+- Source: https://help.zscaler.com/zia/configuring-euns-dns-control
+- Product: Internet & SaaS
+- Path: Internet & SaaS Help > Authentication & Administration > End User Notifications (EUNs) > Zscaler Client Connector EUNs > Configuring EUNs for DNS Control
+- Last modified: 2026-09-15T12:38Z
+- Summary: How to customize notification messages for Zscaler Client Connector-based EUNs triggered by the DNS Control policy in the Zscaler Admin Console.
+
+When network traffic from your users' devices is blocked by the [DNS Control policy](https://help.zscaler.com/zia/configuring-dns-control-policy) or a DNS redirect is performed, the Zscaler service can notify users of the policy action through Zscaler Client Connector installed on users' endpoints. The Zscaler service provides a default notification message that can be readily associated with policy rules. Additionally, you can create custom messages and associate distinct notification messages with individual DNS Control rules, depending on your requirements. To learn more, see [About Zscaler Client Connector-Based End User Notifications](https://help.zscaler.com/zia/about-zscaler-client-connector-based-end-user-notifications).
+
+- This feature configuration requires Advanced DNS which is provided by the Advanced Firewall.
+- The EUN is supported on Windows devices running Zscaler Client Connector version 4.8 or later over Z-Tunnel 2.0. You must also have configured the required settings in Zscaler Client Connector in the Zscaler Admin Console to display these EUNs for DNS Control. To learn more, see [Configuring Zscaler Client Connector App Profiles](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles).
+
+To add a custom notification message:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **End User Notification** > **End User Notifications**.
+2. Select the **Client Connector** tab.
+3. Click **Add Custom Message**. The **Add Custom Message** drawer appears.
+4. In the **Add Custom Message** drawer: See image.
+  1. Under **General**:
+    - **Name**: Enter a unique name for the custom message.
+    - **Channel**: Select **DNS**.
+  2. Under **Message**, select the language in which you want to customize the notification message from the drop-down menu. Preconfigured messages appear for supported policy actions in the selected language. You can customize this message for each policy action as needed: You can embed links in the message content by using the following format: `__url[``Link text``|``example.com``]` (note the double underscore at the beginning). For example, `__url[Learn more | https://acme.com/policy]`. You can also introduce line breaks in the message content by using the `//n` character. When you modify one or more preconfigured messages, a **Reset All** option appears. Clicking this option restores the original messages for all available actions.
+    - **Block**: Customize the notification message that appears when the service blocks the user activity. The **Block** message applies to both **Block** and **Block with Response Code** actions of the DNS Control policy.
+    - **Redirect Response**: Customize the notification message that appears when a DNS redirect is performed.
+  3. Under **Additional Information**, select the matched rule details that you want to display in the notification:
+    - **Request Category**: The URL category of the DNS request.
+    - **Response Category**: The URL category of the DNS response.
+    - **Resolved IP**: The IP address to which the DNS request was resolved.
+    - **DNS Tunnel**: DNS tunnels and network applications identified in the DNS traffic.
+    - **Requested Domain**: The domain name for which DNS resolution was requested.
+    - **Server IP**: The DNS server IP address.
+    - **Protocol**: The protocol used by the DNS request.
+    - **Resolved IP-Based Country**: The country where the destination server is located.
+  4. Under **Preview**, you can view your configured notification messages by clicking the respective message tabs. You can view the full message by clicking **Show more**. The notification preview also includes the customization made under [Settings](https://help.zscaler.com/zia/configuring-settings-zscaler-client-connector-based-euns), which are general settings applicable to all Zscaler Client Connector-based EUNs.
+5. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
+
+You can edit custom notification messages, but the **Channel** field cannot be modified.
+
+After customizing the notification message, you must enable the EUN for a [DNS Control rule](https://help.zscaler.com/zia/configuring-dns-control-policy) and associate an appropriate notification message. To learn more, see the [Step-by-Step Configuration Guide for Zscaler Client Connector-Based EUNs](https://help.zscaler.com/zia/step-step-configuration-guide-zscaler-client-connector-based-euns).
+
+[Image: Add custom message for DNS channel of Zscaler Client Connector EUN]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/configuring-euns-endpoint-dlp","lastmod":"2026-09-21T21:39Z","nid":"1486511"} -->
+## Configuring EUNs for Endpoint DLP
+
+- Source: https://help.zscaler.com/zia/configuring-euns-endpoint-dlp
+- Product: Internet & SaaS
+- Path: Internet & SaaS Help > Authentication & Administration > End User Notifications (EUNs) > Zscaler Client Connector EUNs > Configuring EUNs for Endpoint DLP
+- Last modified: 2026-09-21T21:39Z
+- Summary: How to customize notification messages for Zscaler Client Connector-based EUNs triggered by Endpoint DLP policy in the Zscaler Admin Console.
+
+You can customize the Zscaler Client Connector-based notifications displayed to end users when an [Endpoint Data Loss Prevention (DLP) policy](https://help.zscaler.com/zia/about-endpoint-dlp) is triggered by their activity. For example, you can block your organization's users from transferring sensitive corporate data from their endpoints to their personal cloud storage accounts and display a notification explaining policy violation. In another scenario, you can allow your users to print documents containing sensitive data using a network printer, but display a notification that cautions them about the associated risks.
+
+These end user notifications (EUNs) are triggered by Zscaler service based on your policy configuration and are delivered by Zscaler Client Connector installed on users' endpoints. The Zscaler service provides a default notification for each supported Endpoint DLP channel including Printing, Removable Storage, Network Share, and Personal Cloud Storage. You can also create custom messages and associate distinct notifications with individual Endpoint DLP rules based on context. To learn more, see [About Zscaler Client Connector-Based End User Notifications](https://help.zscaler.com/zia/about-zscaler-client-connector-based-end-user-notifications).
+
+The following sections describe the steps required to create custom notification messages for supported Endpoint DLP policy channels.
+
+- Removable Storage
+- Printing
+- Network Share
+- Personal Cloud Storage
+
+You can edit custom notification messages, but the **Channel** field cannot be modified.
+
+After customizing the notification message, you must enable the EUN for an [Endpoint DLP rule](https://help.zscaler.com/zia/configuring-endpoint-dlp-policy-rules) and associate the appropriate notification message. To learn more, see the [Step-by-Step Configuration Guide for Zscaler Client Connector-Based EUNs](https://help.zscaler.com/zia/step-step-configuration-guide-zscaler-client-connector-based-euns).
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **End User Notification** > **End User Notifications**.
+2. Select the **Client Connector** tab.
+3. Click **Add Custom Message**. The **Add Custom Message** drawer appears.
+4. In the **Add Custom Message** drawer: See image.
+  1. Under **General**:
+    - **Name**: Enter a unique name for the custom message.
+    - **Channel**: Select **Removable Storage**.
+  2. Under **Message**, select the language in which you want to customize the notification message from the drop-down menu. Preconfigured messages appear for supported policy actions in the selected language. You can customize this message for each policy action as needed: You can embed links in the message content by using the following format: `__url[Link text | example.com]` (note the double underscore at the beginning). For example, `__url[Learn more | https://acme.com/policy]`. You can also introduce line breaks in the message content by using the `//n` character. When you modify one or more preconfigured messages, a **Reset All** option appears. Clicking this option restores the original messages for all available actions. For Endpoint DLP rules that are configured with the Confirm action, the Zscaler service provides an EUN message that is customized separately. To learn more, see [Configuring User Confirmation Notification Templates](https://help.zscaler.com/zia/configuring-user-confirmation-notification-templates).
+    - **Allow**: Customize the notification message that appears when an end user's activity triggers an Endpoint DLP rule, but the service allows the traffic and logs the activity.
+    - **Block**: Customize the notification message that appears when an end user's activity triggers an Endpoint DLP rule and the service blocks the activity.
+    - **Protect**: Customize the notification message that appears when an end user's activity triggers a rule and the service encrypts an affected file. When a file is encrypted, users who receive the file must use the Zscaler service to decrypt the file.
+  3. Under **Additional Information**, select the matched rule details that you want to display in the notification:
+    - **File Name**: Include the name of the file that triggered the rule.
+    - **Destination**: Include the destination IP address or domain name that triggered the rule.
+    - **Rule Name**: Include the name of the triggered rule.
+    - **DLP Engines**: Include the DLP engines that triggered the rule.
+  4. Under **Preview**, you can view your configured notification messages by clicking the respective message tabs. You can view the full message by clicking **Show more**. The notification preview also includes the customization made under [Settings](https://help.zscaler.com/zia/configuring-settings-zscaler-client-connector-based-euns), which are general settings applicable to all Zscaler Client Connector-based EUNs.
+5. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **End User Notification** > **End User Notifications**.
+2. Select the **Client Connector** tab.
+3. Click **Add Custom Message**. The **Add Custom Message** drawer appears.
+4. In the **Add Custom Message** drawer: See image.
+  1. Under **General**:
+    - **Name**: Enter a unique name for the custom message.
+    - **Channel**: Select **Printing**.
+  2. Under **Message**, select the language in which you want to customize the notification message from the drop-down menu. Preconfigured messages appear for supported policy actions in the selected language. You can customize this message for each policy action as needed: You can embed links in the message content by using the following format: `__url[Link text | example.com]` (note the double underscore at the beginning). For example, `__url[Learn more | https://acme.com/policy]`. You can also introduce line breaks in the message content by using the `//n` character. When you modify one or more preconfigured messages, a **Reset All** option appears. Clicking this option restores the original messages for all available actions. For Endpoint DLP rules that are configured with the Confirm action, the Zscaler service provides an EUN message that is customized separately. To learn more, see [Configuring User Confirmation Notification Templates](https://help.zscaler.com/zia/configuring-user-confirmation-notification-templates).
+    - **Allow**: Customize the notification message that appears when an end user's activity triggers an Endpoint DLP rule, but the service allows the traffic and logs the activity.
+    - **Block**: Customize the notification message that appears when an end user's activity triggers an Endpoint DLP rule and the service blocks the activity.
+  3. Under **Additional Information**, select the matched rule details that you want to display in the notification:
+    - **File Name**: Include the name of the file that triggered the rule.
+    - **Destination**: Include the destination IP address or domain name that triggered the rule.
+    - **Rule Name**: Include the name of the triggered rule.
+    - **DLP Engines**: Include the DLP engines that triggered the rule.
+  4. Under **Preview**, you can view your configured notification messages by clicking the respective message tabs. You can view the full message by clicking **Show more**. The notification preview also includes the customization made under [Settings](https://help.zscaler.com/zia/configuring-settings-zscaler-client-connector-based-euns), which are general settings applicable to all Zscaler Client Connector-based EUNs.
+5. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **End User Notification** > **End User Notifications**.
+2. Select the **Client Connector** tab.
+3. Click **Add Custom Message**. The **Add Custom Message** drawer appears.
+4. In the **Add Custom Message** drawer: See image.
+  1. Under **General**:
+    - **Name**: Enter a unique name for the custom message.
+    - **Channel**: Select **Network Share**.
+  2. Under **Message**, select the language in which you want to customize the notification message from the drop-down menu. Preconfigured messages appear for supported policy actions in the selected language. You can customize this message for each policy action as needed: You can embed links in the message content by using the following format: `__url[Link text | example.com]` (note the double underscore at the beginning). For example, `__url[Learn more | https://acme.com/policy]`. You can also introduce line breaks in the message content by using the `//n` character. When you modify one or more preconfigured messages, a **Reset All** option appears. Clicking this option restores the original messages for all available actions. For Endpoint DLP rules that are configured with the Confirm action, the Zscaler service provides an EUN message that is customized separately. To learn more, see [Configuring User Confirmation Notification Templates](https://help.zscaler.com/zia/configuring-user-confirmation-notification-templates).
+    - **Allow**: Customize the notification message that appears when an end user's activity triggers an Endpoint DLP rule, but the service allows the traffic and logs the activity.
+    - **Block**: Customize the notification message that appears when an end user's activity triggers an Endpoint DLP rule and the service blocks the activity.
+  3. Under **Additional Information**, select the matched rule details that you want to display in the notification:
+    1. **File Name**: Include the name of the file that triggered the rule.
+    2. **Destination**: Include the destination IP address or domain name that triggered the rule.
+    3. **Rule Name**: Include the name of the triggered rule.
+    4. **DLP Engines**: Include the DLP engines that triggered the rule.
+  4. Under **Preview**, you can view your configured notification messages by clicking the respective message tabs. You can view the full message by clicking **Show more**. The notification preview also includes the customization made under [Settings](https://help.zscaler.com/zia/configuring-settings-zscaler-client-connector-based-euns), which are general settings applicable to all Zscaler Client Connector-based EUNs.
+5. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **End User Notification** > **End User Notifications**.
+2. Select the **Client Connector** tab.
+3. Click **Add Custom Message**. The **Add Custom Message** drawer appears.
+4. In the **Add Custom Message** drawer: See image.
+  1. Under **General**:
+    - **Name**: Enter a unique name for the custom message.
+    - **Channel**: Select **Personal Cloud Storage**.
+  2. Under **Message**, select the language in which you want to customize the notification message from the drop-down menu. Preconfigured messages appear for supported policy actions in the selected language. You can customize this message for each policy action as needed: You can embed links in the message content by using the following format: `__url[Link text | example.com]` (note the double underscore at the beginning). For example, `__url[Learn more | https://acme.com/policy]`. You can also introduce line breaks in the message content by using the `//n` character. When you modify one or more preconfigured messages, a **Reset All** option appears. Clicking this option restores the original messages for all available actions. For Endpoint DLP rules that are configured with the Confirm action, the Zscaler service provides an EUN message that is customized separately. To learn more, see [Configuring User Confirmation Notification Templates](https://help.zscaler.com/zia/configuring-user-confirmation-notification-templates).
+    - **Allow**: Customize the notification message that appears when an end user's activity triggers an Endpoint DLP rule, but the service allows the traffic and logs the activity.
+    - **Block**: Customize the notification message that appears when an end user's activity triggers an Endpoint DLP rule and the service blocks the activity.
+  3. Under **Additional Information**, select the matched rule details that you want to display in the notification:
+    1. **File Name**: Include the name of the file that triggered the rule.
+    2. **Destination**: Include the destination IP address or domain name that triggered the rule.
+    3. **Rule Name**: Include the name of the triggered rule.
+    4. **DLP Engines**: Include the DLP engines that triggered the rule.
+  4. Under **Preview**, you can view your configured notification messages by clicking the respective message tabs. You can view the full message by clicking **Show more**. The notification preview also includes the customization made under [Settings](https://help.zscaler.com/zia/configuring-settings-zscaler-client-connector-based-euns), which are general settings applicable to all Zscaler Client Connector-based EUNs.
+5. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
+
+[Image: Configuring custom Zscaler Client Connector EUN message for Removable Storage channel]
+
+[Image: Configuring custom Zscaler Client Connector EUN message for Printing channel]
+
+[Image: Configuring custom Zscaler Client Connector EUN message for Network Share channel]
+
+[Image: Configuring custom Zscaler Client Connector EUN message for Personal Cloud Storage channel]
 <!-- /ZS-ARTICLE -->

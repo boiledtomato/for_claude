@@ -1,7 +1,7 @@
 # Zscaler Help — API / SDK (part 3)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-11-30 12:14 UTC
+Generated: 2026-12-04 00:46 UTC
 Articles in this file: 116
 
 ---
@@ -25365,8 +25365,6 @@ The Authentication Service API gives you programmatic access to manage the follo
 
 Zscaler can make periodic updates to the query and response parameters used by the Authentication Service API. Ensure you reference the latest API documentation to stay aligned with current configurations.
 
-<p> Prior to using the API, Zscaler recommends reviewing <a href="/zidentity/getting-started-zidentity-api" target="_blank" data-entity-type="node" data-entity-uuid="fcdbdaa9-5856-48f4-a252-3edb971f4141" data-entity-substitution="canonical">Getting Started</a> for information regarding prerequisites, authentication, and making API calls. </p>
-
 For detailed information on all available API calls, endpoints, and parameters, see [Working With APIs](https://help.zscaler.com/zidentity/zidentity-api/working-apis). To learn more about HTTP status codes, see [API Response Codes and Error Messages](https://help.zscaler.com/zidentity/api-response-codes-and-error-messages).
 
 If you encounter any issues with the Authentication Service API, contact [Zscaler Support](https://help.zscaler.com/contact-support).
@@ -30841,13 +30839,13 @@ To access detailed ZPA API documentation, including references and use cases, re
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/zscaler-service-endpoints","lastmod":"2026-01-06T23:49Z","nid":"1421001"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/zscaler-service-endpoints","lastmod":"2026-12-02T10:43Z","nid":"1421001"} -->
 ## Zscaler Service Endpoints
 
 - Source: https://help.zscaler.com/legacy-apis/zscaler-service-endpoints
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZIA API > Zscaler Data Center VIPs JSON > Zscaler Service Endpoints
-- Last modified: 2026-01-06T23:49Z
+- Last modified: 2026-12-02T10:43Z
 - Summary: Information about the various API endpoints offered by Zscaler to deploy the required infrastructure and integrate the Zscaler service with your environment.
 
 This article provides an overview of the various API endpoints offered by Zscaler to enable customers and partners to deploy the required infrastructure and integrate the Zscaler service with their environment. These API endpoints help you automate firewall configuration changes and their propagation in your environments to establish connectivity with the Zscaler cloud infrastructure.
@@ -30859,9 +30857,9 @@ For a list of all available Zscaler API endpoints, visit [config.zscaler.com](ht
 
 ## ZIA Public Service Edges
 
-This section provides information specific to Zscaler’s data centers, such as the list of IP addresses along with the prefixes advertised by each data center, VPN hostname, GRE virtual IP address, SVPN virtual IP address, and more. This information is necessary for adding the Zscaler data center’s address prefix to the allowlist in your firewall or tunneling your organization’s traffic to the Zscaler service.
+This section provides information specific to Zscaler’s service locations, such as the list of IP addresses along with the prefixes advertised by each service location, VPN hostname, GRE virtual IP address, SVPN virtual IP address, and more. This information is necessary for adding the Zscaler service location’s address prefix to the allowlist in your firewall or tunneling your organization’s traffic to the Zscaler service.
 
-The following links provide information specific to Zscaler’s data centers for each cloud in JSON format: ZIA Public Service Edge
+The following links provide information specific to Zscaler’s service locations for each cloud in JSON format: ZIA Public Service Edge
 
 - [zscaler.net](https://config.zscaler.com/api/zscaler.net/cenr/json)
 - [zscalerone.net](https://config.zscaler.com/api/zscalerone.net/cenr/json)
@@ -30873,16 +30871,14 @@ The following links provide information specific to Zscaler’s data centers for
 
 This section provides the list of IP addresses along with the prefixes used by the [Zscaler Central Authority](https://help.zscaler.com/zia/about-zscaler-cloud-architecture). You need to add these IP address prefixes to the allowlist in your firewall if you are using any of the following services:
 
-- Third-party authentication service with Active Directory (AD)/OpenLDAP or Kerberos client authentication service is hosted in your organization’s data center. The AD and Kerberos servers must pass authentication requests directly to the CA hosted in the Zscaler cloud.
-- ZIA Private Service Edges are installed in your organization’s data center. The Private Service Edges must communicate with other nodes in the Zscaler cloud, including the CA for user authentication and policy updates.
+- Third-party authentication service with Active Directory (AD)/OpenLDAP or Kerberos client authentication service is hosted in your organization’s service location. The AD and Kerberos servers must pass authentication requests directly to the CA hosted in the Zscaler cloud.
+- ZIA Private Service Edges are installed in your organization’s service location. The Private Service Edges must communicate with other nodes in the Zscaler cloud, including the CA for user authentication and policy updates.
 
 The IP addresses for the CA are split between required and recommended lists and the following links provide this information on a per-cloud basis in JSON format:
 
 | Required | Recommended |
 | --- | --- |
 | [zscaler.net](https://config.zscaler.com/api/zscaler.net/hubs/cidr/json/required); [zscalerone.net](https://config.zscaler.com/api/zscalerone.net/hubs/cidr/json/required); [zscalertwo.net](https://config.zscaler.com/api/zscalertwo.net/hubs/cidr/json/required); [zscalerthree.net](https://config.zscaler.com/api/zscalerthree.net/hubs/cidr/json/required); [zscloud.net](https://config.zscaler.com/api/zscloud.net/hubs/cidr/json/required) | [zscaler.net](https://config.zscaler.com/api/zscaler.net/hubs/cidr/json/recommended); [zscalerone.net](https://config.zscaler.com/api/zscalerone.net/hubs/cidr/json/recommended); [zscalertwo.net](https://config.zscaler.com/api/zscalertwo.net/hubs/cidr/json/recommended); [zscalerthree.net](https://config.zscaler.com/api/zscalerthree.net/hubs/cidr/json/recommended); [zscloud.net](https://config.zscaler.com/api/zscloud.net/hubs/cidr/json/recommended) |
-
-<h1>Proxy Auto-Configuration</h1> <p>This section provides a list of IP addresses where you can download proxy auto-configuration (PAC) files and use them to forward your user traffic to the ZIA Private Service Edges. You can use this method to forward browser-based traffic from devices without the Zscaler Client Connector installed. PAC files are also used with Zscaler Client Connector to direct the traffic to a specific data center.</p> <p>The following links provide the list of IP addresses for each cloud from where you can download PAC files:</p> <ul style="list-style-type: disc;"> <li><a class="url-external" href="https://config.zscaler.com/api/zscaler.net/pac/json" target="_blank">zscaler.net</a></li> <li><a class="url-external" href="https://config.zscaler.com/api/zscalerone.net/pac/json" target="_blank">zscalerone.net</a></li> <li><a class="url-external" href="https://config.zscaler.com/api/zscalertwo.net/pac/json" target="_blank">zscalertwo.net</a></li> <li><a class="url-external" href="https://config.zscaler.com/api/zscalerthree.net/pac/json" target="_blank">zscalerthree.net</a></li> <li><a class="url-external" href="https://config.zscaler.com/api/zscloud.net/pac/json" target="_blank">zscloud.net</a></li> </ul>
 
 ## Zscaler Client Connector
 
@@ -30897,11 +30893,11 @@ The following links provide the list of destination servers’ IP addresses (ref
 
 For zscalerone.net, the endpoints are yet to be published.
 
-## Future Data Centers
+## Future Service Locations
 
-This section provides the list of IP addresses along with the prefixes that are allocated for Zscaler’s future data centers. These data centers will become operative as Zscaler expands its operations to new geographical regions and adds new cloud infrastructure. If you are setting up new organization sites, you can add these address prefixes to the allowlist in your firewall ahead of time to simplify the firewall configuration later. You can also add these address prefixes to your access control lists and application allowlists, as applicable.
+This section provides the list of IP addresses along with the prefixes that are allocated for Zscaler’s future service locations. These service locations will become operative as Zscaler expands its operations to new geographical regions and adds new cloud infrastructure. If you are setting up new organization sites, you can add these address prefixes to the allowlist in your firewall ahead of time to simplify the firewall configuration later. You can also add these address prefixes to your access control lists and application allowlists, as applicable.
 
-The following links provide a list of IP addresses for each cloud that are advertised by Zscaler’s future data centers in JSON format:
+The following links provide a list of IP addresses for each cloud that are advertised by Zscaler’s future service locations in JSON format:
 
 - [zscaler.net](https://config.zscaler.com/api/zscaler.net/future/json)
 - [zscalerone.net](https://config.zscaler.com/api/zscalerone.net/future/json)
