@@ -1,7 +1,7 @@
 # Zscaler Help — ZCC — Zscaler Client Connector (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-11-30 12:14 UTC
+Generated: 2026-12-04 00:46 UTC
 Articles in this file: 200
 
 ---
@@ -1612,8 +1612,6 @@ To configure platform settings for Android, click the **Platform Settings** tab,
 - Summary: Information on managing roles in theZscaler Admin Console.
 
 You can create roles to control access to Zscaler Admin Console settings and assign these roles to Internet & SaaS, Private Access, and Digital Experience (ZDX) administrators.
-
-<p> The following three access levels are available when <a href="/zscaler-client-connector/about-role-mangement?check_logged_in=1" target="_blank">creating a role</a>. You can also create a custom access level for a setting based on these access levels: </p> <ul> <li> <strong>Full</strong>: View and configure settings. </li> <li> <strong>View Only</strong>: View settings. </li> <li> <strong>None</strong>: Setting is hidden. </li> </ul>
 
 ## About the Administration Management Page
 

@@ -1,7 +1,7 @@
 # Zscaler Help — ZPA — Private Access (part 2)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-11-30 12:14 UTC
+Generated: 2026-12-04 00:46 UTC
 Articles in this file: 190
 
 ---
@@ -9967,13 +9967,13 @@ Example STIG-hardened image with `ZSIVersion: 2024.11.`
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-access-policies","lastmod":"2026-11-17T07:04Z","nid":"1483661"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-access-policies","lastmod":"2026-12-01T20:06Z","nid":"1483661"} -->
 ## Editing Access Policies
 
 - Source: https://help.zscaler.com/zpa/editing-access-policies
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Policies > Access Policy > Editing Access Policies
-- Last modified: 2026-11-17T07:04Z
+- Last modified: 2026-12-01T20:06Z
 - Summary: How to edit an existing access policy rule within the Zscaler Admin Console
 
 To edit an access policy rule:
@@ -9985,19 +9985,17 @@ If you only want to change an access policy rule's place in the **Rule Order**, 
 
 1. In the **Edit Rule**window, modify fields as necessary. For more information about each field, see [Configuring Access Policies](https://help.zscaler.com/zpa/about-accesspolicy/new). Extranet Resource options only appear in this window if the Extranet feature is enabled in your organization. [Image: Editing an access policy rule]
 2. Click **Save**.
-
-<p class="rteindent1"><img alt="Edit Access Policy window within the ZPA Admin Portal" src="/downloads/zpa/documentation-knowledgebase/policies/access-policy/about-accesspolicy-edit/zpa-editacesspolicy.png" title="Editing an access policy rule within the ZPA Admin Portal" /></p>
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-access-policies-global-rules-and-policy-groups","lastmod":"2026-11-17T07:06Z","nid":"1546217"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-access-policies-global-rules-and-policy-groups","lastmod":"2026-12-01T20:06Z","nid":"1546217"} -->
 ## Editing Access Policies for Global Rules and Policy Groups
 
 - Source: https://help.zscaler.com/zpa/editing-access-policies-global-rules-and-policy-groups
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Policies > Access Policy > Editing Access Policies for Global Rules and Policy Groups
-- Last modified: 2026-11-17T07:06Z
+- Last modified: 2026-12-01T20:06Z
 - Summary: How to edit a global rule or policy group in the Zscaler Admin Console.
 
 This feature is in limited availability. To learn more, contact Zscaler Support.
@@ -10015,8 +10013,6 @@ If you only want to change an access policy rule's place in the **Rule Order**, 
 [Image: Edit Global Rule window]
 
 [Image: Edit Rule window for policy groups]
-
-<p class="rteindent1"> <img alt="Edit Access Policy window within the ZPA Admin Portal" src="/downloads/zpa/documentation-knowledgebase/policies/access-policy/about-accesspolicy-edit/zpa-editacesspolicy.png" title="Editing an access policy rule within the ZPA Admin Portal" /> </p>
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -10188,13 +10184,13 @@ The **Edit Browser Protection Profile** window appears.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-client-forwarding-policies","lastmod":"2026-11-17T07:08Z","nid":"1484386"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-client-forwarding-policies","lastmod":"2026-12-01T20:06Z","nid":"1484386"} -->
 ## Editing Client Forwarding Policies
 
 - Source: https://help.zscaler.com/zpa/editing-client-forwarding-policies
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Policies > Client Forwarding Policy > Editing Client Forwarding Policies
-- Last modified: 2026-11-17T07:08Z
+- Last modified: 2026-12-01T20:06Z
 - Summary: How to edit an existing client forwarding policy rule within the Zscaler Admin Console.
 
 To edit a client forwarding policy rule:
@@ -10209,8 +10205,6 @@ If you only want to change a client forwarding policy rule's place in the **Rule
 [Image: Edit Rule window]
 
 1. Click **Save**.
-
-<p class="rteindent1"><img alt="Edit Access Policy window within the ZPA Admin Portal" src="/downloads/zpa/documentation-knowledgebase/policies/access-policy/about-accesspolicy-edit/zpa-editacesspolicy.png" title="Editing an access policy rule within the ZPA Admin Portal" /></p>
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -10640,8 +10634,6 @@ To edit an external router:
 4. Click **Save**.
 
 [Image: Edit a external router from the External Routers page]
-
-<p class="rteindent1"> <img alt="Edit Access Policy window in the Zscaler Admin Console" src="/downloads/zpa/documentation-knowledgebase/policies/access-policy/about-accesspolicy-edit/zpa-editacesspolicy.png" title="Editing an access policy rule in the Zscaler Admin Console" /> </p>
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -11500,8 +11492,6 @@ To change the value of an access policy rule, click the value in the **Rule Orde
 2. Click **Save**.
 
 [Image: Edit a VPN access policy rule from the VPN Access Policy page]
-
-<p class="rteindent1"> <img alt="Edit a VPN access policy rule" src="/downloads/zpa/documentation-knowledgebase/policies/access-policy/about-accesspolicy-edit/zpa-editacesspolicy.png" title="The Edit Rule page for a VPN access policy" /> </p>
 <!-- /ZS-ARTICLE -->
 
 ---

@@ -1,7 +1,7 @@
 # Zscaler Help — ZPA — Private Access (part 3)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-11-30 12:14 UTC
+Generated: 2026-12-04 00:46 UTC
 Articles in this file: 115
 
 ---
@@ -9873,13 +9873,13 @@ A hop in the transaction might occur in the following scenario when a user is co
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/step-step-configuration-guide-private-access","lastmod":"2026-05-08T14:18Z","nid":"1483446"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/step-step-configuration-guide-private-access","lastmod":"2026-12-02T06:41Z","nid":"1483446"} -->
 ## Step-by-Step Configuration Guide for Private Access
 
 - Source: https://help.zscaler.com/zpa/step-step-configuration-guide-private-access
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Step-by-Step Configuration Guide for Private Access
-- Last modified: 2026-05-08T14:18Z
+- Last modified: 2026-12-02T06:41Z
 - Summary: A step-by-step guide that takes you through the configuration steps that you must complete to begin using Private Access for your organization.
 
 This guide takes you through the configuration steps that you must complete to begin using Private Access for your organization.
@@ -9945,9 +9945,7 @@ Also refer to the following platform-specific Zscaler Client Connector articles:
 - [Using Zscaler Client Connector for Windows](https://help.zscaler.com/zscaler-client-connector/using-zscaler-client-connector)
 - [Using Zscaler Client Connector for macOS](https://help.zscaler.com/zscaler-client-connector/using-zscaler-client-connector#macos)
 
-<p><br /> To learn more, see <a href="/knowledge-base-categories/zscaler-app" target="_blank">Zscaler Client Connector</a>.</p>
-
-App Connectors are lightweight virtual machines (VM) that you must configure in the data centers or virtual private clouds (VPC) that host your application servers. When the App Connectors are configured, they can connect to the ZTE to provide users with access to applications. To configure your App Connectors, see the following articles:
+App Connectors are lightweight virtual machines (VM) that you must configure in the service locations or virtual private clouds (VPC) that host your application servers. When the App Connectors are configured, they can connect to the ZTE to provide users with access to applications. To configure your App Connectors, see the following articles:
 
 - [About App Connectors](https://help.zscaler.com/zpa/about-connectors)
 - [Configuring App Connectors](https://help.zscaler.com/zpa/configuring-connectors)

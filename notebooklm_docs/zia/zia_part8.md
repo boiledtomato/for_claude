@@ -1,7 +1,7 @@
 # Zscaler Help — ZIA — Internet & SaaS (part 8)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-11-30 12:14 UTC
+Generated: 2026-12-04 00:46 UTC
 Articles in this file: 14
 
 ---
@@ -4669,8 +4669,8 @@ This article provides a summary of all new features and enhancements released pe
 ## Zscaler Traffic Bypasses
 
 - Source: https://help.zscaler.com/zia/zscaler-traffic-bypasses
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Traffic Forwarding > Zscaler Traffic Bypasses
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Zscaler Traffic Bypasses
 - Last modified: 2026-06-02T23:36Z
 - Summary: Information on traffic bypasses that are available in the Zscaler cloud.
 
@@ -4747,7 +4747,7 @@ This implicit rule is applied when a web policy blocks traffic while it is being
 The traffic flow from users might bypass firewall or DNS modules when the following scenarios occur:
 
 - When the Service Edge fails to establish a connection with the Zscaler Central Authority (CA), it results in the traffic flow passing through the firewall or DNS without a policy application. This might occur when traffic flow from a specific user or location arrives at the Service Edge for the first time and a connection to the CA is required to apply policies. Firewall logs this transaction, and you can view this in [Firewall Insights Logs](https://help.zscaler.com/zia/firewall-insights-logs-filters) by applying the **Bypassed due to missing config**filter. See sample Firewall Insights Logs.
-- If the Service Edge has established a connection with the CA, but the requested configuration does not arrive from the CA within the expected time period (typically 5 seconds), it results in the traffic flow passing through the firewall without a policy application. This might occur when traffic flow from a specific user or location arrives at the Service Edge for the first time and a connection to the CA is established, but there is no response from the CA within the expected timeframe. Firewall logs this transaction, and you can view this in [Firewall Insights Logs](https://help.zscaler.com/zia/firewall-insights-logs-filters) by applying the **Timed out while waiting for a config** filter. <p> <a class="image-icon" href="#timed-out-while-waiting-for-config-filter-logs">See sample Firewall Logs.</a> </p>
+- If the Service Edge has established a connection with the CA, but the requested configuration does not arrive from the CA within the expected time period (typically 5 seconds), it results in the traffic flow passing through the firewall without a policy application. This might occur when traffic flow from a specific user or location arrives at the Service Edge for the first time and a connection to the CA is established, but there is no response from the CA within the expected timeframe. Firewall logs this transaction, and you can view this in [Firewall Insights Logs](https://help.zscaler.com/zia/firewall-insights-logs-filters) by applying the **Timed out while waiting for a config** filter.
 
 [Image: Web Logs traffic bypass columns]
 
@@ -4760,6 +4760,4 @@ The traffic flow from users might bypass firewall or DNS modules when the follow
 [Image: Firewall Logs page for Zscaler Bypass Traffic rule]
 
 [Image: Bypassed due to missing config filter in Firewall Logs]
-
-<div class="subc"> <p> <a class="ck-anchor" id="timed-out-while-waiting-for-config-filter-logs"></a><img src="/downloads/zia/traffic-forwarding/zscaler-traffic-bypasses/firewall-logs-timed-out-while-waiting-for-config.png" data-entity-uuid="0" data-entity-type="image" alt=" Timed out while waiting for config filter in Firewall Logs" title="Firewall logs filtered to show transactions matching Timed out while waiting for config action " width="1425" height="234"> </p> </div>
 <!-- /ZS-ARTICLE -->

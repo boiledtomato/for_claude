@@ -1,7 +1,7 @@
 # Zscaler Help — Zero Trust Browser (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-11-30 12:14 UTC
+Generated: 2026-12-04 00:46 UTC
 Articles in this file: 65
 
 ---
@@ -2520,11 +2520,9 @@ To view top users with web traffic from vulnerable browsers, plugins, and applic
 5. Select the **Secure Browsing Status** filter, and then select **Vulnerable**.
 6. Click **Apply Filters**.
 
-The service lists users who are using vulnerable browsers, plugins, and applications for which you set warnings. <a class="image-icon" href="#web-insights">See image.</a>
+The service lists users who are using vulnerable browsers, plugins, and applications for which you set warnings.
 
 [Image: Secure Browsing section under Standard Reports tab]
-
-<div class="subc"> <p> <a class="ck-anchor" id="web-insights"></a><img src="/downloads/zia/policies/browser-control/viewing-secure-browsing-reports/Internet-SaaS-Web-Insights-Page-Secure-Browsing-Status.png" data-entity-uuid="0" data-entity-type="image" alt="Secure Browsing Status filter for list of top users with vulnerable browsers" title="Secure Browsing Status Filter with Vulnerable" width="1593" height="929"> </p> </div>
 <!-- /ZS-ARTICLE -->
 
 ---

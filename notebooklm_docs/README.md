@@ -6,8 +6,8 @@ Markdown へまとめたものです。NotebookLM に読み込ませる用途を
 - 生成: `scripts/build_help_docs.py`
 - 更新: `.github/workflows/notebooklm-weekly.yml`（毎週月曜 09:00 JST）
 - 記事数: **4,243**
-- ファイル数: **34** / 総語数: **4,198,270**
-- 最終更新: 2026-11-30T12:14:20Z
+- ファイル数: **34** / 総語数: **4,193,438**
+- 最終更新: 2026-12-04T00:46:01Z
 
 ## NotebookLM への読み込み
 
@@ -37,28 +37,28 @@ NotebookLM の制限は「1ノートブックあたりのソース数」と「1�
 
 | ファイル | カテゴリ | 語数 | サイズ |
 |---|---|---|---|
-| `zia/zia_part1.md` | ZIA — Internet & SaaS | 170,476 | 1,167 KB |
-| `zia/zia_part2.md` | ZIA — Internet & SaaS | 168,420 | 1,164 KB |
-| `zia/zia_part3.md` | ZIA — Internet & SaaS | 169,027 | 1,169 KB |
-| `zia/zia_part4.md` | ZIA — Internet & SaaS | 163,545 | 1,163 KB |
-| `zia/zia_part5.md` | ZIA — Internet & SaaS | 171,543 | 1,160 KB |
-| `zia/zia_part6.md` | ZIA — Internet & SaaS | 169,494 | 1,139 KB |
-| `zia/zia_part7.md` | ZIA — Internet & SaaS | 136,447 | 916 KB |
-| `zia/zia_part8.md` | ZIA — Internet & SaaS | 65,943 | 441 KB |
+| `zia/zia_part1.md` | ZIA — Internet & SaaS | 170,914 | 1,171 KB |
+| `zia/zia_part2.md` | ZIA — Internet & SaaS | 168,853 | 1,165 KB |
+| `zia/zia_part3.md` | ZIA — Internet & SaaS | 168,656 | 1,168 KB |
+| `zia/zia_part4.md` | ZIA — Internet & SaaS | 163,673 | 1,159 KB |
+| `zia/zia_part5.md` | ZIA — Internet & SaaS | 171,527 | 1,161 KB |
+| `zia/zia_part6.md` | ZIA — Internet & SaaS | 165,521 | 1,110 KB |
+| `zia/zia_part7.md` | ZIA — Internet & SaaS | 136,377 | 915 KB |
+| `zia/zia_part8.md` | ZIA — Internet & SaaS | 65,898 | 440 KB |
 | *(ZIA — Internet & SaaS 記事数: 883)* | | | |
 | `zpa/zpa_part1.md` | ZPA — Private Access | 162,128 | 1,156 KB |
-| `zpa/zpa_part2.md` | ZPA — Private Access | 160,578 | 1,164 KB |
-| `zpa/zpa_part3.md` | ZPA — Private Access | 156,577 | 1,170 KB |
+| `zpa/zpa_part2.md` | ZPA — Private Access | 160,461 | 1,163 KB |
+| `zpa/zpa_part3.md` | ZPA — Private Access | 156,566 | 1,170 KB |
 | `zpa/zpa_part4.md` | ZPA — Private Access | 45,738 | 307 KB |
 | *(ZPA — Private Access 記事数: 520)* | | | |
 | `zdx/zdx_part1.md` | ZDX — Digital Experience Monitoring | 112,231 | 767 KB |
 | *(ZDX — Digital Experience Monitoring 記事数: 124)* | | | |
-| `zcc/zcc_part1.md` | ZCC — Zscaler Client Connector | 155,586 | 1,171 KB |
+| `zcc/zcc_part1.md` | ZCC — Zscaler Client Connector | 155,534 | 1,170 KB |
 | `zcc/zcc_part2.md` | ZCC — Zscaler Client Connector | 55,138 | 398 KB |
 | *(ZCC — Zscaler Client Connector 記事数: 267)* | | | |
 | `api/api_part1.md` | API / SDK | 147,844 | 1,168 KB |
 | `api/api_part2.md` | API / SDK | 139,862 | 1,167 KB |
-| `api/api_part3.md` | API / SDK | 183,668 | 1,156 KB |
+| `api/api_part3.md` | API / SDK | 183,532 | 1,155 KB |
 | *(API / SDK 記事数: 301)* | | | |
 | `deception/deception_part1.md` | Zscaler Deception | 161,269 | 1,165 KB |
 | `deception/deception_part2.md` | Zscaler Deception | 16,475 | 118 KB |
@@ -69,23 +69,23 @@ NotebookLM の制限は「1ノートブックあたりのソース数」と「1�
 | `exposure_mgmt/exposure_mgmt_part1.md` | Risk & Exposure Management | 170,657 | 1,165 KB |
 | `exposure_mgmt/exposure_mgmt_part2.md` | Risk & Exposure Management | 163,347 | 1,155 KB |
 | *(Risk & Exposure Management 記事数: 406)* | | | |
-| `branch/branch_part1.md` | Branch / Cellular / Cloud Connector | 73,864 | 512 KB |
-| *(Branch / Cellular / Cloud Connector 記事数: 94)* | | | |
+| `branch/branch_part1.md` | Branch / Cellular / Cloud Connector | 163,369 | 1,137 KB |
+| `branch/branch_part2.md` | Branch / Cellular / Cloud Connector | 82,378 | 666 KB |
+| *(Branch / Cellular / Cloud Connector 記事数: 280)* | | | |
 | `partners/partners_part1.md` | Technology Partners | 28,003 | 269 KB |
 | *(Technology Partners 記事数: 146)* | | | |
-| `platform/platform_part1.md` | Unified Platform / Admin / Logs | 162,457 | 1,170 KB |
-| `platform/platform_part2.md` | Unified Platform / Admin / Logs | 119,179 | 842 KB |
+| `platform/platform_part1.md` | Unified Platform / Admin / Logs | 162,690 | 1,171 KB |
+| `platform/platform_part2.md` | Unified Platform / Admin / Logs | 118,363 | 835 KB |
 | *(Unified Platform / Admin / Logs 記事数: 397)* | | | |
 | `ai_security/ai_security_part1.md` | AI Security | 71,235 | 479 KB |
 | *(AI Security 記事数: 92)* | | | |
-| `browser/browser_part1.md` | Zero Trust Browser | 27,380 | 215 KB |
+| `browser/browser_part1.md` | Zero Trust Browser | 27,345 | 215 KB |
 | *(Zero Trust Browser 記事数: 65)* | | | |
 | `operations/operations_part1.md` | Deployment / Operations / Terms | 167,577 | 1,150 KB |
 | `operations/operations_part2.md` | Deployment / Operations / Terms | 114,426 | 824 KB |
 | *(Deployment / Operations / Terms 記事数: 155)* | | | |
-| `other/other_part1.md` | Other | 151,238 | 1,166 KB |
-| `other/other_part2.md` | Other | 51,981 | 358 KB |
-| *(Other 記事数: 267)* | | | |
+| `other/other_part1.md` | Other | 30,914 | 226 KB |
+| *(Other 記事数: 81)* | | | |
 
 ## 注意
 
