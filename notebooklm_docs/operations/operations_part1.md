@@ -1,7 +1,7 @@
 # Zscaler Help — Deployment / Operations / Terms (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-04 00:46 UTC
+Generated: 2026-12-07 12:05 UTC
 Articles in this file: 94
 
 ---
@@ -663,13 +663,13 @@ Announcement date: August 30, 2026
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/product-usage-terms/eos-and-eol-policy","lastmod":"2026-11-25T09:13Z","nid":"1269766"} -->
+<!-- ZS-ARTICLE {"url":"/product-usage-terms/eos-and-eol-policy","lastmod":"2026-12-01T08:09Z","nid":"1269766"} -->
 ## EOS and EOL Policy
 
 - Source: https://help.zscaler.com/product-usage-terms/eos-and-eol-policy
 - Product: Product Usage Terms & Policies
 - Path: Product Usage Terms & Policies > Product Policy & Support > EOS and EOL Policy
-- Last modified: 2026-11-25T09:13Z
+- Last modified: 2026-12-01T08:09Z
 - Summary: Description of the Zscaler End-of-Sale (EOS) and End-of-Life (EOL) policies.
 
 This policy is effective as of November 25th, 2026.
@@ -713,8 +713,8 @@ To maintain cloud standards and support new technologies for customers and partn
 | Hardware Replacement Lifecycle | Timeframe | Description |
 | --- | --- | --- |
 | End-of-Sale (EOS) | Zscaler notification at least 90 days before EOS date | Zscaler no longer produces the hardware, and it is no longer available for new orders. Zscaler will provide a comparable product for future orders and expansions. The EOS notification will identify the affected hardware, the EOS date, and the comparable product. |
-| End-of-Support | Determined by Zscaler; Zscaler notification at least 6 months before the End-of-Support date | Zscaler can no longer support the hardware in accordance with Zscaler’s support obligations. Zscaler determines End-of-Support dates based on hardware supportability, operational requirements, and the availability of current technologies. Zscaler will continue to support hardware throughout its useful life during the applicable subscription term. Provided the customer maintains a current subscription for the applicable hardware, Zscaler will provide a supported replacement product for existing deployments to maintain the functional equivalency and performance specifications of the applicable Products. In its sole discretion, Zscaler may also replace hardware at any time to support new innovations. The End-of-Support notification will identify the End-of-Support date, the replacement product, the recommended shipment date for the replacement hardware, and the Hardware Return Date (described below). |
-| End-of-Life (EOL) | Determined by Zscaler; Zscaler notification at least 6 months before the End-of-Life (EOL) date | Zscaler no longer produces and no longer supports the hardware, and is the latest date the hardware can be used in production. Zscaler Service Level Agreements (SLAs) are not available for products running on hardware being used after its EOL date. Provided the customer maintains a current subscription for the applicable hardware, Zscaler will provide a replacement product for existing deployments. The replacement product is provided solely to maintain the functional equivalency and performance specifications of the applicable Products and is selected by Zscaler in its sole discretion. A comparable product will be available for future orders and expansions. |
+| End-of-Support | Determined by Zscaler; Zscaler notification at least 6 months before the End-of-Support date | The End-of-Support Date is the date after which Zscaler can no longer support the hardware in accordance with Zscaler’s support obligations. Zscaler determines End-of-Support dates based on hardware supportability, operational requirements, and the availability of current technologies. Zscaler will continue to support hardware throughout its useful life during the applicable subscription term. Provided the customer maintains a current subscription for the applicable hardware, Zscaler will provide a supported replacement product for existing deployments solely to maintain the functional equivalency and performance specifications of the applicable Products. In its sole discretion, Zscaler may also replace hardware at any time to support new innovations. The End-of-Support notification will identify the End-of-Support Date, the replacement product, the recommended shipment date for the replacement hardware, and the Hardware Return Date (described below). |
+| End-of-Life (EOL) | Determined by Zscaler; Zscaler notification at least 6 months before the End-of-Life (EOL) date | The EOL date is the date on which Zscaler no longer produces and no longer supports the hardware, and is the latest date the hardware can be used in production. Zscaler Service Level Agreements (SLAs) are not available for Products running on hardware being used after its EOL date. Provided the customer maintains a current subscription for the applicable hardware, Zscaler will provide a replacement product for existing deployments. The replacement product is provided solely to maintain the functional equivalency and performance specifications of the applicable Products and is selected by Zscaler in its sole discretion. A comparable product will be available for future orders and expansions. |
 
 ### Replacement and Return of Hardware
 
@@ -860,13 +860,13 @@ You acknowledge and agree that it is your responsibility to remove any and all d
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/product-usage-terms/hardware-usage-terms-policy","lastmod":"2026-08-12T17:15Z","nid":"1539906"} -->
+<!-- ZS-ARTICLE {"url":"/product-usage-terms/hardware-usage-terms-policy","lastmod":"2026-12-04T08:44Z","nid":"1539906"} -->
 ## Hardware Usage Terms
 
 - Source: https://help.zscaler.com/product-usage-terms/hardware-usage-terms-policy
 - Product: Product Usage Terms & Policies
 - Path: Product Usage Terms & Policies > Hardware Usage Terms > Hardware Usage Terms
-- Last modified: 2026-08-12T17:15Z
+- Last modified: 2026-12-04T08:44Z
 - Summary: Information about Zscaler Hardware Usage Terms.
 
 If your Order includes Hardware, the following terms apply. For product-specific requirements, refer to the applicable Product-Specific Hardware Terms below.
@@ -1044,13 +1044,13 @@ As designed, Offerings may produce Outputs that reveal latent security vulnerabi
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/product-usage-terms/supported-versions","lastmod":"2026-11-18T11:14Z","nid":"1269771"} -->
+<!-- ZS-ARTICLE {"url":"/product-usage-terms/supported-versions","lastmod":"2026-12-01T08:26Z","nid":"1269771"} -->
 ## Supported Versions
 
 - Source: https://help.zscaler.com/product-usage-terms/supported-versions
 - Product: Product Usage Terms & Policies
 - Path: Product Usage Terms & Policies > Product Policy & Support > Supported Versions
-- Last modified: 2026-11-18T11:14Z
+- Last modified: 2026-12-01T08:26Z
 - Summary: Matrix of the supported endpoint application versions for Zscaler.
 
 ## Zscaler Client Connector Supported Versions
@@ -1091,36 +1091,36 @@ These versions of Zscaler Client Connector for macOS are supported by Zscaler, a
 
 These versions of Zscaler Client Connector for Linux are supported by Zscaler, and the following table indicates the distributions compatible with each supported version of Zscaler Client Connector.
 
-| Compatible Distribution | Supported Zscaler Client Connector Versions | Notes |  |  |  |
-| --- | --- | --- | --- | --- | --- |
-| Distribution (Version) | [3.7.2 (LTS)](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2025?applicable_category=Linux&applicable_version=3.7.2) | [4.2](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2025?applicable_category=Linux&applicable_version=4.2) | [4.2.1](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Linux&applicable_version=4.2.1) | [4.2.2](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Linux&applicable_version=4.2.2) |  |
-| AlmaLinux 9 (GNOME 40) | [Image: Not supported] | [Image: Not supported] | [Image: Not supported] | [Image: Supported] |  |
-| AlmaLinux 10 (GNOME 47) | [Image: Not supported] | [Image: Not supported] | [Image: Not supported] | [Image: Supported] |  |
-| Arch Linux (GNOME 47) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
-| Arch Linux (KDE Plasma 6.2.5) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
-| CentOS 9 Stream (GNOME 40.4) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
-| Debian 11 (GNOME 43.9) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
-| Debian 12 (GNOME 43.9) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
-| Debian 13 (GNOME 48) | [Image: Not supported] | [Image: Not supported] | [Image: Not supported] | [Image: Supported] |  |
-| Fedora 40 (GNOME 46) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
-| Fedora 41 (GNOME 47) | [Image: Not supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
-| Fedora 42 (GNOME 48) | [Image: Not supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
-| Maya OS (GNOME 42.9) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | Zscaler Client Connector doesn't have access to the Maya OS, so verification for Maya OS (GNOME 42.9) is done on Ubuntu 22.04. |
-| openSUSE (KDE Plasma 5.27.9) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
-| openSUSE 15.6 (GNOME 45.3) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
-| Red Hat (RHEL) 9.3 (GNOME 40.4) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
-| Red Hat (RHEL) 9.4 (GNOME 40.4) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
-| Red Hat (RHEL) 9.5 (GNOME 40.4) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
-| Red Hat (RHEL) 10 (GNOME 49) | [Image: Not supported] | [Image: Not supported] | [Image: Not supported] | [Image: Supported] |  |
-| Rocky Linux 9 (GNOME 40) | [Image: Not supported] | [Image: Not supported] | [Image: Not supported] | [Image: Supported] |  |
-| Rocky Linux 9.7 (GNOME 40.4) | [Image: Not supported] | [Image: Not supported] | [Image: Supported] | [Image: Supported] |  |
-| Rocky Linux 10 (GNOME 47) | [Image: Not supported] | [Image: Not supported] | [Image: Not supported] | [Image: Supported] |  |
-| Rocky Linux 10.01 (GNOME 40.4) | [Image: Not supported] | [Image: Not supported] | [Image: Supported] | [Image: Supported] |  |
-| Ubuntu 20.04 (GNOME 3.36) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
-| Ubuntu 22.04 (GNOME 42.9)/(KDE 5.24) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
-| Ubuntu 23.04 (GNOME 44)/(KDE 5.27) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
-| Ubuntu 24.04 (GNOME 46)/(KDE 5.27) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
-| Ubuntu 26 (GNOME 50) | [Image: Not supported] | [Image: Not supported] | [Image: Not supported] | [Image: Supported] | Only the Zscaler Client Connector .run installer is supported. The .deb package is not compatible due to Qt5/Qt6 conflicts. |
+| Compatible Distribution | Supported Zscaler Client Connector Versions | Notes |  |  |  |  |
+| --- | --- | --- | --- | --- | --- | --- |
+| Distribution (Version) | [3.7.2 (LTS)](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2025?applicable_category=Linux&applicable_version=3.7.2) | [4.2](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2025?applicable_category=Linux&applicable_version=4.2) | [4.2.1](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Linux&applicable_version=4.2.1) | [4.2.2](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Linux&applicable_version=4.2.2) | [5.0](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Linux&applicable_version=5.0) |  |
+| AlmaLinux 9 (GNOME 40) | [Image: Not supported] | [Image: Not supported] | [Image: Not supported] | [Image: Supported] | [Image: Supported] |  |
+| AlmaLinux 10 (GNOME 47) | [Image: Not supported] | [Image: Not supported] | [Image: Not supported] | [Image: Supported] | [Image: Supported] |  |
+| Arch Linux (GNOME 47) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
+| Arch Linux (KDE Plasma 6.2.5) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
+| CentOS 9 Stream (GNOME 40.4) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
+| Debian 11 (GNOME 43.9) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
+| Debian 12 (GNOME 43.9) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
+| Debian 13 (GNOME 48) | [Image: Not supported] | [Image: Not supported] | [Image: Not supported] | [Image: Supported] | [Image: Supported] |  |
+| Fedora 40 (GNOME 46) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
+| Fedora 41 (GNOME 47) | [Image: Not supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
+| Fedora 42 (GNOME 48) | [Image: Not supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
+| Maya OS (GNOME 42.9) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | Zscaler Client Connector doesn't have access to the Maya OS, so verification for Maya OS (GNOME 42.9) is done on Ubuntu 22.04. |
+| openSUSE (KDE Plasma 5.27.9) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
+| openSUSE 15.6 (GNOME 45.3) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
+| Red Hat (RHEL) 9.3 (GNOME 40.4) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
+| Red Hat (RHEL) 9.4 (GNOME 40.4) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
+| Red Hat (RHEL) 9.5 (GNOME 40.4) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
+| Red Hat (RHEL) 10 (GNOME 49) | [Image: Not supported] | [Image: Not supported] | [Image: Not supported] | [Image: Supported] | [Image: Supported] |  |
+| Rocky Linux 9 (GNOME 40) | [Image: Not supported] | [Image: Not supported] | [Image: Not supported] | [Image: Supported] | [Image: Supported] |  |
+| Rocky Linux 9.7 (GNOME 40.4) | [Image: Not supported] | [Image: Not supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
+| Rocky Linux 10 (GNOME 47) | [Image: Not supported] | [Image: Not supported] | [Image: Not supported] | [Image: Supported] | [Image: Supported] |  |
+| Rocky Linux 10.01 (GNOME 40.4) | [Image: Not supported] | [Image: Not supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
+| Ubuntu 20.04 (GNOME 3.36) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
+| Ubuntu 22.04 (GNOME 42.9)/(KDE 5.24) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
+| Ubuntu 23.04 (GNOME 44)/(KDE 5.27) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
+| Ubuntu 24.04 (GNOME 46)/(KDE 5.27) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
+| Ubuntu 26 (GNOME 50) | [Image: Not supported] | [Image: Not supported] | [Image: Not supported] | [Image: Supported] | [Image: Supported] |  |
 
 These versions of Zscaler Client Connector for iOS are supported by Zscaler, and the following table indicates the iOS versions compatible with each supported version of Zscaler Client Connector.
 
@@ -1268,13 +1268,13 @@ As LTS is chosen from existing versions, the next LTS is a version already avail
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/access-denied-due-bad-server-certificate","lastmod":"2026-10-13T07:06Z","nid":"1538845"} -->
+<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/access-denied-due-bad-server-certificate","lastmod":"2026-12-02T09:55Z","nid":"1538845"} -->
 ## Access Denied Due to Bad Server Certificate
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/access-denied-due-bad-server-certificate
 - Product: Support Troubleshooting Runbooks
 - Path: Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > SSL Inspection Issues > Access Denied Due to Bad Server Certificate
-- Last modified: 2026-10-13T07:06Z
+- Last modified: 2026-12-02T09:55Z
 - Summary: This article describes how to check why Internet & SaaS access policies deny a URL due to a bad server certificate.
 
 This issue implies the following scenarios for the website's server certificate:
@@ -1308,7 +1308,7 @@ The following are troubleshooting steps:
 2. Use an external tool to validate the server's SSL configuration.
 3. When the Zscaler Service Edge either cannot complete the handshake with a web server or detects the certificate as untrusted or bad, it's best to cross-validate certain attributes of the public website's SSL configuration. To learn more, see [How to Validate the SSL Configuration of a Web Server](https://help.zscaler.com/troubleshooting-runbooks/how-validate-ssl-configuration-web-server).
 4. Look at the Web log values for the following columns:
-  - **Certificate Chain Validity**: If the value is **Fail**, then it's very likely that this web server is not serving the complete chain during the SSL handshake. Typically, these issues can be fixed at the source if the web server's configuration can be rectified to send the complete chain from all the applicable servers. If you see that some transactions for the same domain show **Pass**or **Fail**in this column when passing through the same DC, it could be due to one of the following reasons :
+  - **Certificate Chain Validity**: If the value is **Fail**, then it's very likely that this web server is not serving the complete chain during the SSL handshake. Typically, these issues can be fixed at the source if the web server's configuration can be rectified to send the complete chain from all the applicable servers. If you see that some transactions for the same domain show **Pass**or **Fail**in this column when passing through the same service location, it could be due to one of the following reasons :
     - When the full chain is not presented by the server, if you have the intermediate certificate present in our intermediate CA cert cache, you verify the chain and allow the connection.
     - Sometimes the web service is served by multiple physical servers hidden behind a single VIP. If some of those physical servers are configured to serve the complete chain while some are not, you might also see this behavior.
     - How do I validate the server certificate configured in one specific physical server? You can specify the server IP using a syntax similar to this: `https://www.ssllabs.com/ssltest/analyze.html?d=xyz.com&s=11.11.11.11&latest.`In this case, the tool validates the certificates configured in the server at 11.11.11.11 for the website xyz.com.
@@ -3754,16 +3754,16 @@ Avoid fetching bulk logs and leverage SIEM (NSS) tools for bulk logs. The time t
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/internet-saas-performance-support-troubleshooting-runbook","lastmod":"2026-09-20T07:06Z","nid":"1532325"} -->
+<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/internet-saas-performance-support-troubleshooting-runbook","lastmod":"2026-12-02T09:59Z","nid":"1532325"} -->
 ## Internet & SaaS Performance Support Troubleshooting Runbook
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/internet-saas-performance-support-troubleshooting-runbook
 - Product: Support Troubleshooting Runbooks
 - Path: Support Troubleshooting Runbooks > Internet & SaaS Performance Support Troubleshooting Runbook
-- Last modified: 2026-09-20T07:06Z
+- Last modified: 2026-12-02T09:59Z
 - Summary: This Zscaler runbook outlines troubleshooting steps for general Internet & SaaS performance issues, categorized into three scopes: the type of traffic impacted, whether Z-Tunnel is affected, and if the Public Service Edge is affected.
 
-The Internet & SaaS Performance Support Troubleshooting Runbook outlines a systematic approach to troubleshooting performance slowness experienced by users. It emphasizes understanding the scope of issues, including differentiating between affected traffic types and assessing user connections to the nearest Zscaler data centers. The troubleshooting steps involve validating traffic forwarding methods, configurations, collecting and analyzing data through performance tests and network diagnostic tools. By following this methodology, you can effectively identify the root causes of performance issues and implement corrective actions to optimize user experience.
+The Internet & SaaS Performance Support Troubleshooting Runbook outlines a systematic approach to troubleshooting performance slowness experienced by users. It emphasizes understanding the scope of issues, including differentiating between affected traffic types and assessing user connections to the nearest Zscaler service locations. The troubleshooting steps involve validating traffic forwarding methods, configurations, collecting and analyzing data through performance tests and network diagnostic tools. By following this methodology, you can effectively identify the root causes of performance issues and implement corrective actions to optimize user experience.
 
 ## Improving Internet & SaaS Performance
 
@@ -3798,7 +3798,7 @@ Non-web traffic can be forwarded to Zscaler using Generic Routing Encapsulation 
 
 Web Only or All Traffic
 
-Check if the user is connected to the nearest Zscaler data center. The syntax is:
+Check if the user is connected to the nearest Zscaler service location. The syntax is:
 
 `https://pac.``<cloudname>``.net/getGatewayEndpoints?srcip=x.x.x.x`
 
@@ -3806,22 +3806,22 @@ Replace `<cloudname>` with your production Zscaler cloud and `x.x.x.x` as Egress
 
 See image.
 
-The output shows the three nearest Zscaler public data centers (excluding regional surcharge data centers).
+The output shows the three nearest Zscaler public service locations (excluding regional surcharge service locations).
 
-There could be a few reasons why the user is not connected to the nearest Zscaler data center:
+There could be a few reasons why the user is not connected to the nearest Zscaler service location:
 
 - Incorrect geo IP mapping in MaxMind.
 - Incorrect subcloud configuration.
 
 ##### Incorrect Geo IP Mapping in MaxMind
 
-Zscaler uses MaxMind for geo IP tagging. When the user turns on Zscaler Client Connector for the first time, it presents its public Egress IP to the Zscaler PAC server. The PAC server performs a lookup for the geolocation of the IP address against MaxMind's database and assigns the nearest Zscaler data center to it.
+Zscaler uses MaxMind for geo IP tagging. When the user turns on Zscaler Client Connector for the first time, it presents its public Egress IP to the Zscaler PAC server. The PAC server performs a lookup for the geolocation of the IP address against MaxMind's database and assigns the nearest Zscaler service location to it.
 
-There could be instances where a user's public IP is mapped to an incorrect location on MaxMind. In such cases, Zscaler can't return the nearest Zscaler data center to the user, which results in Zscaler Client Connector connecting to a location other than the nearest Zscaler data center, thereby causing suboptimal performance.
+There could be instances where a user's public IP is mapped to an incorrect location on MaxMind. In such cases, Zscaler can't return the nearest Zscaler service location to the user, which results in Zscaler Client Connector connecting to a location other than the nearest Zscaler service location, thereby causing suboptimal performance.
 
 As part of troubleshooting, go to [https://www.maxmind.com/en/geoip-demo](https://www.maxmind.com/en/geoip-demo) and search for the egress IP of the user (obtained fromand Your Gateway IP Address section).
 
-If MaxMind returns an incorrect location against a user's public IP, this often means that the user isn't connecting to the nearest Zscaler data center. This inaccuracy must be corrected as soon as possible. The customer or Zscaler can rectify the inaccuracy with MaxMind mapping.
+If MaxMind returns an incorrect location against a user's public IP, this often means that the user isn't connecting to the nearest Zscaler service location. This inaccuracy must be corrected as soon as possible. The customer or Zscaler can rectify the inaccuracy with MaxMind mapping.
 
 Customer initiated:
 
@@ -3831,35 +3831,35 @@ Customer initiated:
 Zscaler initiated:
 
 - Zscaler can perform a geo IP Override of a given IP address upon the customer's request.
-- After Zscaler performs a manual geo IP override, Zscaler stops using the MaxMind geo tags to determine the nearest Zscaler data center, but bases the IP mapping on the data from the local database to determine the nearest Zscaler data center.
+- After Zscaler performs a manual geo IP override, Zscaler stops using the MaxMind geo tags to determine the nearest Zscaler service location, but bases the IP mapping on the data from the local database to determine the nearest Zscaler service location.
 
 If you would like to raise a request to perform a geo IP override, open a Zscaler Support case.
 
 ##### Incorrect Subcloud Configuration
 
-A [subcloud](https://help.zscaler.com/zia/understanding-subclouds) is a subset of Internet & SaaS public data centers or Private Service Edges, where you can pick and choose to which data centers users should connect.
+A [subcloud](https://help.zscaler.com/zia/understanding-subclouds) is a subset of Internet & SaaS public service locations or Private Service Edges, where you can pick and choose to which service locations users should connect.
 
-If there is a misconfiguration in the subcloud, users might connect to a location other than the nearest Zscaler data center.
+If there is a misconfiguration in the subcloud, users might connect to a location other than the nearest Zscaler service location.
 
-If you already have a subcloud provisioned in the Zscaler Admin Console, check to see if the desired Zscaler data center is part of the subcloud.
-
-See image.
-
-Check the App Profile PAC file and confirm that users have no special PAC statements to forward the traffic (from a specific country or a specific egress IP) to a specific Zscaler data center.
-
-If you would like to request that a missing data center be added to your subcloud, or request a new subcloud, contact [Zscaler Support](https://help.zscaler.com/contact-support) with details of your subcloud name.
-
-##### Check if the Nearest Data Center is Enabled with Auto Geo Proximity
-
-To identify a data center with the **Auto Geo Proximity** option enabled, go to [config.zscaler.com](https://config.zscaler.com) and locate the green checkbox next to the **Proxy Hostname** of a data center.
+If you already have a subcloud provisioned in the Zscaler Admin Console, check to see if the desired Zscaler service location is part of the subcloud.
 
 See image.
 
-For content localization, if users are connected from a location which is closer to a Zscaler data center in the neighboring countries, users should leverage the Country Gateway Variable to connect with an in-country Zscaler data center (if available). The Country Gateway Variable supports auto geo proximity and the subcloud.
+Check the App Profile PAC file and confirm that users have no special PAC statements to forward the traffic (from a specific country or a specific egress IP) to a specific Zscaler service location.
 
-Data centers that do not have the Auto Geo Proximity flag enabled are not part of ${GATEWAY} and ${COUNTRY_GATEWAY} PAC resolution by default. The Auto Geo Proximity flags are not enabled for a few Regional Surcharge data centers and some newly provisioned data centers. If a user wants to connect to a data center by proximity, they either must use a subcloud (and include the non-auto proximity data center in it), or must manually add a PAC statement in the App Profile PAC file to connect to that particular data center.
+If you would like to request that a missing service location be added to your subcloud, or request a new subcloud, contact [Zscaler Support](https://help.zscaler.com/contact-support) with details of your subcloud name.
 
-Here are the PAC samples if not using subcloud, where users in Taiwan would like to connect to Zscaler Taipei data center.
+##### Check if the Nearest Service Location is Enabled with Auto Geo Proximity
+
+To identify a service location with the **Auto Geo Proximity** option enabled, go to [config.zscaler.com](https://config.zscaler.com) and locate the green checkbox next to the **Proxy Hostname** of a service location.
+
+See image.
+
+For content localization, if users are connected from a location which is closer to a Zscaler service location in the neighboring countries, users should leverage the Country Gateway Variable to connect with an in-country Zscaler service location (if available). The Country Gateway Variable supports auto geo proximity and the subcloud.
+
+Data centers that do not have the Auto Geo Proximity flag enabled are not part of ${GATEWAY} and ${COUNTRY_GATEWAY} PAC resolution by default. The Auto Geo Proximity flags are not enabled for a few Regional Surcharge service locations and some newly provisioned service locations. If a user wants to connect to a service location by proximity, they either must use a subcloud (and include the non-auto proximity service location in it), or must manually add a PAC statement in the App Profile PAC file to connect to that particular service location.
+
+Here are the PAC samples if not using subcloud, where users in Taiwan would like to connect to Zscaler Taipei service location.
 
 Z-Tunnel 1.0:
 
@@ -3884,7 +3884,7 @@ return "PROXY <SVPN VIP>:443; PROXY ${SECONDARY_GATEWAY}:443;DIRECT";
 }
 ```
 
-If the nearest Zscaler data center has **Auto Geo Proximity**enabled, but a user still can't connect to it, Zscaler uses MaxMind's services to learn the geotagging of an IP address. The most probable cause of this issue is that MaxMind has incorrectly geotagged the user's IP address. Submit a correction request by following the instructions in this section to initiate a correction to the geo IP mapping of the user's egress IP Address.
+If the nearest Zscaler service location has **Auto Geo Proximity**enabled, but a user still can't connect to it, Zscaler uses MaxMind's services to learn the geotagging of an IP address. The most probable cause of this issue is that MaxMind has incorrectly geotagged the user's IP address. Submit a correction request by following the instructions in this section to initiate a correction to the geo IP mapping of the user's egress IP Address.
 
 ### Does the Issue Affect Z-Tunnel 2.0 Only, a Specific Destination, or a Poor Speedtest Result?
 
@@ -3902,16 +3902,16 @@ Compare performance of Z-Tunnel 2.0, PAC, or Manual proxy to find if any slownes
 
 ##### How to Perform a Manual Proxy Test
 
-1. Go to [http://ip.zscaler.com](http://ip.zscaler.com) to find which data center the customer is connected to.
+1. Go to [http://ip.zscaler.com](http://ip.zscaler.com) to find which service location the customer is connected to.
 
 See image.
 
 1. Logout from Zscaler Client Connector.
-2. Then go to [https://config.zscaler.com](https://config.zscaler.com) to find the FQDN of PAC VIP for the data center.
+2. Then go to [https://config.zscaler.com](https://config.zscaler.com) to find the FQDN of PAC VIP for the service location.
 
 See image.
 
-1. Go to the browser's **Internet Options** > **Connections**> **LAN Settings**, set a manual proxy server to FQDN of data center with port 80/443. Add the relevant IdP authentication domains in the proxy bypass.
+1. Go to the browser's **Internet Options** > **Connections**> **LAN Settings**, set a manual proxy server to FQDN of service location with port 80/443. Add the relevant IdP authentication domains in the proxy bypass.
 
 See image.
 
@@ -3924,7 +3924,7 @@ If you observe slowness only with Z-Tunnel 2.0, see [Zscaler Client Connector Pe
 
 Specific Destination
 
-If only specific destinations are affected, first check to which public data centers the specific destinations are routed. Based on this information, you can then determine the appropriate next course of action.
+If only specific destinations are affected, first check to which public service locations the specific destinations are routed. Based on this information, you can then determine the appropriate next course of action.
 
 You can ask the user to provide [ip.zscaler.com](https://ip.zscaler.com) output to verify traffic forwarding information.
 
@@ -3937,9 +3937,9 @@ Find an affected user who is connected to a non-Zscaler environment, such as Gue
 
 ##### Check for Any Active Cloud Incidents on the Zscaler Trust Portal
 
-Check for any open cloud incidents for the affected domain or Zscaler data center on the Trust Portal. If an active incident Trust Post is found, check if the affected website is working through a different Zscaler data center.
+Check for any open cloud incidents for the affected domain or Zscaler service location on the Trust Portal. If an active incident Trust Post is found, check if the affected website is working through a different Zscaler service location.
 
-Potential Workaround: Redirect the impacted traffic to another Zscaler data center (PAC Modification or Policy Based Routing modification), or bypass Zscaler (PAC Modification or Policy Based Routing modification).
+Potential Workaround: Redirect the impacted traffic to another Zscaler service location (PAC Modification or Policy Based Routing modification), or bypass Zscaler (PAC Modification or Policy Based Routing modification).
 
 Compile all the data collected and open a support case with [Zscaler Support](https://help.zscaler.com/contact-support).
 
@@ -3951,7 +3951,7 @@ Assess user impact in terms of performance, or if the user complaint is about po
 
 Relying solely on Speedtest results is insufficient to determine performance issues. It is important to determine if the issue is about performance and if the user experience is impacted.
 
-If there is an actual impact on end user performance, go to Zscaler Public Data Center to continue with the troubleshooting.
+If there is an actual impact on end user performance, go to Zscaler Public Service Location to continue with the troubleshooting.
 
 ##### Only Poor Speedtest Result
 
@@ -3965,7 +3965,7 @@ Run the Zscaler Cloud Performance Test Tool to get the Download and Upload speed
 
 See image.
 
-Study the output indicators, such as a map view of the user's location, user location, and the Zscaler data center, latency, jitter, and packet loss that can contribute to slow speeds.
+Study the output indicators, such as a map view of the user's location, user location, and the Zscaler service location, latency, jitter, and packet loss that can contribute to slow speeds.
 
 The More Diagnostics tab can give a comparison between Zscaler Client Connector and Direct speed results (Z-Tunnel 2.0 only).
 
@@ -3988,9 +3988,9 @@ See image.
 
 See image.
 
-### Zscaler Public Data Center
+### Zscaler Public Service Location
 
-This section assumes that all customer traffic is being affected by specific locations. This runbook focuses on user traffic forwarded to Zscaler public data center only.
+This section assumes that all customer traffic is being affected by specific locations. This runbook focuses on user traffic forwarded to Zscaler public service location only.
 
 All Destinations
 
@@ -4006,11 +4006,11 @@ If the result is `Normal Loading with Direct Access`, then continue to collect W
 
 ##### Check for Any Active Cloud Incidents on Zscaler Admin Console
 
-Check for any open cloud incidents for the affected domain or Zscaler data center on Trust Portal.
+Check for any open cloud incidents for the affected domain or Zscaler service location on Trust Portal.
 
 If an active incident Trust Post is found, complete the following:
 
-- Check if the performance improves when using a different Zscaler Data Center and perform traffic failover according to Traffic Forwarding methods.
+- Check if the performance improves when using a different Zscaler Service Location and perform traffic failover according to Traffic Forwarding methods.
 - Compile all the data collected and open a support case with [Zscaler Support](https://help.zscaler.com/contact-support).
 
 ##### Check for Traffic Imbalance
@@ -4068,9 +4068,9 @@ Recommendation:
 - Add more IP address in the NAT pool for better load distribution per Proxy instance.
 - Zscaler recommends adopting Z-Tunnel 2.0 and ensure the Egress IP is associated to a Known Location.
 
-##### Review Client and Zscaler Data Center MTR
+##### Review Client and Zscaler Service Location MTR
 
-The following sections describe reviewing data center MTR.
+The following sections describe reviewing service location MTR.
 
 ###### Collecting Forward MTR
 
@@ -4205,13 +4205,13 @@ Compile all the data collected and open a support case with [Zscaler Support](ht
 
 [Image: FQDN of PAC VIP]
 
-[Image: Data Center]
+[Image: Service Location]
 
 [Image: Auto Geo Proximity]
 
 [Image: Edit Subcloud]
 
-[Image: Nearest Zscaler Data Center]
+[Image: Nearest Zscaler Service Location]
 
 [Image: Firewall Insights]
 <!-- /ZS-ARTICLE -->
@@ -4593,13 +4593,13 @@ Provide the following data:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/internet-saas-traffic-forwarding-support-troubleshooting-runbook","lastmod":"2026-10-08T11:25Z","nid":"1532271"} -->
+<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/internet-saas-traffic-forwarding-support-troubleshooting-runbook","lastmod":"2026-12-02T09:59Z","nid":"1532271"} -->
 ## Internet & SaaS Traffic Forwarding Support Troubleshooting Runbook
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/internet-saas-traffic-forwarding-support-troubleshooting-runbook
 - Product: Support Troubleshooting Runbooks
 - Path: Support Troubleshooting Runbooks > Internet & SaaS Traffic Forwarding Support Troubleshooting Runbook
-- Last modified: 2026-10-08T11:25Z
+- Last modified: 2026-12-02T09:59Z
 - Summary: The Internet & SaaS Traffic Forwarding Support Troubleshooting Runbook outlines troubleshooting steps for Internet & SaaS traffic forwarding performance issues.
 
 The Internet & SaaS Traffic Forwarding Support Troubleshooting Runbook provides troubleshooting steps for improving Internet & SaaS's traffic forwarding performance.
@@ -4640,17 +4640,17 @@ If Zscaler Client Connector is showing a specific error message, see the [Zscale
 
 When there is an incident with a complete internet outage (affecting all destinations), you must gather information to determine whether the issue likely originates from Zscaler's platform or your infrastructure.
 
-After the scope of the affected traffic is understood for all destinations, you can troubleshoot the issue based on the Zscaler data center (DC) platform and the specific traffic forwarding method in use.
+After the scope of the affected traffic is understood for all destinations, you can troubleshoot the issue based on the Zscaler service location platform and the specific traffic forwarding method in use.
 
 Check for Active Incidents on the Zscaler Trust Portal
 
-Check for any open cloud incidents for the affected domain or Zscaler DC on the Zscaler Trust Portal.
+Check for any open cloud incidents for the affected domain or Zscaler on the Zscaler Trust Portal.
 
-If an active incident trust post is found, the potential workaround is to fail over the traffic to another Zscaler DC (PAC Modification or Tunnel Failover).
+If an active incident trust post is found, the potential workaround is to fail over the traffic to another Zscaler (PAC Modification or Tunnel Failover).
 
-Zscaler Public Data Center
+Zscaler Public Service Location
 
-The following sections describe how to troubleshoot Zscaler public DC issues.
+The following sections describe how to troubleshoot Zscaler public issues.
 
 PAC File, Explicit Proxy, and DPP
 
@@ -4675,7 +4675,7 @@ Validate the connection on 80/443/DPP, using ping and Telnet tools to validate t
 
 In addition, copy the PAC URL from the Zscaler Admin Console and confirm if the impacted user device can download the PAC file successfully.
 
-If the user device can download the PAC file, open the downloaded PAC file to identify the primary and secondary DC. Run reachability tests (ping and Telnet) towards the primary and secondary DC.
+If the user device can download the PAC file, open the downloaded PAC file to identify the primary and secondary . Run reachability tests (ping and Telnet) towards the primary and secondary .
 
 ##### Successful PING
 
@@ -4697,7 +4697,7 @@ In addition, you can copy the PAC URL used by the Zscaler Admin Console and conf
 
 See image.
 
-If the user device can download the PAC file, open the downloaded PAC file to identify the primary and secondary DC. Run reachability tests (ping and Telnet) for the primary and secondary DC.
+If the user device can download the PAC file, open the downloaded PAC file to identify the primary and secondary . Run reachability tests (ping and Telnet) for the primary and secondary .
 
 See image.
 
@@ -4729,11 +4729,11 @@ In order to avoid IP fragmentation, determine the size of the IP packets that th
 
 Perform a test with a manual proxy to confirm if the issue is PAC-related. To perform a manual proxy text:
 
-1. Go to [http://ip.zscaler.com](http://ip.zscaler.com) to find the DC the customer is connected to. See image.
+1. Go to [http://ip.zscaler.com](http://ip.zscaler.com) to find the the customer is connected to. See image.
 
-1. Log out of Zscaler Client Connector, then go to https://config.zscaler.com to find the FQDN of PAC VIP for the DC. See image.
+1. Log out of Zscaler Client Connector, then go to https://config.zscaler.com to find the FQDN of PAC VIP for the . See image.
 
-1. In the browser's**Internet Options**, go to **Connections**> **LAN Settings** and set a manual proxy server to the FQDN of the DC, with port 80/443. Add the relevant IdP authentication domains in the proxy bypass. See image.
+1. In the browser's**Internet Options**, go to **Connections**> **LAN Settings** and set a manual proxy server to the FQDN of the , with port 80/443. Add the relevant IdP authentication domains in the proxy bypass. See image.
 
 1. Visit an HTTP website (e.g., [http://isitfridayyet.net](http://isitfridayyet.net)) to complete the Zscaler cookie authentication process. If the test page loads, focus your troubleshooting on the PAC file.
 
@@ -4777,9 +4777,9 @@ The following sections describe how to troubleshoot GRE tunnels.
 
 When the GRE tunnel is not coming up, take the following steps:
 
-Confirm network connectivity between the customer gateway and the Zscaler DC:
+Confirm network connectivity between the customer gateway and the Zscaler :
 
-1. From the customer gateway, ping the Zscaler DC GRE VIP: `ping <Zscaler GRE VIP>`If the GRE VIP is not reachable, check the network infrastructure for potential firewalls, access control lists (ACLs), or any other rules restricting access:
+1. From the customer gateway, ping the Zscaler GRE VIP: `ping <Zscaler GRE VIP>`If the GRE VIP is not reachable, check the network infrastructure for potential firewalls, access control lists (ACLs), or any other rules restricting access:
   - Perform a packet capture on the edge device to verify that traffic is leaving the customer network.
   - Engage with the ISP to ensure there are no restrictions on GRE traffic.
 2. If network reachability is confirmed, validate tunnel connectivity by testing the GRE tunnel. Ping the Zscaler GRE internal IP from the GRE gateway: `ping <Zscaler GRE Internal IP> source <tunnel-interface>`Example: ping 172.21.37.162 source tun1
@@ -4843,11 +4843,11 @@ To validate the Tunnel Monitoring configuration, verify if proper health monitor
 
 To learn more, see [Best Practices for Deploying GRE Tunnels](https://help.zscaler.com/zia/best-practices-deploying-gre-tunnels).
 
-#### Check for Maintenance Activities on Zscaler Data Center
+#### Check for Maintenance Activities on Zscaler Service Location
 
-Scheduled maintenance or events on the Zscaler DC might temporarily affect GRE tunnels. Verify whether there were any ongoing activities for the given time period.
+Scheduled maintenance or events on the Zscaler might temporarily affect GRE tunnels. Verify whether there were any ongoing activities for the given time period.
 
-Zscaler recommends configuring Failover tunnel and IP SLA monitoring to seamlessly switch the traffic to secondary DC in cases of any issue with the primary DC.
+Zscaler recommends configuring Failover tunnel and IP SLA monitoring to seamlessly switch the traffic to secondary in cases of any issue with the primary .
 
 #### Validate the Network Path
 
@@ -4950,7 +4950,7 @@ When the IPSec tunnel is not coming up, take the following steps.
 
 New tenants of an organization can no longer establish IKEv1 IPSec tunnels. If you are trying to set up an IPSec tunnel for the first time and your device only supports IKEv1, you must raise a support case with Zscaler to enable IKEv1 for your organization. Otherwise, configure the tunnel using IKEv2, which is recommended for all new deployments.
 
-1. Validate the network reachability. Confirm network connectivity between the customer gateway and the Zscaler DC. Ping the Zscaler DC IPSec VIP from the customer gateway: `ping <Zscaler IPSec VIP>`To learn more, see [Locating the Hostnames and IP Addresses for Public Service Edges for Internet & SaaS](https://help.zscaler.com/zia/locating-hostnames-and-ip-addresses-zia-public-service-edges).
+1. Validate the network reachability. Confirm network connectivity between the customer gateway and the Zscaler . Ping the Zscaler IPSec VIP from the customer gateway: `ping <Zscaler IPSec VIP>`To learn more, see [Locating the Hostnames and IP Addresses for Public Service Edges for Internet & SaaS](https://help.zscaler.com/zia/locating-hostnames-and-ip-addresses-zia-public-service-edges).
 2. If the IPSec VIP is not reachable:
   1. Check the network infrastructure for potential firewalls, access control lists, or any other rules restricting access.
   2. Perform a packet capture on the edge device to verify that traffic is leaving the customer network.
@@ -5007,11 +5007,11 @@ Zscaler recommends customers configure an Active/Standby pair of IPSec tunnels w
 
 To learn more, see [Configuring an IPSec VPN Tunnel](https://help.zscaler.com/zia/configuring-ipsec-vpn-tunnel).
 
-#### Check for Maintenance Activities on Zscaler DC.
+#### Check for Maintenance Activities on Zscaler .
 
-Scheduled maintenance or events on the Zscaler DC might temporarily affect IPSec tunnels. Verify whether there were any ongoing activities for the given time period.
+Scheduled maintenance or events on the Zscaler might temporarily affect IPSec tunnels. Verify whether there were any ongoing activities for the given time period.
 
-Zscaler recommends configuring Failover tunnel and IP SLA monitoring to seamlessly switch the traffic to secondary DC in cases of any issue with the primary DC.
+Zscaler recommends configuring Failover tunnel and IP SLA monitoring to seamlessly switch the traffic to secondary in cases of any issue with the primary .
 
 ##### Validate the Network Path
 
@@ -5197,13 +5197,13 @@ Note that Zscaler supports up to 8 Security Protection Data per direction, and a
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/not-allowed-browse-category","lastmod":"2026-10-13T07:06Z","nid":"1538928"} -->
+<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/not-allowed-browse-category","lastmod":"2026-12-02T09:59Z","nid":"1538928"} -->
 ## Not Allowed to Browse this Category
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/not-allowed-browse-category
 - Product: Support Troubleshooting Runbooks
 - Path: Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Web Access Issues > Not Allowed to Browse this Category
-- Last modified: 2026-10-13T07:06Z
+- Last modified: 2026-12-02T09:59Z
 - Summary: This runbook article describes what to do if you get a message saying that Zscaler blocked the site because its content falls into a category that your organization has restricted.
 
 This runbook article describes what to do if you get a message saying that the Zscaler service blocked the site because its content falls into a category that your organization has restricted.
@@ -5221,7 +5221,7 @@ The following sections describe troubleshooting options.
 Review the Web Insights logs related to these transactions:
 
 - You must set the web log filter **Blocked Policy Type** to **URL Filtering** to show all the transactions blocked because the Zscaler service is not allowed to browse this category. Additional filters for username or client IP and URL search must also be specified.
-- Review the following important columns in the Web Insights logs: Event Time, SSL Policy Reason, Protocol, URL, URL Category, URL Categorization Method, Blocked Policy Name, and Data Center.
+- Review the following important columns in the Web Insights logs: Event Time, SSL Policy Reason, Protocol, URL, URL Category, URL Categorization Method, Blocked Policy Name, and Service Location.
 - The **Blocked Policy Name** column shows the policy name. Note down the set of URL Categories configured in this rule.
 - If the **Protocol**column shows **SSL**, then the URL column only shows the FQDN part of the URL. Make sure that the URL category in question is not defined with a URL path or keywords. If you wish to apply a URL filtering policy based on the URL path or keywords, you must configure SSL Inspection for this traffic. Review the value in [SSL Policy Reason](https://help.zscaler.com/troubleshooting-runbooks/ssl-policy-reason-runbook) and configure SSL Inspection if your business permits SSL Inspection for this domain.
 
@@ -5233,7 +5233,7 @@ The following section describes how to review two different URL categories.
 
 If yes:
 
-1. If only the first request going through a data center shows the **URL Category** as **Miscellaneous**or **Newly Registered** **and Observed Domains**, but the subsequent transactions show a more specific category, it could be due to [AI/ML-Based Content Categorization](https://help.zscaler.com/zia/configuring-advanced-policy-settings#Dynamic).
+1. If only the first request going through a service location shows the **URL Category** as **Miscellaneous**or **Newly Registered** **and Observed Domains**, but the subsequent transactions show a more specific category, it could be due to [AI/ML-Based Content Categorization](https://help.zscaler.com/zia/configuring-advanced-policy-settings#Dynamic).
 2. If **AI/ML-Based Categorization** is enabled, and you have configured SSL inspection for the **Miscellaneous URL** category, the transaction initially gets inspected. However, the Service Edge can determine a specific URL category based on the content in the server's response due to AI/ML-based content categorization. Because the Service Edge has already decrypted the transaction, it can't enforce the SSL inspection bypass for the dynamically determined category. But it applies any other policies based on the rules for this category. This dynamic category also gets logged in the Web Insights log for such transactions. As a result, it can appear in the web logs that the transaction to a URL (e.g., Finance) was inspected, but in this particular case it was inspected because the URL was initially categorized as **Miscellaneous**.
 
 ##### Is There a URL Filtering Policy Rule that Should Have Allowed This Transaction?
@@ -7050,13 +7050,13 @@ If none of the above steps help, submit a case to [Zscaler Support](https://help
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/ssl-policy-reason-runbook","lastmod":"2026-10-13T07:06Z","nid":"1538875"} -->
+<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/ssl-policy-reason-runbook","lastmod":"2026-12-02T09:58Z","nid":"1538875"} -->
 ## SSL Policy Reason Runbook
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/ssl-policy-reason-runbook
 - Product: Support Troubleshooting Runbooks
 - Path: Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > SSL Inspection Issues > SSL Policy Reason Runbook
-- Last modified: 2026-10-13T07:06Z
+- Last modified: 2026-12-02T09:58Z
 - Summary: This Zscaler runbook discusses various SSL policies and how they are applied to URLs.
 
 The following sections of this Zscaler runbook discuss various SSL policies and how they are applied to URLs:
@@ -7129,7 +7129,7 @@ When Office 365 traffic is sent to the firewall, the service fingerprints the ap
 
 See image.
 
-The Zscaler service overrides the destination IP of Office 365 traffic with the closest CDN destination for the Office 365 application and leverages DNS servers at each of our data centers to provide a better user experience and improved application performance.
+The Zscaler service overrides the destination IP of Office 365 traffic with the closest CDN destination for the Office 365 application and leverages DNS servers at each of our service locations to provide a better user experience and improved application performance.
 
 - DNS optimization occurs automatically when the **Microsoft-Recommended Office 365 One Click Configuration** option is enabled.
 - Microsoft's peering partnership with Zscaler allows for minimal hops into the Microsoft backbone for Office 365 traffic, resulting in a better user experience.
@@ -7282,13 +7282,13 @@ You can add a new SSL Inspection rule with the action **Inspect**and more specif
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/unable-access-specific-websites-or-applications","lastmod":"2026-10-13T07:06Z","nid":"1539012"} -->
+<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/unable-access-specific-websites-or-applications","lastmod":"2026-12-02T09:59Z","nid":"1539012"} -->
 ## Unable to Access Specific Websites or Applications
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/unable-access-specific-websites-or-applications
 - Product: Support Troubleshooting Runbooks
 - Path: Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Web Access Issues > Unable to Access Specific Websites or Applications
-- Last modified: 2026-10-13T07:06Z
+- Last modified: 2026-12-02T09:59Z
 - Summary: This runbook article describes how to determine if a URL was blocked because the Zscaler service was unable to access specific websites or applications.
 
 This runbook article describes how to determine if a URL was blocked because the Zscaler service was unable to access specific websites or applications.
@@ -7297,9 +7297,9 @@ This runbook article describes how to determine if a URL was blocked because the
 
 The following sections describe how to access the website from an isolated test system when bypassing the Zscaler service.
 
-1. Find out the data center to which the user forwards traffic:
+1. Find out the service location to which the user forwards traffic:
   - **Approach 1**: Go to [ip.zscaler.com](https://ip.zscaler.com).
-  - **Approach 2**: Look at the **Data Center** column in **Web Insights**.
+  - **Approach 2**: Look at the **Service Location** column in **Web Insights**.
 2. If the website isn't accessible from your own system while bypassing the Zscaler service, it implies that the website uses some sort of access control based on the source IP. Here is a list of potential solutions for this problem:
   1. If traffic isn't inspected, enable SSL inspection for this website on the Zscaler service. You might also need to request the website owner to consider the XFF IP for allowlist evaluation. When configured to allow connections for specific source IPs, standard web servers use the following process:
     - They check whether there's an XFF header in the web request. If it is present, they match this IP against the configured allowlist.
@@ -7310,7 +7310,7 @@ The following sections describe how to access the website from an isolated test 
   3. Contact your Zscaler Account team to enable the [Dedicated IP feature](https://help.zscaler.com/zia/understanding-zscaler-managed-dedicated-ip) for your Internet & SaaS tenant.
   4. Send this traffic via a Private Service Edge or Virtual Service Edge, if applicable.
   5. Request the website owner to allowlist subnets of the relevant Zscaler Service Edges as mentioned for your cloud on the [Config Portal](https://config.zscaler.com/).
-3. Is the website inaccessible specifically from one data center? If yes, see the [Internet & SaaS Traffic Forwarding Troubleshooting Runbook](https://help.zscaler.com/troubleshooting-runbooks/zia-traffic-forwarding-troubleshooting-runbook).
+3. Is the website inaccessible specifically from one service location? If yes, see the [Internet & SaaS Traffic Forwarding Troubleshooting Runbook](https://help.zscaler.com/troubleshooting-runbooks/zia-traffic-forwarding-troubleshooting-runbook).
 4. If the website is accessible only when SSL inspection is disabled, check whether the website works well with the XFF header. To learn more, see [How to Test if a Website Does Not Work with the XFF Header](https://help.zscaler.com/troubleshooting-runbooks/how-test-if-website-does-not-work-xff-header).
 
 ## Does the User’s System Send DNS Traffic to the Zscaler Service?
@@ -7456,13 +7456,13 @@ Possible solutions include:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/zscaler-client-connector-performance-support-troubleshooting-runbook","lastmod":"2026-09-20T07:06Z","nid":"1532324"} -->
+<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/zscaler-client-connector-performance-support-troubleshooting-runbook","lastmod":"2026-12-02T09:57Z","nid":"1532324"} -->
 ## Zscaler Client Connector Performance Support Troubleshooting Runbook
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/zscaler-client-connector-performance-support-troubleshooting-runbook
 - Product: Support Troubleshooting Runbooks
 - Path: Support Troubleshooting Runbooks > Zscaler Client Connector Performance Support Troubleshooting Runbook
-- Last modified: 2026-09-20T07:06Z
+- Last modified: 2026-12-02T09:57Z
 - Summary: This Zscaler Client Connector runbook outlines troubleshooting steps for general Internet & SaaS with Zscaler Client Connector performance issues, categorized into three scopes: the type of traffic impacted, whether Zscaler Tunnel (Z-Tunnel) is affected, and if the Public Service Edge is affected.
 
 The Zscaler Client Connector Performance Support Troubleshooting Runbook is a comprehensive guide designed to address and resolve reported slowness issues when using Zscaler Client Connector for traffic forwarding to the Zscaler cloud. As Zscaler Client Connector is a recommended forwarding method, maintaining its optimal performance is crucial for a seamless user experience. This runbook outlines essential steps for diagnosing performance bottlenecks, starting with client-side and intermediate network checks, before escalating to deeper Zscaler troubleshooting. Furthermore, it details various Zscaler Client Connector configuration modes and adjustments that you can leverage to significantly improve Internet & SaaS performance in Zscaler Client Connector deployments.
@@ -7588,7 +7588,7 @@ This section covers the most common patterns to help decide the next troubleshoo
 
 Slowness Observed With a Particular OS Type
 
-Slowness might be observed with a particular OS type, at office or at home, or when connected to any Zscaler data center.
+Slowness might be observed with a particular OS type, at office or at home, or when connected to any Zscaler service location.
 
 Review the following events to understand the pattern. Understand when the issue started and try to note all the changes that happened during that time.
 
@@ -7623,8 +7623,8 @@ Here are some potential issues and next steps:
 
 | Events | Next Steps |
 | --- | --- |
-| Ongoing issue or maintenance at the Zscaler data center. | Collect the Zscaler Client Connector logs from the location and escalate to [Zscaler Support](https://help.zscaler.com/contact-support). |
-| Path congestion between office location and the Zscaler data center. | Collect the Zscaler Client Connector logs the location and escalate to [Zscaler Support](https://help.zscaler.com/contact-support). |
+| Ongoing issue or maintenance at the Zscaler service location. | Collect the Zscaler Client Connector logs from the location and escalate to [Zscaler Support](https://help.zscaler.com/contact-support). |
+| Path congestion between office location and the Zscaler service location. | Collect the Zscaler Client Connector logs the location and escalate to [Zscaler Support](https://help.zscaler.com/contact-support). |
 | Issues with office networking components such as router, switch, or firewall. | Check the general health parameters (e.g., CPU, memory, throttling policies, etc.), and check any network monitoring tools. |
 
 ### Further Steps
@@ -7652,13 +7652,13 @@ Compile all the relevant collected data and open a support case with [Zscaler Su
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/zscaler-client-connector-traffic-forwarding-support-troubleshooting-runbook","lastmod":"2026-08-05T21:06Z","nid":"1532445"} -->
+<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/zscaler-client-connector-traffic-forwarding-support-troubleshooting-runbook","lastmod":"2026-12-02T09:58Z","nid":"1532445"} -->
 ## Zscaler Client Connector Traffic Forwarding Support Troubleshooting Runbook
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/zscaler-client-connector-traffic-forwarding-support-troubleshooting-runbook
 - Product: Support Troubleshooting Runbooks
 - Path: Support Troubleshooting Runbooks > Zscaler Client Connector Traffic Forwarding Support Troubleshooting Runbook
-- Last modified: 2026-08-05T21:06Z
+- Last modified: 2026-12-02T09:58Z
 - Summary: The Zscaler Client Connector Traffic Forwarding Support Troubleshooting Runbook assists customers in identifying and resolving common Zscaler Client Connector issues and errors. It serves as a guide to troubleshoot problems, minimize downtime, and restore connectivity independently.
 
 The Zscaler Client Connector Traffic Forwarding Support Troubleshooting Runbook is designed to assist customers in identifying and resolving common Zscaler Client Connector issues and errors. It serves as a guide to troubleshoot problems, minimize downtime, and restore connectivity independently. It outlines:
@@ -7715,7 +7715,7 @@ Connection Error
 
 #### Issue
 
-Zscaler Client Connector shows a connection error when it fails to establish a connection to Internet & SaaS or Private Access services due to unreachable Zscaler data centers.
+Zscaler Client Connector shows a connection error when it fails to establish a connection to Internet & SaaS or Private Access services due to unreachable Zscaler service locations.
 
 See image.
 
@@ -7735,7 +7735,7 @@ The following sections show examples of Zscaler Client Connector logs.
 
 ###### Zscaler Client Connector Tunnel 1.0
 
-Zscaler Client Connector parses the PAC file and lists the primary and secondary data centers:
+Zscaler Client Connector parses the PAC file and lists the primary and secondary service locations:
 
 ```
 PAC Parsing - ZSATunnel Log 
@@ -7756,7 +7756,7 @@ PAC Parsing - ZSATunnel Log
 
 - Zscaler Client Connector performs monitoring for primary proxy IP every 30 seconds. See image.
 
-- If the keepalives fail with all the data centers returned from the PAC file, Zscaler Client Connector goes into connection error state. You can search for keyword `getSmeProxyState` in ZSATunnel logs to review the state of the connection over time.
+- If the keepalives fail with all the service locations returned from the PAC file, Zscaler Client Connector goes into connection error state. You can search for keyword `getSmeProxyState` in ZSATunnel logs to review the state of the connection over time.
 - Here, you'll see four statuses: TUNNEL_FORWARDING, CONNECTING, SERVER_DOWN_ERROR, LOCAL_PROXY_FORWARDING.
 
 ```
@@ -7801,7 +7801,7 @@ If any device intercepts SSL connections, it is highlighted with the following l
 
 #### Key Steps Zscaler Client Connector Follows
 
-- Zscaler Client Connector retrieves primary and secondary data center addresses from the PAC file and attempts to connect sequentially using the fallback mechanism (ports 80, 443, etc.).
+- Zscaler Client Connector retrieves primary and secondary service location addresses from the PAC file and attempts to connect sequentially using the fallback mechanism (ports 80, 443, etc.).
 - Logs show connection attempts results such as TUNNEL_FORWARDING or SERVER_DOWN_ERROR.
 
 #### Possible Causes
@@ -7825,7 +7825,7 @@ If any device intercepts SSL connections, it is highlighted with the following l
 5. Fallback mechanism check:
   - For Z-Tunnel 2.0, make sure there is no restriction on UDP traffic as Z-Tunnel 2.0 uses UDP protocol for DTLS communication.
   - Switch the tunnel protocol to TLS and test if that helps improve the situation.
-6. Perform connectivity tests: Use `ping`or `traceroute` commands to test reachability of Zscaler IP and data center ranges.
+6. Perform connectivity tests: Use `ping`or `traceroute` commands to test reachability of Zscaler IP and service location ranges.
 7. Update Zscaler Client Connector version: Upgrade Zscaler Client Connector to the latest version in case of persistent errors.
 
 Endpoint Firewall or Antivirus Error
@@ -13227,13 +13227,13 @@ To restart a download:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-incident-and-digest-template-mappings","lastmod":"2026-10-28T06:54Z","nid":"1418216"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-incident-and-digest-template-mappings","lastmod":"2026-12-06T06:06Z","nid":"1418216"} -->
 ## Managing Incident and Digest Template Mappings
 
 - Source: https://help.zscaler.com/workflow-automation/managing-incident-and-digest-template-mappings
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Notifications > Managing Incident and Digest Template Mappings
-- Last modified: 2026-10-28T06:54Z
+- Last modified: 2026-12-06T06:06Z
 - Summary: How to manage incident and digest template mappings in Workflow Automation.
 
 Mapping incident and digest templates in Workflow Automation is one of the tasks for configuring Workflow Automation. Admins with access to Workflow Automation must configure the template mappings. Incident template mappings determine which notification and survey templates Workflow Automation uses when it generates the notifications for the different notification types (end user notification and escalation). The digest template mapping determines which templates Workflow Automation uses when it generates the digest notifications for your organization.
@@ -13387,13 +13387,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-incident-group-mappings","lastmod":"2026-11-29T06:06Z","nid":"1418161"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-incident-group-mappings","lastmod":"2026-12-06T06:06Z","nid":"1418161"} -->
 ## Managing Incident Group Mappings
 
 - Source: https://help.zscaler.com/workflow-automation/managing-incident-group-mappings
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Incident Management > Managing Incident Group Mappings
-- Last modified: 2026-11-29T06:06Z
+- Last modified: 2026-12-06T06:06Z
 - Summary: How to manage incident group mappings in Workflow Automation.
 
 An incident group mapping specifies the incidents that are associated with the incident group. Only admins with full access to Workflow Automation can map the incident groups. Incident groups are mapped to one or more of the attributes available in an incident transaction. These mappings can be simple or more complex to meet your requirements. After incident groups are configured, admins with full access can then assign these incident groups to the admins with restricted access who will be responsible for them. They do these assignments in the Zscaler Admin Console, on the Admin Assignment page. To learn more, see [Managing Admin Assignments](https://help.zscaler.com/workflow-automation/managing-admin-assignments).

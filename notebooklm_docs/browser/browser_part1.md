@@ -1,8 +1,8 @@
 # Zscaler Help — Zero Trust Browser (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-04 00:46 UTC
-Articles in this file: 65
+Generated: 2026-12-07 12:05 UTC
+Articles in this file: 66
 
 ---
 
@@ -129,13 +129,13 @@ On the Isolation Policy page (Zero Trust Browser > Browser Isolation Private App
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-browser/about-isolation-profiles-for-internet-and-saas","lastmod":"2026-11-23T15:10Z","nid":"1539920"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-browser/about-isolation-profiles-for-internet-and-saas","lastmod":"2026-11-30T12:18Z","nid":"1539920"} -->
 ## About Isolation Profiles for Internet & SaaS
 
 - Source: https://help.zscaler.com/zero-trust-browser/about-isolation-profiles-for-internet-and-saas
 - Product: Zero Trust Browser
 - Path: Zero Trust Browser Help > Cloud Browser > Profiles > Internet & SaaS Profiles > About Isolation Profiles for Internet & SaaS
-- Last modified: 2026-11-23T15:10Z
+- Last modified: 2026-11-30T12:18Z
 - Summary: Information about isolation profiles used for Zero Trust Browser in Internet & SaaS.
 
 When creating an Internet & SaaS (ZIA) policy with the action as Isolate, you must reference an isolation profile in the policy you're creating. These profiles determine certain attributes and specifications about how the user interacts with the isolated web page, where the isolation containers are spun up, and what the isolation experience looks like to the user.
@@ -146,31 +146,31 @@ For any organization that is using Zero Trust Browser, Internet & SaaS and Priva
 
 For certain levels of Internet & SaaS and Zero Trust Browser integration access, admins are provided with preconfigured profiles that can only be partially edited. To learn more, see [Understanding Isolation of Miscellaneous and Unknown Category in Internet & SaaS](https://help.zscaler.com/zero-trust-browser/understanding-isolation-miscellaneous-and-unknown-category-internet-and-saas) and [Editing an Isolation Profile for Internet & SaaS](https://help.zscaler.com/zero-trust-browser/editing-isolation-profile-internet-and-saas).
 
-## About the Isolation Profiles Page
+## About Isolation Profiles
 
-On the Isolation Profiles page (Zero Trust Browser > Browser Isolation Internet Access > Isolation Profile & Banner > Isolation Profiles), you can do the following:
+On the Isolation Profiles tab (Zero Trust Browser > Browser Isolation Internet Access > Isolation Profile & Banner > Isolation Profiles), you can do the following:
 
 1. Search for an isolation profile.
 2. [Add an isolation profile](https://help.zscaler.com/zero-trust-browser/creating-isolation-profiles-for-internet-and-saas).
-3. Customize the columns shown in the table.
+3. Customize the columns shown in the table. To learn more, see [Using Tables](https://help.zscaler.com/unified/using-tables).
 4. View a list of existing isolation profiles and their details.
 5. [Edit an isolation profile](https://help.zscaler.com/zero-trust-browser/editing-your-isolation-profile-internet-and-saas).
 6. [Delete an isolation profile](https://help.zscaler.com/zero-trust-browser/deleting-your-isolation-profile-internet-and-saas). You cannot delete [default isolation profiles](https://help.zscaler.com/zero-trust-browser/deleting-your-isolation-profile-internet-and-saas).
 7. Display more rows or a different page of the table.
-8. Go to the [Isolation Banner](https://help.zscaler.com/zero-trust-browser/about-isolation-banner-notifications-internet-and-saas) page.
+8. Go to the [Isolation Banner](https://help.zscaler.com/zero-trust-browser/about-isolation-banner-notifications-internet-and-saas) tab.
 
-[Image: The Isolation Profiles page for Internet & SaaS]
+[Image: Isolation Profiles for Internet & SaaS]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-browser/about-isolation-profiles-private-access","lastmod":"2026-11-23T15:11Z","nid":"1539921"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-browser/about-isolation-profiles-private-access","lastmod":"2026-11-30T12:14Z","nid":"1539921"} -->
 ## About Isolation Profiles for Private Access
 
 - Source: https://help.zscaler.com/zero-trust-browser/about-isolation-profiles-private-access
 - Product: Zero Trust Browser
 - Path: Zero Trust Browser Help > Cloud Browser > Profiles > Private Access Profiles > About Isolation Profiles for Private Access
-- Last modified: 2026-11-23T15:11Z
+- Last modified: 2026-11-30T12:14Z
 - Summary: Information about isolation profiles used for Zero Trust Browser in Private Access.
 
 To configure Zscaler Zero Trust Browser for your application, you must use a Private Access (ZPA) isolation profile. These profiles determine certain attributes and specifications of the isolation browser. They also define how the isolation browser handles web requests, as well as the level of interaction with the user's native browser. You can use isolation profiles to create policies in Private Access to isolate specific web applications. To learn more, see [About Isolation Policy](https://help.zscaler.com/zpa/about-isolation-policy) and [Configuring Isolation Policies](https://help.zscaler.com/zpa/configuring-isolation-policies).
@@ -181,7 +181,7 @@ On the Profiles page (Zero Trust Browser > Browser Isolation Private Apps > Isol
 
 1. [Add an isolation profile](https://help.zscaler.com/zero-trust-browser/creating-isolation-profiles-for-private-access).
 2. Search for an isolation profile.
-3. Show or hide available columns.
+3. Show or hide available columns. To learn more, see [Using Tables](https://help.zscaler.com/unified/using-tables).
 4. View a list of configured isolation profiles.
 5. View the details for a specific isolation profile.
 6. [Edit an isolation profile](https://help.zscaler.com/zero-trust-browser/editing-your-isolation-profile-private-access).
@@ -192,13 +192,13 @@ On the Profiles page (Zero Trust Browser > Browser Isolation Private Apps > Isol
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-browser/about-root-certificates-zero-trust-browser-internet-and-saas","lastmod":"2026-11-23T07:13Z","nid":"1447286"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-browser/about-root-certificates-zero-trust-browser-internet-and-saas","lastmod":"2026-11-30T12:05Z","nid":"1447286"} -->
 ## About Root Certificates for Zero Trust Browser in Internet & SaaS
 
 - Source: https://help.zscaler.com/zero-trust-browser/about-root-certificates-zero-trust-browser-internet-and-saas
 - Product: Zero Trust Browser
 - Path: Zero Trust Browser Help > Cloud Browser > Profiles > Profile Certificates > Internet & SaaS Root Certificates > About Root Certificates for Zero Trust Browser in Internet & SaaS
-- Last modified: 2026-11-23T07:13Z
+- Last modified: 2026-11-30T12:05Z
 - Summary: Information about the custom root certificates used for Zero Trust Browser with Internet & SaaS.
 
 The isolation browser trusts all the well-known certificate authorities trusted by Chromium. In addition, Zscaler also provides administrators with the capability to upload root certificates of their choice that they want the isolated browser to trust for successful SSL communication. You can associate these uploaded certificates with the isolation profiles that are created for Internet & SaaS (ZIA). To learn more, see [Creating Isolation Profiles for Internet & SaaS](https://help.zscaler.com/zero-trust-browser/creating-isolation-profiles-for-internet-and-saas).
@@ -209,16 +209,16 @@ On the Root Certificates page (Internet Access > Resources > Root Certificates),
 
 1. [Add](https://help.zscaler.com/zero-trust-browser/adding-root-certificates-isolation-zia) a new root certificate.
 2. Search for a root certificate.
-3. Show or hide existing columns.
+3. Show or hide available columns. To learn more, see [Using Tables](https://help.zscaler.com/unified/using-tables).
 4. View a list of existing root certificates and their details. For each root certificate, you can see:
-  - **Certificate Name**: The name of the root certificate.
-  - **Uploaded on**: The date and time the root certificate was uploaded.
-  - **Expiration Date**: The expiration date of the root certificate.
-  - **Type**: The type of root certificate.
-  - **Certificate**: The option to download the root certificate.
+  - **Certificate Name**: The name of the root certificate
+  - **Uploaded on**: The date and time the root certificate was uploaded
+  - **Expiration Date**: The expiration date of the root certificate
+  - **Type**: The type of root certificate
+  - **Certificate**: The option to download the root certificate
 5. Download any root certificates that are not the default root certificate.
-6. [Edit](https://help.zscaler.com/zero-trust-browser/editing-root-certificate-isolation-zia) any root certificates that are not the default root certificate.
-7. [Delete](https://help.zscaler.com/zero-trust-browser/deleting-root-certificate-isolation-zia) any root certificates that are not the default root certificate.
+6. [Edit](https://help.zscaler.com/zero-trust-browser/editing-root-certificates-zero-trust-browser-internet-and-saas) any root certificates that are not the default root certificate.
+7. [Delete](https://help.zscaler.com/zero-trust-browser/deleting-root-certificate-zero-trust-browser-internet-saas) any root certificates that are not the default root certificate.
 8. View the full details for the default root certificate.
 
 [Image: The [[variable:internet-saas] Root Certificates page]
@@ -226,13 +226,13 @@ On the Root Certificates page (Internet Access > Resources > Root Certificates),
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-browser/about-root-certificates-zero-trust-browser-private-access","lastmod":"2026-11-23T15:14Z","nid":"1450586"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-browser/about-root-certificates-zero-trust-browser-private-access","lastmod":"2026-11-30T11:56Z","nid":"1450586"} -->
 ## About Root Certificates for Zero Trust Browser in Private Access
 
 - Source: https://help.zscaler.com/zero-trust-browser/about-root-certificates-zero-trust-browser-private-access
 - Product: Zero Trust Browser
 - Path: Zero Trust Browser Help > Cloud Browser > Profiles > Profile Certificates > Private Access Root Certificates > About Root Certificates for Zero Trust Browser in Private Access
-- Last modified: 2026-11-23T15:14Z
+- Last modified: 2026-11-30T11:56Z
 - Summary: Information about root certificates for Zero Trust Browser in Private Access.
 
 Root certificates allow admins to have more control over isolation profile authentication. Admins can manage root certificates for their organization and associate them with specific isolation profiles. To learn more, see [Creating Isolation Profiles for Private Access](https://help.zscaler.com/zero-trust-browser/creating-isolation-profiles-for-private-access).
@@ -242,7 +242,7 @@ Root certificates allow admins to have more control over isolation profile authe
 On the Root Certificates page (Zero Trust Browser > Browser Isolation Private Apps > Root Certificates), you can do the following:
 
 1. [Add](https://help.zscaler.com/zero-trust-browser/adding-root-certificates-zero-trust-browser-private-access) a new root certificate.
-2. Show or hide available columns.
+2. Show or hide available columns. To learn more, see [Using Tables](https://help.zscaler.com/unified/using-tables).
 3. View the list of root certificates.
 4. [Edit](https://help.zscaler.com/zero-trust-browser/editing-root-certificate-zero-trust-browser-private-access) any custom root certificates that are not the default.
 5. [Delete](https://help.zscaler.com/zero-trust-browser/deleting-root-certificate-zero-trust-browser-private-access) any custom root certificates that are not the default and are not associated with any isolation profile.
@@ -451,13 +451,13 @@ To add a banner theme:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-browser/adding-root-certificates-zero-trust-browser-internet-and-saas","lastmod":"2026-11-23T15:13Z","nid":"1447291"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-browser/adding-root-certificates-zero-trust-browser-internet-and-saas","lastmod":"2026-11-30T12:02Z","nid":"1447291"} -->
 ## Adding Root Certificates for Zero Trust Browser in Internet & SaaS
 
 - Source: https://help.zscaler.com/zero-trust-browser/adding-root-certificates-zero-trust-browser-internet-and-saas
 - Product: Zero Trust Browser
 - Path: Zero Trust Browser Help > Cloud Browser > Profiles > Profile Certificates > Internet & SaaS Root Certificates > Adding Root Certificates for Zero Trust Browser in Internet & SaaS
-- Last modified: 2026-11-23T15:13Z
+- Last modified: 2026-11-30T12:02Z
 - Summary: How to add an Internet & SaaS root certificate for Zero Trust Browser.
 
 The default Zscaler Root Certificate is deployed automatically as a placeholder root certificate for any new [isolation profile](https://help.zscaler.com/zero-trust-browser/creating-isolation-profiles-for-internet-and-saas). However, you can add your own root certificates to use for isolation profiles instead.
@@ -467,9 +467,9 @@ To add an Internet & SaaS (ZIA) root certificate:
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Internet Access** > **Resources** > **Root Certificates**.
 2. Click **Add Root Certificate**. See image. The **Add Root Certificate**drawer opens.
 3. In the **Add Root Certificate** drawer: See image.
-  - Enter a **Name**.
-  - For the **Type** of certificate, select **Browser Isolation** from the drop-down menu.
-  - For **Content**, browse your computer to choose a PEM file.
+  - **Name**: Enter a name for the certificate.
+  - **Type**: Select **Browser Isolation** from the drop-down menu.
+  - **File (.pem)**: Click the **Upload** icon to select a PEM file, or drag and drop the file.
 4. Click **Save**. The new root certificate appears in the page list.
 
 You can add up to 10 root certificates for your organization. After adding them, you can [edit a root certificate](https://help.zscaler.com/zero-trust-browser/editing-root-certificates-zero-trust-browser-internet-and-saas) that is not the default and not associated with an isolation profile.
@@ -483,13 +483,13 @@ To deploy root certificates to isolation profiles, see [Creating Isolation Profi
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-browser/adding-root-certificates-zero-trust-browser-private-access","lastmod":"2026-11-23T15:15Z","nid":"1450591"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-browser/adding-root-certificates-zero-trust-browser-private-access","lastmod":"2026-11-30T12:02Z","nid":"1450591"} -->
 ## Adding Root Certificates for Zero Trust Browser in Private Access
 
 - Source: https://help.zscaler.com/zero-trust-browser/adding-root-certificates-zero-trust-browser-private-access
 - Product: Zero Trust Browser
 - Path: Zero Trust Browser Help > Cloud Browser > Profiles > Profile Certificates > Private Access Root Certificates > Adding Root Certificates for Zero Trust Browser in Private Access
-- Last modified: 2026-11-23T15:15Z
+- Last modified: 2026-11-30T12:02Z
 - Summary: How to add root certificates for Zero Trust Browser in Private Access.
 
 The default Zscaler Root Certificate is deployed automatically as a placeholder root certificate for any new isolation profile. However, you can create your own root certificates to use for profiles instead.
@@ -499,15 +499,15 @@ To add a root certificate:
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Browser** > **Browser Isolation Private Apps** > **Root Certificates**.
 2. Click **Add**. See image. The **Add Root Certificate**drawer opens.
 3. In the **Add Root Certificate** drawer: See image.
-  1. Enter a **Name**.
-  2. Click **Upload File** to choose a PEM file.
+  - **Name**: Enter a name for the certificate.
+  - **Certificate**: Click the **Upload** icon to select a PEM file, or drag and drop the file.
 4. Click **Save**.
 
 The page refreshes, and the new root certificate displays in the page list.
 
 [Image: Click Add Root Certificate]
 
-[Image: Add Root Certificate window]
+[Image: Add Root Certificate drawer]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -895,13 +895,13 @@ The posture profile is added to the Zero Trust Browser Posture Profiles page.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-browser/creating-isolation-profiles-for-internet-and-saas","lastmod":"2026-11-23T15:10Z","nid":"1447211"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-browser/creating-isolation-profiles-for-internet-and-saas","lastmod":"2026-12-01T14:21Z","nid":"1447211"} -->
 ## Creating Isolation Profiles for Internet & SaaS
 
 - Source: https://help.zscaler.com/zero-trust-browser/creating-isolation-profiles-for-internet-and-saas
 - Product: Zero Trust Browser
 - Path: Zero Trust Browser Help > Cloud Browser > Profiles > Internet & SaaS Profiles > Creating Isolation Profiles for Internet & SaaS
-- Last modified: 2026-11-23T15:10Z
+- Last modified: 2026-12-01T14:21Z
 - Summary: How to create an isolation profile for Internet & SaaS.
 
 Isolation profiles are an important part of using Zero Trust Browser with Internet & SaaS (ZIA). When configuring a Smart Isolation Policy, you must create isolation profiles. To learn more, see [About Isolation Profiles for Internet & SaaS](https://help.zscaler.com/zero-trust-browser/about-isolation-profiles-for-internet-and-saas) and [Configuring Smart Browser Isolation Policy](https://help.zscaler.com/zia/configuring-smart-browser-isolation-policy).
@@ -1084,13 +1084,13 @@ You can use this isolation profile to create policies in Private Access to isola
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-browser/default-isolation-profiles-zero-trust-browser","lastmod":"2026-11-23T15:09Z","nid":"1447301"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-browser/default-isolation-profiles-zero-trust-browser","lastmod":"2026-11-30T11:44Z","nid":"1447301"} -->
 ## Default Isolation Profiles for Zero Trust Browser
 
 - Source: https://help.zscaler.com/zero-trust-browser/default-isolation-profiles-zero-trust-browser
 - Product: Zero Trust Browser
 - Path: Zero Trust Browser Help > Cloud Browser > Profiles > Default Isolation Profiles for Zero Trust Browser
-- Last modified: 2026-11-23T15:09Z
+- Last modified: 2026-11-30T11:44Z
 - Summary: Information about the default isolation profiles automatically created for organizations using Internet & SaaS and Private Access.
 
 Default isolation profiles are automatically created for any organization that uses [Zscaler Zero Trust Browser](https://help.zscaler.com/zero-trust-browser/what-is-zero-trust-browser) (formerly Zscaler Isolation). This allows a quick setup for your organization without manually creating the first isolation profile needed for configuring Zero Trust Browser. It is not required to use the default isolation profiles for any configuration. They are only used if your organization does not manually create any isolation profiles.
@@ -1101,7 +1101,7 @@ Admins can edit these default isolation profiles but not delete them. To learn m
 
 Each default isolation profile is automatically named Default Isolation Profile <Tenant ID> <Cloud Name>.
 
-The only security control automatically enabled for the default isolation profiles is the ability to [view office files in isolation](https://help.zscaler.com/zero-trust-browser/transferring-and-viewing-files-isolation). All other security controls are disabled by default.
+The only security control automatically enabled for the default isolation profiles is the ability to [view Office files in isolation](https://help.zscaler.com/zero-trust-browser/transferring-and-viewing-files-isolation). All other security controls are disabled by default.
 
 To learn more about enabling security controls and configuring isolation profile details, see [Creating Isolation Profiles for Internet & SaaS](https://help.zscaler.com/zero-trust-browser/creating-isolation-profiles-for-internet-and-saas) and [Creating Isolation Profiles for Private Access](https://help.zscaler.com/zero-trust-browser/creating-isolation-profiles-for-private-access).
 <!-- /ZS-ARTICLE -->
@@ -1189,13 +1189,13 @@ The page refreshes, and a temporary message appears to confirm that the isolatio
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-browser/deleting-isolation-profile-private-access","lastmod":"2026-11-23T15:12Z","nid":"1450581"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-browser/deleting-isolation-profile-private-access","lastmod":"2026-11-30T12:13Z","nid":"1450581"} -->
 ## Deleting an Isolation Profile for Private Access
 
 - Source: https://help.zscaler.com/zero-trust-browser/deleting-isolation-profile-private-access
 - Product: Zero Trust Browser
 - Path: Zero Trust Browser Help > Cloud Browser > Profiles > Private Access Profiles > Deleting an Isolation Profile for Private Access
-- Last modified: 2026-11-23T15:12Z
+- Last modified: 2026-11-30T12:13Z
 - Summary: This article provides the step-by-step process of how to delete an isolation profile for Private Access.
 
 After [creating a Private Access (ZPA) isolation profile](https://help.zscaler.com/zero-trust-browser/creating-isolation-profiles-for-private-access), you can delete the profile at any time.
@@ -1217,13 +1217,13 @@ The page refreshes and removes the deleted profile from the list.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-browser/deleting-root-certificate-zero-trust-browser-internet-saas","lastmod":"2026-11-23T15:13Z","nid":"1447366"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-browser/deleting-root-certificate-zero-trust-browser-internet-saas","lastmod":"2026-11-30T11:57Z","nid":"1447366"} -->
 ## Deleting a Root Certificate for Zero Trust Browser in Internet & SaaS
 
 - Source: https://help.zscaler.com/zero-trust-browser/deleting-root-certificate-zero-trust-browser-internet-saas
 - Product: Zero Trust Browser
 - Path: Zero Trust Browser Help > Cloud Browser > Profiles > Profile Certificates > Internet & SaaS Root Certificates > Deleting a Root Certificate for Zero Trust Browser in Internet & SaaS
-- Last modified: 2026-11-23T15:13Z
+- Last modified: 2026-11-30T11:57Z
 - Summary: How to delete a root certificate for Zero Trust Browser in Internet & SaaS.
 
 You can delete almost all root certificates, excluding the default Zscaler Root Certificate. You can't delete the default because at least one root certificate is required per isolation profile. To learn more, see [About Root Certificates for Zero Trust Browser in Internet & SaaS](https://help.zscaler.com/zero-trust-browser/about-root-certificates-zero-trust-browser-internet-and-saas).
@@ -1240,18 +1240,18 @@ To delete a root certificate:
 
 [Image: The Root Certificates page]
 
-[Image: A warning message will appear to confirm that you would like to delete the certificate. Click Confirm.]
+[Image: Delete Root Certificates confirmation window]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-browser/deleting-root-certificate-zero-trust-browser-private-access","lastmod":"2026-11-23T15:15Z","nid":"1450601"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-browser/deleting-root-certificate-zero-trust-browser-private-access","lastmod":"2026-11-30T11:47Z","nid":"1450601"} -->
 ## Deleting a Root Certificate for Zero Trust Browser in Private Access
 
 - Source: https://help.zscaler.com/zero-trust-browser/deleting-root-certificate-zero-trust-browser-private-access
 - Product: Zero Trust Browser
 - Path: Zero Trust Browser Help > Cloud Browser > Profiles > Profile Certificates > Private Access Root Certificates > Deleting a Root Certificate for Zero Trust Browser in Private Access
-- Last modified: 2026-11-23T15:15Z
+- Last modified: 2026-11-30T11:47Z
 - Summary: How to delete root certificates for Zero Trust Browser in Private Access.
 
 Almost all root certificates can be deleted, excluding the default Zscaler Root Certificate. This is because at least one root certificate is required per isolation profile. To learn more, see [About Root Certificates for Zero Trust Browser in Private Access](https://help.zscaler.com/zero-trust-browser/about-root-certificates-zero-trust-browser-private-access).
@@ -1266,7 +1266,7 @@ To delete a root certificate:
   1. Enter `CONFIRM`.
   2. Click **Delete**.
 
-[Image: Click the Delete icon for the Root Certificate]
+[Image: Click the Delete icon for the root certificate]
 
 [Image: Delete confirmation window]
 <!-- /ZS-ARTICLE -->
@@ -1339,13 +1339,13 @@ To edit an isolation policy rule:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-browser/editing-isolation-profile-internet-and-saas","lastmod":"2026-11-23T15:10Z","nid":"1447276"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-browser/editing-isolation-profile-internet-and-saas","lastmod":"2026-11-30T11:46Z","nid":"1447276"} -->
 ## Editing an Isolation Profile for Internet & SaaS
 
 - Source: https://help.zscaler.com/zero-trust-browser/editing-isolation-profile-internet-and-saas
 - Product: Zero Trust Browser
 - Path: Zero Trust Browser Help > Cloud Browser > Profiles > Internet & SaaS Profiles > Editing an Isolation Profile for Internet & SaaS
-- Last modified: 2026-11-23T15:10Z
+- Last modified: 2026-11-30T11:46Z
 - Summary: How to edit an isolation profile for Internet & SaaS.
 
 After [creating an isolation profile for Internet & SaaS (ZIA)](https://help.zscaler.com/zero-trust-browser/creating-isolation-profiles-for-internet-and-saas), you can edit the profile at any time.
@@ -1358,7 +1358,7 @@ To edit your Internet & SaaS isolation profile:
 
 You can use this isolation profile to create policies in Internet & SaaS integrated with Zscaler Zero Trust Browser. To learn more, see [Configuring Internet & SaaS for Zero Trust Browser](https://help.zscaler.com/zero-trust-browser/configuring-internet-and-saas-for-zero-trust-browser).
 
-[Image: In the Internet & SaaS Isolation Profile list, click the Edit button for the profile.]
+[Image: In the Internet & SaaS Isolation Profile list, click the Edit icon for the profile.]
 
 [Image: Edit an Internet & SaaS isolation profile]
 <!-- /ZS-ARTICLE -->
@@ -1391,13 +1391,13 @@ You can use this isolation profile to create policies in Private Access to isola
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-browser/editing-root-certificate-zero-trust-browser-private-access","lastmod":"2026-11-23T15:15Z","nid":"1450596"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-browser/editing-root-certificate-zero-trust-browser-private-access","lastmod":"2026-11-30T11:49Z","nid":"1450596"} -->
 ## Editing a Root Certificate for Zero Trust Browser in Private Access
 
 - Source: https://help.zscaler.com/zero-trust-browser/editing-root-certificate-zero-trust-browser-private-access
 - Product: Zero Trust Browser
 - Path: Zero Trust Browser Help > Cloud Browser > Profiles > Profile Certificates > Private Access Root Certificates > Editing a Root Certificate for Zero Trust Browser in Private Access
-- Last modified: 2026-11-23T15:15Z
+- Last modified: 2026-11-30T11:49Z
 - Summary: How to edit root certificates for Zero Trust Browser in Private Access.
 
 After a root certificate is [added](https://help.zscaler.com/zero-trust-browser/adding-root-certificates-zero-trust-browser-private-access) to your organization, you can edit it at any time, even while it's associated with an isolation profile. The only root certificate you cannot edit is the default Zscaler Root Certificate. To learn more, see [About Root Certificates for Zero Trust Browser in Private Access](https://help.zscaler.com/zero-trust-browser/about-root-certificates-zero-trust-browser-private-access).
@@ -1413,18 +1413,18 @@ To edit a root certificate:
 
 [Image: Click Edit for the desired root certificate.]
 
-[Image: Edit window for root certificate]
+[Image: Edit drawer for root certificate]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-browser/editing-root-certificates-zero-trust-browser-internet-and-saas","lastmod":"2026-11-23T15:13Z","nid":"1447361"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-browser/editing-root-certificates-zero-trust-browser-internet-and-saas","lastmod":"2026-11-30T11:58Z","nid":"1447361"} -->
 ## Editing Root Certificates for Zero Trust Browser in Internet & SaaS
 
 - Source: https://help.zscaler.com/zero-trust-browser/editing-root-certificates-zero-trust-browser-internet-and-saas
 - Product: Zero Trust Browser
 - Path: Zero Trust Browser Help > Cloud Browser > Profiles > Profile Certificates > Internet & SaaS Root Certificates > Editing Root Certificates for Zero Trust Browser in Internet & SaaS
-- Last modified: 2026-11-23T15:13Z
+- Last modified: 2026-11-30T11:58Z
 - Summary: How to edit root certificates for Zero Trust Browser in Internet & SaaS.
 
 After a root certificate is added to your organization for Zero Trust Browser, you can edit it at any time, even while it's associated with an [isolation profile](https://help.zscaler.com/zero-trust-browser/creating-isolation-profiles-for-internet-and-saas). The only certificate you cannot fully edit is the default Zscaler Root Certificate. To learn more, see [About Root Certificates for Zero Trust Browser in Internet & SaaS](https://help.zscaler.com/zero-trust-browser/about-root-certificates-zero-trust-browser-internet-and-saas).
@@ -1440,20 +1440,20 @@ To edit a root certificate:
   2. Edit the **Type** of the root certificate. Use the drop-down menu to add or remove the selected type(s).
   3. Click **Save**.
 
-[Image: Root Certificates Page]
+[Image: Root Certificates page]
 
-[Image: The Edit Root Certificate window]
+[Image: The Edit Root Certificate drawer]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-browser/forwarding-traffic-from-private-access-to-internet-and-saas-profiles-in-isolation","lastmod":"2026-11-23T15:12Z","nid":"1462296"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-browser/forwarding-traffic-from-private-access-to-internet-and-saas-profiles-in-isolation","lastmod":"2026-11-30T12:09Z","nid":"1462296"} -->
 ## Forwarding Traffic from Private Access Profiles to Internet & SaaS in Isolation
 
 - Source: https://help.zscaler.com/zero-trust-browser/forwarding-traffic-from-private-access-to-internet-and-saas-profiles-in-isolation
 - Product: Zero Trust Browser
 - Path: Zero Trust Browser Help > Cloud Browser > Profiles > Private Access Profiles > Forwarding Traffic from Private Access Profiles to Internet & SaaS in Isolation
-- Last modified: 2026-11-23T15:12Z
+- Last modified: 2026-11-30T12:09Z
 - Summary: Information about forwarding internet traffic for Private Access isolation profiles to Internet & SaaS.
 
 An isolation session can be initiated from Internet & SaaS (ZIA) policies or Private Access (ZPA) policies. However, an isolation browser initiated from Private Access policies can send traffic only via Private Access.
@@ -1462,9 +1462,39 @@ Any applications defined in Private Access are forwarded via the Private Access 
 
 A user might want the Private Access-derived isolation container to isolate SaaS applications. In this case, the user accesses a dummy URL which is configured as a browser access application. However, the URL is rewritten to its full extent when pushed into isolation. To learn more, see [Secure SaaS Access from Unmanaged Devices via User Portal](https://help.zscaler.com/zero-trust-browser/secure-saas-access-unmanaged-devices-user-portal).
 
-Users who isolate private web applications might also want to enforce DLP policies or security policies on the traffic. This is typical to ensure that any file of a malicious nature is not uploaded onto the isolated web application, nor is there any sensitive information matching a downloaded DLP policy. Zero Trust Browser can forward the private application traffic via Internet & SaaS ensuring that all these policies are applied. It can also ensure that Internet & SaaS provides connectivity to the private applications via the Source IP Anchoring route. To learn more, see [Understanding Source IP Anchoring](https://help.zscaler.com/zia/understanding-source-ip-anchoring).
+Users who isolate private web applications might also want to enforce DLP policies or security policies on the traffic. This is typical to ensure that any file of a malicious nature is not uploaded onto the isolated web application, nor is there any sensitive information matching a downloaded DLP policy. Zero Trust Browser can forward the private application traffic via Internet & SaaS, ensuring that all these policies are applied. It can also ensure that Internet & SaaS provides connectivity to the private applications via the Source IP Anchoring route. To learn more, see [Understanding Source IP Anchoring](https://help.zscaler.com/zia/understanding-source-ip-anchoring).
 
 You can enable this feature per Private Access isolation profile. To learn more, see [Creating Isolation Profiles for Private Access](https://help.zscaler.com/zero-trust-browser/creating-isolation-profiles-for-private-access) and [Editing an Isolation Profile for Private Access](https://help.zscaler.com/zero-trust-browser/editing-isolation-profile-private-access).
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zero-trust-browser/forwarding-traffic-internet-saas-and-private-access-zero-trust-browser","lastmod":"2026-12-02T08:22Z","nid":"1546915"} -->
+## Forwarding Traffic to Internet & SaaS and Private Access from Zero Trust Browser
+
+- Source: https://help.zscaler.com/zero-trust-browser/forwarding-traffic-internet-saas-and-private-access-zero-trust-browser
+- Product: Zero Trust Browser
+- Path: Zero Trust Browser Help > Forwarding Traffic to Internet & SaaS and Private Access from Zero Trust Browser
+- Last modified: 2026-12-02T08:22Z
+- Summary: Information about forwarding traffic to Internet & SaaS and Private Access from Zero Trust Browser.
+
+Zero Trust Browser supports direct traffic forwarding to Internet & SaaS (ZIA) and Private Access (ZPA) from the Enterprise Browser and Browser Extension.
+
+Direct traffic forwarding secures endpoints and closes security gaps in cases where traditional kernel agents or even Zscaler Client Connector cannot be deployed, such as unmanaged bring-your-own devices, contractors, and third-party vendors.
+
+For Internet & SaaS, Zero Trust Browser leverages native browser proxy auto-configuration (PAC) capabilities to steer traffic to Service Edges via secure HTTP/2 and HTTPS proxy paths. To enable this, your organization's admins configure a PAC file for the Enterprise Browser and Browser Extension in the management console for Zero Trust Browser. To learn more, see [Zero Trust Browser Documentation](https://deployztbrowser.com/docs/).
+
+For Private Access, Zero Trust Browser establishes direct, secure TLS tunnels to Service Edges. Zero Trust Browser is notified directly by the Service Edge when all application segments are connected to locally determine which private web requests to intercept and tunnel. To enable this, your organization's admins must select the Enterprise Browser and/or Browser Extension client types in Access policies in the Zscaler Admin Console. These client types are also available in Timeout policies. To learn more, see [Configuring Access Policies](https://help.zscaler.com/zpa/configuring-access-policies#client) and [Configuring Timeout Policies](https://help.zscaler.com/zpa/configuring-timeout-policies#client).
+
+See image.
+
+These client types are logged in User Activity and User Status Diagnostics in Private Access. To learn more, see [Accessing User Activity Diagnostics](https://help.zscaler.com/zpa/accessing-user-activity-diagnostics) and [Accessing User Status Diagnostics](https://help.zscaler.com/zpa/accessing-user-status-diagnostics).
+
+Zscaler recommends enabling Browser Extension-to-Private Access connectivity only on enterprise-managed endpoints, where existing endpoint security and administrative controls provide additional protection against unauthorized local processes.
+
+To learn more about Enterprise Browser and Browser Extension, see [Understanding Enterprise Browser](https://help.zscaler.com/zero-trust-browser/understanding-enterprise-browser) and [Understanding Browser Extension](https://help.zscaler.com/zero-trust-browser/understanding-browser-extension).
+
+[Image: Zero Trust Enterprise Browser and Browser Extension client types]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -1544,16 +1574,16 @@ If you have read-only mode enabled for your isolation profile and think it is a 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-browser/secure-saas-access-unmanaged-devices-user-portal","lastmod":"2026-11-23T15:12Z","nid":"1463476"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-browser/secure-saas-access-unmanaged-devices-user-portal","lastmod":"2026-11-30T12:09Z","nid":"1463476"} -->
 ## Secure SaaS Access from Unmanaged Devices via User Portal
 
 - Source: https://help.zscaler.com/zero-trust-browser/secure-saas-access-unmanaged-devices-user-portal
 - Product: Zero Trust Browser
 - Path: Zero Trust Browser Help > Cloud Browser > Profiles > Private Access Profiles > Secure SaaS Access from Unmanaged Devices via User Portal
-- Last modified: 2026-11-23T15:12Z
+- Last modified: 2026-11-30T12:09Z
 - Summary: Information about secure SaaS access from unmanaged devices via the User Portal for Private Access and Zero Trust Browser.
 
-Organizations can allow unmanaged devices access to sanctioned SaaS applications while still enforcing the [isolation policies](https://help.zscaler.com/zpa/about-isolation-policy) you define on Private Access (ZPA). The isolation containers that are created as a result of a Private Access isolation policy for Zero Trust Browser can forward to Internet & SaaS (ZIA) any internet traffic or application traffic not defined on Private Access for further processing and enforcement of necessary policies. Any traffic generated by applications defined on Private Access will continue to be forwarded via [Private Access’s ZTNA service](https://help.zscaler.com/zpa/universal-ztna-zscaler-private-access-private-service-edge).
+Organizations can allow unmanaged devices access to sanctioned SaaS applications while still enforcing the [isolation policies](https://help.zscaler.com/zpa/about-isolation-policy) you define on Private Access (ZPA). The isolation containers that are created as a result of a Private Access isolation policy for Zero Trust Browser can forward to Internet & SaaS (ZIA) any internet traffic or application traffic not defined on Private Access for further processing and enforcement of necessary policies. Any traffic generated by applications defined on Private Access will continue to be forwarded via [Private Access's ZTNA service](https://help.zscaler.com/zpa/universal-ztna-zscaler-private-access-private-service-edge).
 
 See image.
 
@@ -1563,7 +1593,7 @@ SaaS applications are typically accessed using a URL that has a domain your orga
 
 See image.
 
-In the example, the admin created an application segment named “Isolated SaaS Application” and an application using a FQDN in a DNS namespace that they own, which is salesforce.safemarch.com. They are transforming the domain to zscaler70-dev-ed.lightning.force.com, which is the true FQDN used by the SaaS application that they intend to provide isolated access to. The admin has ensured that the application defined is configured for browser access. To learn more, see [About Browser Access](https://help.zscaler.com/zpa/about-browser-access) and [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments).
+In the example, the admin created an application segment named “Isolated SaaS Application” and an application using an FQDN in a DNS namespace that they own, which is salesforce.safemarch.com. They are transforming the domain to zscaler70-dev-ed.lightning.force.com, which is the true FQDN used by the SaaS application that they intend to provide isolated access to. The admin has ensured that the application defined is configured for browser access. To learn more, see [About Browser Access](https://help.zscaler.com/zpa/about-browser-access) and [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments).
 
 ## Create an Isolation Policy
 
@@ -1597,7 +1627,7 @@ See image.
 
 [Image: Test the SaaS applications in Isolation]
 
-[Image: Access the User Portal]
+[Image: Access the user portal]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -1668,13 +1698,13 @@ Configure policies to map to the isolation profiles:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-browser/transferring-and-viewing-files-isolation","lastmod":"2026-10-22T09:03Z","nid":"1373986"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-browser/transferring-and-viewing-files-isolation","lastmod":"2026-12-04T11:34Z","nid":"1373986"} -->
 ## Transferring and Viewing Files in Isolation
 
 - Source: https://help.zscaler.com/zero-trust-browser/transferring-and-viewing-files-isolation
 - Product: Zero Trust Browser
 - Path: Zero Trust Browser Help > Cloud Browser > End User Isolation Experience > Transferring and Viewing Files in Isolation
-- Last modified: 2026-10-22T09:03Z
+- Last modified: 2026-12-04T11:34Z
 - Summary: How to transfer, download, and view files as well as print web pages in isolation.
 
 Zero Trust Browser gives you the ability to render, transfer, download, view, and print web pages, inline content, and files. These controls are available in the [Zero Trust Mode menu](https://help.zscaler.com/zero-trust-browser/using-zero-trust-mode-menu-native-browser-experience).
@@ -1733,7 +1763,7 @@ To download and view a file during an isolated session:
 
 1. Download a file while in isolation as you would in a normal browser window.
 2. Depending on your isolation profile settings, the file downloads either directly to your isolation browser's temporary Protected Storage or to your device's local storage. To learn more, see [Creating Isolation Profiles for Internet & SaaS](https://help.zscaler.com/zero-trust-browser/creating-isolation-profiles-for-internet-and-saas) and [Creating Isolation Profiles for Private Access](https://help.zscaler.com/zero-trust-browser/creating-isolation-profiles-for-private-access).
-3. Go to the **Zero Trust Mode** menu and click the **Protected Storage** icon. Optionally, you can click **View** in the notification that appears when the file is downloaded to Protected Storage successfully. See image.
+3. Go to the **Zero Trust Mode** menu and select the **Protected Storage** icon. Optionally, you can click **View** in the notification that appears when the file is downloaded to Protected Storage successfully. See image.
 4. From the list of downloads, double-click the file. A new tab within the isolation browser opens to display the rendered file for viewing.
 
 Depending on the policies related to your isolation profile settings, some files might not be viewable or downloadable in isolation. To learn more, see [Sandbox Integration with Zero Trust Browser](https://help.zscaler.com/zero-trust-browser/about-sandbox-integration-zero-trust-browser).
@@ -1746,7 +1776,7 @@ Disabling the printing feature for an isolation profile disables all possibility
 
 To print from your isolated browser:
 
-1. Click the **Print** icon on the [Zero Trust Mode menu](https://help.zscaler.com/zero-trust-browser/using-zero-trust-mode-menu-native-browser-experience)or use [the right-click menu](https://help.zscaler.com/zero-trust-browser/using-right-click-menu-isolation). You can also use the commands Ctrl+P on Windows devices or CMD+P on Mac devices.
+1. Select the **Print** icon on the [Zero Trust Mode menu](https://help.zscaler.com/zero-trust-browser/using-zero-trust-mode-menu-native-browser-experience)or use [the right-click menu](https://help.zscaler.com/zero-trust-browser/using-right-click-menu-isolation). You can also use the commands Ctrl+P on Windows devices or CMD+P on Mac devices.
 2. Depending on what you are trying to print, different settings windows appear before the Print preview.
   - If you are printing a web page or hyperlink that requires choosing sections of the page to print, the **Print**checklist appears. In the **Print**checklist:
     1. Selectthe sections of the web page to print. The isolated browser automatically creates sections of the page to choose from.
@@ -2304,18 +2334,18 @@ Enabling redaction does not impact files, meaning that images, PDFs, or uploaded
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-browser/using-right-click-menu-isolation","lastmod":"2026-11-23T15:26Z","nid":"1392986"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-browser/using-right-click-menu-isolation","lastmod":"2026-11-30T11:40Z","nid":"1392986"} -->
 ## Using the Right-Click Menu in Isolation
 
 - Source: https://help.zscaler.com/zero-trust-browser/using-right-click-menu-isolation
 - Product: Zero Trust Browser
 - Path: Zero Trust Browser Help > Cloud Browser > End User Isolation Experience > Using the Right-Click Menu in Isolation
-- Last modified: 2026-11-23T15:26Z
+- Last modified: 2026-11-30T11:40Z
 - Summary: How to use the right-click menu in isolation.
 
 The right-click menu in isolation replicates the typical menu of functions that users normally see in a standard browser window. Depending on where a user is on a web page and which capabilities have been enabled for their isolation profile, different options display in the right-click menu.
 
-The right-click menu is available in both Native Browser Experience Mode and Browser-in-Browser Experience Mode. The right-click menu is different from [Zero Trust Mode menu](https://help.zscaler.com/zero-trust-browser/using-zero-trust-mode-menu-native-browser-experience), which displays only in Browser-in-Browser Experience Mode. To learn more, see [User Experience Modes in Isolation](https://help.zscaler.com/zero-trust-browser/user-experience-modes-isolation).
+The right-click menu is available in both Native Browser Experience Mode and Browser-in-Browser Experience Mode. The right-click menu is different from the [Zero Trust Mode menu](https://help.zscaler.com/zero-trust-browser/using-zero-trust-mode-menu-native-browser-experience), which is available in both modes but displays automatically only in Browser-in-Browser Experience Mode. To learn more, see [User Experience Modes in Isolation](https://help.zscaler.com/zero-trust-browser/user-experience-modes-isolation).
 
 ## Right-Click Menu Options by Web Page Location
 

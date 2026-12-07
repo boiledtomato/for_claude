@@ -1,7 +1,7 @@
 # Zscaler Help — Unified Platform / Admin / Logs (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-04 00:46 UTC
+Generated: 2026-12-07 12:05 UTC
 Articles in this file: 255
 
 ---
@@ -55,13 +55,13 @@ On the Authentication Service Issued Tokens page (Administration > API > Tokens)
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/about-administrative-entitlements","lastmod":"2026-11-16T21:42Z","nid":"1499221"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/about-administrative-entitlements","lastmod":"2026-12-01T20:06Z","nid":"1499221"} -->
 ## About Administrative Entitlements
 
 - Source: https://help.zscaler.com/authentication-service/about-administrative-entitlements
 - Product: Authentication Service
 - Path: Authentication Service Help > Administration > Entitlements > About Administrative Entitlements
-- Last modified: 2026-11-16T21:42Z
+- Last modified: 2026-12-01T20:06Z
 - Summary: Information about the Administrative Entitlements page in the variable:zscaler-admin-console]].
 
 The Administrative Entitlements page shows the list of Zscaler services that your organization is subscribed to. You can assign Authentication Service users as service admins to these Zscaler services and with a role that is created in the Zscaler Admin Console. Admins can view only the assigned services in the Zscaler Admin Console. To learn more, see [Managing Entitlements](https://help.zscaler.com/zidentity/managing-entitlements).
@@ -181,13 +181,13 @@ On the API Clients and AI Agents page (Administration > API > API Clients), you 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/about-attributes","lastmod":"2026-11-16T21:39Z","nid":"1499296"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/about-attributes","lastmod":"2026-12-01T20:06Z","nid":"1499296"} -->
 ## About Attributes
 
 - Source: https://help.zscaler.com/authentication-service/about-attributes
 - Product: Authentication Service
 - Path: Authentication Service Help > Administration > Attributes > About Attributes
-- Last modified: 2026-11-16T21:39Z
+- Last modified: 2026-12-01T20:06Z
 - Summary: Information about the user and session attributes available in Authentication Service.
 
 Authentication Service (formerly ZIdentity) supports user attributes and session attributes that are necessary to configure SAML-based single sign-on (SSO) access for users. For both these attributes, Authentication Service allows you to define custom attributes in addition to the default system-defined attributes.
@@ -451,13 +451,13 @@ On the Authorization Grants page (Administration > API > Authorization Grants), 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/about-departments","lastmod":"2026-11-16T21:39Z","nid":"1499456"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/about-departments","lastmod":"2026-12-01T20:06Z","nid":"1499456"} -->
 ## About Departments
 
 - Source: https://help.zscaler.com/authentication-service/about-departments
 - Product: Authentication Service
 - Path: Authentication Service Help > Administration > Departments > About Departments
-- Last modified: 2026-11-16T21:39Z
+- Last modified: 2026-12-01T20:06Z
 - Summary: Information about managing departments in the Zscaler Admin Console.
 
 This article describes how to add and manage departments. When you add administrators, you can define their scope by department. Administrators can have control over a set of users in a department. An administrator can belong to only one department.
@@ -728,13 +728,13 @@ On the Linked Services page (Administration > Subscription > Linked Services), y
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/about-log-streaming","lastmod":"2026-11-16T21:41Z","nid":"1539480"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/about-log-streaming","lastmod":"2026-12-01T20:06Z","nid":"1539480"} -->
 ## About Log Streaming
 
 - Source: https://help.zscaler.com/authentication-service/about-log-streaming
 - Product: Authentication Service
 - Path: Authentication Service Help > Audit Logs > About Log Streaming
-- Last modified: 2026-11-16T21:41Z
+- Last modified: 2026-12-01T20:06Z
 - Summary: Information regarding the Log Streaming page within Authentication Service.
 
 The integration of Nanolog Streaming Service (NSS) and Cloud NSS with Authentication Service enables administrators to stream authentication, admin audit, and [System for Cross-domain Identity Management (SCIM)](https://help.zscaler.com/zidentity/understanding-scim) logs to external security information and event management (SIEM) systems that are linked with Zscaler services (e.g., Internet & SaaS (ZIA)) for centralized monitoring and analysis. By enabling log streaming, you can securely export Authentication Service logs in real time, which helps to investigate security incidents, such as unauthorized access attempts, brute force attacks, or unusual login patterns.
@@ -768,13 +768,13 @@ On the Log Streaming page (Data Explorer > Log Streaming > Authentication Servic
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/about-service-entitlements","lastmod":"2026-11-16T21:42Z","nid":"1499241"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/about-service-entitlements","lastmod":"2026-12-01T20:06Z","nid":"1499241"} -->
 ## About Service Entitlements
 
 - Source: https://help.zscaler.com/authentication-service/about-service-entitlements
 - Product: Authentication Service
 - Path: Authentication Service Help > Administration > Entitlements > About Service Entitlements
-- Last modified: 2026-11-16T21:42Z
+- Last modified: 2026-12-01T20:06Z
 - Summary: Information about the subscribed Zscaler services, users and user groups in the Zscaler Admin Console.
 
 The Service Entitlements page shows the list of Zscaler services that your organization is subscribed to. You can assign end users to these Zscaler services.
@@ -803,13 +803,13 @@ On the Service Entitlements page (Administration > Subscription > End User Entit
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/about-sign-on-policies","lastmod":"2026-11-16T21:40Z","nid":"1499066"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/about-sign-on-policies","lastmod":"2026-12-01T20:06Z","nid":"1499066"} -->
 ## About Sign-On Policies
 
 - Source: https://help.zscaler.com/authentication-service/about-sign-on-policies
 - Product: Authentication Service
 - Path: Authentication Service Help > Policies > About Sign-On Policies
-- Last modified: 2026-11-16T21:40Z
+- Last modified: 2026-12-01T20:06Z
 - Summary: Information about the Sign-On Policy page in the Zscaler Admin Console.
 
 The Admin Sign-On Policy page displays all the sign-on rules configured for the users. The sign-on rules determine whether to allow or deny a user from accessing the Zscaler service. You can use different attributes to configure rules and apply them to the users.
@@ -1277,13 +1277,13 @@ Set the access level to **Data Explorer**> **Log Streaming**> **Authentication S
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/adding-departments","lastmod":"2026-11-16T21:39Z","nid":"1499356"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/adding-departments","lastmod":"2026-12-01T20:06Z","nid":"1499356"} -->
 ## Adding Departments
 
 - Source: https://help.zscaler.com/authentication-service/adding-departments
 - Product: Authentication Service
 - Path: Authentication Service Help > Administration > Departments > Adding Departments
-- Last modified: 2026-11-16T21:39Z
+- Last modified: 2026-12-01T20:06Z
 - Summary: How to add departments to Authentication Service.
 
 You can add [departments](https://help.zscaler.com/zidentity/about-departments) in the Zscaler Admin Console and assign the specific department to users. A user can belong to only one department.You can manually add each department or upload a CSV file that contains a list of departments.
@@ -2137,13 +2137,13 @@ If a user is assigned to a service's admin role individually, but they are also 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/automatic-upgrade-to-zscaler-admin-console","lastmod":"2026-11-16T21:37Z","nid":"1539868"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/automatic-upgrade-to-zscaler-admin-console","lastmod":"2026-12-01T20:06Z","nid":"1539868"} -->
 ## Automatic Upgrade to Zscaler Admin Console
 
 - Source: https://help.zscaler.com/authentication-service/automatic-upgrade-to-zscaler-admin-console
 - Product: Authentication Service
 - Path: Authentication Service Help > Automatic Upgrade to Zscaler Admin Console
-- Last modified: 2026-11-16T21:37Z
+- Last modified: 2026-12-01T20:06Z
 - Summary: Information on upgrading Authentication Service tenants to Zscaler Admin Console.
 
 Zscaler is upgrading organizations to Zscaler Admin Console, a centralized unified platform that provides a more secure and streamlined user experience. Administrators can now access and manage all the Zscaler products, unified policies and security analytics in one place.
@@ -2792,13 +2792,13 @@ All admins authenticating using the SAML protocol for Authentication Service and
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/configuring-microsoft-entra-id-external-idp","lastmod":"2026-11-10T23:31Z","nid":"1499421"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/configuring-microsoft-entra-id-external-idp","lastmod":"2026-12-04T07:17Z","nid":"1499421"} -->
 ## Configuring Microsoft Entra ID as an External IdP
 
 - Source: https://help.zscaler.com/authentication-service/configuring-microsoft-entra-id-external-idp
 - Product: Authentication Service
 - Path: Authentication Service Help > Integration > External IdP Configuration > Configuring Microsoft Entra ID as an External IdP
-- Last modified: 2026-11-10T23:31Z
+- Last modified: 2026-12-04T07:17Z
 - Summary: How to configure Microsoft Entra ID as an external IdP in the Zscaler Admin Console.
 
 This guide provides information on how to configure Microsoft Entra ID as an external identity provider (IdP) for Authentication Service to facilitate single sign-on (SSO) to various Zscaler services for admin access management. You can configure Entra ID as an external IdP to enable SSO to Authentication Service using OpenID Connect (OIDC) or Security Assertion Markup Language (SAML) authentication protocols.
@@ -3487,13 +3487,13 @@ You can provision Entra ID users for Authentication Service using Just-in-time (
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/configuring-multi-factor-authentication","lastmod":"2026-11-16T21:38Z","nid":"1499196"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/configuring-multi-factor-authentication","lastmod":"2026-12-01T20:06Z","nid":"1499196"} -->
 ## Configuring Multi-Factor Authentication
 
 - Source: https://help.zscaler.com/authentication-service/configuring-multi-factor-authentication
 - Product: Authentication Service
 - Path: Authentication Service Help > Administration > Configuring Multi-Factor Authentication
-- Last modified: 2026-11-16T21:38Z
+- Last modified: 2026-12-01T20:06Z
 - Summary: Information on configuring the authentication method in the Zscaler Admin Console.
 
 Authentication Service (formerly ZIdentity) supports multi-factor authentication (MFA) for enhanced security, and it is required by default for all admins. Zscaler strongly recommends keeping MFA enabled. You can authenticate users with a password and a second factor (i.e., time-based OTP (TOTP), and Fast IDentity Online (FIDO) authentication). In addition, you can configure passwordless authentication by setting up FIDO2 as the primary authenticator.
@@ -3625,13 +3625,13 @@ To verify:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/configuring-okta-external-idp","lastmod":"2026-11-10T23:33Z","nid":"1499411"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/configuring-okta-external-idp","lastmod":"2026-12-04T07:44Z","nid":"1499411"} -->
 ## Configuring Okta as an External IdP
 
 - Source: https://help.zscaler.com/authentication-service/configuring-okta-external-idp
 - Product: Authentication Service
 - Path: Authentication Service Help > Integration > External IdP Configuration > Configuring Okta as an External IdP
-- Last modified: 2026-11-10T23:33Z
+- Last modified: 2026-12-04T07:44Z
 - Summary: How to configure Okta as an external IdP in the Zscaler Admin Console.
 
 This guide provides information on how to configure Okta as an external Identity Provider (IdP) for Authentication Service to facilitate single sign-on (SSO) to various Zscaler services for admin access management. You can configure Okta as an external IdP to enable SSO to Authentication Service using OpenID Connect (OIDC) or Security Assertion Markup Language (SAML) authentication protocols.
@@ -4646,13 +4646,13 @@ Okta does not support SCIM provisioning for custom OIDC applications. However, i
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/configuring-onelogin-external-idp","lastmod":"2026-11-10T23:09Z","nid":"1499336"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/configuring-onelogin-external-idp","lastmod":"2026-12-04T07:59Z","nid":"1499336"} -->
 ## Configuring OneLogin as an External IdP
 
 - Source: https://help.zscaler.com/authentication-service/configuring-onelogin-external-idp
 - Product: Authentication Service
 - Path: Authentication Service Help > Integration > External IdP Configuration > Configuring OneLogin as an External IdP
-- Last modified: 2026-11-10T23:09Z
+- Last modified: 2026-12-04T07:59Z
 - Summary: This guide provides information on how to configure OneLogin as your OpenID Provider (OP) for Authentication Service.
 
 This guide provides information on how to configure OneLogin as the OpenID Provider (OP) for Authentication Service to facilitate single sign-on (SSO) to various Zscaler services for admin access management.
@@ -6174,20 +6174,20 @@ To enable device token authentication:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/managing-entitlements","lastmod":"2026-11-10T20:06Z","nid":"1499226"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/managing-entitlements","lastmod":"2026-12-04T00:41Z","nid":"1499226"} -->
 ## Managing Entitlements
 
 - Source: https://help.zscaler.com/authentication-service/managing-entitlements
 - Product: Authentication Service
 - Path: Authentication Service Help > Administration > Entitlements > Managing Entitlements
-- Last modified: 2026-11-10T20:06Z
+- Last modified: 2026-12-04T00:41Z
 - Summary: Information about Entitlements in the Zscaler Admin Console.
 
-Entitlements refer to the type of access privileges and permissions that are assigned to Authentication Service users and user groups. Authentication Service supports [Administrative](https://help.zscaler.com/zidentity/about-administrative-entitlements) and [Service](https://help.zscaler.com/zidentity/about-service-entitlements) entitlements.
+Entitlements refer to the type of access privileges and permissions that are assigned to Authentication Service users and user groups. Authentication Service supports [Administrative](https://help.zscaler.com/authentication-service/about-administrative-entitlements) and [Service](https://help.zscaler.com/authentication-service/about-service-entitlements) entitlements.
 
 ## Administrative
 
-The Administrative entitlements are used to assign and manage Authentication Service [users](https://help.zscaler.com/zidentity/about-users) and [user group's](https://help.zscaler.com/zidentity/about-user-groups) administrative access to a Zscaler service (e.g., Internet & SaaS (ZIA), Private Access (ZPA)) with the specific role that is created in the respective Zscaler service.
+The Administrative entitlements are used to assign and manage Authentication Service [users](https://help.zscaler.com/authentication-service/about-users) and [user group's](https://help.zscaler.com/authentication-service/about-user-groups) administrative access to a Zscaler service (e.g., Internet & SaaS [ZIA], Private Access [ZPA]) with the specific role that is created in the respective Zscaler service.
 
 To provide users or user groups administrative access and assign a role:
 
@@ -6195,7 +6195,7 @@ To provide users or user groups administrative access and assign a role:
   - Authentication Service, see [Adding Authentication Service Admin Roles](https://help.zscaler.com/authentication-service/adding-authentication-service-admin-roles).
   - Internet & SaaS, see [Adding Admin Roles](https://help.zscaler.com/zia/adding-admin-roles).
   - Private Access, see [Configuring Administrator Roles](https://help.zscaler.com/zpa/configuring-administrator-roles).
-  - Digital Experience Monitoring (ZDX), see [Adding ZDX Roles](https://help.zscaler.com/zdx/adding-zdx-roles).
+  - Digital Experience (ZDX), see [Adding ZDX Roles](https://help.zscaler.com/zdx/adding-zdx-roles).
   - Zscaler Client Connector, see [Adding Roles](https://help.zscaler.com/zscaler-client-connector/adding-roles).
   - Zscaler Cloud & Branch Connector, see [Adding Admin Roles](https://help.zscaler.com/cloud-branch-connector/adding-admin-roles).
   - Deception, see [About Users & Roles](https://help.zscaler.com/deception/about-users-roles#deception-add-new-user-admin-portal).
@@ -6206,30 +6206,32 @@ To provide users or user groups administrative access and assign a role:
   - Breach Predictor, see [Using Breach Predictor](https://help.zscaler.com/breach-predictor/using-zscaler-breach-predictor).
   - EASM, see [About Role Management](https://help.zscaler.com/easm/about-role-management).
   - Zero Trust Branch, see [Understanding Zero Trust Branch Access Roles](https://help.zscaler.com/zero-trust-branch/understanding-zero-trust-branch-access-roles).
-  - Management Portal for Partners, see [About Roles in the Management Portal for Partners](https://help.zscaler.com/multitenant-partner-portal/about-roles-management-portal-partners).
+  - Multi-Tenant Portal, see [About Roles in the Multi-Tenant Portall for Partners](https://help.zscaler.com/multitenant-partner-portal/about-roles-management-portal-partners).
+  - Zero Trust Browser, see [What Is Zero Trust Browser?](https://help.zscaler.com/zero-trust-browser/what-is-zero-trust-browser)
+  - Agentic SOC, see [Managing User Roles](https://help.zscaler.com/unified/managing-user-roles).
   - Zscaler Cellular, the [Cellular Edge service](https://help.zscaler.com/zscaler-cellular/what-zscaler-cellular) must be enabled for your organization. To enable Cellular Edge, your organization must have Internet & SaaS, Private Access, and Branch Connector services enabled. Cellular Edge is not supported if your organization has more than one of either Internet & SaaS or Private Access services. To learn more, contact your Zscaler Account team.
-2. Add [users](https://help.zscaler.com/zidentity/adding-users) and [user groups](https://help.zscaler.com/zidentity/adding-user-groups) in the Zscaler Admin Console.
+2. Add [users](https://help.zscaler.com/authentication-service/adding-users) and [user groups](https://help.zscaler.com/authentication-service/adding-user-groups) in the Zscaler Admin Console.
 3. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**> **Role Management**> **Administrative Entitlements**.
 4. On the [Administrative Entitlements](https://help.zscaler.com/zidentity/about-administrative-entitlements) page, select the service for which you want to assign users or user groups with admin roles. See image.
 5. On the **Users**or **User Groups** tab, click **Assign Users** or **Assign Groups** to create a new administrative entitlement. You can also edit or delete the entitlements, if required. See image.
-6. [Assign users or user groups with admin roles to the service](https://help.zscaler.com/zidentity/assigning-entitlements-users-and-user-groups#admin-entitlements). See image.
-7. (Optional) [View the list of assigned users and user groups as service admins](https://help.zscaler.com/zidentity/about-administrative-entitlements).
-8. (Optional) [Manage the list of devices a user can use to access Zscaler services](https://help.zscaler.com/zidentity/managing-device-groups).
+6. [Assign users or user groups with admin roles to the service](https://help.zscaler.com/authentication-service/assigning-entitlements-users-and-user-groups#admin-entitlements). See image.
+7. (Optional) [View the list of assigned users and user groups as service admins](https://help.zscaler.com/authentication-service/about-administrative-entitlements).
+8. (Optional) [Manage the list of devices a user can use to access Zscaler services](https://help.zscaler.com/authentication-service/managing-device-groups).
 
 If a user is assigned to multiple user groups with different levels of access, then the group assigned first takes precedence, and the user can perform tasks according to the role assigned to that group. However, if a user is assigned to a service admin role individually, and they are also a part of a user group with a different admin role, then the role assigned to the individual user takes precedence over the user group role.
 
 ## Service
 
-The Service entitlements are used for assigning Authentication Service [users](https://help.zscaler.com/zidentity/about-users) and [user groups](https://help.zscaler.com/zidentity/about-user-groups) to a Zscaler service (e.g., Internet & SaaS, Private Access).
+The Service entitlements are used for assigning Authentication Service [users](https://help.zscaler.com/authentication-service/about-users) and [user groups](https://help.zscaler.com/authentication-service/about-user-groups) to a Zscaler service (e.g., Internet & SaaS, Private Access).
 
 To assign users or user groups to a Zscaler service:
 
-1. Add [users](https://help.zscaler.com/zidentity/adding-users) and [user groups](https://help.zscaler.com/zidentity/adding-user-groups) in the Zscaler Admin Console.
+1. Add [users](https://help.zscaler.com/authentication-service/adding-users) and [user groups](https://help.zscaler.com/authentication-service/adding-user-groups) in the Zscaler Admin Console.
 2. Go to **Administration** > **Subscription**> **End User Entitlements**. See image.
-3. On the [Service Entitlements](https://help.zscaler.com/zidentity/about-service-entitlements) page, select the service for which you want to assign users or user groups.
-4. [Assign users or user groups to the service](https://help.zscaler.com/zidentity/assigning-entitlements-users-and-user-groups#service-entitlements). See image.
-5. (Optional) [View the list of users and user groups assigned to the service](https://help.zscaler.com/zidentity/about-service-entitlements).
-6. (Optional) [Manage the list of devices a user can use to access Zscaler services](https://help.zscaler.com/zidentity/managing-device-groups).
+3. On the [Service Entitlements](https://help.zscaler.com/authentication-service/about-service-entitlements) page, select the service for which you want to assign users or user groups.
+4. [Assign users or user groups to the service](https://help.zscaler.com/authentication-service/assigning-entitlements-users-and-user-groups#service-entitlements). See image.
+5. (Optional) [View the list of users and user groups assigned to the service](https://help.zscaler.com/authentication-service/about-service-entitlements).
+6. (Optional) [Manage the list of devices a user can use to access Zscaler services](https://help.zscaler.com/authentication-service/managing-device-groups).
 
 [Image: The Administrative Entitlements page with an annotation around the Zscaler services]
 
@@ -6400,13 +6402,13 @@ You can only migrate 1000 test users. After this, you must perform end user migr
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/migrating-zscaler-service-admins-authentication-service","lastmod":"2026-11-16T21:37Z","nid":"1499436"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/migrating-zscaler-service-admins-authentication-service","lastmod":"2026-12-01T20:06Z","nid":"1499436"} -->
 ## Migrating Zscaler Service Admins to Authentication Service
 
 - Source: https://help.zscaler.com/authentication-service/migrating-zscaler-service-admins-authentication-service
 - Product: Authentication Service
 - Path: Authentication Service Help > Migrating Zscaler Service Admins to Authentication Service
-- Last modified: 2026-11-16T21:37Z
+- Last modified: 2026-12-01T20:06Z
 - Summary: How to migrate admins of various Zscaler services to Authentication Service.
 
 Authentication Service (formerly ZIdentity) migration includes customer-driven migration. Customers that authenticate their Zscaler administrators with an external IdP can request for Authentication Service migration.
@@ -6548,13 +6550,13 @@ This article provides a summary of all new features and enhancements for Authent
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/release-upgrade-summary-2026","lastmod":"2026-11-23T10:55Z","nid":"1534313"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/release-upgrade-summary-2026","lastmod":"2026-12-04T07:25Z","nid":"1534313"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/authentication-service/release-upgrade-summary-2026
 - Product: Authentication Service
 - Path: Authentication Service Help > Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-11-23T10:55Z
+- Last modified: 2026-12-04T07:25Z
 - Summary: Authentication Service Release Upgrade Summary for service updates deployed in 2026.
 
 This article provides a summary of all new features and enhancements for Authentication Service.
@@ -11609,16 +11611,16 @@ In order to provide the Digital Experience (ZDX) service, Zscaler has the right 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/logs-fair-use/zero-trust-branch-connector-licensing-and-fair-use","lastmod":"2025-06-10T10:59Z","nid":"1468116"} -->
+<!-- ZS-ARTICLE {"url":"/logs-fair-use/zero-trust-branch-connector-licensing-and-fair-use","lastmod":"2026-12-02T07:55Z","nid":"1468116"} -->
 ## Zero Trust Branch Connector Licensing and Fair Use
 
 - Source: https://help.zscaler.com/logs-fair-use/zero-trust-branch-connector-licensing-and-fair-use
 - Product: Logs & Fair Use
 - Path: Logs & Fair Use > Licensing & Fair Use > Zero Trust Branch Connector Licensing and Fair Use
-- Last modified: 2025-06-10T10:59Z
+- Last modified: 2026-12-02T07:55Z
 - Summary: Information about Zero Trust Branch Connector licensing and fair use.
 
-Zero Trust Branch Connector is a Software as a Service (SaaS) that is licensed by the number of sites/locations being protected and the data usage of the protected devices/services for the subscription term. A device/server is defined as an endpoint such as a printer, camera, badge reader, RF scanners, IoT, IIoT, IoMT, server, virtual desktop instances, or other items that have a unique IP address, cannot be used with Zscaler Client Connector software, and are typically located in branch offices, campuses, and data center on-prem locations. If you have a Guest Wi-Fi subscription, all gigabyte (GB) usage and endpoints are excluded from the overall GB allowed from the site.
+Zero Trust Branch Connector is a Software as a Service (SaaS) that is licensed by the number of sites/locations being protected and the data usage of the protected devices/services for the subscription term. A device/server is defined as an endpoint such as a printer, camera, badge reader, RF scanners, IoT, IIoT, IoMT, server, virtual desktop instances, or other items that have a unique IP address, cannot be used with Zscaler Client Connector software, and are typically located in branch offices, campuses, and service location on-prem locations. If you have a Guest Wi-Fi subscription, all gigabyte (GB) usage and endpoints are excluded from the overall GB allowed from the site.
 
 The number of protected devices is determined by counting the unique IP addresses for each of the protected endpoint types and applying the number to the subscription term. These unique IP addresses are counted at an hourly interval. The total count is calculated by averaging the hourly count over a month. All endpoints and data transfers (in GB) accounted for in Guest Wi-Fi SKUs are excluded.
 
@@ -11655,20 +11657,20 @@ The usage of Zero Trust Browser is expected to be in accordance with the [Accept
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/logs-fair-use/zia-china-premium-and-premium-plus-licensing-and-fair-use","lastmod":"2026-07-06T14:12Z","nid":"1538481"} -->
+<!-- ZS-ARTICLE {"url":"/logs-fair-use/zia-china-premium-and-premium-plus-licensing-and-fair-use","lastmod":"2026-12-02T07:56Z","nid":"1538481"} -->
 ## ZIA China Premium and Premium Plus Licensing and Fair Use
 
 - Source: https://help.zscaler.com/logs-fair-use/zia-china-premium-and-premium-plus-licensing-and-fair-use
 - Product: Logs & Fair Use
 - Path: Logs & Fair Use > Licensing & Fair Use > ZIA China Premium and Premium Plus Licensing and Fair Use
-- Last modified: 2026-07-06T14:12Z
+- Last modified: 2026-12-02T07:56Z
 - Summary: Information about ZIA China Premium and Premium Plus Licensing and Fair Use.
 
 Zscaler Internet Access (ZIA) China Premium and ZIA China Premium Plus are Software as a Service (SaaS) products that are licensed according to the bandwidth purchased for the subscription term in an order. To learn more, see [Managing ZIA Use in China](https://help.zscaler.com/zia/managing-zia-use-china).
 
 ## ZIA China Premium
 
-For ZIA China Premium, *bandwidth* is defined as the amount of data that is transmitted over a network connection and processed by ZIA within a Premium data center operated by Zscaler in China. Bandwidth is calculated in Megabits per second (Mbps) using five-minute samples. Zscaler calculates bandwidth based on Received (Rx) and Transmitted (Tx) Mbps. All five-minute samples from a data center in a calendar month are sorted, and the 95th percentile value is taken (P95 Accounting Method). This calculation is done separately for both the Tx and Rx values. The larger of the two is used as that data center's bandwidth usage. The P95 Accounting Method is calculated for each Premium data center accessed each month. The P95 Accounting Method bandwidth usage values from all Premium data centers are combined (summed) in order to compute the total bandwidth usage for that calendar month.
+For ZIA China Premium, *bandwidth* is defined as the amount of data that is transmitted over a network connection and processed by ZIA within a Premium service location operated by Zscaler in China. Bandwidth is calculated in Megabits per second (Mbps) using five-minute samples. Zscaler calculates bandwidth based on Received (Rx) and Transmitted (Tx) Mbps. All five-minute samples from a service location in a calendar month are sorted, and the 95th percentile value is taken (P95 Accounting Method). This calculation is done separately for both the Tx and Rx values. The larger of the two is used as that service location's bandwidth usage. The P95 Accounting Method is calculated for each Premium service location accessed each month. The P95 Accounting Method bandwidth usage values from all Premium service locations are combined (summed) in order to compute the total bandwidth usage for that calendar month.
 
 You must remain within your purchased bandwidth for 95% of the time in any calendar month. By calculating monthly bandwidth usage at the 95th percentile, you can burst above your purchased bandwidth for up to 5% of the month without incurring additional charges. In a 30-day calendar month, this represents approximately 36 hours.
 
@@ -11694,7 +11696,7 @@ The usage of ZIA China Premium is expected to be in accordance with the [Accepta
 
 ## ZIA China Premium Plus
 
-For ZIA China Premium Plus, *bandwidth* is defined as the amount of data that is transmitted over a network connection and processed by ZIA within a Premium Plus data center operated by Zscaler in China. Bandwidth is calculated in Megabits per second (Mbps) using five-minute samples. Zscaler calculates bandwidth based on Received (Rx) and Transmitted (Tx) Mbps. All five-minute samples from a data center in a calendar month are sorted, and the highest value is taken (Peak Accounting Method). This calculation is done separately for both the Tx and Rx values. The larger of the two is used as that data center's bandwidth usage. The Peak Accounting Method is calculated for each Premium Plus data center accessed each month. The Peak Accounting Method bandwidth usage values from all Premium Plus data centers are combined (summed) in order to compute the total bandwidth usage for that calendar month. The bursting limitations applicable to ZIA China Premium do not apply to ZIA China Premium Plus.
+For ZIA China Premium Plus, *bandwidth* is defined as the amount of data that is transmitted over a network connection and processed by ZIA within a Premium Plus service location operated by Zscaler in China. Bandwidth is calculated in Megabits per second (Mbps) using five-minute samples. Zscaler calculates bandwidth based on Received (Rx) and Transmitted (Tx) Mbps. All five-minute samples from a service location in a calendar month are sorted, and the highest value is taken (Peak Accounting Method). This calculation is done separately for both the Tx and Rx values. The larger of the two is used as that service location's bandwidth usage. The Peak Accounting Method is calculated for each Premium Plus service location accessed each month. The Peak Accounting Method bandwidth usage values from all Premium Plus service locations are combined (summed) in order to compute the total bandwidth usage for that calendar month. The bursting limitations applicable to ZIA China Premium do not apply to ZIA China Premium Plus.
 
 Ensure that you order the correct amount of bandwidth. If you require additional bandwidth, contact Zscaler Sales or your Channel Partner. If you exceed your total purchased bandwidth, you shall promptly reduce your bandwidth usage until it is within the purchased bandwidth amount or place an order for additional bandwidth. Zscaler periodically reviews bandwidth usage to ensure license compliance.
 
@@ -11711,13 +11713,13 @@ The usage of ZIA China Premium Plus is expected to be in accordance with the [Ac
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/logs-fair-use/zia-licensing-and-fair-use","lastmod":"2026-08-18T08:17Z","nid":"1390816"} -->
+<!-- ZS-ARTICLE {"url":"/logs-fair-use/zia-licensing-and-fair-use","lastmod":"2026-12-02T07:57Z","nid":"1390816"} -->
 ## ZIA Licensing and Fair Use
 
 - Source: https://help.zscaler.com/logs-fair-use/zia-licensing-and-fair-use
 - Product: Logs & Fair Use
 - Path: Logs & Fair Use > Licensing & Fair Use > ZIA Licensing and Fair Use
-- Last modified: 2026-08-18T08:17Z
+- Last modified: 2026-12-02T07:57Z
 - Summary: Information about Zscaler Internet Access (ZIA) licensing and fair use.
 
 Zscaler Internet Access (ZIA) is a Software as a Service (SaaS) product that can be licensed in various ways. This article includes information on licensing types, license renewal process, and Zscaler’s Fair Use Policy.
@@ -11729,8 +11731,8 @@ Zscaler offers the following types of licenses:
 - Seat: A subscription license for an individual authorized user. The number of seats required for ZIA is determined by counting the total number of unique individual users of ZIA over the previous rolling 90-day period. The total endpoints across all seats may not exceed three times the number of seats purchased.
 - Site: A subscription license for a site or location that enables Zero Trust SD-WAN and/or Internet of Things (IoT) device visibility. For an IoT site, only the parent location is counted. In the case of an IoT hub-and-spoke deployment, the spokes or branches behind the hub are each counted as a site. Each site includes a specific number of devices based on the site subscription type.
 - ZIA Monthly Traffic: The total amount of Authenticated Traffic and Unauthenticated Traffic that is uploaded and downloaded via ZIA in a calendar month, measured in GB. For these purposes, *Authenticated Traffic* means traffic sent and received by a known seat. *Unauthenticated Traffic* means traffic not related to a known seat, including inline guest Wi-Fi, device, server, and workload traffic.
-- Workload: For subscriptions licensed per workload (instead of per GB of Monthly Traffic), including but not limited to Zscaler Workload Communications, a *workload* is defined as a unique domain name, an IP address, or a set of IP addresses. A workload can be virtual machines (VMs), virtual desktop infrastructure (VDI), serverless functions, and container-based resources deployed in customer public cloud and data center environments.
-- Data Center: For subscriptions licensed per data center, such as Zscaler Managed Dedicated IP, a *data center* is defined as a Zscaler data center with which the pair of IP addresses subscribed to by you are associated. The same pair of IP addresses cannot be transferred to a different data center during the lifetime of the subscription.
+- Workload: For subscriptions licensed per workload (instead of per GB of Monthly Traffic), including but not limited to Zscaler Workload Communications, a *workload* is defined as a unique domain name, an IP address, or a set of IP addresses. A workload can be virtual machines (VMs), virtual desktop infrastructure (VDI), serverless functions, and container-based resources deployed in customer public cloud and service location environments.
+- Service Location: For subscriptions licensed per service location, such as Zscaler Managed Dedicated IP, a *service location* is defined as a Zscaler service location with which the pair of IP addresses subscribed to by you are associated. The same pair of IP addresses cannot be transferred to a different service location during the lifetime of the subscription.
 
 Zero Trust Browser (Isolation or Cloud Browser Isolation) and Source IP Anchoring (SIPA) are subscribed per seat with a maximum aggregate amount of ZIA Monthly Traffic across all seats.
 
@@ -11772,18 +11774,18 @@ In order to provide the Zscaler Internet Access (ZIA) service, Zscaler has the r
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/logs-fair-use/zpa-china-premium-service-licensing-and-fair-use","lastmod":"2026-07-06T14:13Z","nid":"1538465"} -->
+<!-- ZS-ARTICLE {"url":"/logs-fair-use/zpa-china-premium-service-licensing-and-fair-use","lastmod":"2026-12-02T07:58Z","nid":"1538465"} -->
 ## ZPA China Premium Service Licensing and Fair Use
 
 - Source: https://help.zscaler.com/logs-fair-use/zpa-china-premium-service-licensing-and-fair-use
 - Product: Logs & Fair Use
 - Path: Logs & Fair Use > Licensing & Fair Use > ZPA China Premium Service Licensing and Fair Use
-- Last modified: 2026-07-06T14:13Z
+- Last modified: 2026-12-02T07:58Z
 - Summary: Information about ZPA China Premium Service Licensing and Fair Use.
 
 Zscaler Private Access (ZPA) China Premium is a Software as a Service (SaaS) product that is licensed according to the bandwidth purchased for the subscription term in an order. To learn more, see [Managing ZPA Use in China](https://help.zscaler.com/zpa/managing-zpa-use-china).
 
-For ZPA China Premium, *bandwidth* is defined as the amount of data that is transmitted over a network connection and processed by ZPA within a Premium Data Center operated by Zscaler in China. Bandwidth is calculated in Megabits per second (Mbps) using five-minute samples. Zscaler calculates bandwidth based on Received (Rx) and Transmitted (Tx) Mbps. All five-minute samples from a data center in a calendar month are sorted, and the 95th percentile value is taken (P95 Accounting Method). This calculation is done separately for both the Tx and Rx values. The larger of the two is used as that data center's bandwidth usage. The P95 Accounting Method is calculated for each Premium Data Center accessed each month. The P95 Accounting Method bandwidth usage values from all Premium Data Centers are combined (summed) in order to compute the total bandwidth usage for that calendar month.
+For ZPA China Premium, *bandwidth* is defined as the amount of data that is transmitted over a network connection and processed by ZPA within a Premium Service Location operated by Zscaler in China. Bandwidth is calculated in Megabits per second (Mbps) using five-minute samples. Zscaler calculates bandwidth based on Received (Rx) and Transmitted (Tx) Mbps. All five-minute samples from a service location in a calendar month are sorted, and the 95th percentile value is taken (P95 Accounting Method). This calculation is done separately for both the Tx and Rx values. The larger of the two is used as that service location's bandwidth usage. The P95 Accounting Method is calculated for each Premium Service Location accessed each month. The P95 Accounting Method bandwidth usage values from all Premium Service Locations are combined (summed) in order to compute the total bandwidth usage for that calendar month.
 
 You must remain within your purchased bandwidth for 95% of the time in any calendar month. By calculating monthly bandwidth usage at the 95th percentile, you can burst above your purchased bandwidth for up to 5% of the month without incurring additional charges. In a 30-day calendar month, this represents approximately 36 hours.
 
@@ -11810,13 +11812,13 @@ The usage of ZPA China Premium is expected to be in accordance with the [Accepta
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/logs-fair-use/zpa-licensing-and-fair-use","lastmod":"2026-11-05T07:55Z","nid":"1390801"} -->
+<!-- ZS-ARTICLE {"url":"/logs-fair-use/zpa-licensing-and-fair-use","lastmod":"2026-12-02T07:55Z","nid":"1390801"} -->
 ## ZPA Licensing and Fair Use
 
 - Source: https://help.zscaler.com/logs-fair-use/zpa-licensing-and-fair-use
 - Product: Logs & Fair Use
 - Path: Logs & Fair Use > Licensing & Fair Use > ZPA Licensing and Fair Use
-- Last modified: 2026-11-05T07:55Z
+- Last modified: 2026-12-02T07:55Z
 - Summary: Information about Zscaler Private Access (ZPA) licensing and fair use.
 
 Zscaler Private Access (ZPA) is a Software as a Service (SaaS) product that is licensed in various ways. This article includes information on licensing types, the license renewal process, and Zscaler’s Fair Use Policy.
@@ -11829,7 +11831,7 @@ Zscaler offers the following types of licenses:
 - Site: A subscription license for a site or location that enables Zero Trust SD-WAN. Each site includes a specific number of devices based on the site subscription type.
 - ZPA Monthly Traffic: The total amount of traffic that is uploaded and downloaded via ZPA in a calendar month, measured in GB.
 - System: Each system is equivalent to an RDP, SSH, VNC or RealVNC target that enables Privileged Remote Access (PRA).
-- Workload: For subscriptions licensed per workload (instead of per GB of monthly traffic), including but not limited to Zscaler Workload Communications, a *workload* is defined as a unique domain name, an IP address, or a set of IP addresses. A workload can be virtual machines (VMs), virtual desktop infrastructure (VDI), serverless functions, and container-based resources deployed in your public cloud and data center environments.
+- Workload: For subscriptions licensed per workload (instead of per GB of monthly traffic), including but not limited to Zscaler Workload Communications, a *workload* is defined as a unique domain name, an IP address, or a set of IP addresses. A workload can be virtual machines (VMs), virtual desktop infrastructure (VDI), serverless functions, and container-based resources deployed in your public cloud and service location environments.
 - Asset: A subscription license for an individual asset used with Autonomous App Shield. An *asset* is defined as a host, application, or domain in ZPA. Each asset includes an allocation of Shield Tokens (i.e., tokens) and scans. Additional tokens may be purchased separately.
 
 Zero Trust Browser (i.e., Browser Isolation, formerly Isolation) and Source IP Anchoring (SIPA) are subscribed per seat with a maximum aggregate amount of ZPA Monthly Traffic across all seats. ZPA B2B Federation is subscribed per seat.
@@ -12384,13 +12386,13 @@ During the deployment process, you can choose to have the logs stored in either 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/logs-fair-use/zscaler-client-connector-logs","lastmod":"2025-12-15T16:31Z","nid":"1391061"} -->
+<!-- ZS-ARTICLE {"url":"/logs-fair-use/zscaler-client-connector-logs","lastmod":"2026-12-02T07:56Z","nid":"1391061"} -->
 ## Zscaler Client Connector Logs
 
 - Source: https://help.zscaler.com/logs-fair-use/zscaler-client-connector-logs
 - Product: Logs & Fair Use
 - Path: Logs & Fair Use > Logs & Data > Zscaler Client Connector Logs
-- Last modified: 2025-12-15T16:31Z
+- Last modified: 2026-12-02T07:56Z
 - Summary: Information about Zscaler Client Connector logs.
 
 In order to provide the Zscaler Client Connector service, Zscaler has the right to process, use, reproduce, store, modify, and display the information from logs as defined in this article.
@@ -12399,7 +12401,7 @@ For Zscaler Client Connector, *logs* are defined as Packet Capture Logs, Client 
 
 - Packet Capture Logs: Packet capture logs of your transactions. You can globally enable or disable the packet capture. You have unlimited access to these logs and can delete them from a laptop, desktop, or personal mobile device.
 - Client Connector Logs: Client Connector logs capture information about the Zscaler Client Connector application and its usage on a given device. Log verbosity is configurable. Log information includes user interactions with the UI, for example, enabling and disabling services.
-- Tunnel Logs: Logs the status, operation, and errors related to tunneling. These logs include information about which data centers the client is connecting to, profile and policy downloads, and requests for specific domains or websites.
+- Tunnel Logs: Logs the status, operation, and errors related to tunneling. These logs include information about which service locations the client is connecting to, profile and policy downloads, and requests for specific domains or websites.
 
 To enhance support for you and improve system performance analysis, logs might also contain local performance and diagnostic metrics, including technical and operational metrics related to agents, devices, and authentication (referred to as *Zscaler Client Connector Telemetry*). If your log tenant is located in the European Union, you can enable Zscaler Client Connector Telemetry from the settings page within the Zscaler Client Connector Portal. Zscaler Client Connector Telemetry is enabled by default for all others with the option to opt-out within the same settings page described earlier. To learn more, see [Configuring Zscaler Client Connector App Profiles.](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles)
 
@@ -14020,13 +14022,13 @@ To update the background color:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/multi-tenant-portal/viewing-tenant-details","lastmod":"2026-07-29T09:10Z","nid":"1540742"} -->
+<!-- ZS-ARTICLE {"url":"/multi-tenant-portal/viewing-tenant-details","lastmod":"2026-12-02T10:14Z","nid":"1540742"} -->
 ## Viewing Tenant Details
 
 - Source: https://help.zscaler.com/multi-tenant-portal/viewing-tenant-details
 - Product: Multi-Tenant Portal
 - Path: Multi-Tenant Portal Help > Tenant Management > Viewing Tenant Details
-- Last modified: 2026-07-29T09:10Z
+- Last modified: 2026-12-02T10:14Z
 - Summary: Information on viewing the tenant account details of a customer in the Zscaler Multi-Tenant Portal for partners.
 
 The Tenant Details page shows the account and configuration details of a tenant. This information is view-only and cannot be modified within the Zscaler Multi-Tenant Portal for partners. If you want to make changes to your configurations, contact Zscaler Support.
@@ -14094,8 +14096,8 @@ See image.
 - **Self-provisioned IP Limit**: Indicates the self-provisioning IP limit in the ZIA Admin Portal. The limit is 100, 1,000, 10K, or 100K.
 - **Custom URL Category Limit**: Indicates the number of URL categories that can be configured in the ZIA Admin Portal. It can be either 56 or 256.
 - **Mobile Admin Service**: Indicates the mobile admin URL for a specific cloud, if configured.
-- **DC Exclusion**: If enabled, restricts customer data forwarding to all data centers (DCs) within the country.
-- **DC Exclusion for Traffic Forwarding**: When enabled, it shows the Traffic Forwarding Method option for DC Exclusion in the ZIA Admin Portal (Administration > Resources > DC Exclusion > Traffic Forwarding Method).
+- **Service Location Exclusion**: If enabled, restricts customer data forwarding to all service locations within the country.
+- **Service Location for Traffic Forwarding**: When enabled, it shows the Traffic Forwarding Method option for Service Location Exclusion in the ZIA Admin Portal (Administration > Resources > Service Location Exclusion > Traffic Forwarding Method).
 - **ZPA Tenant**: Indicates if the Zscaler Private Access (ZPA) tenant ID is mapped to the ZIA tenant ID.
 - **Custom File Type Limit**: Indicates the number of custom file types that can be created for file type policies in the ZIA Admin Portal. It can either be 512, 1,024, or 2,048. The default value is blank.
 - **IPSec Certificate Common Name (CN)**: Click **View**to see all the IPSec certificate CNs and their descriptions.
@@ -14154,9 +14156,9 @@ See image.
 - **SaaS Security Collaborator Count**: When enabled, this knob specifies the number of users who can access certain files in a SaaS application.
 - **Authentication Service Admin:**When enabled, it allows admin access to the Authentication Service Admin Portal and the **Managed ZID** link becomes visible. By default, this option is disabled. Authentication Service is a unified identity service for Zscaler that centralizes and simplifies identity management, user authentication, and entitlement assignment for users to Zscaler services, such as Zscaler Internet Access (ZIA), Zscaler Private Access (ZPA), Multi-Tenant Portal for partners, etc. To learn more, see [Zscaler Authentication Service Help](https://help.zscaler.com/zslogin).
 - **Authentication Service User:**When enabled, it allows users to access the Authentication Service Admin Portal. By default, this option is disabled.
-- **Allow Admin Authentication Service:** When enabled, it allows admin access to the Authentication Service Admin Portal and the **Managed ZID** link becomes visible.. By default, this option is disabled. Authentication Service is a unified identity service for Zscaler that centralizes and simplifies identity management, user authentication, and entitlement assignment for users to Zscaler services, such as ZIA, ZPA, Multi-Tenant Portal for partners, etc. To learn more, see [Zscaler Authentication Service Help](https://help.zscaler.com/zslogin).
+- **Allow Admin Authentication Service:** When enabled, it allows admin access to the Authentication Service Admin Portal and the **Managed ZID** link becomes visible. By default, this option is disabled. Authentication Service is a unified identity service for Zscaler that centralizes and simplifies identity management, user authentication, and entitlement assignment for users to Zscaler services, such as ZIA, ZPA, Multi-Tenant Portal for partners, etc. To learn more, see [Zscaler Authentication Service Help](https://help.zscaler.com/zslogin).
 - **Allow User Authentication Service**: When enabled, it allows users to access to the Authentication Service Admin Portal. By default, this option is disabled.
-- **AND Functionality for URL Filtering Categories**: When enabled, it provides the support for the logical operation AND between the URL categories in a URL filtering rule in the ZIA Admin Portal. By default, this option is disabled. To learn more, see [Configuring the URL Filtering Policy](https://help.zscaler.com/legacy-zia/configuring-url-filtering-policy).
+- **AND Functionality for URL Filtering Categories**: When enabled, it provides the support for the logical operation AND between the URL categories in a URL filtering rule in the ZIA Admin Portal. By default, this option is disabled. To learn more, see [Configuring the URL Filtering Policy](https://help.zscaler.com/zia/configuring-url-filtering-policy).
 - **Schedule QBR**: This option generates the Quarterly Business Report (QBR) every quarter, if configured.
 - **Attack Surface Report**: Indicates whether the tenant can generate the attack surface report.
 - **ZIA Access Restrictions Feature**: Indicates whether the ZIA access restrictions feature is enabled or disabled for the tenant.
@@ -14833,13 +14835,13 @@ On the Reports page (Explore > Reports), you can do the following:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/about-role-management","lastmod":"2026-10-30T12:40Z","nid":"1545458"} -->
+<!-- ZS-ARTICLE {"url":"/unified/about-role-management","lastmod":"2026-12-01T06:06Z","nid":"1545458"} -->
 ## About Role Management
 
 - Source: https://help.zscaler.com/unified/about-role-management
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Experience Center > Unified Administration > Role Management > About Role Management
-- Last modified: 2026-10-30T12:40Z
+- Last modified: 2026-12-01T06:06Z
 - Summary: Information on the Role Management page in the Zscaler Admin Console.
 
 Unified Role-Based Access Control (RBAC) is a feature in limited availability. To access this feature, contact your Zscaler Account team.
@@ -15540,13 +15542,13 @@ The following table lists the supported Agentic SecOps Platform data sources by 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/agentic-security-operations-platform-configurations-outegration","lastmod":"2026-11-28T06:06Z","nid":"1545238"} -->
+<!-- ZS-ARTICLE {"url":"/unified/agentic-security-operations-platform-configurations-outegration","lastmod":"2026-12-02T05:24Z","nid":"1545238"} -->
 ## Agentic Security Operations Platform Configurations by Outegration
 
 - Source: https://help.zscaler.com/unified/agentic-security-operations-platform-configurations-outegration
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Data Sources, Outegrations, & Data Management > Outegration Configuration > Agentic Security Operations Platform Configurations by Outegration
-- Last modified: 2026-11-28T06:06Z
+- Last modified: 2026-12-02T05:24Z
 - Summary: The current Agentic Security Operations Platform outegrations by vendor.
 
 The Agentic Security Operations Platform (Agentic SecOps Platform) supports outegrations from third parties and from Zscaler. These outegrations dispatch tickets, trigger scans, update CMDB records, export reports to external platforms, and send email notifications. Use this article to identify the available outegrations, the category each one belongs to, the actions each one performs, and whether it supports webhook configuration for bidirectional sync. For deployment prerequisites and setup steps, see [Deploying Outegration Configurations](https://help.zscaler.com/unified/deploying-outegration-configurations). To configure a specific outegration, see [Outegration Configuration Guides](https://help.zscaler.com/uvm/administration/connectors/outegrations/outegration-configuration-guides).
@@ -15556,7 +15558,7 @@ The following table lists the supported third-party outegrations in alphabetical
 | Vendor | Outegration | Category | Data Dispatched and Actions Triggered | Webhook Guide |
 | --- | --- | --- | --- | --- |
 | Apache | [Apache Kafka](https://help.zscaler.com/uvm/configuring-apache-kafka-outegration) | Alerts | Publishes entity data and ticket events to an external Kafka topic. | Not supported |
-| Atlassian | [Jira (Cloud and Data Center)](https://help.zscaler.com/uvm/configuring-jira-outegration) | Work Management | Dispatches Agentic SecOps Platform tickets to a Jira project as mapped issue types, such as Task or Bug. | [Configuring the Jira Outegration Webhook](https://help.zscaler.com/uvm/configuring-jira-outegration-webhook) |
+| Atlassian | [Jira (Cloud and Service Location)](https://help.zscaler.com/uvm/configuring-jira-outegration) | Work Management | Dispatches Agentic SecOps Platform tickets to a Jira project as mapped issue types, such as Task or Bug. | [Configuring the Jira Outegration Webhook](https://help.zscaler.com/uvm/configuring-jira-outegration-webhook) |
 | Freshworks | [Freshservice](https://help.zscaler.com/uvm/configuring-freshservice-outegration) | Work Management | Dispatches Agentic SecOps Platform tickets to a specified Freshservice tenant for remediation tracking and management. | [Configuring the Freshservice Outegration Webhook](https://help.zscaler.com/uvm/configuring-freshservice-outegration-webhook) |
 | Google | [GCP Storage](https://help.zscaler.com/uvm/configuring-google-cloud-storage-outegration) | Storage | Delivers exported Agentic SecOps Platform report files to a designated Google Cloud Storage bucket. | Not supported |
 | Microsoft | [Azure DevOps](https://help.zscaler.com/uvm/configuring-azure-devops-outegration) | Work Management | Dispatches tickets and policy violation tickets to Azure DevOps as mapped work item types. | [Configuring the Azure DevOps Outegration Webhook](https://help.zscaler.com/uvm/configuring-azure-devops-outegration-webhook) |

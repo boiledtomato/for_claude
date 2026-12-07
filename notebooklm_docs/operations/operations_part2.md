@@ -1,18 +1,18 @@
 # Zscaler Help — Deployment / Operations / Terms (part 2)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-04 00:46 UTC
+Generated: 2026-12-07 12:05 UTC
 Articles in this file: 61
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-incidents","lastmod":"2026-11-29T06:06Z","nid":"1420341"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-incidents","lastmod":"2026-12-06T06:06Z","nid":"1420341"} -->
 ## Managing Incidents
 
 - Source: https://help.zscaler.com/workflow-automation/managing-incidents
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Incident Management > Managing Incidents
-- Last modified: 2026-11-29T06:06Z
+- Last modified: 2026-12-06T06:06Z
 - Summary: Information about the Incidents page in the Zscaler Admin Console.
 
 The Incidents page in Workflow Automation captures and displays a list of the transactions that have violated the Data Protection policies (Inline DLP, Endpoint DLP, Email DLP, and SaaS Security DLP) that your organization has configured in the Zscaler Admin Console. Each such recorded transaction is known as an incident. This page enables you to review and remediate Data Loss Prevention (DLP) incidents.
@@ -2853,13 +2853,13 @@ This article provides a summary of all new features and enhancements for Workflo
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/release-upgrade-summary-2026","lastmod":"2026-11-28T12:30Z","nid":"1534330"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/release-upgrade-summary-2026","lastmod":"2026-12-04T08:50Z","nid":"1534330"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/workflow-automation/release-upgrade-summary-2026
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-11-28T12:30Z
+- Last modified: 2026-12-04T08:50Z
 - Summary: Workflow Automation Release Upgrade Summary for service updates deployed in 2026.
 
 This article provides a summary of all new features and enhancements for Workflow Automation.
@@ -2933,13 +2933,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/responding-end-user-notification","lastmod":"2026-11-29T06:06Z","nid":"1421056"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/responding-end-user-notification","lastmod":"2026-12-06T06:06Z","nid":"1421056"} -->
 ## Responding to an End User Notification
 
 - Source: https://help.zscaler.com/workflow-automation/responding-end-user-notification
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Incident Management > Responding to an End User Notification
-- Last modified: 2026-11-29T06:06Z
+- Last modified: 2026-12-06T06:06Z
 - Summary: Information on how to review and respond to an end user notification from the Zscaler Admin Console.
 
 The format of the notification and survey might not be the same as illustrated in this article. It depends upon the notification and the survey template that your organization configured in Workflow Automation.
@@ -4264,13 +4264,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/viewing-managing-incident-details","lastmod":"2026-11-29T06:06Z","nid":"1420336"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/viewing-managing-incident-details","lastmod":"2026-12-06T06:06Z","nid":"1420336"} -->
 ## Viewing & Managing Incident Details
 
 - Source: https://help.zscaler.com/workflow-automation/viewing-managing-incident-details
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Incident Management > Viewing & Managing Incident Details
-- Last modified: 2026-11-29T06:06Z
+- Last modified: 2026-12-06T06:06Z
 - Summary: Information about the Incidents Details drawer and how to manage incidents in the Zscaler Admin Console.
 
 Workflow Automation provides access to the Incident Details drawer, which displays detailed information about an incident, such as an overview of the incident, violation details, violation content, and the state changes for the incident. This drawer also allows you to manage and take action on an incident.
@@ -5265,8 +5265,8 @@ For more Access Policy information and troubleshooting instructions, see the [Zs
 ## Advanced Sandbox Deployment and Operations Guide
 
 - Source: https://help.zscaler.com/zscaler-deployments-operations/advanced-sandbox-deployment-and-operations-guide
-- Product: Deployment & Operations
-- Path: Deployment & Operations > ZIA Deployments & Operations > Advanced Sandbox Deployment and Operations Guide
+- Product: Deployments & Operations
+- Path: Deployments & Operations > ZIA Deployments & Operations > Advanced Sandbox Deployment and Operations Guide
 - Last modified: 2025-08-06T23:32Z
 - Summary: Describes the benefits of and the steps necessary to enable Zscaler Internet Access (ZIA) Advanced Sandbox.
 
@@ -5345,18 +5345,18 @@ For more SaaS Security information and troubleshooting instructions, see the [Zs
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-deployments-operations/app-connector-deployment-and-operations-guide","lastmod":"2025-08-06T23:32Z","nid":"1417951"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-deployments-operations/app-connector-deployment-and-operations-guide","lastmod":"2026-12-02T10:01Z","nid":"1417951"} -->
 ## App Connector Deployment and Operations Guide
 
 - Source: https://help.zscaler.com/zscaler-deployments-operations/app-connector-deployment-and-operations-guide
-- Product: Deployment & Operations
-- Path: Deployment & Operations > ZPA Deployments & Operations > App Connector Deployment and Operations Guide
-- Last modified: 2025-08-06T23:32Z
+- Product: Deployments & Operations
+- Path: Deployments & Operations > ZPA Deployments & Operations > App Connector Deployment and Operations Guide
+- Last modified: 2026-12-02T10:01Z
 - Summary: Describes the benefits of and the steps necessary to enable App Connectors in Zscaler Private Access (ZPA).
 
 This guide describes the benefits of using App Connectors and the steps necessary for configuring Zscaler Private Access (ZPA) to add App Connectors to your security posture.
 
-App Connectors provide a secure authenticated interface between a customer’s servers and the Zscaler cloud. App Connectors can be deployed in several forms. Zscaler distributes a standard virtual machine (VM) image for deployment in enterprise data centers, local private cloud environments such as VMware, or public cloud environments such as Amazon Web Services (AWS) EC2. Additionally, Zscaler provides packages that can be installed on supported Linux distributions.
+App Connectors provide a secure authenticated interface between a customer’s servers and the Zscaler cloud. App Connectors can be deployed in several forms. Zscaler distributes a standard virtual machine (VM) image for deployment in enterprise service locations, local private cloud environments such as VMware, or public cloud environments such as Amazon Web Services (AWS) EC2. Additionally, Zscaler provides packages that can be installed on supported Linux distributions.
 
 To learn more, see [About App Connectors](https://help.zscaler.com/zpa/about-connectors).
 
@@ -5641,8 +5641,8 @@ For more SaaS Security information and troubleshooting instructions, see the [Zs
 ## Bandwidth Control Deployment and Operations Guide
 
 - Source: https://help.zscaler.com/zscaler-deployments-operations/bandwidth-control-deployment-and-operations-guide
-- Product: Deployment & Operations
-- Path: Deployment & Operations > ZIA Deployments & Operations > Bandwidth Control Deployment and Operations Guide
+- Product: Deployments & Operations
+- Path: Deployments & Operations > ZIA Deployments & Operations > Bandwidth Control Deployment and Operations Guide
 - Last modified: 2025-08-06T23:32Z
 - Summary: Describes the benefits of and the steps necessary to enable Zscaler Internet Access (ZIA) Bandwidth Control.
 
@@ -5866,8 +5866,8 @@ For more information and troubleshooting instructions regarding Browser Access, 
 ## Client Forwarding Policy Deployment and Operations Guide
 
 - Source: https://help.zscaler.com/zscaler-deployments-operations/client-forwarding-policy-deployment-and-operations-guide
-- Product: Deployment & Operations
-- Path: Deployment & Operations > ZPA Deployments & Operations > Client Forwarding Policy Deployment and Operations Guide
+- Product: Deployments & Operations
+- Path: Deployments & Operations > ZPA Deployments & Operations > Client Forwarding Policy Deployment and Operations Guide
 - Last modified: 2025-08-06T23:32Z
 - Summary: Describes the benefits of and the steps necessary to enable Zscaler Private Access (ZPA) Client Forwarding Policy.
 
@@ -5948,8 +5948,8 @@ For more Client Forwarding Policy information and troubleshooting instructions, 
 ## Cloud App Control Deployment and Operations Guide
 
 - Source: https://help.zscaler.com/zscaler-deployments-operations/cloud-app-control-deployment-and-operations-guide
-- Product: Deployment & Operations
-- Path: Deployment & Operations > ZIA Deployments & Operations > Cloud App Control Deployment and Operations Guide
+- Product: Deployments & Operations
+- Path: Deployments & Operations > ZIA Deployments & Operations > Cloud App Control Deployment and Operations Guide
 - Last modified: 2025-08-06T23:32Z
 - Summary: Describes the benefits of and the steps necessary to enable Zscaler Internet Access (ZIA) Cloud App Control.
 
@@ -6053,18 +6053,18 @@ For more Cloud App Control information and troubleshooting instructions, see the
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-deployments-operations/cloud-browser-isolation-deployment-and-operations-guide","lastmod":"2025-08-06T23:32Z","nid":"1417406"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-deployments-operations/cloud-browser-isolation-deployment-and-operations-guide","lastmod":"2026-12-02T10:00Z","nid":"1417406"} -->
 ## Isolation Deployment and Operations Guide
 
 - Source: https://help.zscaler.com/zscaler-deployments-operations/cloud-browser-isolation-deployment-and-operations-guide
-- Product: Deployment & Operations
-- Path: Deployment & Operations > ZIA Deployments & Operations > Isolation Deployment and Operations Guide
-- Last modified: 2025-08-06T23:32Z
+- Product: Deployments & Operations
+- Path: Deployments & Operations > ZIA Deployments & Operations > Isolation Deployment and Operations Guide
+- Last modified: 2026-12-02T10:00Z
 - Summary: Describes the benefits and steps necessary to enable Zscaler Internet Access (ZIA)  Isolation.
 
 This guide describes the benefits of using Isolation and the steps necessary for configuring Zscaler Internet Access (ZIA) to add Isolation to your security posture.
 
-Isolation isolates users from potentially harmful content on the internet by loading the accessed web page on a remote browser in a Zscaler data center and sending the rendered content as a stream of pixels to the user’s native browser.
+Isolation isolates users from potentially harmful content on the internet by loading the accessed web page on a remote browser in a Zscaler service location and sending the rendered content as a stream of pixels to the user’s native browser.
 
 This ensures that the HTML files, CSS files, JavaScript, and any other active content served by the accessed web page never reach the end user’s machine or the corporate network.
 
@@ -6228,8 +6228,8 @@ For more SaaS Security information and troubleshooting instructions, see the [Zs
 ## DLP Deployment and Operations Guide
 
 - Source: https://help.zscaler.com/zscaler-deployments-operations/data-loss-prevention-deployment-and-operations-guide
-- Product: Deployment & Operations
-- Path: Deployment & Operations > ZIA Deployments & Operations > DLP Deployment and Operations Guide
+- Product: Deployments & Operations
+- Path: Deployments & Operations > ZIA Deployments & Operations > DLP Deployment and Operations Guide
 - Last modified: 2025-08-06T23:32Z
 - Summary: Describes the benefits of and the steps necessary to enable Zscaler Internet Access (ZIA) Data Loss Prevention (DLP).
 
@@ -6308,8 +6308,8 @@ For more SaaS Security information and troubleshooting instructions, see the [Zs
 ## DNS Control Deployment and Operations Guide
 
 - Source: https://help.zscaler.com/zscaler-deployments-operations/dns-control-deployment-and-operations-guide
-- Product: Deployment & Operations
-- Path: Deployment & Operations > ZIA Deployments & Operations > DNS Control Deployment and Operations Guide
+- Product: Deployments & Operations
+- Path: Deployments & Operations > ZIA Deployments & Operations > DNS Control Deployment and Operations Guide
 - Last modified: 2025-08-06T23:32Z
 - Summary: Describes the benefits of and the steps necessary to enable DNS Control in Zscaler Internet Access (ZIA).
 
@@ -6470,20 +6470,20 @@ For more SaaS Security information and troubleshooting instructions, see the [Zs
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-deployments-operations/local-breakouts-deployment-and-operations-guide","lastmod":"2025-08-06T23:32Z","nid":"1414406"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-deployments-operations/local-breakouts-deployment-and-operations-guide","lastmod":"2026-12-02T10:01Z","nid":"1414406"} -->
 ## Local Breakouts Deployment and Operations Guide
 
 - Source: https://help.zscaler.com/zscaler-deployments-operations/local-breakouts-deployment-and-operations-guide
-- Product: Deployment & Operations
-- Path: Deployment & Operations > ZIA Deployments & Operations > Local Breakouts Deployment and Operations Guide
-- Last modified: 2025-08-06T23:32Z
+- Product: Deployments & Operations
+- Path: Deployments & Operations > ZIA Deployments & Operations > Local Breakouts Deployment and Operations Guide
+- Last modified: 2026-12-02T10:01Z
 - Summary: Describes the benefits of and the steps necessary to integrate Zscaler Internet Access (ZIA) using Software-Defined Wide Area Networking (SD-WAN) local breakouts.
 
 This guide describes the benefits of using Software-Defined Wide Area Networking (SD-WAN) local breakouts and the steps necessary for integrating Zscaler Internet Access (ZIA) into your local breakout security posture.
 
 Backhauling over Multi-Protocol Label Switching (MPLS) to a centralized internet gateway via a hub-and-spoke architecture is inadequate when deploying cloud applications. Delivering a fast user experience and supporting cloud applications and services requires locally-routed internet traffic.
 
-SD-WAN simplifies branch traffic routing in the branch, and makes it easy to establish local internet breakouts. Software-defined policies select the best path to route traffic connecting the branch to the internet, cloud applications, and the data center.
+SD-WAN simplifies branch traffic routing in the branch, and makes it easy to establish local internet breakouts. Software-defined policies select the best path to route traffic connecting the branch to the internet, cloud applications, and the service location.
 
 Deploying Zscaler with your new local breakouts secures and simplifies your local branch infrastructure by protecting user and application traffic, and reducing unneeded security hardware.
 
@@ -6512,7 +6512,7 @@ For local breakout deployment, verify and complete the following prerequisites:
 4. Evaluate security requirements.
 5. Identify egress IPs.
 6. (Optional) Identify clients that need different treatment than the regular users at the endpoint.
-7. [Identify suitable data centers](https://config.zscaler.us/).
+7. [Identify suitable service locations](https://config.zscaler.us/).
 
 ### Deployment Steps
 
@@ -6527,10 +6527,10 @@ The following steps explain how to integrate ZIA with local breakout SD-WAN:
 
 Review the following considerations:
 
-- Verify the cloud enforcement node status before choosing a suitable data center ([Zscaler Cloud Configuration Requirements](https://config.zscaler.us/)):
-  - Some data centers have a regional surcharge applied to them. Contact your Zscaler Account team to confirm your organization can use surcharged data centers.
-  - Data centers that have a regional surcharge or are not marked with Auto Geo Proximity Enabled won’t be chosen as the preferred data centers. Contact your Zscaler Account team for instructions on how to include all possible Zscaler data centers in your infrastructure.
-- Check round-trip times between the egress and Zscaler’s Public Service Edges to identify the Zscaler data center with the least latency. Reach out to Zscaler Support for assistance.
+- Verify the cloud enforcement node status before choosing a suitable service location ([Zscaler Cloud Configuration Requirements](https://config.zscaler.us/)):
+  - Some service locations have a regional surcharge applied to them. Contact your Zscaler Account team to confirm your organization can use surcharged service locations.
+  - Data centers that have a regional surcharge or are not marked with Auto Geo Proximity Enabled won’t be chosen as the preferred service locations. Contact your Zscaler Account team for instructions on how to include all possible Zscaler service locations in your infrastructure.
+- Check round-trip times between the egress and Zscaler’s Public Service Edges to identify the Zscaler service location with the least latency. Reach out to Zscaler Support for assistance.
 
 ## Operations Phase
 
@@ -7310,13 +7310,13 @@ For more SaaS Security information and troubleshooting instructions, see the [Zs
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-deployments-operations/zia-policy-leading-practices-guide","lastmod":"2025-08-06T23:32Z","nid":"1456801"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-deployments-operations/zia-policy-leading-practices-guide","lastmod":"2026-12-02T10:00Z","nid":"1456801"} -->
 ## ZIA Policy Leading Practices Guide
 
 - Source: https://help.zscaler.com/zscaler-deployments-operations/zia-policy-leading-practices-guide
-- Product: Deployment & Operations
-- Path: Deployment & Operations > ZIA Deployments & Operations > ZIA Policy Leading Practices Guide
-- Last modified: 2025-08-06T23:32Z
+- Product: Deployments & Operations
+- Path: Deployments & Operations > ZIA Deployments & Operations > ZIA Policy Leading Practices Guide
+- Last modified: 2026-12-02T10:00Z
 - Summary: The ZIA Policies Leading Practices Guide provides a set of best practices for configuring and deploying Zscaler Internet Access (ZIA) policies in an organization's environment.
 
 Zscaler Internet Access (ZIA) is a security and traffic forwarding service running inline to your organization’s traffic. ZIA controls your traffic using simple-to-configure granular policies.
@@ -7450,7 +7450,7 @@ Zscaler recommends the following guidance on selecting criteria:
 - Specific Destinations (app or category). Use the appropriate policy type to narrow your selected destinations.
 - Specific Users. Use Groups or Department for criteria, as this places control within the user directory space. Avoid using specific users unless testing or access is limited to a small (less than 4) set of users.
 - Source Locations. While building policies for individual locations is acceptable, it is easier to manage [Location Groups](https://help.zscaler.com/zia/about-location-groups). You can add new locations to a Location Group and the locations are instantly included in all applicable policies.
-- Time. Set access based on the data center’s time. For example, use the time to permit specific files during lunch or ensure certain functions are unavailable after hours or on weekends.
+- Time. Set access based on the service location’s time. For example, use the time to permit specific files during lunch or ensure certain functions are unavailable after hours or on weekends.
 - Specific Device Groups. Using Zscaler Client Connector on user devices, you can configure policies to target device operating systems specifically. Alternatively, you can set a policy to filter traffic sourced by means other than Zscaler Client Connector.
 - Device Trust Levels. Zscaler Client Connector continuously evaluates the posture of a device and returns the status of the device. Device Trust levels in ZIA are High, Medium, and Low and are associated with specific device posture profiles that you can configure.
 - Mobile Admin. You can create explicit rules to allow and block based on these trust levels.
@@ -8556,18 +8556,18 @@ For more disaster recovery information and troubleshooting instructions, see the
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-deployments-operations/zpa-leading-practices-guide","lastmod":"2026-06-05T15:51Z","nid":"1452301"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-deployments-operations/zpa-leading-practices-guide","lastmod":"2026-12-02T10:00Z","nid":"1452301"} -->
 ## ZPA Leading Practices Guide
 
 - Source: https://help.zscaler.com/zscaler-deployments-operations/zpa-leading-practices-guide
 - Product: Deployments & Operations
 - Path: Deployments & Operations > ZPA Deployments & Operations > ZPA Leading Practices Guide
-- Last modified: 2026-06-05T15:51Z
+- Last modified: 2026-12-02T10:00Z
 - Summary: The ZPA Leading Practices Guide provides a set of best practices for configuring and deploying Zscaler Private Access (ZPA) in an organization's environment.
 
 The Zscaler Private Access (ZPA) Leading Practices Guide provides a set of best practices for configuring and deploying ZPA in an organization's network environment.
 
-ZPA is a cloud service that provides seamless Zero Trust access to private applications running on a public cloud or within the data center. Zero Trust has become a popular model for secure user access to applications and resources using an approach that focuses on granular user-to-app segmentation.
+ZPA is a cloud service that provides seamless Zero Trust access to private applications running on a public cloud or within the service location. Zero Trust has become a popular model for secure user access to applications and resources using an approach that focuses on granular user-to-app segmentation.
 
 With ZPA, applications are never exposed to the internet, making them completely invisible to unauthorized users. The service enables applications to connect to users via inside-out connectivity versus extending the network to them.
 
@@ -8594,7 +8594,7 @@ To help maximize user experience:
 - Zscaler leverages Machine Learning (ML) to properly optimize user-to-application connectivity. The ZPA cloud automatically balances all available connectors by taking into account many factors, such as proximity to users, availability, scale, etc. To ensure correct calculations and user-app assignments for App Connector groups, the administrator configures the following groupings when setting up ZPA:
   - Connectors in a connector group must share the same geographic location (latitude and longitude). This ensures that path selection works as intended. Zscaler recommends using location-based connector groups all the time. Not using location-based connector groups adversely impacts location-sensitive apps. That is, Active Directory (AD) domain controllers used for distributed file servers (DFSs) and other AD services where the user is associated to a local instance.
   - To ensure users are connected to a location-appropriate app, place all connectors at a location in the same connector group. For example, all connectors at site A are in connector group A, and all connectors at site B are in connector group B, etc.
-- Zscaler recommends defining a connector group for each logical domain of applications. For example, define a separate connector group for a single AWS virtual private cloud (VPC), a single data center, and a data center segment that is isolated within a security boundary, etc.
+- Zscaler recommends defining a connector group for each logical domain of applications. For example, define a separate connector group for a single AWS virtual private cloud (VPC), a single service location, and a service location segment that is isolated within a security boundary, etc.
 - Connectors must resolve Domain Name Service (DNS) for applications that users access by hostname and must reach those applications on the appropriate TCP/UDP ports to deliver user traffic. Zscaler recommends verifying that App Connectors use network conditions that assure quick DNS resolution for internal applications. Non-optimal DNS resolutions by App Connectors often contribute to delays and degraded user experience.
 - Connectors must have Internet Control Message Protocol (ICMP) access to servers. This provides an optimal path selection for UDP-based apps and is mandatory. Though not mandatory, Zscaler also recommends ICMP access for TCP-based apps (to help with troubleshooting).
 - In general, it is not necessary to dedicate App Connector groups to each application server. However, Zscaler recommends dedicating an App Connector group to an application server used for highly sensitive and business-critical applications.
@@ -8787,13 +8787,13 @@ To learn more, see [About the Log Streaming Service](https://help.zscaler.com/zp
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-deployments-operations/zscaler-client-connector-deployment-and-operations-guide","lastmod":"2026-08-06T21:06Z","nid":"1420036"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-deployments-operations/zscaler-client-connector-deployment-and-operations-guide","lastmod":"2026-12-02T10:00Z","nid":"1420036"} -->
 ## Zscaler Client Connector Deployment and Operations Guide
 
 - Source: https://help.zscaler.com/zscaler-deployments-operations/zscaler-client-connector-deployment-and-operations-guide
 - Product: Deployments & Operations
 - Path: Deployments & Operations > Zscaler Client Connector Deployments & Operations > Zscaler Client Connector Deployment and Operations Guide
-- Last modified: 2026-08-06T21:06Z
+- Last modified: 2026-12-02T10:00Z
 - Summary: Describes the benefits of and the steps necessary to enable and configure the Zscaler Client Connector.
 
 This guide describes how to use Zscaler Client Connector and the steps necessary for configuring Zscaler Client Connector. Zscaler Client Connector is a lightweight application that runs on a user’s endpoint device. Zscaler Client Connector automatically forwards all user traffic to the closest Zscaler Public Service Edge and enforces security and access policies across all devices, locations, and applications.
@@ -8856,7 +8856,7 @@ This section describes standard practices used to operate Zscaler solutions when
 For Zscaler Client Connector operations, observe the following prerequisites:
 
 - Create a standard operating procedure (SOP) for adding domain bypasses in the PAC file used by Zscaler Client Connector.
-- Define a process to test configuration changes, such as diverting traffic to a different data center or bypassing a PAC file.
+- Define a process to test configuration changes, such as diverting traffic to a different service location or bypassing a PAC file.
 - Test any changes with separate app profiles or PAC files and apply the policy to test users to avoid organization-wide impact.
 - Implement a process to clean up test profiles and PAC files.
 

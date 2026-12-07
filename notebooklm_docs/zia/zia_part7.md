@@ -1,18 +1,18 @@
 # Zscaler Help — ZIA — Internet & SaaS (part 7)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-04 00:46 UTC
+Generated: 2026-12-07 12:05 UTC
 Articles in this file: 95
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/understanding-assets-report-assets-with-incidents","lastmod":"2026-11-23T20:08Z","nid":"1401971"} -->
+<!-- ZS-ARTICLE {"url":"/zia/understanding-assets-report-assets-with-incidents","lastmod":"2026-11-30T03:43Z","nid":"1401971"} -->
 ## Understanding the Assets Report: Assets with Incidents
 
 - Source: https://help.zscaler.com/zia/understanding-assets-report-assets-with-incidents
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > SaaS Security > Understanding the Assets Report: Assets with Incidents
-- Last modified: 2026-11-23T20:08Z
+- Last modified: 2026-11-30T03:43Z
 - Summary: Information about the Assets with Incidents page, which is part of the Assets Report. It provides a comprehensive view for each selected application and tenant in the main report page.
 
 When you click to further analyze an application or tenant in the main [Assets Report](https://help.zscaler.com/zia/saas-assets-report) page, you are redirected to the Assets with Incidents page, which provides a comprehensive view of each selected application and tenant. The filters are preset to the application or tenant, and time frame you choose to further analyze, but you can click **Clear** to reset the filtersat any time. You can also go back to the main Assets Report page by clicking the **SaaS Security Assets**link next to the page's title.
@@ -1478,16 +1478,16 @@ To view the supported cloud applications for a cloud app category from the Zscal
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/understanding-customer-notifications","lastmod":"2026-11-05T12:39Z","nid":"1399226"} -->
+<!-- ZS-ARTICLE {"url":"/zia/understanding-customer-notifications","lastmod":"2026-12-02T06:15Z","nid":"1399226"} -->
 ## Understanding Customer Notifications
 
 - Source: https://help.zscaler.com/zia/understanding-customer-notifications
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Understanding Customer Notifications
-- Last modified: 2026-11-05T12:39Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Understanding Customer Notifications
+- Last modified: 2026-12-02T06:15Z
 - Summary: Provides information regarding customer notifications available through the Zscaler Trust Portal or Zscaler Admin Console.
 
-Zscaler provides different types of communications to ensure that you are always well informed. You can view or receive notifications on new data centers or scheduled maintenance windows, product updates, security advisories, and other operational activities, as well as view up-to-date cloud status through the following portals:
+Zscaler provides different types of communications to ensure that you are always well informed. You can view or receive notifications on new service locations or scheduled maintenance windows, product updates, security advisories, and other operational activities, as well as view up-to-date cloud status through the following portals:
 
 - Zscaler Trust Portal
 - Zscaler Admin Console
@@ -1502,7 +1502,7 @@ The following table provides information on the Zscaler Service Continuity Custo
 | Service Update | Weekly | Cloud optimizations, feature enablement, and service tuning | Standard published maintenance window | No |  |
 | Service Upgrade | 3–6 Months | New platform capabilities and enhancements | Yes (minimum 24 hours prior) | Yes (minimum 7 days prior) |  |
 | Infrastructure Update | Weekly | Data center and network maintenance. No customer-visible IP address addition or removal. | Yes (minimum 24 hours prior) | No |  |
-| Infrastructure Upgrade | Monthly | Customer-visible additions or removals of data centers and IP addresses | Yes (minimum 24 hours prior) | Yes (minimum 60 days prior) |  |
+| Infrastructure Upgrade | Monthly | Customer-visible additions or removals of service locations and IP addresses | Yes (minimum 24 hours prior) | Yes (minimum 60 days prior) |  |
 | Secrets Management | Quarterly | SAML Certificate Update | Yes (minimum 2 weeks prior) | Yes (minimum 2 weeks prior) |  |
 | Unplanned | Service Incident | N/A | Imminent or occurring service issue impacting multiple customers | Yes (during incident period) | No |
 
@@ -1510,7 +1510,7 @@ Zscaler's Service Continuity Policy governs how and when we make changes to our 
 
 You can go to the Zscaler Trust Portal at [https://trust.zscaler.com](https://trust.zscaler.com/) to view insights into cloud operation status, upcoming maintenance, and security updates.
 
-The information on this site is continually updated and maintained through the combined efforts of the Zscaler Operations, Engineering, and Security teams. The site provides a histogram that shows cloud platform issues, and indicators and explanations to help you better understand incidents. You also have access to 90 days of historical data. The subscription service gives you granular control over which data centers and services you want to receive updates for and the ability to add a mailing list to receive the updates.
+The information on this site is continually updated and maintained through the combined efforts of the Zscaler Operations, Engineering, and Security teams. The site provides a histogram that shows cloud platform issues, and indicators and explanations to help you better understand incidents. You also have access to 90 days of historical data. The subscription service gives you granular control over which service locations and services you want to receive updates for and the ability to add a mailing list to receive the updates.
 
 To have more granular control over what you see, go to [https://trust.zscaler.com](https://trust.zscaler.com/) and create an account:
 
@@ -1535,14 +1535,14 @@ On the Subscriptionspage:
 3. Subscribe to **Scheduled** and **Completed** maintenance notifications.
 4. Subscribe to **In Progress**and **Resolved**advisory notifications.
 5. Subscribe to notifications for **All** core cloud services, or select which core cloud services you want to subscribe to.
-6. Subscribe to **All** data centers, or select which data centers you want to subscribe to.
+6. Subscribe to **All** service locations, or select which service locations you want to subscribe to.
 
 [Image: The Zscaler Trust Subscriptions page]
 
 In addition to the notifications and bulletins that are posted or subscribed to on the Zscaler Trust Portal, Zscaler also sends the following notifications to the Technical and Business contacts listed on the [Organization](https://help.zscaler.com/unified/configuring-organization-profile) page (Administration > Administration > Organization > Contacts) in the Zscaler Admin Console:
 
 - **Security Updates**: Latest information on vulnerabilities and threats that might affect your organization.
-- **Service Updates**: New service and product enhancements, including new data center notifications and cloud release information.
+- **Service Updates**: New service and product enhancements, including new service location notifications and cloud release information.
 - **Product Updates**: Communication regarding important changes and updates to our service.
 
 Ensure that these contacts are always current. You can enter a group email address to send the notification to an entire team instead of an individual. Additionally, an admin can be subscribed to these updates [when adding or editing an admin](https://help.zscaler.com/zia/adding-zia-admins).
@@ -1601,6 +1601,54 @@ When you define a DLP or Malware Detection rule for public cloud storage applica
 - After you create the list and save the scan schedule, you can edit the rule and configure the Buckets, Bucket Owner, Blob Containers, or Blob Container Owner fields.
 
 1. Start scheduled scans from the [SaaS Security Scan Configuration page](https://help.zscaler.com/zia/about-saas-security-api-scan-configuration).
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/understanding-dedicated-geolocalized-ip","lastmod":"2026-12-02T06:15Z","nid":"1529310"} -->
+## Understanding Dedicated Geolocalized IP
+
+- Source: https://help.zscaler.com/zia/understanding-dedicated-geolocalized-ip
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Forwarding Control > Dedicated IP > Zscaler-Managed Dedicated IP > Understanding Dedicated Geolocalized IP
+- Last modified: 2026-12-02T06:15Z
+- Summary: Information on the Internet & SaaS (ZIA)-dedicated Geolocalized IP feature in the Zscaler Admin Console
+
+For users in a country not serviced by Zscaler Point-of-Presence (PoP), the dedicated geolocalized IP feature can be used to access local content or destinations that restrict access based on the source IP address. However, you must consult with your compliance or legal team to ensure the configuration complies with applicable local laws.
+
+Organizations that are located across the globe often access destinations (local government websites or other restricted entities) that allow access only if the traffic's source IP address is local to the country from where the traffic originates. When the users access these destinations through Zscaler, the client's source IP address reaching the destination is replaced with a Zscaler IP address, which leads to traffic being blocked. This occurs when Zscaler does not host a service location in the origin country and the traffic is routed to the geographically closest Zscaler service location outside the country.
+
+As a solution, Zscaler offers the Dedicated Geolocalized IP (dedicated GeoIP) service that provides you with an egress source IP address that is both dedicated to your organization and mapped to countries of your choice. This enables organizations to maintain full security inspection while ensuring their traffic arrives at the destination with an organization-specific IP address with their correct geographic origin.
+
+For example, let's consider a user in Morocco, where a Zscaler service location is not present, accessing a local government website that allows access only to the local source IP address of the origin country. The traffic is forwarded to the geographically nearest Zscaler service locations located in France. However, by using the geolocalized IP feature, the traffic egresses with a source IP address dedicated to the organization and geographically mapped to the origin country (Morocco), allowing the user to access the local content.
+
+The geolocalized IP feature does not work if the traffic origin country and the destination country are different. For example, when a user in Germany wants to access content in Morocco with an IP address that is dedicated to their tenant and local to Morocco, the traffic is dropped. In such scenarios, Zscaler recommends deploying the Virtual Service Edges for Internet & SaaS, or Private Service Edges for Internet & SaaS, or leveraging Source IP Anchoring with App Connectors deployed in the country of interest.
+
+You can also use the [Geolocalization IP](https://help.zscaler.com/zia/understanding-geolocalization-ip) (GeoIP) feature that assigns a GeoIP address to the user's traffic. However, these GeoIP addresses are shared between multiple organizations and are not dedicated to a specific organization.
+
+The following is a comparison table between the Dedicated IP, Geolocalization IP, and Geolocalized IP features:
+
+| Feature | Dedicated IP | Geolocalization IP (GeoIP) | Geolocalized IP (Dedicated GeoIP) |
+| --- | --- | --- | --- |
+| **Unique Source IP address** | Yes | No IPs are shared among Zscaler customers. | Yes |
+| **IP addresses mapped to the country in the geolocation DBs** | No IPs are local to the city or country of Zscaler service location. | Yes | Yes |
+| **Number of IP addresses** | Two IPs assigned per SKU (one pair of IPs assigned per quantity of SKU). | NA IPs are shared among Zscaler customers. | Two pairs of IPs assigned per country chosen by the customer. |
+| **Paid license/SKU** | Yes. To learn more, contact your Zscaler Account team. | Only a licensing option is available to all Zscaler customers. Contact Zscaler Support to enable the feature. | Yes. Requires two quantities of the SKU for each country of choice. This is to ensure redundancy within and across service locations. |
+| **Forwarding method** | Dedicated IP | GeoIP | GeoIP |
+| **Forwarding gateway** | User-defined or default gateway | Automatic. No user configuration needed. | Automatic. No user configuration needed. |
+
+## Traffic Forwarding
+
+The dedicated GeoIP feature leverages Forwarding policies to steer traffic processed by Internet & SaaS to the destination servers, ensuring that the traffic is secure and that the egress source IP address is dedicated to the organization and mapped to the source country. Use the [GeoIP forwarding method](https://help.zscaler.com/zia/configuring-forwarding-policy) to forward traffic via the dedicated GeoIP address as the egress source IP address.
+
+The following steps are the primary process of using a dedicated GeoIP address to forward traffic:
+
+1. Contact the Zscaler Account team to enable the dedicated GeoIP feature for your Internet & SaaS tenant.
+2. After you are subscribed, Zscaler assigns two pairs of dedicated GeoIPs to your tenant in the Zscaler Admin Console.
+3. Configure GeoIP Forwarding policies and specify all the criteria to be met before forwarding the traffic. The criteria include location, users, network service, applications, source IPs, destination, etc. If you choose no criteria, all the traffic egresses with GeoIP addresses based on the source country.
+4. The forwarding gateway configuration is not required. If Zscaler detects a dedicated GeoIP address assigned to the location, the Zscaler service automatically forwards the traffic with a dedicated GeoIP address mapped to the country as the source IP address of the traffic. If you are not subscribed to the dedicated geolocalized IP addresses, Zscaler automatically forwards the traffic using a shared GeoIP address mapped to the country from where the traffic originates.
+
+Zscaler recommends testing destination reachability with the GeoIP forwarding rule (shared IP addresses) before subscribing to the Dedicated GeoIP feature. The dedicated GeoIP addresses assigned to your tenant come from the same IP pools as the [GeoIP](https://help.zscaler.com/zia/understanding-geolocalization-ip) feature. Destinations might not allowlist every dedicated GeoIP address, even if they are mapped to the target country in the [Zscaler Geofeed list](https://config.zscaler.com/downloads/geofeed.csv).
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -2113,8 +2161,8 @@ aaa
 ## Understanding End User Reports
 
 - Source: https://help.zscaler.com/zia/understanding-end-user-reports
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > Understanding End User Reports
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > Understanding End User Reports
 - Last modified: 2026-05-27T03:00Z
 - Summary: This article provides information about where the End User Report configuration and how to view the generated report after the endpoint data scan is run.
 
@@ -2253,8 +2301,8 @@ The Chief Financial Officer (CFO) copies a ZIP file that includes files with PCI
 ## Understanding Exact Data Matching
 
 - Source: https://help.zscaler.com/zia/understanding-exact-data-matching
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > Sensitive Information > Understanding Exact Data Matching
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > Sensitive Information > Understanding Exact Data Matching
 - Last modified: 2026-11-02T07:46Z
 - Summary: This article describes the working of the Exact Data Matching in Endpoint Data Scan.
 
@@ -2294,13 +2342,13 @@ Limitations include:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/understanding-extranet-application-support","lastmod":"2026-08-07T13:41Z","nid":"1508696"} -->
+<!-- ZS-ARTICLE {"url":"/zia/understanding-extranet-application-support","lastmod":"2026-12-02T06:13Z","nid":"1508696"} -->
 ## Understanding Extranet Application Support
 
 - Source: https://help.zscaler.com/zia/understanding-extranet-application-support
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Extranet > Understanding Extranet Application Support
-- Last modified: 2026-08-07T13:41Z
+- Last modified: 2026-12-02T06:13Z
 - Summary: Information on Extranet Application Support and how it is implemented for the Zscaler service.
 
 Zscaler Extranet Application Support leverages both Internet & SaaS (ZIA) and Private Access (ZPA) to provide organizations with a secure way to access resources that are not secured with the Zscaler service. It also allows your business partners to access applications secured with the Zscaler service on your organization's network. This is typically accomplished by building site-to-site VPN tunnels that present several challenges including:
@@ -2324,7 +2372,7 @@ This is the typical traffic flow for users accessing extranet resources:
 
 1. A user with Zscaler Client Connector initiates their connection to an extranet application. User eligibility is checked by a Public Service Edge for Private Access.
 2. After the user is authorized, the Public Service Edge for Private Access sends a request to a Public Service Edge for Internet & SaaS which forwards the request through an IPSec tunnel to the extranet partner's IPSec gateway.
-3. The request is forwarded to the designated DNS server and then sent through the right tunnel to the partner data center based on the designated traffic selector.
+3. The request is forwarded to the designated DNS server and then sent through the right tunnel to the partner service location based on the designated traffic selector.
 4. After DNS resolution, the application payload is sent by the Public Service Edge for Internet & SaaS back to the Public Service Edge for Private Access.
 5. Private Access forwards the application payload to the Zscaler Client Connector user.
 
@@ -2336,20 +2384,20 @@ This is the typical traffic flow for partners accessing resources on your organi
 2. If the DNS request is valid, the Public Service Edge for Internet & SaaS sends an ephemeral DNS response back to the partner user.
 3. The partner user's traffic is forwarded to the Zero Trust Exchange (ZTE) through the IPSec tunnel.
 4. The partner user's traffic is inspected by Internet & SaaS policies and validated by the Private Access access policy.
-5. The application is delivered to the partner from your organization's data center through the App Connector, ZTE, and IPSec tunnel.
+5. The application is delivered to the partner from your organization's service location through the App Connector, ZTE, and IPSec tunnel.
 
 [Image: Flow diagram for partner to organization resource access]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/understanding-firewall-capabilities","lastmod":"2026-08-31T21:53Z","nid":"1402371"} -->
+<!-- ZS-ARTICLE {"url":"/zia/understanding-firewall-capabilities","lastmod":"2026-12-02T06:15Z","nid":"1402371"} -->
 ## Understanding Firewall Capabilities
 
 - Source: https://help.zscaler.com/zia/understanding-firewall-capabilities
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Firewall > Understanding Firewall Capabilities
-- Last modified: 2026-08-31T21:53Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Firewall > Understanding Firewall Capabilities
+- Last modified: 2026-12-02T06:15Z
 - Summary: Information on Zscaler's Firewall capabilities and policies.
 
 The Zscaler cloud provides integrated cloud-based next-generation firewall capabilities that allow granular control over your organization's outbound TCP, UDP, and ICMP traffic.
@@ -2379,7 +2427,7 @@ The following table lists the features and functionalities offered by Standard a
 | Firewall policies based on the following criteria: [Network and Application Services](https://help.zscaler.com/zia/about-network-services): Manage your traffic based on network services and application services that are designated to use specific IP addresses, ports, and protocols (5-tuple firewall).; **FQDN Filtering**:Control your network traffic based on fully qualified domain names (FQDN) and wildcard FQDN*.; [Location Awareness](https://help.zscaler.com/zia/about-locations): Enforce policies on internet traffic from known locations (locations configured in the Zscaler Admin Console), sublocations, and remote users.; **User Awareness**: Define granular policies based on [users](https://help.zscaler.com/zia/about-users), [groups](https://help.zscaler.com/zia/about-groups), and [departments](https://help.zscaler.com/zia/about-departments).; [Application Awareness](https://help.zscaler.com/zia/about-network-applications): Identify and control traffic that belongs to network applications using deep packet inspection (DPI). | Supported with limitations: User Awareness and Application Awareness criteria are notsupported; Only 10 Firewall Filtering rules are allowed | Supported |
 | [Destination NAT](https://help.zscaler.com/zia/about-nat-control): Create rules to redirect your traffic to specific IP addresses and ports within a network using destination NAT. | Supported | Supported |
 | [FTP Traffic Control](https://help.zscaler.com/zia/understanding-ftp-control): Use configuration settings to manage native FTP traffic and FTP over HTTP traffic. Configure policies to allow access to specific FTP sites. | Supported | Supported |
-| [DNS Security and Control](https://help.zscaler.com/zia/about-dns-control): Define granular DNS filtering policies to control DNS attributes, requests, and responses. Optimize DNS resolution using Zscaler Trusted DNS Resolver hosted in Zscaler data centers. | Supported (only 64 rules are allowed) | Supported |
+| [DNS Security and Control](https://help.zscaler.com/zia/about-dns-control): Define granular DNS filtering policies to control DNS attributes, requests, and responses. Optimize DNS resolution using Zscaler Trusted DNS Resolver hosted in Zscaler service locations. | Supported (only 64 rules are allowed) | Supported |
 | [DNS Tunnel and DNS Application Control](https://help.zscaler.com/zia/detecting-and-controlling-dns-tunnels): Secure your DNS traffic from DNS tunneling, malicious domains, malware, and phishing attacks. Control DNS applications including web pages, social networking sites, search engines, and network services at the DNS level. | N/A | Supported |
 | [IPS Control](https://help.zscaler.com/zia/about-ips-control): Use signature-based IPS to monitor your traffic in real time and protect your network against identified threats over all ports and protocols. In addition to the signatures managed by Zscaler, create and deploy custom IPS signature rules to identify unique threats that are specific to your organization's requirements and threat landscape. | N/A | Supported |
 | [Non-Standard Traffic Redirection](https://help.zscaler.com/zia/about-advanced-settings#auto-proxy-forwarding): Identify outbound HTTP, HTTPS, FTP, DNS, RTSP, and PPTP traffic that is destined for non-standard ports and redirect the traffic to the web proxy (secure web gateway) for full web visibility and security. | N/A | Supported |
@@ -2745,8 +2793,8 @@ Configuration requirements differ depending on whether you're using secure ICAP 
 ## Understanding Identity Provider Criteria
 
 - Source: https://help.zscaler.com/zia/understanding-identity-provider-criteria
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > User Management & Authentication Settings > SAML & SCIM > Understanding Identity Provider Criteria
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > SAML & SCIM > Understanding Identity Provider Criteria
 - Last modified: 2026-07-01T21:06Z
 - Summary: Information on identity provider (IdP) criteria and how the Zscaler service determines which IdP to use based on the connection method and which IdP to use if you've configured multiple IdPs.
 
@@ -3051,13 +3099,13 @@ The DPD behavior is the same for the IKEv1 and the IKEv2 protocols. DPD is integ
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/understanding-ipv6-support","lastmod":"2026-11-03T03:24Z","nid":"1404786"} -->
+<!-- ZS-ARTICLE {"url":"/zia/understanding-ipv6-support","lastmod":"2026-12-02T06:15Z","nid":"1404786"} -->
 ## Understanding IPv6 Support
 
 - Source: https://help.zscaler.com/zia/understanding-ipv6-support
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Traffic Forwarding > IPv6 > Understanding IPv6 Support
-- Last modified: 2026-11-03T03:24Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > IPv6 > Understanding IPv6 Support
+- Last modified: 2026-12-02T06:15Z
 - Summary: Information on how to configure the Zscaler Admin Console to support security policies for IPv6 traffic.
 
 IPv6 support is in limited availability. To learn more, contact Zscaler Support.
@@ -3080,12 +3128,12 @@ Zscaler highly recommends using Zscaler Client Connector as your preferred forwa
 
 The following recommendations are best practices for forwarding IPv6 traffic:
 
-- When forwarding your organization's Z-Tunnel 1.0 and Z-Tunnel 2.0 IPv6 traffic to Zscaler's data centers without an intermediate NAT64 service, you must ensure that the traffic is forwarded only to IPv6-enabled data centers. If you use an intermediate NAT64 service to forward traffic to Zscaler, check if a Zscaler data center is IPv6-enabled. Go to the [Zscaler config page](https://config.zscaler.com/) and verify that the data center has an IPv6 virtual IP address associated with it.
-  - IPv6-enabled Zscaler data centers
-- When using Zscaler Client Connector without an intermediate NAT64 service, you must forward your users' IPv6 traffic only to data centers in the IPv6-enabled subcloud managed by Zscaler. To learn how to do this, see [Configuring IPv6 Settings](https://help.zscaler.com/zia/configuring-ipv6-settings#client-connector).
+- When forwarding your organization's Z-Tunnel 1.0 and Z-Tunnel 2.0 IPv6 traffic to Zscaler's service locations without an intermediate NAT64 service, you must ensure that the traffic is forwarded only to IPv6-enabled service locations. If you use an intermediate NAT64 service to forward traffic to Zscaler, check if a Zscaler service location is IPv6-enabled. Go to the [Zscaler config page](https://config.zscaler.com/) and verify that the service location has an IPv6 virtual IP address associated with it.
+  - IPv6-enabled Zscaler service locations
+- When using Zscaler Client Connector without an intermediate NAT64 service, you must forward your users' IPv6 traffic only to service locations in the IPv6-enabled subcloud managed by Zscaler. To learn how to do this, see [Configuring IPv6 Settings](https://help.zscaler.com/zia/configuring-ipv6-settings#client-connector).
 - Zscaler's My IP Address service is [ipv6.zscaler.com](https://ipv6.zscaler.com/).
 
-The following link provides the list of IPv6-enabled Zscaler data centers:
+The following link provides the list of IPv6-enabled Zscaler service locations:
 
 [https://config.zscaler.com/zscaler.net/cenr](https://config.zscaler.com/zscaler.net/cenr)
 
@@ -3094,7 +3142,7 @@ The following link provides the list of IPv6-enabled Zscaler data centers:
 To configure IPv6, the following prerequisites must be met:
 
 - This feature requires Zscaler Client Connector version 4.8 or later for Windows and Zscaler Client Connector version 4.7 or later for macOS.
-- Allowlist the IPv6 addresses for the Zscaler infrastructure for your on-premises firewalls. For information specific to Zscaler's data centers, see [Cloud Enforcement Node Ranges](https://config.zscaler.com/zscaler.net/cenr).
+- Allowlist the IPv6 addresses for the Zscaler infrastructure for your on-premises firewalls. For information specific to Zscaler's service locations, see [Cloud Enforcement Node Ranges](https://config.zscaler.com/zscaler.net/cenr).
 - Ensure **Enable IPv6 Resolution for Zscaler Domains** is enabled on the **Platform Settings** page of the Zscaler Admin Console. Then select **Packet Filter Based** for **Tunnel Driver Type** when configuring forward profiles. To learn more, see [Enabling IPv6 Resolution for Zscaler Domains](https://help.zscaler.com/zscaler-client-connector/enabling-ipv6-resolution-zscaler-domains), [About Platform Settings](https://help.zscaler.com/client-connector/about-platform-settings), and [Configuring Forwarding Profiles for Zscaler Client Connector](https://help.zscaler.com/client-connector/configuring-forwarding-profiles-zscaler-client-connector#windows-driver-selection).
 - Allow IPv6 traffic to pass through on-premises firewalls to the following domains: The <cloudname> is the name of your Zscaler cloud. To learn more, see[config.zscaler.com](https://config.zscaler.com/zscaler.net/cenr).
   - gateway6.<cloudname>.net
@@ -3302,8 +3350,8 @@ The following diagram provides an overview of the JWT authentication flow with Z
 ## Understanding Kerberos Authentication
 
 - Source: https://help.zscaler.com/zia/understanding-kerberos-authentication
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > User Management & Authentication Settings > Kerberos Authentication > Understanding Kerberos Authentication
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > Kerberos Authentication > Understanding Kerberos Authentication
 - Last modified: 2026-11-13T20:06Z
 - Summary: Information on using Kerberos authentication, an industry standard secure protocol, and how it works with the Zscaler service.
 
@@ -3384,8 +3432,8 @@ Additionally, the following are required in a Windows environment:
 ## Understanding LDAP User Synchronization
 
 - Source: https://help.zscaler.com/zia/understanding-ldap-user-synchronization
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > User Management & Authentication Settings > Active Directory & LDAP > Understanding LDAP User Synchronization
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > Active Directory & LDAP > Understanding LDAP User Synchronization
 - Last modified: 2026-08-20T11:38Z
 - Summary: Information on what happens when you use the Zscaler service to synchronize users from an Active Directory server.
 
@@ -3423,13 +3471,13 @@ To learn more, see [Synchronizing User Data with an Active Directory or OpenLDAP
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/understanding-microsoft-365","lastmod":"2026-05-27T18:32Z","nid":"1399291"} -->
+<!-- ZS-ARTICLE {"url":"/zia/understanding-microsoft-365","lastmod":"2026-12-02T06:15Z","nid":"1399291"} -->
 ## Understanding Microsoft 365
 
 - Source: https://help.zscaler.com/zia/understanding-microsoft-365
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Cloud Apps > Office 365 > Understanding Microsoft 365
-- Last modified: 2026-05-27T18:32Z
+- Last modified: 2026-12-02T06:15Z
 - Summary: Information on Microsoft 365 and how Zscaler simplifies your network architecture to use your current network to proxy Office 365 traffic.
 
 Zscaler enables direct-to-cloud access for internet-based cloud applications, like Microsoft 365. This is achieved by enabling organizations to send traffic directly to application servers over the internet, instead of backhauling traffic over costly MPLS circuits. Zscaler simplifies your Microsoft 365 deployment by taking advantage of our global direct-to-cloud network, which will improve user experience and application performance for your organization. To learn more, see [Configuring Source IP Anchoring for Microsoft 365 Conditional Access](https://help.zscaler.com/zia/source-ip-anchoring-configuration-guide-microsoft-365-conditional-access).
@@ -3463,7 +3511,7 @@ User authentication is required to implement group and user policies and to leve
 
 Zscaler supports authentication with an organization’s AD infrastructure using various methods, including AD synchronization, SAML-based SSO using ADFS, and Kerberos.
 
-With Microsoft 365, mail servers and other collaboration services are located in data centers managed by Microsoft. Deploying ADFS along with Directory Synchronization (DirSync) is necessary to enable login to Microsoft 365. This allows Microsoft 365 to read and understand user/groups/departments and other directory objects from your organization’s on-premises AD. Microsoft Office 365 uses Azure AD in the cloud, which is capable of syncing with an on-premises AD. Therefore, your organization does not need to replace its on-premises AD to use Microsoft 365. To learn more, refer to the [Microsoft Technical documentation](https://docs.microsoft.com/en-us/office365/enterprise/deploy-office-365-directory-synchronization-dirsync-in-microsoft-azure).
+With Microsoft 365, mail servers and other collaboration services are located in service locations managed by Microsoft. Deploying ADFS along with Directory Synchronization (DirSync) is necessary to enable login to Microsoft 365. This allows Microsoft 365 to read and understand user/groups/departments and other directory objects from your organization’s on-premises AD. Microsoft Office 365 uses Azure AD in the cloud, which is capable of syncing with an on-premises AD. Therefore, your organization does not need to replace its on-premises AD to use Microsoft 365. To learn more, refer to the [Microsoft Technical documentation](https://docs.microsoft.com/en-us/office365/enterprise/deploy-office-365-directory-synchronization-dirsync-in-microsoft-azure).
 
 ## Managing Microsoft 365 Content Inspection and Security
 
@@ -3480,13 +3528,13 @@ Deploying a local internet breakout for Microsoft 365 takes the load off backhau
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/understanding-microsoft-one-click-options","lastmod":"2026-09-28T07:23Z","nid":"1400881"} -->
+<!-- ZS-ARTICLE {"url":"/zia/understanding-microsoft-one-click-options","lastmod":"2026-12-02T06:15Z","nid":"1400881"} -->
 ## Understanding Microsoft One Click Options
 
 - Source: https://help.zscaler.com/zia/understanding-microsoft-one-click-options
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Cloud Apps > Office 365 > Understanding Microsoft One Click Options
-- Last modified: 2026-09-28T07:23Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Cloud Apps > Office 365 > Understanding Microsoft One Click Options
+- Last modified: 2026-12-02T06:15Z
 - Summary: Information on the Microsoft-Recommended Microsoft 365 One Click option and Microsoft 365 One Click available for Internet & SaaS (ZIA) in the Zscaler Admin Console.
 
 If your organization uses any of the Microsoft 365 applications, you can send all Microsoft 365 traffic from all your locations, including remote user traffic, through the Zscaler service to the Microsoft cloud. Currently, Zscaler has two configuration options to choose from for Microsoft 365 traffic:
@@ -3549,7 +3597,7 @@ If you get an error message after trying to enable this option, this relates to 
   - DNS Control Policy
   - Cloud App Control Policy
 - When Microsoft 365 traffic is sent to the firewall, the service fingerprints the application. All the fingerprinted information is logged and is viewable on the [Microsoft 365 dashboard](https://help.zscaler.com/zia/about-dashboards#o365).
-- Zscaler overrides the destination IP address of Microsoft 365 traffic with the closest CDN destination for the Microsoft 365 application and leverages DNS servers at each of our data centers to provide a better user experience and improved application performance.
+- Zscaler overrides the destination IP address of Microsoft 365 traffic with the closest CDN destination for the Microsoft 365 application and leverages DNS servers at each of our service locations to provide a better user experience and improved application performance.
   - DNS optimization is done automatically when the **Microsoft-Recommended Office 365 One Click Configuration**option is enabled.
   - Microsoft's peering partnership with Zscaler allows for minimal hops into the Microsoft backbone for Microsoft 365 traffic, resulting in a better user experience.
   - Zscaler exempts some IP addresses, FQDNs, or URLs from One Click if they are part of the Default category. Default category endpoints can be treated like regular destinations, which allows customers to apply the appropriate security controls. To learn more about Microsoft categories, refer to the [Microsoft Technical documentation](https://docs.microsoft.com/en-us/microsoft-365/enterprise/microsoft-365-network-connectivity-principles?view=o365-worldwide#new-office-365-endpoint-categories).
@@ -3598,8 +3646,8 @@ The rule isn't configurable and can't be deleted. If this rule is enabled, any M
 ## Understanding Mobile Malware Protection
 
 - Source: https://help.zscaler.com/zia/understanding-mobile-malware-protection
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Mobile Security > Mobile Malware Protection > Understanding Mobile Malware Protection
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Mobile Security > Mobile Malware Protection > Understanding Mobile Malware Protection
 - Last modified: 2026-06-11T10:17Z
 - Summary: Information on the Mobile Malware Protection policy, which protects users from inadvertently downloading malicious apps or apps with known vulnerabilities.
 
@@ -3640,16 +3688,16 @@ To see how this policy fits into the overall order of policy enforcement, see [U
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/understanding-multi-cluster-load-sharing","lastmod":"2026-07-08T09:11Z","nid":"1402116"} -->
+<!-- ZS-ARTICLE {"url":"/zia/understanding-multi-cluster-load-sharing","lastmod":"2026-12-02T06:13Z","nid":"1402116"} -->
 ## Understanding Multi-Cluster Load Sharing
 
 - Source: https://help.zscaler.com/zia/understanding-multi-cluster-load-sharing
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Traffic Forwarding > Understanding Multi-Cluster Load Sharing
-- Last modified: 2026-07-08T09:11Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Understanding Multi-Cluster Load Sharing
+- Last modified: 2026-12-02T06:13Z
 - Summary: Information about the Multi-Cluster Load Sharing feature.
 
-The Multi-Cluster Load Sharing feature allows multiple Public Service Edge for Internet & SaaS (ZIA) clusters in different network address blocks to participate in a Virtual IP (VIP) address from any network address block in a data center. The ingress traffic will enter a given VIP address and access the end destination via any instance of the Service Edge clusters from any of the network address blocks listed for the data center (DC). To view the complete list of data center information, go to config.zscaler.com/<Zscaler Cloud Name>/cenr.
+The Multi-Cluster Load Sharing feature allows multiple Public Service Edge for Internet & SaaS (ZIA) clusters in different network address blocks to participate in a Virtual IP (VIP) address from any network address block in a service location. The ingress traffic will enter a given VIP address and access the end destination via any instance of the Service Edge clusters from any of the network address blocks listed for the service location (DC). To view the complete list of service location information, go to config.zscaler.com/<Zscaler Cloud Name>/cenr.
 
 You can find the name of your cloud in the URL your admins use to log in to the Zscaler service. For example, if an organization logs in to admin.zscalertwo.net, then that organization's cloud name is zscalertwo.net. In this case, you should go to config.zscaler.com/zscalertwo.net/cenr. To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
 
@@ -3812,8 +3860,8 @@ To learn more about the requirements and steps to deploy the NSS Collector via t
 ## Understanding Outbound Email Policy Enforcement
 
 - Source: https://help.zscaler.com/zia/understanding-outbound-email-policy-enforcement
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Outbound Email Data Loss Prevention > Understanding Outbound Email Policy Enforcement
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Outbound Email Data Loss Prevention > Understanding Outbound Email Policy Enforcement
 - Last modified: 2026-11-12T08:47Z
 - Summary: Information on how the Zscaler service uses rules to inspect and enforce policies on sensitive data contained in outbound email traffic.
 
@@ -3916,8 +3964,8 @@ The Executive Director of Finance (Megan Williams) sends an email that contains 
 ## Understanding PAC Files
 
 - Source: https://help.zscaler.com/zia/understanding-pac-file
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Traffic Forwarding > PAC Files > Understanding PAC Files
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > PAC Files > Understanding PAC Files
 - Last modified: 2026-10-28T11:37Z
 - Summary: Information on proxy auto-configuration (PAC) files and how it forwards internet traffic to the Zscaler service.
 
@@ -3945,13 +3993,13 @@ To learn more about how to use PAC files to forward traffic to the Zscaler servi
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/understanding-partner-integrations","lastmod":"2026-10-30T21:06Z","nid":"1400581"} -->
+<!-- ZS-ARTICLE {"url":"/zia/understanding-partner-integrations","lastmod":"2026-12-02T14:10Z","nid":"1400581"} -->
 ## Understanding Partner Integrations
 
 - Source: https://help.zscaler.com/zia/understanding-partner-integrations
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Partner Integrations > Understanding Partner Integrations
-- Last modified: 2026-10-30T21:06Z
+- Last modified: 2026-12-02T14:10Z
 - Summary: Information on the available partner integrations with the Zscaler service.
 
 You can integrate the Zscaler service with the following partners and services from the Zscaler Admin Console:
@@ -3965,7 +4013,7 @@ You can integrate the Zscaler service with the following partners and services f
 
 ## Microsoft Cloud App Security (MCAS)
 
-[Integrate with MCAS](https://help.zscaler.com/zia/integrating-microsoft-cloud-app-security) (Internet Access > Resources > Microsoft Defender for Cloud Apps *or* Data Security > Inline CASB > Microsoft Defender SaaS App) to allow the Zscaler service to discover and sync cloud apps.
+[Integrate with MCAS](https://help.zscaler.com/zia/integrating-microsoft-cloud-app-security) (Internet Access > Resources > Microsoft Defender SaaS App *or* Data Security > Inline CASB > Microsoft Defender SaaS App) to allow the Zscaler service to discover and sync cloud apps.
 
 Integrating with MCAS allows you to utilize the Zscaler service's policy management functionality (i.e., URL Filtering, Custom category, and Cloud App Control) for blocking non-sanctioned applications. Your policies within the Zscaler service include the list of applications to be blocked as provided by MCAS. The list consists of the following applications:
 
@@ -3978,7 +4026,7 @@ To learn more about Zscaler's SaaS Security technology partners, see the [SaaS S
 
 ## Software Defined-Wide Area Networking (SD-WAN)
 
-[Integrate SD-WAN partner API access](https://help.zscaler.com/zia/configuring-sdwan-integration) (Internet Access > Partner Integrations - SDWAN) for your organization's locations and VPN credential information.
+[Integrate SD-WAN partner API access](https://help.zscaler.com/zia/configuring-sdwan-integration) (Internet Access > Partner Integrations > SDWAN) for your organization's locations and VPN credential information.
 
 An SD-WAN partner key enables partner access to the following resources within the [cloud service API](https://help.zscaler.com/zia/about-api#SDWAN):
 
@@ -3991,15 +4039,15 @@ To learn more, see the [SD-WAN partner site](https://www.zscaler.com/partners/te
 
 ## Microsoft Azure Virtual WAN (VWAN)
 
-[Integrate with Azure VWAN](https://help.zscaler.com/zia/integrating-microsoft-azure-virtual-wan) (Internet Access > Partner Integrations - Azure Virtual WAN) to forward traffic to the Zscaler service.
+[Integrate with Azure VWAN](https://help.zscaler.com/zia/integrating-microsoft-azure-virtual-wan) (Internet Access > Partner Integrations > Azure Virtual WAN) to forward traffic to the Zscaler service.
 
 Azure VWAN is a networking service that provides optimized and automated branch connectivity to, and through, Azure. Azure regions serve as hubs that you can connect your branches to. To learn more, refer to the [Microsoft documentation](https://docs.microsoft.com/en-us/azure/virtual-wan/virtual-wan-about).
 
-Zscaler's integration leverages Microsoft's Azure VWAN APIs to discover and configure Azure hubs. The integration provides a one-click configuration to create outbound IPSec tunnels from Azure hubs to Zscaler data centers. This allows you to secure internet-bound traffic from virtual networks (VNets) and branch offices without needing to set up any security appliances or use virtualized alternatives on Azure internet-as-a-service platforms.
+Zscaler's integration leverages Microsoft's Azure VWAN APIs to discover and configure Azure hubs. The integration provides a one-click configuration to create outbound IPSec tunnels from Azure hubs to Zscaler service locations. This allows you to secure internet-bound traffic from virtual networks (VNets) and branch offices without needing to set up any security appliances or use virtualized alternatives on Azure internet-as-a-service platforms.
 
 ## CrowdStrike
 
-[Integrate with CrowdStrike](https://help.zscaler.com/zia/integrating-crowdstrike) (Cyberthreat Protection > Partner Integrations > Crowdstrike) to enable immediate visibility, response, and containment to zero-day, [Sandbox](https://help.zscaler.com/zia/about-sandbox)-detected malware with the CrowdStrike endpoint protection platform.
+[Integrate with CrowdStrike](https://help.zscaler.com/zia/integrating-crowdstrike) (Cyberthreat Protection > Partner Integrations > CrowdStrike) to enable immediate visibility, response, and containment to zero-day, [Sandbox](https://help.zscaler.com/zia/about-sandbox)-detected malware with the CrowdStrike endpoint protection platform.
 
 Zscaler's integration leverages CrowdStrike APIs to identify traces of Sandbox-detected malware on CrowdStrike endpoint devices. This integration not only complements the Zscaler [patient 0 alerting and reporting](https://help.zscaler.com/zia/configuring-patient-0-alert) but provides network visibility for malware that spreads east-west or via a medium that doesn't traverse the Zscaler service (e.g., USB flash drives). Identified file traces include whether the malware execution was detected or prevented by the CrowdStrike Falcon agent. The integration calls the CrowdStrike Falcon API and provides a one-click action to quarantine or contain any endpoints that might be impacted by malware. You can also go to the CrowdStrike portal to further investigate an endpoint device.
 
@@ -4009,7 +4057,7 @@ To learn more about the Zscaler and CrowdStrike integration, see the [Zscaler an
 
 [Integrate with Microsoft Defender for Endpoint](https://help.zscaler.com/zia/integrating-microsoft-defender-endpoint) (Cyberthreat Protection > Partner Integrations > Microsoft Defender for Endpoint) to enable immediate visibility, response, and containment to zero-day, [Sandbox](https://help.zscaler.com/zia/about-sandbox)-detected malware with the Microsoft Defender for Endpoint security platform.
 
-Zscaler's integration leverages Microsoft Defender for Endpoint APIs to provide immediate visibility and containment for advanced persistent threats detected in the Zscaler Sandbox. Through the API integration between Zscaler and Microsoft Defender for Endpoint, Malware detected by the Sandbox is correlated with Microsoft Defender for Endpoint data to identify all endpoints with this file present. Malware can spread laterally across endpoints via malware propagation vectors such as USB or Bluetooth file transfer.
+Zscaler's integration leverages Microsoft Defender for Endpoint APIs to provide immediate visibility and containment for advanced persistent threats detected in the Zscaler Sandbox. Through the API integration between Zscaler and Microsoft Defender for Endpoint, malware detected by the Sandbox is correlated with Microsoft Defender for Endpoint data to identify all endpoints with this file present. Malware can spread laterally across endpoints via malware propagation vectors such as USB or Bluetooth file transfer.
 
 The integration presents Zscaler's patient 0 alerting and reporting alongside a list of identified Microsoft Defender for Endpoint devices, enabling you to quickly assess the impact to the endpoint environment and take action. The Zscaler service shares the Sandbox data with Microsoft Defender for Endpoint so you can generate an alert and trigger an automated investigation. These investigations can expand their scope based on devices that the malicious file has spread to. You can then instruct Microsoft Defender for Endpoint to stop all ongoing process executions associated with the malicious file and quarantine it across all endpoint devices. The Zscaler service creates an indicator of compromise (IOC) in Microsoft Defender for Endpoint to prevent future executions of the file.
 
@@ -4017,7 +4065,7 @@ To learn more about the Zscaler and Microsoft Defender integration, see the [Zsc
 
 ## Votiro
 
-[Integrate with Votiro CDR](https://help.zscaler.com/zero-trust-browser/understanding-votiro-integration-isolation) (Zero Trust Browser > Chrome Enterprise Browser > Votiro) to further sanitize files accessed through Zero Trust Browser.
+[Integrate with Votiro CDR](https://help.zscaler.com/zero-trust-browser/understanding-votiro-integration-zero-trust-browser) (Zero Trust Browser > Chrome Enterprise Browser > Votiro) to further sanitize files accessed through Zero Trust Browser.
 
 Zero Trust Browser provides the necessary security coverage for organizations accessing internet content. As part of the security coverage provided, files downloaded from the internet are subjected to inline scanning to ensure that any malicious content is blocked. However, users who are consumers of Zero Trust Browser also use CDR services such as [Votiro](https://votiro.com/resource-center/?fwp_resource_categories=guides). Votiro allows any file downloaded or uploaded to or from internet destinations to be sanitized by the CDR services. These CDR services consume the original file being transacted, and return a file in the same format as the original file, but sanitized. This ensures that either the active content is stripped out, or active content itself is replaced with a sanitized model, ensuring the file itself cannot be used for malicious purposes.
 
@@ -4251,8 +4299,8 @@ By default, if a user requests a cloud app that you explicitly allow with Cloud 
 ## Understanding the Post-Quantum Cryptography Visibility Report
 
 - Source: https://help.zscaler.com/zia/understanding-post-quantum-cryptography-visibility-report
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Dashboard & Analytics > Reports > Understanding the Post-Quantum Cryptography Visibility Report
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > Understanding the Post-Quantum Cryptography Visibility Report
 - Last modified: 2026-10-26T21:06Z
 - Summary: Information on Post-Quantum Cryptography and key features and benefits of PQC logging in the Zscaler Admin Console.
 
@@ -4297,13 +4345,13 @@ To learn more about how to view and analyze the Post-Quantum Visibility Report, 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/understanding-predefined-dlp-dictionaries","lastmod":"2026-11-29T06:06Z","nid":"1447026"} -->
+<!-- ZS-ARTICLE {"url":"/zia/understanding-predefined-dlp-dictionaries","lastmod":"2026-12-06T06:06Z","nid":"1447026"} -->
 ## Understanding Predefined DLP Dictionaries
 
 - Source: https://help.zscaler.com/zia/understanding-predefined-dlp-dictionaries
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Dictionaries & Engines > Understanding Predefined DLP Dictionaries
-- Last modified: 2026-11-29T06:06Z
+- Last modified: 2026-12-06T06:06Z
 - Summary: Information about the predefined Data Loss Prevention (DLP) dictionaries in the Zscaler Admin Console.
 
 Zscaler provides the following Data Loss Prevention (DLP) dictionaries. Dictionaries marked with an asterisk (*) are *not*supported for Endpoint Data Loss Prevention (DLP). To learn more, see [About Endpoint DLP](https://help.zscaler.com/zia/about-endpoint-dlp). To learn more about configuring predefined DLP dictionaries, see [Editing Predefined DLP Dictionaries](https://help.zscaler.com/zia/editing-predefined-dlp-dictionaries).
@@ -4532,7 +4580,7 @@ The popular format for an ABA routing transit number is a 9-digit number that ha
 
 An example of a popular format is NNNNNNNNN.
 
-This dictionary uses repeating weights, 3, 7, and 1 to compute checksum.
+This dictionary uses repeating weights {3, 7, 1} to compute checksum.
 
 The following table lists the Confidence Score Threshold criteria for this dictionary. You can modify the [Confidence Score Threshold](https://help.zscaler.com/zia/editing-predefined-dlp-dictionaries#confidence).
 
@@ -6480,13 +6528,13 @@ The following table lists the Confidence Score Threshold criteria for this dicti
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/understanding-predefined-firewall-filtering-rules","lastmod":"2026-05-25T21:06Z","nid":"1401671"} -->
+<!-- ZS-ARTICLE {"url":"/zia/understanding-predefined-firewall-filtering-rules","lastmod":"2026-12-02T06:15Z","nid":"1401671"} -->
 ## Understanding Predefined Firewall Filtering Rules
 
 - Source: https://help.zscaler.com/zia/understanding-predefined-firewall-filtering-rules
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Firewall > Firewall Control > Firewall Filtering > Understanding Predefined Firewall Filtering Rules
-- Last modified: 2026-05-25T21:06Z
+- Last modified: 2026-12-02T06:15Z
 - Summary: Information on predefined Firewall Filtering rules in the Zscaler service, including Office 365 One Click Rule, Zscaler Proxy Traffic, Block Malicious IPs and Domains, and Block All IPv6 rules.
 
 Zscaler provides a few predefined Firewall Filtering rules on the Firewall Filtering Policy page. These rules are used to allow or block specific types of traffic from your network to the internet. To learn more, see [About Firewall Control](https://help.zscaler.com/zia/about-firewall-control).
@@ -6560,7 +6608,7 @@ If you get an error message after trying to enable this option, this relates to 
   - DNS Control Policy
   - Cloud App Control Policy
 - When Microsoft 365 traffic is sent to the firewall, the service fingerprints the application. All the fingerprinted information is logged and is viewable on the [Microsoft 365 dashboard](https://help.zscaler.com/zia/about-dashboards#o365).
-- Zscaler overrides the destination IP address of Microsoft 365 traffic with the closest CDN destination for the Microsoft 365 application and leverages DNS servers at each of our data centers to provide a better user experience and improved application performance.
+- Zscaler overrides the destination IP address of Microsoft 365 traffic with the closest CDN destination for the Microsoft 365 application and leverages DNS servers at each of our service locations to provide a better user experience and improved application performance.
   - DNS optimization is done automatically when the **Microsoft-Recommended Office 365 One Click Configuration**option is enabled.
   - Microsoft's peering partnership with Zscaler allows for minimal hops into the Microsoft backbone for Microsoft 365 traffic, resulting in a better user experience.
   - Zscaler exempts some IP addresses, FQDNs, or URLs from One Click if they are part of the Default category. Default category endpoints can be treated like regular destinations, which allows customers to apply the appropriate security controls. To learn more about Microsoft categories, refer to the [Microsoft Technical documentation](https://docs.microsoft.com/en-us/microsoft-365/enterprise/microsoft-365-network-connectivity-principles?view=o365-worldwide#new-office-365-endpoint-categories).
@@ -6609,7 +6657,7 @@ Zscaler recommends keeping this rule enabled if your organization uses HTTP CONN
 This Firewall Filtering rule uses certain predefined values for the following attributes:
 
 - **Network Services**: This attributeis preset to **Zscaler Proxy Network Service**. It includes all Zscaler specific web proxy ports and customer-specific DPPC ports.
-- **URL Categories**: This attribute is preset to**Zscaler Proxy IPs**. It includes IP addresses owned by Zscaler's data centers, and services such as IP addresses of the Public Service Edge for Internet & SaaS (ZIA) on a cloud and global VIP service, respectively.
+- **URL Categories**: This attribute is preset to**Zscaler Proxy IPs**. It includes IP addresses owned by Zscaler's service locations, and services such as IP addresses of the Public Service Edge for Internet & SaaS (ZIA) on a cloud and global VIP service, respectively.
 
 Zscaler recommends not to edit the attributes of this rule.
 
@@ -6649,24 +6697,24 @@ To learn more about the attributes of Firewall Filtering rules, see [Configuring
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/understanding-private-service-edge-internet-saas","lastmod":"2026-10-20T17:36Z","nid":"1401236"} -->
+<!-- ZS-ARTICLE {"url":"/zia/understanding-private-service-edge-internet-saas","lastmod":"2026-12-02T06:13Z","nid":"1401236"} -->
 ## Understanding Private Service Edge for Internet & SaaS
 
 - Source: https://help.zscaler.com/zia/understanding-private-service-edge-internet-saas
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Traffic Forwarding > Service Edges > Private Service Edge > Understanding Private Service Edge for Internet & SaaS
-- Last modified: 2026-10-20T17:36Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Service Edges > Private Service Edge > Understanding Private Service Edge for Internet & SaaS
+- Last modified: 2026-12-02T06:13Z
 - Summary: Information on the prerequisites and deployment methods for properly configuring and installing Private Service Edge for Internet & SaaS (ZIA) on the Zscaler cloud.
 
 Zscaler can extend its patented cloud architecture to an organization's premises by providing Private Service Edge for Internet & SaaS (ZIA). Private Service Edge is part of the Zscaler cloud and performs the same service as the [Public Service Edge for Internet & SaaS](https://help.zscaler.com/zia/about-public-service-edges-internet-saas). It includes support for features such as Firewall, Sandbox, and Data Loss Prevention (DLP). It communicates with other nodes in the cloud, such as the Zscaler Central Authority (CA) for user authentication and policy updates, and the cloud routers and Nanolog clusters for logging and reporting.
 
 Zscaler also offers Advanced DLP Private Service Edges as a complementary dedicated hardware role within the Zscaler cloud that you can deploy to provide on-premises support for Private Service Edge customers who also require Advanced DLP product features, such as [Exact Data Match (EDM)](https://help.zscaler.com/zia/about-exact-data-match) and [Indexed Data Match (IDM)](https://help.zscaler.com/zia/about-indexed-document-match). To learn more, see [Understanding Advanced DLP Private Service Edge for Internet & SaaS](https://help.zscaler.com/zia/understanding-advanced-dlp-private-service-edge) and [Installing Advanced DLP Private Service Edge for Internet & SaaS](https://help.zscaler.com/zia/installing-advanced-dlp-private-service-edge).
 
-Private Service Edges are installed in an organization’s data center and are dedicated to the organization’s traffic, but they are managed and maintained by Zscaler Cloud Operations. Zscaler monitors and maintains the Private Service Edges with a near-zero touch from your organization.
+Private Service Edges are installed in an organization’s service location and are dedicated to the organization’s traffic, but they are managed and maintained by Zscaler Cloud Operations. Zscaler monitors and maintains the Private Service Edges with a near-zero touch from your organization.
 
 You can monitor the health of your Private Service Edges on the ZIA PSE Health Dashboard page if you have a Digital Experience (ZDX) subscription. To learn more, see [Monitoring the ZIA Private Service Edge Dashboard](https://help.zscaler.com/zdx/monitoring-zia-private-service-edge-dashboard).
 
-Zscaler treats Private Service Edge as an extension of the Internet & SaaS service. Even when you install and maintain it on your data center, Private Service Edge is subject to maintenance or alterations, updates, enhancements, additions, or improvements at any time. To learn more, see [Hardware Usage Terms](https://help.zscaler.com/product-usage-terms/hardware-usage-terms-policy).
+Zscaler treats Private Service Edge as an extension of the Internet & SaaS service. Even when you install and maintain it on your service location, Private Service Edge is subject to maintenance or alterations, updates, enhancements, additions, or improvements at any time. To learn more, see [Hardware Usage Terms](https://help.zscaler.com/product-usage-terms/hardware-usage-terms-policy).
 
 Private Service Edges typically benefit organizations that have certain geopolitical requirements or those that use applications that require an organization's IP address as the source IP address.
 
@@ -6787,7 +6835,7 @@ Private Service Edge sizing is based on throughput. You must consider both uploa
 
 The following is an example of Private Service Edge 3 deployment based on an organization's throughput:
 
-An organization has a data center with a 1GE switch port and requires a network with 800 Mbps of download throughput. In this scenario, the upload throughput required is 240 Mbps, which is 30% of the 800 Mbps download throughput. The total throughput that the Private Service Edge cluster must support is 1.04 Gbps (800 Mbps + 240 Mbps = 1.04 Gbps). Also, the deployment must be on Private Service Edge hardware supporting 1GE network interfaces. To meet these sizing requirements, Zscaler recommends deploying two nodes of Private Service Edge 3 because:
+An organization has a service location with a 1GE switch port and requires a network with 800 Mbps of download throughput. In this scenario, the upload throughput required is 240 Mbps, which is 30% of the 800 Mbps download throughput. The total throughput that the Private Service Edge cluster must support is 1.04 Gbps (800 Mbps + 240 Mbps = 1.04 Gbps). Also, the deployment must be on Private Service Edge hardware supporting 1GE network interfaces. To meet these sizing requirements, Zscaler recommends deploying two nodes of Private Service Edge 3 because:
 
 - Private Service Edge 3 is always quoted with N+1 redundancy to meet the Zscaler SLA requirements and ensure service continuity. The two instances of Private Service Edge 3 provide additional support for traffic bursts and redundancy in case of a hardware failure.
 - Private Service Edge 3 cluster handles up to 1.2 Gbps of download throughput and 2 Gbps of total throughput.
@@ -6795,7 +6843,7 @@ An organization has a data center with a 1GE switch port and requires a network 
 
 The following is an example of Private Service Edge 5 deployment based on an organization's throughput:
 
-An organization has a data center with a 10GE switch port and requires a network with 1.8 Gbps of download throughput. In this scenario, the upload throughput required is 540 Mbps, which is 30% of the 1.8 Gbps download throughput. The total throughput that the Private Service Edge cluster must support is 2.34 Gbps (1.8 Gbps + 540 Mbps = 2.34 Gbps). Also, the deployment must be on Private Service Edge hardware supporting 10GE network interfaces. To meet these sizing requirements, Zscaler recommends deploying two nodes of Private Service Edge 5 because:
+An organization has a service location with a 10GE switch port and requires a network with 1.8 Gbps of download throughput. In this scenario, the upload throughput required is 540 Mbps, which is 30% of the 1.8 Gbps download throughput. The total throughput that the Private Service Edge cluster must support is 2.34 Gbps (1.8 Gbps + 540 Mbps = 2.34 Gbps). Also, the deployment must be on Private Service Edge hardware supporting 10GE network interfaces. To meet these sizing requirements, Zscaler recommends deploying two nodes of Private Service Edge 5 because:
 
 - Private Service Edge 5 is always quoted with N+1 redundancy to meet the Zscaler SLA requirements and ensure service continuity. The two instances of Private Service Edge 5 provide additional support for traffic bursts and redundancy in case of a hardware failure.
 - Private Service Edge 5 cluster services up to a maximum of 3.9 Gbps of download throughput and 5 Gbps of total throughput.
@@ -6939,22 +6987,22 @@ The Service Edge identifies the destination host in one of the following ways:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/understanding-public-service-edges-internet-saas","lastmod":"2026-09-25T21:06Z","nid":"1401041"} -->
+<!-- ZS-ARTICLE {"url":"/zia/understanding-public-service-edges-internet-saas","lastmod":"2026-12-02T06:15Z","nid":"1401041"} -->
 ## Understanding Public Service Edges for Internet & SaaS
 
 - Source: https://help.zscaler.com/zia/understanding-public-service-edges-internet-saas
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Service Edges > Public Service Edge > Understanding Public Service Edges for Internet & SaaS
-- Last modified: 2026-09-25T21:06Z
+- Last modified: 2026-12-02T06:15Z
 - Summary: Information on Public Service Edges for Internet & SaaS, an integral part of the Zscaler cloud.
 
 A key component of the Zscaler cloud, Public Service Edges for Internet & SaaS (ZIA) are full-featured secure internet gateways that provide integrated internet security. They inspect all web traffic bidirectionally for malware and enforce security, compliance, and firewall policies. Each Public Service Edge has two main modules for inspecting traffic and applying policies: a web module and a firewall module. To learn more about how Public Service Edges apply policy, see [Understanding Policy Enforcement](https://help.zscaler.com/zia/understanding-policy-enforcement).
 
-Public Service Edges are deployed in Zscaler data centers around the world and can handle hundreds of thousands of concurrent users with millions of concurrent sessions. Because of this, regardless of where your users are, they can access the internet from any device and the Public Service Edges protect their traffic and apply your corporate policies. Except for sandboxing, all inspection engines run within the Public Service Edge.
+Public Service Edges are deployed in Zscaler service locations around the world and can handle hundreds of thousands of concurrent users with millions of concurrent sessions. Because of this, regardless of where your users are, they can access the internet from any device and the Public Service Edges protect their traffic and apply your corporate policies. Except for sandboxing, all inspection engines run within the Public Service Edge.
 
 Public Service Edges have significant fault tolerance capabilities. They are deployed in active-active mode to ensure availability and redundancy, and Zscaler monitors and maintains its Public Service Edges to ensure continuous availability.
 
-Customer traffic is not passed to any other component within the Zscaler infrastructure, and Public Service Edges never store any data to disk. Packet data is held in memory for inspection and then, based on policy, is either forwarded or dropped. Log data generated for every transaction is compressed, tokenized, and exported over secure TLS connections to Log Routers that direct the logs to the Nanolog cluster, hosted in the appropriate geographical region, for each organization. Further, Public Service Edges are all located in Zscaler data centers, which provide the highest level of data privacy and network security.
+Customer traffic is not passed to any other component within the Zscaler infrastructure, and Public Service Edges never store any data to disk. Packet data is held in memory for inspection and then, based on policy, is either forwarded or dropped. Log data generated for every transaction is compressed, tokenized, and exported over secure TLS connections to Log Routers that direct the logs to the Nanolog cluster, hosted in the appropriate geographical region, for each organization. Further, Public Service Edges are all located in Zscaler service locations, which provide the highest level of data privacy and network security.
 
 Zscaler typically recommends that organizations forward traffic to the Public Service Edges in the Zscaler cloud. However, there are occasionally times when a Public Service Edge is not the right choice. To learn more about alternatives, see [Understanding Private Service Edge for Internet & SaaS](https://help.zscaler.com/zia/understanding-private-service-edge) and [About Virtual Service Edges for Internet & SaaS](https://help.zscaler.com/zia/about-virtual-service-edges-internet-saas).
 
@@ -6966,7 +7014,7 @@ Zscaler has also configured several Global (or Ghost) Public Service Edges acros
 
 The Zscaler Central Authority (CA) hosts all customer policy and configuration settings. It monitors the cloud and provides a central location for software and database updates, and threat intelligence. To learn more about its function in the Zscaler architecture, see [Understanding Zscaler Cloud Architecture for Internet & SaaS](https://help.zscaler.com/zia/understanding-zscaler-cloud-architecture).
 
-Given the multi-tenant Zscaler architecture, the CA is redundant and backed up in multiple different Zscaler data centers. Public Service Edges establish a persistent connection to the CA in order to download all policy configurations. When a new user connects to a Public Service Edge, a policy request is sent to the CA through this connection. The CA then calculates the policies that apply to that user and sends the policy to the Public Service Edge as a highly compressed bitmap.
+Given the multi-tenant Zscaler architecture, the CA is redundant and backed up in multiple different Zscaler service locations. Public Service Edges establish a persistent connection to the CA in order to download all policy configurations. When a new user connects to a Public Service Edge, a policy request is sent to the CA through this connection. The CA then calculates the policies that apply to that user and sends the policy to the Public Service Edge as a highly compressed bitmap.
 
 After it's downloaded, your policy is cached until a policy change is made in the Zscaler Admin Console. When this happens, all of your organization's cached policies are purged and the Public Service Edge requests the new policy when the user next makes a request. Because the Zscaler cloud “heartbeats” every second, all nodes are informed when there is a policy change. Any Public Service Edge can then pull the change in policy when it sees a new request from your organization. For your users, this means that no matter where they are, they use the new policy when they next connect to the Public Service Edge.
 
@@ -7383,8 +7431,8 @@ To learn more, see [Configuring SAML](https://help.zscaler.com/zia/configuring-s
 ## Understanding Sandbox End User Notifications
 
 - Source: https://help.zscaler.com/zia/understanding-sandbox-end-user-notifications
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Sandbox > Understanding Sandbox End User Notifications
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Sandbox > Understanding Sandbox End User Notifications
 - Last modified: 2026-10-29T09:34Z
 - Summary: Information on the end user notifications for the Zscaler Sandbox.
 
@@ -7607,8 +7655,8 @@ The technology used for Source IP Anchoring is also leveraged for the following 
 ## Understanding SSL/TLS
 
 - Source: https://help.zscaler.com/zia/understanding-ssltls
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > SSL/TLS Inspection > Understanding SSL/TLS
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > SSL/TLS Inspection > Understanding SSL/TLS
 - Last modified: 2026-03-26T23:31Z
 - Summary: Information on Secure Sockets Layer (SSL)/Transport Layer Security(TLS), Public Key Infrastructure (PKI), and Perfect Forward Secrecy (PFS).
 
@@ -7695,8 +7743,8 @@ To learn more about how the Zscaler service can protect your organization from t
 ## Understanding SSL/TLS Inspection
 
 - Source: https://help.zscaler.com/zia/understanding-ssltls-inspection
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > SSL/TLS Inspection > Understanding SSL/TLS Inspection
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > SSL/TLS Inspection > Understanding SSL/TLS Inspection
 - Last modified: 2026-10-27T10:37Z
 - Summary: Information on protecting SSL/TLS traffic using Zscaler service and deployment scenarios for SSL/TLS Inspection.
 
@@ -7735,20 +7783,20 @@ Zscaler issued certificates (leaf or short-lived issuing CA) contain a CRL Distr
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/understanding-subclouds","lastmod":"2026-07-10T11:41Z","nid":"1398841"} -->
+<!-- ZS-ARTICLE {"url":"/zia/understanding-subclouds","lastmod":"2026-12-02T06:15Z","nid":"1398841"} -->
 ## Understanding Subclouds
 
 - Source: https://help.zscaler.com/zia/understanding-subclouds
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Traffic Forwarding > Understanding Subclouds
-- Last modified: 2026-07-10T11:41Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Understanding Subclouds
+- Last modified: 2026-12-02T06:15Z
 - Summary: Information on what a subcloud is and how to use it.
 
-A [subcloud](https://help.zscaler.com/zia/about-subclouds) is a subset of [Public Service Edges for Internet & SaaS](https://help.zscaler.com/zia/about-zscaler-cloud-architecture) (ZIA), which are full-featured secure internet gateways that inspect all web traffic bidirectionally for malware, and enforce security, compliance, and next-generation firewall (NGFW) policies. Public Service Edges are deployed in Zscaler data centers around the globe, so when your users move to a different location, they can access the internet from any device and the Public Service Edges protect their traffic and apply your corporate policies.
+A [subcloud](https://help.zscaler.com/zia/about-subclouds) is a subset of [Public Service Edges for Internet & SaaS](https://help.zscaler.com/zia/about-zscaler-cloud-architecture) (ZIA), which are full-featured secure internet gateways that inspect all web traffic bidirectionally for malware, and enforce security, compliance, and next-generation firewall (NGFW) policies. Public Service Edges are deployed in Zscaler service locations around the globe, so when your users move to a different location, they can access the internet from any device and the Public Service Edges protect their traffic and apply your corporate policies.
 
 If certain requirements make forwarding traffic to Public Service Edges less than ideal, you can extend Zscaler's patented cloud architecture to your organization's premise by deploying [Private Service Edges for Internet & SaaS](https://help.zscaler.com/zia/understanding-private-service-edge-internet-saas) or [Virtual Service Edges for Internet & SaaS](https://help.zscaler.com/zia/about-virtual-service-edge).
 
-A subcloud can be a subset of Public Service Edges, a subset of Private Service Edges, or a subset of both Public Service Edges and Private Service Edges. A subcloud cannot be a subset of Public Service Edges in only one data center.
+A subcloud can be a subset of Public Service Edges, a subset of Private Service Edges, or a subset of both Public Service Edges and Private Service Edges. A subcloud cannot be a subset of Public Service Edges in only one service location.
 
 ## Using a Subcloud
 
@@ -7766,7 +7814,7 @@ The illustrations used in these sections are for example purposes only and the l
 
 ## Setting Up a Subcloud
 
-If you are interested in having a subcloud for your organization, submit a ticket to Zscaler Support. The Zscaler service sets up the subcloud if your organization has access only to limited, restricted, or private data centers.
+If you are interested in having a subcloud for your organization, submit a ticket to Zscaler Support. The Zscaler service sets up the subcloud if your organization has access only to limited, restricted, or private service locations.
 
 The subcloud name can contain up to 32 characters, including alphabet (both upper and lower cases), numerals, or hyphens (-). The first and last character must always be an alphabet or a numeral.
 
@@ -7821,7 +7869,7 @@ _HOST}
 
 Each subcloud is associated with a DNS name, which resolves the Public Service Edges in that subcloud. Replace `<Subcloud>` with the DNS name of the subcloud, and replace `<Zscaler cloud>` with your cloud name. To learn how to find your Zscaler cloud name, see [Understanding Zscaler Cloud Names.](https://help.zscaler.com/unified/understanding-zscaler-cloud-names)
 
-For example, if you want to restrict the traffic forwarding within the data centers only in the US, then configure your PAC files to use the Zscaler-managed subcloud CONUS for any of the following clouds:
+For example, if you want to restrict the traffic forwarding within the service locations only in the US, then configure your PAC files to use the Zscaler-managed subcloud CONUS for any of the following clouds:
 
 - zscaler.net
 - zscalertwo.net
@@ -7831,7 +7879,7 @@ Use the variables `${GATEWAY.CONUS.``<Zscaler cloud>``}` and `${SECONDARY.GATEWA
 
 ## Subcloud Failover
 
-After you edit the data center list for a subcloud from the Subclouds page on the Zscaler Admin Console, it takes about 5 minutes for the changes to be reflected in Zscaler Hosted PAC files. Zscaler Client Connector automatically refreshes the Application Profile PAC every 15 minutes and picks up the subcloud change on the next sync which overlaps with the Application Profile PAC being updated. Users should be redirected about 10–20 minutes after the subcloud changes are activated.
+After you edit the service location list for a subcloud from the Subclouds page on the Zscaler Admin Console, it takes about 5 minutes for the changes to be reflected in Zscaler Hosted PAC files. Zscaler Client Connector automatically refreshes the Application Profile PAC every 15 minutes and picks up the subcloud change on the next sync which overlaps with the Application Profile PAC being updated. Users should be redirected about 10–20 minutes after the subcloud changes are activated.
 
 Ensure that the Application Profile PAC has been updated to reflect the subcloud changes prior to requesting an app policy update.
 
@@ -7899,8 +7947,8 @@ To learn more, see [Viewing Sublocations](https://help.zscaler.com/zia/viewing-s
 ## Understanding Surrogate IP
 
 - Source: https://help.zscaler.com/zia/understanding-surrogate-ip
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > User Management & Authentication Settings > Understanding Surrogate IP
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > Understanding Surrogate IP
 - Last modified: 2026-06-09T10:48Z
 - Summary: Information on surrogate IP and the requirements necessary to enable it for the Zscaler service.
 
@@ -8226,18 +8274,18 @@ The final expression of the workload group built using different tag types and k
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/understanding-zscaler-authoritative-dns-servers","lastmod":"2026-05-21T21:06Z","nid":"1402121"} -->
+<!-- ZS-ARTICLE {"url":"/zia/understanding-zscaler-authoritative-dns-servers","lastmod":"2026-12-02T06:13Z","nid":"1402121"} -->
 ## Understanding Zscaler Authoritative DNS Servers
 
 - Source: https://help.zscaler.com/zia/understanding-zscaler-authoritative-dns-servers
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Traffic Forwarding > Understanding Zscaler Authoritative DNS Servers
-- Last modified: 2026-05-21T21:06Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Understanding Zscaler Authoritative DNS Servers
+- Last modified: 2026-12-02T06:13Z
 - Summary: Information on Zscaler Authoritative DNS servers and their features.
 
 Zscaler authoritative DNS servers support EDNS0 client subnet options of the EDNS0 protocol. To learn more, refer to [RFC 7871: Client Subnet in DNS Queries](https://tools.ietf.org/html/rfc7871) and [RFC 2671: Extension Mechanisms for DNS (EDNS0)](https://tools.ietf.org/html/rfc2671). These authoritative DNS servers can accurately identify the origin of the DNS requests by looking into the client subnet options and return precise DNS responses based on the user's location.
 
-For example, let's consider a client from a remote location in South Africa requesting DNS resolution for `gateway.zscalertwo.net` using Google public DNS (8.8.8.8). The request is routed to the nearest Google data center in Switzerland. The DNS recursive resolver in Switzerland then contacts the zscalertwo authoritative name servers located in Washington D.C. If the client request includes the client subnet options, then the authoritative DNS server in Washington D.C. identifies the client's origin. It then returns the Virtual IP (VIP) address of the Zscaler data center in Johannesburg or Capetown, whichever is the closest one to the client in South Africa.
+For example, let's consider a client from a remote location in South Africa requesting DNS resolution for `gateway.zscalertwo.net` using Google public DNS (8.8.8.8). The request is routed to the nearest Google service location in Switzerland. The DNS recursive resolver in Switzerland then contacts the zscalertwo authoritative name servers located in Washington D.C. If the client request includes the client subnet options, then the authoritative DNS server in Washington D.C. identifies the client's origin. It then returns the Virtual IP (VIP) address of the Zscaler service location in Johannesburg or Capetown, whichever is the closest one to the client in South Africa.
 
 This feature helps significantly reduce the latency between the users and Zscaler PoP by routing the users to the nearest PoP. It widely benefits the end users who use public DNS servers such as OpenDNS, Google, Infoblox, and so on.
 <!-- /ZS-ARTICLE -->
@@ -8384,13 +8432,13 @@ For prerequisites and limitations, see [Understanding Business Continuity](https
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/understanding-zscaler-managed-dedicated-ip","lastmod":"2026-06-24T03:34Z","nid":"1468221"} -->
+<!-- ZS-ARTICLE {"url":"/zia/understanding-zscaler-managed-dedicated-ip","lastmod":"2026-12-02T06:15Z","nid":"1468221"} -->
 ## Understanding Zscaler-Managed Dedicated IP
 
 - Source: https://help.zscaler.com/zia/understanding-zscaler-managed-dedicated-ip
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Forwarding Control > Dedicated IP > Zscaler-Managed Dedicated IP > Understanding Zscaler-Managed Dedicated IP
-- Last modified: 2026-06-24T03:34Z
+- Last modified: 2026-12-02T06:15Z
 - Summary: Information on Zscaler's cloud-based service that allows organizations to obtain IP addresses managed by Zscaler and use them as their dedicated source IP address for applications.
 
 Zscaler's customers often access destinations that require traffic to egress from a specific IP address that is unique to the organization for authentication. However, when the traffic is forwarded through Zscaler, the client IP address reaching the destination is replaced with a Zscaler IP address, which leads to the traffic being blocked. In such scenarios, organizations might have to risk bypassing some traffic from the Zscaler service, creating a security gap.
@@ -8400,12 +8448,12 @@ To avoid bypassing security checks, Zscaler offers a cloud-based service that al
 To enable dedicated IP addresses for your tenant, follow these steps:
 
 1. Contact your Zscaler Account team to enable the Dedicated IP feature for your Internet & SaaS (ZIA) tenant.
-2. Provide a list of Zscaler data centers where dedicated IP addresses are needed.
-3. Zscaler provisions dedicated IP addresses for selected Zscaler data centers in the Zscaler Admin Console. An organization is assigned two IP addresses for each data center they are subscribed to. It is possible to increase the number of IP addresses to be allocated at each data center based on your entitlement.
+2. Provide a list of Zscaler service locations where dedicated IP addresses are needed.
+3. Zscaler provisions dedicated IP addresses for selected Zscaler service locations in the Zscaler Admin Console. An organization is assigned two IP addresses for each service location they are subscribed to. It is possible to increase the number of IP addresses to be allocated at each service location based on your entitlement.
 4. After provisioning, you can [configure dedicated IP gateways](https://help.zscaler.com/zia/configuring-dedicated-ip-gateways). These dedicated IP gateways are used to forward traffic through the assigned dedicated source IP address.
 5. [Configure dedicated IP forwarding policies](https://help.zscaler.com/zia/configuring-forwarding-policy#dedicated-Ip) and specify all the criteria to be met for forwarding the traffic. Choose the appropriate dedicated IP gateway configured in the previous step to forward traffic using your dedicated egress source IP addresses.
 
-Zscaler recommends subscribing to the Dedicated IP service at a minimum of two Zscaler data centers for redundancy.
+Zscaler recommends subscribing to the Dedicated IP service at a minimum of two Zscaler service locations for redundancy.
 
 You can view the IP addresses provisioned for your organization on the Infrastructure > Internet & SaaS > Network Policies > Dedicated IP > IP Addresses page in the Zscaler Admin Console. Configure granular [forwarding policies](https://help.zscaler.com/zia/configuring-forwarding-policy) in the Zscaler Admin Console to forward traffic using the dedicated IP addresses. Zscaler ensures the traffic is secure and that the source IP address is a dedicated IP address assigned to you.
 <!-- /ZS-ARTICLE -->
@@ -8527,8 +8575,8 @@ See image.
 ## Updating the Control Severity
 
 - Source: https://help.zscaler.com/zia/updating-control-severity
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > SaaS Security > Posture Management > Posture Management - Advanced > Updating the Control Severity
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > SaaS Security > Posture Management > Posture Management - Advanced > Updating the Control Severity
 - Last modified: 2025-04-09T23:51Z
 - Summary: How to update the control severity in Advanced SSPM.
 
@@ -8589,14 +8637,10 @@ To revert to the default severity from the Control Panel header or the Posture p
 ## Uploading Apps in Bulk
 
 - Source: https://help.zscaler.com/zia/uploading-apps-bulk
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > SaaS Security > 3rd-Party App Governance > Using 3rd-Party App Governance > Uploading Apps in Bulk
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > SaaS Security > 3rd-Party App Governance > Using 3rd-Party App Governance > Uploading Apps in Bulk
 - Last modified: 2024-07-04T07:17Z
 - Summary: How to upload apps in bulk in 3rd-Party App Governance.
-
-html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"
-
-?xml version='1.0' encoding='UTF-8'?
 
 If you have multiple apps to manually add to the App Inventory, you can save time by uploading them in bulk using their client IDs.
 
@@ -8636,8 +8680,8 @@ You can also manually upload apps from 3rd-Party App Governance's App Catalog to
 ## Uploading New Client Certificate for an Index Tool Configuration
 
 - Source: https://help.zscaler.com/zia/uploading-new-client-certificate-index-tool-configuration
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Data Loss Prevention > DLP Index Tool > Uploading New Client Certificate for an Index Tool Configuration
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Index Tool > Uploading New Client Certificate for an Index Tool Configuration
 - Last modified: 2026-11-06T06:10Z
 - Summary: Information on uploading a new client certification for the Index Tool configuration in the Zscaler Admin Console.
 
@@ -8727,58 +8771,6 @@ The Zscaler Reference Architecture series delivers best practices based on real-
 With Zscaler Internet Access (ZIA), you can enable zero trust access to internet sites and web applications. This least-privilege access model gives you the controls to enforce your acceptable use policy (AUP). Unlike traditional firewalls and other controls, Zscaler builds policy based on more than just user credentials. Instead of building and fitting a user into roles, you can design policies with conditions that must be true for your users to be granted access to resources.
 
 [User Provisioning and Authentication to Zscaler Services: Reference Architecture Guide](https://help.zscaler.com/downloads/zia/reference-architecture/user-provisioning-and-authentication-zscaler-services/User-Provisioning-and-Authentication-to-Zscaler-Services-Reference-Architecture.pdf) [Download PDF](https://help.zscaler.com/downloads/zia/reference-architecture/user-provisioning-and-authentication-zscaler-services/User-Provisioning-and-Authentication-to-Zscaler-Services-Reference-Architecture.pdf)
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/user-risk-report","lastmod":"2026-09-18T00:04Z","nid":"1403126"} -->
-## About the User Risk Report
-
-- Source: https://help.zscaler.com/zia/user-risk-report
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Dashboard & Analytics > Reports > About the User Risk Report
-- Last modified: 2026-09-18T00:04Z
-- Summary: Information about the User Risk Report, which allows organizations to monitor and assess their user-level risk exposure.
-
-The User Risk Report allows you to monitor your organization's risk exposure from a user's perspective. The risk score is generated based on DLP violations, risky user behavior, unsanctioned cloud application usage, and other suspicious factors. If you want to view the report for a different user or date, use the appropriate drop-downs from the top of the page.
-
-See image.
-
-The User Risk Report provides the following benefits and enables you to:
-
-- Configure stronger user-specific policies by monitoring user-level risk exposure.
-- Study users' risk scores over time to determine the effectiveness of various user-specific policy configurations.
-- Compare the user risk scores with your company and Zscaler cloud scores to identify risky users.
-
-## About the User Risk Report Page
-
-On the Company User Risk Score Report page (Analytics > Reports > Company Risk Score > Top Risky Users), you can view the following sections:
-
-1. **Overview**: The section shows the following information about the user:
-  - **Email Address**: The email address of the user.
-  - **Department**: The [department](https://help.zscaler.com/zia/about-departments) that the user belongs to in your organization.
-  - **User Group**: The name of the [groups](https://help.zscaler.com/zia/about-groups) that the user belongs to in your organization.
-  - **Enrolled Devices**: The device names from which the user is enrolled.
-  - **Last Active**: The last time the user was active (day, date, and time).
-  - **Recent Risk Increases**: Any risk score increases since the last daily risk score computation. You can view the recent increases in the recent risk score only when **Real-Time Risk Score Updates**is enabled in the [Advanced Settings](https://help.zscaler.com/zia/configuring-advanced-settings).
-  - The semi-donut chart indicates the current risk category of the user, organization, and the cloud. The following risk categories are available in the chart:
-    - Low (0-25)
-    - Medium (26-50)
-    - High (51-75)
-    - Critical (76-100)
-2. **Risk Score Trend**: The graph shows the risk score trend for the user, company, and cloud. You can filter the graph for the last 7, 15, or 30 days. Click a specific date in the graph to view the risk category for that date. You can also view the events that have contributed to the score by clicking **View** **Events Contributing To The Score**.
-
-Click **View All Events** to view all the events that have contributed to the risk score. Click an event, and you are redirected to the [Web Insights logs](https://help.zscaler.com/zia/about-insights-logs) page, where you can view the logs for that event.
-
-1. **DLP Violations by DLP Engine**: The donut chart indicates the percentage of DLP violations based on the DLP engines. The total number of DLP violations are displayed at the center of the donut. You can filter the data for the last 7, 15, or 30 days.
-2. **Top Unsanctioned Cloud Applications**: The chart shows all the unsanctioned cloud applications accessed by the user. The information can be viewed for the number of transactions or the total bytes used for each of the unsanctioned cloud applications. You can filter the data for the last 7, 15, or 30 days.
-3. **Top Risky URL Categories**: The tile shows the number of transactions made for each of the top risky URL categories. These top risky URL categories are identified by the Zscaler research team. The information can be viewed for the number of transactions or the total bytes used for each URL categories.
-
-Select between **All**, **Allowed**, or **Blocked**tabs to see the URL categories for a specific status. You can filter the data for the last 7, 15, or 30 days.
-
-[Image: The User Risk Report shows organization's risk exposure from a user's perspective through graphs and data]
-
-[Image: User Risk Report - User Section]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -8962,20 +8954,20 @@ After adding the custom PAC file to the Zscaler Admin Console, you must:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/using-dedicated-ip","lastmod":"2026-09-15T05:22Z","nid":"1468216"} -->
+<!-- ZS-ARTICLE {"url":"/zia/using-dedicated-ip","lastmod":"2026-12-02T06:13Z","nid":"1468216"} -->
 ## Using Dedicated IP
 
 - Source: https://help.zscaler.com/zia/using-dedicated-ip
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Forwarding Control > Dedicated IP > Using Dedicated IP
-- Last modified: 2026-09-15T05:22Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Forwarding Control > Dedicated IP > Using Dedicated IP
+- Last modified: 2026-12-02T06:13Z
 - Summary: Information on Zscaler's offerings for organizations to use unique, dedicated source IP addresses for applications, including customer-managed and Zscaler-managed Dedicated IP services.
 
 When organizations forward their network traffic to the Zscaler cloud, the IP address of the client devices is automatically translated (via Network Address Translation) into a Zscaler-managed IP address from a common pool due to Zscaler's proxy architecture, before the traffic is forwarded to the destination. Although masking client devices' IP addresses behind Zscaler's IP addresses serves as one of the core tenets of Zero Trust Network Access (ZTNA), organizations in the enterprise landscape sometimes need to use their own IP addresses to authenticate and access certain resources.
 
-For example, third-party SaaS applications and domains might use the source IP address of the traffic they receive as a filtering mechanism and restrict access based on the source IP address of the traffic. These applications require the traffic to originate from a preregistered unique IP address, which usually belongs to the organization. These applications deny access to user traffic that originates from other IP addresses within or outside the organization, such as the Zscaler data center's IP address that is not preregistered with the service.
+For example, third-party SaaS applications and domains might use the source IP address of the traffic they receive as a filtering mechanism and restrict access based on the source IP address of the traffic. These applications require the traffic to originate from a preregistered unique IP address, which usually belongs to the organization. These applications deny access to user traffic that originates from other IP addresses within or outside the organization, such as the Zscaler service location's IP address that is not preregistered with the service.
 
-In some cases, applications allow access only if the traffic originates from specific countries where Zscaler's data center might not be present. For example, some government sites hosted in a country might be accessible only from within that country, and if Zscaler does not have a data center within that country, the users of that country would not have access to those government sites.
+In some cases, applications allow access only if the traffic originates from specific countries where Zscaler's service location might not be present. For example, some government sites hosted in a country might be accessible only from within that country, and if Zscaler does not have a service location within that country, the users of that country would not have access to those government sites.
 
 In such scenarios, organizations might have to risk bypassing some traffic from the Zscaler service, creating a security gap. To overcome this issue, organizations can use [geolocalization IP](https://help.zscaler.com/zia/understanding-geolocalization-ip) [forwarding policies](https://help.zscaler.com/zia/about-forwarding-policies) to forward traffic using IP addresses mapped to the location of the originating request.
 
@@ -9281,13 +9273,13 @@ If you don't see the **MD5** column, click the **Column** **Menu** icon in the t
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/using-zscaler-cloud-performance-test-tool","lastmod":"2026-08-31T00:55Z","nid":"1402306"} -->
+<!-- ZS-ARTICLE {"url":"/zia/using-zscaler-cloud-performance-test-tool","lastmod":"2026-12-02T06:16Z","nid":"1402306"} -->
 ## Using the Zscaler Cloud Performance Test Tool
 
 - Source: https://help.zscaler.com/zia/using-zscaler-cloud-performance-test-tool
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Troubleshooting > Using the Zscaler Cloud Performance Test Tool
-- Last modified: 2026-08-31T00:55Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Troubleshooting > Using the Zscaler Cloud Performance Test Tool
+- Last modified: 2026-12-02T06:16Z
 - Summary: Information on how to use the Zscaler Cloud Performance Test speed test tool.
 
 The Zscaler Cloud Performance Test is a browser-based tool for collecting performance troubleshooting information for end users when connecting to the internet through Internet & SaaS (ZIA). This tool runs several performance tests, such as download or upload bandwidth, between the browser and the [Public Service Edge for Internet & SaaS (ZIA)](https://help.zscaler.com/zia/about-public-service-edges-internet-saas) or [Private Service Edge for Internet & SaaS (ZIA)](https://help.zscaler.com/zia/understanding-private-service-edge-internet-saas) to which the traffic is forwarded.
@@ -9304,18 +9296,18 @@ The Zscaler Cloud Performance Test tool is hosted only on HTTP and not on HTTPS.
 
 1. Open your browser and enter [http://speedtest.zscaler.com](http://speedtest.zscaler.com) in the address bar. You are automatically redirected to your Public Service Edge or Private Service Edge instance, which acts as the server for the speed test tool. This tool displays the following information:
   - User Details
-  - Data Center Details
+  - Service Location Details
   - Geolocation Map
 2. Click **Start Speed Test**. The tool calculates the performance parameters and displays the results. To learn more, see Viewing and Downloading the Results.
 
 See image.
 
-You can view the following information about the data center:
+You can view the following information about the service location:
 
-- **Data Center Name**: The name of the data center.
-- **Location**: The physical location of the data center.
+- **Service Location Name**: The name of the service location.
+- **Location**: The physical location of the service location.
 - **Proxy Hostname**: The name of the proxy server.
-- **IP**: The IP address of the data center.
+- **IP**: The IP address of the service location.
 - **Cloud Name**: The name of your Zscaler cloud.
 
 You can view the following information about the user:
@@ -9324,7 +9316,7 @@ You can view the following information about the user:
 - **Location**: The physical location of the user.
 - **IP**: The IP address of the user.
 
-The geolocation map displays the geographic location of the user and the connected data center. You can zoom in and out of the map to view regions of interest. You can also view your traffic forwarding method at the bottom of this map.
+The geolocation map displays the geographic location of the user and the connected service location. You can zoom in and out of the map to view regions of interest. You can also view your traffic forwarding method at the bottom of this map.
 
 ## Viewing and Downloading the Results
 
@@ -9361,7 +9353,7 @@ When you click **More Diagnostics**, and if you are connected via Z-Tunnel 2.0, 
 
 The **More Client Connector Diagnostics** section displays the following information:
 
-- **File Download Speed**: Displays the Z-Tunnel and direct download speed between your device and the Zscaler data center. The speed is calculated based on a single large file download from a Zscaler-hosted HTTP test server.
+- **File Download Speed**: Displays the Z-Tunnel and direct download speed between your device and the Zscaler service location. The speed is calculated based on a single large file download from a Zscaler-hosted HTTP test server.
 - **UDP Throttling**: Displays the speed throttling information such as latency, jitter, packet loss percentage, etc.
 - **Cloud Path (Probe: Client to Zscaler Service Edge)**: Displays the **ICMP Traceroute Latency** in milliseconds and a summarized path calculated based on the *forward* ICMP traceroute initiated from your device to the Public Service Edge or Private Service Edge. The **Hop View** and **Command Line View** tabs also display a *forward* ICMP traceroute Cloud Path with details such as latency and packet loss, latency metrics, etc.
 
@@ -9369,7 +9361,7 @@ See image.
 
 You can view the date and time of the last test executed at the bottom of the page.
 
-[Image: Zscaler Cloud Performance Test tool with details about the data center, the user and a geolocation map]
+[Image: Zscaler Cloud Performance Test tool with details about the service location, the user and a geolocation map]
 
 [Image: The Results in the Zscaler Cloud Performance Test tool]
 
@@ -9530,13 +9522,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/viewing-data-discovery-details","lastmod":"2026-09-22T08:15Z","nid":"1443091"} -->
+<!-- ZS-ARTICLE {"url":"/zia/viewing-data-discovery-details","lastmod":"2026-12-03T07:26Z","nid":"1443091"} -->
 ## Viewing Data Discovery Details
 
 - Source: https://help.zscaler.com/zia/viewing-data-discovery-details
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Dashboard & Analytics > Reports > Viewing Data Discovery Details
-- Last modified: 2026-09-22T08:15Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > Viewing Data Discovery Details
+- Last modified: 2026-12-03T07:26Z
 - Summary: Information on viewing drill-down data from the Data Discovery Report.
 
 The Data Discovery Details page allows you to drill down to further analyze your organization's Data Loss Prevention (DLP) data. You can access the Data Discovery Details page from the [Data Discovery Report.](https://help.zscaler.com/zia/about-data-discovery-dashboard)
@@ -9551,7 +9543,7 @@ On the Data Discovery Details page, you can view the following information about
 - Time Frame
 - Types of Data
 - Content Type
-- Subcategory
+- Sub Category
 - Applications
 - Users
 
@@ -9570,11 +9562,11 @@ Set [filters](https://help.zscaler.com/zia/about-data-discovery-dashboard#data-d
 
 When the Data Discovery Details page opens, the **Content Type**column is already populated. Each item in the column shows each content type as determined by the filters set at the top of the page, as well as the percentage that the number of objects represents as it relates to the total number of objects in the column. Click an item in the column to drill down further.
 
-If you set the **Content Type**to **ML Categories**, an additional column, Subcategory, is populated with specific subdocument classification of the detected sensitive file.
+If you set the **Content Type**to **ML Categories**, an additional column, Sub Category, is populated with specific subdocument classification of the detected sensitive file.
 
 See image.
 
-Each item in the column shows the number of subcategories associated with the content type selected in the first column, as well as the percentage that the number of objects represents as it relates to the total number of objects in the column. If you have customized the column order, then this number also shows the number of users for each application. If you haven't customized the column order, you can click an item in the column to drill down further. Select **View in Logs**in the **Actions**drop- down menu to be redirected to the Web Insights Logs page. To learn more, see [Web Insights Logs: Filters](https://help.zscaler.com/zia/web-insights-logs-filters/#download-document-type).
+Each item in the column shows the number of subcategories associated with the content type selected in the first column, as well as the percentage that the number of objects represents as it relates to the total number of objects in the column. If you have customized the column order, then this number also shows the number of users for each application. If you haven't customized the column order, you can click an item in the column to drill down further. Select **View in Logs** to be redirected to the Web Insights Logs page. To learn more, see [Web Insights Logs: Filters](https://help.zscaler.com/zia/web-insights-logs-filters/#download-document-type).
 
 See image.
 
@@ -9609,16 +9601,16 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/viewing-drill-down-all-assets","lastmod":"2026-10-28T08:08Z","nid":"1535300"} -->
+<!-- ZS-ARTICLE {"url":"/zia/viewing-drill-down-all-assets","lastmod":"2026-12-02T21:28Z","nid":"1535300"} -->
 ## Viewing Drilldown of All Assets
 
 - Source: https://help.zscaler.com/zia/viewing-drill-down-all-assets
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Dashboard & Analytics > Reports > Viewing Drilldown of All Assets
-- Last modified: 2026-10-28T08:08Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > Viewing Drilldown of All Assets
+- Last modified: 2026-12-02T21:28Z
 - Summary: Information about how to view a drilldown of data for assets discovered per application and owner in the MS Copilot Readiness Assessment in the Zscaler Admin Console.
 
-You can drill down data from applications to sensitive assets discovered by clicking**View All** for any widget of the MS Copilot Readiness Assessment page. To learn more, see [About MS Copilot Readiness Assessment](https://help.zscaler.com/zia/viewing-microsoft-copilot-readiness-assessment-report).
+You can drill down data from applications to sensitive assets discovered by clicking**View All** for any widget on the MS Copilot Readiness Assessment page. To learn more, see [About MS Copilot Readiness Assessment](https://help.zscaler.com/zia/viewing-microsoft-copilot-readiness-assessment-report).
 
 To drill down for specific assets:
 
@@ -9629,7 +9621,7 @@ To drill down for specific assets:
 The page displays the **Sensitive Assets**table. For each asset, you can view:
 
 - **Asset Name**: The name of the asset.
-- **DLP Engine**:The DLP engine matched for the asset.
+- **DLP Engine**: The DLP engine matched for the asset.
 - **Tenant**: The name of the application tenant.
 - **Exposure**: The exposure level.
 - **Risk**: The risk posed by the asset.
@@ -9671,16 +9663,16 @@ Ensure that you configure firewall policies to prevent traffic from bypassing th
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/viewing-industry-peer-comparison-report","lastmod":"2026-10-28T16:43Z","nid":"1400376"} -->
+<!-- ZS-ARTICLE {"url":"/zia/viewing-industry-peer-comparison-report","lastmod":"2026-12-03T14:37Z","nid":"1400376"} -->
 ## Viewing the Industry Peer Comparison Report
 
 - Source: https://help.zscaler.com/zia/viewing-industry-peer-comparison-report
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Dashboard & Analytics > Reports > Viewing the Industry Peer Comparison Report
-- Last modified: 2026-10-28T16:43Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > Viewing the Industry Peer Comparison Report
+- Last modified: 2026-12-03T14:37Z
 - Summary: Information about the Industry Peer Comparison Report. It compares your organization's performance and effectiveness for the preceding month to that of both peer organizations and all companies using Zscaler.
 
-The Industry Peer Comparison Report compares your organization's performance and effectiveness for the preceding month to that of both peer organizations and all companies using the cloud service. By accessing Industry Peer Comparison features, you provide Zscaler the right to compare your organization's performance and effectiveness of using Zscaler products for the preceding month to other peer organizations and all companies using our cloud service. Peers are chosen based on business vertical, geographic region, and business size.
+The Industry Peer Comparison Report compares your organization's performance and effectiveness for the preceding month to that of both peer organizations and all companies using the Zscaler cloud service. By accessing Industry Peer Comparison features, you provide Zscaler the right to compare your organization's performance and effectiveness of using Zscaler products for the preceding month to other peer organizations and all companies using the Zscaler cloud service. Peers are chosen based on business vertical, geographic region, and business size.
 
 To view the Peer Comparison Report, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Analytics**> **Reports** > **Industry Peer Comparison**.
 
@@ -9775,16 +9767,16 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/viewing-post-quantum-cryptography-visibility-report","lastmod":"2026-10-26T21:06Z","nid":"1532188"} -->
+<!-- ZS-ARTICLE {"url":"/zia/viewing-post-quantum-cryptography-visibility-report","lastmod":"2026-12-02T21:23Z","nid":"1532188"} -->
 ## Viewing the Post-Quantum Cryptography Visibility Report
 
 - Source: https://help.zscaler.com/zia/viewing-post-quantum-cryptography-visibility-report
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > Viewing the Post-Quantum Cryptography Visibility Report
-- Last modified: 2026-10-26T21:06Z
+- Last modified: 2026-12-02T21:23Z
 - Summary: Information on the Post-Quantum Cryptography Visibility report on the Interactive Reports page in the Zscaler Admin Console.
 
-To view the Post-Quantum Cryptography Visibility Report, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Analytics**>**Reports**> **Interactive Reports**> **Standard Reports**> **Web** **Activity**> **Post-Quantum Cryptography Visibility**.
+To view the [Post-Quantum Cryptography Visibility Report](https://help.zscaler.com/zia/understanding-post-quantum-cryptography-visibility-report), from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Analytics**>**Reports**> **Interactive Reports**> **Standard Reports**> **Web** **Activity**> **Post-Quantum Cryptography Visibility**.
 
 You can hover over the chart’s data in the report and click on it to gain more insights. To view information either in the form of logs or charts:
 
@@ -9825,8 +9817,8 @@ PQC support requires TLS 1.3 and cannot be negotiated in TLS 1.2 and earlier ver
 ## Viewing Quarterly Business Review Reports
 
 - Source: https://help.zscaler.com/zia/viewing-quarterly-business-review-reports
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Dashboard & Analytics > Reports > Viewing Quarterly Business Review Reports
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > Viewing Quarterly Business Review Reports
 - Last modified: 2026-09-18T03:54Z
 - Summary: Information on the features of the Zscaler Quarterly Business Review Report (QBR).
 
@@ -9901,8 +9893,8 @@ An overview of the Zscaler service you are subscribed to.
 ## Viewing the Resource Discovery Report
 
 - Source: https://help.zscaler.com/zia/viewing-resource-discovery-report
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Dashboard & Analytics > Reports > Viewing the Resource Discovery Report
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > Viewing the Resource Discovery Report
 - Last modified: 2026-11-03T06:49Z
 - Summary: Information about the Resource Discovery report, which enables organizations to monitor and review resource instances accessed by users at the resource hierarchical levels.
 
@@ -10040,8 +10032,8 @@ This action verifies certain conditions (e.g., ensuring that all provisioned sta
 ## Viewing Sandbox Reports and Data
 
 - Source: https://help.zscaler.com/zia/viewing-sandbox-reports-data
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Sandbox > Viewing Sandbox Reports and Data
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Sandbox > Viewing Sandbox Reports and Data
 - Last modified: 2026-10-29T09:19Z
 - Summary: How to view reports, logs, and data for the Zscaler Sandbox.
 

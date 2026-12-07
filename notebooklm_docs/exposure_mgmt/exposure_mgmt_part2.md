@@ -1,8 +1,50 @@
 # Zscaler Help — Risk & Exposure Management (part 2)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-04 00:45 UTC
-Articles in this file: 214
+Generated: 2026-12-07 12:05 UTC
+Articles in this file: 215
+
+---
+
+<!-- ZS-ARTICLE {"url":"/easm/creating-jira-tickets-findings","lastmod":"2026-02-17T06:06Z","nid":"1534125"} -->
+## Creating Jira Tickets for Findings
+
+- Source: https://help.zscaler.com/easm/creating-jira-tickets-findings
+- Product: External Attack Surface Management
+- Path: External Attack Surface Management Help > Insights > Findings > Creating Jira Tickets for Findings
+- Last modified: 2026-02-17T06:06Z
+- Summary: Information on how to create and view Jira tickets for EASM findings.
+
+You can integrate your Jira instance with one or more EASM organizations to create and track Jira tickets for the organization's [findings](https://help.zscaler.com/easm/about-findings) directly from the EASM Admin Portal. Admins with full permission to the organization can create Jira tickets for different projects and different issue types (e.g., Task, Story, and Bug) that exist in your Jira environment. To learn how to set up this integration, see [Configuring the Jira Integration](https://help.zscaler.com/easm/configuring-jira-integration). After an authenticated connection is established between an EASM organization and Jira through a valid personal access token (retrieved from Jira), admins can start creating Jira tickets for the corresponding findings.
+
+When creating the tickets, you can fill out a set of predefined Jira fields, such as Project, Issue Type, Component, Priority, and Assignee. After you create the ticket, the record is added to Jira along with data fetched from EASM such as the finding details and any attachment files present for the finding. The ticket details automatically synchronize between Jira and EASM until token expiration.
+
+To create Jira tickets for your findings:
+
+1. Go to **Insights** > **Findings** from the left-side navigation.
+2. Select the required organization using the drop-down menu in the top-right corner.
+3. Locate the finding for which you want to create a Jira ticket and click the finding. The **Finding Details** drawer appears.
+4. In the **Finding Details** drawer, click **Tickets**. Alternatively, you can click **View more details** on the drawer to go to the **Finding Details** page and then click the **Tickets** tab. The **Create Jira Ticket** window appears.
+5. In the **Create Jira Ticket** window, provide information for the following fields that correspond to Jira: Fields that have predefined values are automatically populated from Jira. See image.
+  1. **Ticket Name**: Enter a name that identifies your ticket.
+  2. **Project**: Select the Jira project to which the ticket must be added.
+  3. **Issue Type**: Select the issue type from the drop-down menu.
+  4. **Component**: Select the component that you want to associate with the ticket.
+  5. **Assignee**: Enter the name or email address of the Jira user who you want to assign to the ticket. As you type, EASM suggests matching user results, and you can select the required user from the populated list.
+  6. **Priority**: Select a priority for the ticket from the drop-down menu.
+  7. **Description**: Enter a description for the ticket.
+6. Click **Create**.
+
+The Jira ticket is created, and the record is added to Jira along with the finding details and any attachment files present for the finding in EASM. On the **Tickets** tab, the newly created ticket is listed. This tabulated list includes additional information about the ticket fetched from Jira, such as the ticket ID (labeled as **ID**), status (e.g., Open), and created and updated times. You can click the Jira ID to access the ticket details page in Jira.
+
+See image.
+
+Admins can create Jira tickets and the ticket records are synchronized between Jira and EASM until the Jira token expires. When the token expires, you need to [reconfigure the integration](https://help.zscaler.com/easm/configuring-jira-integration) using a new token generated in Jira.
+
+[Image: Adding Jira ticket in the EASM Admin Portal]
+
+[Image: Jira ticket listing in EASM for associated finding]
+<!-- /ZS-ARTICLE -->
 
 ---
 
@@ -4183,8 +4225,6 @@ Ensure the **Browser SSO** checkbox is selected, then click **Next**.
 - Path: Saving and Activating Changes in the Risk360 Admin Portal
 - Last modified: 2024-06-06T22:46Z
 - Summary: How to save and activate changes in the Risk360 Admin Portal.
-
-html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"
 
 Propagating configuration changes throughout the Zscaler cloud is a two-step process:
 
@@ -16577,13 +16617,13 @@ This article provides a summary of all new features and enhancements for Unified
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/uvm/release-upgrade-summary-2026","lastmod":"2026-11-18T11:39Z","nid":"1534299"} -->
+<!-- ZS-ARTICLE {"url":"/uvm/release-upgrade-summary-2026","lastmod":"2026-12-03T09:10Z","nid":"1534299"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/uvm/release-upgrade-summary-2026
 - Product: Unified Vulnerability Management (UVM)
 - Path: Unified Vulnerability Management (UVM) Help > Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-11-18T11:39Z
+- Last modified: 2026-12-03T09:10Z
 - Summary: Unified Vulnerability Management (UVM) Release Upgrade Summary for commercial service updates deployed in 2026.
 
 This article provides a summary of all new features and enhancements for Unified Vulnerability Management (UVM).
@@ -17435,25 +17475,26 @@ Additionally, you can perform the following actions:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/uvm/viewing-managing-tickets-uvm","lastmod":"2026-07-15T21:06Z","nid":"1531052"} -->
+<!-- ZS-ARTICLE {"url":"/uvm/viewing-managing-tickets-uvm","lastmod":"2026-12-03T09:11Z","nid":"1531052"} -->
 ## Viewing & Managing Tickets in UVM
 
 - Source: https://help.zscaler.com/uvm/viewing-managing-tickets-uvm
 - Product: Unified Vulnerability Management (UVM)
 - Path: Unified Vulnerability Management (UVM) Help > Remediate for UVM > Viewing & Managing Tickets in UVM
-- Last modified: 2026-07-15T21:06Z
+- Last modified: 2026-12-03T09:11Z
 - Summary: How to view and manage ticket details in the Unified Vulnerability Management (UVM) application in the SecOps Platform.
 
 Unified Vulnerability Management (UVM) tickets aggregate related findings into a single work item that can be fixed as one task. Selecting a ticket on the Tickets page opens its drawer, where you can view detailed information and perform multiple actions for the ticket. To learn more, see [About Tickets](https://help.zscaler.com/uvm/about-tickets-operational-view).
 
 The actions you can perform in the ticket drawer depend on your user role in the UVM app. To learn more, see [Understanding System Roles](https://help.zscaler.com/uvm/understanding-system-roles) and [Creating Custom Roles](https://help.zscaler.com/uvm/creating-custom-roles).
 
-The ticket drawer can be configured by admins and might look different in your account. The information provided in this article refers to the default ticket drawer settings. To learn more, see [Configuring Entity Drawers in UVM](https://help.zscaler.com/uvm/configuring-ticket-ui-vulnerabilities-app).
+The ticket drawer can be configured by admins and might look different in your account. The information provided in this article refers to the default ticket drawer settings. To learn more, see [Configuring Entity Drawers](https://help.zscaler.com/unified/configuring-entity-drawers).
 
 To view the ticket drawer:
 
-1. Go to **Vulnerabilities**> **Tickets**. See image.
-2. Click the ticket you want to view. See image. A drawer appears with the following details and tabs:
+1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform), go to **Vulnerabilities**.
+2. In the left-side navigation, click **Tickets**. See image.
+3. Click the ticket you want to view. See image. A drawer appears with the following details and tabs:
   - Top Panel
   - Details
   - Findings
@@ -17462,12 +17503,8 @@ To view the ticket drawer:
   - Related Tickets
   - Comments
   - Activity
-3. Dispatch the ticket to the external work management systems (e.g., Jira) configured in your account's outegrations. To learn more, see [Creating Outegrations](https://help.zscaler.com/uvm/creating-outegrations) and [Creating & Managing Third Party Tickets](https://help.zscaler.com/uvm/creating-managing-third-party-tickets).
-4. Click **Apply Changes** after making changes to the ticket.
-
-[Image: The Tickets page in UVM]
-
-[Image: Ticket drawer with details]
+4. Dispatch the ticket to the external work management systems (e.g., Jira) configured in your account's outegrations. To learn more, see [Creating Outegrations](https://help.zscaler.com/uvm/creating-outegrations) and [Creating & Managing Third Party Tickets](https://help.zscaler.com/uvm/creating-managing-third-party-tickets).
+5. Click **Apply Changes** after making changes to the ticket.
 
 In the top panel of the ticket drawer, you can view:
 
@@ -17487,18 +17524,15 @@ Additionally, you can perform the following actions:
 
 On the **Details**tab, you can view:
 
+- **Regenerate AI Summary icon**: Click the **Regenerate AI Summary**icon to generate an AI summary of the ticket, affected assets, and identity finding details. To enable this icon in your tenant, you must enable [AI Capabilities](https://help.zscaler.com/unified/managing-ai-capabilities-agentic-secops-platform) from the Account Settings page.
+- **Request Exception**: Click **Request Exception** to submit an exception for the ticket. To learn more, see [Requesting Exceptions](https://help.zscaler.com/uvm/requesting-exceptions). See image.
+- **Attachment icon**: Click the **Attachment**icon to add an attachment. Supported formats include CSV and XSLX.
 - **Sources**: The sources that the findings in the ticket were detected on.
-- **Assignee**: The agent or team responsible for handling the ticket.
+- **Assignee**: The agent or team responsible for handling the ticket. Click the field to enter a new assignee.
 - **SLA**: The service level agreement (SLA) date that the ticket needs to be remediated by.
 - **Risk Mass**: The ticket's cumulative risk exposure, calculated by summing the severity scores of active findings for each severity level (i.e., Critical, High, Medium, Low), and rounding the result. This indicator can be used to prioritize tickets with similar risk profiles.
 - **Grouping Details**: Specifies the grouping rule and the ruleset that grouped the findings into the ticket. This can be used when investigating whether your account's grouping logic needs to be adjusted. To learn more, see [Configuring Grouping Rules](https://help.zscaler.com/uvm/configuring-grouping-rules).
-- **Exceptions**: The details of all exception requests to extend the ticket's SLA date that were submitted for the ticket. To learn more, see [Understanding Exception Requests](https://help.zscaler.com/uvm/understanding-exception-requests).
-
-Additionally, you can perform the following actions:
-
-- If the ticket isn't assigned, or if the ticket is incorrectly assigned, you can manually update the ticket assignee.
-- To add attachments to your ticket, click the **Attachment**icon, and select the files you want to attach. Supported formats include CSV and XSLX.
-- To request an exception for the ticket to extend its SLA date, click **Request Exception**. To learn more, see [Requesting Exceptions](https://help.zscaler.com/uvm/requesting-exceptions).
+- **Exception Requests**: The details of all exception requests to extend the ticket's SLA date that were submitted for the ticket. To learn more, see [Understanding Exception Requests](https://help.zscaler.com/uvm/understanding-exception-requests).
 
 On the **Findings**tab, you can explore the findings that the ticket contains, aggregated based on the grouping rules configured in the account. For example, you can view and filter findings by the asset that they were discovered on. To learn more, see [Configuring Grouping Rules](https://help.zscaler.com/uvm/configuring-grouping-rules).
 
@@ -17507,21 +17541,21 @@ To view the finding's details (e.g., descriptions and [score calculation logic](
 Additionally, you can perform the following actions:
 
 - Apply filters to adjust the displayed findings by relevant attributes (e.g., filtering the findings in the ticket by a particular asset).
-- Select the findings that you want to split into a new ticket, and click **Split into a New Ticket**. Splitting findings from a ticket into a new ticket can be used when you need to focus on a specific subset of findings, such as launching a targeted remediation campaign, requesting an SLA extension, assigning findings to different teams, or resolving cases where automatic grouping has incorrectly combined unrelated findings. To learn more, see [Manually Splitting Findings into New Tickets](https://help.zscaler.com/uvm/manually-splitting-findings-new-ticket).
-- To update key finding details, select the findings and click **Update**. The fields available to update include fields that were enabled for manual override in Configure > Data Model.
+- Select the findings that you want to split into a new ticket, and click **Split Into a New Ticket**. Splitting findings from a ticket into a new ticket can be used when you need to focus on a specific subset of findings, such as launching a targeted remediation campaign, requesting an SLA extension, assigning findings to different teams, or resolving cases where automatic grouping has incorrectly combined unrelated findings. To learn more, see [Manually Splitting Findings into New Tickets](https://help.zscaler.com/uvm/manually-splitting-findings-new-ticket).
+- To update key finding details, select the findings and click **Update**. The fields available to update include fields that were enabled for manual override on the [Data Model Management](https://help.zscaler.com/unified/about-data-model-management) page.
 - To export the findings in the ticket as a CSV file, click the **Export as CSV**icon.
-- Adjust the displayed columns and their sorting settings. To learn more, see [Managing Table Columns](https://help.zscaler.com/uvm/managing-table-columns).
+- To adjust the displayed columns and their sorting settings, click the**Manage Table Columns** icon. To learn more, see [Managing Table Columns](https://help.zscaler.com/uvm/managing-table-columns).
 
 On the **Assets**tab, you can explore the list of assets on which the findings in the ticket were detected. For example, you can analyze the number of findings on each of the assets in the ticket and the percentage that are remediated.
 
-To view the asset's details in the asset drawer, hover over the asset and click **Drill to Asset Page**on the right.
+To view the asset's details in the asset drawer, hover over the asset and click the **Drill to Asset Page**icon.
 
 Additionally, you can perform the following actions:
 
 - Apply filters to adjust the displayed assets to focus on those relevant to your current task.
-- To update asset details, select the assets and click **Update**. The fields available to update include fields that were enabled for manual override in Configure > Data Model.
+- To update asset details, select the assets and click **Update**. The fields available to update include fields that were enabled for manual override on the [Data Model Management](https://help.zscaler.com/unified/about-data-model-management) page.
 - To export the assets in the ticket as a CSV file, click the **Export as CSV**icon.
-- Adjust the displayed columns and their sorting settings. To learn more, see [Managing Table Columns](https://help.zscaler.com/uvm/managing-table-columns).
+- To adjust the displayed columns and their sorting settings, click the**Manage Table Columns** icon. To learn more, see [Managing Table Columns](https://help.zscaler.com/uvm/managing-table-columns).
 
 On the **Fixes**tab, you can view the recommended fixes for the findings in the ticket. This tab is displayed depending on factors such as ticket type or available remediation insights in data sources.
 
@@ -17535,7 +17569,7 @@ You can group the fixes to optimize potential remediation strategies, to help yo
 
 To group fixes:
 
-1. Click the **Settings**icon. The **Select your preferred table view** dialog window appears.
+1. Click the **Settings**icon. The **Select your preferred table view** window appears.
 2. Select a **Group By**option (e.g., **Component**, **Fix**, **Asset**).
 3. Click **Apply**.
 
@@ -17556,6 +17590,12 @@ You can filter the feed by:
 - **Manual**: Manual changes that were made to the ticket (e.g., manually assigning the ticket, or [splitting findings from the ticket](https://help.zscaler.com/uvm/manually-splitting-findings-new-ticket)).
 - **Outegrations Actions**: Changes performed on the ticket as a result of a two-way sync with a third-party ticket (e.g., creating a Jira issue, updating the ticket's status based on a linked ServiceNow ticket).
 - **System Actions**: Automatic actions performed by the system (e.g., newly discovered findings added to the ticket).
+
+[Image: The Tickets page in UVM]
+
+[Image: Ticket drawer with details]
+
+[Image: Request Exception window]
 <!-- /ZS-ARTICLE -->
 
 ---

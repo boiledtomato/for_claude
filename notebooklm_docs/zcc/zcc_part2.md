@@ -1,8 +1,166 @@
 # Zscaler Help — ZCC — Zscaler Client Connector (part 2)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-04 00:46 UTC
-Articles in this file: 67
+Generated: 2026-12-07 12:05 UTC
+Articles in this file: 68
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/step-step-configuration-guide-zscaler-client-connector","lastmod":"2026-11-19T07:02Z","nid":"1285406"} -->
+## Step-by-Step Configuration Guide for Zscaler Client Connector
+
+- Source: https://help.zscaler.com/zscaler-client-connector/step-step-configuration-guide-zscaler-client-connector
+- Product: Client Connector
+- Path: Zscaler Client Connector Help > Step-by-Step Configuration Guide for Zscaler Client Connector
+- Last modified: 2026-11-19T07:02Z
+- Summary: Information on the configuration tasks an organization must complete to begin using Zscaler Client Connector.
+
+This guide takes you step-by-step through the configuration tasks you must complete to begin using Zscaler Client Connector for your organization.
+
+Before you begin configuring Zscaler Client Connector, Zscaler recommends reading the following articles:
+
+- [What Is Zscaler Client Connector?](https://help.zscaler.com/zscaler-client-connector/what-is-zscaler-client-connector)
+- [About the Zscaler Admin Console](https://help.zscaler.com/zscaler-client-connector/about-zscaler-app-portal)
+- [Using Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/using-zscaler-client-connector)
+- [Zscaler Client Connector Processes to Allowlist](https://help.zscaler.com/zscaler-client-connector/zscaler-client-connector-processes-allowlist)
+
+## Configuring Zscaler Client Connector
+
+To configure Zscaler Client Connector, complete the following steps:
+
+- Step 1: Complete System Requirements and Prerequisite Tasks
+- Step 2: Configure Your Administration Settings
+- Step 3: Configure Your Zscaler Client Connector Profiles
+- Step 4: Download Zscaler Client Connector
+- Step 5: Customize Zscaler Client Connector with Installer Options
+- Step 6: Deploy Zscaler Client Connector
+
+Before you begin configuring Zscaler Client Connector, complete the following system requirements and prerequisite tasks:
+
+- Windows Requirements
+- macOS Requirements
+- Linux Requirements
+- iOS Requirements
+- Android Requirements
+- Android on ChromeOS Requirements
+- Internet & SaaS Prerequisite Tasks
+- Private Access Prerequisite Tasks
+- Digital Experience (ZDX) Prerequisite Tasks (Windows and macOS)
+
+- Supported versions: For a list of supported Zscaler Client Connector versions and supported OS versions for Windows, see [Supported Versions](https://help.zscaler.com/eos-eol/supported-versions).
+- Disk usage: 200 MB
+- Memory usage: 150 MB
+- Processor capable of running operating systems supported by Zscaler Client Connector.
+- Microsoft .NET Framework 4 and later.
+- Supported languages: For a list of supported languages for localization, see [Localization Support](https://help.zscaler.com/zscaler-client-connector/localization-support).
+- Allowlist Zscaler Client Connector processes and configure firewall bypasses.
+
+While Zscaler has allowlist agreements for Zscaler Client Connector in place with specific endpoint protection vendors such as Trend Micro and Kaspersky Labs, for some endpoint protection products like anti-virus and personal firewall, you might need to perform additional allowlist to ensure full Zscaler Client Connector functionality. To learn more, see [Zscaler Client Connector Processes to Allowlist](https://help.zscaler.com/zscaler-client-connector/zscaler-client-connector-processes-allowlist).
+
+- Limitations and dependencies
+
+For Windows, note the following:
+
+- [Upgrading to Zscaler Client Connector 3.7 for Windows](https://help.zscaler.com/zscaler-client-connector/upgrading-zscaler-client-connector-3.7-windows)
+- [Upgrading to Windows 10, Version 2004](https://help.zscaler.com/zscaler-client-connector/upgrading-windows-10-version-2004)
+
+- Supported versions: For a list of supported Zscaler Client Connector versions and supported OS versions for macOS, see [Supported Versions](https://help.zscaler.com/eos-eol/supported-versions).
+- Disk usage: 200 MB
+- Memory usage: 150 MB
+- Processor capable of running operating systems supported by Zscaler Client Connector.
+- Supported languages: For a list of supported languages for localization, see [Localization Support](https://help.zscaler.com/zscaler-client-connector/localization-support).
+- Allowlist Zscaler Client Connector processes and configure firewall bypasses.
+
+While Zscaler has allowlist agreements for Zscaler Client Connector in place with specific endpoint protection vendors such as Trend Micro and Kaspersky Labs, for some endpoint protection products like anti-virus and personal firewall, you might need to perform additional allowlist to ensure full Zscaler Client Connector functionality. To learn more, see [Zscaler Client Connector Processes to Allowlist](https://help.zscaler.com/zscaler-client-connector/zscaler-client-connector-processes-allowlist).
+
+- Supported versions: For a list of supported Zscaler Client Connector versions and supported OS versions for Linux, see [Supported Versions](https://help.zscaler.com/eos-eol/supported-versions).
+- Disk usage: 200 MB
+- Memory usage: 150 MB
+- x86-64 architecture processor capable of running operating systems supported by Zscaler Client Connector.
+
+- Limitations and dependencies
+
+For Linux, note the following:
+
+- [Resolving Auto-Update Issues for Zscaler Client Connector Linux 1.2](https://help.zscaler.com/zscaler-client-connector/resolving-auto-update-issues-zscaler-client-connector-linux-1.2)
+- [Missing Zscaler Client Connector Gnome Tray icon for Linux](https://help.zscaler.com/zscaler-client-connector/missing-zscaler-client-connector-gnome-tray-icon)
+- [Resolving Zscaler Client Connector Linux 1.2 DNS Configuration Issues for VPNs](https://help.zscaler.com/zscaler-client-connector/resolving-zscaler-client-connector-linux-1.2-dns-configuration-issues-vpns)
+
+- Supported versions: For a list of supported Zscaler Client Connector versions and supported OS versions for iOS, see [Supported Versions](https://help.zscaler.com/eos-eol/supported-versions).
+- Compatible with iPhone, iPad, and iPod touch.
+- 20 MB required for installation and additional space for logs.
+
+- Limitations and dependencies
+
+For iOS, note the following:
+
+- [Using the Unauthorized Modification Device Posture Profile](https://help.zscaler.com/zscaler-client-connector/using-unauthorized-modification-device-posture-profile)
+
+- Supported versions: For a list of supported Zscaler Client Connector versions and supported OS versions for Android, see [Supported Versions](https://help.zscaler.com/eos-eol/supported-versions).
+- 21 MB required for installation and additional space for logs.
+
+- Limitations and dependencies
+
+For Android, note the following:
+
+- [Upgrading to Zscaler Client Connector version 1.9 for Android](https://help.zscaler.com/zscaler-client-connector/upgrading-android-1.9)
+- [Upgrading to Android 10](https://help.zscaler.com/zscaler-client-connector/upgrading-android-10)
+- [Using the Unauthorized Modification Device Posture Profile](https://help.zscaler.com/zscaler-client-connector/using-unauthorized-modification-device-posture-profile)
+
+- Supported versions: For a list of supported Zscaler Client Connector versions and supported OS versions for Android on ChromeOS, see [Supported Versions](https://help.zscaler.com/eos-eol/supported-versions).
+- 21 MB required for installation and additional space for logs.
+
+- Configure appropriate security and access settings in the ZIA Admin Portal.
+- You must have one of the following for authentication:
+  - An authentication mechanism configured and users provisioned on the ZIA service.
+  - If you do not have an authentication mechanism installed, you must [use the Zscaler Client Connector Portal as your Identity Provider (IdP)](https://help.zscaler.com/zscaler-client-connector/using-zscaler-app-portal-identity-provider) to provision and authenticate users.
+- Configure your organization's firewall to allow the necessary connections. For detailed information about the traffic your firewall must allow, go to config.zscaler.com/<Zscaler Cloud Name>/zscaler-app. For example, if your cloud name is zscalertwo.net, you would go to config.zscaler.com/zscalertwo.net/zscaler-app. To learn more, see [What Is my cloud name for ZIA?](https://help.zscaler.com/zia/what-my-cloud-name-zia)
+- (Optional) Enable SSL inspection for users running Zscaler Client Connector. To learn more, see [Configuring SSL Inspection for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-ssl-inspection-zscaler-app).
+
+To learn more, see [Deploying and Managing Zscaler Client Connector for ZIA](https://help.zscaler.com/zia/deploying-managing-zscaler-client-connector-zia).
+
+- Configure appropriate security and access settings in the Zscaler Admin Console.
+- SAML-based authentication must be configured and users provisioned. You cannot use the Zscaler Client Connector Portal as an IdP for the ZPA service.
+- Ensure that Zscaler Client Connector properly processes traffic for ZPA. To learn more, see [Domains to Add to SSL Bypass List](https://help.zscaler.com/zscaler-client-connector/domains-add-ssl-bypass-list).
+
+If you use a PAC file for Zscaler Client Connector, you must add the URLs to the SSL exemptions list on the proxy as well.
+
+To ensure that Zscaler Client Connector properly monitors your users’ digital experience, ensure all destination domains are placed on the allowlist in your SSL bypass list. To learn more, see [Allowlist Domains for ZDX](https://help.zscaler.com/zdx/allowlist-domains-zdx).
+
+To configure your administration settings for Zscaler Client Connector, see the following articles:
+
+- [Configuring Acceptable Use Policy (AUP) for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-acceptable-use-policy-aup-zscaler-app)
+- [Configuring Update Settings for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-update-settings-zscaler-app)
+- [Configuring Forwarding Profiles for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-forwarding-profiles-zscaler-app)
+- [Configuring User Access to Support & Logging for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-user-access-support-and-logging-zscaler-app)
+- [Configuring Fail-Open Settings for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-fail-open-settings-zscaler-app)
+- (Optional) If necessary, for ZIA, see [Using the Zscaler Client Connector Portal as an Identity Provider](https://help.zscaler.com/zscaler-client-connector/using-zscaler-app-portal-identity-provider).
+- (Optional) If necessary, for ZPA, see [Configuring Device Posture for ZPA](https://help.zscaler.com/zscaler-client-connector/configuring-device-posture-profiles-zpa).
+
+To learn more about other administration settings for Zscaler Client Connector, see [Policy & Administration Settings](https://help.zscaler.com/zscaler-client-connector/policy-administration-settings).
+
+Zscaler Client Connector profiles control key settings and behaviors for Zscaler Client Connector. To configure Zscaler Client Connector profiles, see the following articles:
+
+1. [About Zscaler Client Connector Profiles](https://help.zscaler.com/zscaler-client-connector/about-zscaler-app-profiles)
+2. [Configuring Zscaler Client Connector Profiles](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-app-profiles)
+
+To learn more, see [Zscaler Client Connector Profiles](https://help.zscaler.com/zscaler-client-connector/configuring-policy-and-administration-settings/zscaler-app-profiles).
+
+To download Zscaler Client Connector, see the following articles:
+
+1. [About the Zscaler Client Connector Store](https://help.zscaler.com/zscaler-client-connector/about-zscaler-app-store)
+2. [Downloading Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/downloading-zscaler-app)
+
+You can configure a Zscaler Client Connector installer file with installation options that allow you to remove steps from the user enrollment process (e.g., allowing users to skip the enrollment page or the cloud selection prompt on Zscaler Client Connector).
+
+To learn more, see the following articles:
+
+- [Customizing Zscaler Client Connector with Install Options (MSI)](https://help.zscaler.com/zscaler-client-connector/customizing-zscaler-app-install-options-msi)
+- [Customizing Zscaler Client Connector with Install Options (EXE)](https://help.zscaler.com/zscaler-client-connector/customizing-zscaler-app-install-options-exe)
+- [Customizing Zscaler Client Connector with Install Options (macOS)](https://help.zscaler.com/zscaler-client-connector/customizing-zscaler-app-install-options-macos)
+
+You can install Zscaler Client Connector manually on individual devices or use your organization’s device management mechanism to deploy Zscaler Client Connector on your users’ devices. Before deploying Zscaler Client Connector, see [Best Practices for Zscaler Client Connector Deployment](https://help.zscaler.com/zscaler-client-connector/zscaler-app-deployment-best-practices-guide). For examples on how to deploy Zscaler Client Connector, see [Downloading & Deployment](https://help.zscaler.com/zscaler-client-connector/downloading-deployment).
+<!-- /ZS-ARTICLE -->
 
 ---
 
@@ -313,19 +471,20 @@ The **Troubleshoot** section includes the following features on Linux devices:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/troubleshooting-zscaler-client-connector-modern-ui","lastmod":"2026-11-10T10:54Z","nid":"1546663"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/troubleshooting-zscaler-client-connector-modern-ui","lastmod":"2026-12-04T08:18Z","nid":"1546663"} -->
 ## Troubleshooting Zscaler Client Connector in the Modern UI
 
 - Source: https://help.zscaler.com/zscaler-client-connector/troubleshooting-zscaler-client-connector-modern-ui
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > End User Guide for the Modern UI > Troubleshooting Zscaler Client Connector in the Modern UI
-- Last modified: 2026-11-10T10:54Z
+- Last modified: 2026-12-04T08:18Z
 - Summary: Information on the Troubleshooting window of Zscaler Client Connector.
 
 This article details the Troubleshooting page features of Zscaler Client Connector on different OSs:
 
 - Windows
 - macOS
+- iOS
 - Android
 - Android on ChromeOS
 
@@ -387,6 +546,30 @@ This section displays the following log options:
   - **Debug**: Logs all app activity that could assist Zscaler Support in debugging issues, or logs when conditions for the Info log mode are met.
 
 [Image: Select options in the Logs section in the Troubleshooting window on Zscaler Client Connector]
+
+## Actions
+
+The Troubleshooting page includes the following features on iOS devices:
+
+- **Restart Service**: Tap **Restart**to restart the app. Restarting does not impact security enforcement.
+- **Report An Issue**: If your organization’s admin enabled in-app support access, use this feature to report an issue.
+- **Packet Capture**: If your organization's admin enabled packet capture, tap **Start**to use this feature when reproducing an issue. To learn more, see [Using the Start Packet Capture Option](https://help.zscaler.com/zscaler-client-connector/enabling-packet-capture-zscaler-client-connector).
+
+[Image: Actions you can perform on the Zscaler Client Connector Troubleshooting screen for iOS devices]
+
+## Logs
+
+This section displays the following log options:
+
+- **Export Logs**: Tap this option to export logs to a ZIP file, then email that file to your organization’s support admin.
+- **Clear Logs**: Tap **Clear**to clear stored logs.
+- **Log Mode**: Change the mode in which the app generates logs. The change is effective for that connection session only. At the start of the next connection session, the app returns to the default log mode set by your organization. The following is a description of each log mode.
+  - **Error**: Logs only when the app encounters an error and functionality is affected.
+  - **Warn**: Logs when the app is functioning but is encountering potential issues or when conditions for the Error log mode are met.
+  - **Info**: Logs general app activity or when conditions for the Warn log mode are met.
+  - **Debug**: Logs all app activity that could assist Zscaler Support in debugging issues or when conditions for the info log mode are met.
+
+[Image: Managing Logs on the Zscaler Client Connector Troubleshooting screen for iOS devices]
 
 ## Actions
 
@@ -1093,13 +1276,13 @@ To upload the custom certificate:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/using-fiddler-zscaler-client-connector","lastmod":"2026-11-24T16:27Z","nid":"1333356"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/using-fiddler-zscaler-client-connector","lastmod":"2026-11-30T15:40Z","nid":"1333356"} -->
 ## Using Fiddler with Zscaler Client Connector
 
 - Source: https://help.zscaler.com/zscaler-client-connector/using-fiddler-zscaler-client-connector
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Interoperability > Using Fiddler with Zscaler Client Connector
-- Last modified: 2026-11-24T16:27Z
+- Last modified: 2026-11-30T15:40Z
 - Summary: How to configure Zscaler Client Connector to use the Telerik Fiddler application.
 
 To use the Telerik Fiddler application with Zscaler Client Connector, you must configure Zscaler Client Connector to use a PAC file to point to a specific port. Then, you must ensure that Fiddler is listening to that port.
@@ -1162,8 +1345,8 @@ The forwarding profile in this example is Fiddler.
 
 You must configure the app profile with the following settings:
 
-- In the **General** section, the **Rule Order** must be **1**, and the app profile must be enabled by selecting **Enabled** for **Status**. [Image: Enter the rule order and enable the rule]
-- In the **Traffic Steering** section, on the **PAC and Proxy** tab, under **Proxy Configuration**, the **Disable Loopback Restriction** option must be enabled. [Image: Select the Disable Loopback Restriction option]
+- In the **General** section, for **Rule Order**, select **1** from the drop-down menu. For **Status**, select **Enabled** to enable the app profile. [Image: Enter the rule order and enable the rule]
+- In the **Traffic Steering** section, on the **PAC and Proxy** tab, under **Proxy Configuration**, enable the **Disable Loopback Restriction** option. [Image: Select the Disable Loopback Restriction option]
 
 To configure Fiddler:
 
@@ -1336,14 +1519,16 @@ If you are using Zscaler Client Connector with Cisco AnyConnect on macOS Catalin
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/using-zscaler-client-connector-classic-ui","lastmod":"2026-10-20T08:32Z","nid":"1361641"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/using-zscaler-client-connector-classic-ui","lastmod":"2026-12-03T08:55Z","nid":"1361641"} -->
 ## Using Zscaler Client Connector in the Classic UI
 
 - Source: https://help.zscaler.com/zscaler-client-connector/using-zscaler-client-connector-classic-ui
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > End User Guide for the Classic UI > Using Zscaler Client Connector in the Classic UI
-- Last modified: 2026-10-20T08:32Z
+- Last modified: 2026-12-03T08:55Z
 - Summary: Information on Zscaler Client Connector and its features for the supported versions of OS in the Classic UI
+
+[Watch a video about Using Zscaler Client Connector.](https://fast.wistia.net/embed/iframe/g4bd3u21b2)
 
 This article provides information about the Classic UI version of the app available with Zscaler Client Connector versions earlier than 5.0. To learn more about the Modern UI version of the app available with Zscaler Client Connector version 5.0, see [Using Zscaler Client Connector in the Modern UI](https://help.zscaler.com/zscaler-client-connector/using-zscaler-client-connector-modern-ui).
 
@@ -1533,18 +1718,18 @@ Press and hold the icon to display the following options:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/using-zscaler-client-connector-modern-ui","lastmod":"2026-11-27T06:06Z","nid":"1546617"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/using-zscaler-client-connector-modern-ui","lastmod":"2026-12-03T17:45Z","nid":"1546617"} -->
 ## Using Zscaler Client Connector in the Modern UI
 
 - Source: https://help.zscaler.com/zscaler-client-connector/using-zscaler-client-connector-modern-ui
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > End User Guide for the Modern UI > Using Zscaler Client Connector in the Modern UI
-- Last modified: 2026-11-27T06:06Z
+- Last modified: 2026-12-03T17:45Z
 - Summary: Information on Zscaler Client Connector and its features for the supported versions of OS using the Modern UI.
 
 ## Overview
 
-Zscaler Client Connector is an application installed on your device to ensure that your internet traffic and access to your organization's internal apps are secure and in compliance with your organization’s policies, even when you're off your corporate network.
+Zscaler Client Connector is an application installed on your device to ensure that your internet traffic and access to your organization's internal apps are secure and in compliance with your organization's policies, even when you're off your corporate network.
 
 No matter where you're accessing the web, Zscaler Client Connector ensures that your traffic is forwarded to and protected by the [Internet & SaaS](https://help.zscaler.com/zia/understanding-zscaler-cloud-architecture) service. You might also have the following services enabled:
 
@@ -1561,6 +1746,8 @@ After you log in with your user ID and complete a one-step device enrollment pro
 After you enroll with the Zscaler service, you can access and use the app in multiple ways, depending on your device's OS:
 
 - Windows
+- macOS
+- iOS
 
 To learn more about the tasks you can perform with Zscaler Client Connector, see the following articles:
 
@@ -1568,7 +1755,6 @@ To learn more about the tasks you can perform with Zscaler Client Connector, see
 - [Viewing Information About Private Access on Zscaler Client Connector in the Modern UI](https://help.zscaler.com/zscaler-client-connector/viewing-information-about-private-access-zscaler-client-connector-modern-ui)
 - [Viewing Information About Internet & SaaS on Zscaler Client Connector in the Modern UI](https://help.zscaler.com/zscaler-client-connector/viewing-information-about-internet-saas-zscaler-client-connector-modern-ui)
 - [Viewing Information About Digital Experience on Zscaler Client Connector in the Modern UI](https://help.zscaler.com/zscaler-client-connector/viewing-information-about-digital-experience-zscaler-client-connector-modern-ui)
-- [in the Modern UI](https://help.zscaler.com/zscaler-client-connector/viewing-information-about-data-protection-zscaler-client-connector-modern-ui)
 - [Troubleshooting Zscaler Client Connector in the Modern UI](https://help.zscaler.com/zscaler-client-connector/troubleshooting-zscaler-client-connector-modern-ui)
 
 Zscaler Client Connector displays an icon in the system tray:
@@ -1583,14 +1769,14 @@ You can click the icon to display the home screen along with the following optio
   - **Green**: All enabled services are connected and active.
   - **Orange**: One or more of the enabled services requires user action (e.g., authentication).
   - **Blue**: One or more of the enabled services is currently unavailable. An additional message displays with more information (e.g., the internet isn't connected or a service is in the process of connecting).
-- **Notifications**: Click the **Notifications** icon to open the app and view the Notifications window. If you have pending notifications, a red number displays on the Notifications icon indicating the number of notifications.
-- **Settings**: Click the **Settings** icon to open the app and view the Troubleshooting window.
+- **Notifications**: Click the **Notifications** icon to open the app and view the **Notifications** window. If you have pending notifications, a red number displays on the Notifications icon indicating the number of notifications.
+- **Settings**: Click the **Settings** icon to open the app and view the **Troubleshooting** window.
 
-You can click anywhere in the home screen to open the app and view the Overview window:
+You can click the orb to open the app and view the **Overview** window.
 
-- Click the **Sign Out** option to sign out of Zscaler Client Connector. You might be required to enter a password your organization's admin has set for the app. If you sign out of the app, you must complete enrollment again when you log back in. Clicking the **Exit** icon on the top-right corner of the app closes the app but does not sign you out, and the services continue to run.
+- Click the **Sign Out** option to sign out from Zscaler Client Connector. You might be required to enter a password your organization's admin has set for the app. If you sign out from the app, you must complete enrollment again when you log back in. Clicking the **Exit** icon on the top-right corner of the app closes the app but does not sign you out, and the services continue to run.
 - Click **Service Details** to view details about the specific enabled services.
-- Click **Notifications** to view the Notifications window.
+- Click **Notifications** to view the list of pop-up notifications that occurred on your device.
 - Click **Settings** to access the following options:
   - **Notifications**: Control how Zscaler Client Connector displays your notifications.
   - **Troubleshooting**: Perform troubleshooting actions (e.g., restarting services or reporting an issue).
@@ -1601,6 +1787,75 @@ The Overview window displays services your organization subscribes to. The follo
 The app might display in a language other than English based on your system language. To learn more, see [Localization Support](https://help.zscaler.com/zscaler-client-connector/localization-support).
 
 [Image: The features of Zscaler Client Connector for Windows]
+
+Zscaler Client Connector displays an icon in the menu bar:
+
+[Image: The Zscaler Client Connector icon in the menu bar]
+
+You can click the icon to display the home screen along with the following options:
+
+- **Status Check**: View the Status Orb to view the status of the security services. Possible options include:
+  - **Green**: All enabled services are connected and active.
+  - **Orange**: One or more of the enabled services requires user action (e.g., authentication).
+  - **Blue**: One or more of the enabled services is currently unavailable. An additional message displays with more information (e.g., the internet isn't connected or a service is in the process of connecting).
+- **Notifications**: Click the **Notifications** icon to open the app and view the **Notifications** window. If you have pending notifications, a red number displays on the Notifications icon indicating the number of notifications.
+- **Settings**: Click the **Menu** icon to open the app and view the **Troubleshooting** window.
+
+[Image: The Zscaler Client Connector icon in the menu bar]
+
+You can click the orb to open the app and view the **Overview** window.
+
+- Click the **Sign Out** option to sign out from Zscaler Client Connector. You might be required to enter a password your organization's admin has set for the app. If you sign out from the app, you must complete enrollment again when you log back in. Clicking the **Exit** icon on the top left-side corner of the app closes the app but does not sign you out, and the services continue to run.
+- Click **Service Details** to view details about the specific enabled services.
+- Click **Notifications** to view the list of pop-up notifications that occurred on your device.
+- Click **Settings** to access the following options:
+  - **Notifications**: Control how Zscaler Client Connector displays your notifications.
+  - **Troubleshooting**: Perform troubleshooting actions (e.g., restarting services or reporting an issue).
+  - **Application**: View information about Zscaler Client Connector.
+
+The Overview window displays services your organization subscribes to. The following image shows that an organization has subscribed to the Internet & SaaS, Private Access, Digital Experience, and Data Protection services. If your organization is not subscribed to one of these services, you do not see that option.
+
+The app might display in a language other than English based on your system language. To learn more, see [Localization Support](https://help.zscaler.com/zscaler-client-connector/localization-support).
+
+[Image: The features of Zscaler Client Connector for macOS]
+
+Zscaler Client Connector displays an icon on the device’s home screen, as shown in the following image:
+
+[Image: Zscaler Client Connector icon on the home screen for iOS devices]
+
+You can tap the icon to display the home screen along with the following options:
+
+- **Status Check**: Use the Status Orb to view the status of the security services. Possible options include:
+  - **Green**: All enabled services are connected and active.
+  - **Orange**: One or more of the enabled services requires user action (e.g., authentication).
+  - **Blue**: One or more of the enabled services is trying to connect to one or more services. An additional message displays more information (e.g., the internet isn’t connected, or a service is in the process of connecting).
+
+[Image: Android Status Orb in Connecting status]
+
+- **Settings**: Tap the **Settings**icon to open the app and view the Notification settings, Troubleshooting, and Application settings screens.
+- **Notifications**: Tap the **Notifications** icon to open the app and view the Notifications screen. If you have pending notifications, a red number displays on the Notifications icon indicating the number of notifications.
+
+In the Modern UI, you can swipe to navigate between screens, along with tapping the screen.
+
+To navigate the app from the home screen:
+
+- **Service Status**: Swipe up on the **Status Orb** or tap the **Status Orb** to view the Service Status screen, which displays services your organization subscribes to. The following image shows that an organization has subscribed to the Internet & SaaS and Digital Experience services. If your organization is not subscribed to one of these services, you do not see that option. Swipe down or tap to return to the home screen.
+
+Tapping the **X** icon in the top left corner of the app closes the app but does not sign you out, and the services continue to run.
+
+[Image: Service Status screen for iOS devices]
+
+- **Settings**: Swipe left on the **Status Orb** or tap the **Status Orb** to go to the Settings screen. On the Settings screen, you can manage the following options:
+  - **Notifications**: Control how Zscaler Client Connector displays your notifications.
+  - **Troubleshooting**: Perform troubleshooting actions (e.g., restarting services or reporting an issue).
+  - **Application Info**: View information about Zscaler Client Connector.
+  - **Theme**: Select **Light**or **Dark**, or select **Automatic**to have Zscaler Client Connector follow your device’s theme setting.
+
+Tap **Sign Out**to sign out of Zscaler Client Connector. You might be required to enter a password your organization's admin has set for the app. If you sign out of the app, you must complete enrollment again when you log back in.
+
+[Image: iOS Settings screen]
+
+The app might display in a language other than English based on your system language. To learn more, see [Localization Support](https://help.zscaler.com/zscaler-client-connector/localization-support).
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -1684,13 +1939,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/using-zscaler-notification-framework","lastmod":"2026-11-11T15:33Z","nid":"1392841"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/using-zscaler-notification-framework","lastmod":"2026-12-04T13:44Z","nid":"1392841"} -->
 ## Using the Zscaler Notification Framework
 
 - Source: https://help.zscaler.com/zscaler-client-connector/using-zscaler-notification-framework
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Administration > Zscaler Client Connector Notifications > Using the Zscaler Notification Framework
-- Last modified: 2026-11-11T15:33Z
+- Last modified: 2026-12-04T13:44Z
 - Summary: Information on the Zscaler Notifications Framework for Zscaler Client Connector.
 
 This article provides an overview of the Zscaler Notification Framework that, when enabled, overrides the Windows-based and macOS-based notification systems. Only administrators can enable and disable the Zscaler Notification Framework in the Zscaler Admin Console.
@@ -1711,15 +1966,15 @@ This feature is required for Data Loss Prevention (DLP) notifications. To learn 
 To enable the Zscaler Notification Framework on Windows devices:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Infrastructure** > **Client Connector** > **Windows**.
-2. On the **App Profiles** tab, click **Add Windows Policy**. The **Add Windows Policy** window appears.
-3. In the **Add Windows Policy** window, enable **Use Zscaler Notification Framework**. [Image: Use Zscaler Notification Framework option]
+2. On the **App Profiles** tab, click **Add Windows Policy**. The **Add Windows Policy** drawer appears.
+3. In the **Add Windows Policy** drawer, enable **Use Zscaler Notification Framework**. [Image: Use Zscaler Notification Framework option]
 4. Click **Save**.
 
 To enable the Zscaler Notification Framework on macOS devices:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Infrastructure** > **Client Connector** > **macOS**.
-2. On the **App Profiles** tab, click **Add macOS Policy**. The **Add macOS Policy** window appears.
-3. In the **Add macOS Policy** window, enable **Use Zscaler Notification Framework**. [Image: Use Zscaler Notification Framework option]
+2. On the **App Profiles** tab, click **Add macOS Policy**. The **Add macOS Policy** drawer appears.
+3. In the **Add macOS Policy** drawer, enable **Use Zscaler Notification Framework**. [Image: Use Zscaler Notification Framework option]
 4. Click **Save**.
 <!-- /ZS-ARTICLE -->
 
@@ -1813,13 +2068,13 @@ If you want to delay a rollout beyond the 180-day maximum (e.g., you encountered
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/viewing-device-fingerprint-enrolled-device","lastmod":"2026-11-09T11:59Z","nid":"1317631"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/viewing-device-fingerprint-enrolled-device","lastmod":"2026-12-02T05:47Z","nid":"1317631"} -->
 ## Viewing Device Fingerprint for an Enrolled Device
 
 - Source: https://help.zscaler.com/zscaler-client-connector/viewing-device-fingerprint-enrolled-device
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Monitoring Usage > Viewing Device Fingerprint for an Enrolled Device
-- Last modified: 2026-11-09T11:59Z
+- Last modified: 2026-12-02T05:47Z
 - Summary: How to view device fingerprint information for enrolled devices in the Zscaler Client Connector Portal.
 
 From the Zscaler Admin Console, you can view device fingerprint information for [enrolled devices](https://help.zscaler.com/zscaler-client-connector/about-enrolled-devices).
@@ -1880,7 +2135,7 @@ See image.
   - **Zscaler Deception Enabled**: Displays **True**if the user is entitled for the Deception service in Zscaler Client Connector. Displays **False**if the user is not entitled for the Deception service in Zscaler Client Connector.
   - **Zscaler Deception Health**: Displays **Active**if Zscaler Client Connector is connected to Deception. Displays **Inactive**if Zscaler Client Connector is not connected to Deception.
   - **Last Seen Connected to Zscaler Deception**: The last known date and time of connection to Deception.
-  - **DC Location Method**: Displays **Source IP** if MaxMind’s GeoIP was used to find the nearest data center. Displays **Device Geolocation** if [Use Endpoint Location for Zscaler DC Selection](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles#advanced) is enabled and the user’s location services were used to find the nearest data center. Applies to Zscaler Client Connector version 4.8 and later for Windows only.
+  - **DC Location Method**: Displays **Source IP** if MaxMind’s GeoIP was used to find the nearest service location. Displays **Device Geolocation** if [Use Endpoint Location for Zscaler DC Selection](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles#advanced) is enabled and the user’s location services were used to find the nearest service location. Applies to Zscaler Client Connector version 4.8 and later for Windows only.
 
 See image.
 
@@ -2219,18 +2474,19 @@ This section displays the following troubleshooting information:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/viewing-information-about-digital-experience-zscaler-client-connector-modern-ui","lastmod":"2026-11-16T18:15Z","nid":"1546661"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/viewing-information-about-digital-experience-zscaler-client-connector-modern-ui","lastmod":"2026-12-01T11:16Z","nid":"1546661"} -->
 ## Viewing Information About Digital Experience on Zscaler Client Connector in the Modern UI
 
 - Source: https://help.zscaler.com/zscaler-client-connector/viewing-information-about-digital-experience-zscaler-client-connector-modern-ui
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > End User Guide for the Modern UI > Viewing Information About Digital Experience on Zscaler Client Connector in the Modern UI
-- Last modified: 2026-11-16T18:15Z
+- Last modified: 2026-12-01T11:16Z
 - Summary: Information on the Digital Experience window on Zscaler Client Connector.
 
 This article provides an overview of the Digital Experience screen of Zscaler Client Connector. This screen features connectivity information and troubleshooting options for [Digital Experience](https://help.zscaler.com/zdx/what-is-zscaler-digital-experience).
 
 - Windows
+- macOS
 - iOS
 - Android
 - Android on ChromeOS
@@ -2257,6 +2513,27 @@ This section displays the following troubleshooting information:
 - **Restart ZDX Services**: Click **Restart** to restart the core services for Digital Experience monitoring.
 
 [Image: Perform Troubleshooting actions in the Digital Experience window]
+
+## Connectivity
+
+This section displays the following connectivity information:
+
+- **Service Status**: Displays the app connection status. Click **Turn Off** if you want to turn off the Zscaler Tunnel (Z-Tunnel) and disable the Digital Experience (ZDX) service while remaining logged in to the app. A password might be required if configured by your IT admin. The Digital Experience service is disabled until you click **Turn On**.
+- **Authentication Status**: Displays the current authentication state, i.e., whether you are currently authenticated or not.
+- **Time Connected**: Displays your initial connection time for the present session.
+- **ZDX Service Version**: Displays the Digital Experience version your organization is using.
+- **Server**: Displays the IP Address of the server to which your traffic is being forwarded.
+
+[Image: View Zero Trust Connectivity details in the Digital Experience window]
+
+## Troubleshooting
+
+This section displays the following troubleshooting information:
+
+- **Clear ZDX Data**: Click **Clear** to remove historical data collected by Digital Experience.
+- **Restart ZDX Services**: Click **Restart** to restart the core services for Digital Experience monitoring.
+
+[Image: View Zero Trust Connectivity details in the Digital Experience window]
 
 ## Zero Trust Connectivity
 
@@ -2323,18 +2600,19 @@ This section displays the following troubleshooting information:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/viewing-information-about-internet-saas-zscaler-client-connector-modern-ui","lastmod":"2026-11-16T17:57Z","nid":"1546639"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/viewing-information-about-internet-saas-zscaler-client-connector-modern-ui","lastmod":"2026-12-01T11:13Z","nid":"1546639"} -->
 ## Viewing Information About Internet & SaaS on Zscaler Client Connector in the Modern UI
 
 - Source: https://help.zscaler.com/zscaler-client-connector/viewing-information-about-internet-saas-zscaler-client-connector-modern-ui
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > End User Guide for the Modern UI > Viewing Information About Internet & SaaS on Zscaler Client Connector in the Modern UI
-- Last modified: 2026-11-16T17:57Z
+- Last modified: 2026-12-01T11:13Z
 - Summary: Information on the Internet & SaaS page of the Zscaler Client Connector in the Modern UI
 
 This article provides an overview of theInternet & SaaS (ZIA) window on Zscaler Client Connector for different OSs. This window features connectivity information and traffic statistics for [Internet & SaaS](https://help.zscaler.com/zia/understanding-zscaler-cloud-architecture).
 
 - Windows
+- macOS
 - iOS
 - Android
 - Android on ChromeOS
@@ -2355,6 +2633,30 @@ This section displays the following connectivity information:
 - **Client**: Displays your client IP address.
 
 [Image: View Connectivity details in the Internet & SaaS window]
+
+## Statistics
+
+This section displays the following traffic statistics:
+
+- **Total Traffic Sent:** Displays, in real time, bytes of traffic sent from your computer through the app.
+- **Total Traffic Received**: Displays, in real time, bytes of traffic received by your computer through the app.
+
+[Image: View Statistics details in the Internet & SaaS window]
+
+This window includes the following features on macOS devices.
+
+## Connectivity
+
+This section displays the following connectivity information:
+
+- **Service Status**: Displays the app connection status. Click **Turn Off** if you want to disable the Internet & SaaS service while remaining logged in to the app. A password might be required if configured by your IT admin. The Internet & SaaS service is disabled until you click **Turn On**.
+- **Time Connected**: Displays your initial connection time for the present session.
+- **Network Type**: Displays the type of network you are connected to (Trusted Network, VPN Trusted Network, Split VPN Trusted Network, or Off-Trusted Network).
+- **Tunnel Version**: Displays the version of the Zscaler Tunnel (Z-Tunnel) that Zscaler Client Connector forwards your traffic through.
+- **Client**: Displays your client IP address.
+- **Server**: Displays the IP address of the server to which your traffic is being forwarded.
+
+[Image: View Zero Trust Connectivity details in the Internet & SaaS window]
 
 ## Statistics
 
@@ -2806,18 +3108,20 @@ This section displays the following traffic statistics:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/viewing-information-about-private-access-zscaler-client-connector-modern-ui","lastmod":"2026-10-30T14:32Z","nid":"1546638"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/viewing-information-about-private-access-zscaler-client-connector-modern-ui","lastmod":"2026-12-03T18:02Z","nid":"1546638"} -->
 ## Viewing Information About Private Access on Zscaler Client Connector in the Modern UI
 
 - Source: https://help.zscaler.com/zscaler-client-connector/viewing-information-about-private-access-zscaler-client-connector-modern-ui
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > End User Guide for the Modern UI > Viewing Information About Private Access on Zscaler Client Connector in the Modern UI
-- Last modified: 2026-10-30T14:32Z
+- Last modified: 2026-12-03T18:02Z
 - Summary: Information on the Private Access window on Zscaler Client Connector.
 
 This article provides an overview of the Private Access(ZPA) window of Zscaler Client Connector for different OSs. This screen features connectivity information and traffic statistics for [Private Access](https://help.zscaler.com/zpa/what-zscaler-private-access).
 
 - Windows
+- macOS
+- iOS
 - Android
 - Android on ChromeOS
 
@@ -2848,6 +3152,58 @@ This section displays the following traffic statistics:
 - **Total Traffic Received**: Displays, in real time, bytes of traffic received by your computer through the Z-Tunnel.
 
 [Image: View Statistics details in the Private Access window]
+
+This window includes the following features on macOS devices.
+
+## Zero Trust Connectivity
+
+This section displays the following connectivity information:
+
+- **Service Status**: Displays the app connection status. Click **Turn Off** if you want to turn off the Zscaler Tunnel (Z-Tunnel) and disable the Private Access service while remaining logged in to the app. A password might be required if configured by your IT admin. The Private Access service is disabled until you click **Turn On**.
+- **Authentication Status**: Displays the current authentication state (i.e., whether you are currently authenticated or not).
+- **Authenticate Early**: Click **Authenticate Early** to reauthenticate Private Access before your authentication expires.
+- **Time Connected**: Displays your initial connection time for the present session.
+- **Network Type**: Displays the type of network you are connected to (Trusted Network, VPN-Trusted Network, Split VPN-Trusted Network, or Off-Trusted Network).
+- **Tunnel Protocol**: Displays the type of tunnel and the associated protocol.
+- **Client**: Displays the local IP address of your device.
+- **Server**: Displays the IP address of the server to which your traffic is being forwarded.
+
+[Image: View Zero Trust Connectivity information in the Private Access macOS window]
+
+## Statistics
+
+This section displays the following traffic statistics:
+
+- **Total Traffic Sent**: Displays, in real time, bytes of traffic sent from your computer through the Z-Tunnel.
+- **Total Traffic Received**: Displays, in real time, bytes of traffic received by your computer through the Z-Tunnel.
+
+[Image: View Statistics information in the Private Access macOS window]
+
+This screen includes the following features on iOS devices.
+
+## Zero Trust Connectivity
+
+This section displays the following connectivity information:
+
+- **Service Status**: Displays the app connection status. Tap **Turn Off** if you want to turn off the Zscaler Tunnel (Z-Tunnel) and disable the Private Access service while remaining logged in to the app. A password might be required if configured by your IT admin. The Private Access service is disabled until you tap **Turn On**.
+- **Authentication Status**: Displays the current authentication state (i.e., whether you are currently authenticated or not).
+- **Authenticate Early**: Tap **Authenticate Early** to reauthenticate Private Access before your authentication expires.
+- **Time Connected**: Displays your initial connection time for the present session.
+- **Network Type:** Displays the type of network you are connected to (Trusted Network, VPN-Trusted Network, Split VPN-Trusted Network, or Off-Trusted Network).
+- **Tunnel Protocol**: Displays the protocol used for the tunnel.
+- **Client:**Displays the local IP address of your device.
+- **Server:** Displays the IP address of the server to which your traffic is being forwarded.
+
+[Image: Zero Trust Connectivity information on the iOS Private Access screen]
+
+## Statistics
+
+This section displays the following traffic statistics:
+
+- **Total Traffic Sent**: Displays, in real time, bytes of traffic sent from your computer through the Z-Tunnel.
+- **Total Traffic Received**: Displays, in real time, bytes of traffic received by your computer through the Z-Tunnel.
+
+[Image: Statistics information on the Private Access iOS screen]
 
 This screen includes the following features on Android devices.
 
@@ -3456,13 +3812,13 @@ This article provides a summary of all new features and enhancements released pe
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/zdx-module-release-summary-2026","lastmod":"2026-11-27T13:20Z","nid":"1534304"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/zdx-module-release-summary-2026","lastmod":"2026-12-04T10:11Z","nid":"1534304"} -->
 ## ZDX Module Release Summary (2026)
 
 - Source: https://help.zscaler.com/zscaler-client-connector/zdx-module-release-summary-2026
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Release Notes > Zscaler Client Connector - ZDX Module Release Notes (per OS) > ZDX Module Release Summary (2026)
-- Last modified: 2026-11-27T13:20Z
+- Last modified: 2026-12-04T10:11Z
 - Summary: Zscaler Client Connector ZDX module summary for updates deployed, per OS and version, in 2026.
 
 This article provides a summary of all new features and enhancements released per operating system (OS) for the Zscaler Digital Experience (ZDX) Module in the Zscaler Client Connector app.
@@ -3982,13 +4338,13 @@ The table below provides a list of error messages your users might see for Zscal
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/zscaler-client-connector-processes-allowlist","lastmod":"2026-11-29T06:06Z","nid":"1285511"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/zscaler-client-connector-processes-allowlist","lastmod":"2026-12-06T06:06Z","nid":"1285511"} -->
 ## Zscaler Client Connector Processes to Allowlist
 
 - Source: https://help.zscaler.com/zscaler-client-connector/zscaler-client-connector-processes-allowlist
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Interoperability > Zscaler Client Connector Processes to Allowlist
-- Last modified: 2026-11-29T06:06Z
+- Last modified: 2026-12-06T06:06Z
 - Summary: Information on Zscaler Client Connector binaries and processes that the users' devices should allowlist.
 
 Zscaler recommends that your users' devices have inbound rules that allow the Zscaler Client Connector binaries and processes.

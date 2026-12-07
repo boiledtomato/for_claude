@@ -1,7 +1,7 @@
 # Zscaler Help — Branch / Cellular / Cloud Connector (part 2)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-04 00:46 UTC
+Generated: 2026-12-07 12:05 UTC
 Articles in this file: 97
 
 ---
@@ -3603,13 +3603,13 @@ The following table provides information on how Zscaler Branch Connector handles
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/handling-dns-resolutions-zscaler-cloud-connector","lastmod":"2026-11-16T08:58Z","nid":"1443521"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/handling-dns-resolutions-zscaler-cloud-connector","lastmod":"2026-11-30T20:06Z","nid":"1443521"} -->
 ## Handling DNS Resolutions for Zscaler Cloud Connector
 
 - Source: https://help.zscaler.com/zero-trust-cloud/handling-dns-resolutions-zscaler-cloud-connector
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Deployment Management for Virtual Devices > Handling DNS Resolutions for Zscaler Cloud Connector
-- Last modified: 2026-11-16T08:58Z
+- Last modified: 2026-11-30T20:06Z
 - Summary: Information on how Zscaler Cloud Connector handles DNS resolution for various traffic forwarding methods.
 
 The following table provides information on how Zscaler Cloud Connector handles DNS resolutions for various traffic forwarding methods:
@@ -3934,13 +3934,13 @@ To install the Zero Trust SD-WAN Device 800:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/managing-cloud-branch-connector-upgrades","lastmod":"2026-11-17T09:21Z","nid":"1446991"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/managing-cloud-branch-connector-upgrades","lastmod":"2026-12-01T20:06Z","nid":"1446991"} -->
 ## Managing Cloud & Branch Connector Upgrades
 
 - Source: https://help.zscaler.com/zero-trust-cloud/managing-cloud-branch-connector-upgrades
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Deployment Management for Virtual Devices > Managing Cloud & Branch Connector Upgrades
-- Last modified: 2026-11-17T09:21Z
+- Last modified: 2026-12-01T20:06Z
 - Summary: Information on Zscaler Cloud & Branch Connector periodic software upgrades.
 
 When Cloud or Branch Connectors are deployed, the software is upgraded to the latest version. The upgrade patch can include OS upgrades and Zscaler software upgrades. OS upgrades do not happen in the same way other packages do. After the latest images are posted in the public cloud for Cloud Connector, you must create new deployments for the OS upgrade. The public cloud for Cloud Connector is hosted in the Zscaler Admin Console for download for Branch Connector virtual machines (VMs). The devices are reprovisioned with the latest images.
@@ -4032,13 +4032,13 @@ After confirmation, the key is immediately removed and invalidated.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/modifying-default-dns-control-rule","lastmod":"2026-11-01T23:52Z","nid":"1420546"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/modifying-default-dns-control-rule","lastmod":"2026-11-30T14:40Z","nid":"1420546"} -->
 ## Modifying the Default DNS Control Rule
 
 - Source: https://help.zscaler.com/zero-trust-cloud/modifying-default-dns-control-rule
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Forwarding > DNS Policies > Modifying the Default DNS Control Rule
-- Last modified: 2026-11-01T23:52Z
+- Last modified: 2026-11-30T14:40Z
 - Summary: How to modify the default DNS Control rule in the Zscaler Admin Console.
 
 The DNS Control policy has a default rule that allows all DNS traffic. The default rule always maintains the lowest precedence. You can modify its actions, but you cannot delete or duplicate it.
@@ -4047,7 +4047,7 @@ To modify the default DNS Control rule:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Cloud > Policy >** **DNS Forwarding**.
 2. Navigate to the default rule and click the **Edit**icon.
-3. Under **Action**, from the **Network Traffic** drop-down menu, select an option for the default rule.
+3. Under **Action**, from the drop-down menu, select an option for the default rule.
   - **Allow**: Allows DNS requests and responses that match the rule.
   - **Block**: Silently blocks all DNS requests and responses that match the rule.
   - **Resolved by ZPA**: Requests the Cloud or Branch Connector to resolve DNS requests using the IP pool. In the **IP Pool**field, you can select the default ZPA IP pool or any other IP pool from the drop-down menu.
@@ -4058,13 +4058,13 @@ To modify the default DNS Control rule:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/networking-flows-cloud-connector","lastmod":"2026-11-17T11:42Z","nid":"1452806"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/networking-flows-cloud-connector","lastmod":"2026-12-01T20:06Z","nid":"1452806"} -->
 ## Networking Flows for Cloud Connector
 
 - Source: https://help.zscaler.com/zero-trust-cloud/networking-flows-cloud-connector
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Deployment Management for Virtual Devices > Networking Flows for Cloud Connector
-- Last modified: 2026-11-17T11:42Z
+- Last modified: 2026-12-01T20:06Z
 - Summary: Information on Zscaler Cloud Connector networking flows via traffic forwarding and DNS forwarding.
 
 Every Zscaler Cloud Connector has a minimum of two network interfaces that communicate with the Zscaler cloud for different purposes.
@@ -4255,18 +4255,18 @@ edom_str has been added as a hex-encoded field.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/nss-feed-output-format-event-logs","lastmod":"2026-11-01T23:53Z","nid":"1459131"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/nss-feed-output-format-event-logs","lastmod":"2026-12-02T07:11Z","nid":"1459131"} -->
 ## NSS Feed Output Format: Event Logs
 
 - Source: https://help.zscaler.com/zero-trust-cloud/nss-feed-output-format-event-logs
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Nanolog Streaming Service > NSS Feeds > Formatting NSS Feeds > NSS Feed Output Format: Event Logs
-- Last modified: 2026-11-01T23:53Z
+- Last modified: 2026-12-02T07:11Z
 - Summary: Information about Event log fields that the Nanolog Streaming Service (NSS) sends to security information and event management (SIEM) systems.
 
 The Event NSS feed specifies the data from the Event logs that the Nanolog Streaming Service (NSS) sends to the security information and event management (SIEM) system. You can configure an NSS feed by including one or more fields. The fields and their values display in the NSS feed output.
 
-Zscaler Cloud Connector or Branch Connector generates the Event logs when a status change occurs for a Cloud Connector or Branch Connector health check, Zscaler data center reachability, a data plane health check, a software upgrade, a control plane health check, or a tunnel to Zscaler data centers.
+Zscaler Cloud Connector or Branch Connector generates the Event logs when a status change occurs for a Cloud Connector or Branch Connector health check, Zscaler service location reachability, a data plane health check, a software upgrade, a control plane health check, or a tunnel to Zscaler service locations.
 
 ## Event Log Attributes
 
@@ -4957,13 +4957,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/registering-virtual-private-cloud-google-cloud-platform-zero-trust-gateway","lastmod":"2026-11-01T23:53Z","nid":"1542803"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/registering-virtual-private-cloud-google-cloud-platform-zero-trust-gateway","lastmod":"2026-12-02T06:06Z","nid":"1542803"} -->
 ## Registering a Virtual Private Cloud with the Google Cloud Platform Zero Trust Gateway
 
 - Source: https://help.zscaler.com/zero-trust-cloud/registering-virtual-private-cloud-google-cloud-platform-zero-trust-gateway
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zero Trust Gateway Management > GCP Zero Trust Gateway Management > Registering a Virtual Private Cloud with the Google Cloud Platform Zero Trust Gateway
-- Last modified: 2026-11-01T23:53Z
+- Last modified: 2026-12-02T06:06Z
 - Summary: Information on how to register your virtual private cloud (VPC) with the Google Cloud Platform (GCP) Zero Trust Gateway.
 
 This article instructs you on how to route traffic from your Google Cloud virtual private cloud (VPC) through the Zscaler Google Cloud Platform (GCP) Zero Trust Gateway using Network Security Integration (NSI) in-band integration in the GCP console.
@@ -5216,13 +5216,13 @@ This article provides a summary of all new features and enhancements for Zscaler
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/release-upgrade-summary-2026","lastmod":"2026-11-16T04:10Z","nid":"1534301"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/release-upgrade-summary-2026","lastmod":"2026-12-02T07:13Z","nid":"1534301"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/zero-trust-cloud/release-upgrade-summary-2026
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Release Notes > Zero Trust Cloud Service Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-11-16T04:10Z
+- Last modified: 2026-12-02T07:13Z
 - Summary: Zero Trust Cloud (formerly Cloud & Branch Connector) Release Upgrade Summary for service updates deployed in 2026.
 
 This article provides a summary of all new features and enhancements for Zero Trust Cloud (formerly Cloud & Branch Connector). To see scheduled maintenance updates for your cloud, visit the [Trust Portal](https://trust.zscaler.com).
@@ -5230,13 +5230,13 @@ This article provides a summary of all new features and enhancements for Zero Tr
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/rotating-zscaler-service-account-passwords","lastmod":"2026-11-17T09:22Z","nid":"1532225"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/rotating-zscaler-service-account-passwords","lastmod":"2026-12-01T20:06Z","nid":"1532225"} -->
 ## Rotating Zscaler Service Account Passwords
 
 - Source: https://help.zscaler.com/zero-trust-cloud/rotating-zscaler-service-account-passwords
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Deployment Management for Virtual Devices > Rotating Zscaler Service Account Passwords
-- Last modified: 2026-11-17T09:22Z
+- Last modified: 2026-12-01T20:06Z
 - Summary: Information about rotating passwords on Cloud & Branch Connector.
 
 Zscaler Cloud & Branch Connector virtual devices contain a Zscaler Service Account called `zsroot`. This account is a privileged user that enables secure administrative access and management of the virtual device. In order to safeguard your organization, Zscaler strongly recommends implementing routine password rotation as a best practice.
@@ -5433,21 +5433,21 @@ From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admi
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/siem-integration-nss","lastmod":"2026-11-01T23:53Z","nid":"1455426"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/siem-integration-nss","lastmod":"2026-12-02T14:45Z","nid":"1455426"} -->
 ## SIEM Integration for NSS
 
 - Source: https://help.zscaler.com/zero-trust-cloud/siem-integration-nss
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Nanolog Streaming Service > SIEM Integration for NSS
-- Last modified: 2026-11-01T23:53Z
+- Last modified: 2026-12-02T14:45Z
 - Summary: Understanding SIEM Integration for NSS.
 
 Cloud NSS allows you to instantly stream logs from the Zscaler Admin Console directly into a compatible cloud-based security information and event management (SIEM) system. If you subscribe to Cloud NSS, you can enable direct cloud-to-cloud log streaming.
 
 There are two reliable log-delivery mechanisms in NSS:
 
-- NSS to SIEM: NSS buffers the logs in the VM memory to increase its resiliency to transient network issues between SIEM and NSS. If the connection drops, NSS replays logs from the buffer, according to the Duplicate Logs setting. For a list of SIEMs that integrate with the VM-based NSS, see[Integrating VM-Based NSS with SIEMs](https://help.zscaler.com/zia/integrating-vm-based-nss-siems).
-- Cloud NSS to SIEM: If the connectivity between the cloud and NSS is interrupted, NSS misses logs that arrived at the Nanolog cluster during the interruption, and they are not delivered to the SIEM. After the connection is restored, the NSS one-hour recovery allows the Nanolog to replay logs up to one hour prior. For a list of SIEMs that integrate with Cloud NSS, see [Integrating Cloud NSS with Cloud-Based SIEMs](https://help.zscaler.com/zia/integrating-cloud-nss-cloud-based-siems).
+- **NSS to SIEM**: NSS buffers the logs in the VM memory to increase its resiliency to transient network issues between SIEM and NSS. If the connection drops, NSS replays logs from the buffer, according to the Duplicate Logs setting. For a list of SIEMs that integrate with the VM-based NSS, see [Integrating VM-Based NSS with SIEMs](https://help.zscaler.com/zia/integrating-vm-based-nss-siems).
+- **Cloud NSS to SIEM**: If the connectivity between the cloud and NSS is interrupted, NSS misses logs that arrived at the Nanolog cluster during the interruption, and they are not delivered to the SIEM. After the connection is restored, the NSS one-hour recovery allows the Nanolog to replay logs up to one hour prior. For a list of SIEMs that integrate with Cloud NSS, see [Integrating Cloud NSS with Cloud-Based SIEMs](https://help.zscaler.com/zia/integrating-cloud-nss-cloud-based-siems).
 
 For Cloud & Branch Connector, consider only the NSS for Firewall configurations in the integration guides and ignore the NSS for Web configurations because they are not applicable.
 <!-- /ZS-ARTICLE -->
@@ -5538,13 +5538,13 @@ The Zscaler service provides real-time log consolidation across the globe, so yo
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/step-step-configuration-guide-zscaler-client-connector-vdi","lastmod":"2026-11-25T20:06Z","nid":"1472246"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/step-step-configuration-guide-zscaler-client-connector-vdi","lastmod":"2026-12-01T22:14Z","nid":"1472246"} -->
 ## Step-by-Step Configuration Guide for Zscaler Client Connector for VDI
 
 - Source: https://help.zscaler.com/zero-trust-cloud/step-step-configuration-guide-zscaler-client-connector-vdi
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Client Connector for VDI Management > Step-by-Step Configuration Guide for Zscaler Client Connector for VDI
-- Last modified: 2026-11-25T20:06Z
+- Last modified: 2026-12-01T22:14Z
 - Summary: Information on the configuration tasks an organization must complete to begin using Zscaler Client Connector for VDI.
 
 This guide takes you step-by-step through the configuration tasks you must complete to begin using Zscaler Client Connector for Virtual Desktop Infrastructure (VDI) for your organization.
@@ -5595,6 +5595,8 @@ For Branch Connector deployment, see the following articles:
 - [Deploying Branch Connector with Linux KVM](https://help.zscaler.com/cloud-branch-connector/deploying-branch-connector-linux-kvm)
 
 If you leverage load balancers to distribute traffic to Cloud Connector or Branch Connector, Zscaler recommends using source IP address affinity (2-tuple) hashing.
+
+Zscaler supports only network load balancers and not DNS-based load balancing such as F5 BIG-IP Global Traffic Manager (GTM) between Zscaler Client Connector for VDI and Cloud & Branch Connectors.
 
 The Cloud Connector and Branch Connector instances require only outbound connections to the Zscaler cloud. They do not require any inbound connections to your network from the Zscaler cloud. For user authentication, Zscaler Client Connector for VDI communicates with the Zscaler cloud using TCP/443. It also requires UDP/7443 to be open between the application software and the Cloud Connector or Branch Connector. This is how Zscaler Client Connector for VDI tunnels traffic to the Cloud Connector or Branch Connector. UDP/7443 to the Cloud Connector or Branch Connector and TCP/443 to the Zscaler cloud are required. Additionally, Zscaler Client Connector for VDI connects on TCP 9090 to the Cloud Connector service endpoint for policy updates. To view the outbound access requirements for your specific account, go to the following URL: https://config.zscaler.com/<Zscaler Cloud Name>/cloud-branch-connector.
 
@@ -5917,13 +5919,13 @@ Gather the following information to respond to Terraform deployment wizard promp
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/supported-regions-zero-trust-gateways","lastmod":"2026-11-01T23:53Z","nid":"1538721"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/supported-regions-zero-trust-gateways","lastmod":"2026-12-02T06:06Z","nid":"1538721"} -->
 ## Supported Regions for Zero Trust Gateways
 
 - Source: https://help.zscaler.com/zero-trust-cloud/supported-regions-zero-trust-gateways
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zero Trust Gateway Management > Supported Regions for Zero Trust Gateways
-- Last modified: 2026-11-01T23:53Z
+- Last modified: 2026-12-02T06:06Z
 - Summary: Information about the supported regions for Zscaler Zero Trust Gateways in the Zscaler Admin Console.
 
 Zscaler Zero Trust Gateways are supported in the following regions:
@@ -5977,13 +5979,13 @@ If you are interested in support for a region that is currently unavailable, con
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/troubleshooting-cloud-connector-amazon-web-services","lastmod":"2026-11-23T14:57Z","nid":"1420646"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/troubleshooting-cloud-connector-amazon-web-services","lastmod":"2026-12-02T07:12Z","nid":"1420646"} -->
 ## Troubleshooting Cloud Connector with Amazon Web Services
 
 - Source: https://help.zscaler.com/zero-trust-cloud/troubleshooting-cloud-connector-amazon-web-services
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Troubleshooting > Troubleshooting Cloud Connector with Amazon Web Services
-- Last modified: 2026-11-23T14:57Z
+- Last modified: 2026-12-02T07:12Z
 - Summary: Information on various issue that may occur in the Zscaler Cloud Connector and their solutions.
 
 This article provides troubleshooting information and guidelines for [Cloud Connector deployment in Amazon Web Services (AWS)](https://help.zscaler.com/cloud-branch-connector/deploying-cloud-connector-amazon-web-services). You can review issues and corresponding solutions for Zscaler Cloud Connector.
@@ -6016,7 +6018,7 @@ The deployed Cloud Connector might not be visible in the Zscaler Admin Console f
 | --- | --- |
 | AWS Cloud Connector is in the wrong geolocation in the Zscaler Admin Console. | Ensure that the Cloud Connector Service Interface is associated with the correct NAT gateway and that the NAT gateway has the correct elastic IP address assigned. If you are not using a NAT gateway, ensure that the public or elastic IP associated with the elastic network interface (ENI) of Cloud Connector is correct. |
 | AWS Cloud Connector is in an inactive state. | Verify the following: The registration and policy fetch are correct. To check, contact Zscaler Support.; The Cloud Connector instance is up and running within the AWS Management Console.; The Zscaler Admin Console can be reached from your VPC/Subnet.; AWS Secrets Manager has the correct secret credentials in case of a secrets rotation.; The network is connected. Verify by checking the route tables, NAT gateway, and internet gateway configurations.; The security group or network ACL is not blocking the Cloud Connector TCP/UDP 443. |
-| The Internet & SaaS gateway IP address in the Zscaler Admin Console is not populated, and the tunnel is not established. | Verify the following: The service security group is not blocking access to the management interface (TCP/UDP 443) and the network ACL. You can find a list of Zscaler IP addresses here: [https://config.zscaler.com](http://config.zscaler.com); In the Zscaler Admin Console, check the Internet & SaaS gateway configuration. Ensure that **Gateway configuration** is set to **Auto** or **Manual** (with the proper Data Center set), or in the case of Override, the proper IP Address is input.; The PAC file for pac.<cloudname>.net is reachable from the customer's VPC or subnet. |
+| The Internet & SaaS gateway IP address in the Zscaler Admin Console is not populated, and the tunnel is not established. | Verify the following: The service security group is not blocking access to the management interface (TCP/UDP 443) and the network ACL. You can find a list of Zscaler IP addresses here: [https://config.zscaler.com](http://config.zscaler.com); In the Zscaler Admin Console, check the Internet & SaaS gateway configuration. Ensure that **Gateway configuration** is set to **Auto** or **Manual** (with the proper Service Location set), or in the case of Override, the proper IP Address is input.; The PAC file for pac.<cloudname>.net is reachable from the customer's VPC or subnet. |
 | Cloud Connector could not enroll in Private Access. | If the user deploys more than 100 Cloud Connectors within a group and within the same VPC or availability zone, then the Private Access enrollment fails. Contact Zscaler Support. |
 | AWS Cloud Connector does not have an assigned Private Access Private Service Edge or Private Access Public Service Edge IP address, resulting in a DNS or reachability issue. | Verify the following: The DNS to ec2br.prod.zpath.net is resolvable from the Cloud Connector.; The connection to TCP/UDP port 443 is allowed in the network ACL. You can find a list of Zscaler IP addresses here: [https://config.zscaler.com](http://config.zscaler.com) |
 
@@ -6830,13 +6832,13 @@ The following are the tunnel data types and their filters:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/tunnel-insights-logs-columns","lastmod":"2026-11-01T23:52Z","nid":"1420681"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/tunnel-insights-logs-columns","lastmod":"2026-12-02T07:12Z","nid":"1420681"} -->
 ## Tunnel Insights Logs: Columns
 
 - Source: https://help.zscaler.com/zero-trust-cloud/tunnel-insights-logs-columns
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Analytics & Monitoring > Insights > Logs > Tunnel Insights Logs: Columns
-- Last modified: 2026-11-01T23:52Z
+- Last modified: 2026-12-02T07:12Z
 - Summary: Information on the different columns in the Tunnel Insights Logs page in the Zscaler Zscaler Admin Console.
 
 You can customize your tunnel logs using the columns. To learn more about logs, see [About Insights Logs](https://help.zscaler.com/cloud-branch-connector/about-insights-logs).
@@ -6850,7 +6852,7 @@ From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admi
 - **Cipher**: The ciphers used for the control and data channel of the tunnel.
 - **Cipher Protocol**:The protocol that is used by the tunnel (i.e., TLS or DTLS).
 - **Cloud Connector Instance**: The specific Zscaler software instance from which you want to view the DNS logs.
-- **Data Center**: The data center associated with the tunnel.
+- **Service Location**: The service location associated with the tunnel.
 - **Encryption Algorithm**: The encryption algorithm used to encrypt handshakes (IPSec Phase 1) and data (IPSec Phase 2).
 - **Event Reason**: The reason that the status change occurred for a tunnel.
 - **Event Time**: The date and time the event occurred.
@@ -6888,20 +6890,20 @@ From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admi
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/tunnel-insights-logs-filters","lastmod":"2026-11-01T23:52Z","nid":"1420686"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/tunnel-insights-logs-filters","lastmod":"2026-12-02T07:12Z","nid":"1420686"} -->
 ## Tunnel Insights Logs: Filters
 
 - Source: https://help.zscaler.com/zero-trust-cloud/tunnel-insights-logs-filters
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Analytics & Monitoring > Insights > Logs > Tunnel Insights Logs: Filters
-- Last modified: 2026-11-01T23:52Z
+- Last modified: 2026-12-02T07:12Z
 - Summary: Information on the different filters in the Tunnel Insights logs page in the Zscaler Cloud & Branch Connector Admin Portal.
 
 Filters define the traffic information that you view in your Tunnel Insights logs. To learn more about logs, see [About Insights Logs](https://help.zscaler.com/cloud-branch-connector/about-insights-logs).
 
 From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer** > **Zero Trust Cloud** > **Tunnel Insights**. Choose the **Logs**tab, located in the top left corner of the page. You can select the following Tunnel Insights Logs filters:
 
-- **Data Center**: Use this filter to view metrics associated with a specific data center.
+- **Service Location**: Use this filter to view metrics associated with a specific service location.
 - **Location**: Use this filter to view metrics associated with a specific location. The default option for this filter is All. You can search for specific locations.
 - **Tunnel Destination IP**: Use this filter to view metrics associated with a destination IP address. If you want to filter by multiple IP addresses, you can enter:
   - An individual IP addresses separated by commas (e.g., `192.0.2.0, 192.0.2.1`).
@@ -7746,13 +7748,13 @@ To view the status:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/understanding-cloud-connector-repository-certificate-expiry-and-renewal","lastmod":"2026-11-20T08:41Z","nid":"1546120"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/understanding-cloud-connector-repository-certificate-expiry-and-renewal","lastmod":"2026-12-02T06:06Z","nid":"1546120"} -->
 ## Understanding Cloud Connector Repository Certificate Expiry and Renewal
 
 - Source: https://help.zscaler.com/zero-trust-cloud/understanding-cloud-connector-repository-certificate-expiry-and-renewal
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Troubleshooting > Understanding Cloud Connector Repository Certificate Expiry and Renewal
-- Last modified: 2026-11-20T08:41Z
+- Last modified: 2026-12-02T06:06Z
 - Summary: Information on Cloud Connector repository certificate expiry and renewal.
 
 This article provides troubleshooting information and guidelines about the TLS server certificate for Cloud Connector expiration of the software update repository (`pkg-repo.zscaler.com`). When this certificate is renewed, the repository uses a new DigiCert G2 certificate chain. To learn more, see [End-of-Support for Cloud Connector Repository Certificate](https://help.zscaler.com/product-usage-terms/end-support-cloud-connector-repository-certificate).
@@ -7967,13 +7969,13 @@ The following list describes the approach for recovering from control plane and 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/understanding-high-availability-and-failover","lastmod":"2026-11-17T11:43Z","nid":"1455436"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/understanding-high-availability-and-failover","lastmod":"2026-12-02T07:11Z","nid":"1455436"} -->
 ## Understanding High Availability and Failover
 
 - Source: https://help.zscaler.com/zero-trust-cloud/understanding-high-availability-and-failover
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Deployment Management for Virtual Devices > Understanding High Availability and Failover
-- Last modified: 2026-11-17T11:43Z
+- Last modified: 2026-12-02T07:11Z
 - Summary: Information on High Availability and Failover for Zscaler Cloud Connector.
 
 High Availability (HA) is critical to ensure continued secure access to applications for workloads routing through Zscaler Cloud Connector. The various areas to consider when deploying are, but not limited to:
@@ -8027,7 +8029,7 @@ Cloud Connector, similar to Zscaler Client Connector, attempts to resolve the mo
 
 ## Zero Trust Exchange (ZTE)
 
-Cloud Connector is a Zscaler purpose-built Zero Trust gateway to forward traffic to the ZTE. With over 150 global data centers, the Internet & SaaS and Private Access Public Service Edges enable deployments in almost any region with optimal connectivity.
+Cloud Connector is a Zscaler purpose-built Zero Trust gateway to forward traffic to the ZTE. With over 150 global service locations, the Internet & SaaS and Private Access Public Service Edges enable deployments in almost any region with optimal connectivity.
 
 Organizations can forward users, workload, and Internet of Things (IoT) devices to the ZTE using:
 
@@ -8056,13 +8058,13 @@ Zscaler also recommends enabling AWS Gateway Load Balancer (GWLB) cross-zone loa
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/understanding-namespaces","lastmod":"2026-11-01T23:53Z","nid":"1508906"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/understanding-namespaces","lastmod":"2026-12-02T06:06Z","nid":"1508906"} -->
 ## Understanding Namespaces
 
 - Source: https://help.zscaler.com/zero-trust-cloud/understanding-namespaces
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Administration > Cloud Connector Partner Integrations > Understanding Namespaces
-- Last modified: 2026-11-01T23:53Z
+- Last modified: 2026-12-02T06:06Z
 - Summary: Understanding Namespaces for Amazon Web Services and Microsoft Azure Accounts
 
 User-defined tags and cloud-provider-defined attributes in security policies enable you to apply policies based on workload identities in a dynamic and granular fashion. The Zscaler service creates a mapping between the user-defined tags or cloud-provider-generated attributes and the workload IP address. This mapping is decentralized at the Zscaler Cloud Connector level. With no overlapping Classless Inter-Domain Routing (CIDR) blocks, Cloud Connector maps the IP address to a set of tags. When there are overlapping CIDR blocks, divide the set of maps into a subset. In a subset, every CIDR block is unique to the namespace. Mapping is simple in a deployment that has no overlapping IP addresses and with all of the virtual private clouds (VPCs) in the same account. It is challenging when VPCs are spread across multiple accounts and have overlapping IP addresses.
@@ -8118,20 +8120,20 @@ When deploying applications in Azure, you can reuse the same CIDR block in a dep
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/understanding-zero-trust-sd-wan-devices","lastmod":"2026-11-01T23:53Z","nid":"1468276"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/understanding-zero-trust-sd-wan-devices","lastmod":"2026-12-02T07:11Z","nid":"1468276"} -->
 ## Understanding Zero Trust SD-WAN Devices
 
 - Source: https://help.zscaler.com/zero-trust-cloud/understanding-zero-trust-sd-wan-devices
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Branch Connector Management > Deployment Management for Physical Devices > Understanding Zero Trust SD-WAN Devices
-- Last modified: 2026-11-01T23:53Z
+- Last modified: 2026-12-02T07:11Z
 - Summary: Information on Zero Trust SD-WAN Devices for Zscaler Branch Connector.
 
-Enabled by the Zscaler Zero Trust Exchange (ZTE), Zero Trust Software-Defined Wide Area Network (SD-WAN) Devices are hardware devices that use Zero Trust Branch Connectivity to simplify traffic forwarding to Zscaler services. The Zero Trust SD-WAN Device is deployed as a [Zscaler Branch Connector](https://help.zscaler.com/cloud-branch-connector/what-zscaler-branch-connector) virtual machine (VM). It supplies branches and data centers with fast and reliable access to the internet and private applications with a direct-to-cloud architecture.
+Enabled by the Zscaler Zero Trust Exchange (ZTE), Zero Trust Software-Defined Wide Area Network (SD-WAN) Devices are hardware devices that use Zero Trust Branch Connectivity to simplify traffic forwarding to Zscaler services. The Zero Trust SD-WAN Device is deployed as a [Zscaler Branch Connector](https://help.zscaler.com/cloud-branch-connector/what-zscaler-branch-connector) virtual machine (VM). It supplies branches and service locations with fast and reliable access to the internet and private applications with a direct-to-cloud architecture.
 
 Branch Connector eliminates the network attack surface by establishing direct branch-to-internet and branch-to-private-app connections using a full proxy architecture. It also simplifies branch communications by eliminating complex routing, virtual private networks (VPNs), and firewalls while allowing for flexible forwarding and simple policy management by using the proven Internet & SaaS (ZIA) and Private Access (ZPA) policy framework.
 
-The Branch Connector forwards all branch communications directly to the ZTE, where you can apply [Internet & SaaS](https://help.zscaler.com/zia/policies) or [Private Access](https://help.zscaler.com/zpa/policies) policies for full security inspection and you can access identity-based control of branch and data center communications. The communications are then forwarded from the ZTE to any destination (the internet, private applications in a public cloud, on-premises data center, etc.).
+The Branch Connector forwards all branch communications directly to the ZTE, where you can apply [Internet & SaaS](https://help.zscaler.com/zia/policies) or [Private Access](https://help.zscaler.com/zpa/policies) policies for full security inspection and you can access identity-based control of branch and service location communications. The communications are then forwarded from the ZTE to any destination (the internet, private applications in a public cloud, on-premises service location, etc.).
 
 You can deploy Zero Trust SD-WAN Devices in one of two modes: gateway or non-gateway (one-arm).
 
@@ -8303,32 +8305,32 @@ The Zero Trust Gateway service shares [Zscaler Cloud Connector features and bene
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/what-zscaler-branch-connector","lastmod":"2026-11-23T14:49Z","nid":"1420881"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/what-zscaler-branch-connector","lastmod":"2026-12-02T07:11Z","nid":"1420881"} -->
 ## What Is Zscaler Branch Connector?
 
 - Source: https://help.zscaler.com/zero-trust-cloud/what-zscaler-branch-connector
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Branch Connector Management > What Is Zscaler Branch Connector?
-- Last modified: 2026-11-23T14:49Z
+- Last modified: 2026-12-02T07:11Z
 - Summary: Introductory information about Zscaler Branch Connector.
 
-Enabled by the Zscaler Zero Trust Exchange (ZTE), Zscaler Branch Connector is a virtual machine (VM) that simplifies traffic forwarding to Zscaler services. The Zero Trust Software-Defined Wide Area Network (SD-WAN) is deployed as a Branch Connector VM. This supplies branches and data centers with fast and reliable access to the internet and private applications with a direct-to-cloud architecture. Branch Connector works similarly to [Zscaler Cloud Connector](https://help.zscaler.com/cloud-branch-connector/what-zscaler-cloud-connector).
+Enabled by the Zscaler Zero Trust Exchange (ZTE), Zscaler Branch Connector is a virtual machine (VM) that simplifies traffic forwarding to Zscaler services. The Zero Trust Software-Defined Wide Area Network (SD-WAN) is deployed as a Branch Connector VM. This supplies branches and service locations with fast and reliable access to the internet and private applications with a direct-to-cloud architecture. Branch Connector works similarly to [Zscaler Cloud Connector](https://help.zscaler.com/cloud-branch-connector/what-zscaler-cloud-connector).
 
 Branch Connector eliminates the network attack surface by establishing direct branch-to-internet and branch-to-private app connections using a full proxy architecture. It also simplifies branch communications by eliminating complex routing, virtual private networks (VPNs), and firewalls while allowing for flexible forwarding and simple policy management by using the proven Internet & SaaS (ZIA) and Private Access (ZPA) policy framework.
 
-All branch communications forward directly to the ZTE, where [Internet & SaaS](https://help.zscaler.com/zia/policies) or [Private Access](https://help.zscaler.com/zpa/policies) policies can be applied for full security inspection and access identity-based control of branch and data center communications. The communications then forward from the ZTE to any destination (i.e., internet, private applications in a public cloud, on-premises data center, etc.).
+All branch communications forward directly to the ZTE, where [Internet & SaaS](https://help.zscaler.com/zia/policies) or [Private Access](https://help.zscaler.com/zpa/policies) policies can be applied for full security inspection and access identity-based control of branch and service location communications. The communications then forward from the ZTE to any destination (i.e., internet, private applications in a public cloud, on-premises service location, etc.).
 
 ## Key Features and Benefits
 
 The following are some key Branch Connector features and benefits:
 
 - **Enables Zero Trust Everywhere**: All users, devices, servers, Internet of Things (IoT), and Operational Technology (OT) have explicit access based on continuous identity and context validation.
-- **Secure Connection**: Every office, data center, multi-cloud, and SaaS is secured by building a foundation for connectivity that enables east-west segmentation, preventing lateral threat movement.
-- **Eliminates Attack Surfaces**: Branches and data centers connect directly to each other through the ZTE, independent of their underlying corporate network, VPN, or WAN.
+- **Secure Connection**: Every office, service location, multi-cloud, and SaaS is secured by building a foundation for connectivity that enables east-west segmentation, preventing lateral threat movement.
+- **Eliminates Attack Surfaces**: Branches and service locations connect directly to each other through the ZTE, independent of their underlying corporate network, VPN, or WAN.
 - **Purpose-Built, Multi-tenant Proxy Architecture**: Holds, inspects, and enforces policy.
 - **Delivers High-Performance Inspection**: Uses a single scan multi-action (SSMA) architecture for an optimal inspection.
 - **Enforcement**: Finely grained forwarding policies for internet and non-internet traffic using Internet & SaaS or Private Access.
-- **Standardized Policy**: Policy across branches, data centers, and multi-cloud locations is uniform. This includes policy management, traffic monitoring, and log tracking.
+- **Standardized Policy**: Policy across branches, service locations, and multi-cloud locations is uniform. This includes policy management, traffic monitoring, and log tracking.
 - **Device Classification**: Allows deeper visibility into behavior for better access control policies.
 - **Predefined Template**: Allows zero touch provisioning and automated deployment.
 - **Granular Forwarding Policy**: Applies to internet and private application traffic to Internet & SaaS, Private Access, or Direct (bypassing Zscaler services).
@@ -8336,7 +8338,7 @@ The following are some key Branch Connector features and benefits:
 - **Centralized Visibility and Granular Logging**: Provides device health and traffic monitoring information.
 - **Identity and Application-Based Communication**: Users move from network-based VPN connectivity to zero trust security.
 - **Elimination of Legacy Products**: Eliminates legacy castle-and-moat architecture without compromising security, so there is no need for legacy products (i.e., Squid proxies, NAT gateways, IPSs, etc.).
-- **Scalable Connectivity**: Accessible where necessary with centralized, automated policy management to simplify branch and data center communications.
+- **Scalable Connectivity**: Accessible where necessary with centralized, automated policy management to simplify branch and service location communications.
 
 ## Zero Trust SD-WAN and Branch Connector Use Cases
 
@@ -8351,20 +8353,20 @@ The Zero Trust SD-WAN and Branch Connector capabilities are as follows:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/what-zscaler-client-connector-vdi","lastmod":"2026-11-25T20:06Z","nid":"1472116"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/what-zscaler-client-connector-vdi","lastmod":"2026-12-02T07:11Z","nid":"1472116"} -->
 ## What Is Zscaler Client Connector for VDI?
 
 - Source: https://help.zscaler.com/zero-trust-cloud/what-zscaler-client-connector-vdi
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Client Connector for VDI Management > What Is Zscaler Client Connector for VDI?
-- Last modified: 2026-11-25T20:06Z
+- Last modified: 2026-12-02T07:11Z
 - Summary: Information on Zscaler Client Connector for VDI, its key features, and how it works.
 
 Zscaler Client Connector for Virtual Desktop Infrastructure (VDI) is a lightweight Windows application that runs in the user space of the VDI session host to authenticate multiple concurrent users, forward traffic to Zscaler Cloud Connector or Zscaler Branch Connector, and exchange user context within the Cloud Connector or Branch Connector. Using Zscaler Client Connector for VDI, users can get all the benefits of the Zscaler service through granular, policy-based access to internet resources from a single point.
 
 To enable this feature, contact Zscaler Support.
 
-Zscaler Client Connector for VDI allows you to inspect all ports and protocols for multisession, nonpersistent VDI deployments in the public cloud and on-premises data centers. Organizations can apply granular threat- and data-protection policies per individual user session, enabling those organizations to maintain common security policies across all environments.
+Zscaler Client Connector for VDI allows you to inspect all ports and protocols for multisession, nonpersistent VDI deployments in the public cloud and on-premises service locations. Organizations can apply granular threat- and data-protection policies per individual user session, enabling those organizations to maintain common security policies across all environments.
 
 [Image: The Zscaler Client Connector for VDI window with Connectivity, Diagnostics, and More on the left-side navigation and a table showing the Username, Service Status, Authentication Status, Server IP, Client IP, Total Bytes Sent, and Total Bytes Received.]
 
@@ -8398,18 +8400,18 @@ Zscaler Client Connector for VDI has multiple ways in which to establish tunnels
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/what-zscaler-cloud-connector","lastmod":"2026-11-23T14:45Z","nid":"1420636"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/what-zscaler-cloud-connector","lastmod":"2026-12-02T07:11Z","nid":"1420636"} -->
 ## What Is Zscaler Cloud Connector?
 
 - Source: https://help.zscaler.com/zero-trust-cloud/what-zscaler-cloud-connector
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > What Is Zscaler Cloud Connector?
-- Last modified: 2026-11-23T14:45Z
+- Last modified: 2026-12-02T07:11Z
 - Summary: Introductory information about Zscaler Cloud Connector.
 
 Enabled by the Zero Trust Exchange (ZTE), Zscaler Cloud Connector is a virtual machine (VM) that simplifies traffic forwarding to Zscaler services. It extends the capabilities of Internet & SaaS (ZIA) and Private Access (ZPA) to cloud-native workloads, which allows enterprises to secure cloud workload communications over any network.
 
-The ZTE enables workloads to communicate with each other and have a granular security policy applied. The communication might be from private workloads (e.g., Infrastructure as a Service (IaaS), physical data center) to public workloads (e.g., SaaS/internet), or between private workloads (e.g., IaaS to IaaS, IaaS to physical data center).
+The ZTE enables workloads to communicate with each other and have a granular security policy applied. The communication might be from private workloads (e.g., Infrastructure as a Service (IaaS), physical service location) to public workloads (e.g., SaaS/internet), or between private workloads (e.g., IaaS to IaaS, IaaS to physical service location).
 
 Internet & SaaS is used when a private workload is communicating to a public workload through the ZTE. Private Access is used when two private workloads are communicating with each other through the ZTE. To learn more, see the [Step-by-Step Configuration Guide for Zscaler Cloud Connector](https://help.zscaler.com/cloud-branch-connector/step-step-configuration-guide-zscaler-cloud-connector).
 
@@ -8430,7 +8432,7 @@ The following are some key Cloud Connector features and benefits:
 In the realm of networking, organizations ask how to secure traffic entering the cloud, but not traffic that is within, exiting, or transitioning between clouds. As users operate between multiple service providers, this attack surface grows. Cloud Connector enables the following use cases:
 
 - **Workloads-to-Internet Communication**: Applications might need to access an internet or SaaS destination (third-party APIs, software updates, etc.) with a scalable, reliable security solution that inspects all transactions, applying advanced threat prevention and DLP controls.
-- **Workload-to-Workload Communication**: Public clouds and corporate data centers for multi-cloud or hybrid cloud connectivity deliver better security and a simplified operational model compared to traditional solutions like proxies, virtual firewalls, Intrusion Detection System (IDS), and IPS.
+- **Workload-to-Workload Communication**: Public clouds and corporate service locations for multi-cloud or hybrid cloud connectivity deliver better security and a simplified operational model compared to traditional solutions like proxies, virtual firewalls, Intrusion Detection System (IDS), and IPS.
 
 The following image demonstrates how Cloud Connector functions with AWS, Azure, and GCP.
 
@@ -8439,18 +8441,18 @@ The following image demonstrates how Cloud Connector functions with AWS, Azure, 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/what-zscaler-zero-trust-sd-wan","lastmod":"2026-11-13T13:51Z","nid":"1478621"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/what-zscaler-zero-trust-sd-wan","lastmod":"2026-12-02T07:11Z","nid":"1478621"} -->
 ## What Is Zscaler Zero Trust SD-WAN?
 
 - Source: https://help.zscaler.com/zero-trust-cloud/what-zscaler-zero-trust-sd-wan
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Branch Connector Management > Deployment Management for Physical Devices > What Is Zscaler Zero Trust SD-WAN?
-- Last modified: 2026-11-13T13:51Z
+- Last modified: 2026-12-02T07:11Z
 - Summary: Information about Zscaler Zero Trust SD-WAN
 
-Zscaler Zero Trust SD-WAN (software-defined wide area network) provides branches, on-premises data centers, and public clouds with fast and reliable access to the internet and private applications with a direct-to-cloud architecture that features strong security and operational simplicity. The solution eliminates lateral threat movement by connecting users and IoT/OT devices to applications through the Zscaler Zero Trust Exchange (ZTE).
+Zscaler Zero Trust SD-WAN (software-defined wide area network) provides branches, on-premises service locations, and public clouds with fast and reliable access to the internet and private applications with a direct-to-cloud architecture that features strong security and operational simplicity. The solution eliminates lateral threat movement by connecting users and IoT/OT devices to applications through the Zscaler Zero Trust Exchange (ZTE).
 
-Zscaler Cloud and Branch Connector traffic is securely forwarded directly to the ZTE, where you can apply Internet & SaaS (ZIA) or Private Access (ZPA) policies depending on traffic destination for full security inspection and access identity-based control of cloud, branch, and data center communications.
+Zscaler Cloud and Branch Connector traffic is securely forwarded directly to the ZTE, where you can apply Internet & SaaS (ZIA) or Private Access (ZPA) policies depending on traffic destination for full security inspection and access identity-based control of cloud, branch, and service location communications.
 
 By combining lightweight virtual machines or plug-and-play devices with the ZTE, Zero Trust SD-WAN provides secure inbound and outbound zero trust networking for sites and clouds, without overlay routing, additional firewall appliances, or policy inconsistencies. Fully integrated with the ZTE, Zero Trust SD-WAN enables robust security and simplifies branch network management.
 
@@ -8473,7 +8475,7 @@ The following are some key Zero Trust SD-WAN features and benefits:
 
 The following are some key Zero Trust SD-WAN use cases:
 
-- Site-to-site VPN replacement: Connect branches directly to private applications in data centers or public clouds without extending your WAN or relying on VPNs, both of which increase a network’s attack surface. Applications are hidden from discovery behind the branches, and access is restricted via the ZTE to a set of named entities. Identity, context, and policy adherence of the specified participants are all verified before access is allowed, prohibiting lateral movement elsewhere in the network.
+- Site-to-site VPN replacement: Connect branches directly to private applications in service locations or public clouds without extending your WAN or relying on VPNs, both of which increase a network’s attack surface. Applications are hidden from discovery behind the branches, and access is restricted via the ZTE to a set of named entities. Identity, context, and policy adherence of the specified participants are all verified before access is allowed, prohibiting lateral movement elsewhere in the network.
 - Mergers and acquisitions: Merging multiple networks can be challenging and time-consuming. Problems range from overlapping IP addresses and routing issues to increased security risk from an enlarged network attack surface. With Zero Trust SD-WAN, networks can remain separate, and branch locations or clouds in one environment can quickly connect to private applications in another, without disruption.
 - Direct internet access enablement for branches: On-premises networking and security models become less effective as organizations migrate their apps to the public cloud and build cloud-native apps. Zero Trust SD-WAN is a purpose-built solution for branch transformation, ushering in a new model that enables branches to communicate with any destination securely and independently from the underlying network.
 - Zero Trust for server, IoT/OT connectivity: Employees and third-party vendors must regularly access IoT/OT assets to maximize production uptime and avoid disruptions from equipment and process failures. Zero Trust SD-WAN for IoT/OT and Privileged Remote Access (PRA) provide fully isolated, clientless remote desktop access to Remote Desktop Protocol (RDP) and Secure Shell (SSH) Protocol target systems—without having to install a client on devices using jump hosts and legacy VPNs.
@@ -8482,18 +8484,18 @@ The following are some key Zero Trust SD-WAN use cases:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/zero-trust-branch-connectivity-zscaler-branch-connector","lastmod":"2026-11-01T23:53Z","nid":"1514256"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/zero-trust-branch-connectivity-zscaler-branch-connector","lastmod":"2026-12-02T07:11Z","nid":"1514256"} -->
 ## Zero Trust Branch Connectivity with Zscaler Branch Connector
 
 - Source: https://help.zscaler.com/zero-trust-cloud/zero-trust-branch-connectivity-zscaler-branch-connector
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Branch Connector Management > Zero Trust Branch Connectivity with Zscaler Branch Connector
-- Last modified: 2026-11-01T23:53Z
+- Last modified: 2026-12-02T07:11Z
 - Summary: The Zero Trust Branch Connectivity with Zscaler Branch Connector reference architecture guide that steers you through the architecture process, and provides technical deep dives into specific platform functionality and integrations.
 
 The Zscaler Reference Architecture series delivers best practices based on real-world deployments. The recommendations in this series were developed by Zscaler's transformation experts from across the company. This guide will steer you through the architecture process and provide technical deep dives into specific platform functionality and integrations. The Zscaler Reference Architecture series is designed to be modular, so this guide will show you how to configure a different aspect of the platform in order to allow you meet your specific policy goals.
 
-Zscaler Branch Connector takes a different approach to the SD-WAN model. It starts with a Zero Trust approach to the branch office, using the Secure Access Service Edge (SASE) model. Leveraging both Zscaler Internet Access (ZIA) and Zscaler Private Access (ZPA), users gain access to applications, not networks. Designed to be deployed anywhere, from small branches to large campuses and data centers, Zscaler Branch Connector simplifies connecting your devices with the Zscaler cloud, the Zero Trust Exchange (ZTE).
+Zscaler Branch Connector takes a different approach to the SD-WAN model. It starts with a Zero Trust approach to the branch office, using the Secure Access Service Edge (SASE) model. Leveraging both Zscaler Internet Access (ZIA) and Zscaler Private Access (ZPA), users gain access to applications, not networks. Designed to be deployed anywhere, from small branches to large campuses and service locations, Zscaler Branch Connector simplifies connecting your devices with the Zscaler cloud, the Zero Trust Exchange (ZTE).
 
 [Zero Trust Branch Connectivity with Zscaler Branch Connector](https://help.zscaler.com/downloads/cloud-branch-connector/reference-architecture/zero-trust-branch-connectivity-zscaler-branch-connector/Zero-Trust-Branch-Connectivity-with-Zscaler-Branch-Connector.pdf) [Download PDF](https://help.zscaler.com/downloads/cloud-branch-connector/reference-architecture/zero-trust-branch-connectivity-zscaler-branch-connector/Zero-Trust-Branch-Connectivity-with-Zscaler-Branch-Connector.pdf)
 <!-- /ZS-ARTICLE -->
@@ -8790,13 +8792,13 @@ This article provides a summary of all new features and enhancements released pe
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/zscaler-client-connector-vdi-release-summary-2026","lastmod":"2026-11-27T17:45Z","nid":"1534300"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/zscaler-client-connector-vdi-release-summary-2026","lastmod":"2026-12-01T11:50Z","nid":"1534300"} -->
 ## Zscaler Client Connector for VDI Release Summary (2026)
 
 - Source: https://help.zscaler.com/zero-trust-cloud/zscaler-client-connector-vdi-release-summary-2026
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Release Notes > Zscaler Client Connector for VDI Release Notes > Zscaler Client Connector for VDI Release Summary (2026)
-- Last modified: 2026-11-27T17:45Z
+- Last modified: 2026-12-01T11:50Z
 - Summary: Zscaler Client Connector for VDI release summary for updates deployed, per OS and version, in 2026 on Zscaler Cloud & Branch Connector.
 
 This article provides a summary of all new features and enhancements released per operating system (OS) for the Zscaler Client Connector for VDI on Zscaler Cloud & Branch Connector.

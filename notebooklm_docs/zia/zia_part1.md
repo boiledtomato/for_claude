@@ -1,8 +1,8 @@
 # Zscaler Help — ZIA — Internet & SaaS (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-04 00:46 UTC
-Articles in this file: 174
+Generated: 2026-12-07 12:05 UTC
+Articles in this file: 173
 
 ---
 
@@ -146,8 +146,8 @@ The following table lists the best practice policies widely adopted by our clien
 ## About the 3rd-Party App Governance Dashboard
 
 - Source: https://help.zscaler.com/zia/about-3rd-party-app-governance-dashboard
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > SaaS Security > 3rd-Party App Governance > Using 3rd-Party App Governance > About the 3rd-Party App Governance Dashboard
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > SaaS Security > 3rd-Party App Governance > Using 3rd-Party App Governance > About the 3rd-Party App Governance Dashboard
 - Last modified: 2026-01-21T04:19Z
 - Summary: Information about the Zscaler 3rd-Party App Governance Dashboard.
 
@@ -402,8 +402,8 @@ Sync activities apply to only File Sharing applications such as OneDrive and Sha
 ## About Administrators for Internet & SaaS
 
 - Source: https://help.zscaler.com/zia/about-administrators-internet-saas
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > Administrator & Role Management > Administrators > About Administrators for Internet & SaaS
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > Administrator & Role Management > Administrators > About Administrators for Internet & SaaS
 - Last modified: 2026-10-13T21:06Z
 - Summary: Information on using role-based administration for Internet & SaaS administrators in the Zscaler Admin Console.
 
@@ -471,13 +471,13 @@ On the Administrators page (Administration > Legacy Admin Management > Internet 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-advanced-threat-protection","lastmod":"2026-10-20T09:20Z","nid":"1541360"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-advanced-threat-protection","lastmod":"2026-12-04T09:06Z","nid":"1541360"} -->
 ## About Advanced Threat Protection
 
 - Source: https://help.zscaler.com/zia/about-advanced-threat-protection
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Advanced Threat Protection > About Advanced Threat Protection
-- Last modified: 2026-10-20T09:20Z
+- Last modified: 2026-12-04T09:06Z
 - Summary: Information on Advanced Threat Protection and the Advanced Threat Protection page in the Zscaler Admin Console.
 
 The Zscaler service uses the Advanced Threats Protection policy to protect your traffic from fraud, unauthorized communication, and other malicious objects and scripts. The Zscaler service identifies malicious scripts and applications on both hacked and legitimate websites and prevents them from downloading to the end user's browser by using a combination of methods to detect various phishing techniques, including signature-based and AI/ML models and to protect against URL-based phishing techniques, such as typosquatting, punycode, character substitution, domain hijacking, and many more.
@@ -505,6 +505,7 @@ On the Advanced Threat Protection Policy page (Policies > Cybersecurity > Intern
 9. [Configure the P2P File Sharing Protection section.](https://help.zscaler.com/zia/configuring-advanced-threat-protection-policy#Fileshare)
 10. [Configure the P2P Anonymizer Protection section.](https://help.zscaler.com/zia/configuring-advanced-threat-protection-policy#Anonymizer)
 11. [Configure the P2P VoIP Protection section.](https://help.zscaler.com/zia/configuring-advanced-threat-protection-policy#VoIP)
+12. [Configure Content Anomaly Protection section](https://help.zscaler.com/zia/configuring-advanced-threat-protection-policy).
 
 [[Image: Advanced Threat Protection page is where you can configure different settings to protect your traffic]](https://help.zscaler.com/downloads/zia/policies/advanced-threat-protection/about-advanced-threat-protection-0/About-ATP.png)
 <!-- /ZS-ARTICLE -->
@@ -904,8 +905,8 @@ On the Apps page, you can do the following:
 ## About the App Panel
 
 - Source: https://help.zscaler.com/zia/about-app-panel
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > SaaS Security > 3rd-Party App Governance > Using 3rd-Party App Governance > About the App Panel
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > SaaS Security > 3rd-Party App Governance > Using 3rd-Party App Governance > About the App Panel
 - Last modified: 2025-09-04T04:05Z
 - Summary: Information on the App Panel in 3rd-Party App Governance.
 
@@ -1256,8 +1257,8 @@ See image.
 ## About the Application Investigation Inventory
 
 - Source: https://help.zscaler.com/zia/about-application-investigation-inventory
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > About the Application Investigation Inventory
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > About the Application Investigation Inventory
 - Last modified: 2026-11-04T07:38Z
 - Summary: Information on the Application Investigation Inventory page in Endpoint Data Scan.
 
@@ -1341,8 +1342,8 @@ On the Overview page (Data Security > Endpoint DLP > Endpoint Data Scan > Applic
 ## About Application Services
 
 - Source: https://help.zscaler.com/zia/about-application-services
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Firewall > Firewall Policy Resources > About Application Services
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Firewall > Firewall Policy Resources > About Application Services
 - Last modified: 2026-09-24T01:00Z
 - Summary: Information about application service groups in the Zscaler Admin Console.
 
@@ -1394,8 +1395,8 @@ On the Application Services page (Internet Access > Resources > Application Serv
 ## About the Assets Report
 
 - Source: https://help.zscaler.com/zia/about-assets-report
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Dashboard & Analytics > Reports > SaaS Security > About the Assets Report
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > SaaS Security > About the Assets Report
 - Last modified: 2026-10-29T23:52Z
 - Summary: Information about the SaaS Security Assets Report, which shows you the current state of your files and email messages.
 
@@ -1680,13 +1681,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-attack-surface-report","lastmod":"2026-09-18T04:23Z","nid":"1401996"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-attack-surface-report","lastmod":"2026-12-03T06:40Z","nid":"1401996"} -->
 ## About the Attack Surface Report
 
 - Source: https://help.zscaler.com/zia/about-attack-surface-report
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Dashboard & Analytics > Reports > About the Attack Surface Report
-- Last modified: 2026-09-18T04:23Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > About the Attack Surface Report
+- Last modified: 2026-12-03T06:40Z
 - Summary: Information about the Attack Surface Report, which shows the apps and servers of your organization exposed to a public network.
 
 The Attack Surface Report provides you with the details of your organization's exposed applications and servers to a public network, such as the internet, and their possible exploitation.
@@ -1735,7 +1736,7 @@ This section of the report displays a list of servers exposed to the internet an
 
 The Vulnerabilities column displays the known common vulnerabilities and exposures (CVE) IDs associated with the servers.
 
-This section of the report displays a list of servers that support older versions of the SSL/TLS protocol that are currently at risk. For each server, you can see the following information:
+This section of the report displays a list of servers that support earlier versions of the SSL/TLS protocol that are currently at risk. For each server, you can see the following information:
 
 - Name
 - IP and Port
@@ -1763,8 +1764,8 @@ This section of the report displays the public cloud instances managed by your o
 ## About Audit Logs
 
 - Source: https://help.zscaler.com/zia/about-audit-logs
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > Administrator & Role Management > About Audit Logs
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > Administrator & Role Management > About Audit Logs
 - Last modified: 2026-10-23T12:02Z
 - Summary: Information regarding audit logs, including policy and configuration change logs, within the Internet & SaaS (ZIA) service.
 
@@ -2081,8 +2082,8 @@ On the Auditors page (Administration > Legacy Admin Management > Internet & SaaS
 ## About Authentication Default Settings
 
 - Source: https://help.zscaler.com/zia/about-authentication-default-settings
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > User Management & Authentication Settings > About Authentication Default Settings
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > About Authentication Default Settings
 - Last modified: 2026-10-15T12:28Z
 - Summary: Information on the Default Settings tab on the Internet Authentication Settings page in the Zscaler Admin Console.
 
@@ -2148,13 +2149,13 @@ On the Authentication Profiles page (Administration > Internet & SaaS Authentica
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-backup-and-restore","lastmod":"2026-11-29T06:06Z","nid":"1398956"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-backup-and-restore","lastmod":"2026-12-06T06:06Z","nid":"1398956"} -->
 ## About Backup and Restore
 
 - Source: https://help.zscaler.com/zia/about-backup-and-restore
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Authentication & Administration > Backup & Restore > About Backup and Restore
-- Last modified: 2026-11-29T06:06Z
+- Last modified: 2026-12-06T06:06Z
 - Summary: Information about backing up and restoring policies and configuration settings in the Zscaler Admin Console.
 
 [Watch a video about Backup & Restore.](https://fast.wistia.net/embed/iframe/t0q87g3oly)
@@ -2230,8 +2231,8 @@ A restore point with the **Flag** icon alongside it represents a Golden Restore 
 ## About Bandwidth Classes
 
 - Source: https://help.zscaler.com/zia/about-bandwidth-classes
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Bandwidth Control & Classes > About Bandwidth Classes
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Bandwidth Control & Classes > About Bandwidth Classes
 - Last modified: 2026-10-21T09:37Z
 - Summary: Information on bandwidth classes and the Bandwidth Classes page in the Zscaler Admin Console.
 
@@ -2419,8 +2420,8 @@ On the EUN Templates page (Administration > End User Notification > End User Not
 ## About Bulk URL Upload Tool
 
 - Source: https://help.zscaler.com/zia/about-bulk-url-upload-tool
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > URL Filtering > About Bulk URL Upload Tool
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > URL Filtering > About Bulk URL Upload Tool
 - Last modified: 2026-04-27T22:32Z
 - Summary: Information on Bulk URL Upload tool, including details about managing custom URLs and categories in bulk.
 
@@ -2611,8 +2612,8 @@ You might encounter any of the following error messages while running the Bulk U
 ## About Cloud App Control
 
 - Source: https://help.zscaler.com/zia/about-cloud-app-control
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Cloud Apps > Cloud App Control Policies > About Cloud App Control
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Cloud Apps > Cloud App Control Policies > About Cloud App Control
 - Last modified: 2026-10-08T11:09Z
 - Summary: Information on the Cloud App Control policy. This provides control over popular websites and applications, and the ability to define a daily quota by bandwidth or time.
 
@@ -2694,8 +2695,8 @@ Displays all the Cloud App Control rules with the predefined rules listed first,
 ## About Cloud Application Instances
 
 - Source: https://help.zscaler.com/zia/about-cloud-application-instances
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Cloud Apps > Cloud Application Instances > About Cloud Application Instances
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Cloud Apps > Cloud Application Instances > About Cloud Application Instances
 - Last modified: 2026-09-09T03:30Z
 - Summary: Information on Cloud Application Instances in the Zscaler Admin Console.
 
@@ -2845,8 +2846,8 @@ On the Cloud Application Tags page (Data Security > Inline CASB > Application Ta
 ## About Cloud Applications
 
 - Source: https://help.zscaler.com/zia/about-cloud-applications
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Cloud Apps > Cloud Applications > About Cloud Applications
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Cloud Apps > Cloud Applications > About Cloud Applications
 - Last modified: 2026-09-09T03:09Z
 - Summary: Information on the Cloud Application Status page in the Zscaler Admin Console.
 
@@ -2984,8 +2985,8 @@ A Cloud NSS feed behaves differently according to HTTP/S response status codes f
 ## About Cloud Service API Key
 
 - Source: https://help.zscaler.com/zia/about-cloud-service-api-key
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > API Security > About Cloud Service API Key
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > API Security > About Cloud Service API Key
 - Last modified: 2026-10-30T08:09Z
 - Summary: Information on cloud service API key management within the Zscaler Admin Console.
 
@@ -3027,13 +3028,13 @@ On the Cloud Service API Key page (Administration > API > Internet & SaaS API > 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-company-risk-score-report","lastmod":"2026-09-18T00:02Z","nid":"1400691"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-company-risk-score-report","lastmod":"2026-11-30T05:06Z","nid":"1400691"} -->
 ## About the Company Risk Score Report
 
 - Source: https://help.zscaler.com/zia/about-company-risk-score-report
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Dashboard & Analytics > Reports > About the Company Risk Score Report
-- Last modified: 2026-09-18T00:02Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > About the Company Risk Score Report
+- Last modified: 2026-11-30T05:06Z
 - Summary: Information on the Company Risk Score, which allows organizations to monitor and assess their organizational, location, and user-level risk exposure.
 
 The Company Risk Score Report allows organizations to monitor and assess their organizational, location, and user-level risk exposure. The report analyzes the various factors that contribute to an organization's risk score, which can include recent malware outbreaks, risky user behavior, and other suspicious factors. Administrators can study how their users' and company's risk score has changed over time and compare their score against their industry peer and Zscaler cloud averages.
@@ -3046,9 +3047,7 @@ The following conditions apply when accessing the Company Risk Score Report:
 
 - Risk scores are calculated only for organizations with Advanced Threat Protection (Available in the Internet & SaaS Business bundle and higher or sold separately).
 - Risk scores are calculated on a 7-day moving window of risk events.
-- For a risk score to be calculated, there needs to be at least 100 "risky" users in the 7-day window. If there aren't at least 100 authenticated users in the organization, each of whom had at least one "risky" transaction within that window, then the risk score isn't computed for that day.
-- The risk score is not calculated for a duration when the total percentile of risky users is less than 1 percentile of the total risky users.
-- When there is insufficient user activity in a given day, the company risk score is recorded as "0".
+- When there is insufficient user activity in a given day, the company risk score is recorded as 0.
 - A daily company risk score of "0" is included in the running company risk score calculation, resulting in a reduction of the company risk score value.
 - Zscaler is continuously refining the algorithms used to calculate your Company Risk Score and to make the report more useful to you.
 
@@ -3091,8 +3090,8 @@ On the Company Risk Score Report page (Analytics > Reports > Company Risk Score)
 ## About Compliance
 
 - Source: https://help.zscaler.com/zia/about-compliance
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > SaaS Security > Posture Management > Posture Management - Advanced > About Compliance
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > SaaS Security > Posture Management > Posture Management - Advanced > About Compliance
 - Last modified: 2025-02-10T03:28Z
 - Summary: Information on the Compliance page in Advanced SSPM.
 
@@ -4015,18 +4014,18 @@ To learn more, see [Hosting and Security Characteristics](https://help.zscaler.c
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-data-center-exclusion-based-traffic-forwarding-method","lastmod":"2026-09-28T12:40Z","nid":"1474516"} -->
-## About Data Center Exclusion Based on Traffic Forwarding Method
+<!-- ZS-ARTICLE {"url":"/zia/about-data-center-exclusion-based-traffic-forwarding-method","lastmod":"2026-12-02T06:16Z","nid":"1474516"} -->
+## About Service Location Exclusion Based on Traffic Forwarding Method
 
 - Source: https://help.zscaler.com/zia/about-data-center-exclusion-based-traffic-forwarding-method
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Traffic Forwarding > About Data Center Exclusion Based on Traffic Forwarding Method
-- Last modified: 2026-09-28T12:40Z
-- Summary: Information on data center exclusion and the Traffic Forwarding Method page in the Zscaler Admin Console.
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > About Service Location Exclusion Based on Traffic Forwarding Method
+- Last modified: 2026-12-02T06:16Z
+- Summary: Information on service location exclusion and the Traffic Forwarding Method page in the Zscaler Admin Console.
 
 To enable the DC Exclusion for Traffic Forwarding option for your tenant, submit a Support ticket from the Zscaler Admin Console.
 
-If a Zscaler data center (DC) is having an issue that affects the service, admins can disable all IPSec VPN tunnels terminating at a virtual IP (VIP) address of the affected DC directly from the Zscaler Admin Console. With this action, admins trigger a failover from primary to secondary tunnels at the endpoint on their organization’s premises in the event of service disruptions, [Zscaler Trust Portal](https://trust.zscaler.com/) incidents, disasters, etc. Tunnel failover is then performed according to the VPN endpoint device configuration.
+If a Zscaler service location (DC) is having an issue that affects the service, admins can disable all IPSec VPN tunnels terminating at a virtual IP (VIP) address of the affected DC directly from the Zscaler Admin Console. With this action, admins trigger a failover from primary to secondary tunnels at the endpoint on their organization’s premises in the event of service disruptions, [Zscaler Trust Portal](https://trust.zscaler.com/) incidents, disasters, etc. Tunnel failover is then performed according to the VPN endpoint device configuration.
 
 This capability is supported by excluding DCs from service based on the traffic forwarding method. In the Zscaler Admin Console, an admin selects the DC and the duration (up to 15 days) of the DC exclusion. You can renew the exclusion after it expires or edit it as needed. When an admin saves and activates the configured DC exclusion:
 
@@ -4043,33 +4042,33 @@ DC exclusion based on the traffic forwarding method provides the following benef
 - Initiate a failover from primary to secondary tunnels more quickly and easily, without relying on multiple managed service providers.
 - Disable and enable tunnels according to your organization’s evolving requirements, without needing to delete credentials.
 
-## About the Data Center Exclusion Page
+## About the Service Location Exclusion Page
 
-On the Data Center Exclusion page (Infrastructure > Location Management > Location Resources > Data Center Exclusion), you can do the following:
+On the Service Location Exclusion page (Infrastructure > Location Management > Location Resources > Service Location Exclusion), you can do the following:
 
-1. Search for a configured Data Center exclusion.
+1. Search for a configured Service Location exclusion.
 2. [Add a DC exclusion](https://help.zscaler.com/zia/excluding-data-center-based-traffic-forwarding-method).
 3. [Modify the table and its columns](https://help.zscaler.com/unified/using-tables).
 4. View a list of all DC exclusions. For each DC exclusion, you can view the following information:
-  - **Data Center**: The name of the DC.
+  - **Service Location**: The name of the DC.
   - **Traffic Forwarding Method**: The traffic forwarding method (e.g., IPSec VPN tunnels) disabled for the DC.
   - **Begin Time**: The beginning date and time of the DC exclusion.
   - **Expiration Time**: The expiration date and time of the DC exclusion. A warning icon appears when the exclusion is expired.
   - **Description**: (Optional) A description of the DC exclusion.
 5. [Edit or delete the configured DC exclusion](https://help.zscaler.com/zia/editing-deleting-duplicating-items).
 
-[Image: The Data Center Exclusion page]
+[Image: The Service Location Exclusion page]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-data-discovery-report","lastmod":"2026-09-23T22:23Z","nid":"1440806"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-data-discovery-report","lastmod":"2026-12-03T07:02Z","nid":"1440806"} -->
 ## About the Data Discovery Report
 
 - Source: https://help.zscaler.com/zia/about-data-discovery-report
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > About the Data Discovery Report
-- Last modified: 2026-09-23T22:23Z
+- Last modified: 2026-12-03T07:02Z
 - Summary: Information on the Data Discovery Report, which allows organizations to monitor and assess their Data Loss Prevention (DLP) activity.
 
 The Data Discovery Report gives high-level visibility and insight into your organization's [Data Loss Prevention (DLP)](https://help.zscaler.com/zia/about-data-loss-prevention) content, allowing you to monitor and analyze DLP data in a single location. The report provides not only information based on your organization's DLP policies and dictionaries, but also on machine-learning data based on Zscaler analysis of the content in your organization.
@@ -4096,9 +4095,8 @@ On the Data Discovery Report page (Data Security > Inline DLP > Data Discovery R
   - Files
   - Users
   - Applications
-  - Sensitive Files in the Top <Content Type Category>
   - Files Trend
-  - Files in Top 10 Categories
+  - Sensitive Files in the Top <Content Type Category>
   - Top Users
   - Top ML Categories
   - Top Applications
@@ -4135,8 +4133,6 @@ When you click an item on an interactive chart or click **Analyze More**, the [D
 
 A chronological line chart showing the number of files used in sanctioned and unsanctioned applications. Hover over a date on the line chart to see the number of files from that date for sanctioned and unsanctioned applications.
 
-A Sankey chart based on the selection in the **Content Type** filter that shows information for up to 10 content categories at a time. Hover over a line in the chart to see the percentage that the files in the category represents as it relates to the total number of files.
-
 A bar chart that shows top users in the organization. Hover over the bars in the chart to see a breakdown of sanctioned vs. unsanctioned application files for each user. The widget also shows the total number of files from users not in the top spots.
 
 A bubble chart that shows a day-by-day breakdown of the number of files used for ML categories.
@@ -4154,8 +4150,8 @@ A bar chart that shows the number of applications in the organization during the
 ## About Data Loss Prevention
 
 - Source: https://help.zscaler.com/zia/about-data-loss-prevention
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Data Loss Prevention > About Data Loss Prevention
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > About Data Loss Prevention
 - Last modified: 2026-10-21T10:38Z
 - Summary: Information on how the Zscaler Data Loss Prevention (DLP) policy protects your organization from data loss by monitoring or blocking data using Zscaler DLP engines.
 
@@ -4265,8 +4261,8 @@ The following is an illustration of the process that takes place when you config
 ## About Data at Rest Scanning DLP
 
 - Source: https://help.zscaler.com/zia/about-data-rest-scanning-dlp
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > SaaS Security > Data at Rest Scanning Policies > About Data at Rest Scanning DLP
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > SaaS Security > Data at Rest Scanning Policies > About Data at Rest Scanning DLP
 - Last modified: 2026-10-22T15:31Z
 - Summary: Information on the Zscaler SaaS Security Data at Rest Scanning DLP policy and where to configure DLP rules.
 
@@ -4426,35 +4422,75 @@ To enable Amazon S3, Google Cloud Platform, and Microsoft Azure for your organiz
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-dedicated-ip-addresses","lastmod":"2026-09-15T05:28Z","nid":"1499516"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-dedicated-geolocalized-ip","lastmod":"2026-12-02T06:15Z","nid":"1529182"} -->
+## About Dedicated Geolocalized IP
+
+- Source: https://help.zscaler.com/zia/about-dedicated-geolocalized-ip
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Forwarding Control > Dedicated IP > Zscaler-Managed Dedicated IP > About Dedicated Geolocalized IP
+- Last modified: 2026-12-02T06:15Z
+- Summary: Information on viewing the Geolocalized IP page with details on dedicated GeoIPs in the Zscaler Admin Console.
+
+To enable the Geolocalized IP (dedicated GeoIP) feature for your tenant, contact your Zscaler Account team.
+
+Some destinations or SaaS applications require a unique and local source IP address to allow access to their content. The [Dedicated IP](https://help.zscaler.com/zia/understanding-zscaler-managed-dedicated-ip) feature provides you with IP addresses that are unique and dedicated to your Zscaler tenant and the [Geolocalization IP (GeoIP)](https://help.zscaler.com/zia/understanding-geolocalization-ip) feature provides you with source IP addresses that are mapped to the region to access local content. The Dedicated Geolocalized IP feature provides you with IP addresses that are both dedicated to your tenant and local to the country from where you are accessing the destination.
+
+The dedicated GeoIP addresses are provisioned by Zscaler for countries that do not host Zscaler service locations. You can use the GeoIP Forwarding Policies to automatically forward traffic with your organization's dedicated GeoIP address mapped to the country of the originating request as the egress source IP address.
+
+To learn more, see [Understanding Dedicated Geolocalized IP](https://help.zscaler.com/zia/understanding-dedicated-geolocalized-ip) and [Configuring Forwarding Policy](https://help.zscaler.com/zia/configuring-forwarding-policy).
+
+The Geolocalized IP page provides the following benefits and enables you to:
+
+- View and download the dedicated GeoIP addresses of your organization and use them to access destinations that require a source IP address that is local to the country of traffic's origin.
+- Leverage Internet & SaaS (ZIA) Forwarding policies to selectively forward traffic with a dedicated egress source IP address based on the user's location.
+
+## About the Geolocalized IP Page
+
+On the Geolocalized IP page (Infrastructure > Internet & SaaS > Dedicated IP > Geolocalized IP), you can do the following:
+
+1. Search for a country.
+2. Download the IP addresses of all available countries to a CSV file.
+3. [Modify the table and its columns.](https://help.zscaler.com/unified/using-tables)
+4. View the list of all service locations and their IP addresses. For each service location, you can view:
+  - **Country**: The location of the service location.
+  - **IPv4**: The IPv4 address of the service location.
+5. Download individual country IP addresses to a CSV file.
+6. Go to the [Dedicated IP Gateways](https://help.zscaler.com/zia/about-dedicated-ip-gateways) and [Dedicated IP Addresses](https://help.zscaler.com/zia/about-dedicated-ip-addresses) pages.
+
+[Image: The Geolocalized IP page that displays the list of assigned dedicated geo IP addresses for selected countries]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/about-dedicated-ip-addresses","lastmod":"2026-12-02T06:16Z","nid":"1499516"} -->
 ## About Dedicated IP Addresses
 
 - Source: https://help.zscaler.com/zia/about-dedicated-ip-addresses
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Forwarding Control > Dedicated IP > Zscaler-Managed Dedicated IP > About Dedicated IP Addresses
-- Last modified: 2026-09-15T05:28Z
+- Last modified: 2026-12-02T06:16Z
 - Summary: Information on the Dedicated IP Addresses page in the Zscaler Admin Console.
 
 To enable the Dedicated IP feature for your Internet & SaaS (ZIA) tenant, contact your Zscaler Account team.
 
-The IP Addresses page displays the IP addresses that are dedicated to your organization provisioned by Zscaler. Zscaler provisions these IP addresses at the data centers you choose.
+The IP Addresses page displays the IP addresses that are dedicated to your organization provisioned by Zscaler. Zscaler provisions these IP addresses at the service locations you choose.
 
 The IP Addresses page provides the following benefits and enables you to:
 
-- View and download the IP addresses that are dedicated to your organization at the Zscaler data centers that you choose.
+- View and download the IP addresses that are dedicated to your organization at the Zscaler service locations that you choose.
 - Use the IP address dedicated to your tenant as the source IP address for the traffic that egresses through the Zscaler cloud.
 
 ## About IP Addresses
 
 On the IP Addresses page (Infrastructure > Internet & SaaS > Dedicated IP > IP Addresses), you can do the following:
 
-1. Download all available data center details to a CSV file.
-2. Search for a data center.
+1. Search for a service location.
+2. Download all available service location details to a CSV file.
 3. [Modify the table and its columns](https://help.zscaler.com/unified/using-tables).
-4. View the list of all data centers and their IP addresses. For each data center, you can view:
-  - **Data Center**: The location of the data center.
-  - **IPv4**: The IPv4 address of the data center.
-5. View the individual data center details.
+4. View the list of all service locations and their IP addresses. For each service location, you can view:
+  - **Service Location**: The location of the service location.
+  - **IPv4**: The IPv4 address of the service location.
+5. Download the individual service location details to a CSV file.
 6. [Go to the Dedicated IP Gateways page](https://help.zscaler.com/zia/about-dedicated-ip-gateways).
 7. [Go to the Dedicated Geolocalized IP page](https://help.zscaler.com/zia/about-dedicated-geolocalized-ip).
 
@@ -4463,20 +4499,20 @@ On the IP Addresses page (Infrastructure > Internet & SaaS > Dedicated IP > IP A
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-dedicated-ip-gateways","lastmod":"2026-09-15T05:30Z","nid":"1499506"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-dedicated-ip-gateways","lastmod":"2026-12-02T06:16Z","nid":"1499506"} -->
 ## About Dedicated IP Gateways
 
 - Source: https://help.zscaler.com/zia/about-dedicated-ip-gateways
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Forwarding Control > Dedicated IP > Zscaler-Managed Dedicated IP > About Dedicated IP Gateways
-- Last modified: 2026-09-15T05:30Z
+- Last modified: 2026-12-02T06:16Z
 - Summary: Information on using the Dedicated IP Gateways page in the Zscaler Admin Console.
 
 To enable the Dedicated IP feature for your Internet & SaaS (ZIA) tenant, contact your Zscaler Account team.
 
 You can create gateway objects to forward traffic through a dedicated IP address provisioned to the organization. These gateways are used in Zscaler [Forwarding policies](https://help.zscaler.com/zia/configuring-forwarding-policy) to forward traffic that matches the criteria in the Forwarding rule.
 
-When dedicated IP addresses are allocated to your organization, the Zscaler service creates a default gateway that can neither be edited nor deleted. When selected in Forwarding policies, this gateway ensures that the optimal data center is selected when forwarding traffic through the dedicated IP addresses. For example, when a tenant selects the default gateway in their dedicated IP Forwarding policy, the Zscaler service directs the traffic to the geographically nearest data center that has a dedicated IP address assigned.
+When dedicated IP addresses are allocated to your organization, the Zscaler service creates a default gateway that can neither be edited nor deleted. When selected in Forwarding policies, this gateway ensures that the optimal service location is selected when forwarding traffic through the dedicated IP addresses. For example, when a tenant selects the default gateway in their dedicated IP Forwarding policy, the Zscaler service directs the traffic to the geographically nearest service location that has a dedicated IP address assigned.
 
 The following examples explain traffic routing for different geographic locations with the default gateway selected in the Forwarding policy:
 
@@ -4484,59 +4520,58 @@ The following examples explain traffic routing for different geographic location
 - Example 2
 - Example 3
 
-When a Public Service Edge for Internet & SaaS (ZIA) instance servicing the traffic cannot reach the NAT instance in the primary data center, failover from the primary to the secondary data center occurs automatically. Manual failover to a backup data center is not supported.
+When a Public Service Edge for Internet & SaaS (ZIA) instance servicing the traffic cannot reach the NAT instance in the primary service location, failover from the primary to the secondary service location occurs automatically. Manual failover to a backup service location is not supported.
 
-Excluding a subcloud does not affect data center selection for dedicated IP addresses, as subclouds are used to manage the data centers that service ingress traffic for the Zscaler service and the dedicated IPs are used on the egress path from the Zscaler service.
+Excluding a subcloud does not affect service location selection for dedicated IP addresses, as subclouds are used to manage the service locations that service ingress traffic for the Zscaler service and the dedicated IPs are used on the egress path from the Zscaler service.
 
-Consider an organization with a tenant in San Francisco forwarding traffic to the San Jose Zscaler data center. In this case:
+Consider an organization with a tenant in San Francisco forwarding traffic to the San Jose Zscaler service location. In this case:
 
-- The egress source IP address for the tenant's traffic is the dedicated IP address assigned to the tenant at the San Jose data center.
-- If the San Jose data center does not have a dedicated IP address assigned to the tenant, the default gateway forwards the traffic to the geographically nearest data center with a dedicated IP address, such as the Los Angeles data center.
+- The egress source IP address for the tenant's traffic is the dedicated IP address assigned to the tenant at the San Jose service location.
+- If the San Jose service location does not have a dedicated IP address assigned to the tenant, the default gateway forwards the traffic to the geographically nearest service location with a dedicated IP address, such as the Los Angeles service location.
 
-Consider an organization with a tenant in Los Angeles. The tenant does not have a dedicated IP address provisioned for them in the Los Angeles Zscaler data center, but only in the San Jose Zscaler data center. In this case:
+Consider an organization with a tenant in Los Angeles. The tenant does not have a dedicated IP address provisioned for them in the Los Angeles Zscaler service location, but only in the San Jose Zscaler service location. In this case:
 
-- The traffic is serviced at the Los Angeles data center, but it egresses from the San Jose data center, the geographically nearest data center, for which the dedicated IP addresses are assigned for the organization.
-- The user does not need to explicitly forward the traffic to the San Jose data center. The data center is automatically selected based on the default gateway configuration in the Forwarding rules.
+- The traffic is serviced at the Los Angeles service location, but it egresses from the San Jose service location, the geographically nearest service location, for which the dedicated IP addresses are assigned for the organization.
+- The user does not need to explicitly forward the traffic to the San Jose service location. The service location is automatically selected based on the default gateway configuration in the Forwarding rules.
 
-Consider an organization with a dedicated IP address assigned to both the London Zscaler data center and the Manchester Zscaler data center. In this case:
+Consider an organization with a dedicated IP address assigned to both the London Zscaler service location and the Manchester Zscaler service location. In this case:
 
-- If a user is located in London, traffic egresses from the London data center based on the default gateway configuration in the Forwarding rules.
-- If the same user moves to Manchester and their traffic is serviced by the Manchester data center, the default gateway configuration automatically selects the Manchester data center to forward traffic to the destination, as it is now the closest data center with a dedicated IP address.
+- If a user is located in London, traffic egresses from the London service location based on the default gateway configuration in the Forwarding rules.
+- If the same user moves to Manchester and their traffic is serviced by the Manchester service location, the default gateway configuration automatically selects the Manchester service location to forward traffic to the destination, as it is now the closest service location with a dedicated IP address.
 
 The Gateways page provides the following benefits and enables you to:
 
-- Create gateway objects using the data centers that have been provisioned with IP addresses dedicated to your organization.
-- Configure two data centers, primary and secondary, for a gateway object to support failover to the secondary data center when the dedicated IP addresses in the primary data center are unreachable.
+- Create gateway objects using the service locations that have been provisioned with IP addresses dedicated to your organization.
+- Configure two service locations, primary and secondary, for a gateway object to support failover to the secondary service location when the dedicated IP addresses in the primary service location are unreachable.
 
 ## About Gateways
 
 On the Gateways page (Infrastructure > Internet & SaaS > Dedicated IP > Gateways), you can do the following:
 
-1. [Add a dedicated IP gateway](https://help.zscaler.com/zia/configuring-dedicated-ip-gateways).
-2. Search for a gateway.
+1. Search for a gateway.
+2. [Add a dedicated IP gateway](https://help.zscaler.com/zia/configuring-dedicated-ip-gateways).
 3. [Modify the table and its columns.](https://help.zscaler.com/unified/using-tables)
 4. View the list of all configured gateways. For each gateway, you can view:
   - **Name**: The name of the gateway.
-  - **Primary DC**: The location of the primary data center for the gateway.
-  - **Secondary DC**: The location of the secondary data center for the gateway. If you have selected **Auto**, the Zscaler service automatically selects a data center based on geographical proximity to the Public Service Edge servicing the traffic. The secondary data center location is used when the dedicated IP addresses at the primary data center are unreachable.
+  - **Primary DC**: The location of the primary service location for the gateway.
+  - **Secondary DC**: The location of the secondary service location for the gateway. If you have selected **Auto**, the Zscaler service automatically selects a service location based on geographical proximity to the Public Service Edge servicing the traffic. The secondary service location location is used when the dedicated IP addresses at the primary service location are unreachable.
   - **Description**: Additional notes or information about the gateway.
-5. Edit a configured gateway.
-6. Delete a configured gateway.
-7. View the default gateway data center details.
-8. Go to the [Dedicated IP Addresses](https://help.zscaler.com/zia/about-dedicated-ip-addresses) and [Dedicated Geolocalized IP](https://help.zscaler.com/zia/about-dedicated-geolocalized-ip) pages.
+5. View the default gateway service location details.
+6. Edit or delete a configured gateway.
+7. Go to the [Dedicated IP Addresses](https://help.zscaler.com/zia/about-dedicated-ip-addresses) and [Dedicated Geolocalized IP](https://help.zscaler.com/zia/about-dedicated-geolocalized-ip) pages.
 
 [Image: The Gateways page displaying the list of configured gateways with assigned dedicated IPs and the Default gateway]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-departments","lastmod":"2026-10-27T10:00Z","nid":"1399866"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-departments","lastmod":"2026-12-04T14:54Z","nid":"1399866"} -->
 ## About Departments
 
 - Source: https://help.zscaler.com/zia/about-departments
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > User Management & Authentication Settings > User Management > Departments > About Departments
-- Last modified: 2026-10-27T10:00Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > User Management > Departments > About Departments
+- Last modified: 2026-12-04T14:54Z
 - Summary: Information on the Internet & SaaS Departments page and its features in the Zscaler Admin Console.
 
 Departments are used in policies and reports, so consider your reporting needs when defining departments in the Zscaler service. Ensure that the departments are structured according to your reporting needs so that you get the desired department-based reports.
@@ -4552,29 +4587,27 @@ Departments provide the following benefits and enable you to:
 - Categorize users based on departments specific to your organization.
 
 On the Departments page, groups are listed as view-only with limited options (i.e., download group data and search for groups) if you use Authentication Service for Admins and Users. To manage groups with Authentication Service, see [About Departments](https://help.zscaler.com/authentication-service/about-departments). If you use Authentication Service for Admins, the Departments page appears with full functionality.
-See image.
 
 ## About the Departments Page
 
 On the Departments page (Administration > Internet & SaaS Authentication > Internet & SaaS Users > Departments), you can do the following:
 
-1. [Add a department](https://help.zscaler.com/zia/how-do-i-add-department).
-2. [Download a CSV file that lists your departments](https://help.zscaler.com/zia/downloading-department-information-csv-file).
-3. [Import new departments, or modify existing departments, using a CSV file](https://help.zscaler.com/zia/importing-department-information-csv-file).
-4. Download a Sample Import CSV file that shows the correct CSV format for adding or modifying departments.
-5. Search for a configured department.
-6. View a list of configured departments. For each department, you can see the following information:
-  - **Name**: The name of the department
-  - **Comments**: Comments regarding the department, if available
-7. [Modify the table and its columns](https://help.zscaler.com/unified/using-tables).
+1. Search for a configured department.
+2. [Import new departments, or modify existing departments, using a CSV file](https://help.zscaler.com/zia/importing-department-information-csv-file).
+3. Download a Sample Import CSV file that shows the correct CSV format for adding or modifying departments.
+4. [Download a CSV file that lists your departments](https://help.zscaler.com/zia/downloading-department-information-csv-file).
+5. [Add a department](https://help.zscaler.com/zia/how-do-i-add-department).
+6. Select which columns are visible in the table.
+7. View a list of configured departments. For each department, you can see the following information:
+  - **Name**: The name of the department.
+  - **Comments**: Comments regarding the department, if available.
 8. [Edit a configured department](https://help.zscaler.com/zia/how-do-i-edit-delete-or-duplicate-items-admin-portal).
-9. View the default Service Admin department.
-10. Go to the [Users](https://help.zscaler.com/zia/about-users) page.
-11. Go to the [Groups](https://help.zscaler.com/zia/about-groups) page.
+9. [Delete a configured department](https://help.zscaler.com/zia/editing-deleting-duplicating-items).
+10. View the default Service Admin department.
+11. Go to the [Users](https://help.zscaler.com/zia/about-users) page.
+12. Go to the [Groups](https://help.zscaler.com/zia/about-groups) page.
 
 [Image: Screenshot of the Departments page and its features]
-
-[Image: Departments page for Authentication Service users]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -4650,8 +4683,8 @@ On the Destination IPv6 Groups page (Internet Access > Resources > IP & FQDN Gro
 ## About Device Control
 
 - Source: https://help.zscaler.com/zia/about-device-control
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > Device Control > About Device Control
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > Device Control > About Device Control
 - Last modified: 2026-11-04T07:41Z
 - Summary: Information about Device Control in Endpoint Data Scan.
 
@@ -4827,13 +4860,13 @@ On the Devices page (Administration > Internet & SaaS Authentication > Internet 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-discovered-devices","lastmod":"2026-09-28T08:33Z","nid":"1447681"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-discovered-devices","lastmod":"2026-12-03T07:41Z","nid":"1447681"} -->
 ## About Discovered Devices
 
 - Source: https://help.zscaler.com/zia/about-discovered-devices
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Dashboard & Analytics > Reports > About Discovered Devices
-- Last modified: 2026-09-28T08:33Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > About Discovered Devices
+- Last modified: 2026-12-03T07:41Z
 - Summary: Information on the Discovered Devices page in the Zscaler Admin Console.
 
 The Discovered Devices page shows detailed information about all the discovered devices in the [Internet of Things (IoT) Report](https://help.zscaler.com/zia/about-iot-discovery-report), which includes Internet of Things (IoT) devices, servers, and unmanaged user devices. You can filter the table by device type, category, classification, or location.
@@ -4903,7 +4936,7 @@ This section shows a graph with hourly details of the inbound, outbound, and tot
 
 This section shows a chart which displays a detailed traffic flow for the device on which IPs and corresponding domains it communicates with, along with the action that was taken.
 
-[Image: The Web Policy drill down drawer that contains more details about the policy.]
+[Image: The Web Policy drill down drawer that contains more details about the policy]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -4912,8 +4945,8 @@ This section shows a chart which displays a detailed traffic flow for the device
 ## About DLP Dictionaries
 
 - Source: https://help.zscaler.com/zia/about-dlp-dictionaries
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Data Loss Prevention > DLP Dictionaries & Engines > About DLP Dictionaries
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Dictionaries & Engines > About DLP Dictionaries
 - Last modified: 2026-11-12T01:19Z
 - Summary: Information about predefined and custom (i.e., pattern and phrase or exact data match) Data Loss Prevention (DLP) and how to create them in the Zscaler Admin Console.
 
@@ -6110,13 +6143,13 @@ On the DNS Application Group page (Internet Access > Resources > DNS Application
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-dns-control","lastmod":"2026-09-29T01:31Z","nid":"1399916"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-dns-control","lastmod":"2026-12-02T06:15Z","nid":"1399916"} -->
 ## About DNS Control
 
 - Source: https://help.zscaler.com/zia/about-dns-control
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Firewall > DNS Control > About DNS Control
-- Last modified: 2026-09-29T01:31Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Firewall > DNS Control > About DNS Control
+- Last modified: 2026-12-02T06:15Z
 - Summary: Information on the Zscaler service DNS Control that allows you to define rules to control DNS requests and responses.
 
 [Watch a video About DNS Control Policy.](https://fast.wistia.net/embed/iframe/khlfl2wrll)
@@ -6212,13 +6245,13 @@ Click **Clear** to remove all rule label selections.
 
 The Zscaler service directs users' DNS requests forwarded via GRE tunnels, IPSec tunnels, or Zscaler Client Connector (using Zscaler Tunnel (Z-Tunnel) 2.0) to a public DNS service (e.g., Google Public DNS 8.8.8.8) or a private service hosted publicly (e.g., AWS or Azure).
 
-Alternatively, you can use the predefined NAT rule, Zscaler Trusted DNS Resolver, to redirect all your standard DNS traffic (dest:53) to the Zscaler Trusted DNS Resolver. To learn more about the predefined NAT rule, see [About NAT Control](https://help.zscaler.com/zia/about-nat-control). If Zscaler Trusted DNS Resolver fails to resolve DNS requests due to DNS cluster failure in Zscaler data centers, the DNS requests are forwarded to a public DNS service (e.g., Google Public DNS 8.8.8.8). DNS requests that time out or fail with the following response codes are redirected: `SERVFAIL` or `REFUSED`. The DNS requests are routed to an anycast DNS server that is geographically closest. In DNS Insights Logs, you can view the DNS server that was used to resolve the DNS requests. To learn more, see [DNS Insights Logs: Columns](https://help.zscaler.com/zia/dns-insights-logs-columns).
+Alternatively, you can use the predefined NAT rule, Zscaler Trusted DNS Resolver, to redirect all your standard DNS traffic (dest:53) to the Zscaler Trusted DNS Resolver. To learn more about the predefined NAT rule, see [About NAT Control](https://help.zscaler.com/zia/about-nat-control). If Zscaler Trusted DNS Resolver fails to resolve DNS requests due to DNS cluster failure in Zscaler service locations, the DNS requests are forwarded to a public DNS service (e.g., Google Public DNS 8.8.8.8). DNS requests that time out or fail with the following response codes are redirected: `SERVFAIL` or `REFUSED`. The DNS requests are routed to an anycast DNS server that is geographically closest. In DNS Insights Logs, you can view the DNS server that was used to resolve the DNS requests. To learn more, see [DNS Insights Logs: Columns](https://help.zscaler.com/zia/dns-insights-logs-columns).
 
 As the traffic originates from the client IP address, the Zscaler service can identify the user, group, and department the DNS request is coming from. This allows you to define and apply policies by user, group, department, location, and time.
 
 The Zscaler service can control traffic from the internal DNS server that acts as a DNS forwarder or an iterative DNS resolver.
 
-- **Forwarded DNS Requests**: Zscaler's predefined NAT rule (Zscaler Trusted DNS Resolver) redirects all your standard DNS traffic (dest:53), including requests forwarded by the DNS server, to the Zscaler Trusted DNS Resolver. To learn more about the predefined NAT rule, see [About NAT Control](https://help.zscaler.com/zia/about-nat-control). If Zscaler Trusted DNS Resolver fails to resolve DNS requests due to DNS cluster failure in Zscaler data centers, the DNS requests are forwarded to a public DNS service (e.g., Google Public DNS 8.8.8.8). DNS requests that time out or fail with the following response codes are redirected: `SERVFAIL` or `REFUSED`. The DNS requests are routed to an anycast DNS server that is geographically closest. In DNS Insights Logs, you can view the DNS server that was used to resolve the DNS requests. To learn more, see [DNS Insights Logs: Columns](https://help.zscaler.com/zia/dns-insights-logs-columns).
+- **Forwarded DNS Requests**: Zscaler's predefined NAT rule (Zscaler Trusted DNS Resolver) redirects all your standard DNS traffic (dest:53), including requests forwarded by the DNS server, to the Zscaler Trusted DNS Resolver. To learn more about the predefined NAT rule, see [About NAT Control](https://help.zscaler.com/zia/about-nat-control). If Zscaler Trusted DNS Resolver fails to resolve DNS requests due to DNS cluster failure in Zscaler service locations, the DNS requests are forwarded to a public DNS service (e.g., Google Public DNS 8.8.8.8). DNS requests that time out or fail with the following response codes are redirected: `SERVFAIL` or `REFUSED`. The DNS requests are routed to an anycast DNS server that is geographically closest. In DNS Insights Logs, you can view the DNS server that was used to resolve the DNS requests. To learn more, see [DNS Insights Logs: Columns](https://help.zscaler.com/zia/dns-insights-logs-columns).
 - **Iterative DNS Requests**: DNS requests from an iterative DNS resolver must transit through the Zscaler service to an external DNS server that might support responses to the iterative DNS queries. Zscaler's predefined NAT rule (Zscaler Trusted DNS Resolver) redirects all your standard DNS traffic (dest:53) to the Zscaler Trusted DNS Resolver but drops the iterative DNS queries. So, if the predefined rule is enabled, you need to create a separate NAT rule with a higher rank to direct your iterative queries to an external DNS server. You can disable the predefined rule if your entire DNS traffic reaching Internet & SaaS (ZIA) is only iterative or if you intend to direct all your standard DNS queries to an external DNS provider (e.g., 8.8.8.8). Irrespective of whether the predefined NAT rule is enabled or disabled, the DNS over HTTPS (DoH) traffic (dest:443) always transits to the external DNS provider specified. However, if you define a redirect rule in the DNS Control policy, the DoH traffic gets redirected and inspected by Internet & SaaS as standard DNS over UDP traffic (dest:53).
 
 For DNS requests that come from the internal DNS server, you can only apply policies based on location and time.
@@ -6386,20 +6419,20 @@ On the Domain Profiles page (Data Security > Email DLP > Domain Profiles), you c
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-edns-client-subnet-injection","lastmod":"2026-11-04T23:40Z","nid":"1449941"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-edns-client-subnet-injection","lastmod":"2026-12-02T06:15Z","nid":"1449941"} -->
 ## About EDNS Client Subnet Injection
 
 - Source: https://help.zscaler.com/zia/about-edns-client-subnet-injection
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Firewall > Firewall Policy Resources > About EDNS Client Subnet Injection
-- Last modified: 2026-11-04T23:40Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Firewall > Firewall Policy Resources > About EDNS Client Subnet Injection
+- Last modified: 2026-12-02T06:15Z
 - Summary: Information about the EDNS Client Subnet option in DNS queries and how to configure ECS prefixes and send them in DNS queries to get geolocated responses from an external DNS service.
 
 Internet & SaaS (ZIA) supports EDNS Client Subnet (ECS) in DNS queries to obtain geolocated responses from DNS resolvers. [Client Subnet](https://datatracker.ietf.org/doc/html/rfc7871) is an option in [Extension Mechanisms for DNS (EDNS(0))](https://datatracker.ietf.org/doc/html/rfc6891) that allows the IP address or subnet information of the requesting client device to be passed in DNS requests. An authoritative or intermediate DNS nameserver resolves the domain name to an IP address that is geographically closer to the client’s (query originator) subnet passed in the DNS request. The client then establishes a connection with the application or service using the resolved IP address.
 
 When DNS queries are forwarded through the Zscaler service to an external DNS service, the DNS resolution is geo-optimized based on the Service Edge for Internet & SaaS (Public, Private, or Virtual) since the external DNS service receives the DNS query from the Service Edge's public IP address. However, this resolution using the Service Edge location might not always be optimal as organizations sometimes require DNS resolution based on the geolocation of the requesting clients or a specific subnet that represents the customer and not Zscaler.
 
-For example, when clients in Ireland connect to Zscaler's data center in the UK due to the non-availability of Zscaler data centers in Ireland, the DNS responses are geolocated for the data center in the UK. This might prevent the clients in Ireland from accessing cloud applications and services specific to their geographic location. To inform third-party DNS services of the original requesting client and customers and allow these clients to access geographic-specific content, you can use the ECS option to pass the client's masked IP address in the DNS queries as they transit the Zscaler service. An authoritative or intermediate DNS nameserver with ECS support can provide geolocated responses for clients using the ECS value.
+For example, when clients in Ireland connect to Zscaler's service location in the UK due to the non-availability of Zscaler service locations in Ireland, the DNS responses are geolocated for the service location in the UK. This might prevent the clients in Ireland from accessing cloud applications and services specific to their geographic location. To inform third-party DNS services of the original requesting client and customers and allow these clients to access geographic-specific content, you can use the ECS option to pass the client's masked IP address in the DNS queries as they transit the Zscaler service. An authoritative or intermediate DNS nameserver with ECS support can provide geolocated responses for clients using the ECS value.
 
 ECS provides the following benefits and enables you to:
 
@@ -6446,13 +6479,13 @@ On the EDNS Client Subnet page (Internet Access > Resources > EDNS Client Subnet
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-email-labels","lastmod":"2026-11-29T06:06Z","nid":"1444161"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-email-labels","lastmod":"2026-12-06T06:06Z","nid":"1444161"} -->
 ## About Email Labels
 
 - Source: https://help.zscaler.com/zia/about-email-labels
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > Labels and Tags > About Email Labels
-- Last modified: 2026-11-29T06:06Z
+- Last modified: 2026-12-06T06:06Z
 - Summary: Information on how to create email labels for Gmail and Microsoft Exchange clients.
 
 Email labels provide the option of adding response actions to Gmail and Microsoft Exchange clients based on the email content. Applying email labels creates categories in the users' email accounts automatically. These labels serve as indications to the users about the type of email content and the level of sensitivity.
@@ -6893,13 +6926,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-endpoint-dlp-report","lastmod":"2026-09-22T19:32Z","nid":"1452641"} -->
-## About Endpoint DLP Report
+<!-- ZS-ARTICLE {"url":"/zia/about-endpoint-dlp-report","lastmod":"2026-12-03T08:17Z","nid":"1452641"} -->
+## About the Endpoint DLP Report
 
 - Source: https://help.zscaler.com/zia/about-endpoint-dlp-report
 - Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > About Endpoint DLP Report
-- Last modified: 2026-09-22T19:32Z
+- Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > About the Endpoint DLP Report
+- Last modified: 2026-12-03T08:17Z
 - Summary: Information about the Endpoint DLP Report and its features in the Zscaler Admin Console.
 
 The Endpoint Data Loss Prevention (DLP) Report gives visibility and insight into activities that end users take with sensitive data on endpoints, including printing, as well as saving to removable storage, uploading to personal cloud accounts, and network shares. The report is divided into two tabs: Overview and Incidents.
@@ -6926,13 +6959,13 @@ On the Endpoint DLP Report: Overview page (Data Security > Endpoint DLP > Endpoi
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-endpoint-dlp-report-incidents","lastmod":"2026-09-22T08:41Z","nid":"1452646"} -->
-## About Endpoint DLP Report: Incidents
+<!-- ZS-ARTICLE {"url":"/zia/about-endpoint-dlp-report-incidents","lastmod":"2026-12-03T08:32Z","nid":"1452646"} -->
+## About the Endpoint DLP Report: Incidents
 
 - Source: https://help.zscaler.com/zia/about-endpoint-dlp-report-incidents
 - Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > About Endpoint DLP Report: Incidents
-- Last modified: 2026-09-22T08:41Z
+- Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > About the Endpoint DLP Report: Incidents
+- Last modified: 2026-12-03T08:32Z
 - Summary: Information about the Endpoint DLP Report: Incident page in the Zscaler Admin Console.
 
 The Endpoint DLP Report: Incidents page gives visibility and insight into your organization's Endpoint Data Loss Prevention (DLP) traffic for all the incidents.
@@ -6940,7 +6973,7 @@ The Endpoint DLP Report: Incidents page gives visibility and insight into your o
 The Endpoint DLP Report: Incidents page provides the following benefits and enables you to:
 
 - Gain visibility into your organization's Endpoint DLP incidents.
-- Analyze Endpoint DLP incidents in your organization from different perspectives (e.g., severity, action taken on the activity, channels)
+- Analyze Endpoint DLP incidents in your organization from different perspectives (e.g., severity, action taken on the activity, channels).
 
 ## About the Endpoint DLP Report: Incidents Page
 
@@ -7030,16 +7063,16 @@ On the Exact Data Match page (Data Security > Common Resources > Index Templates
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-extranet","lastmod":"2026-10-14T21:06Z","nid":"1508656"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-extranet","lastmod":"2026-12-03T14:19Z","nid":"1508656"} -->
 ## About Extranet
 
 - Source: https://help.zscaler.com/zia/about-extranet
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Extranet > About Extranet
-- Last modified: 2026-10-14T21:06Z
+- Last modified: 2026-12-03T14:19Z
 - Summary: Information on the Extranet page in the Zscaler Admin Console.
 
-Zscaler Extranet Application Support allows Private Access (ZPA) users to access private applications hosted on a business partner's network, and it gives partners access to secured applications on your organization's network, eliminating the need to install any application connectors on the partner's network or connect a data center to the partner. With Zscaler Extranet Application Support, your organization's partners can establish [IPSec tunnels](https://help.zscaler.com/zia/configuring-ipsec-vpn-tunnel) directly to the Zero Trust Exchange (ZTE).
+Zscaler Extranet Application Support allows Private Access (ZPA) users to access private applications hosted on a business partner's network, and it gives partners access to secured applications on your organization's network, eliminating the need to install any application connectors on the partner's network or connect a service location to the partner. With Zscaler Extranet Application Support, your organization's partners can establish [IPSec tunnels](https://help.zscaler.com/zia/configuring-ipsec-vpn-tunnel) directly to the Zero Trust Exchange (ZTE).
 
 Extranet Application Support does not support NULL encryption for IPSec IKE Phase 2 configuration. Zscaler recommends using the AES-GCM-based encryption algorithm instead.
 
@@ -7058,15 +7091,16 @@ Extranet Application Support provides the following benefits and enables you to:
 
 On the Extranet page (Private Access > B2B Exchange > Extranet), you can do the following:
 
-1. [Add an extranet.](https://help.zscaler.com/zia/configuring-extranet)
-2. Search for a configured extranet.
-3. View a list of all extranets configured for your organization. For each extranet, you can see:
+1. Search for a configured extranet.
+2. [Add an extranet](https://help.zscaler.com/zia/configuring-extranet).
+3. Select which columns are visible in the table.
+4. View a list of all extranets configured for your organization. For each extranet, you can see:
   - **Name**: The name of the extranet.
   - **Traffic Selector**: The traffic selectors configured for the extranet. The default traffic selector is designated with a check mark.
   - **DNS Server**: The DNS servers configured for the extranet. The default DNS server is designated with a check mark.
   - **Description**: The description of the extranet.
-4. [Modify the table and its columns.](https://help.zscaler.com/unified/using-tables)
-5. [Edit a configured extranet.](https://help.zscaler.com/zia/editing-deleting-duplicating-items)
+5. [Edit a configured extranet](https://help.zscaler.com/zia/editing-deleting-duplicating-items).
+6. Delete an extranet.
 
 [Image: The Extranet page showing the list of extranets and option to add an extranet]
 <!-- /ZS-ARTICLE -->
@@ -7474,20 +7508,20 @@ Additionally, you can click the **Download**icon to download the data to a CSV f
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-gre-tunnels","lastmod":"2026-11-03T23:22Z","nid":"1401921"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-gre-tunnels","lastmod":"2026-12-02T06:16Z","nid":"1401921"} -->
 ## About GRE Tunnels
 
 - Source: https://help.zscaler.com/zia/about-gre-tunnels
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Traffic Forwarding > GRE > About GRE Tunnels
-- Last modified: 2026-11-03T23:22Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > GRE > About GRE Tunnels
+- Last modified: 2026-12-02T06:16Z
 - Summary: Information on self-provisioning of GRE tunnels in the Zscaler Admin Console.
 
 The GRE Tunnels page allows you to self-provision the GRE tunnels for your organization via the Zscaler Admin Console. You can use GRE tunnels to forward internet traffic from your corporate network to the Zscaler service.
 
 The GRE Tunnels page provides the following benefits and enables you to:
 
-- Self-provision GRE tunnels from your organization to the geographically nearest Zscaler data centers.
+- Self-provision GRE tunnels from your organization to the geographically nearest Zscaler service locations.
 - Configure primary and secondary GRE tunnels from a single static IP address to support failover if one tunnel becomes unavailable.
 - Configure multiple GRE tunnels using a CSV file, thereby simplifying the configuration effort for the administrator.
 
@@ -7505,8 +7539,8 @@ On the GRE Tunnels page (Infrastructure > Location Management > Static IPs & GRE
 8. Delete a configured GRE tunnel.
 9. View a list of all GRE tunnels configured for your organization. For each GRE tunnel, you can see the following details:
   - **Static IP**: The static IP address associated with the GRE tunnel.
-  - **Primary Data Center VIP**: The virtual IP address of the primary data center for the GRE tunnel.
-  - **Secondary Data Center VIP**: The virtual IP address of the secondary data center for the GRE tunnel.
+  - **Primary Service Location VIP**: The virtual IP address of the primary service location for the GRE tunnel.
+  - **Secondary Service Location VIP**: The virtual IP address of the secondary service location for the GRE tunnel.
   - **Managed By**: Indicates if self or a specific Zscaler partner manages it.
   - **Last Modified Time**: The time at which the GRE tunnel was last modified.
   - **Last Modified By**: The username of the admin who modified the GRE tunnel last.
@@ -7518,13 +7552,13 @@ On the GRE Tunnels page (Infrastructure > Location Management > Static IPs & GRE
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-groups","lastmod":"2026-10-27T10:01Z","nid":"1399886"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-groups","lastmod":"2026-12-04T14:47Z","nid":"1399886"} -->
 ## About Groups
 
 - Source: https://help.zscaler.com/zia/about-groups
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > User Management & Authentication Settings > User Management > Groups > About Groups
-- Last modified: 2026-10-27T10:01Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > User Management > Groups > About Groups
+- Last modified: 2026-12-04T14:47Z
 - Summary: Information on the Zscaler Groups page and its features in the Zscaler Admin Console.
 
 Groups are used in policies. You can control access to apps based on user groups. For example, you can define groups and policies based on the apps that users are allowed to access. You can create a Facebook-users group and a Twitter-users group, define a policy that allows access to Facebook and apply it to the Facebook-users group, and define another policy that allows access to Twitter and apply it to the Twitter-users group. Users can belong to one or both groups, depending on their business needs. A user can belong to up to 128 groups.
@@ -7537,29 +7571,30 @@ Groups provide the following benefits and enable you to:
 - Categorize your users based on your organization's configuration requirements.
 
 On the Groups page, groups are listed as view-only with limited options (i.e., download group data and search for groups) if you use Authentication Service for Admins and Users. To manage groups with Authentication Service, see [About User Groups](https://help.zscaler.com/authentication-service/about-user-groups). If you use Authentication Service for Admins, the Groups page appears with full functionality.
-See image.
 
-## About the Groups Page
+## About the Groups Tab
 
-On the Groups page (Administration > Internet & SaaS Authentication > Internet & SaaS Users > Groups), you can do the following:
+On the Groups tab (Administration > Internet & SaaS Authentication > Internet & SaaS Users > Groups), you can do the following:
 
-1. [Add a group](https://help.zscaler.com/zia/how-do-i-add-group).
-2. [Download a CSV file that lists your groups](https://help.zscaler.com/zia/downloading-group-information-csv-file).
-3. [Import new groups or modify existing groups, using a CSV file](https://help.zscaler.com/zia/importing-group-information-csv-file).
-4. Download a Sample Import CSV file that shows the correct CSV format for adding or modifying groups.
-5. Search for a configured group.
-6. View a list of configured groups. For each group, you can see the following information:
+1. [Import new groups or modify existing groups, using a CSV file](https://help.zscaler.com/zia/importing-group-information-csv-file).
+2. Download a Sample Import CSV file that shows the correct CSV format for adding or modifying groups.
+3. [Download a CSV file that lists your groups](https://help.zscaler.com/zia/downloading-group-information-csv-file).
+4. [Add a group](https://help.zscaler.com/zia/how-do-i-add-group).
+5. Select which columns are visible in the table.
+6. Enable or disable filtering for the table.
+7. Filter the table by name, comments, or Admin Scope Supported status.
+8. View a list of configured groups. For each group, you can see the following information:
   - **Name**: The name of the group.
   - **Comments**: Comments regarding the group, if available.
-7. [Modify the table and its columns](https://help.zscaler.com/unified/using-tables).
-8. [Edit a configured group](https://help.zscaler.com/zia/how-do-i-edit-delete-or-duplicate-items-admin-portal).
-9. View the default Service Admin group.
-10. Go to the [Users](https://help.zscaler.com/zia/about-users) page.
-11. Go to the [Departments](https://help.zscaler.com/zia/about-departments) page.
+  - **Admin Scope Supported**: Displays if the group can be selected for admins that have group scope enabled.
+9. Select a checkbox to edit the Admin Scope Supported status for a single group or all groups.
+10. [Edit a configured group](https://help.zscaler.com/zia/how-do-i-edit-delete-or-duplicate-items-admin-portal).
+11. [Delete a group](https://help.zscaler.com/zia/editing-deleting-duplicating-items).
+12. View the default Service Admin group.
+13. Go to the [Users](https://help.zscaler.com/zia/about-users) tab.
+14. Go to the [Departments](https://help.zscaler.com/zia/about-departments) tab.
 
 [Image: Screenshot of the Groups page and its features]
-
-[Image: Groups page for Authentication Service users]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -7568,8 +7603,8 @@ On the Groups page (Administration > Internet & SaaS Authentication > Internet &
 ## About Hosted PAC Files
 
 - Source: https://help.zscaler.com/zia/about-hosted-pac-files
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Traffic Forwarding > PAC Files > About Hosted PAC Files
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > PAC Files > About Hosted PAC Files
 - Last modified: 2026-10-28T11:53Z
 - Summary: Information on hosted PAC files in the Zscaler service.
 
@@ -7685,8 +7720,8 @@ On the HTTP Header Profile page (Internet Access > Policy > HTTP Header Control 
 ## About ICAP Receivers for DLP
 
 - Source: https://help.zscaler.com/zia/about-icap-receivers-dlp
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Data Loss Prevention > DLP Incident Receiver > About ICAP Receivers for DLP
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Incident Receiver > About ICAP Receivers for DLP
 - Last modified: 2026-11-04T20:06Z
 - Summary: Information on Internet Content Adaptation Protocol (ICAP) receivers and how they can be configured in the Zscaler service.
 
@@ -7844,13 +7879,13 @@ On the Identity Proxy Settings page (Administration > Internet & SaaS Authentica
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-index-tool","lastmod":"2026-11-29T06:06Z","nid":"1400641"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-index-tool","lastmod":"2026-12-06T06:06Z","nid":"1400641"} -->
 ## About the Index Tool
 
 - Source: https://help.zscaler.com/zia/about-index-tool
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Index Tool > About the Index Tool
-- Last modified: 2026-11-29T06:06Z
+- Last modified: 2026-12-06T06:06Z
 - Summary: Information on Index Tool Configurations and the Index Tool virtual machine (VM), which are used to create index templates that can be applied to custom Data Loss Prevention (DLP) dictionaries and engines for the Zscaler service.
 
 The Index Tool allows you to configure index templates that can be applied when creating custom Data Loss Prevention (DLP) dictionaries and engines for the Zscaler service.
@@ -8308,13 +8343,13 @@ On the Indicators of Intent page (Data Security > Endpoint DLP > Endpoint Data S
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-interactive-reports","lastmod":"2026-10-21T15:50Z","nid":"1399526"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-interactive-reports","lastmod":"2026-12-02T21:56Z","nid":"1399526"} -->
 ## About Interactive Reports
 
 - Source: https://help.zscaler.com/zia/about-interactive-reports
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Dashboard & Analytics > Reports > About Interactive Reports
-- Last modified: 2026-10-21T15:50Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > About Interactive Reports
+- Last modified: 2026-12-02T21:56Z
 - Summary: Information on interactive reports and the Interactive Reports page in the Zscaler Admin Console.
 
 The Interactive Reports page presents a wide range of standard reports, based on your organization's subscriptions, and provides the ability to create up to 500 custom reports as well. It supports real-time interactive analysis. You can seamlessly drill down from any report to the logs, where you can view details such as the specific URLs that users requested, risk score of each URL, and more.
@@ -8348,7 +8383,7 @@ See image.
 
 In the Custom Reports tab, the reports are grouped into sections, each of which shows a tile view of each report.
 
-You can delete a custom report by selecting the report's check-box, and then clicking the Delete button. You can also select or deselect all reports for deletion. Admins can only delete custom reports. Admins with the default super admin role can delete any report; all other admins can only delete their own reports. If the report was in the Favorites tab, it is deleted from there as well. Additionally, if it was a scheduled report, its schedule is deleted as well.
+You can delete a custom report by selecting the report's checkbox, and then clicking the Delete button. You can also select or deselect all reports for deletion. Admins can only delete custom reports. Admins with the default super admin role can delete any report; all other admins can only delete their own reports. If the report was in the Favorites tab, it is deleted from there as well. Additionally, if it was a scheduled report, its schedule is deleted as well.
 
 Deleted reports cannot be restored.
 
@@ -8358,7 +8393,7 @@ See image.
 
 ### My Favorites
 
-In the My Favorites tab, you can view all the reports you have starred as your favorites. Each admin can favorite up to 50 reports. In this tab, you’ll see a tile view of each report. You can remove a report from this tab by clicking on the blue star on the upper right corner of the report’s tile.
+In the My Favorites tab, you can view all the reports you have starred as your favorites. Each admin can favorite up to 50 reports. In this tab, you see a tile view of each report. You can remove a report from this tab by clicking on the blue star on the upper-right corner of the report’s tile.
 
 See image.
 
@@ -8368,26 +8403,27 @@ In the Scheduled Reports tab, you can schedule a standard or custom report for r
 
 ## About the Interactive Reports Page
 
-On the Interactive Reports page (click Analytics, enable the toggle Switch to Existing Reports, and then go to Internet & SaaS > Analytics > Interactive Reports), click the **View** button on the report you’d like to see. In the report, you can do the following:
+On the Interactive Reports page (Analytics > Reports > Interactive Reports), click the **View** button on the report you want to see. In the report, you can do the following:
 
-1. [Hide or show all notes](https://help.zscaler.com/zia/adding-notes-dashboard-interactive-reports).
-2. [Add a note to the report](https://help.zscaler.com/zia/adding-notes-dashboard-interactive-reports).
-3. Add or remove a selected report to the **Favorites** tab. Each admin can favorite up to 50 reports.
-4. Edit a custom report. Admins can only edit custom reports. Standard reports cannot be edited. Admins with the default super admin role can edit any custom report; all other admins can only edit their own reports. To edit a standard report, you can copy it, and then edit it.
-5. Copy a report. Copying a standard report allows you to create a new custom report.
-6. [Schedule a standard or custom report for regular distribution to specified recipients](https://help.zscaler.com/zia/scheduling-reports).
-7. [Print a report](https://help.zscaler.com/zia/printing-reports).
-8. Add a report description. When you edit a custom report or create a new report, you can add a description for your report.
-9. Choose a time frame. You can choose a predefined time frame or select **Custom** to set the start date and time. When you set a custom time frame:
+1. You can [create, copy](https://help.zscaler.com/zia/creating-copying-report), or [import](https://help.zscaler.com/zia/exporting-importing-reports) a report.
+2. [Hide or show all notes](https://help.zscaler.com/zia/adding-notes-dashboard-interactive-reports).
+3. [Add a note to the report](https://help.zscaler.com/zia/adding-notes-dashboard-interactive-reports).
+4. Add or remove a selected report to the **Favorites** tab. Each admin can favorite up to 50 reports.
+5. Edit a custom report. Admins can only edit custom reports. Standard reports cannot be edited. Admins with the default super admin role can edit any custom report; all other admins can only edit their own reports. To edit a standard report, you can copy it, and then edit it.
+6. Copy a report. Copying a standard report allows you to create a new custom report.
+7. [Schedule a standard or custom report for regular distribution to specified recipients](https://help.zscaler.com/zia/scheduling-reports).
+8. [Print a report](https://help.zscaler.com/zia/printing-reports).
+9. Add a report description. When you edit a custom report or create a new report, you can add a description for your report.
+10. Choose a time frame. You can choose a predefined time frame or select **Custom** to set the start date and time. When you set a custom time frame:
   - The start date cannot be earlier than January 1, 2012.
   - The maximum time range is 90 days.
   - Selecting multiple days results in seeing the sum of bytes/transactions per day in charts.
-10. View the widgets that the report contains. To learn more, see [About Widgets](https://help.zscaler.com/zia/about-widgets).
-11. [Edit or delete a note](https://help.zscaler.com/zia/adding-notes-dashboard-interactive-reports).
-12. Hover over a chart’s data, and click on it to obtain more information.
+11. [View the widgets that the report contains](https://help.zscaler.com/zia/about-widgets).
+12. [Edit or delete a note](https://help.zscaler.com/zia/adding-notes-dashboard-interactive-reports).
+13. Hover over a chart’s data, and click on it to obtain more information.
   - Click the **View Logs** option to view the chart’s logs in the [Insights Logs](https://help.zscaler.com/zia/about-insights-logs) page. If you want to go back to the report, click **Back to Original**. This option is not available for charts that display secure browsing class, data or status, because they only use samples as their data units.
   - Click the **Analyze Chart** option to view the chart in an [Insights](https://help.zscaler.com/zia/about-insights) page. If you want to go back to the report, click **Back to Original**. To learn more, see [Analyzing Traffic Using Insights](https://help.zscaler.com/zia/analyzing-traffic-using-insights).
-  - A widget displays the top five items and groups everything else under Other. Click **Show Details** to see the items that were grouped under Other.
+  - A widget displays the top 5 items and groups everything else under Other. Click **Show Details** to see the items that were grouped under Other.
 
 [Image: A sample of a custom interactive report with its different sections highlighted]
 
@@ -8512,8 +8548,8 @@ On the Role Management page for Internet & SaaS (Administration > Role Managemen
 ## About Internet & SaaS Users
 
 - Source: https://help.zscaler.com/zia/about-internet-saas-users
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > User Management & Authentication Settings > User Management > Users > About Internet & SaaS Users
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > User Management > Users > About Internet & SaaS Users
 - Last modified: 2026-10-27T10:01Z
 - Summary: Information on the Internet & SaaS Users page and its features in the Zscaler Admin Console.
 
@@ -8670,13 +8706,13 @@ Use the arrows at the bottom of the page to go to view the next entries. You can
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-iot-report","lastmod":"2026-09-28T08:27Z","nid":"1440571"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-iot-report","lastmod":"2026-12-03T07:37Z","nid":"1440571"} -->
 ## About the IoT Report
 
 - Source: https://help.zscaler.com/zia/about-iot-report
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > About the IoT Report
-- Last modified: 2026-09-28T08:27Z
+- Last modified: 2026-12-03T07:37Z
 - Summary: Information on the IoT Report page in the Zscaler Admin Console.
 
 The Internet of Things (IoT) Report shows the device inventory and its insights discovered from unauthenticated web traffic. Zscaler's AI/ML engine classifies all unauthenticated devices automatically to help generate the report. This provides awareness and insight into your organization’s traffic discovered from different IoT devices, the number of devices connected from each device type, the number of devices discovered at each location, the applications they connect to, their traffic destinations, and more. The report is updated every 6 hours for the active devices discovered in the last 24 hours.
@@ -8697,7 +8733,7 @@ To generate the report, ensure IoT is enabled for that location on the Location 
 
 1. Download the IoT report to a PDF file.
 2. **IoT Device Classification**: This section displays the top IoT device classifications and the number of devices connected from each classification within your organization. Click on an IoT classification to view details of all the devices for that classification; you are redirected to the [Discovered Devices](https://help.zscaler.com/zia/about-discovered-devices) page. If you have more than 12 classifications, you see carousel buttons that allow you to scroll and see the other classifications you have.
-3. **IoT Device Distribution by Policy Status**: This section displays the IoT device distribution based on the status of the IoT policy. It shows the total number of IoT devices discovered, the number of IoT devices that have policies applied, and the number of IoT devices that have no policies. You can click on the device distribution bar chart to view details for the device; you are redirected to the [Discovered Devices](https://help.zscaler.com/zia/about-discovered-devices).
+3. **IoT Device Distribution by Policy Status**: This section displays the IoT device distribution based on the status of the IoT policy. It shows the total number of IoT devices discovered, the number of IoT devices that have policies applied, and the number of IoT devices that have no policies. You can click the device distribution bar chart to view details for the device; you are redirected to the [Discovered Devices](https://help.zscaler.com/zia/about-discovered-devices).
 4. **Device Type Distribution**: This pie chart displays the total number of devices connected to your organization's traffic and its distribution among various device types. The following device types are available in this section:
 
 - User Devices (Unmanaged user devices whose traffic does not flow via Zscaler Client Connector)
@@ -8705,14 +8741,14 @@ To generate the report, ensure IoT is enabled for that location on the Location 
 - Servers
 - Unknown (Devices not classified due to limited information for the AI/ML engine)
 
-Click on a device type to view the details of all the devices for that device type, or click **View All** to see all of them; you are redirected to the [Discovered Devices page](https://help.zscaler.com/zia/about-discovered-devices).
+Click a device type to view the details of all the devices for that device type, or click **View All** to see all of them; you are redirected to the [Discovered Devices page](https://help.zscaler.com/zia/about-discovered-devices).
 
 1. **Top User Device Classification**: This graph shows the top user device types and the number of users connected from each of these user device types. Click on a classification to view the details of all the devices for that classification; you are redirected to the [Discovered Devices page](https://help.zscaler.com/zia/about-discovered-devices).
 2. **Devices Location**: This section shows the total number of devices connected from different cities. You can:
   - Click on a city to view the details about the devices in that location. You are redirected to the [Discovered Devices page](https://help.zscaler.com/zia/about-discovered-devices).
   - Hover over a city to view the number of devices connected from the city, name of the city, state, and country.
 
-[Image: The IoT reports provides information about the device classifications, device distribution by policy status and so on.]
+[Image: The IoT reports provides information about the device classifications, device distribution by policy status and so on]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -9300,8 +9336,8 @@ Click **Clear** to remove all rule label selection.
 ## About NAT64 Prefixes
 
 - Source: https://help.zscaler.com/zia/about-nat64-prefixes
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Traffic Forwarding > IPv6 > About NAT64 Prefixes
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > IPv6 > About NAT64 Prefixes
 - Last modified: 2026-09-15T07:55Z
 - Summary: Information on the NAT64 mechanism supported by Zscaler and the NAT64 Prefixes page in the Zscaler Admin Console.
 
@@ -9567,13 +9603,13 @@ On the Network Services page (Internet Access > Resources > Network Services > S
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-nss-collector-servers","lastmod":"2026-11-19T14:54Z","nid":"1463371"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-nss-collector-servers","lastmod":"2026-12-03T20:06Z","nid":"1463371"} -->
 ## About NSS Collector Servers
 
 - Source: https://help.zscaler.com/zia/about-nss-collector-servers
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > About NSS Collector Servers
-- Last modified: 2026-11-19T14:54Z
+- Last modified: 2026-12-03T20:06Z
 - Summary: Information on NSS Collectors that are used to collect logs from third-party security devices in your organization's network perimeter and stream them to the Zscaler cloud in near real time.
 
 The NSS Collector functionality and the data collected using this functionality are exclusive to the [SaaS Security Report](https://help.zscaler.com/zia/about-saas-security-report). To enable this feature for your organization, contact Zscaler Support.
@@ -9656,13 +9692,13 @@ On the NSS Feeds page (Data Explorer > Log Streaming > Internet Log Streaming - 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-nss-servers","lastmod":"2026-11-19T14:18Z","nid":"1402076"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-nss-servers","lastmod":"2026-12-03T20:06Z","nid":"1402076"} -->
 ## About NSS Servers
 
 - Source: https://help.zscaler.com/zia/about-nss-servers
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > About NSS Servers
-- Last modified: 2026-11-19T14:18Z
+- Last modified: 2026-12-03T20:06Z
 - Summary: Information on the NSS Servers page in the Zscaler Admin Console.
 
 An NSS server is the representation of the NSS virtual machine (VM) in the Zscaler Admin Console. After you create a server, Zscaler issues a client certificate and private key that you can install on the NSS VM so that it can authenticate to the Zscaler service.
@@ -9747,8 +9783,8 @@ On the OAuth 2.0 Authorization Servers page (Administration > API > Internet & S
 ## About Ongoing Alerts
 
 - Source: https://help.zscaler.com/zia/about-ongoing-alerts
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Security & UEBA Alerts > About Ongoing Alerts
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Security & UEBA Alerts > About Ongoing Alerts
 - Last modified: 2026-11-12T20:06Z
 - Summary: Information about a graphical and detailed view of all the configured alerts and event types.
 
@@ -9761,7 +9797,7 @@ The Ongoing Alerts page provides the following benefits and enables you to:
 
 ## About the Ongoing Alerts Page
 
-On the Ongoing Alerts page (Administration > Alerts > Security & UEBA Alerts > Alerts > Ongoing Alerts), you can view the following sections:
+On the Ongoing Alerts page (Administration > Alerts > Security & UEBA Alerts > Ongoing Alerts), you can view the following sections:
 
 - Overview
 - Alert Summary
@@ -10268,8 +10304,8 @@ On the Resources page (Data Security > Endpoint DLP > Endpoint Data Scan > Resou
 ## About Roles in 3rd-Party App Governance
 
 - Source: https://help.zscaler.com/zia/about-roles-3rd-party-app-governance
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > SaaS Security > 3rd-Party App Governance > Using 3rd-Party App Governance > About Roles in 3rd-Party App Governance
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > SaaS Security > 3rd-Party App Governance > Using 3rd-Party App Governance > About Roles in 3rd-Party App Governance
 - Last modified: 2025-07-07T07:06Z
 - Summary: Information on roles in 3rd-Party App Governance.
 
@@ -10428,16 +10464,16 @@ On the SaaS Application Tenants page (Data Security > DSPM > SaaS Application Te
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-saas-assets-summary-report","lastmod":"2026-09-18T03:49Z","nid":"1401756"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-saas-assets-summary-report","lastmod":"2026-12-03T06:37Z","nid":"1401756"} -->
 ## About the SaaS Assets Summary Report
 
 - Source: https://help.zscaler.com/zia/about-saas-assets-summary-report
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Dashboard & Analytics > Reports > About the SaaS Assets Summary Report
-- Last modified: 2026-09-18T03:49Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > About the SaaS Assets Summary Report
+- Last modified: 2026-12-03T06:37Z
 - Summary: Information about the SaaS Assets Summary Report, which shows a summary of SaaS Security API-based discovery and remediation activities.
 
-The SaaS Assets Summary Report allows you to view a summary of SaaS Security based discovery and remediation activities. This serves as the starting point when investigating what data is affected and identifying risky users.
+The SaaS Assets Summary Report allows you to view a summary of SaaS Security-based discovery and remediation activities. This serves as the starting point when investigating what data is affected and identifying risky users.
 
 The SaaS Assets Summary Report provides the following benefits and enables you to:
 
@@ -10478,7 +10514,7 @@ The **unknown_saas_user*** is a user who can access the SaaS application but isn
 
 [Image: A trend line in the SaaS Assets Summary Report, with a drilldown on a point]
 
-[Image: The SaaS Assets Summary Report and its widgets in the ZIA Admin Portal.]
+[Image: The SaaS Assets Summary Report and its widgets]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -10487,8 +10523,8 @@ The **unknown_saas_user*** is a user who can access the SaaS application but isn
 ## About SaaS Security Insights
 
 - Source: https://help.zscaler.com/zia/about-saas-security-insights
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Dashboard & Analytics > Insights > About SaaS Security Insights
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Insights > About SaaS Security Insights
 - Last modified: 2026-11-02T00:11Z
 - Summary: Information on Zscaler's SaaS Security Insights page and the different sections and filters on the page.
 
@@ -11294,13 +11330,13 @@ When you select this data type, the **Application Category** section automatical
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-saas-security-insights-logs","lastmod":"2026-11-24T02:04Z","nid":"1401431"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-saas-security-insights-logs","lastmod":"2026-12-04T12:14Z","nid":"1401431"} -->
 ## About SaaS Security Insights Logs
 
 - Source: https://help.zscaler.com/zia/about-saas-security-insights-logs
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Insights > Logs > About SaaS Security Insights Logs
-- Last modified: 2026-11-24T02:04Z
+- Last modified: 2026-12-04T12:14Z
 - Summary: Information on Zscaler's SaaS Security Insights Logs page and the different sections and filters on the page.
 
 The Zscaler service provides real-time log consolidation across the globe, so you can view every scan performed by the Zscaler SaaS Connector of data based on your SaaS application tenant.
@@ -11450,7 +11486,7 @@ On the SaaS Security Insights Logs page(Data Explorer > Internet & SaaS > SaaS S
 - **Component**: Use this filter to view records associated with the type of component. The following components appear under this filter:
   - Message
   - Email
-- **Data Center**: Use this filter to limit the data to traffic associated with a specific data center.
+- **Service Location**: Use this filter to limit the data to traffic associated with a specific service location.
 - **Department**: Use this filter to view records associated with a specific department. The default option for this filter is **Any**. Select **Hide Deleted**if you want to remove deleted departments from the list. Click **Select All** to select all the configured departments. You can search for specific departments. You can choose to include or exclude certain departments.
 - **DLP Dictionary**: Use this filter to see which records contain this dictionary as a trigger. If a dictionary was triggered, the name of the dictionary is displayed along with a match count indicating the search score or match count for this dictionary. The default option for this filter is **None**. You can search for specific DLP dictionaries.
 - **DLP Engine**: Use this filter to view records in which data leakage was detected. The default option for this filter is **Any**. You can search for specific DLP engines.
@@ -11648,7 +11684,7 @@ On the SaaS Security Insights Logs page(Data Explorer > Internet & SaaS > SaaS S
   - Exchange
   - Gmail
 - **Attachment File Name**: Use this filter to view records associated with the name of the file attachment in the questionable email. You can filter by **Contains**, **Starts With**, **Ends With**, **Exact Match**, **Does Not Contain**, **Does Not End With**, **Not Null**, or **Is Null**.
-- **Data Center**: Use this filter to limit the data to traffic associated with a specific data center.
+- **Service Location**: Use this filter to limit the data to traffic associated with a specific service location.
 - **Department**: Use this filter to view records associated with a specific department. The default option for this filter is **Any**. Select **Hide Deleted**if you want to remove deleted departments from the list. Click **Select All** to select all the configured departments. You can search for specific departments. You can choose to include or exclude certain departments.
 - **DLP Dictionary**: Use this filter to see which records contain this dictionary as a trigger. If a dictionary was triggered, the name of the dictionary is displayed along with a match count indicating the search score or match count for this dictionary. The default option for this filter is **None**. You can search for specific DLP dictionaries.
 - **DLP Engine**: Use this filter to view records in which data leakage was detected. The default option for this filter is **Any**. You can search for specific DLP engines.
@@ -11700,7 +11736,7 @@ On the SaaS Security Insights Logs page(Data Explorer > Internet & SaaS > SaaS S
   - 50MB - 100MB
   - Above 100MB
   - Custom
-- **Non-Provisioned Owner**: Use this filter to view records associated with file owners (inside or outside your organization) that are not provisioned to the Internet & SaaS service. The default option for this filter is **None**. You can search for specific non-provisioned owners.
+- **Non-Provisioned Owner**: Use this filter to view records associated with file owners (inside or outside your organization) that are not provisioned to the Internet & SaaS (ZIA) service. The default option for this filter is **None**. You can search for specific non-provisioned owners.
 - **Number of External Recipients**:Use this filter to view records associated with the number of recipients outside your organization. You can put in your own range.
 - **Number of Internal Recipients**: Use this filter to view records associated with the number of recipients within your organization. You can put in your own range.
 - **Owner Name**: Use this filter to view records associated with the owner of the mailbox where the questionable email is located. It can be a sender (DLP) or a recipient (Malware). The default option for this filter is **Any**. You can search for specific owners. You can choose to include or exclude certain owners.
@@ -11829,7 +11865,7 @@ On the SaaS Security Insights Logs page(Data Explorer > Internet & SaaS > SaaS S
   - **Internal Link - Edit**: Allows anyone within your organization's tenant who possesses the shared link to edit and modify the file. Access is restricted to authenticated internal users.
   - **Internal Link - View**: Allows anyone within your organization's tenant who possesses the shared link to view (read-only) the file. Access is restricted to authenticated internal users.
   - **Private - Edit**: The file is not shared with anyone else and can only be accessed and edited by its owner (or explicitly assigned co-owners if the platform allows it within a private context).
-- **Data Center**: Use this filter to limit the data to traffic associated with a specific data center.
+- **Service Location**: Use this filter to limit the data to traffic associated with a specific service location.
 - **Department**: Use this filter to view records associated with a specific department. The default option for this filter is **Any**. Select **Hide Deleted**if you want to remove deleted departments from the list. Click **Select All** to select all the configured departments. You can search for specific departments. You can choose to include or exclude certain departments.
 - **DLP Dictionary**: Use this filter to see which records contain this dictionary as a trigger. If a dictionary was triggered, the name of the dictionary is displayed along with a match count indicating the search score or match count for this dictionary. The default option for this filter is **None**. You can search for specific DLP dictionaries.
 - **DLP Engine**: Use this filter to view records in which data leakage was detected. The default option for this filter is **Any**. You can search for specific DLP engines.
@@ -11866,7 +11902,7 @@ On the SaaS Security Insights Logs page(Data Explorer > Internet & SaaS > SaaS S
 - **External Collaborators**: Use this filter to view records associated with specific collaborators outside your organization. The default option for this filter is **None**. You can search for specific external collaborators.
 - **External Collaborator Group**: Use this filter to view records associated with specific collaborator groups outside your organization. You can search for specific external collaborators. You can filter by **Contains**, **Starts With**, **Ends With**, **Exact Match**, **Does Not Contain**, **Does Not End With**, **Not Null**, or **Is Null**.
 - **Is Deleted**:Use this filter to view records associated with deleted files. In the **File Name**column, deleted file names appear with a strikethrough.
-- **Non-Provisioned Owner**: Use this filter to view records associated with file owners (inside or outside your organization) that are not provisioned to the Internet & SaaS service. The default option for this filter is **None**. You can search for specific non-provisioned owners.
+- **Non-Provisioned Owner**: Use this filter to view records associated with file owners (inside or outside your organization) that are not provisioned to the Internet & SaaS (ZIA) service. The default option for this filter is **None**. You can search for specific non-provisioned owners.
 - **File ID**: Use this filter to view records associated with a file ID. For example, if a file was scanned multiple times, an admin can use the file ID to view the scan trail.
 - **File MD5**: Use this filter to view records associated with the MD5 hash of a file.
 - **File Name**: Use this filter to view records associated with the file name. Enter all or part of the file name in the text field, and choose **Contains**, **Starts With**, **Ends With**, **Exact Match**, **Does Not Contain**, **Does Not End With**, **Not Null**, or **Is Null**.
@@ -12003,7 +12039,7 @@ On the SaaS Security Insights Logs page(Data Explorer > Internet & SaaS > SaaS S
 - **Component**: Use this filter to view records associated with the type of component. The default option for this filter is **None**. The following components appear under this filter:
   - File
   - Message
-- **Data Center**: Use this filter to limit the data to traffic associated with a specific data center.
+- **Service Location**: Use this filter to limit the data to traffic associated with a specific service location.
 - **Department**: Use this filter to view records associated with a specific department. The default option for this filter is **Any**. Select **Hide Deleted**if you want to remove deleted departments from the list. Click **Select All** to select all the configured departments. You can search for specific departments. You can choose to include or exclude certain departments.
 - **DLP Dictionary**: Use this filter to see which records contain this dictionary as a trigger. If a dictionary was triggered, the name of the dictionary is displayed along with a match count indicating the search score or match count for this dictionary. The default option for this filter is **None**. You can search for specific DLP dictionaries.
 - **DLP Engine**: Use this filter to view records in which data leakage was detected. The default option for this filter is **Any**. You can search for specific DLP engines.
@@ -12044,7 +12080,7 @@ On the SaaS Security Insights Logs page(Data Explorer > Internet & SaaS > SaaS S
 - **File Type**: The type of file that was either uploaded or downloaded.
 - **Is Deleted**:Use this filter to view records associated with deleted files. In the **File Name**column, deleted file names appear with a strikethrough.
 - **Message ID**: Use this filter to view records associated with the email message identifier. Every email message has a unique ID. An Exchange or Gmail administrator can log in to their admin portals and search and pull a specific message with this ID if needed.
-- **Non-Provisioned Owner**:Use this filter to view records associated with file owners (inside or outside your organization) that are not provisioned to the Internet & SaaS service. The default option for this filter is **None**. You can search for specific non-provisioned owners.
+- **Non-Provisioned Owner**:Use this filter to view records associated with file owners (inside or outside your organization) that are not provisioned to the Internet & SaaS (ZIA) service. The default option for this filter is **None**. You can search for specific non-provisioned owners.
 - **Policy Type and Rule Name**: Use this filter to view records associated with the policy and rule that took action. The following policy types appear under this filter:
   - DLP
   - Malware
@@ -12169,7 +12205,7 @@ On the SaaS Security Insights Logs page(Data Explorer > Internet & SaaS > SaaS S
 - **Component**: Use this filter to view records associated with the type of component. The following components appear under this filter:
   - Message
   - Email
-- **Data Center**: Use this filter to limit the data to traffic associated with a specific data center.
+- **Service Location**: Use this filter to limit the data to traffic associated with a specific service location.
 - **Department**: Use this filter to view records associated with a specific department. The default option for this filter is **Any**. Select **Hide Deleted**if you want to remove deleted departments from the list. Click **Select All** to select all the configured departments. You can search for specific departments. You can choose to include or exclude certain departments.
 - **DLP Dictionary**: Use this filter to see which records contain this dictionary as a trigger. If a dictionary was triggered, the name of the dictionary is displayed along with a match count indicating the search score or match count for this dictionary. The default option for this filter is **None**. You can search for specific DLP dictionaries.
 - **DLP Engine**: Use this filter to view records in which data leakage was detected. The default option for this filter is **Any**. You can search for specific DLP engines.
@@ -12205,7 +12241,7 @@ On the SaaS Security Insights Logs page(Data Explorer > Internet & SaaS > SaaS S
   - **Scans**: Inspections of a file.
 - **External Collaborators**: Use this filter to view records associated with specific collaborators outside your organization. The default option for this filter is **None**. You can search for specific external collaborators.
 - **Is Deleted**:Use this filter to view records associated with deleted files. In the **File Name**column, deleted file names appear with a strikethrough.
-- **Non-Provisioned Owner**: Use this filter to view records associated with file owners (inside or outside your organization) that are not provisioned to the Internet & SaaS service. The default option for this filter is **None**. You can search for specific non-provisioned owners.
+- **Non-Provisioned Owner**: Use this filter to view records associated with file owners (inside or outside your organization) that are not provisioned to the Internet & SaaS (ZIA) service. The default option for this filter is **None**. You can search for specific non-provisioned owners.
 - **File MD5**: Use this filter to view records associated with the MD5 hash of a file.
 - **File Message ID**: Use this filter to view records associated with the file's message ID. Enter all or part of the file message ID in the text field, and choose **Contains**, **Starts With**, **Ends With**, **Exact Match**, **Does Not Contain**, **Does Not End With**, **Not Null**, or **Is Null**.
 - **File Name**: Use this filter to view records associated with the file name. Enter all or part of the file name in the text field, and choose **Contains**, **Starts With**, **Ends With**, **Exact Match**, **Does Not Contain**, **Does Not End With**, **Not Null**, or **Is Null**.
@@ -12336,7 +12372,7 @@ To enable Amazon S3, Google Cloud Platform, and Microsoft Azure for your organiz
   - **Internal Link - View**: Allows anyone within your organization's tenant who possesses the shared link to view (read-only) the file. Access is restricted to authenticated internal users.
   - **Private - Edit**: The file is not shared with anyone else and can only be accessed and edited by its owner (or explicitly assigned co-owners if the platform allows it within a private context).
 - **Collaborators**: Use this filter to view records associated with specific collaborators. The default option for this filter is **None**. You can search for specific collaborators.
-- **Data Center**: Use this filter to limit the data to traffic associated with a specific data center.
+- **Service Location**: Use this filter to limit the data to traffic associated with a specific service location.
 - **Department**: Use this filter to view records associated with a specific department. The default option for this filter is **Any**. Select **Hide Deleted**if you want to remove deleted departments from the list. Click **Select All** to select all the configured departments. You can search for specific departments. You can choose to include or exclude certain departments.
 - **DLP Dictionary**: Use this filter to see which records contain this dictionary as a trigger. If a dictionary was triggered, the name of the dictionary is displayed along with a match count indicating the search score or match count for this dictionary. The default option for this filter is **None**. You can search for specific DLP dictionaries.
 - **DLP Engine**: Use this filter to view records in which data leakage was detected. The default option for this filter is **Any**. You can search for specific DLP engines.
@@ -12371,7 +12407,7 @@ To enable Amazon S3, Google Cloud Platform, and Microsoft Azure for your organiz
   - **Incidents**: Violations against either a DLP or Malware policy. This is caused when a file is scanned for the first time or when a change in the file violates the policy.
   - **Scans**: Inspections of a file.
 - **Is Deleted**:Use this filter to view records associated with deleted files. In the **File Name**column, deleted file names appear with a strikethrough.
-- **Non-Provisioned Owner**: Use this filter to view records associated with file owners (inside or outside your organization) that are not provisioned to the Internet & SaaS service. The default option for this filter is **None**. You can search for specific non-provisioned owners.
+- **Non-Provisioned Owner**: Use this filter to view records associated with file owners (inside or outside your organization) that are not provisioned to the Internet & SaaS (ZIA) service. The default option for this filter is **None**. You can search for specific non-provisioned owners.
 - **File ID**: Use this filter to view records associated with a file ID. For example, if a file was scanned multiple times, an admin can use the file ID to view the scan trail.
 - **File MD5**: Use this filter to view records associated with the MD5 hash of a file.
 - **File Name**: Use this filter to view records associated with the file name. Enter all or part of the file name in the text field, and choose **Contains**, **Starts With**, **Ends With**, **Exact Match**, **Does Not Contain**, **Does Not End With**, **Not Null**, or **Is Null**.
@@ -12497,7 +12533,7 @@ To enable Amazon S3, Google Cloud Platform, and Microsoft Azure for your organiz
   - **Internal Link - Edit**: Allows anyone within your organization's tenant who possesses the shared link to edit and modify the file. Access is restricted to authenticated internal users.
   - **Internal Link - View**: Allows anyone within your organization's tenant who possesses the shared link to view (read-only) the file. Access is restricted to authenticated internal users.
   - **Private - Edit**: The file is not shared with anyone else and can only be accessed and edited by its owner (or explicitly assigned co-owners if the platform allows it within a private context).
-- **Data Center**: Use this filter to limit the data to traffic associated with a specific data center.
+- **Service Location**: Use this filter to limit the data to traffic associated with a specific service location.
 - **Department**: Use this filter to view records associated with a specific department. The default option for this filter is **Any**. Select **Hide Deleted**if you want to remove deleted departments from the list. Click **Select All** to select all the configured departments. You can search for specific departments. You can choose to include or exclude certain departments.
 - **DLP Dictionary**: Use this filter to see which records contain this dictionary as a trigger. If a dictionary was triggered, the name of the dictionary is displayed along with a match count indicating the search score or match count for this dictionary. The default option for this filter is **None**. You can search for specific DLP dictionaries.
 - **DLP Engine**: Use this filter to view records in which data leakage was detected. The default option for this filter is **Any**. You can search for specific DLP engines.
@@ -12533,7 +12569,7 @@ To enable Amazon S3, Google Cloud Platform, and Microsoft Azure for your organiz
   - **Scans**: Inspections of a file.
 - **External Collaborators**: Use this filter to view records associated with specific collaborators outside your organization. The default option for this filter is **None**. You can search for specific external collaborators.
 - **Is Deleted**:Use this filter to view records associated with deleted files. In the **File Name**column, deleted file names appear with a strikethrough.
-- **Non-Provisioned Owner**: Use this filter to view records associated with file owners (inside or outside your organization) that are not provisioned to the Internet & SaaS service. The default option for this filter is **None**. You can search for specific non-provisioned owners.
+- **Non-Provisioned Owner**: Use this filter to view records associated with file owners (inside or outside your organization) that are not provisioned to the Internet & SaaS (ZIA) service. The default option for this filter is **None**. You can search for specific non-provisioned owners.
 - **File ID**: Use this filter to view records associated with a file ID. For example, if a file was scanned multiple times, an admin can use the file ID to view the scan trail.
 - **File MD5**: Use this filter to view records associated with the MD5 hash of a file.
 - **File Name**: Use this filter to view records associated with the file name. Enter all or part of the file name in the text field, and choose **Contains**, **Starts With**, **Ends With**, **Exact Match**, **Does Not Contain**, **Does Not End With**, **Not Null**, or **Is Null**.
@@ -12585,11 +12621,11 @@ No Data at Rest Scanning DLP / Malware policy rule action is performed if a SaaS
 - **DLP Dictionaries**: Indicates if data leakage was detected by a DLP dictionary.
 - **DLP Engine**: Indicates if data leakage was detected by a Data Loss Prevention (DLP) engine.
 - **DLP Identifier**: Used to search for records using this DLP identifier. Whenever a DLP rule is hit, and the appropriate alert is configured, an email containing this ID is sent to your auditors. Use it as a filter to locate the exact record.
-- **Data Center**: The name of the data center.
+- **Service Location**: The name of the service location.
 - **Department**: The department to which the user belongs. As with the **User** field, if authentication is not required and the traffic comes from a location specified in the service, this field displays the name of the gateway location. You can sort and search through this column.
 - **Document Type**: The type of document uploaded or downloaded during the transaction.
 - **Download Time**: The download time of the suspicious file detected by Data at Rest Scanning.
-- **Non-Provisioned Owner**: The file owners (inside or outside your organization) that are not provisioned to the Internet & SaaS service.
+- **Non-Provisioned Owner**: The file owners (inside or outside your organization) that are not provisioned to the Internet & SaaS (ZIA) service.
 
 When a non-provisioned file owner within your organization is later provisioned to the Internet & SaaS service, the service begins to log the file owner under the **User**column.
 
@@ -12628,12 +12664,12 @@ No Data at Rest Scanning DLP / Malware policy rule action is performed if a SaaS
 - **DLP Dictionaries**: Indicates if data leakage was detected by a DLP dictionary.
 - **DLP Engine**: Indicates if data leakage was detected by a Data Loss Prevention (DLP) engine.
 - **DLP Identifier**: Used to search for records using this DLP identifier. Whenever a DLP rule is hit, and the appropriate alert is configured, an email containing this ID is sent to your auditors. Use it as a filter to locate the exact record.
-- **Data Center**: The name of the data center.
+- **Service Location**: The name of the service location.
 - **Department**: The department to which the user belongs. As with the **User** field, if authentication is not required and the traffic comes from a location specified in the service, this field displays the name of the gateway location. You can sort and search through this column.
 - **Document Type**: The type of document uploaded or downloaded during the transaction.
 - **Download Time**: The download time of the suspicious file detected by Data at Rest Scanning.
 - **External Collaborators**: The collaborators outside your organization.
-- **Non-Provisioned Owner**: The file owners (inside or outside your organization) that are not provisioned to the Internet & SaaS service.
+- **Non-Provisioned Owner**: The file owners (inside or outside your organization) that are not provisioned to the Internet & SaaS (ZIA) service.
 
 When a non-provisioned file owner within your organization is later provisioned to the Internet & SaaS service, the service begins to log the file owner under the **User**column.
 
@@ -12675,12 +12711,12 @@ No Data at Rest Scanning DLP / Malware policy rule action is performed if a SaaS
 - **DLP Dictionaries**: Indicates if data leakage was detected by a DLP dictionary.
 - **DLP Engine**: Indicates if data leakage was detected by a Data Loss Prevention (DLP) engine.
 - **DLP Identifier**: Used to search for records using this DLP identifier. Whenever a DLP rule is hit, and the appropriate alert is configured, an email containing this ID is sent to your auditors. Use it as a filter to locate the exact record.
-- **Data Center**: The name of the data center.
+- **Service Location**: The name of the service location.
 - **Department**: The department to which the user belongs. As with the **User** field, if authentication is not required and the traffic comes from a location specified in the service, this field displays the name of the gateway location. You can sort and search through this column.
 - **Document Type**: The type of document uploaded or downloaded during the transaction.
 - **Download Time**: The download time of the suspicious file detected by Data at Rest Scanning.
 - **Email Direction**:The direction of the email (Inbound or Outbound).
-- **Non-Provisioned Owner**: The file owners (inside or outside your organization) that are not provisioned to the Internet & SaaS service.
+- **Non-Provisioned Owner**: The file owners (inside or outside your organization) that are not provisioned to the Internet & SaaS (ZIA) service.
 
 When a non-provisioned file owner within your organization is later provisioned to the Internet & SaaS service, the service begins to log the file owner under the **User**column.
 
@@ -12718,7 +12754,7 @@ No Data at Rest Scanning DLP / Malware policy rule action is performed if a SaaS
 - **DLP Dictionaries**: Indicates if data leakage was detected by a DLP dictionary.
 - **DLP Engine**: Indicates if data leakage was detected by a Data Loss Prevention (DLP) engine.
 - **DLP Identifier**: Used to search for records using this DLP identifier. Whenever a DLP rule is hit, and the appropriate alert is configured, an email containing this ID is sent to your auditors. Use it as a filter to locate the exact record.
-- **Data Center**: The name of the data center.
+- **Service Location**: The name of the service location.
 - **Department**: The department to which the user belongs. As with the **User** field, if authentication is not required and the traffic comes from a location specified in the service, this field displays the name of the gateway location. You can sort and search through this column.
 - **Document Type**: The type of document uploaded or downloaded during the transaction.
 - **Download Time**: The download time of the suspicious file detected by Data at Rest Scanning.
@@ -12746,7 +12782,7 @@ No Data at Rest Scanning DLP / Malware policy rule action is performed if a SaaS
   - Confluence
   - Smartsheet
 - **Logged Time:**The incident logged time, which is when we perform a scan and evaluate policies and log results. You can sort by ascending or descending order.
-- **Non-Provisioned Owner**: The file owners (inside or outside your organization) that are not provisioned to the Internet & SaaS service. When a non-provisioned file owner within your organization is later provisioned to the Internet & SaaS service, the service begins to log the file owner under the **User**column.
+- **Non-Provisioned Owner**: The file owners (inside or outside your organization) that are not provisioned to the Internet & SaaS (ZIA) service. When a non-provisioned file owner within your organization is later provisioned to the Internet & SaaS service, the service begins to log the file owner under the **User**column.
 - **Number of External Collaborators**: The number of collaborators outside your organization.
 - **Number of Internal Collaborators**: The number of collaborators within your organization.
 - **Policy Type**:The type of policy that took action during the record.
@@ -12776,11 +12812,11 @@ No Data at Rest Scanning DLP / Malware policy rule action is performed if a SaaS
 - **DLP Dictionaries**: Indicates if data leakage was detected by a DLP dictionary.
 - **DLP Engine**: Indicates if data leakage was detected by a Data Loss Prevention (DLP) engine.
 - **DLP Identifier**: Used to search for records using this DLP identifier. Whenever a DLP rule is hit, and the appropriate alert is configured, an email containing this ID is sent to your auditors. Use it as a filter to locate the exact record.
-- **Data Center**: The name of the data center.
+- **Service Location**: The name of the service location.
 - **Department**: The department to which the user belongs. As with the **User** field, if authentication is not required and the traffic comes from a location specified in the service, this field displays the name of the gateway location. You can sort and search through this column.
 - **Document Type**: The type of document uploaded or downloaded during the transaction.
 - **Download Time**: The download time of the suspicious file detected by Data at Rest Scanning.
-- **Non-Provisioned Owner**: The file owners (inside or outside your organization) that are not provisioned to the Internet & SaaS service.
+- **Non-Provisioned Owner**: The file owners (inside or outside your organization) that are not provisioned to the Internet & SaaS (ZIA) service.
 
 When a non-provisioned file owner within your organization is later provisioned to the Internet & SaaS service, the service begins to log the file owner under the **User**column.
 
@@ -12817,12 +12853,12 @@ No Data at Rest Scanning DLP / Malware policy rule action is performed if a SaaS
 - **DLP Dictionaries**: Indicates if data leakage was detected by a DLP dictionary.
 - **DLP Engine**: Indicates if data leakage was detected by a Data Loss Prevention (DLP) engine.
 - **DLP Identifier**: Used to search for records using this DLP identifier. Whenever a DLP rule is hit, and the appropriate alert is configured, an email containing this ID is sent to your auditors. Use it as a filter to locate the exact record.
-- **Data Center**: The name of the data center.
+- **Service Location**: The name of the service location.
 - **Department**: The department to which the user belongs. As with the **User** field, if authentication is not required and the traffic comes from a location specified in the service, this field displays the name of the gateway location. You can sort and search through this column.
 - **Document Type**: The type of document uploaded or downloaded during the transaction.
 - **Download Time**: The download time of the suspicious file detected by Data at Rest Scanning.
 - **External Collaborators**: The collaborators outside your organization.
-- **Non-Provisioned Owner**: The file owners (inside or outside your organization) that are not provisioned to the Internet & SaaS service.
+- **Non-Provisioned Owner**: The file owners (inside or outside your organization) that are not provisioned to the Internet & SaaS (ZIA) service.
 
 When a non-provisioned file owner within your organization is later provisioned to the Internet & SaaS service, the service begins to log the file owner under the **User**column.
 
@@ -12862,14 +12898,14 @@ No Data at Rest Scanning DLP / Malware policy rule action is performed if a SaaS
 - **Bucket Name**: The name of the bucket.
 - **Collaboration Scope**: The collaboration scope and permissions for SaaS application tenant files.
 - **Collaborators**: The collaborators of the files.
-- **Data Center**: The name of the data center.
+- **Service Location**: The name of the service location.
 - **Department**: The department to which the user belongs. As with the **User** field, if authentication is not required and the traffic comes from a location specified in the service, this field displays the name of the gateway location. You can sort and search through this column.
 - **DLP Dictionaries**: Indicates if data leakage was detected by a DLP dictionary.
 - **DLP Engine**: Indicates if data leakage was detected by a Data Loss Prevention (DLP) engine.
 - **DLP Identifier**: Used to search for the records using this DLP identifier. Whenever a DLP rule is hit, and the appropriate alert is configured, an email containing this ID is sent to your auditors. Use it as a filter to locate the exact record.
 - **Document Type**: The type of document uploaded or downloaded during the transaction.
 - **Download Time**: The download time of the suspicious file detected by Data at Rest Scanning.
-- **Non-Provisioned Owner**: The file owners (inside or outside your organization) that are not provisioned to the Internet & SaaS service.
+- **Non-Provisioned Owner**: The file owners (inside or outside your organization) that are not provisioned to the Internet & SaaS (ZIA) service.
 
 When a non-provisioned file owner within your organization is later provisioned to the Internet & SaaS service, the service begins to log the file owner under the **User**column.
 
@@ -12907,12 +12943,12 @@ No Data at Rest Scanning DLP / Malware policy rule action is performed if a SaaS
 - **DLP Dictionaries**: Indicates if data leakage was detected by a DLP dictionary.
 - **DLP Engine**: Indicates if data leakage was detected by a Data Loss Prevention (DLP) engine.
 - **DLP Identifier**: Used to search for records using this DLP identifier. Whenever a DLP rule is hit, and the appropriate alert is configured, an email containing this ID is sent to your auditors. Use it as a filter to locate the exact record.
-- **Data Center**: The name of the data center.
+- **Service Location**: The name of the service location.
 - **Department**: The department to which the user belongs. As with the **User** field, if authentication is not required and the traffic comes from a location specified in the service, this field displays the name of the gateway location. You can sort and search through this column.
 - **Document Type**: The type of document uploaded or downloaded during the transaction.
 - **Download Time**: The download time of the suspicious file detected by Data at Rest Scanning.
 - **External Collaborators**: The collaborators outside your organization.
-- **Non-Provisioned Owner**: The file owners (inside or outside your organization) that are not provisioned to the Internet & SaaS service.
+- **Non-Provisioned Owner**: The file owners (inside or outside your organization) that are not provisioned to the Internet & SaaS (ZIA) service.
 
 When a non-provisioned file owner within your organization is later provisioned to the Internet & SaaS service, the service begins to log the file owner under the **User**column.
 
@@ -12955,8 +12991,8 @@ When a non-provisioned file owner within your organization is later provisioned 
 ## About SaaS Security Scan Configuration
 
 - Source: https://help.zscaler.com/zia/about-saas-security-scan-configuration
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > SaaS Security > Data at Rest Scanning Policies > About SaaS Security Scan Configuration
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > SaaS Security > Data at Rest Scanning Policies > About SaaS Security Scan Configuration
 - Last modified: 2026-10-21T15:07Z
 - Summary: Information on Zscaler SaaS Security Scan Configuration and where to configure scan schedules.
 
@@ -13233,13 +13269,13 @@ On the Sandbox page (Cyberthreat Protection > Policy > Sandbox Behavioral Analys
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-sandbox-activity-report","lastmod":"2026-09-16T07:49Z","nid":"1400911"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-sandbox-activity-report","lastmod":"2026-12-03T06:12Z","nid":"1400911"} -->
 ## About the Sandbox Activity Report
 
 - Source: https://help.zscaler.com/zia/about-sandbox-activity-report
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > About the Sandbox Activity Report
-- Last modified: 2026-09-16T07:49Z
+- Last modified: 2026-12-03T06:12Z
 - Summary: Information on the Sandbox Activity Report in the Zscaler Admin Console.
 
 The Sandbox Activity Report highlights the [Sandbox policy action](https://help.zscaler.com/zia/configuring-sandbox-policy) taken for known and unknown files in your organization. Unknown files are files that the sandbox encounters for the first time. Files known by cloud effect are files from any organization that the sandbox analyzed and classified as malicious or benign.
@@ -13264,7 +13300,7 @@ On the Sandbox Activity Report page (Analytics > Reports > Sandbox Activity Repo
 
 [Image: The Sandbox Activity Report shows details about files, threat categories, and more through charts and descriptions]
 
-- **Unknown Files & Files Known by Cloud Effect**: Shows how many files were known benign or known malicious by cloud effect, or unknown and sent for Sandbox analysis.
+- **Unknown Files & Files Known by Cloud Effect**: Shows how many files were known benign or known malicious by cloud effect, or unknown and sent for sandbox analysis.
 - **Policy Actions & Verdicts for Files Known by Cloud Effect**: Shows how many known benign or malicious files were allowed or blocked.
 
 Known malicious files might have been allowed because you don't have Advanced Sandbox or the correct [Sandbox rule](https://help.zscaler.com/zia/configuring-sandbox-policy) configured. Zscaler recommends investigating these files.
@@ -13332,20 +13368,20 @@ On the Sandbox API Token page (Administration > API > Internet & SaaS API > Sand
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-sandbox-files-found-malicious-report","lastmod":"2026-09-16T08:12Z","nid":"1400916"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-sandbox-files-found-malicious-report","lastmod":"2026-12-03T06:20Z","nid":"1400916"} -->
 ## About the Sandbox Files Found Malicious Report
 
 - Source: https://help.zscaler.com/zia/about-sandbox-files-found-malicious-report
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Dashboard & Analytics > Reports > About the Sandbox Files Found Malicious Report
-- Last modified: 2026-09-16T08:12Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > About the Sandbox Files Found Malicious Report
+- Last modified: 2026-12-03T06:20Z
 - Summary: Information on the Sandbox Files Found Malicious Report in the Zscaler Admin Console.
 
 You must have Advanced Sandbox to view the Sandbox Files Found Malicious Report.
 
 The Sandbox Files Found Malicious Report highlights unknown files that were sent to the sandbox for analysis and found to be malicious. You can click the file MD5 hash to see the [Sandbox Detail Report](https://help.zscaler.com/zia/viewing-sandbox-reports-data#about-sandbox-detail-report), view additional transaction information in [Web Insights Logs](https://help.zscaler.com/zia/about-insights-logs), and export the report to a CSV file. You can view weekly reports from the last 6 months, not including the current week.
 
-The report is found on the Sandbox Activity Report page when you select **Sandbox Files Found Malicious** from the **Sandbox Activity Report** dropdown menu.
+The report is found on the Sandbox Activity Report page when you select **Sandbox Files Found Malicious** from the **Sandbox Activity Report** drop-down menu.
 
 See image.
 
@@ -13380,13 +13416,13 @@ On the Sandbox Files Found Malicious page (Analytics > Reports > Sandbox Activit
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-scheduled-reports","lastmod":"2026-09-28T08:48Z","nid":"1399406"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-scheduled-reports","lastmod":"2026-12-03T07:43Z","nid":"1399406"} -->
 ## About Scheduled Reports
 
 - Source: https://help.zscaler.com/zia/about-scheduled-reports
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > About Scheduled Reports
-- Last modified: 2026-09-28T08:48Z
+- Last modified: 2026-12-03T07:43Z
 - Summary: Information on scheduled reports (standard and custom) and the Scheduled Reports tab in the Zscaler Admin Console.
 
 You can schedule standard and custom reports for regular distribution to specified recipients. For example, you can schedule the Web Overview report for weekly distribution to your IT department and CIO.
@@ -13401,7 +13437,7 @@ The scheduled reports are emailed as links to the recipients. When the recipient
 
 On the Scheduled Reports tab (Analytics > Reports > Interactive Reports > Scheduled Reports), you can do the following:
 
-1. Add a scheduled report. See [Scheduling Reports](https://help.zscaler.com/zia/scheduling-reports).
+1. [Add a scheduled report](https://help.zscaler.com/zia/scheduling-reports).
 2. View a list of all configured scheduled reports. For each report, you can see:
   - **Schedule Name:** The name of the schedule.
   - **Report Name:** The report that will be scheduled.
@@ -13517,8 +13553,8 @@ The Internet & SaaS (ZIA) UEBA alerts provide extensive functionality to detect 
 ## About Sensitive Information: Indexed Documents Match (IDM)
 
 - Source: https://help.zscaler.com/zia/about-sensitive-information-indexed-documents-match-idm
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > Sensitive Information > About Sensitive Information: Indexed Documents Match (IDM)
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > Sensitive Information > About Sensitive Information: Indexed Documents Match (IDM)
 - Last modified: 2026-11-04T08:03Z
 - Summary: Information about the Indexed Documents Match (IDM) page in Endpoint Data Scan.
 
@@ -13616,6 +13652,59 @@ On the**Notifications** tab, you can do the following:
 [Image: Notifications Tab showing outbound integrations]
 
 [Image: Integration status of a tenant]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/about-settings-traffic-capture-essentials","lastmod":"2026-12-02T13:13Z","nid":"1463526"} -->
+## About Settings for Traffic Capture Essentials
+
+- Source: https://help.zscaler.com/zia/about-settings-traffic-capture-essentials
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Traffic Capture > About Settings for Traffic Capture Essentials
+- Last modified: 2026-12-02T13:13Z
+- Summary: Information about the Essential Settings page for Traffic Capture Essentials in the Zscaler Admin Console.
+
+Zscaler offers multiple ways to capture network traffic. With Zscaler Traffic Capture Essentials, you can capture traffic as PCAP files, which can be accessed later through an Amazon S3 bucket managed by your organization, for supported actions with the following policies:
+
+- [Advanced Threat Protection](https://help.zscaler.com/zia/configuring-advanced-threat-protection-policy)
+- [File Type Control](https://help.zscaler.com/zia/configuring-file-type-control-policy)
+- [Firewall Filtering](https://help.zscaler.com/zia/configuring-firewall-filtering-policy)
+- [DNS Filtering](https://help.zscaler.com/zia/configuring-dns-control-policy)
+- [IPS Control](https://help.zscaler.com/zia/configuring-ips-control-policy)
+- [Malware Protection](https://help.zscaler.com/zia/configuring-malware-protection-policy)
+- [URL Filtering](https://help.zscaler.com/zia/configuring-url-filtering-policy)
+
+If your organization has Traffic Capture Advanced, you can capture traffic as PCAPNG files with the Traffic Capture policy. To learn more, see [About Traffic Capture Policy](https://help.zscaler.com/zia/about-traffic-capture-policy).
+
+Traffic Capture Essentials provides the following benefits and enables you to:
+
+- Save time and effort by integrating Traffic Capture Essentials directly into Internet & SaaS (ZIA) policies.
+- Reduce the storage footprint of captured traffic data with granular control over sampling, the storage limit, and the type of traffic captured at the policy level.
+- Keep capture data secure and limited to those who have the necessary administrative privileges.
+- Limit exposure of personally identifiable information (PII) with information obfuscation.
+
+## About the Essential Settings Page
+
+On the Traffic Capture Essential settings tab (Internet Access > Traffic Capture > Essential Settings), you can do the following:
+
+1. Edit the settings for Traffic Capture Essentials.
+2. Enable Traffic Capture Essentials. To learn more, see [Configuring Traffic Capture Essentials](https://help.zscaler.com/zia/configuring-traffic-capture-essentials).
+3. Connect or manage an Amazon S3 storage bucket. For the settings, you can see:
+  - **AWS Access ID**: The ID associated with your connected S3 bucket.
+  - **AWS Secret Key**: The password associated with your connected S3 bucket.
+  - **S3 Folder URL**: The URL associated with your connected S3 bucket.
+  - **HTTP Headers**: Optional strings that add metadata to the Amazon S3 REST request:
+    - **Key**: The case-sensitive name of the HTTP header.
+    - **Value**: The parameters for the HTTP header.
+4. Edit limits for Traffic Capture Essentials:
+  - **Storage Limit**: The maximum amount of data to be kept in the file when a policy configured for Traffic Capture Essentials triggers.
+  - **Sampling**: The percentage of traffic that is sampled for capturing when Traffic Capture Essentials is triggered.
+5. Obfuscate information in Traffic Capture Essentials data:
+  - **Usernames**: Choose whether usernames are **Visible** or **Obfuscated** in created PCAP files.
+  - **Devices**: Choose whether device information is **Visible** or **Obfuscated**in created PCAP files.
+
+[Image: Settings for Traffic Capture Essentials]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -14059,23 +14148,23 @@ On the Static IP page (Infrastructure > Locations > Static IPs & GRE Tunnel), yo
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-subclouds","lastmod":"2026-09-24T00:01Z","nid":"1467811"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-subclouds","lastmod":"2026-12-02T06:18Z","nid":"1467811"} -->
 ## About Subclouds
 
 - Source: https://help.zscaler.com/zia/about-subclouds
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Traffic Forwarding > About Subclouds
-- Last modified: 2026-09-24T00:01Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > About Subclouds
+- Last modified: 2026-12-02T06:18Z
 - Summary: Information on what a subcloud is.
 
-A [subcloud](https://help.zscaler.com/zia/understanding-subclouds) is a subset of [Public Service Edges for Internet & SaaS](https://help.zscaler.com/zia/about-zscaler-cloud-architecture) (ZIA), which are full-featured secure internet gateways that inspect all web traffic bidirectionally for malware, and enforce security, compliance, and next-generation firewall (NGFW) policies. Public Service Edges are deployed in Zscaler data centers around the globe, so when your users move to a different location, they can access the internet from any device and the Public Service Edges protect their traffic and apply your corporate policies.
+A [subcloud](https://help.zscaler.com/zia/understanding-subclouds) is a subset of [Public Service Edges for Internet & SaaS](https://help.zscaler.com/zia/about-zscaler-cloud-architecture) (ZIA), which are full-featured secure internet gateways that inspect all web traffic bidirectionally for malware, and enforce security, compliance, and next-generation firewall (NGFW) policies. Public Service Edges are deployed in Zscaler service locations around the globe, so when your users move to a different location, they can access the internet from any device and the Public Service Edges protect their traffic and apply your corporate policies.
 
 Subclouds provide the following benefits and enable you to:
 
-- Ensure traffic from Zscaler Client Connector, PAC, or SD-WAN only connects to specific Zscaler data centers.
-- Allow Zscaler Client Connector and PAC file users to securely connect to regional surcharge data centers.
-- Redirect Zscaler Client Connector and PAC file users to the next closest data center.
-- Allow Zscaler Client Connector and PAC file users to securely connect to privately hosted data centers.
+- Ensure traffic from Zscaler Client Connector, PAC, or SD-WAN only connects to specific Zscaler service locations.
+- Allow Zscaler Client Connector and PAC file users to securely connect to regional surcharge service locations.
+- Redirect Zscaler Client Connector and PAC file users to the next closest service location.
+- Allow Zscaler Client Connector and PAC file users to securely connect to privately hosted service locations.
 
 ## About the Subclouds Page
 
@@ -14085,8 +14174,8 @@ On the Subclouds page (Infrastructure > Internet & SaaS > Subclouds), you can do
 2. [Modify the table and its columns](https://help.zscaler.com/unified/using-tables).
 3. View a list of all the subclouds set up for your organization. For each subcloud, you can view the following information:
   - **Name**: The name of the subcloud.
-  - **Number of Data Centers**: The number of data centers configured for the subcloud.
-  - **Number of Disabled Data Centers**: The number of data centers currently removed from the subcloud data center list.
+  - **Number of Service Locations**: The number of service locations configured for the subcloud.
+  - **Number of Disabled Service Locations**: The number of service locations currently removed from the subcloud service location list.
 4. [Edit a configured subcloud](https://help.zscaler.com/zia/editing-subcloud).
 
 [Image: Subclouds details page]
@@ -14094,26 +14183,26 @@ On the Subclouds page (Infrastructure > Internet & SaaS > Subclouds), you can do
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-system-audit-report","lastmod":"2026-09-16T07:45Z","nid":"1400386"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-system-audit-report","lastmod":"2026-12-03T14:28Z","nid":"1400386"} -->
 ## About the System Audit Report
 
 - Source: https://help.zscaler.com/zia/about-system-audit-report
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > About the System Audit Report
-- Last modified: 2026-09-16T07:45Z
+- Last modified: 2026-12-03T14:28Z
 - Summary: Information about the System Audit Report, which shows GRE tunnel statuses, PAC files and sizes, authentication frequency, and more.
 
 The System Audit Report highlights the status of GRE tunnels, PAC files, authentication frequency, PAC file sizes, Microsoft 365 One Click, and IP visibility. The report runs on the first of every month, and the analysis is presented on everything as of that date. If there are any present issues, the report shows recommendations on how to fix them.
 
 Some issues might involve having no backup or updated GRE tunnels, failing to set up monitoring on the failover tunnel, and not using the ${GATEWAY} MACRO to help forward traffic to Zscaler. These issues might result in traffic inadequately being sent to the Zscaler cloud, which can lead to an internet outage. You might also run into authentication issues and other issues that impact your user experience when sending traffic to Zscaler. For example, the Microsoft-Recommended Microsoft 365 One Click Configuration option ensures a smoother Microsoft 365 experience by automatically exempting the required URLs so that authentication and SSL/TLS Inspection are performed appropriately. If this button is disabled, you might run into user experience issues.
 
-In some cases, the previous month's report will be unavailable to view. In these cases, you'll be shown the month *prior* to the previous month's report. For example, if you generate your report some time in September, and your August report is unavailable, you'll be shown your July report.
+In some cases, the previous month's report is unavailable to view. In these cases, you are shown the month *prior* to the previous month's report. For example, if you generate your report some time in September, and your August report is unavailable, you are shown your July report.
 
 ## About the System Audit Report Page
 
 On the System Audit Report page (Analytics > Reports > System Audit Report), you can do the following:
 
-1. View your overall grade and grades in each area
+1. View your overall grade and grades in each area.
 2. View the High Availability Configuration section:
   - GRE Tunnels
   - PAC Files
@@ -14130,7 +14219,7 @@ The overall grade for the report is the overall grades for High Availability Con
 
 [Image: The System Audit Report shows letter grades to rate different areas, like your GRE tunnels, PAC files, and more]
 
-In this section, Zscaler aggregates your last month's internet-bound traffic sent in both the Primary or Failover tunnel and detects whether there's any activity on the tunnel. Tunnel activity includes things like GRE Keep-alives, IPSLA, and regular traffic sent to us. The report only shows tunnels with issues and also shows whether there is missing activity on the Primary or Failover tunnel or both. Information is sorted on Failover missing, followed by Primary missing, followed by both tunnels missing.
+In this section, Zscaler aggregates your last month's internet-bound traffic sent in both the Primary or Failover tunnel and detects whether there's any activity on the tunnel. Tunnel activity includes things like GRE Keep-alives, IPSLA, and regular traffic sent to us. The report only shows tunnels with issues and also shows whether there is missing activity on the Primary or Failover tunnel, or both. Information is sorted on Failover missing, followed by Primary missing, followed by both tunnels missing.
 
 See image.
 
@@ -14147,7 +14236,7 @@ If you receive a grade of B or C, see [Best Practices for Deploying GRE Tunnels]
 
 Even if the GRE tunnels are shown as zero, and you get a letter grade, it's because Zscaler is seeing traffic from that IP address. You should create a location associated with that IP address.
 
-In this section, Zscaler checks all PAC files to see if they use a Public Service Edge for Internet & SaaS (ZIA) static FQDN name or VIP address in the return statement. The PAC files can use a Global Public Service Edge IP address, Virtual Service Edge for Internet & SaaS IP address, Private Service Edge for Internet & SaaS (ZIA) IP address, or an on-premises proxy solution, and it's not flagged in this report.
+In this section, Zscaler checks all PAC files to see if they use a Public Service Edge for Internet & SaaS (ZIA) static FQDN name or VIP address in the return statement. The PAC files can use a Global Public Service Edge IP address, Virtual Service Edge for Internet & SaaS IP address, Private Service Edge for Internet & SaaS IP address, or an on-premises proxy solution, and it's not flagged in this report.
 
 See image.
 
@@ -14218,17 +14307,17 @@ The following table shows the rubric used to grade this section:
 
 If you receive a grade of B or C, see [Best Practices for Deploying GRE Tunnels](https://help.zscaler.com/zia/best-practices-deploying-gre-tunnels).
 
-****[Image: GRE Tunnels]****
+****[Image: The GRE Tunnels section shows details and recommendations on how to improve your grade]****
 
-****[Image: PAC Files]****
+****[Image: The PAC Files section shows details and recommendations on how to improve your grade]****
 
-****[Image: Authentication Frequency]****
+****[Image: The Authentication Frequency section shows the recommended configuration and any other details]****
 
-****[Image: PAC Files]****
+****[Image: The PAC File Size section shows the recommended configuration and any other details]****
 
-****[Image: Other Configuration]****
+****[Image: The Other Configuration section shows the recommended configuration for Microsoft Office 365 Configuration and other details]****
 
-****[Image: IP Visibility]****
+****[Image: The IP Visibility section shows GRE tunnel details and recommendations on how to improve your grade]****
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -14499,13 +14588,13 @@ On the Threat Insights page (Cyberthreat Protection > Insights > Threat Insights
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-time-intervals","lastmod":"2026-11-03T14:52Z","nid":"1399151"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-time-intervals","lastmod":"2026-12-02T06:13Z","nid":"1399151"} -->
 ## About Time Intervals
 
 - Source: https://help.zscaler.com/zia/about-time-intervals
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Time Intervals > About Time Intervals
-- Last modified: 2026-11-03T14:52Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Time Intervals > About Time Intervals
+- Last modified: 2026-12-02T06:13Z
 - Summary: How to define time intervals in the Zscaler Admin Console for use in policies.
 
 You can define time intervals for use in policies. For example, if you want to block users from accessing shopping sites from 8:00 AM to 5:00 PM on weekdays, you can create a time interval called Weekdays that includes Monday through Friday from 8:00 AM to 5:00 PM.
@@ -14514,11 +14603,11 @@ When an organization creates time-bound policies, policy behavior might differ b
 
 Consider the following example, an organization has a URL Filtering policy using a time interval. This policy is set to block the Social Networking [URL category](https://help.zscaler.com/zia/about-url-categories) Monday through Friday from 9:00 AM - 5:00 PM.
 
-A user tries to access facebook.com through a Public Service Edge in the Paris data center. They come from a known location with the time zone configured as Europe/London on Tuesday at 5:30 PM. London time.
+A user tries to access facebook.com through a Public Service Edge in the Paris service location. They come from a known location with the time zone configured as Europe/London on Tuesday at 5:30 PM. London time.
 
 This user is blocked from going to the site even though the time in Paris at that point in time is 6:30 PM. The reason for this behavior is that the Public Service Edge uses the time zone of the configured location for policy execution.
 
-Consider another user, who is also in London and generates traffic through the Paris data center. This user is not from a known location, they are a remote user. They also try to go to Facebook at the same time.
+Consider another user, who is also in London and generates traffic through the Paris service location. This user is not from a known location, they are a remote user. They also try to go to Facebook at the same time.
 
 This remote user is allowed to access Facebook. The reason for this behavior is that, though the user is located in London and the time in London is 5:30 PM, there is no location configured for remote users. Therefore, the Public Service Edge's time zone is used for policy execution. Because the Public Service Edge used is in Paris and the time in Paris is 6:30 PM, the policy is not triggered.
 
@@ -14589,70 +14678,16 @@ On the TLD Categories page (Internet Access > Resources > URL Categories > TLD C
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-traffic-capture-essentials","lastmod":"2026-10-16T12:23Z","nid":"1463526"} -->
-## About Traffic Capture Essentials
-
-- Source: https://help.zscaler.com/zia/about-traffic-capture-essentials
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Traffic Capture > About Traffic Capture Essentials
-- Last modified: 2026-10-16T12:23Z
-- Summary: Information about the Traffic Capture Essential page in the Zscaler Admin Console.
-
-Zscaler offers multiple ways to capture network traffic. With Zscaler Traffic Capture Essentials, you can capture traffic as PCAP files, which can be accessed later through an Amazon S3 bucket managed by your organization, for supported actions with the following policies:
-
-- [Advanced Threat Protection](https://help.zscaler.com/zia/configuring-advanced-threat-protection-policy)
-- [File Type Control](https://help.zscaler.com/zia/configuring-file-type-control-policy)
-- [Firewall Filtering](https://help.zscaler.com/zia/configuring-firewall-filtering-policy)
-- [DNS Filtering](https://help.zscaler.com/zia/configuring-dns-control-policy)
-- [IPS Control](https://help.zscaler.com/zia/configuring-ips-control-policy)
-- [Malware Protection](https://help.zscaler.com/zia/configuring-malware-protection-policy)
-- [URL Filtering](https://help.zscaler.com/zia/configuring-url-filtering-policy)
-
-If your organization has Traffic Capture for Network Detection and Response (NDR), you can capture traffic as PCAPNG files with the Traffic Capture policy. To learn more, see [About Traffic Capture Policy](https://help.zscaler.com/zia/about-traffic-capture-policy).
-
-Traffic Capture Essentials provides the following benefits and enables you to:
-
-- Save time and effort by integrating Traffic Capture Essentials directly into Internet & SaaS (ZIA) policies.
-- Reduce the storage footprint of captured traffic data with granular control over sampling, the storage limit, and the type of traffic captured at the policy level.
-- Keep capture data secure and limited to those who have the necessary administrative privileges.
-- Limit exposure of personally identifiable information (PII) with information obfuscation.
-
-## About the Traffic Capture Essential Page
-
-On the Traffic Capture Essential settings tab (Internet Access > Traffic Capture > Settings > Traffic Capture Essential), you can do the following:
-
-1. Edit the settings for Traffic Capture Essentials.
-2. Enable Traffic Capture Essentials. To learn more, see [Configuring Traffic Capture Essentials](https://help.zscaler.com/zia/configuring-traffic-capture-essentials).
-3. Connect or manage an Amazon S3 storage bucket. For the settings, you can see:
-  - **AWS Access ID**: The ID associated with your connected S3 bucket.
-  - **AWS Secret Key**: The password associated with your connected S3 bucket.
-  - **S3 Folder URL**: The URL associated with your connected S3 bucket.
-  - **HTTP Headers**: Optional strings that add metadata to the Amazon S3 REST request:
-    - **Key**: The case-sensitive name of the HTTP header.
-    - **Value**: The parameters for the HTTP header.
-4. Edit limits for Traffic Capture Essentials:
-  - **Storage Limit**: The maximum amount of data to be kept in the file when a policy configured for Traffic Capture Essentials triggers.
-  - **Sampling**: The percentage of traffic that is sampled for capturing when Traffic Capture Essentials is triggered.
-5. Obfuscate information in Traffic Capture Essentials data:
-  - **Usernames**: Choose whether usernames are **Visible** or **Obfuscated** in created PCAP files.
-  - **Devices**: Choose whether device information is **Visible** or **Obfuscated**in created PCAP files.
-6. Go to the Traffic Capture tab. To learn more, see [Configuring Settings for the Traffic Capture Policy](https://help.zscaler.com/zia/configuring-settings-traffic-capture-policy).
-
-[Image: Settings for Traffic Capture Essentials]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/about-traffic-capture-policy","lastmod":"2026-10-26T19:30Z","nid":"1532181"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-traffic-capture-policy","lastmod":"2026-12-02T14:51Z","nid":"1532181"} -->
 ## About Traffic Capture Policy
 
 - Source: https://help.zscaler.com/zia/about-traffic-capture-policy
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Traffic Capture > About Traffic Capture Policy
-- Last modified: 2026-10-26T19:30Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Traffic Capture > About Traffic Capture Policy
+- Last modified: 2026-12-02T14:51Z
 - Summary: Information on the Traffic Capture policy page in the Zscaler Admin Console.
 
-With Zscaler Traffic Capture for Network Detection and Response (NDR), you can create Traffic Capture policy rules to capture network traffic in PCAPNG file format with granular control of match criteria and how much traffic is captured. Before using the Traffic Capture policy, you must enable Traffic Capture and configure a cloud storage destination to forward captured traffic to. To learn more, see [Configuring Settings for the Traffic Capture Policy](https://help.zscaler.com/zia/configuring-settings-traffic-capture-policy).
+With Zscaler Traffic Capture Advanced, you can create Traffic Capture policy rules to capture network traffic in PCAPNG file format with granular control of match criteria and how much traffic is captured. Before using the Traffic Capture policy, you must enable Traffic Capture Advanced and configure a cloud storage destination to forward captured traffic to. To learn more, see [Configuring Settings for the Traffic Capture Policy](https://help.zscaler.com/zia/configuring-settings-traffic-capture-policy).
 
 Traffic Capture policy rules can only be used on locations that have Firewall enabled.
 
@@ -14663,9 +14698,9 @@ The Traffic Capture policy provides the following benefits and enables you to:
 - Support testing and deploying new threat detection methods by leveraging captures for new custom IPS, tuning, and validation before broad roll-out.
 - Meet regulatory compliance through traffic record retention, ensuring traceability and auditable evidence for compliance needs.
 
-## About the Traffic Capture Page
+## About the Advanced Policy Page
 
-On the Traffic Capture page (Internet Access > Traffic Capture > Policy), you can do the following:
+On the Traffic Capture page (Internet Access > Traffic Capture > Advanced Policy), you can do the following:
 
 1. [Configure a Traffic Capture rule](https://help.zscaler.com/zia/configuring-traffic-capture-policy).
 2. Search for a configured Traffic Capture rule and filter rules by [rule label](https://help.zscaler.com/zia/about-rule-labels).
@@ -14676,7 +14711,7 @@ On the Traffic Capture page (Internet Access > Traffic Capture > Policy), you ca
 6. [Duplicate a Traffic Capture policy rule.](https://help.zscaler.com/zia/editing-deleting-duplicating-items)
 7. Delete a Traffic Capture policy rule.
 
-[Image: Traffic Capture policy page]
+[Image: Advanced Policy page]
 
 - **Rule Order**: The rule order number. Sandbox rules are evaluated in ascending numerical order. The default rule is evaluated last.
 - **Admin Rank**: The assigned [admin rank](https://help.zscaler.com/zia/understanding-admin-rank) for the rule. This is visible only if admin ranking is enabled in the [Advanced Settings](https://help.zscaler.com/zia/configuring-advanced-settings#admin-ranking).
@@ -14710,13 +14745,13 @@ On the Traffic Capture page (Internet Access > Traffic Capture > Policy), you ca
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-url-categories","lastmod":"2026-11-13T20:06Z","nid":"1399361"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-url-categories","lastmod":"2026-12-02T06:15Z","nid":"1399361"} -->
 ## About URL Categories
 
 - Source: https://help.zscaler.com/zia/about-url-categories
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > URL Filtering > About URL Categories
-- Last modified: 2026-11-13T20:06Z
+- Last modified: 2026-12-02T06:15Z
 - Summary: Information on URL categories in the Zscaler service, including details about custom categories and examples of URL categorization.
 
 Zscaler organizes URLs into a hierarchy of categories for granular filtering and policy creation. There are 6 predefined classes, which are then each divided into predefined super categories, and then further divided into predefined categories.
@@ -14843,7 +14878,7 @@ If you think that a website has been incorrectly categorized, there are three wa
 | **Remote Access Tools**: Sites that provide information or software to enable authorized access to a desktop computer or private network from a remote location. | www.zscaler.com/url-categorization/Remote-Access-Tools |
 | **Webmail**: Sites that provide email accounts, free or otherwise. | www.zscaler.com/url-categorization/Webmail |
 | **Web Conferencing**: Sites that assist in conducting video conferencing or provide software to enable virtual meetings. | www.zscaler.com/url-categorization/Web-Conferencing |
-| **Zscaler Proxy IPs**: This category includes IP addresses owned by Zscaler's data centers and services such as IP addresses of the Public Service Edge on a cloud and global VIP service. |  |
+| **Zscaler Proxy IPs**: This category includes IP addresses owned by Zscaler's service locations and services such as IP addresses of the Public Service Edge on a cloud and global VIP service. |  |
 
 | Super Category: Job/Employment Search |  |
 | --- | --- |
@@ -15193,8 +15228,8 @@ On the Users page, you can do the following:
 ## About User Investigation
 
 - Source: https://help.zscaler.com/zia/about-user-investigation
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > About User Investigation
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > About User Investigation
 - Last modified: 2026-10-08T10:45Z
 - Summary: Information about the User Investigation page for endpoint data loss prevention (DLP) in the Data Protection Portal.
 
@@ -15228,6 +15263,58 @@ Use the arrows at the bottom of the page to go to view the next entries. You can
 [Image: User Investigation Page]
 
 [Image: List of Endpoints for a User]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/about-user-offboarding","lastmod":"2026-12-04T08:31Z","nid":"1547996"} -->
+## About User Offboarding
+
+- Source: https://help.zscaler.com/zia/about-user-offboarding
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > About User Offboarding
+- Last modified: 2026-12-04T08:31Z
+- Summary: Information on the User Offboarding page in the Zscaler Admin Console.
+
+The User Offboarding feature mitigates the potential loss of important documents and the compromise of sensitive information that arises when an employee departs. It also provides a systematic process for managing shared access and transferring ownership of a departing employee's Google Drive documents.
+
+User Offboarding provides the following benefits and enables you to:
+
+- Transfer ownership of a departed employee's documents.
+- Manage access to departed employee's documents.
+
+## About the User Offboarding Page
+
+On the User Offboarding page (Data Security > DSPM > Workflows > User Offboarding), you can do the following:
+
+1. View the total number of deactivated accounts.
+2. [Transfer ownership of the deactivated accounts](https://help.zscaler.com/tech-pubs-drafts/configuring-ownership-transfer-user-boarding-draft-doc-62344).
+3. Search for a recent activity or scheduled job.
+4. View a list of recent activities and scheduled jobs.
+  - **Recent Activity**: For each activity, you can see: See image. You can filter this list by **Owner**, **Department**, **Application**, or **Manager**. Click **Clear**to remove filters at any time.
+    - **Owner**: The owner of the assets.
+    - **Application**: The name of the application.
+    - **Department**: The department the owner belonged to.
+    - **Manager**: The manager of the owner.
+    - **Transfer Type**: The type of transfer (i.e., **Manual**or **Scheduled)**.
+    - **Action**: The name of the policy action.
+    - **Status**: The status of the transfer.
+  - **Scheduled Jobs**: For each scheduled job, you can see: See image.
+    - **Application**: The name of the application.
+    - **Department**: The department the owner belonged to.
+    - **Frequency**: The frequency of the transfer.
+    - **Policy Action**: The name of the policy action.
+    - **Notification Email**: The email ID for auditor notifications.
+    - **File Access Type**: The file access type (i.e., **Shared**or **Private**).
+    - **Status**: The status of the scheduled job.
+    - **Last Modified**: The time stamp when the scheduled job was last modified.
+    - **Actions**: Options to [edit or delete a scheduled job](https://help.zscaler.com/zia/editing-deleting-duplicating-items).
+
+[Image: The recent activities on the User Offboarding page]
+
+[Image: The Scheduled Jobs on the User Offboarding page]
+
+[Image: The User Offboarding page shows deactivated accounts and recent activity and scheduled jobs]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -15297,122 +15384,4 @@ On the **Activities** tab, you can do the following:
 On the **Details** tab, you can view general information about the user, such as email, display name, role, etc.
 
 [Image: User Panel showing Details Tab]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/about-vdi-device-groups","lastmod":"2026-11-18T07:51Z","nid":"1547780"} -->
-## About VDI Device Groups
-
-- Source: https://help.zscaler.com/zia/about-vdi-device-groups
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Policies > Devices > About VDI Device Groups
-- Last modified: 2026-11-18T07:51Z
-- Summary: Information on the VDI Device Groups tab on the Internet & SaaS Device Management page in the Zscaler Admin Console.
-
-The VDI Device Groups page displays a list of predefined Virtual Desktop Infrastructure (VDI) device groups. The VDI devices that have Zscaler Client Connector for VDI deployed are categorized under respective groups based on their OS type.
-
-The VDI Device Groups page provides you with the following benefits and enables you to:
-
-- Apply Internet & SaaS (ZIA) security policies to many VDI devices at once.
-- View the details of the VDI devices contained in a predefined VDI group.
-
-## About the VDI Device Groups Page
-
-On the VDI Device Groups page (Administration > Internet & SaaS Authentication > Internet & SaaS Device Management > VDI Device Groups), you can do the following:
-
-1. Search for a VDI device group.
-2. [Modify the table and its columns](https://help.zscaler.com/unified/using-tables).
-3. View a list of all configured VDI device groups. For each VDI device group, you can view the following information:
-  - **Group Name**: The name of the VDI device group.
-  - **OS Type**: The OS type of the VDI device.
-  - **No. of Devices**: The number of devices belonging to the VDI device group.
-  - **Description**: The description of the VDI device
-4. View more information about the VDI device group.
-5. Go to the [Devices](https://help.zscaler.com/zia/about-devices), [Device Groups](https://help.zscaler.com/zia/about-device-groups), and [VDI Devices](https://help.zscaler.com/zia/about-vdi-devices) pages.
-
-[Image: The VDI Device Groups tab on the Internet & SaaS Device Management page in the Zscaler Admin Console]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/about-vdi-devices","lastmod":"2026-11-18T07:51Z","nid":"1547779"} -->
-## About VDI Devices
-
-- Source: https://help.zscaler.com/zia/about-vdi-devices
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Policies > Devices > About VDI Devices
-- Last modified: 2026-11-18T07:51Z
-- Summary: Information on the VDI Devices tab on the Internet & SaaS Device Management page in the Zscaler Admin Console.
-
-The Internet & SaaS Device Management page displays all the Virtual Desktop Infrastructure (VDI) devices in your organization that have Zscaler Client Connector for VDI deployed. You can select these VDI devices when configuring security policies​​​​​.
-
-The VDI Devices page provides the following benefits and enables you to:
-
-- View the VDI devices with Zscaler Client Connector for VDI installed.
-- Assess the VDI device status and details.
-
-## About the VDI Devices Page
-
-On the VDI Devices page (Administration > Internet & SaaS Authentication > Internet & SaaS Device Management > VDI Devices), you can do the following:
-
-1. Select a search parameter from the drop-down menu (e.g., Device Hostname).
-2. Search for a VDI device.
-3. [Modify the table and its columns](https://help.zscaler.com/unified/using-tables).
-4. View a list of all VDI devices. For each VDI device, you can view the following information:
-  - **Device ID**: The ID of the VDI device.
-  - **Device Name**: The name of the VDI device.
-  - **Device Hostname**: The hostname of the VDI device. This field displays values only if you have configured [Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-collect-hostnames) to collect the hostname information.
-  - **OS Type**: The OS type of the VDI device.
-  - **OS Version**: The OS version of the VDI device.
-  - **Device Model**: The model of the VDI device.
-  - **Device Owner**: The owner of the VDI device.
-  - **Description**: The description of the VDI device.
-5. View more information about the VDI device.
-6. Go to the [Devices](https://help.zscaler.com/zia/about-devices) and [Device Groups](https://help.zscaler.com/zia/about-device-groups) pages.
-7. [Go to the VDI Device Groups page](https://help.zscaler.com/zia/about-vdi-device-groups).
-
-[Image: The VDI Devices tab on the  Internet & SaaS Device Management page in the Zscaler Admin Console]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/about-virtual-service-edge-clusters-internet-saas","lastmod":"2026-11-12T01:29Z","nid":"1401231"} -->
-## About Virtual Service Edge Clusters for Internet & SaaS
-
-- Source: https://help.zscaler.com/zia/about-virtual-service-edge-clusters-internet-saas
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Service Edges > Virtual Service Edge > About Virtual Service Edge Clusters for Internet & SaaS
-- Last modified: 2026-11-12T01:29Z
-- Summary: Information on Virtual Service Edge clusters for Internet & SaaS (ZIA), which provide active-active redundancy and load balancing for the Zscaler service.
-
-For production environments, [Virtual Service Edge](https://help.zscaler.com/zia/about-virtual-service-edge) is deployed in a cluster. A cluster requires at least two Virtual Service Edges for active-active redundancy and load balancing. Each Virtual Service Edge cluster can contain a maximum of 16 Virtual Service Edge instances. Each Virtual Service Edge in a cluster requires a separate Virtual Service Edge subscription.
-
-As shown in the diagram below, each Virtual Service Edge has a load balancer (LB) bundled in. The load balancer is specifically designed to distribute user traffic evenly across the Virtual Service Edges.
-
-Zscaler does not recommend using external load balancers. However, if your organization must use an external load balancer, see [Using an External Load Balancer with Virtual Service Edges](https://help.zscaler.com/zia/using-external-load-balancer-virtual-service-edge-clusters).
-
-To ensure high availability, the Zscaler load balancers use the Common Address Redundancy Protocol (CARP) for active-passive fault tolerance. As shown in the diagram, all Virtual Service Edge instances in the cluster are active, and one load balancer instance is active at a time. The active load balancer receives ingress traffic through the cluster IP address and directs the traffic to the appropriate Virtual Service Edge. If the active load balancer fails, then the passive load balancer automatically takes over, ensuring no disruption in service. Virtual Service Edges also run in Direct Server Return (DSR) mode. DSR allows the requests to go through the load balancer to the Virtual Service Edge, but the response flows from the Virtual Service Edge to the user, skipping the load balancer on the return.
-
-[[Image: Virtual Service Edge Cluster for Internet & SaaS with Load Balancing]](https://help.zscaler.com/downloads/zia/documentation-knowledgebase/traffic-forwarding/zscaler-enforcement-nodes/virtual-service-edge/about-virtual-service-edge-clusters/ZIA-Virtual-Service-Edge-Traffic.png)
-
-For evaluation purposes with test traffic, you can configure a Virtual Service Edge in standalone mode, which does not support failover. Zscaler does not support standalone Virtual Service Edges for production environments with live user traffic.
-
-## About the Virtual Service Edge Clusters Page
-
-On the Virtual Service Edge Clusters page (Infrastructure > Internet & SaaS > Virtual Service Edges> Virtual Service EdgeClusters), you can:
-
-1. Search for a Virtual Service Edge cluster.
-2. [Add a Virtual Service Edge Cluster](https://help.zscaler.com/zia/adding-virtual-service-edge-clusters).
-3. [Modify the column options to view the Virtual Service Edge clusters accordingly](https://help.zscaler.com/unified/using-tables).
-4. View a list of all Virtual Service Edge clusters that were configured for your organization. For each Virtual Service Edge cluster, you can see the following information:
-  - **Name**: The name of the Virtual Service Edge cluster. You can sort this column.
-  - **Status**: Displays whether the Virtual Service Edge cluster is enabled or disabled. You can sort this column.
-  - **Virtual Service Edges**: The Virtual Service Edge instances that are included in the cluster. You can sort this column.
-  - **Cluster IP**: The cluster IP address. You can sort this column.
-  - **IPSec Local Termination**: The status of IPSec local termination for the Virtual Service Edge cluster. You can sort this column.
-5. [Edit or delete a Virtual Service Edge Cluster.](https://help.zscaler.com/zia/editing-deleting-duplicating-items)
-6. [View the Virtual Service Edges page](https://help.zscaler.com/zia/about-virtual-service-edges-internet-saas).
-
-[[Image: Different features on the Virtual Service Edge Clusters page.]](https://help.zscaler.com/downloads/zia/documentation-knowledgebase/traffic-forwarding/zscaler-enforcement-nodes/virtual-service-edge/about-virtual-service-edge-clusters/ZIA-Virtual-Service-Edge-Clusters-Page.png)
 <!-- /ZS-ARTICLE -->

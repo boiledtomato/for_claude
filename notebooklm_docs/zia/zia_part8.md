@@ -1,18 +1,18 @@
 # Zscaler Help — ZIA — Internet & SaaS (part 8)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-04 00:46 UTC
+Generated: 2026-12-07 12:05 UTC
 Articles in this file: 14
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/web-data-types-and-filters","lastmod":"2026-10-30T02:08Z","nid":"1399471"} -->
+<!-- ZS-ARTICLE {"url":"/zia/web-data-types-and-filters","lastmod":"2026-12-04T02:22Z","nid":"1399471"} -->
 ## Web Data Types and Filters
 
 - Source: https://help.zscaler.com/zia/web-data-types-and-filters
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Web Data Types and Filters
-- Last modified: 2026-10-30T02:08Z
+- Last modified: 2026-12-04T02:22Z
 - Summary: Information on web data types and filters to define web traffic information in a dashboard, report widget, or when analyzing charts in Web Insights.
 
 There are two ways you work with web data types and filters to define the web traffic information that you want to view: in a dashboard or report [widget](https://help.zscaler.com/zia/about-widgets), or when analyzing charts on an Insights page. To learn more about how to analyze your Insights traffic, see [Analyzing Traffic Using Insights](https://help.zscaler.com/zia/analyzing-traffic-using-insights).
@@ -43,7 +43,7 @@ The following are the Web data types and their associated filters that appear in
 
 - Advanced Threat Category
 - Application Segment
-- Bandwidth by Data Center
+- Bandwidth by Service Location
 - Bandwidth by Department
 - Bandwidth by Location
 - Bandwidth by Location Groups
@@ -169,7 +169,7 @@ Displays data about traffic associated with each application segment. You can ap
   - Inbound
   - Outbound
 
-Displays data about a data center's bandwidth. You can apply the following filters:
+Displays data about a service location's bandwidth. You can apply the following filters:
 
 - **Bandwidth Action**: Use this filter to limit the data to throttled traffic. The default option for this filter is **Total**. You can search for specific actions. The following actions appear under this filter:
   - Throttled
@@ -2426,13 +2426,13 @@ Displays data for [Isolation Policy](https://help.zscaler.com/zpa/about-isolatio
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/web-insights-logs-columns","lastmod":"2026-10-15T22:33Z","nid":"1401046"} -->
+<!-- ZS-ARTICLE {"url":"/zia/web-insights-logs-columns","lastmod":"2026-12-04T14:14Z","nid":"1401046"} -->
 ## Web Insights Logs: Columns
 
 - Source: https://help.zscaler.com/zia/web-insights-logs-columns
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Insights > Logs > Web Insights Logs: Columns
-- Last modified: 2026-10-15T22:33Z
+- Last modified: 2026-12-04T14:14Z
 - Summary: Information on the different columns in the Web Insights Logs page in the Zscaler Admin Console.
 
 You can customize your web logs by using column fields. To learn more about logs, see [About Insights Logs](https://help.zscaler.com/zia/about-insights-logs).
@@ -2467,10 +2467,10 @@ You can select the following web column fields:
 - **Client Connection Cipher**:The cipher suite agreed upon during the SSL/TLS handshake between the client and the Public Service Edge for Internet & SaaS (ZIA). This filter applies to SSL/TLS-inspected traffic.
 - **Client Connection TLS Version**:The version of TLS used for communication between the client and the Public Service Edge. This filter applies to SSL/TLS-inspected traffic.
 - **Client External IP**:This is the internet gateway location IP address.
-- **Client Digital Signature Proposal**: The digital signature proposed by the client during the TLS handshake process in a transaction (i.e., Classical, Hybrid, PQC, Unknown or None if signature_algorithms extension was not present).
-- **Client Key Exchange Proposal**: The key exchange algorithm proposed by the client during the TLS handshake process in a transaction (i.e., Classical, Hybrid, PQC, Unknown, or None if supported_groups extension was not present).
-- **Client-Side Key Exchange Algorithm**: The key exchange algorithm agreed upon during the TLS handshake between the client and the Service Edge in the case of TLS inspected traffic, or the key exchange algorithm agreed upon during the TLS handshake between the client and the server in the case of bypassed traffic.
-- **Client-Side Digital Signature Algorithm**: The digital signature algorithm agreed upon during the TLS handshake between the client and the Service Edge in the case of TLS inspected traffic, or the digital signature algorithm agreed upon during the TLS handshake between the client and the server in the case of bypassed traffic.
+- **Client Digital Signature Proposal**: The digital signature proposed by the client during the SSL/TLS handshake process in a transaction (i.e., Classical, Hybrid, PQC, Unknown or None if signature_algorithms extension was not present).
+- **Client Key Exchange Proposal**: The key exchange algorithm proposed by the client during the SSL/TLS handshake process in a transaction (i.e., Classical, Hybrid, PQC, Unknown, or None if supported_groups extension was not present).
+- **Client-Side Key Exchange Algorithm**: The key exchange algorithm agreed upon during the SSL/TLS handshake between the client and the Service Edge in the case of SSL/TLS-inspected traffic, or the key exchange algorithm agreed upon during the SSL/TLS handshake between the client and the server in the case of bypassed traffic.
+- **Client-Side Digital Signature Algorithm**: The digital signature algorithm agreed upon during the SSL/TLS handshake between the client and the Service Edge in the case of SSL/TLS-inspected traffic, or the digital signature algorithm agreed upon during the SSL/TLS handshake between the client and the server in the case of bypassed traffic.
 - **Client IP**:The IP address from which the transaction originated. This is the IP address of the client device.
 - **Client Session Reused**: If an SSL/TLS connection between the client and Zscaler was reused for the web transaction.
 - **Client Source Port**: The source port number from which the traffic originated. This filter is disabled by default. To enable it, contact Zscaler Support.
@@ -2480,7 +2480,7 @@ You can select the following web column fields:
 - **Cloud Application**:The specific web application that was accessed.
 - **Cloud Application Class**:The specific web application class that was accessed.
 - **Configuration**: Indicates whether policies were applied using full tenant configurations during normal operating conditions, or using only a partial configuration. A partial configuration is an extremely rare occurrence caused by transient network disruptions, which can result in a Service Edge operating with incomplete or cached tenant, user, or location configurations. Supported values are **Full** and **Partial**. This distinction applies only when the **Best Effort Policies** option is used for the **Behavior When Partial Configuration Available** setting in [Advanced Settings](https://help.zscaler.com/zia/configuring-advanced-settings#partial-configuration-policy-handling).
-- **Data Center**: The data center associated with the transaction.
+- **Service Location**: The service location associated with the transaction.
 - **Department**:The department to which the user belongs. As with the user field, if authentication is not required and the traffic comes from a location specified in the service, this field displays the name of the gateway location. You can sort and search through this column.
 - **Destination IP Countries**: The name of the country associated with the destination IP address. For aggregated sessions, this is the destination IP address of the last session in the aggregate. You can sort and search through this column.
 - **Device Hostname**: The hostname information from support devices.
@@ -2516,14 +2516,14 @@ You can select the following web column fields:
 - **Gateway Name**: The gateway name.
 - **HTTP Header Insertion Profile**: The HTTP header insertion profile name that triggered the policy.
 - **HTTP Header Profile**: The HTTP header profile name that triggered the policy.
-- **Intermediate CA Protection Type**: Indicates whether an HSM protection or a software protection intermediate CA certificate is used for the TLS interception. This filter applies to SSL/TLS-inspected traffic.
+- **Intermediate CA Protection Type**: Indicates whether an HSM protection or a software protection intermediate CA certificate is used for the SSL/TLS interception. This filter applies to SSL/TLS-inspected traffic.
 - **Is Destination IP Country Risky?**: Indicates if the country associated with the destination IP address is risky or not. The options are **Yes**or **No**.
 - **Is Source IP Country Risky?**: Indicates if the country associated with the source IP address is risky or not. The options are **Yes**or **No**.
-- **JA4 Fingerprint**: The JA4 fingerprint value that is calculated for TLS-based transactions for SaaS applications. JA4 is a sequence of three fragments (i.e., JAa, JA4b, JA4c separated by underscores). For example, for the Chrome application, the JA4 fingerprint is JA4=t13d1516h2_8daaf6152771_e5627efa2ab1 comprising: See image.
+- **JA4 Fingerprint**: The JA4 fingerprint value that is calculated for SSL/TLS-based transactions for SaaS applications. JA4 is a sequence of three fragments (i.e., JAa, JA4b, JA4c separated by underscores). For example, for the Chrome application, the JA4 fingerprint is JA4=t13d1516h2_8daaf6152771_e5627efa2ab1 comprising: See image.
   - **JA4 A**: t13d1516h2
   - **JA4 B**: 8daaf6152771
   - **JA4 C**: e5627efa2ab1
-- **JA4 Fingerprint A**: The first fragment of the JA4 fingerprint, which is a count of supported cipher suites including information like protocol type, TLS version requested by the client, number of extensions, and the first ALPN value.
+- **JA4 Fingerprint A**: The first fragment of the JA4 fingerprint, which is a count of supported cipher suites including information like protocol type, SSL/TLS version requested by the client, number of extensions, and the first ALPN value.
 - **JA4 Fingerprint B**: The second fragment of the JA4 fingerprint, which is a truncated SHA256 hash of sorted cipher suites.
 - **JA4 Fingerprint C**: The third fragment of the JA4 fingerprint which is the truncated SHA256 hash of extensions and signature algorithms.
 - **Location**:The internet gateway location from which the transaction originated. If the transaction did not originate from a location that was defined in the service, then it is recorded as coming from a remote user. You can sort and search through this column.
@@ -2537,13 +2537,13 @@ You can select the following web column fields:
 - **OS Version**: The OS version the device uses.
 - **Policy Action:**Indicates if the service allowed or blocked the transaction, or cautioned the user about the transaction. To learn about the reasons for policy actions, see [Policy Reasons](https://help.zscaler.com/zia/policy-reasons).
 - **Prompt**: The prompt entered by the user in the generative AI application.
-- **Prompt Classification**: Category of the prompt entered by the user in the Gen AI application.
+- **Prompt Classification**: Category of the prompt entered by the user in the generative AI application.
 - **Protocol**:Improve the visibility of protocols that traverse within Zscaler's cloud. The following information is shown: Zscaler inspects bidirectional WebSocket traffic carrying supported text-based content across applications. Contact Zscaler Support to enable this feature.
   - **DNS over HTTPS**: Transactions from sites that are used for DNS resolution over an encrypted and secure connection with [DNS Over HTTPS Services](https://help.zscaler.com/zia/adding-dns-over-https-services-rule-cloud-app-control).
   - **FTP**: Transactions from native FTP servers.
   - **FTP over HTTP**: Transactions from FTP over HTTP websites.
   - **HTTP**: Transactions from HTTP websites.
-  - **HTTP Proxy**: Transactions from HTTP CONNECT requests destined to a ZIA Public Service Edge IP address.
+  - **HTTP Proxy**: Transactions from HTTP CONNECT requests destined to a Public Service Edge for Internet & SaaS (ZIA) IP address.
   - **HTTPS**: HTTPS transactions that have been inspected.
   - **SSL/TLS**: Transactions from SSL/TLS connections that have not been inspected. For example, hosts you've [exempted from SSL/TLS inspection](https://help.zscaler.com/zia/understanding-ssltls-inspection).
   - **Tunnel**: Transactions from unidentified encrypted traffic. For example, tunneling applications (e.g., Telnet or SSH) that are encapsulated in HTTP or HTTPS.
@@ -2575,8 +2575,8 @@ You can select the following web column fields:
 When you use Source IP Anchoring for the URL or domain, Zscaler doesn't log the server IP address at the proxy layer because the client request is forwarded to Private Access (ZPA), and the proxy code is already completed. Therefore, the IP address 0.0.0.1 is logged to indicate the internal redirection within Zscaler.
 
 - **Server Session Reused**:Indicates if the SSL/TLS connection on the server side is reused or not.
-- **Server-Side Key Exchange Algorithm**: The key exchange algorithm agreed upon during the TLS handshake between the server and the Service Edge in the case of TLS inspected traffic, or the key exchange algorithm agreed upon during the TLS handshake between the server and the client in the case of bypassed traffic.
-- **Server-Side Digital Signature Algorithm**: The digital signature algorithm agreed upon during the TLS handshake between the Service Edge and the client in the case of TLS inspected traffic, or the digital signature algorithm agreed upon during the TLS handshake between the server and the client in the case of bypassed traffic.
+- **Server-Side Key Exchange Algorithm**: The key exchange algorithm agreed upon during the SSL/TLS handshake between the server and the Service Edge in the case of SSL/TLS-inspected traffic, or the key exchange algorithm agreed upon during the SSL/TLS handshake between the server and the client in the case of bypassed traffic.
+- **Server-Side Digital Signature Algorithm**: The digital signature algorithm agreed upon during the SSL/TLS handshake between the Service Edge and the client in the case of SSL/TLS-inspected traffic, or the digital signature algorithm agreed upon during the SSL/TLS handshake between the server and the client in the case of bypassed traffic.
 - **Server Trans. Time (ms)**:The time, in milliseconds, it took the destination server to accept the GET request and return all the content to the cloud infrastructure.
 - **Server Wildcard Certificate**: Indicates if the certificate presented by the server to the Public Service Edge is a wildcard certificate or not.
 - **SHA-256**:Displays the hash of identical files.
@@ -2666,13 +2666,13 @@ When you use Source IP Anchoring for the URL or domain, Zscaler doesn't log the 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/web-insights-logs-filters","lastmod":"2026-10-09T07:06Z","nid":"1401016"} -->
+<!-- ZS-ARTICLE {"url":"/zia/web-insights-logs-filters","lastmod":"2026-12-03T20:03Z","nid":"1401016"} -->
 ## Web Insights Logs: Filters
 
 - Source: https://help.zscaler.com/zia/web-insights-logs-filters
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Dashboard & Analytics > Insights > Logs > Web Insights Logs: Filters
-- Last modified: 2026-10-09T07:06Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Insights > Logs > Web Insights Logs: Filters
+- Last modified: 2026-12-03T20:03Z
 - Summary: Information on the different filters in the Web Insights Logs page in the Zscaler Admin Console.
 
 Filters define the traffic information that you view in your Web Insights Logs. To learn more about logs, see [About Insights Logs](https://help.zscaler.com/zia/about-insights-logs).
@@ -2718,14 +2718,14 @@ Following are the web log filters you can select:
 - Cloud Application Class
 - Cloud Application Policy Type and Name
 - Configuration
-- Data Center
+- Service Location
 - Department
 - Destination IP Countries
 - Device Hostname
 - Device Model
 - Device Name
-- Device OS Type
-- Device OS Version
+- OS Type
+- OS Version
 - Device Owner
 - DLP Confirmation Message
 - DLP Dictionary
@@ -3034,7 +3034,7 @@ Use this filter to view the cloud application policy type and name that took act
 - **Video Streaming**
 - **Webmail**: This refers to the [Webmail rule](https://help.zscaler.com/zia/adding-webmail-rule-cloud-app-control) for the [Cloud App Control policy](https://help.zscaler.com/zia/about-cloud-app-control).
 
-Use this filter to limit the data to traffic associated with a specific data center.
+Use this filter to limit the data to traffic associated with a specific service location.
 
 Use this filter to view transactions associated with a specific department. The default option for this filter is **All**. Select **Hide Deleted**if you want to remove deleted departments from the list. Click **Select All** to select all the configured departments. You can search for specific departments.
 
@@ -3822,8 +3822,8 @@ Advanced SSPM provides the following benefits and enables you to:
 ## Alternative Options to Caching Web Traffic
 
 - Source: https://help.zscaler.com/zia/what-are-alternatives-caching-web-traffic
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Traffic Forwarding > Alternative Options to Caching Web Traffic
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Alternative Options to Caching Web Traffic
 - Last modified: 2026-05-21T21:06Z
 - Summary: Information on alternate methods to caching web traffic for optimizing the bandwidth usage.
 
@@ -3861,16 +3861,16 @@ With the prevalence of Streaming Media and Content Delivery Networks (CDNs), man
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/what-internet-saas","lastmod":"2026-04-07T16:57Z","nid":"1538661"} -->
+<!-- ZS-ARTICLE {"url":"/zia/what-internet-saas","lastmod":"2026-12-02T06:15Z","nid":"1538661"} -->
 ## What is Zscaler Internet & SaaS?
 
 - Source: https://help.zscaler.com/zia/what-internet-saas
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > What is Zscaler Internet & SaaS?
-- Last modified: 2026-04-07T16:57Z
+- Last modified: 2026-12-02T06:15Z
 - Summary: Introductory information about Zscaler Internet & SaaS.
 
-[Zscaler Internet & SaaS](https://help.zscaler.com/zia/understanding-zscaler-cloud-architecture) (ZIA) is a cloud-native Security Service Edge (SSE) platform that gives users secure, fast, and reliable access to the internet and SaaS applications. Part of the Zscaler Zero Trust Exchange (ZTE), Internet & SaaS is designed to replace legacy, hardware-centric security point solutions with a scalable, AI-powered security architecture. Rather than route traffic to a centralized data center, Internet & SaaS delivers security directly at the edge, enforcing policy-based security protocols to ensure a consistent user experience regardless of location, whether in a branch office, at home, or traveling.
+[Zscaler Internet & SaaS](https://help.zscaler.com/zia/understanding-zscaler-cloud-architecture) (ZIA) is a cloud-native Security Service Edge (SSE) platform that gives users secure, fast, and reliable access to the internet and SaaS applications. Part of the Zscaler Zero Trust Exchange (ZTE), Internet & SaaS is designed to replace legacy, hardware-centric security point solutions with a scalable, AI-powered security architecture. Rather than route traffic to a centralized service location, Internet & SaaS delivers security directly at the edge, enforcing policy-based security protocols to ensure a consistent user experience regardless of location, whether in a branch office, at home, or traveling.
 
 ## How Internet & SaaS Works
 
@@ -3890,7 +3890,7 @@ Internet & SaaS offers several advantages over traditional security appliances a
 - **Superior User Experience**: By eliminating the need for routing traffic to a central location, Internet & SaaS reduces latency and provides faster access to company-critical cloud applications, like Microsoft 365 and Salesforce.
 - **Reduced Attack Surface**: Internet & SaaS makes your network invisible to the internet, preventing discovery and stopping lateral movement within it.
 - **Simplified Management**: As a 100% cloud-delivered service, Internet & SaaS eliminates the need to buy, deploy, and manage hardware appliances, like firewalls and web gateways.
-- **Global Scalability**: The Zscaler ZTE is the world’s largest security cloud, with over 150 data centers globally, providing high availability and localized peering.
+- **Global Scalability**: The Zscaler ZTE is the world’s largest security cloud, with over 150 service locations globally, providing high availability and localized peering.
 - **Unified Data Protection**: Internet & SaaS provides consistent [Data Loss Prevention (DLP)](https://help.zscaler.com/zia/about-data-loss-prevention) and SaaS Security capabilities across all users and locations.
 
 ## Core Features
@@ -3944,13 +3944,13 @@ To learn more about configuring Zscaler Outbound Email DLP, see [Step-by-Step Co
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/writing-pac-file","lastmod":"2026-10-22T09:08Z","nid":"1399396"} -->
+<!-- ZS-ARTICLE {"url":"/zia/writing-pac-file","lastmod":"2026-12-02T06:16Z","nid":"1399396"} -->
 ## Writing a PAC File
 
 - Source: https://help.zscaler.com/zia/writing-pac-file
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Traffic Forwarding > PAC Files > Using PAC Files > Writing a PAC File
-- Last modified: 2026-10-22T09:08Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > PAC Files > Using PAC Files > Writing a PAC File
+- Last modified: 2026-12-02T06:16Z
 - Summary: How to write a PAC file and include Zscaler-specific variables in the argument.
 
 This article describes how to write a new [PAC file](https://help.zscaler.com/zia/understanding-pac-file).
@@ -3974,9 +3974,9 @@ Be aware of the following components of a PAC file while writing it:
 - Arguments
 - Zscaler-Specific Variables
 
-## Manual Failover to Secondary Data Center
+## Manual Failover to Secondary Service Location
 
-When the primary data center is down, the failover to the secondary data center is automatic. However, if the primary data center is unavailable for any other reason, such as ISP issues, latency issues, etc., modify the PAC file syntax as follows to manual failover to the secondary data center:
+When the primary service location is down, the failover to the secondary service location is automatic. However, if the primary service location is unavailable for any other reason, such as ISP issues, latency issues, etc., modify the PAC file syntax as follows to manual failover to the secondary service location:
 
 ```
 return "PROXY ${SECONDARY_GATEWAY_FX}:80; PROXY ${GATEWAY_FX}:80; DIRECT";
@@ -4258,12 +4258,12 @@ return "PROXY ${GATEWAY.
 If your organization has many users behind a single egress IP address, you can configure the PAC file to choose from multiple gateway IP addresses to distribute the load. To do this, use the following variables:
 
 - The load-balancing PAC variables are designed for non-tunnel traffic. You do not require these variables for load-balancing your tunnel (GRE/IPSec) traffic.
-- Regional surcharge data centers are not included in the gateway variable.
+- Regional surcharge service locations are not included in the gateway variable.
 
 - Gateway Index Tokens
 - Dynamic Gateway Tokens
 
-Zscaler recommends this method if you want the users to be distributed across multiple gateway IP addresses in a data center for load-balancing purposes.
+Zscaler recommends this method if you want the users to be distributed across multiple gateway IP addresses in a service location for load-balancing purposes.
 
 Add the suffixes `_F0` through `_F7` to the `${GATEWAY}` variable in the PAC file for the PAC server to return the healthy gateway IP addresses through the 8 variables. For example, the `${GATEWAY_F0}` variable corresponds to the first healthy IP address that is available, the `${GATEWAY_F1}` variable corresponds to the second healthy IP address, and so on.
 
@@ -4273,7 +4273,7 @@ Use the following syntax to include the `${GATEWAY_F0}` variable in your PAC fil
 return "PROXY ${GATEWAY_F0}:80; PROXY ${SECONDARY_GATEWAY_F0}:80; DIRECT";
 ```
 
-If the data center has fewer than 8 healthy gateway IP addresses, then the PAC server allocates the available healthy VIP addresses to all 8 variables in a round-robin fashion.
+If the service location has fewer than 8 healthy gateway IP addresses, then the PAC server allocates the available healthy VIP addresses to all 8 variables in a round-robin fashion.
 
 If your organization uses a subcloud, you can use the gateway index tokens (`_F0`through`_F7`suffix) with the subcloud variables. For example, `${GATEWAY.``<Subcloud>``.``<Zscaler cloud>``.net_F1}` and `${SECONDARY.GATEWAY.``<Subcloud>``.``<Zscaler cloud>``.net_F1}`.
 
@@ -4317,7 +4317,7 @@ The load-balancing PAC variables are designed for non-tunnel traffic. You do not
 - Gateway Host Index Tokens
 - Dynamic Gateway Host Tokens
 
-Zscaler recommends this method if you want the users to be distributed across multiple gateway hosts in a data center for load-balancing purposes.
+Zscaler recommends this method if you want the users to be distributed across multiple gateway hosts in a service location for load-balancing purposes.
 
 Add the suffixes `_F0` through `_F7` to the `${GATEWAY_HOST}` variable in the PAC file for the PAC server to return the healthy gateway host through the 8 variables. For example, `${GATEWAY_HOST_F0}` corresponds to the first healthy host that is available, `${GATEWAY_HOST_F1}` corresponds to the second healthy host, and so on.
 
@@ -4327,7 +4327,7 @@ Use the following syntax to include the `${GATEWAY_HOST_F0}` variable in your PA
 return "PROXY ${GATEWAY_HOST_F0}:80; PROXY ${SECONDARY_GATEWAY_HOST_F0}:80; DIRECT";
 ```
 
-If the data center has fewer than 8 healthy gateways, then the PAC server allocates the available healthy gateway hosts to all 8 variables in a round-robin fashion.
+If the service location has fewer than 8 healthy gateways, then the PAC server allocates the available healthy gateway hosts to all 8 variables in a round-robin fashion.
 
 If your organization uses a subcloud, you can use the gateway host index tokens (`_F0`through`_F7`suffix) with the subcloud variables. For example, `${GATEWAY.``<Subcloud>``.``<Zscaler cloud>``.net_HOST_F1}` and `${SECONDARY.GATEWAY.``<Subcloud>``.``<Zscaler cloud>``.net_HOST_F1}`.
 
@@ -4403,7 +4403,7 @@ The load-balancing PAC variables are designed for non-tunnel traffic. You do not
 - Country Gateway Index Tokens
 - Dynamic Country Gateway Tokens
 
-Zscaler recommends this method if you want the users to be distributed across multiple gateway IP addresses in a data center for load-balancing purposes.
+Zscaler recommends this method if you want the users to be distributed across multiple gateway IP addresses in a service location for load-balancing purposes.
 
 Add the suffixes `_F0` through `_F7` to the `${COUNTRY_GATEWAY}` variable in the PAC file for the PAC server to return the healthy gateway IP addresses within the country through the 8 variables. For example, the `${COUNTRY_GATEWAY_F0}` variable corresponds to the first healthy IP address available, the `${COUNTRY_GATEWAY_F1}` variable corresponds to the second healthy IP address, and so on.
 
@@ -4413,7 +4413,7 @@ Use the following syntax to include the `${COUNTRY_GATEWAY_F0}` variable in your
 return "PROXY ${COUNTRY_GATEWAY_F0}:80; PROXY ${COUNTRY_SECONDARY_GATEWAY_F0}:80; DIRECT";
 ```
 
-If the data center has fewer than 8 healthy gateways, then the PAC server allocates the available healthy gateway IP addresses to all 8 variables in a round-robin fashion.
+If the service location has fewer than 8 healthy gateways, then the PAC server allocates the available healthy gateway IP addresses to all 8 variables in a round-robin fashion.
 
 If your organization uses a subcloud, you can use the country gateway host index tokens (`_F0`through`_F7`suffix) with the subcloud variables. For example, `${COUNTRY_GATEWAY.``<Subcloud>``.``<Zscaler cloud>``.net_F1}` and `${COUNTRY_SECONDARY.GATEWAY.``<Subcloud>``.``<Zscaler cloud>``.net_F1}`.
 
@@ -4462,7 +4462,7 @@ The load-balancing PAC variables are designed for non-tunnel traffic. You do not
 - Country Gateway Host Index Tokens
 - Dynamic Country Gateway Host Tokens
 
-Zscaler recommends this method if you want the users to be distributed across multiple gateway hosts in a data center for load-balancing purposes.
+Zscaler recommends this method if you want the users to be distributed across multiple gateway hosts in a service location for load-balancing purposes.
 
 Add the suffixes`_F0` through `_F7` to the `${COUNTRY_GATEWAY_HOST}` variable in the PAC file for the PAC server to return the healthy gateway hosts within the country through the 8 variables. For example, the `${COUNTRY_GATEWAY_HOST_F0}` variable corresponds to the first healthy host that is available, the `${COUNTRY_GATEWAY_HOST_F1}` variable corresponds to the second healthy host, and so on.
 
@@ -4472,7 +4472,7 @@ Use the following syntax to include the `${COUNTRY_GATEWAY_HOST_F0}` variable in
 return "PROXY ${COUNTRY_GATEWAY_HOST_F0}:80; PROXY ${COUNTRY_SECONDARY_GATEWAY_HOST_F0}:80; DIRECT";
 ```
 
-If the data center has fewer than 8 healthy gateways, then the PAC server allocates the available healthy gateway hosts to all 8 variables in a round-robin fashion.
+If the service location has fewer than 8 healthy gateways, then the PAC server allocates the available healthy gateway hosts to all 8 variables in a round-robin fashion.
 
 If your organization uses a subcloud, you can use the country gateway host index tokens (`_F0`through`_F7`suffix) with the subcloud variables. For example, `${COUNTRY_GATEWAY.``<Subcloud>``.``<Zscaler cloud>``.net_HOST_F1}` and `${COUNTRY_SECONDARY.GATEWAY.``<Subcloud>``.``<Zscaler cloud>``.net_HOST_F1}`.
 

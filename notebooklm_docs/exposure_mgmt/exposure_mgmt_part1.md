@@ -1,7 +1,7 @@
 # Zscaler Help — Risk & Exposure Management (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-04 00:45 UTC
+Generated: 2026-12-07 12:05 UTC
 Articles in this file: 192
 
 ---
@@ -1435,13 +1435,13 @@ For more complex policy scenarios not supported by the template, use the Advance
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/aem/viewing-managing-assets-aem","lastmod":"2026-11-17T04:44Z","nid":"1538663"} -->
+<!-- ZS-ARTICLE {"url":"/aem/viewing-managing-assets-aem","lastmod":"2026-12-01T20:06Z","nid":"1538663"} -->
 ## Viewing & Managing Assets in AEM
 
 - Source: https://help.zscaler.com/aem/viewing-managing-assets-aem
 - Product: Asset Exposure Management (AEM)
 - Path: Asset Exposure Management (AEM) Help > Remediate for AEM > Viewing & Managing Assets in AEM
-- Last modified: 2026-11-17T04:44Z
+- Last modified: 2026-12-01T20:06Z
 - Summary: How to view and manage asset details in the Zscaler Asset Exposure Management (AEM) application in the SecOps platform.
 
 An asset in Asset Exposure Management (AEM) represents a single asset in your environment, unified (i.e., merged) and enriched with information from multiple sources. Selecting an asset on the Assets page opens its drawer, where you can view detailed information and perform multiple actions for the asset. To learn more, see [About Assets in AEM](https://help.zscaler.com/aem/about-assets-aem).
@@ -2562,6 +2562,84 @@ The assessment result provides an overview of issues detected in the security te
 
 ---
 
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/about-ai-resources-code-repositories","lastmod":"2026-12-02T04:07Z","nid":"1541631"} -->
+## About AI Resources - Code Repositories
+
+- Source: https://help.zscaler.com/ai-asset-mgmt/about-ai-resources-code-repositories
+- Product: AI Asset Management
+- Path: AI Asset Management Help > Asset Discovery > AI Resources > About AI Resources - Code Repositories
+- Last modified: 2026-12-02T04:07Z
+- Summary: Information about the code repositories in the AI Resources page in the AI Security Admin Portal, which lists all code repositories within the cloud environment, along with details about the type and number of data stores that a user has access to.
+
+Zscaler AI Security provides centralized visibility into AI Code Repositories, a consolidated view of all code-based AI assets discovered across your cloud and source code environments. As organizations build and deploy containerized AI microservices and AI-powered applications across teams, security and IT administrators often lack a unified view of what AI models, packages, and frameworks are embedded in repositories, which versions are in use, what licenses apply, and whether known vulnerabilities are present.
+
+The Code Repositories page under AI Asset Management automatically discovers and inventories repositories across AWS (ECR), Azure (ACR), GCP, GitHub, and GitLab giving security, compliance, and engineering teams end-to-end visibility into the AI assets embedded in their container images and source code. This feature extends Zscaler's Shadow AI and AI SBOM capabilities to deliver continuous governance across containerized and code-based AI workloads.
+
+The AI Resources - Code Repositories Page provides the following benefits and enables you to:
+
+- Discover and inventory AI models, packages, and frameworks embedded across container registries and source code repositories spanning AWS, Azure, GCP, GitHub, and GitLab from a single unified view.
+- Perform CVE scanning on discovered container images and source code repositories to identify vulnerable AI components before they reach production.
+- Track open-source and commercial licensing across containerized and code-based AI workloads to proactively manage provenance and compliance risk.
+- View sensitive data types such as PII and PHI detected within repositories, enabling teams to assess data exposure risk across their AI asset inventory.
+- Identify repositories with public network exposure, missing encryption keys, or no logging enabled, so teams can remediate misconfigurations before they become security incidents.
+- Configure scan rules to target specific registries, repositories, subscriptions, regions, or image tags — with scheduling options to keep inventory continuously up to date.
+- Correlate AI models, software libraries, container images, agents, workflows, and MCP servers within a single resource graph, providing security teams full context across all code-based AI deployments.
+
+## About the AI Resources - Code Repositories Page
+
+On the AI Resources Code Repositories page (AI Infrastructure > AI Resources > Code Repositories), you can do the following:
+
+1. Filter by **Business Units**.
+2. View the following widgets for a quick, at-a-glance summary of your code repositories:
+  - **Code Repositories by Status**: Distribution of the code repositories by their governance status, e.g., **Sanctioned**(reviewed and approved), **Unsanctioned**(reviewed and not approved), or **Pending**(awaiting review).
+  - **Code Repositories by Risk Posture**: Distribution of code repositories by security posture risk category, Exposed to AI Service, Partial Logging, and AI/ML Tools and Libraries
+3. Search for specific data in the searchable columns.
+4. Show or hide columns.
+5. Show or hide filters.
+6. Apply filters to view specific data.
+7. View the list of code repositories. For each code repository, you can see:
+  - **Name**: The name of the entity. Click the entity name to view additional details.
+  - **Environment**: The cloud service provider in which the identity is present.
+  - **Source**: Resource type.
+  - **Status**: Governance status of the identity.
+  - **Asset Risk:** The score or level (critical, high, medium, low) assigned to an individual asset based on evaluated risk factors.
+  - **Last Discovered/Scanned**: Timestamp when the asset was last discovered or scanned.
+  - **Actions:**Available actions are as follows:
+    - Sanction
+    - Unsanction
+
+[Image: The Code Repositories Page provides a summary of all the code repository information in your organization.]
+
+- **General Information:** Information such as Provider, URL, Default Branch, Files Scanned, Visibility, Scan Source, Last Scanned, Scan Status. etc. Click **More Details** to view a graphical summary.
+- **Actions:** Select from the available options of **Sanction** or **Unsanction**.
+- **Lifecycle:** Timeline of key milestones from discovery to deployment, monitoring, and updates.
+- Graph View
+- Issues
+
+The graphs consist of interactive nodes that provide contextual information, e.g., cloud account name, region, type, account ID, account name, file path, risk score, about the primary AI identity and the associated secondary resources. The graphs also include attack paths that show how the resource is compromised either through public exposure, malware, by an IAM entity (user, service, role) with access privileges, vulnerabilities, etc. This information helps you analyze the issues in detail and remediate them immediately.
+
+Click the nodes to view additional details of each entity.
+
+- **Environment:** Returns code repositories based on the cloud environment in which they are hosted, such as AWS, Azure, or GCP.
+- **Regions:** Returns code repositories based on the geographic region in which they are deployed.
+- **Accounts:** Returns code repositories associated with the specified cloud accounts.
+- **Status:** Returns code repositories based on their current status, such as active or inactive.
+- **Source:** Returns code repositories based on the source from which they were discovered.
+- **Asset Risk:** Returns code repositories based on their assigned asset risk level, such as critical, high, medium, or low.
+
+View a list of issues that were discovered. For each issue, you can view:
+
+- **Issue ID:** The unique identifier for the issue.
+- **Policy Name:**The policy title.
+- **Policy Category:** The threat category, e.g., public exposure, data loss, etc., that the policy belongs to.
+- **Risk Level:**The risk level, i.e., Critical, High, Medium, or Low.
+- **Cloud Account:** The unique identifier of the cloud account in which the model is located.
+- **Created On:** The date and time the issue was created.
+- **Last Updated:** The date and time the issue was last updated.
+<!-- /ZS-ARTICLE -->
+
+---
+
 <!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/about-ai-resources-data-stores","lastmod":"2026-07-13T07:13Z","nid":"1540912"} -->
 ## About AI Resources - Data Stores
 
@@ -3260,13 +3338,13 @@ On the Public AI-Overview page (Public AI > Overview), you can do the following:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/about-scan-settings","lastmod":"2026-06-05T21:06Z","nid":"1540171"} -->
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/about-scan-settings","lastmod":"2026-12-02T11:59Z","nid":"1540171"} -->
 ## About Scan Settings
 
 - Source: https://help.zscaler.com/ai-asset-mgmt/about-scan-settings
 - Product: AI Asset Management
 - Path: AI Asset Management Help > Administration > Scan Rules > About Scan Settings
-- Last modified: 2026-06-05T21:06Z
+- Last modified: 2026-12-02T11:59Z
 - Summary: Information about configuring the scan settings in the AI Security Admin Portal.
 
 AI Security regularly scans the cloud resources (data stores) such as cloud storage devices, databases, virtual machines. etc., within your cloud accounts and detects sensitive data and vulnerabilities. AI Security performs the scan by leveraging the [local scan orchestrator](https://help.zscaler.com/ai-asset-mgmt/understanding-orchestrator) that is deployed in your AWS, Azure, Google Cloud Platform (GCP), or On-Premises Data Centers account during the [onboarding process](https://help.zscaler.com/ai-asset-mgmt/about-cloud-accounts). The resources are scanned against a set of standard [security policies](https://help.zscaler.com/ai-asset-mgmt/about-ai-posture-policies) and a scan schedule. In the scan rules, you can select the resources you want to scan, the scan type, and set the scan frequency.
@@ -3348,7 +3426,7 @@ See image.
 
 On the Scan Rule tab, you can do the following:
 
-1. Add new scan rule for AWS, GCP, Azure, On-Premises, or Snowflake data center accounts.
+1. Add new scan rule for AWS, GCP, Azure, On-Premises, or Snowflake service location accounts.
 2. View the scan rule configurations for various resources. For each rule configuration, you can view:
   - **Scan Rule**: Name of the scan rule. Click the scan rule name to view the following details.
     - Scan Rule Details
@@ -10036,13 +10114,13 @@ AI Security supports the vulnerability scanning of Azure accounts located in the
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/onboarding-aws-organization","lastmod":"2026-08-20T04:54Z","nid":"1539734"} -->
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/onboarding-aws-organization","lastmod":"2026-12-02T12:00Z","nid":"1539734"} -->
 ## Onboarding an AWS Organization
 
 - Source: https://help.zscaler.com/ai-asset-mgmt/onboarding-aws-organization
 - Product: AI Asset Management
 - Path: AI Asset Management Help > Account Onboarding > Cloud Accounts Onboarding > AWS Cloud Accounts > AWS Organization > Onboarding an AWS Organization
-- Last modified: 2026-08-20T04:54Z
+- Last modified: 2026-12-02T12:00Z
 - Summary: Information on how to onboard an AWS organization in the AI Security Admin Portal.
 
 You can onboard an AWS organization and its associated accounts. AI Security monitors and [scans](https://help.zscaler.com/ai-asset-mgmt/about-scan-settings) the [data stores](https://help.zscaler.com/ai-asset-mgmt/supported-data-stores-file-types-and-regions) (e.g., S3, EC2 instances, RDS instances and clusters) in the onboarded accounts to identify sensitive data and vulnerabilities.
@@ -10083,7 +10161,7 @@ To use the CloudFormation template:
   - **Stacks**: A collection of AWS resources that can be managed as a single unit. They are required to run the AI Security templates. To learn more, refer to the [AWS documentation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacks.html).
   - **StackSets**: An entity that allows you to create, update, or delete stacks across multiple AWS accounts and regions using a CloudFormation template. StackSets are required to run the AI Security templates. It also allows you to add a new region to an existing StackSet (e.g., add secondary regions for orchestrator setup). To learn more, refer to the [AWS documentation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stackinstances-create.html).
   - **Identity and Access Management (IAM) Roles**: IAM roles are entities that assign specific permissions to allow trusted identities to perform actions in AWS. To learn more, refer to the [AWS documentation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html).
-  - **Subnet**: A subnet is a range of IP addresses in your VPC that can be connected to the internet, other VPCs, or data centers. To learn more, refer to the [AWS documentation](https://docs.aws.amazon.com/vpc/latest/userguide/how-it-works.html).
+  - **Subnet**: A subnet is a range of IP addresses in your VPC that can be connected to the internet, other VPCs, or service locations. To learn more, refer to the [AWS documentation](https://docs.aws.amazon.com/vpc/latest/userguide/how-it-works.html).
 - Create the following IAM roles in the orchestrator account to establish a trust relationship between the orchestrator account and target accounts. The IAM roles are required to create stacks and StackSets that are used to deploy the AI Security template in the AWS organization.
   - AWSCloudFormationStackSetAdministrationRole
   - AWSCloudFormationStackSetExecutionRole
@@ -16444,46 +16522,4 @@ After the integration is configured, admins can create Jira tickets for the find
 [Image: Configuring Jira integration in EASM]
 
 [Image: Finished setup of EASM-Jira integration]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/easm/creating-jira-tickets-findings","lastmod":"2026-02-17T06:06Z","nid":"1534125"} -->
-## Creating Jira Tickets for Findings
-
-- Source: https://help.zscaler.com/easm/creating-jira-tickets-findings
-- Product: External Attack Surface Management
-- Path: External Attack Surface Management Help > Insights > Findings > Creating Jira Tickets for Findings
-- Last modified: 2026-02-17T06:06Z
-- Summary: Information on how to create and view Jira tickets for EASM findings.
-
-You can integrate your Jira instance with one or more EASM organizations to create and track Jira tickets for the organization's [findings](https://help.zscaler.com/easm/about-findings) directly from the EASM Admin Portal. Admins with full permission to the organization can create Jira tickets for different projects and different issue types (e.g., Task, Story, and Bug) that exist in your Jira environment. To learn how to set up this integration, see [Configuring the Jira Integration](https://help.zscaler.com/easm/configuring-jira-integration). After an authenticated connection is established between an EASM organization and Jira through a valid personal access token (retrieved from Jira), admins can start creating Jira tickets for the corresponding findings.
-
-When creating the tickets, you can fill out a set of predefined Jira fields, such as Project, Issue Type, Component, Priority, and Assignee. After you create the ticket, the record is added to Jira along with data fetched from EASM such as the finding details and any attachment files present for the finding. The ticket details automatically synchronize between Jira and EASM until token expiration.
-
-To create Jira tickets for your findings:
-
-1. Go to **Insights** > **Findings** from the left-side navigation.
-2. Select the required organization using the drop-down menu in the top-right corner.
-3. Locate the finding for which you want to create a Jira ticket and click the finding. The **Finding Details** drawer appears.
-4. In the **Finding Details** drawer, click **Tickets**. Alternatively, you can click **View more details** on the drawer to go to the **Finding Details** page and then click the **Tickets** tab. The **Create Jira Ticket** window appears.
-5. In the **Create Jira Ticket** window, provide information for the following fields that correspond to Jira: Fields that have predefined values are automatically populated from Jira. See image.
-  1. **Ticket Name**: Enter a name that identifies your ticket.
-  2. **Project**: Select the Jira project to which the ticket must be added.
-  3. **Issue Type**: Select the issue type from the drop-down menu.
-  4. **Component**: Select the component that you want to associate with the ticket.
-  5. **Assignee**: Enter the name or email address of the Jira user who you want to assign to the ticket. As you type, EASM suggests matching user results, and you can select the required user from the populated list.
-  6. **Priority**: Select a priority for the ticket from the drop-down menu.
-  7. **Description**: Enter a description for the ticket.
-6. Click **Create**.
-
-The Jira ticket is created, and the record is added to Jira along with the finding details and any attachment files present for the finding in EASM. On the **Tickets** tab, the newly created ticket is listed. This tabulated list includes additional information about the ticket fetched from Jira, such as the ticket ID (labeled as **ID**), status (e.g., Open), and created and updated times. You can click the Jira ID to access the ticket details page in Jira.
-
-See image.
-
-Admins can create Jira tickets and the ticket records are synchronized between Jira and EASM until the Jira token expires. When the token expires, you need to [reconfigure the integration](https://help.zscaler.com/easm/configuring-jira-integration) using a new token generated in Jira.
-
-[Image: Adding Jira ticket in the EASM Admin Portal]
-
-[Image: Jira ticket listing in EASM for associated finding]
 <!-- /ZS-ARTICLE -->

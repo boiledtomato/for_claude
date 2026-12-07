@@ -1,7 +1,7 @@
 # Zscaler Help — Unified Platform / Admin / Logs (part 2)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-04 00:46 UTC
+Generated: 2026-12-07 12:05 UTC
 Articles in this file: 142
 
 ---
@@ -805,13 +805,13 @@ Manage access to the following Private Access logs:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/configuring-agentic-security-operations-platform-gateway","lastmod":"2026-10-27T11:47Z","nid":"1545265"} -->
+<!-- ZS-ARTICLE {"url":"/unified/configuring-agentic-security-operations-platform-gateway","lastmod":"2026-12-02T05:24Z","nid":"1545265"} -->
 ## Configuring the Agentic Security Operations Platform Gateway
 
 - Source: https://help.zscaler.com/unified/configuring-agentic-security-operations-platform-gateway
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Data Sources, Outegrations, & Data Management > Configuring the Agentic Security Operations Platform Gateway
-- Last modified: 2026-10-27T11:47Z
+- Last modified: 2026-12-02T05:24Z
 - Summary: How to configure the Zscaler gateway to connect on-premises sources and outegrations in the Agentic Security Operations Platform.
 
 The Agentic Security Operations Platform (Agentic SecOps Platform) supports connecting on-premises outegrations and data sources through the Zscaler gateway at the account level, allowing for seamless onboarding of customers with on-premises installations for their vendors. In this article, the resource you intend to connect is referred to as the on-premises service. The objective is to make the on-premises service accessible through the Agentic SecOps Platform. This article outlines a recommended setup using a virtual machine (VM).
@@ -827,7 +827,7 @@ You should receive this article and the zscaler-gateway.sh script file after com
 The Zscaler gateway is used in one of the following configuration processes:
 
 - When [creating a data source](https://help.zscaler.com/unified/creating-data-sources), select the relevant gateway in the Retrieval section of the source setup page.
-- When [configuring the Jira Data Center outegration](https://help.zscaler.com/uvm/configuring-jira-outegration), select the relevant gateway in the Details section.
+- When [configuring the Jira Service Location outegration](https://help.zscaler.com/uvm/configuring-jira-outegration), select the relevant gateway in the Details section.
 
 ## Prerequisites
 
@@ -1856,13 +1856,13 @@ To share metadata with Zscaler:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/configuring-organization-profile","lastmod":"2026-10-20T11:12Z","nid":"1543380"} -->
+<!-- ZS-ARTICLE {"url":"/unified/configuring-organization-profile","lastmod":"2026-12-05T06:06Z","nid":"1543380"} -->
 ## Configuring the Organization Profile
 
 - Source: https://help.zscaler.com/unified/configuring-organization-profile
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Experience Center > Unified Administration > Account Management > Configuring the Organization Profile
-- Last modified: 2026-10-20T11:12Z
+- Last modified: 2026-12-05T06:06Z
 - Summary: How to configure the Organization profile page for your company in the Zscaler Admin Console.
 
 The Internet & SaaS service automatically creates a profile for your organization. On the Organization page (Administration > Administration > Organization), you can review and update company information.
@@ -2396,19 +2396,19 @@ To search the logs for suppressed data:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/configuring-url-filtering","lastmod":"2026-08-21T13:32Z","nid":"1543373"} -->
+<!-- ZS-ARTICLE {"url":"/unified/configuring-url-filtering","lastmod":"2026-12-02T05:21Z","nid":"1543373"} -->
 ## Configuring URL Filtering Policies
 
 - Source: https://help.zscaler.com/unified/configuring-url-filtering
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Experience Center > Experience Center Set Up, Onboarding, & Access > Setting Up Policies > Configuring URL Filtering Policies
-- Last modified: 2026-08-21T13:32Z
+- Last modified: 2026-12-02T05:21Z
 - Summary: How to configure your initial URL filtering policies to limit the exposure of your users to potentially risky websites.
 
 URL Filtering policies allow you to use predefined URL categories to determine how internet traffic in each of the categories is handled by Zscaler. There are three ways to route traffic:
 
 - **Block**: Websites belonging to blocked categories cannot be accessed by users in your organization.
-- **Isolate**: Websites belonging to isolated categories open in a remote browser in a Zscaler data center, preventing any active content from the web page from reaching the user's device. To learn more, see [About Isolation Policy](https://help.zscaler.com/zpa/about-isolation-policy).
+- **Isolate**: Websites belonging to isolated categories open in a remote browser in a Zscaler service location, preventing any active content from the web page from reaching the user's device. To learn more, see [About Isolation Policy](https://help.zscaler.com/zpa/about-isolation-policy).
 - **Allow**: Websites belonging to allowed categories open normally within the user's browser.
 
 To define URL Filtering policies:
@@ -2667,13 +2667,13 @@ The following table outlines key resources of Agentic SOC and the specific types
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/creating-data-sources","lastmod":"2026-10-28T06:40Z","nid":"1545239"} -->
+<!-- ZS-ARTICLE {"url":"/unified/creating-data-sources","lastmod":"2026-12-06T06:06Z","nid":"1545239"} -->
 ## Creating Data Sources
 
 - Source: https://help.zscaler.com/unified/creating-data-sources
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Data Sources, Outegrations, & Data Management > Data Source Configuration > Creating Data Sources
-- Last modified: 2026-10-28T06:40Z
+- Last modified: 2026-12-06T06:06Z
 - Summary: How to create a new data source in the Agentic Security Operations Platform, including source details, retrieval settings, scheduling, remediation detection settings, and suppression rules.
 
 The Agentic Security Operations Platform (Agentic SecOps Platform) collects and correlates security data and business context from a wide range of external tools, such as vulnerability scanners, asset inventories, and cloud providers. To begin ingesting this data into your environment, you must first connect the relevant sources to your account. Establishing these connections ensures that the Agentic SecOps Platform can continuously retrieve and normalize data for analysis, prioritization, and workflows.
@@ -3550,13 +3550,13 @@ To view and change your account settings:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/deploying-data-source-configurations","lastmod":"2026-10-28T06:36Z","nid":"1545188"} -->
+<!-- ZS-ARTICLE {"url":"/unified/deploying-data-source-configurations","lastmod":"2026-12-06T06:06Z","nid":"1545188"} -->
 ## Deploying Data Source Configurations
 
 - Source: https://help.zscaler.com/unified/deploying-data-source-configurations
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Data Sources, Outegrations, & Data Management > Data Source Configuration > Deploying Data Source Configurations
-- Last modified: 2026-10-28T06:36Z
+- Last modified: 2026-12-06T06:06Z
 - Summary: Information about deploying data source configuration in the Agentic Security Operations Platform.
 
 The Agentic Security Operations Platform (Agentic SecOps Platform) collects and correlates security data and business context from a wide array of external tools, including vulnerability scanners, asset inventories, and cloud platforms. Connecting these external sources to your account establishes a continuous Extract, Transform, and Load (ETL) pipeline, ensuring raw telemetry is normalized and made available across the applications available in your account.
@@ -3605,13 +3605,13 @@ If a source behaves unexpectedly, you can also review audit logs to track change
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/deploying-outegration-configurations","lastmod":"2026-11-29T06:06Z","nid":"1545218"} -->
+<!-- ZS-ARTICLE {"url":"/unified/deploying-outegration-configurations","lastmod":"2026-12-06T06:06Z","nid":"1545218"} -->
 ## Deploying Outegration Configurations
 
 - Source: https://help.zscaler.com/unified/deploying-outegration-configurations
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Data Sources, Outegrations, & Data Management > Outegration Configuration > Deploying Outegration Configurations
-- Last modified: 2026-11-29T06:06Z
+- Last modified: 2026-12-06T06:06Z
 - Summary: Information about deploying outegration configuration in the Agentic Security Operations Platform.
 
 The Agentic Security Operations Platform (Agentic SecOps Platform) enables you to send security findings, alerts, remediation tasks, and operational context to a wide array of external tools, including ticketing systems, work management platforms, cloud storage services, streaming platforms, and other third-party systems. Connecting these external destinations to your account establishes outbound workflows that move Agentic SecOps Platform data and actions into the systems where security, IT, and engineering teams already work.
@@ -3860,13 +3860,13 @@ To learn how to install and use the Executive Insights App, see [Accessing and U
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/exploring-source-data-mapping","lastmod":"2026-10-27T12:11Z","nid":"1545246"} -->
+<!-- ZS-ARTICLE {"url":"/unified/exploring-source-data-mapping","lastmod":"2026-12-05T06:06Z","nid":"1545246"} -->
 ## Exploring Source Data in Mapping
 
 - Source: https://help.zscaler.com/unified/exploring-source-data-mapping
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Data Sources, Outegrations, & Data Management > Data Source Configuration > Exploring Source Data in Mapping
-- Last modified: 2026-10-27T12:11Z
+- Last modified: 2026-12-05T06:06Z
 - Summary: How to explore the source fields during data source mapping.
 
 When [mapping a data source](https://help.zscaler.com/unified/mapping-data-sources) in the Agentic Security Operations Platform (Agentic SecOps Platform), you can explore the ingested source data to better understand its structure, values, and quality. This helps you accurately align vendor-provided fields with the Agentic SecOps Platform data model (e.g., choosing fields that are suitable as unique identifiers or keys).
@@ -5629,13 +5629,13 @@ The Reporting API uses token-based authentication with client credentials. To au
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/managing-source-mapping","lastmod":"2026-10-28T07:06Z","nid":"1545244"} -->
+<!-- ZS-ARTICLE {"url":"/unified/managing-source-mapping","lastmod":"2026-12-06T06:06Z","nid":"1545244"} -->
 ## Managing Source Mapping
 
 - Source: https://help.zscaler.com/unified/managing-source-mapping
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Data Sources, Outegrations, & Data Management > Data Source Configuration > Managing Source Mapping
-- Last modified: 2026-10-28T07:06Z
+- Last modified: 2026-12-06T06:06Z
 - Summary: How to manage a data source's mapping in the Agentic Security Operations Platform.
 
 Data source mapping defines how data from your external vendors is translated in the Agentic Security Operations Platform (Agentic SecOps Platform). You can manage data source mapping to ensure that your ingested data remains accurate and aligned with the Agentic SecOps Platform data model as your security environment or vendor schemas evolve. To learn more, see [Mapping Data Sources](https://help.zscaler.com/unified/mapping-data-sources) and [Using Mapping Copilot](https://help.zscaler.com/unified/using-mapping-copilot).
@@ -5996,13 +5996,13 @@ To manage a widget:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/managing-your-account-settings","lastmod":"2026-10-27T10:58Z","nid":"1546678"} -->
+<!-- ZS-ARTICLE {"url":"/unified/managing-your-account-settings","lastmod":"2026-12-06T06:06Z","nid":"1546678"} -->
 ## Managing Your Account Settings
 
 - Source: https://help.zscaler.com/unified/managing-your-account-settings
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Agentic Security Operations Platform Administration > Account Management > Managing Your Account Settings
-- Last modified: 2026-10-27T10:58Z
+- Last modified: 2026-12-06T06:06Z
 - Summary: How to manage your account settings in the Agentic Security Operations Platform.
 
 For each account in the Agentic Security Operations Platform (Agentic SecOps Platform), you can change your display image, authentication method, and audit logs export schedule, and manage AI capabilities.
@@ -6126,13 +6126,13 @@ To trigger a playbook on an identity finding:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/mapping-data-sources","lastmod":"2026-11-25T07:29Z","nid":"1545242"} -->
+<!-- ZS-ARTICLE {"url":"/unified/mapping-data-sources","lastmod":"2026-12-06T06:06Z","nid":"1545242"} -->
 ## Mapping Data Sources
 
 - Source: https://help.zscaler.com/unified/mapping-data-sources
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Data Sources, Outegrations, & Data Management > Data Source Configuration > Mapping Data Sources
-- Last modified: 2026-11-25T07:29Z
+- Last modified: 2026-12-06T06:06Z
 - Summary: How to map a data source's third-party vendor fields to the Agentic Security Operations Platform.
 
 After [creating a data source](https://help.zscaler.com/unified/creating-data-sources) in the Agentic Security Operations Platform (Agentic SecOps Platform), and ingesting data at least once, you must map the ingested fields to the Agentic SecOps Platform data model fields. Mapping is configured per source. After all sources are configured and mapped, the Agentic SecOps Platform can deduplicate and merge records across multiple sources through [data unification](https://help.zscaler.com/unified/what-data-unification), to be used and consumed by the different [Agentic SecOps Platform applications](https://help.zscaler.com/unified/what-agentic-security-operations-platform).
@@ -7654,18 +7654,18 @@ To learn more, see [Signing in to the Zscaler Admin Console](https://help.zscale
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/reviewing-cyber-threat-protection-policies","lastmod":"2026-08-21T13:50Z","nid":"1543375"} -->
+<!-- ZS-ARTICLE {"url":"/unified/reviewing-cyber-threat-protection-policies","lastmod":"2026-12-02T05:21Z","nid":"1543375"} -->
 ## Reviewing Cyber Threat Protection Policies
 
 - Source: https://help.zscaler.com/unified/reviewing-cyber-threat-protection-policies
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Experience Center > Experience Center Set Up, Onboarding, & Access > Setting Up Policies > Reviewing Cyber Threat Protection Policies
-- Last modified: 2026-08-21T13:50Z
+- Last modified: 2026-12-02T05:21Z
 - Summary: Review the policies that protect your users from cyber threats such as botnets, phishing, fraud, and malware.
 
 After you have set up [SSL/TLS Inspection policies](https://help.zscaler.com/unified/reviewing-ssl-tls-inspection), review the Cyber Threat Protection policies that protect your users from a variety of security threats. Zscaler offers the following types of cyberthreat protection:
 
-- **Isolation**: Uses browser isolation to open suspicious URLs which have not yet been categorized in a remote browser in a Zscaler data center. These include newly registered URLs, dormant URLs, as well as URLs which have not yet been observed and categorized by Zscaler.
+- **Isolation**: Uses browser isolation to open suspicious URLs which have not yet been categorized in a remote browser in a Zscaler service location. These include newly registered URLs, dormant URLs, as well as URLs which have not yet been observed and categorized by Zscaler.
 - **Botnet Protection**: Protects your users from botnets with a series of methods including blocking known command and control (C2) servers, blocking domain generation algorithms, and examining potential botnet traffic.
 - **Phishing & Fraud Protection**: Blocks known and suspected phishing sites, and blocks adware, spyware, web spam, and cryptomining to protect your users from fraud.
 - **Malicious Active Content Prevention**: Blocks a number of vulnerabilities that might cause users to download malware, including websites that attempt to load dangerous content, exploitable file formats, and web browser vulnerabilities.
@@ -7796,13 +7796,13 @@ The service automatically activates an admin's saved changes if the admin:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/searching-viewing-recently-accessed-admin-console","lastmod":"2026-10-23T14:49Z","nid":"1544586"} -->
+<!-- ZS-ARTICLE {"url":"/unified/searching-viewing-recently-accessed-admin-console","lastmod":"2026-12-05T06:06Z","nid":"1544586"} -->
 ## Searching and Viewing Recently Accessed Pages in the Zscaler Admin Console
 
 - Source: https://help.zscaler.com/unified/searching-viewing-recently-accessed-admin-console
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Experience Center > Experience Center Set Up, Onboarding, & Access > Zscaler Admin Console Access & Navigation > Searching and Viewing Recently Accessed Pages in the Zscaler Admin Console
-- Last modified: 2026-10-23T14:49Z
+- Last modified: 2026-12-05T06:06Z
 - Summary: How to search in the Zscaler Admin Console.
 
 To help you navigate faster, you can search for pages and see recently accessed pages in the Zscaler Admin Console. Search results include Zscaler Admin Console pages (except for items in the Help menu) and do not include:
@@ -8470,13 +8470,13 @@ For any assistance or queries, contact your Zscaler Account team.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/understanding-analytics","lastmod":"2026-10-27T11:54Z","nid":"1546669"} -->
+<!-- ZS-ARTICLE {"url":"/unified/understanding-analytics","lastmod":"2026-12-06T06:06Z","nid":"1546669"} -->
 ## Understanding Analytics
 
 - Source: https://help.zscaler.com/unified/understanding-analytics
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Experience Center > Unified Analytics > Understanding Analytics
-- Last modified: 2026-10-27T11:54Z
+- Last modified: 2026-12-06T06:06Z
 - Summary: Information about the Analytics options available in the Zscaler Admin Console.
 
 Analytics within the Zscaler Admin Console provides a comprehensive set of dashboards and reports that allow you to monitor end-user digital experience, cyber risk, deployment health, etc. Teams across your organization (e.g., security, IT, procurement, etc.) can use the various dashboards and reports to manage security posture, deliver fast digital experiences, and maximize cost savings.
@@ -9364,13 +9364,13 @@ The Internet & SaaS service is displayed as ZIA in the Agentic SecOps Platform.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/understanding-zagent-use-cases","lastmod":"2026-11-12T18:03Z","nid":"1544588"} -->
+<!-- ZS-ARTICLE {"url":"/unified/understanding-zagent-use-cases","lastmod":"2026-12-02T05:24Z","nid":"1544588"} -->
 ## Understanding ZAgent with Use Cases
 
 - Source: https://help.zscaler.com/unified/understanding-zagent-use-cases
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Experience Center > ZAgent > Understanding ZAgent with Use Cases
-- Last modified: 2026-11-12T18:03Z
+- Last modified: 2026-12-02T05:24Z
 - Summary: To provids use case examples when conversing with ZAgent.
 
 ZAgent engages with you as if it were a conversational partner. It can be your teacher, expert, or assistant to enhance your experience by creating in-depth and knowledge-based conversations powered by AI/ML. These insights empower you with the knowledge and expertise to navigate through Data Protection, Digital Experience (ZDX), and Risk360 to identify issues within your organization.
@@ -9467,7 +9467,7 @@ The following are examples of questions or commands for troubleshooting:
 - Why is John Doe's packet loss low?
 - Troubleshoot John Doe's ZDX Score for SharePoint in the last 4 hours.
 - Why is Zoom slow for John Doe?
-- Report any issues for John Doe with the Zscaler Data Center in the last week.
+- Report any issues for John Doe with the Zscaler Service Location in the last week.
 - Troubleshoot John Doe's Wi-Fi issues in the last 48 hours.
 - Debug John Doe's issues with Box from last week.
 
@@ -10721,13 +10721,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/viewing-executive-insights-zscaler-services","lastmod":"2026-11-07T06:06Z","nid":"1545201"} -->
+<!-- ZS-ARTICLE {"url":"/unified/viewing-executive-insights-zscaler-services","lastmod":"2026-12-02T05:25Z","nid":"1545201"} -->
 ## Viewing Executive Insights for Zscaler Services
 
 - Source: https://help.zscaler.com/unified/viewing-executive-insights-zscaler-services
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Experience Center > Unified Analytics > Health360 > Viewing Executive Insights for Zscaler Services
-- Last modified: 2026-11-07T06:06Z
+- Last modified: 2026-12-02T05:25Z
 - Summary: Information about executive insights in Health360 providing an overview of your applications, network, cloud, and incidents in your organization.
 
 Executive Insights provides a high-level overview of the applications, network, cloud, and incidents in your organization. You can drill down on each metric to further analyze the data.
@@ -10753,9 +10753,9 @@ This tab contains network-related insights with the following sections:
 
 [Image: Executive Insights for Network]
 
-This tab contains data center-related insights with the following section:
+This tab contains service location-related insights with the following section:
 
-**Top ZTEs for Internet/SaaS Traffic**: The graph shows the total traffic data for top ZTEs. Click **View All ZTE Traffic** to further drill down on the information for all data centers.
+**Top ZTEs for Internet/SaaS Traffic**: The graph shows the total traffic data for top ZTEs. Click **View All ZTE Traffic** to further drill down on the information for all service locations.
 
 [Image: Executive Insights for Cloud]
 
@@ -10915,13 +10915,13 @@ On the Health360 dashboard page (Analytics > Health360), you can:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/viewing-inline-casb-data-security-dashboard","lastmod":"2026-10-28T08:10Z","nid":"1547016"} -->
+<!-- ZS-ARTICLE {"url":"/unified/viewing-inline-casb-data-security-dashboard","lastmod":"2026-12-06T06:06Z","nid":"1547016"} -->
 ## Viewing the Inline CASB Data Security Dashboard
 
 - Source: https://help.zscaler.com/unified/viewing-inline-casb-data-security-dashboard
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Experience Center > Unified Analytics > Data Security > Viewing the Inline CASB Data Security Dashboard
-- Last modified: 2026-10-28T08:10Z
+- Last modified: 2026-12-06T06:06Z
 - Summary: Information on the Inline CASB data security dashboard and widgets accessible within the Zscaler Admin Console.
 
 The Inline CASB Data Security dashboard (Analytics > Data Security > Inline CASB) provides detailed information about data loss incidents from SaaS Security API sources in your organization.
@@ -10972,13 +10972,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/viewing-inline-dlp-data-security-dashboard","lastmod":"2026-10-28T11:09Z","nid":"1545167"} -->
+<!-- ZS-ARTICLE {"url":"/unified/viewing-inline-dlp-data-security-dashboard","lastmod":"2026-12-06T06:06Z","nid":"1545167"} -->
 ## Viewing the Inline DLP Data Security Dashboard
 
 - Source: https://help.zscaler.com/unified/viewing-inline-dlp-data-security-dashboard
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Experience Center > Unified Analytics > Data Security > Viewing the Inline DLP Data Security Dashboard
-- Last modified: 2026-10-28T11:09Z
+- Last modified: 2026-12-06T06:06Z
 - Summary: Information on the Inline data security dashboard and widgets accessible within the Zscaler Admin Console.
 
 The Inline DLP Data Security dashboard provides detailed information about data loss incidents from inline (web) sources in your organization.
@@ -11046,16 +11046,16 @@ To view items in a widget segment:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/viewing-networking-dashboard","lastmod":"2026-09-07T04:59Z","nid":"1544416"} -->
+<!-- ZS-ARTICLE {"url":"/unified/viewing-networking-dashboard","lastmod":"2026-12-02T05:26Z","nid":"1544416"} -->
 ## Viewing the Networking Dashboard
 
 - Source: https://help.zscaler.com/unified/viewing-networking-dashboard
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Experience Center > Unified Analytics > Networking > Viewing the Networking Dashboard
-- Last modified: 2026-09-07T04:59Z
+- Last modified: 2026-12-02T05:26Z
 - Summary: Information on the Networking dashboard and widgets accessible within the Admin Portal.
 
-The Networking dashboard provides information about traffic, data centers, and devices in your organization.
+The Networking dashboard provides information about traffic, service locations, and devices in your organization.
 
 ## Filtering
 
@@ -11066,7 +11066,7 @@ The following widgets are available:
 - Traffic in my Organization
 - Internet Traffic Distribution
 - Top 10 Locations Sending Traffic to Zscaler
-- Data Centers, App Connectors, and Cloud & Branch Connectors
+- Service Locations, App Connectors, and Cloud & Branch Connectors
 - User Devices and Device OS Distribution
 - Devices Discovered
 
@@ -11088,9 +11088,9 @@ This bar chart shows the top locations that are sending traffic through Zscaler.
 
 See image.
 
-This widget shows a map indicating the locations where users are accessing Zscaler services. Click the **Data Centers**,**App Connector**s, and **Cloud & Branch Connectors** tabs to toggle between maps that display information about each of the types of services.
+This widget shows a map indicating the locations where users are accessing Zscaler services. Click the **Service Locations**,**App Connector**s, and **Cloud & Branch Connectors** tabs to toggle between maps that display information about each of the types of services.
 
-- On the **Data Centers** tab, the relative size of the dot indicates how much traffic is flowing through the location. Click a location to see the total volume and total transactions at that location.
+- On the **Service Locations** tab, the relative size of the dot indicates how much traffic is flowing through the location. Click a location to see the total volume and total transactions at that location.
 - On the **App Connectors** tab, the relative size of the dot indicates how many connectors are in use at that location. Click a location to view more information on the connect.
 - On the **Cloud & Branch Connectors** tab, the relative size of the dot indicates how many connectors are in use at that location. Click a location to see the type of connector, its health status, location, and traffic. Check the boxes to view only Cloud Connectors or Branch Connectors. Click **View Connector Activity** to open the [Connector Activity Dashboard](https://help.zscaler.com/unified/viewing-connector-activity-dashboard).
 
@@ -11608,13 +11608,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/viewing-service-health-china-connectivity","lastmod":"2026-11-27T06:06Z","nid":"1545198"} -->
+<!-- ZS-ARTICLE {"url":"/unified/viewing-service-health-china-connectivity","lastmod":"2026-12-02T05:21Z","nid":"1545198"} -->
 ## Viewing Service Health for China Connectivity
 
 - Source: https://help.zscaler.com/unified/viewing-service-health-china-connectivity
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Experience Center > Unified Analytics > Health360 > Viewing Service Health for China Connectivity
-- Last modified: 2026-11-27T06:06Z
+- Last modified: 2026-12-02T05:21Z
 - Summary: Information about China Connectivity health in Health360.
 
 Health360 Service Health provides a near-real-time overview of your China Premium connectivity, which gives you visibility into the current and historic bandwidth utilization against purchased bandwidth. This Services category provides the following benefits:
@@ -11625,7 +11625,7 @@ Health360 Service Health provides a near-real-time overview of your China Premiu
 On the Service Health: China Connectivity page (Analytics > Health360 > China Connectivity), you can use the following options:
 
 - Select to display the data for the last 24 hours, 48 hours, 7 days, 30 days, or a custom range.
-- Select the data center for which you want to view the insights.
+- Select the service location for which you want to view the insights.
 - Export the data to a CSV file.
 - Switch between China Premium and Premium Plus connectivity health insights.
 
@@ -11841,13 +11841,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/viewing-user-details","lastmod":"2026-10-29T21:06Z","nid":"1545321"} -->
+<!-- ZS-ARTICLE {"url":"/unified/viewing-user-details","lastmod":"2026-11-30T06:06Z","nid":"1545321"} -->
 ## Viewing User Details
 
 - Source: https://help.zscaler.com/unified/viewing-user-details
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Agentic Security Operations Platform Analytics > Users > Viewing User Details
-- Last modified: 2026-10-29T21:06Z
+- Last modified: 2026-11-30T06:06Z
 - Summary: How to view a user's detailed information in the Agentic Security Operations Platform.
 
 You can view detailed information about users and identity findings, and review the severity level to understand potential security risks and remediate the issues.
@@ -12192,13 +12192,13 @@ The following are the key features and benefits of Health360:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/what-zscaler-experience-center","lastmod":"2026-08-27T10:53Z","nid":"1545179"} -->
+<!-- ZS-ARTICLE {"url":"/unified/what-zscaler-experience-center","lastmod":"2026-12-02T05:21Z","nid":"1545179"} -->
 ## What Is Zscaler Experience Center?
 
 - Source: https://help.zscaler.com/unified/what-zscaler-experience-center
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Experience Center > What Is Zscaler Experience Center?
-- Last modified: 2026-08-27T10:53Z
+- Last modified: 2026-12-02T05:21Z
 - Summary: Introductory information about the centralized Zscaler Experience Center console.
 
 Zscaler Experience Center is a unified, AI-powered administrative and operations console that consolidates the management, configuration, and monitoring of the Zscaler Zero Trust Exchange (ZTE) platform into a single interface, eliminating the need for separate dashboards and fragmented workflows. It serves as the central hub for managing Zscaler's core security and networking services, including, but not limited to, Internet & SaaS (ZIA), Private Access (ZPA), Digital Experience (ZDX), Zscaler Client Connector, etc.
@@ -12209,7 +12209,7 @@ Experience Center acts as an orchestration layer, connecting Zscaler's platform 
 
 - **Unified Identity Layer**: Provides a single source of truth for users, groups, and roles with granular role-based access control (RBAC), that are applied consistently across all Zscaler services.
 - **Simplified, Integrated Experience**: Consolidates Zscaler services into a unified interface for consistent navigation, shared global search, and efficient operation among common configuration modules.
-- **Common Policy Framework**: Allows the creation of global policies that govern access to any application, regardless of whether it is hosted in a public cloud, private data center, or the open internet.
+- **Common Policy Framework**: Allows the creation of global policies that govern access to any application, regardless of whether it is hosted in a public cloud, private service location, or the open internet.
 - **Generative AI Interactions**: Leverages Zscaler Copilot for generative AI-driven assistance and persona-focused analytics to help organizations secure their users, workloads, and IoT/OT devices more efficiently.
 - **Unified Data and Analytics**: Aggregates logs and telemetry from Internet & SaaS, Private Access, and ZDX into a unified analytics engine, enabling cross-platform correlation of performance and security events.
 

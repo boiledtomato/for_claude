@@ -1,8 +1,8 @@
 # Zscaler Help — ZDX — Digital Experience Monitoring (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-04 00:45 UTC
-Articles in this file: 124
+Generated: 2026-12-07 12:05 UTC
+Articles in this file: 125
 
 ---
 
@@ -413,14 +413,16 @@ On the Data Collection page (**Digital Experience** > **Settings & Configuration
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/about-diagnostics","lastmod":"2026-11-10T20:06Z","nid":"1370081"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/about-diagnostics","lastmod":"2026-12-01T13:37Z","nid":"1370081"} -->
 ## About Diagnostics
 
 - Source: https://help.zscaler.com/zdx/about-diagnostics
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Troubleshoot > Diagnostics > About Diagnostics
-- Last modified: 2026-11-10T20:06Z
+- Last modified: 2026-12-01T13:37Z
 - Summary: Overview information about Diagnostics in the Zscaler Admin Console.
+
+[Watch a video about Diagnostics.](https://fast.wistia.net/embed/iframe/e2o61x5z73)
 
 Diagnostics for Digital Experience (ZDX) can provide deeper granularity into process-level information for a user. During a session, information is collected every minute for the Web probe and Cloud Path probe, as well as device statistics.
 
@@ -1283,13 +1285,13 @@ Ensure that certain domains or IPs are on the allowlist for Zscaler Client Conne
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/cloud-path-errors","lastmod":"2026-11-03T20:06Z","nid":"1358806"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/cloud-path-errors","lastmod":"2026-12-02T06:01Z","nid":"1358806"} -->
 ## Cloud Path Errors
 
 - Source: https://help.zscaler.com/zdx/cloud-path-errors
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Users > Cloud Path Errors
-- Last modified: 2026-11-03T20:06Z
+- Last modified: 2026-12-02T06:01Z
 - Summary: Information on Cloud Path error codes as seen in the User details.
 
 If there are any errors in the Cloud Path in the Users dashboard, users see error icons in the Hop View as well as the Command Line View. In the Hop View, the icons are displayed under the hop, while in the Command Line View, icons are displayed next to the IP address. Clicking the icon displays the error message.
@@ -1320,8 +1322,8 @@ The icons in the Cloud Path indicate the following:
 | Data from external proxy to destination is not discoverable. | Path is not available. | No action required. |
 | Data from external proxy to egress is not discoverable. | Path is not available. | No action required. |
 | Cloud Path packets are not reaching the external proxy. | ICMP protocol might not be supported on the network. | Ensure the underlying network allows ICMP packets. |
-| Data from external proxy to data center egress is not discoverable. | Path is not available. | No action required. |
-| Data from data center egress to destination is not discoverable when external proxy is present. | Path is not available. | No action required. |
+| Data from external proxy to service location egress is not discoverable. | Path is not available. | No action required. |
+| Data from service location egress to destination is not discoverable when external proxy is present. | Path is not available. | No action required. |
 | Data from egress to destination is not discoverable when external proxy is present. | Path is not available. | No action required. |
 | The client egress router did not respond to Cloud Path probes coming from the ZIA Public Service Edge. | The egress could not be probed. It did not respond with an ICMP TTL expired message for the ZDX Cloud Path probe. | Configure the router to return ICMP TTL expired messages for packets with IP TTL1. |
 
@@ -1498,13 +1500,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/configuring-data-explorer-views","lastmod":"2026-11-18T14:53Z","nid":"1487146"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/configuring-data-explorer-views","lastmod":"2026-12-02T06:04Z","nid":"1487146"} -->
 ## Configuring Data Explorer Views
 
 - Source: https://help.zscaler.com/zdx/configuring-data-explorer-views
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Configuration > Configuring Data Explorer Views
-- Last modified: 2026-11-18T14:53Z
+- Last modified: 2026-12-02T06:04Z
 - Summary: How to configure Data Explorer views in the Zscaler Admin Console.
 
 Data Explorer provides the flexibility to build and organize your own customized views of applications and metrics to analyze data. To learn more, see [Monitoring Data Explorer Views](https://help.zscaler.com/zdx/monitoring-data-explorer-views).
@@ -1636,7 +1638,7 @@ After selecting your metrics, you can apply Metrics-Based filters to refine the 
 
 [Image: Adding Metrics to your view]
 
-Click **Add** to select filters for your view. You can select from **Properties**, **Departments**, **User Groups**, **Zscaler Locations**, **Geolocations**, **Last Mile ISPs**, **Wi-Fi SSID**, **Wireless Connectivity**, **Zscaler Data Centers**, **Models**, and **Operating Systems**.
+Click **Add** to select filters for your view. You can select from **Properties**, **Departments**, **User Groups**, **Zscaler Locations**, **Geolocations**, **Last Mile ISPs**, **Wi-Fi SSID**, **Wireless Connectivity**, **Zscaler Service Locations**, **Models**, and **Operating Systems**.
 
 [Image: Filters Selection]
 
@@ -1654,7 +1656,7 @@ After selecting your metrics, you can apply Metrics-based filters to refine the 
 
 [Image: Adding Metrics to Managed Monitoring]
 
-Select an option to group data by **Zscaler Locations**, **Geolocations**, **Departments**, **Applications, Last Mile ISPs,**or **Zscaler Data Centers**. If you group by Applications, views are rendered for each metric. If you group by other options in the drop-down menu, views are rendered for each application and metric.
+Select an option to group data by **Zscaler Locations**, **Geolocations**, **Departments**, **Applications, Last Mile ISPs,**or **Zscaler Service Locations**. If you group by Applications, views are rendered for each metric. If you group by other options in the drop-down menu, views are rendered for each application and metric.
 
 If you've selected more than one metric for your view in chart format, your **Group By** option is limited to **Applications**.
 
@@ -1839,13 +1841,13 @@ To delete the Microsoft Intune integration from the **Data Collection** page:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/configuring-microsoft-teams-call-quality-zdx","lastmod":"2026-11-16T10:50Z","nid":"1386186"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/configuring-microsoft-teams-call-quality-zdx","lastmod":"2026-11-30T20:06Z","nid":"1386186"} -->
 ## Configuring Microsoft Teams Call Quality for ZDX
 
 - Source: https://help.zscaler.com/zdx/configuring-microsoft-teams-call-quality-zdx
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Configuration > Applications > Configuring Microsoft Teams Call Quality for ZDX
-- Last modified: 2026-11-16T10:50Z
+- Last modified: 2026-11-30T20:06Z
 - Summary: How to configure a new tenant to monitor Microsoft Teams Call Quality.
 
 You can configure Microsoft Teams Call Quality to monitor audio calls among two or more users. Call Quality can help you pinpoint issues that are unique to a device or the network by working in parallel with its Cloud Path probe. When onboarding a Microsoft Teams Call Quality tenant for the first time, a ZDX Autosense Cloud Path probe is automatically generated that detects the destination IP address. To learn more, see [Understanding Microsoft Teams Call Quality for ZDX](https://help.zscaler.com/zdx/understanding-microsoft-teams-call-quality-zdx).
@@ -2195,13 +2197,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/configuring-remediation-settings","lastmod":"2026-11-18T14:45Z","nid":"1531248"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/configuring-remediation-settings","lastmod":"2026-12-01T14:14Z","nid":"1531248"} -->
 ## Configuring Remediation Settings
 
 - Source: https://help.zscaler.com/zdx/configuring-remediation-settings
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Administration > Configuring Remediation Settings
-- Last modified: 2026-11-18T14:45Z
+- Last modified: 2026-12-01T14:14Z
 - Summary: Provides steps on the configuration settings for Remediation settings.
 
 Remediation empowers IT administrators to remotely and securely schedule script jobs to remediate IT issues. When enabled for your users, you can run certified PowerShell scripts remotely on compatible devices.
@@ -2210,21 +2212,25 @@ Remediation empowers IT administrators to remotely and securely schedule script 
 
 In order to enable Remediation for users, you must have the following:
 
-- The minimum required versions of Zscaler Client Connector and ZDX Module. To learn more, see [Supported Versions & Feature Compatibility](https://help.zscaler.com/zdx/supported-versions-feature-compatibility#SelfService).
+- Your monitored device runs the following: To learn more, see [Supported Versions & Feature Compatibility](https://help.zscaler.com/zdx/supported-versions-feature-compatibility#SelfService).
+  - The required minimum or later versions of Zscaler Client Connector and ZDX Module
+  - A supported OS
 - Your ZDX subscription level supports Remediation. To learn more, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#digital-experience).
 - Full permission level for Remediation Settings. To learn more, see [Adding ZDX Roles](https://help.zscaler.com/zdx/adding-zdx-roles).
-- Enable End User Notifications for Zscaler Client Connector. To learn more, see [Configuring End User Notifications for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-end-user-notifications-zscaler-client-connector).
+- Enabled End User Notifications for Zscaler Client Connector. To learn more, see [Configuring End User Notifications for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-end-user-notifications-zscaler-client-connector).
 
 ## Configure Remediation Settings for Users
 
 To configure the Remediation settings:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience**> **Settings & Configurations**> **Remediation Settings**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience**> **Settings & Configurations**> **Remediation**.
 2. Select **Enable Remediation** to create user criteria for Remediation.
 3. After enabling, you can configure the following: See image.
   - **General**: Configure the General settings of Remediation jobs to include and exclude specific users, user groups, locations, location groups, departments, and devices. This allows specific users to receive Remediation jobs to solve their own IT issues. You cannot select deleted or unknown users for the include and exclude criteria.
-  - **Security**: Enable **Require Definitive Certification Revocation Status** to ensure each script is checked for certification validity. When enabled, a script cannot run on any device if its certification revocation status is invalid.
-4. **Save** your Remediation Settings.
+  - For Windows devices only:
+    - **Security**: Enable **Require Definitive Certification Revocation Status** to ensure each script is checked for certification validity. When enabled, a script cannot run on any device if its certification revocation status is invalid.
+    - **PowerShell Execution Policy**: Select **Enforced** for a strict check of the PowerShell Execution Policy prior to running the script on a Windows device.
+4. **Save** your Remediation settings.
 
 If Remediation is enabled and the jobs have started to run scripts, you can review all jobs on the [Remediation Jobs page](https://help.zscaler.com/zdx/viewing-and-managing-remediation-jobs).
 
@@ -2233,14 +2239,16 @@ If Remediation is enabled and the jobs have started to run scripts, you can revi
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/configuring-self-service-settings","lastmod":"2026-10-29T16:10Z","nid":"1459021"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/configuring-self-service-settings","lastmod":"2026-12-04T14:05Z","nid":"1459021"} -->
 ## Configuring Self Service Settings
 
 - Source: https://help.zscaler.com/zdx/configuring-self-service-settings
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Administration > Configuring Self Service Settings
-- Last modified: 2026-10-29T16:10Z
+- Last modified: 2026-12-04T14:05Z
 - Summary: Provides steps on the configuration settings for Self Service settings.
+
+[Watch a video about Self Service.](https://fast.wistia.net/embed/iframe/3lcjrdtwo6)
 
 Self Service can help users identify the root cause of issues related to CPU usage and Wi-Fi access, allowing users to investigate potential solutions without the need to contact customer support. When enabled for your users, Self Service provides notifications when issues are detected and need attention. Each notification contains a brief diagnosis and recommendation that might resolve the CPU or Wi-Fi issue.
 
@@ -2273,13 +2281,13 @@ If Self Service is enabled and notifications have started, you can review the no
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/configuring-webex-call-quality-zdx","lastmod":"2026-11-16T10:48Z","nid":"1443551"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/configuring-webex-call-quality-zdx","lastmod":"2026-11-30T20:06Z","nid":"1443551"} -->
 ## Configuring Webex Call Quality for ZDX
 
 - Source: https://help.zscaler.com/zdx/configuring-webex-call-quality-zdx
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Configuration > Applications > Configuring Webex Call Quality for ZDX
-- Last modified: 2026-11-16T10:48Z
+- Last modified: 2026-11-30T20:06Z
 - Summary: How to configure a new tenant to monitor Webex Call Quality.
 
 You can configure Webex Call Quality to monitor audio calls or meetings among two or more users. Call Quality can help you pinpoint issues that are unique to a device or the network by working in parallel with its Cloud Path probe. To learn more, see [Understanding Webex Call Quality for ZDX](https://help.zscaler.com/zdx/understanding-webex-call-quality-zdx).
@@ -2435,13 +2443,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/configuring-zoom-call-quality-zdx","lastmod":"2026-11-16T10:52Z","nid":"1386326"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/configuring-zoom-call-quality-zdx","lastmod":"2026-11-30T20:06Z","nid":"1386326"} -->
 ## Configuring Zoom Call Quality for ZDX
 
 - Source: https://help.zscaler.com/zdx/configuring-zoom-call-quality-zdx
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Configuration > Applications > Configuring Zoom Call Quality for ZDX
-- Last modified: 2026-11-16T10:52Z
+- Last modified: 2026-11-30T20:06Z
 - Summary: How to configure Zoom Call Quality monitoring for ZDX.
 
 You can configure Zoom Call Quality to monitor calls among two or more users. Call Quality can help you pinpoint issues that are unique to a device or the network by working in parallel with its Cloud Path probe. To learn more, see [Understanding Zoom Call Quality for ZDX](https://help.zscaler.com/zdx/understanding-zoom-call-quality-zdx).
@@ -2518,16 +2526,16 @@ To learn more about managing your collections, see [Managing Collections](https:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/configuring-zscaler-managed-probes","lastmod":"2026-11-04T20:06Z","nid":"1505996"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/configuring-zscaler-managed-probes","lastmod":"2026-12-02T06:02Z","nid":"1505996"} -->
 ## Configuring Zscaler Managed Probes
 
 - Source: https://help.zscaler.com/zdx/configuring-zscaler-managed-probes
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Configuration > Probes > Configuring Zscaler Managed Probes
-- Last modified: 2026-11-04T20:06Z
+- Last modified: 2026-12-02T06:02Z
 - Summary: How to configure Zscaler Managed collections and probes.
 
-Zscaler Managed probes operate from within the Zscaler cloud infrastructure as a multi-tenant service. The service allows you to logically group Web and Cloud Path probes into independent collections to set up your own tests for monitoring performance. As an extension to ZDX probes for predefined and custom applications, Zscaler Managed probes monitor the performance of a specific service or application directly from a Zscaler data center to an endpoint destination. To learn about managed probe metrics, see [Understanding Managed Monitoring](https://help.zscaler.com/zdx/understanding-managed-monitoring).
+Zscaler Managed probes operate from within the Zscaler cloud infrastructure as a multi-tenant service. The service allows you to logically group Web and Cloud Path probes into independent collections to set up your own tests for monitoring performance. As an extension to ZDX probes for predefined and custom applications, Zscaler Managed probes monitor the performance of a specific service or application directly from a Zscaler service location to an endpoint destination. To learn about managed probe metrics, see [Understanding Managed Monitoring](https://help.zscaler.com/zdx/understanding-managed-monitoring).
 
 ## Prerequisites
 
@@ -2570,7 +2578,7 @@ Web probe configuration consists of the following steps:
 - **Run Frequency (minutes)**: Enter the number of minutes that indicates how frequently your probe should run. The default frequency can vary, based on your subscription plan. To learn more, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#digital-experience).
 - **Follow Redirect**: Select **Enable** or **Disable** to follow redirect URLs.
 - **Maximum Redirects**: Enter the number of times the probe attempts to follow the HTTP redirect before it is considered failed. The default is `5` redirects. If **Follow Redirect** is disabled, **Maximum Redirects**is also disabled.
-- **Zscaler Managed Locations**: From the drop-down menu, select the Zscaler data centers from where the probe is running.
+- **Zscaler Managed Locations**: From the drop-down menu, select the Zscaler service locations from where the probe is running.
 
 See image.
 
@@ -2679,7 +2687,7 @@ Managed Cloud Path configuration consists of the following steps:
 - **Interval (ms)**: Enter the time interval between probe packets with the same TTL. Probe packets of incremental TTL are paced evenly within this time interval. The number of iterations or cycles is defined by the configured **Packet Count**. The default is `1000`, the maximum is `10000`, and the minimum is `1000`.
 - **Timeout (ms)**: Enter the time to wait for a response to a probe packet before considering loss. The default is `500`, the maximum is `2000`, and the minimum is `500`.
 - **Host**: Enter the host IP address or fully qualified domain name for the host (i.e., the IPv4 IP address, as IPv6 is not supported).
-- **Zscaler Managed Locations**: From the drop-down menu, select the Zscaler data centers from where the probe is run.
+- **Zscaler Managed Locations**: From the drop-down menu, select the Zscaler service locations from where the probe is run.
 
 See image.
 
@@ -2839,13 +2847,13 @@ Zscaler recommends waiting at least 30 minutes after editing probe settings to b
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/evaluating-application-details","lastmod":"2026-11-03T20:06Z","nid":"1535278"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/evaluating-application-details","lastmod":"2026-12-04T06:06Z","nid":"1535278"} -->
 ## Evaluating Application Details
 
 - Source: https://help.zscaler.com/zdx/evaluating-application-details
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Applications > Evaluating Application Details
-- Last modified: 2026-11-03T20:06Z
+- Last modified: 2026-12-04T06:06Z
 - Summary: Information on evaluating application details to summarize the application's Digital Experience (ZDX).
 
 For each application on the Applications Overview, you can click the name in the table to view more information about it. This includes the application score over time, the impact it has on different groups (e.g., regions, departments), and the probes that are tracking the status of the application. If the application has [Real User Monitoring (RUM) enabled](https://help.zscaler.com/zdx/adding-custom-application), you can view additional, RUM-specific performance metrics. For network applications that use a single Cloud Path probe, End-to-End Latency information is provided in place of Page Fetch Time to calculate the [ZDX Score](https://help.zscaler.com/zdx/understanding-zdx-score). To learn more, see [Adding a Custom Application](https://help.zscaler.com/zdx/adding-custom-application).
@@ -3028,13 +3036,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/evaluating-cloud-path","lastmod":"2026-11-03T20:06Z","nid":"1450291"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/evaluating-cloud-path","lastmod":"2026-12-02T06:03Z","nid":"1450291"} -->
 ## Evaluating the Cloud Path
 
 - Source: https://help.zscaler.com/zdx/evaluating-cloud-path
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Users > Evaluating the Cloud Path
-- Last modified: 2026-11-03T20:06Z
+- Last modified: 2026-12-02T06:03Z
 - Summary: Information about monitoring the Cloud Path Hop View and Command Line View.
 
 The Cloud Path provides a path visualization of metrics between hop points of traffic. It can capture a direct traffic path, as in the case of Zscaler Client Connector to Egress to destination, or tunneling through a Public Service Edge for Internet & SaaS (from Zscaler Client Connector to Egress to Public Service Edge to destination). The Cloud Path has the following views:
@@ -3070,7 +3078,7 @@ See image.
 - Cloud Path Protocols
 - SIPA on Cloud Path
 
-Differential latency is shown over the different legs of the Cloud Path, and the leg with the highest latency displays in orange. The latency shown on top of the Public Service Edge represents the network latency between the Public Service Edge and the first router in the Zscaler Data Center. This might indicate Public Service Edge congestion. Click the magnifying glass icon to expand the Hop View and to see the individual values. To learn more about Service Edges, see [Service Edges](https://help.zscaler.com/zia/traffic-forwarding/service-edges) for Internet & SaaS and [Understanding Service Edges](https://help.zscaler.com/zpa/understanding-service-edges) for Private Access.
+Differential latency is shown over the different legs of the Cloud Path, and the leg with the highest latency displays in orange. The latency shown on top of the Public Service Edge represents the network latency between the Public Service Edge and the first router in the Zscaler Service Location. This might indicate Public Service Edge congestion. Click the magnifying glass icon to expand the Hop View and to see the individual values. To learn more about Service Edges, see [Service Edges](https://help.zscaler.com/zia/traffic-forwarding/service-edges) for Internet & SaaS and [Understanding Service Edges](https://help.zscaler.com/zpa/understanding-service-edges) for Private Access.
 
 See image.
 
@@ -3139,8 +3147,6 @@ To learn more about configuring probes for the Cloud Path, see [Configuring a Pr
 When the traffic is configured for routing to an internal or external destination through Internet & SaaS Source IP Anchoring (SIPA), the Cloud Path detects any network issues (latencies, packet loss, jitter) and displays a path with full end-to-end visibility.
 
 See image.
-
-This feature is in Limited Availability. To enable this feature, contact Zscaler Support.
 
 ### Command Line View
 
@@ -3211,13 +3217,13 @@ By default, the lists are sorted by the Start Time, displaying the session with 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/evaluating-individual-alert-details","lastmod":"2026-10-07T12:36Z","nid":"1414451"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/evaluating-individual-alert-details","lastmod":"2026-12-02T06:04Z","nid":"1414451"} -->
 ## Evaluating Individual Alert Details
 
 - Source: https://help.zscaler.com/zdx/evaluating-individual-alert-details
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Alerts > Evaluating Individual Alert Details
-- Last modified: 2026-10-07T12:36Z
+- Last modified: 2026-12-02T06:04Z
 - Summary: Information on individual alert details where you can view the impacted devices and their respective departments and locations.
 
 Individual alert details about Digital Experience (ZDX) can provide insight into impacted devices and their respective departments and locations.
@@ -3270,7 +3276,7 @@ See image.
 If you are monitoring end users, and you configured an alert rule with Network Intelligence as a rule type, then you see the following alert details:
 
 - **Impacted Geolocations**: The number of devices by geolocation and the total number of impacted geolocations. Click **View All** to view all the impacted geolocations in a dialog window.
-- **Associated Zscaler Data Centers**: The number of Zscaler data centers by geolocation and the total number of impacted Zscaler data centers. Click **View All** to view all impacted Zscaler data centers in a dialog window.
+- **Associated Zscaler Service Locations**: The number of Zscaler service locations by geolocation and the total number of impacted Zscaler service locations. Click **View All** to view all impacted Zscaler service locations in a dialog window.
 - **Expression Triggers**: The alert rule's expression triggers.
 - **Impacted Geolocations**: This map has similar functionality to other rule types. For Network Intelligence alerts, the impacted geolocations that are anomalies are highlighted as red circles.
 - **Impacted Users**: A table that lists impacted geolocations and displays the following information:
@@ -4708,13 +4714,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/monitoring-applications-overview","lastmod":"2026-11-02T20:06Z","nid":"1545457"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/monitoring-applications-overview","lastmod":"2026-12-02T06:04Z","nid":"1545457"} -->
 ## Monitoring the Applications Overview
 
 - Source: https://help.zscaler.com/zdx/monitoring-applications-overview
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Applications > Monitoring the Applications Overview
-- Last modified: 2026-11-02T20:06Z
+- Last modified: 2026-12-02T06:04Z
 - Summary: The Applications Overview provides information about the applications users are accessing and the impact of those applications on an organization's digital experience.
 
 The Applications overview provides information about the applications users are accessing and the impact of those applications on your organization's digital experience. If you have [Real User Monitoring (RUM)](https://help.zscaler.com/zdx/understanding-real-user-monitoring) enabled for an application, then you can view RUM metrics (e.g., RUM Users, application details specific to RUM).
@@ -4729,7 +4735,7 @@ The Applications Overview allows you to:
   - **Current**: View the most current ZDX Score captured within the previous 30 minutes.
   - **2 Hours** to **48 Hours**: Specify a time interval between 2 hours and 48 hours as shown in the drop-down menu.
   - **Custom**: Specify a custom time range. The start date must be within the last 14 days, and the minimum time range is 15 minutes. You can set any time range greater than 15 minutes in 5-minute increments.
-- **Filter data**: Click the filters to select options for User Priority, Departments, Zscaler Locations, User Groups, Geolocations, Location Groups, Last Mile ISPs, Operating System, Monitoring Type, and Zscaler Data Centers. Each filter allows you to include or exclude individual options. Click **Select All Displayed** to select all options at once. See image.
+- **Filter data**: Click the filters to select options for User Priority, Departments, Zscaler Locations, User Groups, Geolocations, Location Groups, Last Mile ISPs, Operating System, Monitoring Type, and Zscaler Service Locations. Each filter allows you to include or exclude individual options. Click **Select All Displayed** to select all options at once. See image.
 - **Share a ZDX Snapshot**: Click **Share Snapshot**to capture a snapshot of the current state of the Applications Overview page. Share it with other Digital Experience (ZDX) users or admins for view-only access. To learn more, see [Sharing ZDX Snapshots](https://help.zscaler.com/zdx/sharing-zdx-snapshots).
 - **Compare Applications**: Click the **Open in a New Tab** icon next to the application name to open the application page in a new tab. You can use this icon to open multiple applications and compare their details.
 
@@ -4747,7 +4753,7 @@ To configure filters:
   - **Last Mile ISPs**: The Internet Service Providers (ISPs) to which your users are connecting.
   - **Operating Systems**: The OS versions installed on user devices in your organization.
   - **Monitoring Type**: The type of application monitoring to which your users are connecting.
-  - **Zscaler Data Centers:** The data centers that the users were connected through.
+  - **Zscaler Service Locations:** The service locations that the users were connected through.
 2. Click **Apply** after completing your selections.
 
 You can adjust the filters as needed, or remove all of your filter selections by clicking **Reset**.
@@ -5076,13 +5082,13 @@ In this scenario, there are two users and one device.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/monitoring-incidents-dashboard","lastmod":"2026-11-19T15:28Z","nid":"1459026"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/monitoring-incidents-dashboard","lastmod":"2026-12-02T06:03Z","nid":"1459026"} -->
 ## Monitoring the Incidents Dashboard
 
 - Source: https://help.zscaler.com/zdx/monitoring-incidents-dashboard
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Monitoring the Incidents Dashboard
-- Last modified: 2026-11-19T15:28Z
+- Last modified: 2026-12-02T06:03Z
 - Summary: Information on the Incidents dashboard and accessible data within the Zscaler Admin Console.
 
 [Watch a video about Incidents.](https://fast.wistia.net/embed/iframe/gkj13dpxgq)
@@ -5141,11 +5147,11 @@ You can review the Incidents by Epicenters list with the following information:
   - **Last Mile ISP**: The geographical area of impacted users with the ISP. Click **Last Mile ISP** under **Incidents Across Key Areas** or the **View** icon underneath the **Incidents by Epicenter** map to view what subtype of Last Mile ISP Incident occurred.
     - **Blackout**: A subtype of Last Mile ISP. The area of impacted users with connectivity issues on the Last Mile ISP.
     - **Brownout**: A subtype of Last Mile ISP. The area of impacted users with a performance degradation on the Last Mile ISP.
-  - **Intermediate ISP**: Represents network issues that occur between ISPs or within an ISP backbone. Incidents can be Internal (affected hops inside a single ISP/ASN) , between ISP-ISP (affected hops between two ISPs/ASNs at the peering point), or peering ISP to Zscaler Data Center. If probes are routed through a Zscaler Data Center, the epicenter is the data center location. If probes are direct, the epicenter is the approximate geolocation of affected users.
-  - **ZIA Public Service Edge**: The location of the Public Service Edge at the Zscaler Data Center.
+  - **Intermediate ISP**: Represents network issues that occur between ISPs or within an ISP backbone. Incidents can be Internal (affected hops inside a single ISP/ASN) , between ISP-ISP (affected hops between two ISPs/ASNs at the peering point), or peering ISP to Zscaler Service Location. If probes are routed through a Zscaler Service Location, the epicenter is the service location location. If probes are direct, the epicenter is the approximate geolocation of affected users.
+  - **ZIA Public Service Edge**: The location of the Public Service Edge at the Zscaler Service Location.
   - **ZPA**: The geographical area of impacted users with ZPA.
-    - **ZPA App Connector**: The location of the App Connector at the Zscaler Data Center.
-    - **ZPA Public Service Edge**: The location of the Public Service Edge at the Zscaler Data Center.
+    - **ZPA App Connector**: The location of the App Connector at the Zscaler Service Location.
+    - **ZPA Public Service Edge**: The location of the Public Service Edge at the Zscaler Service Location.
   - **Application**: The area of impacted users and can go across multiple countries.
 - **Total User(s)**: See the total number of users within the incident.
 - **Impacted Users**: See the number of impacted users within the incident.
@@ -5181,11 +5187,11 @@ Provides an overview of the selected incident with the following details:
   - **Last Mile ISP**: The geographical area of impacted users with the ISP.
     - **Blackout**: A subtype of Last Mile ISP. The area of impacted users with connectivity issues on the Last Mile ISP.
     - **Brownout**: A subtype of Last Mile ISP. The area of impacted users with a performance degradation on the Last Mile ISP.
-  - **Intermediate ISP**: The geographical area of impacted users when degradation occurs between ISPs or within an ISP backbone. Incidents can be Internal or Peering; the epicenter is shown at the Zscaler Data Center if probes route via a data center, or at the approximate user location if probes are direct.
-  - **ZIA Public Service Edge**: The location of the Public Service Edge for Internet & SaaS at the Zscaler Data Center.
+  - **Intermediate ISP**: The geographical area of impacted users when degradation occurs between ISPs or within an ISP backbone. Incidents can be Internal or Peering; the epicenter is shown at the Zscaler Service Location if probes route via a service location, or at the approximate user location if probes are direct.
+  - **ZIA Public Service Edge**: The location of the Public Service Edge for Internet & SaaS at the Zscaler Service Location.
   - **ZPA**: The geographical area of impacted users with Private Access.
-    - **ZPA App Connector**: The location of the App Connector fat the Zscaler Data Center.
-    - **ZPA Public Service Edge**: The location of the Public Service Edge at the Zscaler Data Center.
+    - **ZPA App Connector**: The location of the App Connector fat the Zscaler Service Location.
+    - **ZPA Public Service Edge**: The location of the Public Service Edge at the Zscaler Service Location.
   - **Application**: The area of impacted users and can go across multiple countries.
 - **Started On**: The date and time the incident started.
 - **Ended On**: The date and time the incident ended.
@@ -5214,8 +5220,6 @@ Displays key metrics based on the Incident type.
 - ZIA Public Service Edge
 - ZPA
 - Application
-
-New Intermediate ISP Key Metrics section
 
 Intermediate ISP key metrics provide visibility into degradation occurring between ISPs or within an ISP backbone.
 
@@ -5275,12 +5279,12 @@ Wi-Fi key metrics provide an overview of the signal strength and latency of Wi-F
 ZIA Public Service Edge provides an overview on ZIA transactions, connectivity, and latency for impacted users.
 
 - **ZDX Score for Impacted Users**: The ZDX Score for Impacted Users is calculated across each impacted user and their aggregated ZDX Score from all their configured applications.
-- **First Hop Latency Around SME**: The time calculated, from the ZIA Public Service Edge perspective, across all the users of the SME going through the affected Zscaler Data Center.
-- **Second Hop Latency Around SME**: The average Second Hop Latency, from the ZIA Public Service Edge perspective, across all the users of the SME going through the affected Zscaler Data Center.
-- **ZIA Transactions**: Displays the number of ZIA transactions going through the affected Zscaler Data Center.
-- **ZIA Connectivity Errors**: Displays the number of ZIA errors connecting to the affected Zscaler Data Center.
-- **Cloud Path Probe Errors**: The number of Cloud Path probe errors at the Zscaler Data Center.
-- **Web Probe Errors**: The number of Web probe errors at the Zscaler Data Center.
+- **First Hop Latency Around SME**: The time calculated, from the ZIA Public Service Edge perspective, across all the users of the SME going through the affected Zscaler Service Location.
+- **Second Hop Latency Around SME**: The average Second Hop Latency, from the ZIA Public Service Edge perspective, across all the users of the SME going through the affected Zscaler Service Location.
+- **ZIA Transactions**: Displays the number of ZIA transactions going through the affected Zscaler Service Location.
+- **ZIA Connectivity Errors**: Displays the number of ZIA errors connecting to the affected Zscaler Service Location.
+- **Cloud Path Probe Errors**: The number of Cloud Path probe errors at the Zscaler Service Location.
+- **Web Probe Errors**: The number of Web probe errors at the Zscaler Service Location.
 
 Depending on the Service Edge, you get different key metrics.
 
@@ -5292,15 +5296,15 @@ ZPA App Connector key metrics provides an overview of App Connector traffic, con
 - **ZDX Score**: The ZDX Score is calculated across each impacted user and their aggregated ZDX Score from all their configured applications.
 - **First Hop Latency Around ZPA**: The average First Hop Latency across all the users going through Private Access.
 - **Second Hop Latency Around ZPA**: The average Second Hop Latency across all the users going through Private Access.
-- **ZPA App Connector Cloud Path Probe Errors**: The number of Cloud Path probe errors at the Zscaler Data Center.
+- **ZPA App Connector Cloud Path Probe Errors**: The number of Cloud Path probe errors at the Zscaler Service Location.
 
 ZPA Public Service Edge key metrics provides an overview of ZPA Public Service Edge traffic, connectivity, and latency for impacted users.
 
 - **ZDX Score**: The ZDX Score is calculated across each impacted user and their aggregated ZDX Score from all their configured applications.
 - **First Hop Latency around ZPA**: The average First Hop Latency, from the Public Service Edge perspective, across all the users going through Private Access.
 - **Second Hop Latency around ZPA**: The average Second Hop Latency, from the Public Service Edge perspective, across all the users going through Private Access.
-- **ZPA Public Service Edge Cloud Path Probe Errors**: The number of Cloud Path probe errors at the Zscaler Data Center.
-- **ZPA Public Service Edge Web Probe Errors**: The number of Public Service Edge Web probe errors at the Zscaler Data Center.
+- **ZPA Public Service Edge Cloud Path Probe Errors**: The number of Cloud Path probe errors at the Zscaler Service Location.
+- **ZPA Public Service Edge Web Probe Errors**: The number of Public Service Edge Web probe errors at the Zscaler Service Location.
 
 Blackout key metrics provides an overview of connectivity issues with an ISP.
 
@@ -5344,24 +5348,24 @@ In order to be considered an incident, the following must be considered to categ
 | Application | 50 | Country; Application | ZDX Score; HTTP errors; TTFB-PFT Ratio; Last Server Leg Latency; Number of redirects; TTFB:PFT ratio |
 | Last Mile ISP - Blackout | 20 | Geohash; ISP | Application Score; All Probe Errors; DNS Resolution Time; Cloud Path Probe Errors |
 | Last Mile ISP - Brownout | Minimum 10 across all customers; Minimum 5 per customer | Geohash; ISP | ZDX Score Drop; DNS Latency; Leg Latency; Packet Loss |
-| Intermediate ISP | Minimum 10 users per ASN - ASN edge in Network Intelligence; Minimum 10 users per customer | Geohash; ISP; CCID; ASN; ZIA Data Center | ZDX Score for Impacted Users; ISP Internal/Peering Latency; End-to-End Latency; Leg Latency; Packet Loss; DNS Resolution Time; Intermediate ISP Latency |
-| ZIA Public Service Edge | Minimum 100 across all customers; Minimum 10 per customer | ZIA Data Center | ZDX Score for Impacted Users; First Hop Latency around SME; Second Hop Latency around SME; ZIA Transactions; ZIA Connectivity Errors; Cloud Path Probe Errors; Web Probe Errors |
+| Intermediate ISP | Minimum 10 users per ASN - ASN edge in Network Intelligence; Minimum 10 users per customer | Geohash; ISP; CCID; ASN; ZIA Service Location | ZDX Score for Impacted Users; ISP Internal/Peering Latency; End-to-End Latency; Leg Latency; Packet Loss; DNS Resolution Time; Intermediate ISP Latency |
+| ZIA Public Service Edge | Minimum 100 across all customers; Minimum 10 per customer | ZIA Service Location | ZDX Score for Impacted Users; First Hop Latency around SME; Second Hop Latency around SME; ZIA Transactions; ZIA Connectivity Errors; Cloud Path Probe Errors; Web Probe Errors |
 | Wi-Fi | 4 | ZIA Location; SSID | ZDX Score; First Hop Latency around ZPA; Second Hop Latency around ZPA; ZPA App Connector Cloud Path Probe Errors |
 | ZPA - App Connector | Minimum 10 per customer per App Connector | App Connector | ZDX Score; First Hop Latency around ZPA; Second Hop Latency around ZPA; ZPA App Connector Cloud Path Probe Errors |
-| ZPA - Public Service Edge | Minimum 100 across all customers; Minimum 10 per customer | ZPA Data Center | ZDX Score; First Hop Latency around ZPA; Second Hop Latency around ZPA; ZPA Public Service Edge Cloud Path Probe Errors; ZPA Public Service Edge Web Probe Errors |
+| ZPA - Public Service Edge | Minimum 100 across all customers; Minimum 10 per customer | ZPA Service Location | ZDX Score; First Hop Latency around ZPA; Second Hop Latency around ZPA; ZPA Public Service Edge Cloud Path Probe Errors; ZPA Public Service Edge Web Probe Errors |
 | Device - System Software Crash | 50 | Devices | Impacted OSs; Impacted Software; CPU Usage; Memory Usage; Event Trend |
 | Device - System Software Hang | 50 | Devices | Impacted OSs; Impacted Software; CPU Usage; Memory Usage; Event Trend |
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/monitoring-map-view","lastmod":"2026-11-11T11:59Z","nid":"1355786"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/monitoring-map-view","lastmod":"2026-12-02T06:03Z","nid":"1355786"} -->
 ## Monitoring the Map View
 
 - Source: https://help.zscaler.com/zdx/monitoring-map-view
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Monitoring the Map View
-- Last modified: 2026-11-11T11:59Z
+- Last modified: 2026-12-02T06:03Z
 - Summary: Information on the ZDX dashboard and widgets accessible within the Zscaler Admin Console.
 
 The Map View dashboard provides an overview about the Digital Experience (ZDX) for your organization.
@@ -5376,7 +5380,7 @@ The Map View dashboard allows you to:
   - **Current**: View the most current ZDX Score captured within the previous 30 minutes.
   - **2 Hours** to **48 Hours**: Specify a time interval between 2 hours and 48 hours as shown in the drop-down menu.
   - **Custom**: Specify a custom time range. The start date must be within the last 14 days, and the minimum time range is 15 minutes. You can set any time range greater than 15 minutes in 5-minute increments.
-- **Filter data**: Click the filters to select options for Departments, Zscaler Locations, User Groups, Geolocations, Location Groups, Last Mile ISPs, Operating Systems, and Zscaler Data Center. Each filter allows you to include or exclude individual options. Click **Select All Displayed** to select all options at once. See image.
+- **Filter data**: Click the filters to select options for Departments, Zscaler Locations, User Groups, Geolocations, Location Groups, Last Mile ISPs, Operating Systems, and Zscaler Service Location. Each filter allows you to include or exclude individual options. Click **Select All Displayed** to select all options at once. See image.
 
 Click the drop-down menu option to choose locations in the **Geolocations** filter. This hierarchical display includes the continent, country, states, and cities within the US, while non-US geolocations show the continent, countries, and then cities. Click **Reset** on the right side of the page to reset your selection.
 
@@ -5520,16 +5524,16 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/monitoring-network-intelligence-dashboard","lastmod":"2026-11-03T20:06Z","nid":"1529289"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/monitoring-network-intelligence-dashboard","lastmod":"2026-12-02T06:04Z","nid":"1529289"} -->
 ## Monitoring the Network Intelligence Dashboard
 
 - Source: https://help.zscaler.com/zdx/monitoring-network-intelligence-dashboard
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Monitoring the Network Intelligence Dashboard
-- Last modified: 2026-11-03T20:06Z
+- Last modified: 2026-12-02T06:04Z
 - Summary: Information on the Network Intelligence Dashboard and accessible data within the Zscaler Admin Console.
 
-Network Intelligence provides end-to-end multi-path network visibility from Last Mile Internet Service Providers (ISPs) to Zero Trust Exchange (ZTE) to applications. Digital Experience (ZDX) runs Cloud Path probes to gather network metrics (e.g., network latency, packet loss) to establish a baseline for network latency and compares the network performance against the baseline. ZDX detects and analyzes network anomalies to create a deep analysis and allows you to investigate root causes. You can analyze and pinpoint Last Mile or Intermediate ISP issues, understand root causes, and assess their impact on end users using ML-based algorithms to extract patterns and identify anomalies, and then you can observe and determine the most optimal routing paths to data centers. With all this knowledge at your disposal, you can take proactive measures to resolve network issues to improve the overall organization's digital experience.
+Network Intelligence provides end-to-end multi-path network visibility from Last Mile Internet Service Providers (ISPs) to Zero Trust Exchange (ZTE) to applications. Digital Experience (ZDX) runs Cloud Path probes to gather network metrics (e.g., network latency, packet loss) to establish a baseline for network latency and compares the network performance against the baseline. ZDX detects and analyzes network anomalies to create a deep analysis and allows you to investigate root causes. You can analyze and pinpoint Last Mile or Intermediate ISP issues, understand root causes, and assess their impact on end users using ML-based algorithms to extract patterns and identify anomalies, and then you can observe and determine the most optimal routing paths to service locations. With all this knowledge at your disposal, you can take proactive measures to resolve network issues to improve the overall organization's digital experience.
 
 ## Prerequisites
 
@@ -5558,7 +5562,7 @@ Interactions in these widgets do not apply to global filters. Use the map or fil
 
 To adjust your Network Intelligence Dashboard view, you can:
 
-- Filter by **Zscaler Data Centers,** **Application**, **Zscaler Locations**, or **Geolocations**. When you select the **Application** filter, the map displays all geolocations where users are accessing the selected application and does not contain flickering anomalies. Instead, anomalies are detected at runtime and you must select a geolocation on the map to populate the anomaly data.
+- Filter by **Zscaler Service Locations,** **Application**, **Zscaler Locations**, or **Geolocations**. When you select the **Application** filter, the map displays all geolocations where users are accessing the selected application and does not contain flickering anomalies. Instead, anomalies are detected at runtime and you must select a geolocation on the map to populate the anomaly data.
 - Select a time range (**2 Hours**, **4 Hours**, **6 Hours**, **12 Hours**, **24 Hours**, **48 Hours**, **Current**, **Custom**).
 
 You can view the total of each impacted geolocation when the network latency deviates from the baseline and is considered an anomaly.
@@ -5590,7 +5594,7 @@ If you do not select a network anomaly geolocation from the drill-down view, the
 You can switch views for the following legs and their network metrics, pathways, and performance tables:
 
 - **Client to Zero Trust Exchange**: From the client's ISP to the Zero Trust Exchange.
-  - **Forward Path**: From the ISP to the Zero Trust Exchange data center.
+  - **Forward Path**: From the ISP to the Zero Trust Exchange service location.
   - **Reverse Path**: From Zero Trust Exchange to the Last Mile ISP.
 - **Zero Trust Exchange to Application**: From the Zero Trust Exchange to the application.
 - **Client to Application (Direct)**: From the direct path to the application.
@@ -5708,7 +5712,7 @@ The ISP Performance table displays the top 200 Last Mile ISPs by ASN with the fo
 - **P95 Latency**: The latency for the 95th percentile of impacted users.
 - **Baseline**: The established baseline for the Last Mile ISP from the previous 7 days when users access the Last Mile ISP.
 - **Baseline Deviation**: The deviation from the baseline for the Last Mile ISP. This information determines the Last Mile ISP performance by comparing it to the baseline.
-- **Zero Trust Exchange**: The names of the Zero Trust Exchange data centers connected to the ISP.
+- **Zero Trust Exchange**: The names of the Zero Trust Exchange service locations connected to the ISP.
 
 See image.
 
@@ -5745,14 +5749,16 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/monitoring-self-service-dashboard","lastmod":"2026-11-02T20:06Z","nid":"1462916"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/monitoring-self-service-dashboard","lastmod":"2026-12-04T14:05Z","nid":"1462916"} -->
 ## Monitoring the Self Service Dashboard
 
 - Source: https://help.zscaler.com/zdx/monitoring-self-service-dashboard
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Monitoring the Self Service Dashboard
-- Last modified: 2026-11-02T20:06Z
+- Last modified: 2026-12-04T14:05Z
 - Summary: Overview of notification data in the Self Service Dashboard.
+
+[Watch a video about Self Service.](https://fast.wistia.net/embed/iframe/3lcjrdtwo6)
 
 Self Service can help users identify the root cause of issues related to CPU usage and Wi-Fi access, allowing users to investigate potential solutions without the need to contact customer support. When enabled for your users, Self Service provides notifications when issues are detected and might need attention. Each notification contains a brief diagnosis and recommendation that might help resolve the CPU or Wi-Fi issue. To learn more about the notifications, see [Viewing Self Service User Notifications](https://help.zscaler.com/zdx/viewing-self-service-user-notifications). To learn more about configuring the notifications for your users, see [Configuring Self Service Settings](https://help.zscaler.com/zdx/configuring-self-service-settings).
 
@@ -5810,13 +5816,13 @@ Click the username in the notifications table to view the related event in the *
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/monitoring-users-overview","lastmod":"2026-11-02T20:06Z","nid":"1355791"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/monitoring-users-overview","lastmod":"2026-12-02T06:04Z","nid":"1355791"} -->
 ## Monitoring the Users Overview
 
 - Source: https://help.zscaler.com/zdx/monitoring-users-overview
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Users > Monitoring the Users Overview
-- Last modified: 2026-11-02T20:06Z
+- Last modified: 2026-12-02T06:04Z
 - Summary: Information on the Users Overview and widgets accessible within the Zscaler Admin Console.
 
 The Users Overview provides information about the digital experience of users in your organization during the selected time frame. By default, the Active User Details are displayed in the overview without a selected application.
@@ -5838,7 +5844,7 @@ The Users Overview allows you to:
   - **Current**: View the most current ZDX Score captured within the previous 30 minutes.
   - **2 Hours**to **48 Hours**: Specify a time interval between 2 hours and 48 hours as shown in the drop-down menu.
   - **Custom**: Specify a custom time range. The start date must be within the last 14 days, and the minimum time range is 15 minutes. You can set any time range greater than 15 minutes in 5-minute increments.
-- Filter data: Click the filters to select options for User Priority, Applications, Departments, Zscaler Locations, Geolocations, User Groups, Users, Location Groups, Last Mile ISPs, Operating System, and Zscaler Data Centers. Each filter allows you to include or exclude individual options. Click **Select All Displayed** to select all options at once. These filters apply to only this page and do not apply to the Probes configuration page. Any disabled applications in the Applications filter are shown in gray, and deleted applications are indicated with a strikethrough on the application name. See image.
+- Filter data: Click the filters to select options for User Priority, Applications, Departments, Zscaler Locations, Geolocations, User Groups, Users, Location Groups, Last Mile ISPs, Operating System, and Zscaler Service Locations. Each filter allows you to include or exclude individual options. Click **Select All Displayed** to select all options at once. These filters apply to only this page and do not apply to the Probes configuration page. Any disabled applications in the Applications filter are shown in gray, and deleted applications are indicated with a strikethrough on the application name. See image.
 - Understand user digital experience: Click the table cell for User or Devices in the User list table to view a page with details about the user's digital experience.
 
 To view user information using filters:
@@ -5854,7 +5860,7 @@ To view user information using filters:
   - **Location Groups**: The names of groups based on location in your organization.
   - **Last Mile ISPs**: The Internet Service Providers (ISPs) to which your users are connecting.
   - **Operating System**: The OS versions installed on user devices in your organization.
-  - **Zscaler Data Centers:**The data centers that the users were connected through.
+  - **Zscaler Service Locations:**The service locations that the users were connected through.
 2. Click **Apply**after completing your selections.
 3. You can select other options in the Time Range filter to view data over a time period.
 
@@ -6080,16 +6086,16 @@ A table that identifies each user connected to the access point provides additio
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/monitoring-zia-private-service-edge-dashboard","lastmod":"2026-11-03T20:06Z","nid":"1525341"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/monitoring-zia-private-service-edge-dashboard","lastmod":"2026-12-02T06:04Z","nid":"1525341"} -->
 ## Monitoring the ZIA Private Service Edge Dashboard
 
 - Source: https://help.zscaler.com/zdx/monitoring-zia-private-service-edge-dashboard
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Monitoring the ZIA Private Service Edge Dashboard
-- Last modified: 2026-11-03T20:06Z
-- Summary: A statistical overview of Private Service Edges for Internet & SaaS in data centers.
+- Last modified: 2026-12-02T06:04Z
+- Summary: A statistical overview of Private Service Edges for Internet & SaaS in service locations.
 
-Internet & SaaS (ZIA) Private Service Edge Health provides a statistical overview of Zscaler Private Service Edges deployed in your data centers. View details of overall traffic, internal latency, and transactions within the previous 24 hours to 14 days, as allowed per your ZDX subscription level.
+Internet & SaaS (ZIA) Private Service Edge Health provides a statistical overview of Zscaler Private Service Edges deployed in your service locations. View details of overall traffic, internal latency, and transactions within the previous 24 hours to 14 days, as allowed per your ZDX subscription level.
 
 ## Prerequisites
 
@@ -6102,44 +6108,44 @@ To monitor Private Service Edge for Internet & SaaS metrics within the dashboard
 
 To access the ZIA Private Service Edge Health dashboard, go to **Private Access**> **Dashboards** > **Health**. The tiles provide metrics from the previous 24-hour period to the current time. Click **Refresh**in the upper-right corner of the page to reload any real-time updates.
 
-- **Total PSE Data Centers**: The total number of data centers with Private Service Edges within your organization.
-- **Total Throughput**: The average amount of data (in bits) processed in your data centers within the previous 24 hours.
-- **Transactions/Sec**: The aggregate number of transactions processed per second in your data centers within the previous 24 hours.
+- **Total PSE Service Locations**: The total number of service locations with Private Service Edges within your organization.
+- **Total Throughput**: The average amount of data (in bits) processed in your service locations within the previous 24 hours.
+- **Transactions/Sec**: The aggregate number of transactions processed per second in your service locations within the previous 24 hours.
 
 [Image: ZIA PSE Health Dashboard]
 
-The **Overall Traffic** chart provides an overview of traffic from all data centers processed by Private Service Edge instances within your selected time range. If you select 24 Hours or 48 Hours, traffic displays in 5-minute intervals. If you select 7 Days or 14 Days, traffic displays in 1-hour intervals.
+The **Overall Traffic** chart provides an overview of traffic from all service locations processed by Private Service Edge instances within your selected time range. If you select 24 Hours or 48 Hours, traffic displays in 5-minute intervals. If you select 7 Days or 14 Days, traffic displays in 1-hour intervals.
 
-Optionally, click **Export CSV** to capture total throughput for the data centers, designated by date and time.
+Optionally, click **Export CSV** to capture total throughput for the service locations, designated by date and time.
 
 The dashboard table provides the following information:
 
-- **PSE Data Center Name**: The specific data center in your organization with Private Service Edges.
-- **Location**: The geographic location of the data center.
+- **PSE Service Location Name**: The specific service location in your organization with Private Service Edges.
+- **Location**: The geographic location of the service location.
 - **Instances**: The number of Private Service Edge proxy instances.
 - **Throughput**: The average amount of data processed per second for the date and time within your selected time range.
 - **Latency**: The average time (in milliseconds) to send data from the beginning to the end of your selected time range.
 - **Transactions/Sec**: The aggregate number of transactions processed per second within your selected time range.
 
-Click any data center name to view its details, including all Private Service Edges deployed within it.
+Click any service location name to view its details, including all Private Service Edges deployed within it.
 
-## Viewing a Data Center
+## Viewing a Service Location
 
-The time range selected for **Overall Traffic** from the dashboard is carried over to the data center page by default. If you change the time range, all chart metrics reflect your updated selection, accordingly.
+The time range selected for **Overall Traffic** from the dashboard is carried over to the service location page by default. If you change the time range, all chart metrics reflect your updated selection, accordingly.
 
-You can download metrics for each data center chart in CSV format. You also have the option to click **Report Issue** and submit a help ticket if you experience issues that require administrator support.
+You can download metrics for each service location chart in CSV format. You also have the option to click **Report Issue** and submit a help ticket if you experience issues that require administrator support.
 
-- **PSE Details**: A summary of metrics for the selected data center within the data time range.
+- **PSE Details**: A summary of metrics for the selected service location within the data time range.
   - **Throughput**: The average amount of data processed per second within the data time range.
   - **Latency**: The time (in milliseconds) to send data within the data time range.
-  - **Location**: The geographic location of the data center.
+  - **Location**: The geographic location of the service location.
   - **VIP Address**: The Virtual IP address.
   - **Cluster**: The individual names for the VIP address.
-- **Overall Traffic**: The overview of traffic from all your data centers, as shown in the ZIA Private Service Edge Health dashboard.
+- **Overall Traffic**: The overview of traffic from all your service locations, as shown in the ZIA Private Service Edge Health dashboard.
 - **PSE Internal Latency**: The P95 latency (in milliseconds) calculated for the data point within the selected time range.
 - **Transactions/Sec**: The total number of transactions processed per second for the data point within the selected time range.
 
-The data center table provides the following information:
+The service location table provides the following information:
 
 - **Instance**: A Private Service Edge identified by node name extension (e.g., pchi1-**1a1-sme**, pchi1-**1a2-sme**, pchi1-**1a3-sme**, etc). Each Private Service Edge instance belongs to a node cluster that is grouped by a physical node name (e.g., **1a**, **1b**, **1c**, etc).
 - **Node Name**: The name of the physical server on which the instance resides. Optionally, you can use the Node Name drop-down menu to search for Private Service Edge clusters: See image.
@@ -6161,7 +6167,7 @@ For each Private Service Edge instance, metrics are provided for the following c
 
 See image.
 
-[Image: View Data Center metrics]
+[Image: View Service Location metrics]
 
 [Image: Node Name drop-down menu]
 
@@ -6848,13 +6854,13 @@ This article provides a summary of all new features and enhancements per Zscaler
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/release-upgrade-summary-2023","lastmod":"2023-04-04T07:06Z","nid":"1440731"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/release-upgrade-summary-2023","lastmod":"2026-12-02T06:08Z","nid":"1440731"} -->
 ## Release Upgrade Summary (2023)
 
 - Source: https://help.zscaler.com/zdx/release-upgrade-summary-2023
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Release Notes > Release Upgrade Summary (2023)
-- Last modified: 2023-04-04T07:06Z
+- Last modified: 2026-12-02T06:08Z
 - Summary: Zscaler Digital Experience (ZDX) Release Upgrade Summary for service updates deployed per cloud in 2023.
 
 This article provides a summary of all new features and enhancements per Zscaler cloud for Zscaler Digital Experience (ZDX). Zscaler will email a notification to your organization's registered support contacts approximately one week before your cloud is upgraded. To see scheduled maintenance updates for your cloud, visit the [Trust Portal](https://trust.zscaler.com).
@@ -6862,13 +6868,13 @@ This article provides a summary of all new features and enhancements per Zscaler
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/release-upgrade-summary-2024","lastmod":"2026-09-30T13:02Z","nid":"1473296"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/release-upgrade-summary-2024","lastmod":"2026-12-02T06:09Z","nid":"1473296"} -->
 ## Release Upgrade Summary (2024)
 
 - Source: https://help.zscaler.com/zdx/release-upgrade-summary-2024
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Release Notes > Release Upgrade Summary (2024)
-- Last modified: 2026-09-30T13:02Z
+- Last modified: 2026-12-02T06:09Z
 - Summary: Digital Experience (ZDX) Release Upgrade Summary for service updates deployed per cloud in 2024.
 
 This article provides a summary of all new features and enhancements per Zscaler cloud for Digital Experience (ZDX). Zscaler will email a notification to your organization's registered support contacts approximately one week before your cloud is upgraded. To see scheduled maintenance updates for your cloud, visit the [Trust Portal](https://trust.zscaler.com).
@@ -6876,13 +6882,13 @@ This article provides a summary of all new features and enhancements per Zscaler
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/release-upgrade-summary-2025","lastmod":"2026-11-25T19:45Z","nid":"1515696"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/release-upgrade-summary-2025","lastmod":"2026-12-03T08:55Z","nid":"1515696"} -->
 ## Release Upgrade Summary (2025)
 
 - Source: https://help.zscaler.com/zdx/release-upgrade-summary-2025
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Release Notes > Release Upgrade Summary (2025)
-- Last modified: 2026-11-25T19:45Z
+- Last modified: 2026-12-03T08:55Z
 - Summary: Digital Experience (ZDX) Release Upgrade Summary for service updates deployed per cloud in 2025.
 
 This article provides a summary of all new features and enhancements per Zscaler cloud for Digital Experience (ZDX). Zscaler will email a notification to your organization's registered support contacts approximately one week before your cloud is upgraded. To see scheduled maintenance updates for your cloud, visit the [Trust Portal](https://trust.zscaler.com).
@@ -6890,13 +6896,13 @@ This article provides a summary of all new features and enhancements per Zscaler
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/release-upgrade-summary-2026","lastmod":"2026-11-28T18:05Z","nid":"1534310"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/release-upgrade-summary-2026","lastmod":"2026-12-03T22:20Z","nid":"1534310"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/zdx/release-upgrade-summary-2026
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-11-28T18:05Z
+- Last modified: 2026-12-03T22:20Z
 - Summary: Digital Experience (ZDX) Release Upgrade Summary for service updates deployed per cloud in 2026.
 
 This article provides a summary of all new features and enhancements per Zscaler cloud for Digital Experience (ZDX). Zscaler will email a notification to your organization's registered support contacts approximately one week before your cloud is upgraded. To see scheduled maintenance updates for your cloud, visit the [Trust Portal](https://trust.zscaler.com).
@@ -8778,13 +8784,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/understanding-collections","lastmod":"2026-11-04T20:06Z","nid":"1535199"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/understanding-collections","lastmod":"2026-12-02T06:01Z","nid":"1535199"} -->
 ## Understanding Collections
 
 - Source: https://help.zscaler.com/zdx/understanding-collections
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Configuration > Understanding Collections
-- Last modified: 2026-11-04T20:06Z
+- Last modified: 2026-12-02T06:01Z
 - Summary: Information on collections in the Zscaler Admin Console.
 
 A collection is useful in organizing and categorizing your applications with their probes. Each collection consists of the following:
@@ -8803,7 +8809,7 @@ A probe can be a:
 
 To learn more, see [About Probes](https://help.zscaler.com/zdx/about-probes).
 
-If you have a [Managed Monitoring subscription](https://help.zscaler.com/zdx/ranges-limitations), you can [configure Zscaler Hosted probes](https://help.zscaler.com/zdx/configuring-zscaler-hosted-probes). Zscaler Hosted probes monitor the performance of a specific service or application directly from a Zscaler data center to an endpoint destination and allows you to logically group Web and Cloud Path probes into independent collections for easy organization.
+If you have a [Managed Monitoring subscription](https://help.zscaler.com/zdx/ranges-limitations), you can [configure Zscaler Hosted probes](https://help.zscaler.com/zdx/configuring-zscaler-hosted-probes). Zscaler Hosted probes monitor the performance of a specific service or application directly from a Zscaler service location to an endpoint destination and allows you to logically group Web and Cloud Path probes into independent collections for easy organization.
 
 If you configure an application for the end user, then you can assign the application to different collections. If you configure an application for a Hosted user, then you can only assign the application to one collection.
 
@@ -8870,16 +8876,16 @@ Diagnostics Sessions in the **History** table can have one of the following stat
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/understanding-managed-monitoring","lastmod":"2026-11-03T20:06Z","nid":"1505966"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/understanding-managed-monitoring","lastmod":"2026-12-02T06:02Z","nid":"1505966"} -->
 ## Understanding Managed Monitoring
 
 - Source: https://help.zscaler.com/zdx/understanding-managed-monitoring
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Understanding Managed Monitoring
-- Last modified: 2026-11-03T20:06Z
+- Last modified: 2026-12-02T06:02Z
 - Summary: Understanding Zscaler Managed collections and probes.
 
-Managed Monitoring operates from within the Zscaler cloud infrastructure as a multi-tenant service. The service allows you to logically group Web and Cloud Path probes into independent collections to set up your own tests for monitoring performance. As an extension to ZDX probes for predefined and custom applications, Zscaler Managed Probes monitor the performance of a specific service or application directly from a Zscaler data center to an endpoint destination.
+Managed Monitoring operates from within the Zscaler cloud infrastructure as a multi-tenant service. The service allows you to logically group Web and Cloud Path probes into independent collections to set up your own tests for monitoring performance. As an extension to ZDX probes for predefined and custom applications, Zscaler Managed Probes monitor the performance of a specific service or application directly from a Zscaler service location to an endpoint destination.
 
 To access Managed Monitoring, make sure you've configured Zscaler Managed Probes and met the feature prerequisites. To learn more, see [Configuring Zscaler Managed Probes](https://help.zscaler.com/zdx/configuring-zscaler-managed-probes).
 
@@ -8887,7 +8893,7 @@ To access Managed Monitoring:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience** > **Applications** > **Managed Monitoring**.
 2. Select a probe from a collection in the left-side navigation.
-3. Select the **Zscaler Managed Locations** from the drop-down menu to specify the Zscaler data centers from where the probe is run. All locations are selected by default. You can select the following:
+3. Select the **Zscaler Managed Locations** from the drop-down menu to specify the Zscaler service locations from where the probe is run. All locations are selected by default. You can select the following:
   - List of Zscaler Managed Locations
 4. Click **Apply**. The applicable probe charts are displayed for either a Web probe or Cloud Path probe. See image.
 
@@ -9857,13 +9863,13 @@ An aggregated user experience performance score is tracked over time at the user
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/understanding-zdx-score","lastmod":"2026-11-13T20:06Z","nid":"1355816"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/understanding-zdx-score","lastmod":"2026-12-04T16:43Z","nid":"1355816"} -->
 ## Understanding the ZDX Score
 
 - Source: https://help.zscaler.com/zdx/understanding-zdx-score
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Understanding the ZDX Score
-- Last modified: 2026-11-13T20:06Z
+- Last modified: 2026-12-04T16:43Z
 - Summary: Information on Digital Experience (ZDX) scores for an organization, applications, locations, departments, and users.
 
 A ZDX Score represents all users in your organization, across all applications, all locations, and all cities. You can see the score on the Zscaler Admin Console dashboards that capture Digital Experience (ZDX) metrics. Depending on the time period and filters selected within the dashboards, the score adjusts accordingly.
@@ -9912,11 +9918,11 @@ These scores can differ from each other as they use different application config
 | Cloud Path probe metrics for network performance: End-to-End latency; Packet Loss; Hops; Packet Count | Synthetic Probe Score | RUM Score | Both Scores |
 | Web browser metrics: Page Views; Route Changes; Page Load Time; Core Web Vitals | N/A | RUM Score | RUM Score |
 
-To determine the score for an application, Zscaler takes all the users that accessed the application for the selected time period and finds the lowest value each user would have experienced for the application. The lowest values for each user are added together and divided by the number of users. This is the application's ZDX Score.
+To determine the score for an application, Zscaler Client Connector probes the application during the selected time period. It then finds the lowest value each user would have experienced for the application. The lowest values for each user are added together and divided by the number of users. This is the application's ZDX Score.
 
-The ZDX Score, for applications, is based primarily on the Page Fetch Time of an application, which is then compared to the weighted average of the Page Fetch of others in the same region. Page Fetch Time includes a baseline for any given region with at least one active device, and baseline metrics are calculated daily for each application on a rolling timeline of the previous 7 days. Regions by ZDX Score assesses the country locations of all users accessing a selected application. In addition, availability of an application can also impact the score (e.g., probes fail because the network is down). To learn more, see [Evaluating User Details](https://help.zscaler.com/zdx/evaluating-user-details) and [Monitoring the Applications Overview](https://help.zscaler.com/zdx/monitoring-applications-overview).
+The ZDX Score, for applications, is based primarily on the Page Fetch Time of an application, which is then compared to the weighted average of the Page Fetch of others in the same region. Page Fetch Time includes a baseline for any given region with at least one active device, and baseline metrics are calculated daily for each application on a rolling timeline of the previous 7 days. Regions by ZDX Score assesses the country locations of all users measured for a selected application. Application availability can also affect the score (e.g., probes fail because the network is down). To learn more, see [Evaluating User Details](https://help.zscaler.com/zdx/evaluating-user-details) and [Monitoring the Applications Overview](https://help.zscaler.com/zdx/monitoring-applications-overview).
 
-For example, three users accessed an application during a 24-hour period. The lowest values for the users are: 42, 76, and 62. When calculated, the application's score is 60.
+For example, probes from three users' devices measured an application during a 24-hour period. The lowest values for the users are: 42, 76, and 62. When calculated, the application's score is 60.
 
 The ZDX Score, for departments, locations, and cities, identifies the lowest value for users accessing the applications from those places and groups during time intervals based on the selected time range. The lowest value represents the department's, location's, or city's score for each time interval. An average of all the time intervals for the selected time period is calculated to provide the score for the time range.
 
@@ -10113,13 +10119,13 @@ If all three metrics for latency, jitter, and packet loss are unavailable, the Z
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/user-search-zdx","lastmod":"2026-11-19T15:36Z","nid":"1358886"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/user-search-zdx","lastmod":"2026-12-03T20:06Z","nid":"1358886"} -->
 ## User Search for ZDX
 
 - Source: https://help.zscaler.com/zdx/user-search-zdx
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Users > User Search for ZDX
-- Last modified: 2026-11-19T15:36Z
+- Last modified: 2026-12-03T20:06Z
 - Summary: User Search for Digital Experience (ZDX).
 
 To help you find users quickly, you can use User Search for Digital Experience (ZDX). User Search is available by Users and Devices.
@@ -10182,6 +10188,91 @@ If Adaptive detection fails, ICMP is used for the leg to the egress router, and 
 The protocol used is visible in the Cloud Path section on the user details page. To learn more, see [Evaluating the Cloud Path](https://help.zscaler.com/zdx/evaluating-cloud-path).
 
 [Image: Selecting Adaptive in Cloud Path probe configuration]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zdx/using-auto-deploy-zdx-wizard","lastmod":"2026-12-01T10:05Z","nid":"1386536"} -->
+## Using the Auto-Deploy ZDX Wizard
+
+- Source: https://help.zscaler.com/zdx/using-auto-deploy-zdx-wizard
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Getting Started > Using the Auto-Deploy ZDX Wizard
+- Last modified: 2026-12-01T10:05Z
+- Summary: A first-time Digital Experience (ZDX) admin can use the Auto-Deploy ZDX Wizard to start monitoring applications.
+
+This feature is in Limited Availability and applicable to ZDX Standard subscriptions that have not deployed ZDX.
+
+First-time Digital Experience (ZDX) admins can use the Auto-Deploy ZDX Wizard to quickly deploy ZDX.
+
+## Getting Started with ZDX
+
+To start deploying ZDX:
+
+1. Go to one of the following locations: The **Digital Experience** landing page appears as a preview. See image. If you have only [viewing permissions](https://help.zscaler.com/zdx/adding-zdx-roles), you are unable to access the Wizard. Contact your ZDX Super Admin or contact Zscaler Support to check your permissions.
+  - From the [Experience Center home page](https://help.zscaler.com/unified/viewing-experience-center-home-page), click **Learn More**. See image.
+  - From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience** > click **Learn More** or **Overview**. See image.
+2. In the **Digital Experience** landing page, click **Deploy Now**.
+3. In the Wizard, view and configure the following: See image.
+  1. ZDX preselects two applications as per recommended best practices. Click an application to select a different predefined application. View and configure probes to monitor the applications.
+  2. ZDX preconfigured an alert for each application. You can toggle to enable email notifications to selected recipients.
+  3. Select to acknowledge information on how ZDX deploys monitoring.
+4. Click **Start Monitoring**. You are redirected to the ZDX landing page. See image.
+
+## During Deployment
+
+While waiting for data to populate, click **Deployment Health**in the top right to view the **Deployment Status**drawer.
+
+[Image: Click Deployment Health to view Deployment Status]
+
+In the **Deployment Status** drawer, you can:
+
+- View the errors for applications or networks. See image.
+- Hover over the errors and then click **Show Devices** to view the **Impacted Devices** drawer for more details about the impacted devices. See image.
+
+## After Deployment
+
+After deployment is successful, data will populate in the Deployment Summary as devices enroll in ZDX.
+
+In the **Overview** page, you can:
+
+- In the upper right:
+  - Click **Deployment Health** to view the Deployment Status drawer.
+  - Use the Time Range filter to choose a specific time range.
+- View the **Application Experience Trend** for a graphical representation of the number of applications and their ZDX Score over time.
+  - Use the **Applications** filter to filter based on a configured application. The default is set to **All Applications**.
+  - Click **View Applications** to view the [Applications Overview](https://help.zscaler.com/zdx/monitoring-applications-overview) page.
+- View the **Applications Requiring Attention** to monitor which applications experienced an incident and its [ZDX Score](https://help.zscaler.com/zdx/understanding-zdx-score). Click **View Applications** to view the [Applications Overview](https://help.zscaler.com/zdx/monitoring-applications-overview) page.
+
+[Image: View the Deployment Summary after 20 minutes]
+
+## Expanding Digital Experience Monitoring
+
+To increase your understanding or monitoring of your organization's digital experience, you can:
+
+- [View the Digital Experience dashboard](https://help.zscaler.com/zdx/viewing-digital-experience-dashboard).
+- [Monitor Digital Experience in a Map View](https://help.zscaler.com/zdx/monitoring-map-view).
+- [View current or past alerts](https://help.zscaler.com/zdx/about-alerts) or [configure additional rules](https://help.zscaler.com/zdx/configuring-alert-rule). Optionally, you can [configure webhooks](https://help.zscaler.com/zdx/configuring-webhooks).
+- [Start a diagnostics session.](https://help.zscaler.com/zdx/starting-new-diagnostics-session)
+
+Refer to the following to understand:
+
+- [Subscription](https://help.zscaler.com/unified/about-subscriptions): Your subscription level.
+- [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#digital-experience): The ranges & limitations of ZDX features for your subscription.
+
+[Image: View the Deployment Summary]
+
+[Image: Landing Page - Learn More about Digital Experience]
+
+[Image: Navigation Menu - Learn More about Digital Experience]
+
+[Image: Preview Page, to start monitoring, click Deploy Now]
+
+[Image: View and add information as required to start monitoring applications]
+
+[Image: View the top 5 errors in the Deployment Health]
+
+[Image: View impacted devices]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -10369,13 +10460,13 @@ You can delete to cancel or abort a job on any table.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/viewing-device-events-reports","lastmod":"2026-11-02T20:06Z","nid":"1529314"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/viewing-device-events-reports","lastmod":"2026-12-04T16:40Z","nid":"1529314"} -->
 ## Viewing Device Events Reports
 
 - Source: https://help.zscaler.com/zdx/viewing-device-events-reports
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Viewing Device Events Reports
-- Last modified: 2026-11-02T20:06Z
+- Last modified: 2026-12-04T16:40Z
 - Summary: Provide details about viewing device events in the Zscaler Admin Console.
 
 Device events are captured in the Zscaler Admin Console to provide aggregated insights into common system and software crashes that impact users and their devices. You can analyze system crashes and software crashes across your organization or drill down into the user details page to understand the specific device event's information. You can then plan your next course of action to remediate the crashes.
@@ -10407,7 +10498,7 @@ In the System Crashes report, you see:
 
 1. Filter tools to view System Crashes data:
   - Time range selection (**2 Hours** to **30 Days**)
-  - Filters (**User Priority**, **Users**, **Devices**, **Vendors**, **Models**, **Operating Systems**, **User Groups**, **Departments**, and **Geolocations**)
+  - Filters (**Users**, **Devices**, **Vendors**, **Models**, **Operating Systems**, **User Groups**, **Departments**, and **Geolocations**)
 2. An overview of the total impacted users, devices, and system crashes for the selected time range.
   - **Total Users Affected**: The total number of users affected that experience software crashes and its percentage change.
   - **Total Devices Affected**: The total number of devices affected that experience software crashes and its percentage change.
@@ -10415,12 +10506,13 @@ In the System Crashes report, you see:
 3. View the supported versions of Zscaler Client Connector and ZDX Module. To learn more, see [Supported Versions & Feature Compatibility](https://help.zscaler.com/zdx/supported-versions-feature-compatibility).
 4. **Impacted Devices and Users**: Displays the number of impacted users and devices by date (i.e., the previous 30 days) when there is a system crash.
 5. **System Crashes By Type**: Displays the number of Blue Screens and Unexpected Shutdowns/Reboots.
-6. **System Crashes Tables**: Switch between views to review the following information:
-  - **Impacted Operating Systems**: Displays Impacted OS, Blue Screen, Unexpected Shutdowns/Reboots, and Total Devices.
-  - **Impacted Geolocations**: Displays Impacted Geolocation, Blue Screen, Unexpected Shutdowns/Reboots, and Total Devices.
-  - **Impacted Vendors**: Displays Impacted Vendors, Blue Screen, Unexpected Shutdowns/Reboots, and Total Devices.
-  - **Impacted Models**: Displays Impacted Model, Blue Screen, Unexpected Shutdowns/Reboots, and Total Devices.
-7. **Device List**: Displays a list of impacted devices with the following information: On the Device List, you can:
+6. **Impacted Operating System**: Switch between views to review the following information:
+  - **Operating Systems**: Displays Impacted OS, Blue Screen, Unexpected Shutdowns/Reboots, and Total Devices.
+  - **Geolocations**: Displays Impacted Geolocation, Blue Screen, Unexpected Shutdowns/Reboots, and Total Devices.
+7. **Impacted Vendors**: Switch between views to review the following information:
+  - **Vendors**: Switch between views to review
+  - **Models**: Displays Impacted Vendors, Blue Screen, Unexpected Shutdowns/Reboots, and Total Devices.
+8. **Device List**: Displays a list of impacted devices with the following information: On the Device List, you can:
   - **Device Name**: The name of the device.
   - **User**: The user associated with the device name.
   - **OS**: The OS the device runs on.
@@ -10431,7 +10523,7 @@ In the System Crashes report, you see:
   - **Crashes Timeline**: View the Crashes Timeline to understand the types of crash events that occurred and their metrics details. Under **Time**, you can [evaluate user details](https://help.zscaler.com/zdx/evaluating-user-details) at the selected time, and then you can analyze granular information (e.g., Applications, CPU Utilization, Memory, Battery Level, Disk, Network Bandwidth, User Device Events). You can access the user details page from the previous 14 days. See image.
   - Download the **Device List** table by clicking the **Export** button.
   - Arrange the displayed columns with the **Table Options** button.
-  - Sort the **Device List** based on the field (**Device Name**, **User**, **OS**, **Vendor**, **Model**, **Crashes**, **Hangs, Total Issues)**.
+  - Sort the **Device List** based on the field (**Device Name**, **User**, **OS**, **Vendor**, **Model**, **Crashes Timeline)**.
   - Navigate through pages of impacted devices.
 
 See image.
@@ -10443,7 +10535,7 @@ The Software Crashes report displays impacted devices that experience software c
 In the Software Crashes report, you see:
 
 - Filter tools to view Software Crashes data:
-  - Filter by **User Priority**, **Users**, **Devices**, **Software Crash Types**, **Vendors**, **Operating Systems**, **User Groups**, **Departments**, or **Geolocations**.
+  - Filter by **Users**, **Devices**, **Software Crash Types**, **Vendors**, **Operating Systems**, **User Groups**, **Departments**, or **Geolocations**.
   - Select a time range to display Software Crashes data.
   - Search for software by name.
 - In the Software list, you see: On the Software list, you can:
@@ -10473,17 +10565,15 @@ When you select software, you see:
   - **Total Software Crashes**: The total number of software crashes across your organization and its percentage change.
 3. View the supported versions of Zscaler Client Connector and ZDX Module. To learn more, see [Supported Versions & Feature Compatibility](https://help.zscaler.com/zdx/supported-versions-feature-compatibility).
 4. **Impacted Devices and Users**: The number of impacted devices and users across the selected time range.
-5. **Software Crashes By Type**: The number of software crashes across the selected time range.
-6. **Software Crashes and Hangs Tables**: Switch between views to analyze where the most impacted software crashes and hangs are. Each selected view contains:
-  - **Versions**: A list of impacted software versions.
-  - **Geolocations**: A list of impacted geolocations.
-  - **Vendors**: A list of impacted vendors.
-  - **Models**: A list of impacted models.
-  - **OS**: A list of impacted OSs.
-  - **Software Crashes**: The number of software crashes.
-  - **Software Hangs**: The number of software hangs associated.
-  - **Total Devices**: The total number of impacted devices.
-7. **Device List**: View the device list for the following information: On the Device List, you can:
+5. **Software Crashes By Type**: The number of software hangs and crashes across the selected time range.
+6. **Impacted Versions**:
+  1. Versions: A list of impacted software versions.
+  2. Geolocations: A list of impacted geolocations.
+7. **Impacted Vendors**:
+  1. Vendors: A list of impacted software versions.
+  2. Models: A list of impacted models.
+  3. OS: A list of impacted OSs.
+8. **Device List**: View the device list for the following information: On the Device List, you can:
   - **Device Name**: The name of the device.
   - **User**: The user associated with the device name.
   - **OS**: The OS of the software.
@@ -10527,13 +10617,13 @@ In this scenario, there are two users and one device.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/viewing-diagnostics-session-results","lastmod":"2026-11-05T11:30Z","nid":"1370176"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/viewing-diagnostics-session-results","lastmod":"2026-12-02T06:03Z","nid":"1370176"} -->
 ## Viewing Diagnostics Session Results
 
 - Source: https://help.zscaler.com/zdx/viewing-diagnostics-session-results
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Troubleshoot > Diagnostics > Viewing Diagnostics Session Results
-- Last modified: 2026-11-05T11:30Z
+- Last modified: 2026-12-02T06:03Z
 - Summary: How to view and store Diagnostics session results in the Zscaler Admin Console.
 
 Diagnostics sessions for Digital Experience (ZDX) can provide much more granular information to analyze any issues that your users might be facing. After a session is run, you can see the results by clicking the View icon in the session row.
@@ -10600,11 +10690,11 @@ See image.
 - **User**: The name and email address of the user.
 - **End Time**: The date and timestamp when the session started.
 
-- Under **Data Center Details**:
-  - **Data Center Name**: The name of the Zscaler data center.
-  - **Location**: The location of the data center.
-  - **Proxy Hostname**: The proxy hostname of the Zscaler data center.
-  - **IP**: The IP address of the Zscaler data center.
+- Under **Service Location Details**:
+  - **Service Location Name**: The name of the Zscaler service location.
+  - **Location**: The location of the service location.
+  - **Proxy Hostname**: The proxy hostname of the Zscaler service location.
+  - **IP**: The IP address of the Zscaler service location.
   - **Cloud Name**: The ZDX cloud name. To learn more, see [Understanding the Diagnostics Session Status](https://help.zscaler.com/zdx/understanding-diagnostics-session-status).
 - Under **User Details**:
   - **User Name**: The name of the user.
@@ -10612,7 +10702,7 @@ See image.
   - **IP**: The IP address of the user device.
   - **ISP**: The internet service provider (ISP) the user device is connected to.
 
-You can also view a map of where the impacted device and data center are. Click to zoom in or out with the map buttons or use your mouse scroll.
+You can also view a map of where the impacted device and service location are. Click to zoom in or out with the map buttons or use your mouse scroll.
 
 This section displays a graph where you can choose to view either Latency or Packet Loss from the drop-down menu. It shows the Hop View and the Command Line View of the path taken by the probe. You can click the **Zoom** icon to view details of the Cloud Path till the probe reached its destination. If you did not select a Cloud Path probe while configuring a session, this section is not displayed. The Cloud Path also displays details such as tunnel information and differential latency. To learn more, see [Evaluating the Cloud Path](https://help.zscaler.com/zdx/evaluating-cloud-path).
 
@@ -10647,11 +10737,11 @@ See image.
 - **User**: The name and email address of the user.
 - **End Time**: The date and timestamp when the session started.
 
-- Under **Data Center Details**:
-  - **Data Center Name**: The name of the Zscaler data center.
-  - **Location**: The location of the data center.
-  - **Proxy Hostname**: The proxy hostname of the Zscaler data center.
-  - **IP**: The IP address of the Zscaler data center.
+- Under **Service Location Details**:
+  - **Service Location Name**: The name of the Zscaler service location.
+  - **Location**: The location of the service location.
+  - **Proxy Hostname**: The proxy hostname of the Zscaler service location.
+  - **IP**: The IP address of the Zscaler service location.
   - **Cloud Name**: The ZDX cloud name. To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
 - Under **User Details**:
   - **User Name**: The name of the user.
@@ -10659,7 +10749,7 @@ See image.
   - **IP**: The IP address of the user device.
   - **ISP**: The internet service provider (ISP) the user device is connected to.
 
-You can also view a map of where the impacted device and data center are. Click to zoom in or out with the map buttons or use your mouse scroll.
+You can also view a map of where the impacted device and service location are. Click to zoom in or out with the map buttons or use your mouse scroll.
 
 Depending on how the device is connected to a network, there are different bandwidth results displayed.
 
@@ -10933,13 +11023,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/viewing-predefined-reports","lastmod":"2026-11-19T16:22Z","nid":"1456566"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/viewing-predefined-reports","lastmod":"2026-12-03T20:06Z","nid":"1456566"} -->
 ## Viewing Predefined Reports
 
 - Source: https://help.zscaler.com/zdx/viewing-predefined-reports
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Viewing Predefined Reports
-- Last modified: 2026-11-19T16:22Z
+- Last modified: 2026-12-03T20:06Z
 - Summary: Provides details about predefined reports, available in the Zscaler Admin Console.
 
 Predefined reports allow you to view user data across your organization that can reveal distinctive patterns among various metrics and applications. Details for each report are aggregated day-to-day and most reports are captured in a rolling 14-day cycle.
@@ -11917,13 +12007,13 @@ ZDX measures and calculates the following telemetry metrics:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/zdx-module-processes-allowlist","lastmod":"2026-10-19T13:17Z","nid":"1541220"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/zdx-module-processes-allowlist","lastmod":"2026-12-05T06:06Z","nid":"1541220"} -->
 ## ZDX Module Processes to Allowlist
 
 - Source: https://help.zscaler.com/zdx/zdx-module-processes-allowlist
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Getting Started > ZDX Module Processes to Allowlist
-- Last modified: 2026-10-19T13:17Z
+- Last modified: 2026-12-05T06:06Z
 - Summary: Information on binaries and processes that the users' devices should allowlist for ZDX Module.
 
 Zscaler recommends that your users' devices have rules that allow the binaries and processes for Digital Experience (ZDX) Module. These are important prerequisites to allow ZDX Module to run specific ZDX features.

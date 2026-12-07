@@ -1,7 +1,7 @@
 # Zscaler Help — Data Security — DSPM (part 2)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-04 00:45 UTC
+Generated: 2026-12-07 12:05 UTC
 Articles in this file: 24
 
 ---
@@ -466,13 +466,13 @@ View the AI agent identities that can access the resource.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/viewing-graph-databases","lastmod":"2026-11-20T06:06Z","nid":"1532158"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/viewing-graph-databases","lastmod":"2026-12-02T05:54Z","nid":"1532158"} -->
 ## Viewing the Graph for Databases
 
 - Source: https://help.zscaler.com/dspm/viewing-graph-databases
 - Product: Data Security Posture Management
 - Path: Data Security Posture Management Help > Graphs > Viewing the Graph for Databases
-- Last modified: 2026-11-20T06:06Z
+- Last modified: 2026-12-02T05:54Z
 - Summary: Graph for a database (unmanaged, on-premises, or Snowflake) is a visual representation of the scan result.
 
 After DSPM completes the [data scan](https://help.zscaler.com/dspm/about-scan-settings) of the resources, scan results are displayed in the [Resource Inventory](https://help.zscaler.com/dspm/about-resource-inventory) graph. The graph illustrates data stores containing sensitive records, matching DLP engines and dictionaries, public internet exposure paths, and the entities (users, roles, and services) with access permissions. Security administrators use these graphs to evaluate risk relationships, inspect access paths, and remediate misconfigurations.
@@ -520,8 +520,8 @@ View the following details of the primary resource:
 
 - **Resource Category**: The type of data store.
 - **Resource Type**: The type of resource.
-- **Data Center ID**: The unique identifier of the data center.
-- **Data Center Name**: The name of the data center.
+- **Service Location ID**: The unique identifier of the service location.
+- **Service Location Name**: The name of the service location.
 - **Region**: The region where the resource is located.
 - **Last Scan Status**: The status (e.g., completed) of the last scan.
 - **Last Completed Scan**: The date and time when the last scan was completed.
@@ -1700,20 +1700,20 @@ To view the vulnerability details:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/what-data-security-posture-management","lastmod":"2026-04-01T01:22Z","nid":"1474181"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/what-data-security-posture-management","lastmod":"2026-12-02T05:53Z","nid":"1474181"} -->
 ## What is Data Security Posture Management?
 
 - Source: https://help.zscaler.com/dspm/what-data-security-posture-management
 - Product: Data Security Posture Management
 - Path: Data Security Posture Management Help > What is Data Security Posture Management?
-- Last modified: 2026-04-01T01:22Z
+- Last modified: 2026-12-02T05:53Z
 - Summary: Information about the DSPM product and its key benefits.
 
 Zscaler Data Security Posture Management (DSPM) is an AI-powered solution to protect your organization’s data stored on-premises and in the cloud against data theft, misuse, or loss by continuously scanning the data for numerous potential misconfigurations, vulnerabilities, and permissions that might contribute to attack vectors. DSPM provides detailed insights into where this sensitive data resides in your cloud environment, identifies and classifies sensitive data, detects duplicate data and misconfigurations in data stores containing sensitive data, and contextualizes data exposure and security posture.
 
 DSPM aggregates security data and prioritizes risk based on severity, coupled with step-by-step remediation guidance and configurable, near-real-time alerts and notifications. Knowing the risk in full context enables security teams to resolve potential risks or threats. DSPM provides enriched and interactive dashboards, graphs, and reports that enable security teams to quickly evaluate the severity of the risk, remediate the issues, and prevent data breaches at scale. DSPM is crucial for an effective cloud data security posture management.
 
-DSPM is robust and extends data security for cloud resources and on-premises data centers. It provides complete visibility into data flows, blocks unsanctioned apps, and eliminates risks, enabling granular control over sensitive data. This helps prevent accidental exposure, overly permissive or unauthorized access, and potential compliance violations.
+DSPM is robust and extends data security for cloud resources and on-premises service locations. It provides complete visibility into data flows, blocks unsanctioned apps, and eliminates risks, enabling granular control over sensitive data. This helps prevent accidental exposure, overly permissive or unauthorized access, and potential compliance violations.
 
 ## Key Features and Benefits
 
@@ -1729,8 +1729,8 @@ DSPM includes the following key features and benefits:
 
 DSPM comprises the following features to achieve continuous security, compliance, and governance for data in your cloud infrastructure:
 
-- **Scan and monitor cloud and on-premises resources**: Works with minimal access to resources in cloud environments (AWS, Azure, and GCP), on-premises data centers, and discovers sensitive data.
-- **Agentless deep scanning**: Uses an agentless approach to continuously scan resources (cloud storage, databases, virtual machines, on-premises data centers).
+- **Scan and monitor cloud and on-premises resources**: Works with minimal access to resources in cloud environments (AWS, Azure, and GCP), on-premises service locations, and discovers sensitive data.
+- **Agentless deep scanning**: Uses an agentless approach to continuously scan resources (cloud storage, databases, virtual machines, on-premises service locations).
 - **Detect data misconfigurations**: Scans data for any vulnerabilities such as data exposure, publicly exposed sensitive data, over-privileged access to data without proper role-based access control (RBAC), sensitive data exposed to unmanaged services and models, etc.
 - **Apply security policies**: Identifies security policy violations at the resource and data level. It also provides a complete mapping of security policies within various compliance frameworks.
 - **Dashboard, graphs, and reports**: Intuitive dashboards, graphs, and analytical reports provide detailed insights into the risks and issues associated with sensitive data.

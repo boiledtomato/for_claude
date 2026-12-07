@@ -1,7 +1,7 @@
 # Zscaler Help — Data Security — DSPM (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-04 00:45 UTC
+Generated: 2026-12-07 12:05 UTC
 Articles in this file: 177
 
 ---
@@ -647,18 +647,18 @@ On the Integrations page (Data Security > DSPM > DSPM Integrations), you can vie
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/about-evidence-settings","lastmod":"2026-09-17T21:14Z","nid":"1540684"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/about-evidence-settings","lastmod":"2026-12-02T05:55Z","nid":"1540684"} -->
 ## About Evidence Settings
 
 - Source: https://help.zscaler.com/dspm/about-evidence-settings
 - Product: Data Security Posture Management
 - Path: Data Security Posture Management Help > On-Premises Data Centers and Scanners > Evidence > About Evidence Settings
-- Last modified: 2026-09-17T21:14Z
+- Last modified: 2026-12-02T05:55Z
 - Summary: Information about evidence configuration for on-premises scanning in the Zscaler Admin Console.
 
 Evidence is the data captured when sensitive information is discovered during an on-premises scan. Evidence collection is a feature in DSPM to capture and store evidence of sensitive information found during [on-premises scanning](https://help.zscaler.com/dspm/about-premises-scanner-integrations). The data snippets are stored directly in your organization's cloud storage (e.g., AWS S3 bucket) and are not stored in the Zscaler infrastructure, maintaining compliance with data privacy and security.
 
-Evidence configuration is linked to specific [on-premises data centers](https://help.zscaler.com/dspm/about-data-center). Sensitive data detected by the on-premises scanner is uploaded to the configured cloud storage via DSPM.
+Evidence configuration is linked to specific [on-premises service locations](https://help.zscaler.com/dspm/about-data-center). Sensitive data detected by the on-premises scanner is uploaded to the configured cloud storage via DSPM.
 
 You can choose how to provision the cloud storage:
 
@@ -671,7 +671,7 @@ Configuring evidence settings provides the following benefits and enables you to
 - Protect data with end-to-end encryption throughout the entire workflow, from scanning to storage.
 - Route the evidence data through the existing DSPM service connection and eliminate the need to open the on-premises scanner network to external cloud storage IP addresses.
 - Provide security analysts with proof of sensitive data discovery to expedite remediation.
-- Centralize evidence rules for multiple on-premises data centers in a single view.
+- Centralize evidence rules for multiple on-premises service locations in a single view.
 
 ## About the Evidence Settings Page
 
@@ -706,7 +706,7 @@ For each evidence rule, you can view the following details:
   - **Storage Type**: Indicates if the storage is Zscaler managed (provisioned by DSPM) or a custom (provided by the customer).
   - **S3 Bucket Account ID**: The identifier of the cloud account where the evidence storage bucket is located.
   - **KMS Key ARN** (Custom Storage): The identifier for your encryption key, ensuring data at rest is protected by your organization's security policies.
-  - **Data Centers**: The list of data centers associated with this rule. Any scanner assigned to these data centers uses this rule for evidence uploads.
+  - **Service Locations**: The list of service locations associated with this rule. Any scanner assigned to these service locations uses this rule for evidence uploads.
   - **IAM Role**: The IAM role (e.g., z-dspm-evidence-role) created in your cloud environment. This role grants the scanner permission to upload findings and the Zscaler Admin Console permission to read them.
 3. **Download Template**:
   - **CloudFormation**: Download [CloudFormation template](https://help.zscaler.com/dspm/onboarding-aws-organization#cloudform-template-prereq) to automate the provisioning of the required IAM roles and policies.
@@ -859,71 +859,71 @@ On the Investigation page (Data Security > DSPM > Investigation), you can do the
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/about-on-premises-data-centers","lastmod":"2026-10-12T02:21Z","nid":"1526556"} -->
-## About On-Premises Data Centers
+<!-- ZS-ARTICLE {"url":"/dspm/about-on-premises-data-centers","lastmod":"2026-12-02T05:55Z","nid":"1526556"} -->
+## About On-Premises Service Locations
 
 - Source: https://help.zscaler.com/dspm/about-on-premises-data-centers
 - Product: Data Security Posture Management
-- Path: Data Security Posture Management Help > On-Premises Data Centers and Scanners > On-Premises Data Centers > About On-Premises Data Centers
-- Last modified: 2026-10-12T02:21Z
-- Summary: Information about on-premises data centers in the Zscaler Admin Console.
+- Path: Data Security Posture Management Help > On-Premises Data Centers and Scanners > On-Premises Data Centers > About On-Premises Service Locations
+- Last modified: 2026-12-02T05:55Z
+- Summary: Information about on-premises service locations in the Zscaler Admin Console.
 
-An on-premises data center refers to a facility that hosts various IT infrastructure components, including databases, servers, and networking applications, which are managed independently by the organization rather than a cloud service provider. These data centers are typically located within the premises of the organization. On-premises data centers provide organizations with complete control over their data, security, and infrastructure, making them an essential component of many hybrid and on-premises IT environments.
+An on-premises service location refers to a facility that hosts various IT infrastructure components, including databases, servers, and networking applications, which are managed independently by the organization rather than a cloud service provider. These service locations are typically located within the premises of the organization. On-premises service locations provide organizations with complete control over their data, security, and infrastructure, making them an essential component of many hybrid and on-premises IT environments.
 
-DSPM scans the databases in these on-premises data centers, providing visibility into the sensitive data that is stored in the databases. This allows you to manage and secure the data and maintain a strong security posture.
+DSPM scans the databases in these on-premises service locations, providing visibility into the sensitive data that is stored in the databases. This allows you to manage and secure the data and maintain a strong security posture.
 
-Onboarding on-premises data centers to DSPM provides the following benefits and enables you to:
+Onboarding on-premises service locations to DSPM provides the following benefits and enables you to:
 
 - Gain comprehensive visibility into data stored across all on-premises databases and systems.
 - Improve database security posture.
 - Have a unified view of data assets across hybrid environments (cloud and on-premise).
 - Centralize risk assessment and management of on-premises databases.
 
-Organizations can maintain consistent security policies and data protection measures across the hybrid infrastructure by integrating on-premises data centers with DSPM.
+Organizations can maintain consistent security policies and data protection measures across the hybrid infrastructure by integrating on-premises service locations with DSPM.
 
-## About the On-Premises Data Centers Page
+## About the On-Premises Service Locations Page
 
-On the On-Premises Data Centers page (Data Security > DSPM > On-Premises Data Centers), you can do the following:
+On the On-Premises Service Locations page (Data Security > DSPM > On-Premises Service Locations), you can do the following:
 
 1. Apply [filters](https://help.zscaler.com/unified/using-tables#filter) to view specific data.
-2. [Add an on-premises data center to DSPM](https://help.zscaler.com/dspm/managing-premises-data-center).
-3. View the list of on-premises data centers. For each on-premises data center, you can view:
-  - **Account**: The name of the data center. Click to view the data center details.
-    - Data Center Details
-  - **Location**: The regions where the data centers are located.
-  - **Business Unit**: The [business unit](https://help.zscaler.com/dspm/about-business-units) assigned to the data center.
-  - **Added By**: The user who added the data center.
-  - **Added On**: The date and time the data center was added.
+2. [Add an on-premises service location to DSPM](https://help.zscaler.com/dspm/managing-premises-data-center).
+3. View the list of on-premises service locations. For each on-premises service location, you can view:
+  - **Account**: The name of the service location. Click to view the service location details.
+    - Service Location Details
+  - **Location**: The regions where the service locations are located.
+  - **Business Unit**: The [business unit](https://help.zscaler.com/dspm/about-business-units) assigned to the service location.
+  - **Added By**: The user who added the service location.
+  - **Added On**: The date and time the service location was added.
 4. Sort the column data.
 5. [Modify the table and its columns](https://help.zscaler.com/unified/using-tables#hide).
-6. Click the **Action** icon to [edit](https://help.zscaler.com/dspm/editing-or-deleting-unmanaged-database) or [delete](https://help.zscaler.com/dspm/editing-or-deleting-unmanaged-database) the data centers.
+6. Click the **Action** icon to [edit](https://help.zscaler.com/dspm/editing-or-deleting-unmanaged-database) or [delete](https://help.zscaler.com/dspm/editing-or-deleting-unmanaged-database) the service locations.
 
-For each data center, you can:
+For each service location, you can:
 
-1. [Edit the data center configuration](https://help.zscaler.com/dspm/managing-premises-data-center).
-2. [Delete the data center configuration](https://help.zscaler.com/dspm/managing-premises-data-center).
-3. **Data Center**: View the following information for the data center:
-  - **Location**: The regions where the data centers are located.
-  - **Business Unit**: The business unit assigned to the data center.
-  - **Added On**: The date and time the data center was added.
-  - **Added By**: The user who added the data center.
-4. **Connected Scanners to the Data Center**: View the scanner connections configured for the data center:
-  - **On-Premises Scanners Integration**: View a list of scanner integrations linked to the data center.
+1. [Edit the service location configuration](https://help.zscaler.com/dspm/managing-premises-data-center).
+2. [Delete the service location configuration](https://help.zscaler.com/dspm/managing-premises-data-center).
+3. **Service Location**: View the following information for the service location:
+  - **Location**: The regions where the service locations are located.
+  - **Business Unit**: The business unit assigned to the service location.
+  - **Added On**: The date and time the service location was added.
+  - **Added By**: The user who added the service location.
+4. **Connected Scanners to the Service Location**: View the scanner connections configured for the service location:
+  - **On-Premises Scanners Integration**: View a list of scanner integrations linked to the service location.
 
-[Image: The On-Premises Data Center details page showing the configuration details and annotations on different sections]
+[Image: The On-Premises Service Location details page showing the configuration details and annotations on different sections]
 
-[Image: The On-Premises Data Centers page with a list of data centers and annotations on different parts of the page]
+[Image: The On-Premises Service Locations page with a list of service locations and annotations on different parts of the page]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/about-premises-scanner-integrations","lastmod":"2026-11-08T06:06Z","nid":"1532039"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/about-premises-scanner-integrations","lastmod":"2026-12-02T05:54Z","nid":"1532039"} -->
 ## About On-Premises Scanner Integrations
 
 - Source: https://help.zscaler.com/dspm/about-premises-scanner-integrations
 - Product: Data Security Posture Management
 - Path: Data Security Posture Management Help > On-Premises Data Centers and Scanners > On-Premises Scanners > About On-Premises Scanner Integrations
-- Last modified: 2026-11-08T06:06Z
+- Last modified: 2026-12-02T05:54Z
 - Summary: Information about on-premises scanner integrations in the Zscaler Admin Console.
 
 DSPM provides support to integrate the on-premises scanners deployed in your organization's network and use them to scan the data stored in on-premises systems such as file servers and unmanaged resources. On-premises scanners provide direct access to internal data sources, enabling granular visibility into sensitive data and maintaining the data security posture across hybrid environments by extending scanning capabilities to internal systems.
@@ -1014,7 +1014,7 @@ On the On-Premises Scanner Integrations page (Data Security > DSPM > On-Premises
   - **Checksum**: The checksum value for image verification.
   - **Size**: The file size of the scanner image.
   - **Download Scanner Image**: Click to download the image file.
-4. **Data Center Association**: Download and install the scanner image to scan and monitor data stored within the on-premises data center. To learn more, see [Adding On-Premises Scanner Integration](https://help.zscaler.com/dspm/adding-premises-scanner-integration).
+4. **Service Location Association**: Download and install the scanner image to scan and monitor data stored within the on-premises service location. To learn more, see [Adding On-Premises Scanner Integration](https://help.zscaler.com/dspm/adding-premises-scanner-integration).
 5. [Delete the scanner integration](https://help.zscaler.com/dspm/adding-premises-scanner-integration#delete).
 
 [Image: Scanner integration details showing status Operational, and API key information.]
@@ -1165,16 +1165,16 @@ On the SaaS Applications page (Data Security > DSPM>SaaS Applications), you can 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/about-scan-settings","lastmod":"2026-10-20T09:09Z","nid":"1474741"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/about-scan-settings","lastmod":"2026-12-02T05:55Z","nid":"1474741"} -->
 ## About Scan Settings
 
 - Source: https://help.zscaler.com/dspm/about-scan-settings
 - Product: Data Security Posture Management
 - Path: Data Security Posture Management Help > Scan Rules > About Scan Settings
-- Last modified: 2026-10-20T09:09Z
+- Last modified: 2026-12-02T05:55Z
 - Summary: Information about the configuring the scan settings in the Zscaler Admin Console.
 
-DSPM regularly scans the cloud resources (data stores) such as cloud storage devices, databases, virtual machines. etc., within your cloud accounts and detects sensitive data and vulnerabilities. DSPM performs the scan by leveraging the[local scan orchestrator](https://help.zscaler.com/dspm/understanding-orchestrator) that is deployed in your AWS, Azure, Google Cloud Platform (GCP), or On-Premises Data Centers account during the [onboarding process](https://help.zscaler.com/dspm/about-cloud-accounts). The resources are scanned against a set of standard [security policies](https://help.zscaler.com/dspm/about-data-posture-policies) and a scan schedule. In the scan rules, you can select the resources you want to scan, the scan type, and set the scan frequency. DSPM supports data scanning for different data stores and file types. To learn more, see [Supported Data Stores and File Types](https://help.zscaler.com/dspm/supported-data-stores-and-file-types).
+DSPM regularly scans the cloud resources (data stores) such as cloud storage devices, databases, virtual machines. etc., within your cloud accounts and detects sensitive data and vulnerabilities. DSPM performs the scan by leveraging the[local scan orchestrator](https://help.zscaler.com/dspm/understanding-orchestrator) that is deployed in your AWS, Azure, Google Cloud Platform (GCP), or On-Premises Service Locations account during the [onboarding process](https://help.zscaler.com/dspm/about-cloud-accounts). The resources are scanned against a set of standard [security policies](https://help.zscaler.com/dspm/about-data-posture-policies) and a scan schedule. In the scan rules, you can select the resources you want to scan, the scan type, and set the scan frequency. DSPM supports data scanning for different data stores and file types. To learn more, see [Supported Data Stores and File Types](https://help.zscaler.com/dspm/supported-data-stores-and-file-types).
 
 The scan rule provides granular control over scan configurations. You can define custom scan types and schedules for individual data stores based on:
 
@@ -1253,12 +1253,12 @@ See image.
 
 On the Scan Rule tab, you can do the following:
 
-1. Add new scan rule for AWS, GCP, Azure, On-Premises, or Snowflake data center accounts.
+1. Add new scan rule for AWS, GCP, Azure, On-Premises, or Snowflake service location accounts.
 2. View the scan rule configurations for various resources. For each rule configuration, you can view:
   - **Scan Rule**: Name of the scan rule. Click the scan rule name to view the following details.
     - Scan Rule Details
   - **Description**: Optional summary that explains the purpose of the scan rule.
-  - **Cloud**: The name of the cloud service (AWS, Azure, GCP, or On-Premises Data Centers).
+  - **Cloud**: The name of the cloud service (AWS, Azure, GCP, or On-Premises Service Locations).
   - **Resource Type**: The type of resource or data store (cloud storage, database, or virtual machine).
   - **Scan Type**: The method used to scan the resource.
   - **Scan Status**: The scan status indicates the state of the scanning process. To learn more, see [Understanding Scan Status](https://help.zscaler.com/dspm/understanding-scan-status).
@@ -1282,7 +1282,7 @@ For each scan rule configuration, you can view:
   - **Name**: Name of the scan rule.
   - **Description**: Optional summary that explains the purpose of the scan rule.
   - **Status**: The scan status indicates whether the scan is enabled or disabled.
-  - **Cloud**: The name of the cloud service (AWS, Azure, GCP, or On-Premises Data Centers).
+  - **Cloud**: The name of the cloud service (AWS, Azure, GCP, or On-Premises Service Locations).
   - **Resource Type**: The type of resource or data store (cloud storage, database, or virtual machine).
   - **Scan Scope**: Information on whether the scan rule is linked to any specific scan scope.
   - **Scan Type**: The method used to scan the resource.
@@ -1306,13 +1306,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/about-service-registration","lastmod":"2026-10-20T09:11Z","nid":"1517561"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/about-service-registration","lastmod":"2026-12-02T05:54Z","nid":"1517561"} -->
 ## About Service Registration
 
 - Source: https://help.zscaler.com/dspm/about-service-registration
 - Product: Data Security Posture Management
 - Path: Data Security Posture Management Help > Service Registration > About Service Registration
-- Last modified: 2026-10-20T09:11Z
+- Last modified: 2026-12-02T05:54Z
 - Summary: Information about service registration in the Zscaler Admin Console.
 
 Service registration is the process of onboarding, configuring, and managing database services within DSPM. DSPM provides support for configuring managed and unmanaged databases, Snowflake, on-premises file servers, Databricks workspaces, and Lightweight Directory Access Protocol (LDAP) servers. You can add unmanaged database servers individually or in bulk using templates. DSPM scans these services or databases for sensitive data and vulnerabilities:
@@ -1412,9 +1412,9 @@ For each LDAP server, you can view:
   - **Secret Provider Type**: The type of secret management service used to store and retrieve credentials.
   - **Username**: The username used by DSPM to connect to the LDAP server.
   - **Password**: The password associated with the username.
-5. **Data Center Association**:
-  - **Data Center**: The data center associated with this LDAP server.
-  - **Region**: The physical location of the selected data center.
+5. **Service Location Association**:
+  - **Service Location**: The service location associated with this LDAP server.
+  - **Region**: The physical location of the selected service location.
 
 [Image: Details of an individual LDAP server]
 
@@ -1454,9 +1454,9 @@ For each on-premises file server, you can view:
   - **Secret Provider Type**: The type of secret management service used to store and retrieve credentials.
   - **Username**: The username used by DSPM to connect to the file server.
   - **Password**: The password associated with the username.
-5. **Data Center Association**:
-  - **Data Center**: The data center associated with this file server to organize and locate resources geographically.
-  - **Location**: The physical location of the selected data center.
+5. **Service Location Association**:
+  - **Service Location**: The service location associated with this file server to organize and locate resources geographically.
+  - **Location**: The physical location of the selected service location.
 
 [Image: Details of an individual on-premises file server]
 
@@ -1616,10 +1616,10 @@ For each database server, you can view:
 1. **General Information**:
   - **Created By**: The user who added the database server.
   - **Created On**: Date and time the database server was added.
-2. **Data Center Information** or **Cloud**:
+2. **Service Location Information** or **Cloud**:
   - **Cloud Type**: The cloud service provider.
-  - **Data Center**: The name of the data center where the database server is located.
-  - **On-Premises Scanners Integration**: The on-premises scanners associated with the selected data center.
+  - **Service Location**: The name of the service location where the database server is located.
+  - **On-Premises Scanners Integration**: The on-premises scanners associated with the selected service location.
   - **Account ID**: The cloud account that hosts the database server.
   - **Cloud Region**: The region where the database server is hosted.
   - **Virtual Machine ID**: The virtual machine on which the database server is hosted.
@@ -2610,13 +2610,13 @@ After this process is complete, you can [configure the scan rules for the Databr
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/adding-evidence-rule","lastmod":"2026-09-17T21:14Z","nid":"1540848"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/adding-evidence-rule","lastmod":"2026-12-02T05:54Z","nid":"1540848"} -->
 ## Adding an Evidence Rule
 
 - Source: https://help.zscaler.com/dspm/adding-evidence-rule
 - Product: Data Security Posture Management
 - Path: Data Security Posture Management Help > On-Premises Data Centers and Scanners > Evidence > Adding an Evidence Rule
-- Last modified: 2026-09-17T21:14Z
+- Last modified: 2026-12-02T05:54Z
 - Summary: Information on how to add an evidence rule to define the samples of sensitive data storage discovered during on-premises scans.
 
 An evidence rule defines where DSPM stores samples of sensitive data discovered during on-premises scans. You can configure DSPM to upload evidence data directly to your own cloud storage bucket, or allow DSPM to create and manage a storage bucket in your account. To learn more, see [About Evidence Settings](https://help.zscaler.com/dspm/about-evidence-settings).
@@ -2625,7 +2625,7 @@ An evidence rule defines where DSPM stores samples of sensitive data discovered 
 
 Before adding an evidence rule:
 
-- An [on-premises data center](https://help.zscaler.com/dspm/managing-premises-data-center) is configured in DSPM.
+- An [on-premises service location](https://help.zscaler.com/dspm/managing-premises-data-center) is configured in DSPM.
 - A cloud storage bucket is available in your cloud storage account to store the evidence data.
 
 ## Adding an Evidence Rule
@@ -2635,10 +2635,10 @@ To add an evidence rule:
 - 1. Provide the general information.
 - 2. Select the cloud type.
 - 3. Configure the storage option.
-- 4. Select the on-premises data centers.
+- 4. Select the on-premises service locations.
 - 5. Download and run the template.
 
-The evidence rule is created, [enabled](https://help.zscaler.com/dspm/managing-evidence-rules#enablingdisabling-rule) by default, and appears on the [Evidence Settings](https://help.zscaler.com/dspm/about-evidence-settings) page. After creating the rule, [validate](https://help.zscaler.com/dspm/managing-evidence-rules#validate-evidence-rule) the rule to verify that the template deployment is successful. After it is validated, and the evidence rule is set to enabled, DSPM uses this rule to upload evidence data from the associated on-premises data centers to the configured cloud storage bucket. To learn more, see [Managing Evidence Rules](https://help.zscaler.com/dspm/managing-evidence-rules).
+The evidence rule is created, [enabled](https://help.zscaler.com/dspm/managing-evidence-rules#enablingdisabling-rule) by default, and appears on the [Evidence Settings](https://help.zscaler.com/dspm/about-evidence-settings) page. After creating the rule, [validate](https://help.zscaler.com/dspm/managing-evidence-rules#validate-evidence-rule) the rule to verify that the template deployment is successful. After it is validated, and the evidence rule is set to enabled, DSPM uses this rule to upload evidence data from the associated on-premises service locations to the configured cloud storage bucket. To learn more, see [Managing Evidence Rules](https://help.zscaler.com/dspm/managing-evidence-rules).
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Security** > **DSPM** > **Evidence Settings**.
 2. On the **Evidence Settings** page, click **Add Evidence Rule**. See image. The **Add Evidence Rule** page appears.
@@ -2669,12 +2669,12 @@ The evidence rule is created, [enabled](https://help.zscaler.com/dspm/managing-e
 
 [Image: The Storage Type page to specify the storage bucket details for storing evidence details]
 
-On the **Data Center Association** tab:
+On the **Service Location Association** tab:
 
-1. **Data Center**: Select the on-premises data centers to associate with this evidence rule. See image.
+1. **Service Location**: Select the on-premises service locations to associate with this evidence rule. See image.
 2. Click **Next**.
 
-[Image: The Data Center Association page to choose data centers to be associated with the evidence rule]
+[Image: The Service Location Association page to choose service locations to be associated with the evidence rule]
 
 On the **Apply Changes** tab:
 
@@ -2820,13 +2820,13 @@ By default, the **All DLP Engines** option is selected.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/adding-ldap-server","lastmod":"2026-09-28T00:40Z","nid":"1540321"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/adding-ldap-server","lastmod":"2026-12-02T05:54Z","nid":"1540321"} -->
 ## Adding an LDAP Server
 
 - Source: https://help.zscaler.com/dspm/adding-ldap-server
 - Product: Data Security Posture Management
 - Path: Data Security Posture Management Help > Service Registration > LDAP Servers > Adding an LDAP Server
-- Last modified: 2026-09-28T00:40Z
+- Last modified: 2026-12-02T05:54Z
 - Summary: Information on how to add an LDAP servers in the Zscaler Admin Console.
 
 A [Lightweight Directory Access Protocol (LDAP) server](https://help.zscaler.com/dspm/about-service-registration) enables DSPM to scan and discover identities (users, groups, and computer accounts) that have permissions to access sensitive data. Adding an LDAP server allows DSPM to discover identity and entitlement data stored in the LDAP server, which is required for scanning and analyzing permissions on file shares to map user access and identify potential security risks accurately.
@@ -2847,8 +2847,8 @@ To add an LDAP server:
     2. **Username**: Enter the username.
     3. **Password**: Enter the password.
   4. **Root CA Cert (Optional)**: If your LDAP server uses a certificate, upload the PEM file to verify the LDAP server's SSL certificate for secure connection.
-  5. **Data Center Association**:
-    - **Data Center**: Select the [data center](https://help.zscaler.com/dspm/about-data-center) associated with the LDAP server.
+  5. **Service Location Association**:
+    - **Service Location**: Select the [service location](https://help.zscaler.com/dspm/about-data-center) associated with the LDAP server.
 4. Click **Save**.
 
 The LDAP server is displayed on the **LDAP Servers** tab on the [Service Registration](https://help.zscaler.com/dspm/about-service-registration#ldap-server) page. You can select this server when [adding an on-premises file server](https://help.zscaler.com/dspm/adding-premises-file-servers) to analyze entitlements assigned to identities in SMB file shares.
@@ -3118,13 +3118,13 @@ If all the details are accurate, you are directed to the [Connect to the Organiz
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/adding-premises-file-servers","lastmod":"2026-09-28T00:41Z","nid":"1532037"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/adding-premises-file-servers","lastmod":"2026-12-02T05:54Z","nid":"1532037"} -->
 ## Adding an On-Premises File Server
 
 - Source: https://help.zscaler.com/dspm/adding-premises-file-servers
 - Product: Data Security Posture Management
 - Path: Data Security Posture Management Help > Service Registration > On-Premises File Servers > Adding an On-Premises File Server
-- Last modified: 2026-09-28T00:41Z
+- Last modified: 2026-12-02T05:54Z
 - Summary: Information on how to add an on-premises file servers in the Zscaler Admin Console.
 
 You can add an [on-premises file servers](https://help.zscaler.com/dspm/about-service-registration) to DSPM. DSPM scans the data assets for sensitive data and identifies any potential security posture risks.
@@ -3134,7 +3134,7 @@ You can add an [on-premises file servers](https://help.zscaler.com/dspm/about-se
 Before adding an on-premises file server to DSPM, ensure the following prerequisites are met:
 
 - Integrate an on-premises scanner with DSPM to enable scanning of on-premises file servers. To learn more, see [Adding or Deleting a Scanner Integration](https://help.zscaler.com/dspm/adding-premises-scanner-integration).
-- Create an on-premises data center and associate it with the configured on-premises scanner. To learn more, see [Adding an On-Premises Data Center](https://help.zscaler.com/dspm/adding-premises-data-center).
+- Create an on-premises service location and associate it with the configured on-premises scanner. To learn more, see [Adding an On-Premises Service Location](https://help.zscaler.com/dspm/adding-premises-data-center).
 - Configure the Network File System (NFS) client on the scanner host before you add NFS-based file servers. To learn more, see [Configuring the NFS Client](https://help.zscaler.com/dspm/configuring-nfs-client).
 - Add a Lightweight Directory Access Protocol (LDAP) server for DSPM to map identities to file share entitlements. To learn more, see [Adding an LDAP Server](https://help.zscaler.com/dspm/adding-ldap-server).
 
@@ -3178,9 +3178,9 @@ To add an on-premises file server:
     | Group IDs | Available only when AUTH_SYS is selected as the Authentication Type. |
   4. **LDAP Server** (available only when **SMB** is selected as the protocol):
     - **Server (Optional)**: Select the registered LDAP server for the on-premises file server.
-  5. **Data Center Association**:
-    1. **Data Center**: Select the [data center](https://help.zscaler.com/dspm/about-data-center) where the file server is located.
-    2. **Location**: This field is autopopulated based on the data center selection.
+  5. **Service Location Association**:
+    1. **Service Location**: Select the [service location](https://help.zscaler.com/dspm/about-data-center) where the file server is located.
+    2. **Location**: This field is autopopulated based on the service location selection.
 4. Click **Save**. The **Add On-Premises File Server** confirmation window appears.
 5. In the**Add On-Premises File Server** confirmation window, read the message, and then click **Confirm and Save**. See image.
 
@@ -3431,13 +3431,13 @@ For the **Authentication Type**, select any of the following:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/adding-unmanaged-database","lastmod":"2026-09-28T00:40Z","nid":"1517566"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/adding-unmanaged-database","lastmod":"2026-12-02T05:54Z","nid":"1517566"} -->
 ## Adding Unmanaged Databases
 
 - Source: https://help.zscaler.com/dspm/adding-unmanaged-database
 - Product: Data Security Posture Management
 - Path: Data Security Posture Management Help > Service Registration > Unmanaged Databases > Adding Unmanaged Databases
-- Last modified: 2026-09-28T00:40Z
+- Last modified: 2026-12-02T05:54Z
 - Summary: Information about how to add an unmanaged database server in the Zscaler Admin Console.
 
 You can add an [unmanaged database server](https://help.zscaler.com/dspm/about-unmanaged-database) to DSPM. DSPM scans the unmanaged databases for sensitive data and identifies any potential security posture risks.
@@ -3515,7 +3515,7 @@ The unmanaged database servers are added and displayed on the [Unmanaged Databas
 
 [Image: The Upload Database Servers window displays the uploaded template file, with an annotation around the Upload button]
 
-- **Data Center**: The name of the data center where the database server is located.
+- **Service Location**: The name of the service location where the database server is located.
 - **Database Server Name**: A unique name for the database server.
 - **Database Version**: The version of the database server.
 - **Connection String**: The connection string required to connect to the database server.
@@ -3588,10 +3588,10 @@ See image.
 
 See image.
 
-In the **Data Center Information** section:
+In the **Service Location Information** section:
 
-1. **Data Center**: Select the name of the data center where the database server is located.
-2. **Location**: This is automatically populated based on the selected data center. See image. If the data center has on-premises scanners, then the **On-Premise Scanner** section is automatically populated with the available integrations. If not, integrate an on-premises scanner with the data center. To learn more, see [Adding or Deleting a Scanner Integration](https://help.zscaler.com/dspm/adding-or-deleting-scanner-integration). See image.
+1. **Service Location**: Select the name of the service location where the database server is located.
+2. **Location**: This is automatically populated based on the selected service location. See image. If the service location has on-premises scanners, then the **On-Premise Scanner** section is automatically populated with the available integrations. If not, integrate an on-premises scanner with the service location. To learn more, see [Adding or Deleting a Scanner Integration](https://help.zscaler.com/dspm/adding-or-deleting-scanner-integration). See image.
 
 1. **Username** (for SCRAM Authentication only): Enter the MongoDB username that DSPM uses to connect to the database.
 2. **Password Secret (ARN**or **URI)** (for SCRAM Authentication only): Enter the unique identifier for the secret that contains the password for the specified username.
@@ -3632,9 +3632,9 @@ See image.
 
 [Image: Authentication details for HashiCorp Vault, endpoint, username, and key vault URI]
 
-[Image: Configure on-premises scanner to add data center and cloud details]
+[Image: Configure on-premises scanner to add service location and cloud details]
 
-[Image: Add Unmanaged Database Server drawer to choose the data center and respective location]
+[Image: Add Unmanaged Database Server drawer to choose the service location and respective location]
 
 [Image: Add Unmanaged Database Server drawer to select Cloud or On-Premises database server type]
 
@@ -7604,20 +7604,20 @@ To configure a scan rule for on-premises file servers, complete the following st
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/configuring-scan-rule-premises-unmanaged-databases","lastmod":"2026-09-30T21:36Z","nid":"1525996"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/configuring-scan-rule-premises-unmanaged-databases","lastmod":"2026-12-02T05:55Z","nid":"1525996"} -->
 ## Configuring Scan Rule for On-Premises Unmanaged Databases
 
 - Source: https://help.zscaler.com/dspm/configuring-scan-rule-premises-unmanaged-databases
 - Product: Data Security Posture Management
 - Path: Data Security Posture Management Help > Scan Rules > Configuring Scan Rule for On-Premises Unmanaged Databases
-- Last modified: 2026-09-30T21:36Z
+- Last modified: 2026-12-02T05:55Z
 - Summary: How to configure the scan rule for on-premises unmanaged databases in the Zscaler Admin Console.
 
 You can configure the scan rule to scan on-premises unmanaged databases. DSPM scans the databases for any sensitive data and vulnerabilities and displays the scan results on the [Resource Inventory page](https://help.zscaler.com/dspm/about-resource-inventory).
 
 ## Prerequisites
 
-Before configuring the scan rule, you need to configure the on-premises data center. To learn more, see [About On-Premises Data Centers](https://help.zscaler.com/dspm/about-data-center).
+Before configuring the scan rule, you need to configure the on-premises service location. To learn more, see [About On-Premises Service Locations](https://help.zscaler.com/dspm/about-data-center).
 
 ## Configuring Scan Rule
 
@@ -9482,13 +9482,13 @@ To download the reports:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/dspm-modules","lastmod":"2026-07-20T21:06Z","nid":"1486711"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/dspm-modules","lastmod":"2026-12-02T05:54Z","nid":"1486711"} -->
 ## DSPM Modules
 
 - Source: https://help.zscaler.com/dspm/dspm-modules
 - Product: Data Security Posture Management
 - Path: Data Security Posture Management Help > DSPM Modules
-- Last modified: 2026-07-20T21:06Z
+- Last modified: 2026-12-02T05:54Z
 - Summary: Information about the modules and global modules available in DSPM.
 
 The features available in DSPM are classified as modules and global modules. Users can view and access data in these modules depending on their roles and permissions. To learn more, see [About Access Roles](https://help.zscaler.com/dspm/about-access-roles).
@@ -9508,7 +9508,7 @@ Data is not segregated by cloud accounts and these modules are not associated wi
 - Sensitive Data Settings
 - Data Posture Policies
 - Evidence Settings
-- Data Center Management
+- Service Location Management
 - Integrations
 - Roles Management
 - SaaS Applications
@@ -9720,13 +9720,13 @@ To delete an investigation:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/editing-or-deleting-ldap-servers","lastmod":"2026-09-28T00:40Z","nid":"1540322"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/editing-or-deleting-ldap-servers","lastmod":"2026-12-02T05:54Z","nid":"1540322"} -->
 ## Editing or Deleting LDAP Servers
 
 - Source: https://help.zscaler.com/dspm/editing-or-deleting-ldap-servers
 - Product: Data Security Posture Management
 - Path: Data Security Posture Management Help > Service Registration > LDAP Servers > Editing or Deleting LDAP Servers
-- Last modified: 2026-09-28T00:40Z
+- Last modified: 2026-12-02T05:54Z
 - Summary: Information on how to edit or delete LDAP Servers in the Zscaler Admin Console.
 
 You can modify or delete an LDAP server as required.
@@ -9750,8 +9750,8 @@ To edit an LDAP server:
     2. **Username**: Update the username used to authenticate access to the LDAP server.
     3. **Password**: Update the password associated with the username.
   4. **Root CA Cert (Optional)**: If your LDAP server uses a certificate, update the PEM file to verify the LDAP server's SSL certificate for secure connections.
-  5. **Data Center Association**:
-    1. **Data Center**: Choose the [data center](https://help.zscaler.com/dspm/about-data-center) associated with the LDAP server.
+  5. **Service Location Association**:
+    1. **Service Location**: Choose the [service location](https://help.zscaler.com/dspm/about-data-center) associated with the LDAP server.
 5. Click **Save**.
 
 The LDAP server is updated.
@@ -12684,101 +12684,101 @@ To change the policy severity:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/managing-premises-data-center","lastmod":"2026-09-17T21:14Z","nid":"1526566"} -->
-## Managing an On-Premises Data Center
+<!-- ZS-ARTICLE {"url":"/dspm/managing-premises-data-center","lastmod":"2026-12-02T05:55Z","nid":"1526566"} -->
+## Managing an On-Premises Service Location
 
 - Source: https://help.zscaler.com/dspm/managing-premises-data-center
 - Product: Data Security Posture Management
-- Path: Data Security Posture Management Help > On-Premises Data Centers and Scanners > On-Premises Data Centers > Managing an On-Premises Data Center
-- Last modified: 2026-09-17T21:14Z
-- Summary: Information about how to manage an on-premises data center in the Zscaler Admin Console
+- Path: Data Security Posture Management Help > On-Premises Data Centers and Scanners > On-Premises Data Centers > Managing an On-Premises Service Location
+- Last modified: 2026-12-02T05:55Z
+- Summary: Information about how to manage an on-premises service location in the Zscaler Admin Console
 
-You can add, modify, or delete [on-premises data centers](https://help.zscaler.com/dspm/about-data-center) on DSPM as required.
+You can add, modify, or delete [on-premises service locations](https://help.zscaler.com/dspm/about-data-center) on DSPM as required.
 
 ## Prerequisites
 
 Make sure the following prerequisites are met:
 
-- [Onboard the account using a custom model](https://help.zscaler.com/dspm/onboarding-microsoft-azure-tenant#SelectNetworkConfiguration) to establish network connectivity to the on-premises data center.
+- [Onboard the account using a custom model](https://help.zscaler.com/dspm/onboarding-microsoft-azure-tenant#SelectNetworkConfiguration) to establish network connectivity to the on-premises service location.
 - Modify security groups to allow connections from the scanner or orchestrator subnets.
 - Create a [custom role with required permissions to configure SQL authentication.](https://help.zscaler.com/dspm/configuring-sql-authentication-unmanaged-databases)
-- Provide SQL connection strings and authentication credentials for our solution to access the on-premises data centers.
+- Provide SQL connection strings and authentication credentials for our solution to access the on-premises service locations.
 
-## Adding On-Premises Data Center
+## Adding On-Premises Service Location
 
-To add an on-premises data center to scan for sensitive data and posture risks:
+To add an on-premises service location to scan for sensitive data and posture risks:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Security** > **DSPM** > **On-Premises Data Centers**.
-2. On the **On-Premises Data Centers** page, click **Add Data Center**. See image. The **Add New On-Premises Data Center** drawer appears.
-3. In the **Add New On-Premises Data Center** drawer: See image.
-  - Data Center
-  - Connect Scanners to the Data Center
-4. Click **Save**. The **Add Data Center** window appears.
-5. In the **Add Data Center** window, click **Confirm and Save**. See image.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Security** > **DSPM** > **On-Premises Service Locations**.
+2. On the **On-Premises Service Locations** page, click **Add Service Location**. See image. The **Add New On-Premises Service Location** drawer appears.
+3. In the **Add New On-Premises Service Location** drawer: See image.
+  - Service Location
+  - Connect Scanners to the Service Location
+4. Click **Save**. The **Add Service Location** window appears.
+5. In the **Add Service Location** window, click **Confirm and Save**. See image.
 
-The on-premises data center is added and displayed on the [On-Premises Data Centers](https://help.zscaler.com/dspm/about-data-center) page.
+The on-premises service location is added and displayed on the [On-Premises Service Locations](https://help.zscaler.com/dspm/about-data-center) page.
 
-To configure scan settings to scan the sensitive data in the on-premises data center, see [Configuring Scan Settings for On-Premises Data Center](https://help.zscaler.com/dspm/configuring-scan-settings-premise-unmanaged-database).
+To configure scan settings to scan the sensitive data in the on-premises service location, see [Configuring Scan Settings for On-Premises Service Location](https://help.zscaler.com/dspm/configuring-scan-settings-premise-unmanaged-database).
 
-1. **Data Center Name**: Enter a unique name for the on-premises data center.
-2. **Location**: Search for and select the region where the data center is located.
-3. **Business Unit**: Assign the [business unit](https://help.zscaler.com/dspm/about-business-units) to the data center.
+1. **Service Location Name**: Enter a unique name for the on-premises service location.
+2. **Location**: Search for and select the region where the service location is located.
+3. **Business Unit**: Assign the [business unit](https://help.zscaler.com/dspm/about-business-units) to the service location.
 
-**Select On-Premises Scanner Integration**: Select an existing [on-premises scanner integration](https://help.zscaler.com/dspm/about-premises-scanner-integrations) to connect with the data center.
+**Select On-Premises Scanner Integration**: Select an existing [on-premises scanner integration](https://help.zscaler.com/dspm/about-premises-scanner-integrations) to connect with the service location.
 
-[Image: Add Data Center confirmation window for data centers with an annotation around Confirm and Save button]
+[Image: Add Service Location confirmation window for service locations with an annotation around Confirm and Save button]
 
-[Image: Adding a new on-premises data center with required fields to add a data center]
+[Image: Adding a new on-premises service location with required fields to add a service location]
 
-[Image: On-Premises Data Centers page with an annotation around the Add Data Center button]
+[Image: On-Premises Service Locations page with an annotation around the Add Service Location button]
 
-## Editing an On-Premises Data Center
+## Editing an On-Premises Service Location
 
-To edit an on-premises data center:
+To edit an on-premises service location:
 
-1. Go to **Data Security** > **DSPM** > **On-Premises Data Centers**.
-2. Do one of the following: The **Edit Data Center** window appears.
-  - Click **Actions** (), and select **Edit** for the required data center. See image.
-  - Click the name of the data center to go to the [On-Premises Data Center details](https://help.zscaler.com/dspm/about-data-center) page, then click **Actions** and select **Edit**. See image.
-3. In the **Edit Data Center** window, click **Proceed** to continue. See image. The **Edit On-Premises Data Center** drawer appears.
-4. In the **Edit On-Premises Data Center** drawer, update the following: See image.
-  - **Business Unit**: Update the [business unit](https://help.zscaler.com/dspm/about-business-units) for the data center.
-  - **Connect Scanners to the Data Center**: Update the scanner integrations that must be linked to the data center.
-    - **Select On-Premises Scanner Integration**: Update an existing [on-premises scanner integration](https://help.zscaler.com/dspm/about-premises-scanner-integrations) to connect with the data center.
+1. Go to **Data Security** > **DSPM** > **On-Premises Service Locations**.
+2. Do one of the following: The **Edit Service Location** window appears.
+  - Click **Actions** (), and select **Edit** for the required service location. See image.
+  - Click the name of the service location to go to the [On-Premises Service Location details](https://help.zscaler.com/dspm/about-data-center) page, then click **Actions** and select **Edit**. See image.
+3. In the **Edit Service Location** window, click **Proceed** to continue. See image. The **Edit On-Premises Service Location** drawer appears.
+4. In the **Edit On-Premises Service Location** drawer, update the following: See image.
+  - **Business Unit**: Update the [business unit](https://help.zscaler.com/dspm/about-business-units) for the service location.
+  - **Connect Scanners to the Service Location**: Update the scanner integrations that must be linked to the service location.
+    - **Select On-Premises Scanner Integration**: Update an existing [on-premises scanner integration](https://help.zscaler.com/dspm/about-premises-scanner-integrations) to connect with the service location.
 5. Click **Save**.
 
-The on-premises data center is updated.
+The on-premises service location is updated.
 
-Changes made to the on-premises data center configuration only take effect at the next scheduled scan.
+Changes made to the on-premises service location configuration only take effect at the next scheduled scan.
 
-[Image: The on-premises data center page with information relating to the data center and cloud network association]
+[Image: The on-premises service location page with information relating to the service location and cloud network association]
 
-[Image: Confirm editing on-premises data center window]
+[Image: Confirm editing on-premises service location window]
 
-[Image: On-Premises Data Centers page with the Actions menu open, and showing the Edit option annotated]
+[Image: On-Premises Service Locations page with the Actions menu open, and showing the Edit option annotated]
 
-[Image: On-Premises Data Center details page with a highlighted edit icon]
+[Image: On-Premises Service Location details page with a highlighted edit icon]
 
-## Deleting an On-Premises Data Center
+## Deleting an On-Premises Service Location
 
-To delete an on-premises data center:
+To delete an on-premises service location:
 
-Deleting an on-premises data center is restricted if it is associated with any [unmanaged databases](https://help.zscaler.com/dspm/about-unmanaged-database). The **Delete** option is grayed out in such cases.
+Deleting an on-premises service location is restricted if it is associated with any [unmanaged databases](https://help.zscaler.com/dspm/about-unmanaged-database). The **Delete** option is grayed out in such cases.
 
-1. Go to **Data Security** > **DSPM** > **On-Premises Data Centers**.
-2. Do one of the following: The **Delete Data Center** window appears.
-  - Click **Actions** (), and select **Delete**for the required data center. See image.
-  - Click the name of the data center to go to the [On-Premises Data Center details](https://help.zscaler.com/dspm/about-data-center) page, then click **Actions** and select **Delete**. See image.
-3. In the **Delete Data Center** window, read the message, and then enter `CONFIRM` in the text box. See image.
+1. Go to **Data Security** > **DSPM** > **On-Premises Service Locations**.
+2. Do one of the following: The **Delete Service Location** window appears.
+  - Click **Actions** (), and select **Delete**for the required service location. See image.
+  - Click the name of the service location to go to the [On-Premises Service Location details](https://help.zscaler.com/dspm/about-data-center) page, then click **Actions** and select **Delete**. See image.
+3. In the **Delete Service Location** window, read the message, and then enter `CONFIRM` in the text box. See image.
 4. Click **Delete Server**.
 
-The on-premises data center is deleted from the Zscaler Admin Console.
+The on-premises service location is deleted from the Zscaler Admin Console.
 
-[Image: On-Premises Data Centers page with the Actions menu open, and showing the Delete option annotated]
+[Image: On-Premises Service Locations page with the Actions menu open, and showing the Delete option annotated]
 
 [Image: Data center details page with a highlighted delete icon]
 
-[Image: Confirming deletion of a data center]
+[Image: Confirming deletion of a service location]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -13027,13 +13027,13 @@ DSPM supports the vulnerability scanning of Azure accounts located in the follow
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/onboarding-aws-organization","lastmod":"2026-10-20T09:26Z","nid":"1474896"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/onboarding-aws-organization","lastmod":"2026-12-02T05:53Z","nid":"1474896"} -->
 ## Onboarding an AWS Organization
 
 - Source: https://help.zscaler.com/dspm/onboarding-aws-organization
 - Product: Data Security Posture Management
 - Path: Data Security Posture Management Help > Cloud Accounts Onboarding > AWS Cloud Accounts > AWS Organization > Onboarding an AWS Organization
-- Last modified: 2026-10-20T09:26Z
+- Last modified: 2026-12-02T05:53Z
 - Summary: Information on how to onboard an AWS organization in the Zscaler Admin Console.
 
 You can onboard an AWS organization and its associated accounts. DSPM monitors and [scans](https://help.zscaler.com/dspm/about-scan-settings) the [data stores](https://help.zscaler.com/dspm/supported-data-stores) (e.g., S3, EC2 instances, RDS instances and clusters) in the onboarded accounts to identify sensitive data and vulnerabilities.
@@ -13076,7 +13076,7 @@ To use the CloudFormation template:
   - **Stacks**: A collection of AWS resources that can be managed as a single unit. They are required to run the DSPM templates. To learn more, refer to the [AWS documentation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacks.html).
   - **StackSets**: An entity that allows you to create, update, or delete stacks across multiple AWS accounts and regions using a CloudFormation template. StackSets are required to run the DSPM templates. It also allows you to add a new region to an existing StackSet (e.g., add secondary regions for orchestrator setup). To learn more, refer to the [AWS documentation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stackinstances-create.html).
   - **Identity and Access Management (IAM) Roles**: IAM roles are entities that assign specific permissions to allow trusted identities to perform actions in AWS. To learn more, refer to the [AWS documentation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html).
-  - **Subnet**: A subnet is a range of IP addresses in your VPC that can be connected to the internet, other VPCs, or data centers. To learn more, refer to the [AWS documentation](https://docs.aws.amazon.com/vpc/latest/userguide/how-it-works.html).
+  - **Subnet**: A subnet is a range of IP addresses in your VPC that can be connected to the internet, other VPCs, or service locations. To learn more, refer to the [AWS documentation](https://docs.aws.amazon.com/vpc/latest/userguide/how-it-works.html).
 - Create the following IAM roles in the orchestrator account to establish a trust relationship between the orchestrator account and target accounts. The IAM roles are required to create stacks and StackSets that are used to deploy the DSPM template in the AWS organization.
   - AWSCloudFormationStackSetAdministrationRole
   - AWSCloudFormationStackSetExecutionRole
@@ -14654,13 +14654,13 @@ To onboard an AWS account:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/predefined-roles-and-permissions","lastmod":"2026-10-09T07:06Z","nid":"1474986"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/predefined-roles-and-permissions","lastmod":"2026-12-02T05:54Z","nid":"1474986"} -->
 ## Predefined DSPM Roles and Permissions
 
 - Source: https://help.zscaler.com/dspm/predefined-roles-and-permissions
 - Product: Data Security Posture Management
 - Path: Data Security Posture Management Help > Role Management > Predefined DSPM Roles and Permissions
-- Last modified: 2026-10-09T07:06Z
+- Last modified: 2026-12-02T05:54Z
 - Summary: Information about predefined roles and permissions in the Zscaler Admin Console.
 
 DSPM provides the following set of predefined [roles](https://help.zscaler.com/dspm/about-roles) and permissions that you can assign to [users](https://help.zscaler.com/zidentity/about-users).
@@ -14717,7 +14717,7 @@ Users with a View-Only Administrator role cannot perform any create, update, and
 | Sensitive Data Settings | Edit Sensitive Data Settings; View Sensitive Data Settings |
 | Alerts Settings / Alert Ignore Rules | Add Cloud Ignore Rule; Delete Cloud Ignore Rule; Edit Cloud Ignore Rule; Enable or Disable Cloud Ignore Rule; View Cloud Ignore Rule |
 | Alerts Settings / Notifications | Add Cloud Notification Rule; Delete Cloud Notification Rule; Edit Cloud Notification Rule; Enable/Disable Cloud Notification Rule; View Cloud Notification Rule |
-| Data Center Management | Create Data Center; Delete Data Center; Edit Data Center; View Data Center |
+| Service Location Management | Create Service Location; Delete Service Location; Edit Service Location; View Service Location |
 | Unmanaged Databases | Add Unmanaged Database; Delete Unmanaged Database; Edit Unmanaged Database; View Unmanaged Database |
 | SaaS Applications | Delete SaaS Application; Add SaaS Application; Edit SaaS Application; View SaaS Applications |
 | Integrations | Add Integrations; Edit Integrations; Delete Integrations; View Integrations |
@@ -14747,7 +14747,7 @@ Users with a View-Only Administrator role cannot perform any create, update, and
 | Evidence Settings | View Evidence Settings |
 | Business Unit Management | View Business Unit Management |
 | Cloud Accounts | View Cloud Accounts |
-| Data Center Management | View Data Center |
+| Service Location Management | View Service Location |
 | Unmanaged Databases | View Unmanaged Databases |
 | SaaS Applications | View SaaS Applications |
 | Integrations | View Integrations |
@@ -14780,7 +14780,7 @@ Users with a View-Only Administrator role cannot perform any create, update, and
 | Alerts Settings / Alert Ignore Rules | Delete Cloud Ignore Rule; Edit Cloud Ignore Rule; Enable/Disable Cloud Ignore Rule; Add Cloud Ignore Rule; View Cloud Ignore Rule |
 | Scan Settings | Start/Stop Scan; Edit Scan Settings; View Scan Settings |
 | Integrations | View Integrations |
-| Data Center Management | View Data Center |
+| Service Location Management | View Service Location |
 | Cloud Accounts | View Cloud Accounts |
 | Business Unit Management | View Business Unit Management |
 | Unmanaged Databases | View Unmanaged Databases |
@@ -14791,7 +14791,7 @@ Users with a View-Only Administrator role cannot perform any create, update, and
 | Onpremises Scanners | Edit Onpremises Scanner; Delete Onpremises Scanner; View Onpremises Scanner |
 | Scan Management | Add Model Scan Integrations; Edit Model Scan Integrations; Delete Model Scan Integrations; View Model Scan Integrations |
 | Business Unit Management | Add Business Unit; Delete Business Unit; Edit Business Unit; View Business Unit Management |
-| Data Center Management | Create Data Center; Delete Data Center; Edit Data Center; View Data Center |
+| Service Location Management | Create Service Location; Delete Service Location; Edit Service Location; View Service Location |
 | Integrations | Delete Integrations; Add Integrations; Edit Integrations; View Integrations |
 | Evidence Settings | Edit Evidence Settings; Delete Evidence Settings; View Evidence Settings |
 | Cloud Accounts | Delete Account; Add Account; Configure Monitoring Scope; Business Unit Mapping; Change Application Details; Manage Cloud Trail; Update GCP Service Account Key; Acknowledge Template Notification; Configure New Orchestrator; Update GCP Service Account; View Cloud Accounts |
@@ -14845,7 +14845,7 @@ Users with a View-Only Administrator role cannot perform any create, update, and
 | SaaS Applications | View SaaS Applications |
 | Cloud Accounts | View Cloud Accounts |
 | Integrations | View Integrations |
-| Data Center Management | View Data Center |
+| Service Location Management | View Service Location |
 | Report Management | Delete Report; Save Report |
 
 | Modules | Permissions |
@@ -14949,13 +14949,13 @@ This article provides a summary of all new features and enhancements for Posture
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/release-upgrade-summary-2025","lastmod":"2026-04-27T23:25Z","nid":"1515701"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/release-upgrade-summary-2025","lastmod":"2026-12-02T05:59Z","nid":"1515701"} -->
 ## Release Upgrade Summary (2025)
 
 - Source: https://help.zscaler.com/dspm/release-upgrade-summary-2025
 - Product: Data Security Posture Management
 - Path: Data Security Posture Management Help > Release Notes > Release Upgrade Summary (2025)
-- Last modified: 2026-04-27T23:25Z
+- Last modified: 2026-12-02T05:59Z
 - Summary: DSPM Release Upgrade Summary for service updates deployed in 2025.
 
 This article provides a summary of all new features and enhancements for DSPM. To see scheduled maintenance updates for your cloud, visit the [Trust Portal](https://trust.zscaler.com/).
@@ -14963,13 +14963,13 @@ This article provides a summary of all new features and enhancements for DSPM. T
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/release-upgrade-summary-2026","lastmod":"2026-10-06T18:45Z","nid":"1534312"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/release-upgrade-summary-2026","lastmod":"2026-12-02T05:59Z","nid":"1534312"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/dspm/release-upgrade-summary-2026
 - Product: Data Security Posture Management
 - Path: Data Security Posture Management Help > Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-10-06T18:45Z
+- Last modified: 2026-12-02T05:59Z
 - Summary: DSPM Release Upgrade Summary for service updates deployed in 2026.
 
 This article provides a summary of all new features and enhancements for DSPM. To see scheduled maintenance updates for your cloud, visit the [Trust Portal](https://trust.zscaler.com/).

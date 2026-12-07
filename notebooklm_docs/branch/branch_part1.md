@@ -1,8 +1,8 @@
 # Zscaler Help — Branch / Cellular / Cloud Connector (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-04 00:46 UTC
-Articles in this file: 183
+Generated: 2026-12-07 12:05 UTC
+Articles in this file: 185
 
 ---
 
@@ -224,6 +224,41 @@ Manage Microsoft AD objects on the Microsoft AD tab:
 
 ---
 
+<!-- ZS-ARTICLE {"url":"/zero-trust-branch/about-zero-trust-branch-images","lastmod":"2026-11-30T04:53Z","nid":"1546950"} -->
+## About Zero Trust Branch Images
+
+- Source: https://help.zscaler.com/zero-trust-branch/about-zero-trust-branch-images
+- Product: Zero Trust Branch
+- Path: Zero Trust Branch Help > Deployment Preparation > Zero Trust Branch Images > About Zero Trust Branch Images
+- Last modified: 2026-11-30T04:53Z
+- Summary: Information on Zero Trust Branch images.
+
+Zero Trust Branch images allow you to deploy Zero Trust Branch virtual machines (VMs). These images provide a flexible deployment option for organizations that want to deploy Zero Trust Branch without relying on dedicated physical appliances.
+
+Zero Trust Branch Images provide the following benefits and enable you to:
+
+- Deploy Zero Trust Branch VMs using software images compatible with supported virtualization environments.
+- Achieve flexible deployment of Zero Trust Branch instances without requiring dedicated physical appliances.
+
+## About the ZTB Images Page
+
+On the ZTB Images page (Zero Trust Branch > Resources > ZTB Images), you can do the following:
+
+1. Search for specific images using the image file name.
+2. Filter images by file type.
+3. View the available images in the table. For each image, you can view:
+  - **File**: The name of the image file.
+  - **Version**: The software version associated with the image.
+  - **Release Date**: The date and time when the image was released.
+4. Download a copy of the image or copy its link.
+5. Select the number of entries to display per page.
+6. Navigate between pages using the pagination controls.
+
+[Image: About ZTB Images page]
+<!-- /ZS-ARTICLE -->
+
+---
+
 <!-- ZS-ARTICLE {"url":"/zero-trust-branch/adding-app-connector-site","lastmod":"2026-11-12T05:01Z","nid":"1529430"} -->
 ## Adding App Connectors to a Site
 
@@ -309,16 +344,16 @@ To add a BGP configuration:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-branch/adding-hub","lastmod":"2026-10-07T21:06Z","nid":"1525471"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-branch/adding-hub","lastmod":"2026-12-02T06:56Z","nid":"1525471"} -->
 ## Adding a Hub
 
 - Source: https://help.zscaler.com/zero-trust-branch/adding-hub
 - Product: Zero Trust Branch
 - Path: Zero Trust Branch Help > Zero Trust SD-WAN > Adding a Hub
-- Last modified: 2026-10-07T21:06Z
+- Last modified: 2026-12-02T06:56Z
 - Summary: Adding a hub in Zero Trust Branch.
 
-Hubs can be physical or virtual Zero Trust Branch appliances. They are typically deployed in your data center. Launch hubs using the same image as the Zero Trust Branch appliance.
+Hubs can be physical or virtual Zero Trust Branch appliances. They are typically deployed in your service location. Launch hubs using the same image as the Zero Trust Branch appliance.
 
 Routed tunnel hubs cannot be deployed in a public cloud.
 
@@ -344,13 +379,13 @@ To add a new hub:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-branch/adding-objects","lastmod":"2026-11-12T04:59Z","nid":"1533897"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-branch/adding-objects","lastmod":"2026-12-02T06:57Z","nid":"1533897"} -->
 ## Adding Objects
 
 - Source: https://help.zscaler.com/zero-trust-branch/adding-objects
 - Product: Zero Trust Branch
 - Path: Zero Trust Branch Help > Deployment Preparation > Objects > Adding Objects
-- Last modified: 2026-11-12T04:59Z
+- Last modified: 2026-12-02T06:57Z
 - Summary: How to create an object in the Zscaler Admin Console.
 
 Zero Trust Branch supports several different types of objects (e.g., devices, networks, ports, DNS gateways, etc.). You can add groups of objects and enforce security policies dynamically to prevent lateral movement of threats.
@@ -422,11 +457,11 @@ In the **Add Internet & SaaS Gateway** drawer:
 - **Name**: Enter a name for the Internet & SaaS gateway.
 - **Primary Service Edge**: Select one of the following options:
   - **Automatic**: Select this to automatically select an Internet & SaaS Service Edge.
-  - **Manual**: Select this to manually choose an Internet & SaaS Service Edge from the available data centers and select the data center from the drop-down menu. The option to select data centers is available only for Zero Trust Branch appliances running version 8.3.0 or later.
+  - **Manual**: Select this to manually choose an Internet & SaaS Service Edge from the available service locations and select the service location from the drop-down menu. The option to select service locations is available only for Zero Trust Branch appliances running version 8.3.0 or later.
   - **Override**: Select this to choose a specific Internet & SaaS Service Edge and enter its IP address or FQDN.
 - **Secondary Service Edge**: Select one of the following options:
   - **Automatic**: Select this to automatically select an Internet & SaaS Service Edge.
-  - **Manual**: Select this to manually choose an Internet & SaaS Service Edge from the available data centers and select the data center from the drop-down menu. The option to select data centers is available only for Zero Trust Branch appliances running version 8.3.0 or later.
+  - **Manual**: Select this to manually choose an Internet & SaaS Service Edge from the available service locations and select the service location from the drop-down menu. The option to select service locations is available only for Zero Trust Branch appliances running version 8.3.0 or later.
   - **Override**: Select this to choose a specific Internet & SaaS Service Edge and enter its IP address or FQDN.
 - **On Failure**: Select one of the following options:
   - **Fail-Close (Drop)**: Drop outbound traffic when both Service Edges are unreachable to prevent uninspected traffic.
@@ -539,16 +574,16 @@ You can reference SaaS Apps objects as destination criteria when creating [secur
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-branch/configuring-custom-internet-saas-gateway-zero-trust-branch","lastmod":"2026-09-30T11:57Z","nid":"1543238"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-branch/configuring-custom-internet-saas-gateway-zero-trust-branch","lastmod":"2026-12-02T06:57Z","nid":"1543238"} -->
 ## Configuring a Custom Internet & SaaS Gateway in Zero Trust Branch
 
 - Source: https://help.zscaler.com/zero-trust-branch/configuring-custom-internet-saas-gateway-zero-trust-branch
 - Product: Zero Trust Branch
 - Path: Zero Trust Branch Help > Zero Trust SD-WAN > Configuring a Custom Internet & SaaS Gateway in Zero Trust Branch
-- Last modified: 2026-09-30T11:57Z
+- Last modified: 2026-12-02T06:57Z
 - Summary: Information on how to configure custom Internet & SaaS (ZIA) gateways in the Zscaler Admin Console.
 
-When provisioning Zero Trust Branch appliances, the appliances automatically select the nearest primary and secondary data centers to establish a DTLS/TLS tunnel. If DTLS is blocked, the appliance's Internet & SaaS (ZIA) gateway fails back to TLS. After DTLS is restored, the gateway switches back to DTLS. If the primary tunnel fails, the appliance automatically switches to the secondary tunnel. Also, the appliance's Internet & SaaS gateway defaults to fail-close upon failure.
+When provisioning Zero Trust Branch appliances, the appliances automatically select the nearest primary and secondary service locations to establish a DTLS/TLS tunnel. If DTLS is blocked, the appliance's Internet & SaaS (ZIA) gateway fails back to TLS. After DTLS is restored, the gateway switches back to DTLS. If the primary tunnel fails, the appliance automatically switches to the secondary tunnel. Also, the appliance's Internet & SaaS gateway defaults to fail-close upon failure.
 
 Zscaler supports automatic Internet & SaaS DTLS connectivity for appliances with Zero Trust Branch version 8.1.2 and later.
 
@@ -571,11 +606,11 @@ In the Zscaler Admin Console, use the following steps to add an Internet & SaaS 
   - **Name**: Enter a user-friendly name for the gateway.
   - **Primary Service Edge**: Select the primary proxy for the gateway.
     - **Automatic**: Forwards traffic through an automatic proxy.
-    - **Manual**: Forwards traffic through the selected data centers, but is supported for Internet & SaaS subdomains only.
+    - **Manual**: Forwards traffic through the selected service locations, but is supported for Internet & SaaS subdomains only.
     - **Override**: Forwards traffic through the specified IP address or domain name.
   - **Secondary Service Edge**: Select the secondary proxy for the gateway. This is used when the primary proxy is unreachable. The secondary proxy becomes the primary proxy upon confirmation of reachability.
     - **Automatic**: Forwards traffic through an automatic proxy.
-    - **Manual**: Forwards traffic through the selected data centers, but is supported for Internet & SaaS subdomains only.
+    - **Manual**: Forwards traffic through the selected service locations, but is supported for Internet & SaaS subdomains only.
     - **Override**: Forwards traffic through the specified IP address or domain name.
   - **On Failure**: Choose how to handle the traffic when both primary and secondary proxies defined in this gateway are unreachable.
     - **Fail-Close (Drop)**: Drops the traffic when both proxies are unreachable.
@@ -1359,16 +1394,16 @@ Proxmox simulates endpoints that are microsegmented by the ZT800 appliance and c
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-branch/configuring-zero-trust-branch-site-site-connectivity-over-routed-tunnels","lastmod":"2026-11-10T20:06Z","nid":"1532667"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-branch/configuring-zero-trust-branch-site-site-connectivity-over-routed-tunnels","lastmod":"2026-12-02T06:56Z","nid":"1532667"} -->
 ## Configuring Zero Trust Branch Site-to-Site Connectivity Over Routed Tunnels
 
 - Source: https://help.zscaler.com/zero-trust-branch/configuring-zero-trust-branch-site-site-connectivity-over-routed-tunnels
 - Product: Zero Trust Branch
 - Path: Zero Trust Branch Help > Zero Trust SD-WAN > Configuring Zero Trust Branch Site-to-Site Connectivity Over Routed Tunnels
-- Last modified: 2026-11-10T20:06Z
+- Last modified: 2026-12-02T06:56Z
 - Summary: Information about configuring legacy applications running in branches for direct site-to-site connectivity.
 
-Routed tunnels provide a secure way to connect branch locations over IP networks. Some applications, like VoIP phones, TACACS+, and Active FTP running in branches require direct source IP address visibility. Zscaler Zero Trust Branch supports remote site connectivity over Zero Trust Branch Routed Tunnels (RTs) and preserves the IP addresses required for these applications to function. The applications are deployed in a hub-and-spoke architecture, where a physical or virtual Zero Trust Branch appliance in a data center (the hub) and Zero Trust Branch appliances in the branch offices (the spokes) connect via the RTs. RTs use state cryptography to secure connections and are easy to implement.
+Routed tunnels provide a secure way to connect branch locations over IP networks. Some applications, like VoIP phones, TACACS+, and Active FTP running in branches require direct source IP address visibility. Zscaler Zero Trust Branch supports remote site connectivity over Zero Trust Branch Routed Tunnels (RTs) and preserves the IP addresses required for these applications to function. The applications are deployed in a hub-and-spoke architecture, where a physical or virtual Zero Trust Branch appliance in a service location (the hub) and Zero Trust Branch appliances in the branch offices (the spokes) connect via the RTs. RTs use state cryptography to secure connections and are easy to implement.
 
 Contact the Zscaler Account team for guidance on hub positioning.
 
@@ -1414,7 +1449,7 @@ Perform the following steps to configure BGP and establish peering between the s
 - Step 6: Enable Sharing Over RTs
 - Step 7: Add a Policy-Based Routing Rule for the Spokes
 
-Hubs can be physical or virtual Zero Trust Branch appliances. They are typically deployed in your data center. Launch hubs using the same image as the Zero Trust Branch appliance.
+Hubs can be physical or virtual Zero Trust Branch appliances. They are typically deployed in your service location. Launch hubs using the same image as the Zero Trust Branch appliance.
 
 Routed tunnel hubs cannot be deployed in a public cloud.
 
@@ -2653,13 +2688,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-branch/deploying-zero-trust-branch-appliance","lastmod":"2026-11-20T08:23Z","nid":"1532526"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-branch/deploying-zero-trust-branch-appliance","lastmod":"2026-12-04T20:06Z","nid":"1532526"} -->
 ## Deploying a Zero Trust Branch Appliance
 
 - Source: https://help.zscaler.com/zero-trust-branch/deploying-zero-trust-branch-appliance
 - Product: Zero Trust Branch
 - Path: Zero Trust Branch Help > Installation > Deploying a Zero Trust Branch Appliance
-- Last modified: 2026-11-20T08:23Z
+- Last modified: 2026-12-04T20:06Z
 - Summary: Information about deploying a Zero Trust Branch appliance and passing traffic through it.
 
 You can deploy Zero Trust Branch to establish connectivity and pass traffic with minimal initial configuration. After activation:
@@ -3168,13 +3203,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-branch/deployment-overview","lastmod":"2026-11-01T20:22Z","nid":"1509391"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-branch/deployment-overview","lastmod":"2026-12-03T06:06Z","nid":"1509391"} -->
 ## Deployment Overview
 
 - Source: https://help.zscaler.com/zero-trust-branch/deployment-overview
 - Product: Zero Trust Branch
 - Path: Zero Trust Branch Help > Deployment > Deployment Overview
-- Last modified: 2026-11-01T20:22Z
+- Last modified: 2026-12-03T06:06Z
 - Summary: Information about deploying Zero Trust Branch appliances.
 
 Zscaler Zero Trust Branch has two components:
@@ -4260,13 +4295,37 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-branch/release-upgrade-summary-2025","lastmod":"2026-10-26T23:46Z","nid":"1506291"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-branch/obtaining-zero-trust-branch-images","lastmod":"2026-11-30T04:53Z","nid":"1546951"} -->
+## Obtaining Zero Trust Branch Images
+
+- Source: https://help.zscaler.com/zero-trust-branch/obtaining-zero-trust-branch-images
+- Product: Zero Trust Branch
+- Path: Zero Trust Branch Help > Deployment Preparation > Zero Trust Branch Images > Obtaining Zero Trust Branch Images
+- Last modified: 2026-11-30T04:53Z
+- Summary: How to obtain Zero Trust Branch images.
+
+You can download Zero Trust Branch images to deploy Zero Trust Branch virtual machines (VMs) in supported virtualization environments. Zscaler provides multiple Zero Trust Branch software images, allowing you to select and download the appropriate image for your deployment.
+
+To obtain a Zero Trust Branch image:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Branch**> **Resources**> **ZTB Images**. The **ZTB Images**page appears.
+2. Locate the required Zero Trust Branch image in the table. Zscaler provides images in ISO, VHD, and OVA formats. You can filter the table to display images in a specific format, and you can use the search field to find specific images by name.
+3. Click the **Download**icon and select an option: See image.
+  - **Download**: Downloads the image file.
+  - **Copy Link**: Copies the image download link to the clipboard.
+
+[Image: Option to download or copy link to Zero Trust Branch images]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zero-trust-branch/release-upgrade-summary-2025","lastmod":"2026-12-02T07:05Z","nid":"1506291"} -->
 ## Release Upgrade Summary (2025)
 
 - Source: https://help.zscaler.com/zero-trust-branch/release-upgrade-summary-2025
 - Product: Zero Trust Branch
 - Path: Zero Trust Branch Help > Release Notes > Release Upgrade Summary (2025)
-- Last modified: 2026-10-26T23:46Z
+- Last modified: 2026-12-02T07:05Z
 - Summary: Zero Trust Branch Release Upgrade Summary for service updates deployed in 2025.
 
 This article provides a summary of all new features and enhancements for Zero Trust Branch.
@@ -4276,13 +4335,13 @@ If you are upgrading across multiple versions, review the release notes for all 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-branch/release-upgrade-summary-2026","lastmod":"2026-11-27T17:45Z","nid":"1534294"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-branch/release-upgrade-summary-2026","lastmod":"2026-12-03T14:00Z","nid":"1534294"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/zero-trust-branch/release-upgrade-summary-2026
 - Product: Zero Trust Branch
 - Path: Zero Trust Branch Help > Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-11-27T17:45Z
+- Last modified: 2026-12-03T14:00Z
 - Summary: Zero Trust Branch Release Upgrade Summary for service updates deployed in 2026.
 
 This article provides a summary of all new features and enhancements for Zero Trust Branch.
@@ -4843,16 +4902,16 @@ You can also create notifications using the Ransomware Kill Switch. To learn mor
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-branch/understanding-bonding-interfaces","lastmod":"2026-08-31T20:53Z","nid":"1538749"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-branch/understanding-bonding-interfaces","lastmod":"2026-12-02T06:56Z","nid":"1538749"} -->
 ## Understanding Bonding Interfaces
 
 - Source: https://help.zscaler.com/zero-trust-branch/understanding-bonding-interfaces
 - Product: Zero Trust Branch
 - Path: Zero Trust Branch Help > Deployment Preparation > Templates > Bonding Interfaces > Understanding Bonding Interfaces
-- Last modified: 2026-08-31T20:53Z
+- Last modified: 2026-12-02T06:56Z
 - Summary: Information on bonding interfaces on the LAN side in Zero Trust Branch.
 
-Zero Trust Branch bonding interfaces empower organizations to seamlessly combine high availability, increased bandwidth, and streamlined network management in distributed branch, factory, and data center environments. The two bonding interfaces, ebond0 and ebond1, are logical interfaces created by combining multiple physical network interfaces (ports). By leveraging bonding interfaces, you can ensure that the traffic is load balanced and protected against link failures, while administrative overhead is greatly reduced through centralized, template-driven configuration.
+Zero Trust Branch bonding interfaces empower organizations to seamlessly combine high availability, increased bandwidth, and streamlined network management in distributed branch, factory, and service location environments. The two bonding interfaces, ebond0 and ebond1, are logical interfaces created by combining multiple physical network interfaces (ports). By leveraging bonding interfaces, you can ensure that the traffic is load balanced and protected against link failures, while administrative overhead is greatly reduced through centralized, template-driven configuration.
 
 The following are key benefits of using bonding interfaces:
 
@@ -4889,13 +4948,13 @@ The following diagram illustrates the topology for Zero Trust Branch bonding int
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-branch/understanding-forwarding-policies","lastmod":"2026-11-12T04:52Z","nid":"1532641"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-branch/understanding-forwarding-policies","lastmod":"2026-12-02T06:56Z","nid":"1532641"} -->
 ## Understanding Forwarding Policies
 
 - Source: https://help.zscaler.com/zero-trust-branch/understanding-forwarding-policies
 - Product: Zero Trust Branch
 - Path: Zero Trust Branch Help > Deployment Preparation > Routing Policies > Understanding Forwarding Policies
-- Last modified: 2026-11-12T04:52Z
+- Last modified: 2026-12-02T06:56Z
 - Summary: Information about forwarding policies in Zero Trust Branch.
 
 Zero Trust Branch allows you to create forwarding policies and control traffic from branch sites to specific destinations based on defined criteria, ensuring secure and optimized routing. These policies allow granular control over how traffic flows to Internet & SaaS (ZIA), Private Access (ZPA), or directly to the internet.
@@ -4914,7 +4973,7 @@ When a new site is created, Zero Trust Branch automatically generates the follow
 - **Default-ZPA-PBR**: Ensures all traffic originating from the Airgap network and destined for any Zscaler application segment is routed through Private Access. This rule provides branches secure, zero trust access to internal applications based on the source.
 - **Default ZIA Rule**: Ensures all internet-bound or Software as a Service (SaaS) traffic originating from the Airgap network is routed to Internet & SaaS via IPSec. This rule ensures secure access to the internet and SaaS applications for branch sites. It uses auto-established IPSec tunnels for secure branch-to-Internet & SaaS connectivity.
 - **Default-App-Segment-PBR**: Ensures traffic originating directly from Zero Trust Branch destined for Zscaler app segments is routed to Private Access.
-- **Default Zscaler Rule**: A catch-all forwarding rule that ensures any traffic from any IPv4 network destined for Zscaler IP addresses is sent through the LAN/WAN interfaces. It routes traffic to the nearest Zscaler data center and uses primary and secondary interfaces for redundancy.
+- **Default Zscaler Rule**: A catch-all forwarding rule that ensures any traffic from any IPv4 network destined for Zscaler IP addresses is sent through the LAN/WAN interfaces. It routes traffic to the nearest Zscaler service location and uses primary and secondary interfaces for redundancy.
 
 By leveraging default policies, you can immediately enforce zero trust principles while maintaining seamless connectivity to internal applications, cloud services, and the internet.
 
@@ -5213,16 +5272,16 @@ The following diagram depicts the topology of a micro-subnet:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-branch/understanding-private-app-connectivity-branches","lastmod":"2026-10-02T21:06Z","nid":"1532805"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-branch/understanding-private-app-connectivity-branches","lastmod":"2026-12-02T06:56Z","nid":"1532805"} -->
 ## Understanding Private Application Connectivity for Branches
 
 - Source: https://help.zscaler.com/zero-trust-branch/understanding-private-app-connectivity-branches
 - Product: Zero Trust Branch
 - Path: Zero Trust Branch Help > Zero Trust SD-WAN > Understanding Private Application Connectivity for Branches
-- Last modified: 2026-10-02T21:06Z
+- Last modified: 2026-12-02T06:56Z
 - Summary: Information on private app connectivity for branches using Zero Trust Branch and Private Access.
 
-You can integrate Zscaler's Zero Trust Branch and Private Access (ZPA) to enable secure, identity-aware connectivity between branches and private applications without extending the corporate network or relying on traditional Multiprotocol Label Switching (MPLS) and VPN architectures. This integration leverages the Private Access App Connector to securely connect users and appliances in branch offices to private applications hosted in other branch environments. In traditional networks, branches are connected to private apps through the corporate data center using hub-and-spoke routing. This approach introduces latency, cost, and complexity, and it exposes the internal network to potential lateral movement.
+You can integrate Zscaler's Zero Trust Branch and Private Access (ZPA) to enable secure, identity-aware connectivity between branches and private applications without extending the corporate network or relying on traditional Multiprotocol Label Switching (MPLS) and VPN architectures. This integration leverages the Private Access App Connector to securely connect users and appliances in branch offices to private applications hosted in other branch environments. In traditional networks, branches are connected to private apps through the corporate service location using hub-and-spoke routing. This approach introduces latency, cost, and complexity, and it exposes the internal network to potential lateral movement.
 
 When Zero Trust Branch integrates with Private Access App Connector-based connectivity, it offers:
 
@@ -5532,13 +5591,13 @@ To learn more, see [Upgrading Zero Trust Branch Appliances in an HA Cluster](htt
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-branch/understanding-zero-trust-branch-wan-monitoring-score-behavior","lastmod":"2026-11-23T23:57Z","nid":"1547011"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-branch/understanding-zero-trust-branch-wan-monitoring-score-behavior","lastmod":"2026-12-02T07:01Z","nid":"1547011"} -->
 ## Understanding Zero Trust Branch WAN Link Monitoring Score Behavior
 
 - Source: https://help.zscaler.com/zero-trust-branch/understanding-zero-trust-branch-wan-monitoring-score-behavior
 - Product: Zero Trust Branch
 - Path: Zero Trust Branch Help > Analytics & Monitoring > Understanding Zero Trust Branch WAN Link Monitoring Score Behavior
-- Last modified: 2026-11-23T23:57Z
+- Last modified: 2026-12-02T07:01Z
 - Summary: How Zero Trust Branch calculates WAN monitoring scores to optimize traffic routing, prevent blackholing, and ensure reliable ISP link failover.
 
 Zero Trust Branch uses WAN Link Monitoring (WANMon) to dynamically assess the path quality of active ISP links at the WAN edge. By continuously measuring packet loss, latency, and jitter, the Zero Trust Branch appliance calculates a real-time WANMon score ranging from 0 to 30, where a higher score indicates better link quality.
@@ -5610,6 +5669,8 @@ The WAN monitoring score affects routing table metrics and traffic forwarding ac
 
 When WAN path scores are equal, the default routing table populates both nexthops with different metrics (e.g., metric 100 and metric 110). If two WAN interfaces have equal metrics, the appliance selects the first route in the routing table.
 
+When both WAN link scores are identical, the initial route selection is arbitrary (with no deterministic preference), and the appliance continues using the selected route until that WAN link degrades or the score difference reaches the configured switchover threshold.
+
 ```
 ip route
 default via 10.75.38.254 dev ge8 proto static metric 100 onlink
@@ -5623,7 +5684,7 @@ The following table details how services and default policies use the routing ta
 | **Local Interface Traffic** | Zero Trust Branch control traffic | Default Routing Table |
 | **App Connector (Inbound Private Access)** | App Connector bring-up and inbound traffic | Default Routing Table (selects lowest-metric default route) |
 | **Branch ZCC (Outbound Private Access)** | Outbound Private Access traffic | Default Routing Table (selects lowest-metric default route, adjusted by WANMon score) |
-| **Routed Tunnel (Default)** | Site-to-site or data center (DC) traffic without a static route | Default Routing Table (selects lowest-metric default route) |
+| **Routed Tunnel (Default)** | Site-to-site or service location traffic without a static route | Default Routing Table (selects lowest-metric default route) |
 | **Routed Tunnel (Static Route Pinning)** | Pinned tunnel traffic (configured with a static route for the user-reachable IP address to a specific WAN interface) | Forwards over the specific configured nexthop |
 | **Default-ZPA-PBR** | Private Access Application Segments (Client) | Default Routing Table (programmed with the best metric) |
 | **Default-App-Segment-PBR** | Private Access Application Segments (Appliance) | Default Routing Table (programmed with the best metric) |
@@ -5635,14 +5696,14 @@ The following table details how the WAN monitoring score affects routing behavio
 | Service or Option | Routing Behavior |
 | --- | --- |
 | **PBR - Best** | If the score difference between two WAN links is ≥ the configured switchover threshold (6 by default) in the Zscaler Admin Console, or 100% packet loss (after 6 probe iterations or 60 seconds), the appliance updates the route metric in the routing table. At the default 10-second interval, 6 iterations take approximately 60 seconds. |
-| **PBR - Balanced** | If there is a score difference ≥ the configured failover threshold for loss (6 by default), latency, or jitter in the Zscaler Admin Console), or an ISP outage or WAN nexthop down event, the appliance removes the degraded WAN routes from the PBR-balanced routing tables based on WANMon feedback to prevent traffic blackholing. |
+| **PBR - Balanced** | If there is a score difference ≥ the configured failover threshold for loss (6 by default), latency, or jitter in the Zscaler Admin Console, or an ISP outage or WAN nexthop down event, the appliance removes the degraded WAN routes from the PBR-balanced routing tables based on WANMon feedback to prevent silent traffic drops. |
 | **PBR - None** | Uses primary and secondary nexthops. If there is 100% loss on the primary WAN link due to a WAN nexthop down event or ISP issue (after 6 probe iterations, which is 60 seconds), the route metric is updated in the routing table and the secondary WAN link takes over the traffic. After the primary WAN link recovers and its score is ≥ 15, the route metric is updated in the routing table and the primary WAN link takes over the traffic. |
 | **Internet & SaaS IPSec** | Selects the first WAN interface that is in an `UP` state in sequential order (e.g., if both `GE7` and `GE8` are up, Internet & SaaS IPSec uses `GE7` regardless of bandwidth or activation interface). The appliance does not consider the WANMon score. However, you can define an ordered list of WAN interfaces in `/etc/airgap/ipsec.yml` for deterministic WAN-to-IPSec tunnel mapping. To learn more, see IPSec Interface Selection and Deterministic Ordering. |
 | **Internet & SaaS DTLS** | Uses its own built-in WANMon score detection and selects the DTLS tunnel on the WAN link with the best WANMon score to forward traffic. |
 | **Branch ZCC (Outbound Private Access)** | Follows the routing table and selects the lowest-metric default route. The appliance considers the WANMon score and dynamically adjusts the WAN interface metric based on the score. |
 | **App Connector (Inbound Private Access)** | Follows the routing table and selects a route according to its metrics. |
 | **Direct** | Follows the routing table and selects a route according to its metrics. |
-| **Routed Tunnel** | Follows static routes if present; otherwise, the appliance uses the routing table and selects the lowest-metric default route. If the ISP goes down but the static route nexthop remains available, traffic blackholes. |
+| **Routed Tunnel** | Follows static routes if present; otherwise, the appliance uses the routing table and selects the lowest-metric default route. If the ISP goes down but the static route nexthop remains available, traffic continues to be forwarded to the static nexthop and is dropped upstream. |
 
 By default, Internet & SaaS IPSec tunnels are provisioned using the following sequential port order per hardware model:
 
@@ -5682,7 +5743,7 @@ The following scenarios illustrate how an appliance (with WAN interfaces `GE2`, 
 
 | WAN-A Score | WAN-B Score | Selected Active Path | Behavior Explanation (Default Threshold = 6) |
 | --- | --- | --- | --- |
-| `22` | `22` | WAN-A | Both links have equal scores; traffic uses `WAN-A`, which is listed first on the routing table. |
+| `22` | `22` | WAN-A | Both links have equal scores; traffic uses `WAN-A`, which is listed first in the routing table (initial selection is arbitrary with no deterministic preference). |
 | `22` | `28` | WAN-B | `WAN-B` improves to `28` (score difference of `6`), so traffic switches to `WAN-B`. |
 | `30` | `28` | WAN-B | `WAN-A` improves to `30`, but the difference is only `2` (less than `6`), so traffic remains on `WAN-B`. |
 | `30` | `24` | WAN-A | `WAN-B` degrades to `24` (score difference reaches `6`), so traffic switches back to `WAN-A`. |
@@ -6262,16 +6323,16 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-branch/what-zero-trust-branch","lastmod":"2026-08-12T10:46Z","nid":"1508551"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-branch/what-zero-trust-branch","lastmod":"2026-12-02T06:57Z","nid":"1508551"} -->
 ## What Is Zero Trust Branch?
 
 - Source: https://help.zscaler.com/zero-trust-branch/what-zero-trust-branch
 - Product: Zero Trust Branch
 - Path: Zero Trust Branch Help > What Is Zero Trust Branch?
-- Last modified: 2026-08-12T10:46Z
+- Last modified: 2026-12-02T06:57Z
 - Summary: Overview of Zero Trust Branch.
 
-Zscaler's Zero Trust Branch revolutionizes how you connect, and it protects your branches, factories, and data centers by combining high-performance Software-Defined Wide Area Network (SD-WAN) capabilities with advanced device segmentation. This unified solution eliminates the complexity and overhead of traditional virtual private networks (VPNs) and overlay routing, enabling secure, direct-to-cloud access and robust east-west security through a single, integrated platform.
+Zscaler's Zero Trust Branch revolutionizes how you connect, and it protects your branches, factories, and service locations by combining high-performance Software-Defined Wide Area Network (SD-WAN) capabilities with advanced device segmentation. This unified solution eliminates the complexity and overhead of traditional virtual private networks (VPNs) and overlay routing, enabling secure, direct-to-cloud access and robust east-west security through a single, integrated platform.
 
 Zero Trust Branch leverages the power of the Zscaler Zero Trust Exchange (ZTE) and integrated Zero Trust Branch appliances deployed at your sites, establishing secure inbound and outbound networking without the need for additional firewall appliances. It directly terminates ISP connections and manages traffic forwarding across multiple links for maximum availability and resiliency. Cloud and branch traffic is securely forwarded directly to the ZTE, where Internet & SaaS (ZIA) and Private Access (ZPA) policies are applied based on traffic destination and user identity, ensuring comprehensive security inspection and granular access control for all communications, and eliminating lateral threat movement between branches and to the internet and cloud applications.
 
@@ -6642,13 +6703,13 @@ This section describes the physical port mapping on the ZT8010 appliance.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-amazon-web-services-account-groups","lastmod":"2026-11-01T23:53Z","nid":"1479491"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-amazon-web-services-account-groups","lastmod":"2026-12-02T06:06Z","nid":"1479491"} -->
 ## About Amazon Web Services Account Groups
 
 - Source: https://help.zscaler.com/zero-trust-cloud/about-amazon-web-services-account-groups
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Administration > Cloud Connector Partner Integrations > AWS Partner Integrations > About Amazon Web Services Account Groups
-- Last modified: 2026-11-01T23:53Z
+- Last modified: 2026-12-02T06:06Z
 - Summary: Information about Amazon Web Services account groups and their functionality.
 
 Amazon Web Services (AWS) account groups enable Zscaler Cloud Connector to be aware of other accounts it can get the workload tags from. Therefore, the Cloud Connector is not tied to the account where it is deployed.
@@ -6688,13 +6749,13 @@ On the Account Groups page (Zero Trust Cloud > Common Resources > AWS > Account 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-amazon-web-services-accounts","lastmod":"2026-11-01T23:53Z","nid":"1463456"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-amazon-web-services-accounts","lastmod":"2026-12-02T06:06Z","nid":"1463456"} -->
 ## About Amazon Web Services Accounts
 
 - Source: https://help.zscaler.com/zero-trust-cloud/about-amazon-web-services-accounts
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Administration > Cloud Connector Partner Integrations > AWS Partner Integrations > About Amazon Web Services Accounts
-- Last modified: 2026-11-01T23:53Z
+- Last modified: 2026-12-02T06:06Z
 - Summary: Information about the AWS Accounts page in the Zscaler Admin Console.
 
 Amazon Web Services (AWS) partner integrations enable you to add AWS accounts by allowing the Zscaler service to fetch metadata from those accounts. An AWS account has credentials that provide access to a single AWS account. Adding an AWS account allows you to use user-defined tags in Zscaler security policies.
@@ -6899,13 +6960,13 @@ There are two types of changes you can view:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-branch-configuration-templates","lastmod":"2026-11-01T23:52Z","nid":"1420651"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-branch-configuration-templates","lastmod":"2026-12-02T07:10Z","nid":"1420651"} -->
 ## About Branch Configuration Templates
 
 - Source: https://help.zscaler.com/zero-trust-cloud/about-branch-configuration-templates
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Branch Connector Management > About Branch Configuration Templates
-- Last modified: 2026-11-01T23:52Z
+- Last modified: 2026-12-02T07:10Z
 - Summary: Information on the Branch Configuration Template page in the Zscaler Admin Console.
 
 The Branch Connector configuration template is required for both virtual machines (VMs) and hardware devices. The configuration template provides configuration information for virtual and physical branch devices, and the configuration URL is required for deploying both virtual and physical branch devices. For virtual branch devices, the administrator provides the configuration URL to the virtual device. For physical branch devices, the Zero Touch Provisioning process retrieves the configuration URL.
@@ -7165,22 +7226,22 @@ On the Destinations IP Groups page (Internet Access > Resources > IP & FQDN Grou
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-disaster-recovery-gateways","lastmod":"2026-11-05T08:06Z","nid":"1539655"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-disaster-recovery-gateways","lastmod":"2026-12-02T07:10Z","nid":"1539655"} -->
 ## About Disaster Recovery Gateways
 
 - Source: https://help.zscaler.com/zero-trust-cloud/about-disaster-recovery-gateways
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Administration > Forwarding Methods > About Disaster Recovery Gateways
-- Last modified: 2026-11-05T08:06Z
+- Last modified: 2026-12-02T07:10Z
 - Summary: Information on Disaster Recovery Gateways in the Zscaler Admin Console.
 
-Disaster Recovery (DR) Gateways allow you to establish a redundant data center where a Private Service Edge for Internet & SaaS (ZIA) cluster, Virtual Service Edge for Internet & SaaS, or Business Continuity Cloud (BCC) subcloud is deployed. This feature provides a redundant data center to reroute traffic in the event of an Internet & SaaS failure in an existing Zscaler cloud. You can enable this capability in your Internet & SaaS Gateway settings. To learn more about selecting a DR Gateway for your Internet & SaaS Gateway, see [Configuring an Internet Access Gateway](https://help.zscaler.com/cloud-branch-connector/configuring-zia-gateway).
+Disaster Recovery (DR) Gateways allow you to establish a redundant service location where a Private Service Edge for Internet & SaaS (ZIA) cluster, Virtual Service Edge for Internet & SaaS, or Business Continuity Cloud (BCC) subcloud is deployed. This feature provides a redundant service location to reroute traffic in the event of an Internet & SaaS failure in an existing Zscaler cloud. You can enable this capability in your Internet & SaaS Gateway settings. To learn more about selecting a DR Gateway for your Internet & SaaS Gateway, see [Configuring an Internet Access Gateway](https://help.zscaler.com/cloud-branch-connector/configuring-zia-gateway).
 
 If you have Zscaler BCC, Zscaler automatically sets up the DR Gateway and a Private PAC Server to help clients retrieve PAC files and reroute traffic to back up private cloud infrastructure during failures. If you don't have BCC, you need to manually create a Private Service Edge for Internet & SaaS cluster or Virtual Service Edge for Internet & SaaS.
 
-Either approach provides a redundant data center to reroute traffic in the event of an Internet & SaaS failure in an existing Zscaler cloud.
+Either approach provides a redundant service location to reroute traffic in the event of an Internet & SaaS failure in an existing Zscaler cloud.
 
-DR Gateways relate to Global Profiles, which you must configure whether you have a BCC license or manually establish a redundant data center. To learn more, see [About Global Profiles](https://help.zscaler.com/cloud-branch-connector/about-global-profiles), [Adding a Global Profile](https://help.zscaler.com/cloud-branch-connector/adding-global-profile), and [Understanding Disaster Recovery](https://help.zscaler.com/cloud-branch-connector/understanding-disaster-recovery).
+DR Gateways relate to Global Profiles, which you must configure whether you have a BCC license or manually establish a redundant service location. To learn more, see [About Global Profiles](https://help.zscaler.com/cloud-branch-connector/about-global-profiles), [Adding a Global Profile](https://help.zscaler.com/cloud-branch-connector/adding-global-profile), and [Understanding Disaster Recovery](https://help.zscaler.com/cloud-branch-connector/understanding-disaster-recovery).
 
 To obtain a BCC license, contact Zscaler Support.
 
@@ -7254,13 +7315,13 @@ On the DNS Gateway page (Zero Trust Cloud > Gateways > DNS Gateway), you can do 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-dns-policies","lastmod":"2026-11-01T23:52Z","nid":"1420511"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-dns-policies","lastmod":"2026-11-30T14:06Z","nid":"1420511"} -->
 ## About DNS Policies
 
 - Source: https://help.zscaler.com/zero-trust-cloud/about-dns-policies
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Forwarding > DNS Policies > About DNS Policies
-- Last modified: 2026-11-01T23:52Z
+- Last modified: 2026-11-30T14:06Z
 - Summary: Information on the Zscaler service's DNS Policies. Using the Zscaler Admin Console, you can define rules that control DNS requests and responses.
 
 DNS is a key part of the internet, offering the power of quickly translating between the human language of the URL and the computer language of the IP address. With DNS policies, you can define rules that control DNS requests and responses.
@@ -7288,7 +7349,7 @@ On the DNS Policies page (Zero Trust Cloud > Policy > DNS Forwarding), you can d
   - **Status**: The status of the rule, which indicates whether the rule is enabled or disabled.
   - **Description**: A description of the rule.
 3. View a list of predefined policy rules created by Zscaler. They are disabled by default, but you can enable them:
-  - **Redirect Resolution of Zscaler Domains to WAN CTR**: This policy rule matches Zscaler domains from the predefined [Zscaler Cloud Endpoints application service group.](https://help.zscaler.com/cloud-branch-connector/about-destination-ip-groups) It only applies to hardware devices deployed in gateway mode and appears based on the licenses enabled in your tenant. You can only edit certain fields for this rule (i.e., **Rule Order**, **Rule Status**, **Location/Sublocation**, and **Cloud & Branch Connector Groups**).
+  - **Redirect Resolution of Zscaler Domains to WAN CTR**: This policy rule matches Zscaler domains from the predefined [Zscaler Cloud Endpoints application service group.](https://help.zscaler.com/cloud-branch-connector/about-destination-ip-groups) It only applies to hardware devices deployed in gateway mode and appears based on the licenses enabled in your tenant. You can only edit certain fields for this rule (i.e., **Rule Order**, **Rule Status**, **Locations**, and **Connector Groups**).
   - **Default Connector DNS Rule**: The default catch-all rule that permits all DNS queries.
 4. Edit a DNS filtering rule.
 5. Duplicate a DNS filtering rule.
@@ -7549,21 +7610,21 @@ From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admi
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-internet-access-gateways","lastmod":"2026-11-09T14:20Z","nid":"1420556"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-internet-access-gateways","lastmod":"2026-12-02T07:11Z","nid":"1420556"} -->
 ## About Internet Access Gateways
 
 - Source: https://help.zscaler.com/zero-trust-cloud/about-internet-access-gateways
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Administration > Forwarding Methods > About Internet Access Gateways
-- Last modified: 2026-11-09T14:20Z
+- Last modified: 2026-12-02T07:11Z
 - Summary: Information on Internet Access gateways in the Zscaler Admin Console.
 
 You can create gateway objects to configure the proxy gateway feature that enables you to forward traffic to Internet & SaaS. A default Internet & SaaS gateway with a predefined primary and secondary proxy is automatically created.
 
 Internet Access gateways provide the following benefits and enable you to:
 
-- Grant users the ability to control the Zscaler data centers where the workload traffic is forwarded.
-- Allow users to choose the primary and backup Zscaler data centers to be used for specific workload locations.
+- Grant users the ability to control the Zscaler service locations where the workload traffic is forwarded.
+- Allow users to choose the primary and backup Zscaler service locations to be used for specific workload locations.
 
 ## About the Internet Access Gateway Page
 
@@ -7742,21 +7803,21 @@ You cannot duplicate or delete the default log and control forwarding rule.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-log-and-control-gateways","lastmod":"2026-11-01T23:52Z","nid":"1420566"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-log-and-control-gateways","lastmod":"2026-12-02T07:11Z","nid":"1420566"} -->
 ## About Log and Control Gateways
 
 - Source: https://help.zscaler.com/zero-trust-cloud/about-log-and-control-gateways
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Administration > Forwarding Methods > About Log and Control Gateways
-- Last modified: 2026-11-01T23:52Z
+- Last modified: 2026-12-02T07:11Z
 - Summary: Information on log and control gateways in the Zscaler Admin Console.
 
 The log and control gateway allows you to control and forward traffic logs and operational messages to the Zscaler cloud. A default log and control gateway with a predefined primary and secondary proxy is automatically created.
 
 Log and control gateways provide the following benefits and enable you to:
 
-- Give users the ability to control the Zscaler data centers used to forward the logs.
-- Allow users to choose the primary and backup Zscaler data centers that are used to forward the logs.
+- Give users the ability to control the Zscaler service locations used to forward the logs.
+- Allow users to choose the primary and backup Zscaler service locations that are used to forward the logs.
 
 ## About the Log and Control Gateway Page
 
@@ -8011,13 +8072,13 @@ To learn more about adding NSS servers per platform, see the [NSS Deployment Gui
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-nss-servers","lastmod":"2026-11-26T20:06Z","nid":"1420736"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-nss-servers","lastmod":"2026-12-02T14:44Z","nid":"1420736"} -->
 ## About NSS Servers
 
 - Source: https://help.zscaler.com/zero-trust-cloud/about-nss-servers
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Nanolog Streaming Service > About NSS Servers
-- Last modified: 2026-11-26T20:06Z
+- Last modified: 2026-12-02T14:44Z
 - Summary: Information on the NSS servers page in the Zscaler Admin Console.
 
 The Nanolog Streaming Service (NSS) uses a virtual machine (VM) to stream traffic logs in real time from the Zscaler Nanolog to your security information and event management (SIEM) system, enabling real-time alerting, correlation with the logs of your other devices, and long-term local log archival. An NSS server is the representation of the NSS VM in the Zscaler Admin Console.
@@ -8047,21 +8108,21 @@ To learn more about adding an NSS server and deploying an NSS virtual appliance,
 3. Edit an NSS server.
 4. Delete an NSS server.
 5. Modify the table and its columns.
-6. View the[NSS Feeds](https://help.zscaler.com/cloud-branch-connector/about-nss-feeds)page.
+6. View the[NSS Feeds](https://help.zscaler.com/cloud-branch-connector/about-nss-feeds) page.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-physical-branch-devices","lastmod":"2026-11-01T23:53Z","nid":"1467026"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-physical-branch-devices","lastmod":"2026-12-02T07:11Z","nid":"1467026"} -->
 ## About Physical Branch Devices
 
 - Source: https://help.zscaler.com/zero-trust-cloud/about-physical-branch-devices
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Branch Connector Management > About Physical Branch Devices
-- Last modified: 2026-11-01T23:53Z
+- Last modified: 2026-12-02T07:11Z
 - Summary: Information on the Physical Branch Devices page in the Zscaler Admin Console.
 
-Physical Branch Devices enable Zero Trust connectivity everywhere for all unauthenticated users, devices, servers, and IoT/OT, regardless of location. Additionally, they eliminate the attack surface by connecting branches and data centers through the Zero Trust Exchange (ZTE) independent of the underlying WAN transport network.
+Physical Branch Devices enable Zero Trust connectivity everywhere for all unauthenticated users, devices, servers, and IoT/OT, regardless of location. Additionally, they eliminate the attack surface by connecting branches and service locations through the Zero Trust Exchange (ZTE) independent of the underlying WAN transport network.
 
 Physical Branch Devices provide the following benefits and enable you to:
 
@@ -8171,13 +8232,13 @@ On the Source IP Groups page (Internet Access > Resources > IP & FQDN Groups > S
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-traffic-forwarding","lastmod":"2026-11-01T23:52Z","nid":"1420486"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-traffic-forwarding","lastmod":"2026-12-03T15:08Z","nid":"1420486"} -->
 ## About Traffic Forwarding
 
 - Source: https://help.zscaler.com/zero-trust-cloud/about-traffic-forwarding
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Forwarding > Traffic Forwarding > About Traffic Forwarding
-- Last modified: 2026-11-01T23:52Z
+- Last modified: 2026-12-03T15:08Z
 - Summary: Information on Traffic Forwarding Policy in the Zscaler Admin Console.
 
 Traffic Forwarding enables you to forward select traffic to specific destinations based on your needs. For example, if you want to forward specific traffic through Internet & SaaS (ZIA) or application traffic through Private Access (ZPA), use the traffic forwarding method by configuring appropriate rules.
@@ -8198,22 +8259,20 @@ Zscaler is a technology partner with companies that can assist with traffic forw
 On the Traffic Forwarding page (Zero Trust Cloud > Policy > Traffic Forwarding), you can do the following:
 
 1. Search for a traffic forwarding rule.
-2. View a list of all forwarding rules. For each forwarding rule, you can view:
+2. Add a policy ([traffic forwarding rule](https://help.zscaler.com/cloud-branch-connector/configuring-traffic-forwarding-rule)).
+3. Modify the table and its columns.
+4. View a list of all forwarding rules. For each forwarding rule, you can view:
   - **Rule Order**: The order of the rule.
   - **Rule Name**: The name of the rule.
   - **Description**: Additional notes or information about the gateway.
   - **Criteria**: The criteria defined for the rule.
   - **Forwarding Method**: The forwarding method used in the rule (**Direct**, **ZIA**, **ZPA**, **Drop**, or **Local**).
   - **Status**: The status of the rule, which indicates if the rule is enabled or disabled.
-3. Modify the table and its columns.
-4. View a list of predefined forwarding rules created by Zscaler. They are disabled by default, but you can enable them. Predefined rules appear based on the licenses enabled in your tenant:
+5. View a list of predefined forwarding rules created by Zscaler. They are disabled by default, but you can enable them. Predefined rules appear based on the licenses enabled in your tenant:
   - **Direct rule for Zscaler Cloud Endpoints**: This rule states that if the destination is a [Zscaler Cloud Endpoints application service group](https://help.zscaler.com/cloud-branch-connector/about-destination-ip-groups), then the forwarding method is set to **Direct**.
   - **Direct rule for WAN Destinations Group**: This rule states that if the destination is a [WAN IP group](https://help.zscaler.com/cloud-branch-connector/about-destination-ip-groups), then the forwarding method is set to **Direct**.
   - **Direct rule for LAN Destinations Group**: This rule states that if the destination is a [LAN IP group](https://help.zscaler.com/cloud-branch-connector/about-destination-ip-groups), then the forwarding method is set to **Direct**. Predefined forwarding rules are only applicable to hardware devices deployed in gateway mode. Additionally, you can only enable predefined forwarding rules if you have configured a location or Branch Connector group for them. Zscaler only allows devices deployed in gateway mode to be a part of the mandatory group used for these rules.
-5. Edit a traffic forwarding rule. You can only edit the **Rule Order**, **Rule Status**, **Location/Sublocation**, and **Cloud & Branch Connector Groups** fields for predefined forwarding rules.
-6. Duplicate a traffic forwarding rule.
-7. Delete a traffic forwarding rule.
-8. [Add a traffic forwarding rule](https://help.zscaler.com/cloud-branch-connector/configuring-traffic-forwarding-rule).
+6. Edit, duplicate, or delete a traffic forwarding rule. You can only edit the **Rule Order**, **Rule Status**, **Location/Sublocation**, and **Cloud & Branch Connector Groups** fields for predefined forwarding rules.
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -8275,13 +8334,13 @@ On the Upgrade Manager page (Zero Trust Cloud > Cloud Connector > Cloud Connecto
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-vdi-devices","lastmod":"2026-11-01T23:53Z","nid":"1471691"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-vdi-devices","lastmod":"2026-12-03T13:19Z","nid":"1471691"} -->
 ## About VDI Devices
 
 - Source: https://help.zscaler.com/zero-trust-cloud/about-vdi-devices
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Client Connector for VDI Management > About VDI Devices
-- Last modified: 2026-11-01T23:53Z
+- Last modified: 2026-12-03T13:19Z
 - Summary: Information on the VDI Devices tab on the VDI Device Management page in the Zscaler Admin Console.
 
 In the Zscaler Admin Console, the VDI Devices tab on the VDI Device Management page displays all the devices in your organization that have Zscaler Client Connector for VDI deployed.
@@ -8395,13 +8454,13 @@ On the VDI Groups tab (Infrastructure > Client Connector > VDI Device Management
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-vdi-templates","lastmod":"2026-11-01T23:53Z","nid":"1471706"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-vdi-templates","lastmod":"2026-12-03T14:33Z","nid":"1471706"} -->
 ## About VDI Templates
 
 - Source: https://help.zscaler.com/zero-trust-cloud/about-vdi-templates
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Client Connector for VDI Management > About VDI Templates
-- Last modified: 2026-11-01T23:53Z
+- Last modified: 2026-12-03T14:33Z
 - Summary: Information on the VDI Templates page in the Zscaler Admin Console.
 
 In the Zscaler Admin Console, the VDI Template page displays the current templates and allows you to create new templates. Virtual Desktop Infrastructure (VDI) templates provide the VDI provisioning URL and the VDI access token, which are required for installing Zscaler Client Connector for VDI. To learn more, see [Step-by-Step Configuration Guide for Zscaler Client Connector for VDI](https://help.zscaler.com/cloud-branch-connector/step-step-configuration-guide-zscaler-client-connector-vdi).
@@ -8438,16 +8497,16 @@ On the VDI Templates page (Infrastructure > Client Connector > VDI Templates), y
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-virtual-branch-devices","lastmod":"2026-11-06T14:16Z","nid":"1467036"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-virtual-branch-devices","lastmod":"2026-12-02T07:11Z","nid":"1467036"} -->
 ## About Virtual Branch Devices
 
 - Source: https://help.zscaler.com/zero-trust-cloud/about-virtual-branch-devices
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Branch Connector Management > About Virtual Branch Devices
-- Last modified: 2026-11-06T14:16Z
+- Last modified: 2026-12-02T07:11Z
 - Summary: Information on the VM Group page in the Zscaler Admin Console.
 
-Virtual Branch Devices enable Zero Trust connectivity everywhere for all unauthenticated users, devices, servers, and IoT/OT, regardless of location. Additionally, they eliminate the attack surface by connecting branches and data centers through the Zero Trust Exchange (ZTE) independent of the underlying WAN transport network.
+Virtual Branch Devices enable Zero Trust connectivity everywhere for all unauthenticated users, devices, servers, and IoT/OT, regardless of location. Additionally, they eliminate the attack surface by connecting branches and service locations through the Zero Trust Exchange (ZTE) independent of the underlying WAN transport network.
 
 Virtual Branch Devices provide the following benefits and enable you to:
 
@@ -8481,21 +8540,21 @@ On the VM Group page (Infrastructure > Branch Connector > VM Group), you can do 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-zero-trust-branch-devices","lastmod":"2026-11-01T23:53Z","nid":"1467021"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-zero-trust-branch-devices","lastmod":"2026-12-02T07:11Z","nid":"1467021"} -->
 ## About Zero Trust Branch Devices
 
 - Source: https://help.zscaler.com/zero-trust-cloud/about-zero-trust-branch-devices
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Branch Connector Management > About Zero Trust Branch Devices
-- Last modified: 2026-11-01T23:53Z
+- Last modified: 2026-12-02T07:11Z
 - Summary: Information on the Zero Trust Branch Devices page in the Zscaler Admin Console.
 
-Zero Trust Branch Devices are installed in your organization’s on-premises locations such as branches and data centers. They enable Zero Trust connectivity from any unauthenticated users, servers, or IoT/OT devices in any location or over any network. To learn more, see [Understanding Zero Trust Branch Devices](https://help.zscaler.com/cloud-branch-connector/understanding-zero-trust-branch-devices).
+Zero Trust Branch Devices are installed in your organization’s on-premises locations such as branches and service locations. They enable Zero Trust connectivity from any unauthenticated users, servers, or IoT/OT devices in any location or over any network. To learn more, see [Understanding Zero Trust Branch Devices](https://help.zscaler.com/cloud-branch-connector/understanding-zero-trust-branch-devices).
 
 Zero Trust Branch Devices provide the following benefits and enable you to:
 
 - Use Zero Trust Branch Devices everywhere for all unauthenticated users, devices, servers, and IoT/OT regardless of location.
-- Eliminate the attack surface by connecting branches and data centers through the Zero Trust Exchange (ZTE) independent of the underlying wide area network (WAN) transport network.
+- Eliminate the attack surface by connecting branches and service locations through the Zero Trust Exchange (ZTE) independent of the underlying wide area network (WAN) transport network.
 - Prevent lateral threat movement because the ZTE builds a foundation for secure connectivity that enables east-to-west segmentation.
 
 ## About the Zero Trust Branch Devices Page
@@ -8762,13 +8821,13 @@ In **VDI Provisioning**, admins can manage [Zscaler Client Connector for VDI](ht
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/adding-amazon-web-services-account","lastmod":"2026-11-01T23:53Z","nid":"1464091"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/adding-amazon-web-services-account","lastmod":"2026-12-02T06:06Z","nid":"1464091"} -->
 ## Adding an Amazon Web Services Account
 
 - Source: https://help.zscaler.com/zero-trust-cloud/adding-amazon-web-services-account
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Administration > Cloud Connector Partner Integrations > AWS Partner Integrations > Adding an Amazon Web Services Account
-- Last modified: 2026-11-01T23:53Z
+- Last modified: 2026-12-02T06:06Z
 - Summary: How to add an Amazon Web Services account on the Partner Integrations page of the Zscaler Admin Console.
 
 This article provides information on how to onboard an Amazon Web Services (AWS) account to enable tag discovery services within the Zscaler Admin Console. To learn more, see [About Amazon Web Services Accounts](https://help.zscaler.com/cloud-branch-connector/about-partner-integrations).
@@ -8812,13 +8871,13 @@ After the CloudFormation template is executed, your account is onboarded into th
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/adding-amazon-web-services-account-group","lastmod":"2026-11-01T23:53Z","nid":"1479496"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/adding-amazon-web-services-account-group","lastmod":"2026-12-02T06:06Z","nid":"1479496"} -->
 ## Adding an Amazon Web Services Account Group
 
 - Source: https://help.zscaler.com/zero-trust-cloud/adding-amazon-web-services-account-group
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Administration > Cloud Connector Partner Integrations > AWS Partner Integrations > Adding an Amazon Web Services Account Group
-- Last modified: 2026-11-01T23:53Z
+- Last modified: 2026-12-02T06:06Z
 - Summary: How to add an Amazon Web Services account group on the Partner Integrations Groups page of the Zscaler Admin Console.
 
 This article provides information on how to add an Amazon Web Services (AWS) account group in the Zscaler Admin Console. To learn more, see [About Amazon Web Services Account Groups](https://help.zscaler.com/cloud-branch-connector/about-amazon-web-services-account-groups).
@@ -8996,13 +9055,13 @@ You can enter multiple entries separated by commas. For item lists, you can view
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/adding-cloud-nss-feeds-event-logs","lastmod":"2026-11-23T14:09Z","nid":"1458976"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/adding-cloud-nss-feeds-event-logs","lastmod":"2026-12-02T14:40Z","nid":"1458976"} -->
 ## Adding Cloud NSS Feeds for Event Logs
 
 - Source: https://help.zscaler.com/zero-trust-cloud/adding-cloud-nss-feeds-event-logs
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Nanolog Streaming Service > NSS Feeds > Adding Cloud NSS Feeds > Adding Cloud NSS Feeds for Event Logs
-- Last modified: 2026-11-23T14:09Z
+- Last modified: 2026-12-02T14:40Z
 - Summary: How to add Cloud NSS feeds for Event logs in the Zscaler Cloud & Branch Connector Admin Portal.
 
 To configure a Cloud Nanolog Streaming Service (NSS) feed for Event logs:
@@ -9033,7 +9092,7 @@ The **Add Cloud NSS Feed** drawer appears.
   - **Timezone**: By default, this is set to the organization's time zone. The time zone you set applies to the time field in the output file. The time zone automatically adjusts to changes in daylight savings in the specific time zone. The configured time zone can be output to the logs as a separate field. The list of time zones is derived from the IANA Time Zone database. You can also specify direct GMT offsets.
   - **User Obfuscation**: User obfuscation is set to Disabled by default. Select Enabled if you need to obfuscate usernames in the logs.
   - **Locations (optional)**: Use this filter to limit the logs to specific locations and sublocations. To use the Search function, enter the location name in the Search box and click **Search**. There is no limit on the number of locations that you can select. Locations that you delete after selecting them appear with a strikethrough line.
-  - **Cloud/Branch Connector Groups (optional)**:Use this filter to limit the logs to specific [Cloud Connector Groups](https://help.zscaler.com/cloud-branch-connector/about-cloud-connector-groups)or Branch Connector Groups.
+  - **Cloud/Branch Connector Groups (optional)**:Use this filter to limit the logs to specific [Cloud Connector Groups](https://help.zscaler.com/cloud-branch-connector/about-cloud-connector-groups) or Branch Connector Groups.
   - **Cloud/Branch Connector VM (optional)**: Use this filter to limit the logs to specific Cloud or Branch Connector virtual machines (VMs).
 
 See image.
@@ -9351,13 +9410,13 @@ A Nanolog Streaming Service (NSS) feed specifies the data from the logs that the
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/adding-nss-feeds-dns-logs","lastmod":"2026-11-19T08:14Z","nid":"1420716"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/adding-nss-feeds-dns-logs","lastmod":"2026-12-03T20:06Z","nid":"1420716"} -->
 ## Adding NSS Feeds for DNS Logs
 
 - Source: https://help.zscaler.com/zero-trust-cloud/adding-nss-feeds-dns-logs
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Nanolog Streaming Service > NSS Feeds > Adding NSS Feeds > Adding NSS Feeds for DNS Logs
-- Last modified: 2026-11-19T08:14Z
+- Last modified: 2026-12-03T20:06Z
 - Summary: Information on how to add NSS feeds for DNS logs in the Zscaler Admin Console.
 
 You can configure up to 16 Nanolog Streaming Service (NSS) feeds to specify the data from the DNS logs that the NSS sends to the security information and event management (SIEM) system. For each feed, you can configure multiple types of filters. A large number of filters or complex filters, such as string searches, can impact the performance of the NSS.
@@ -9436,13 +9495,13 @@ For item lists, you can view up to 500 items on a page; filter the list by searc
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/adding-nss-feeds-event-logs","lastmod":"2026-11-19T08:08Z","nid":"1458956"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/adding-nss-feeds-event-logs","lastmod":"2026-12-03T20:06Z","nid":"1458956"} -->
 ## Adding NSS Feeds for Event Logs
 
 - Source: https://help.zscaler.com/zero-trust-cloud/adding-nss-feeds-event-logs
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Nanolog Streaming Service > NSS Feeds > Adding NSS Feeds > Adding NSS Feeds for Event Logs
-- Last modified: 2026-11-19T08:08Z
+- Last modified: 2026-12-03T20:06Z
 - Summary: Information on how to add NSS feeds for Event logs in the Zscaler Admin Console.
 
 You can configure up to 16 Nanolog Streaming Service (NSS) feeds to specify the data from the Event logs that the NSS sends to the security information and event management (SIEM) system. For each feed, you can configure multiple types of filters. A large number of filters or complex filters, such as string searches, can impact the performance of the NSS.
@@ -9476,13 +9535,13 @@ To configure a feed for Event logs:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/adding-nss-feeds-metrics-logs","lastmod":"2026-11-19T08:53Z","nid":"1458961"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/adding-nss-feeds-metrics-logs","lastmod":"2026-12-03T20:06Z","nid":"1458961"} -->
 ## Adding NSS Feeds for Metrics Logs
 
 - Source: https://help.zscaler.com/zero-trust-cloud/adding-nss-feeds-metrics-logs
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Nanolog Streaming Service > NSS Feeds > Adding NSS Feeds > Adding NSS Feeds for Metrics Logs
-- Last modified: 2026-11-19T08:53Z
+- Last modified: 2026-12-03T20:06Z
 - Summary: Information on how to add NSS feeds for Metrics logs in the Zscaler Admin Console.
 
 You can configure up to 16 NSS feeds to specify the data from the Metrics logs that the Nanolog Streaming Service (NSS) sends to the security information and event management (SIEM) system. For each feed, you can configure multiple types of filters. A large number of filters or complex filters, such as string searches, can impact the performance of the NSS.
@@ -9521,13 +9580,13 @@ To configure a feed for Metrics logs:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/adding-nss-feeds-session-logs","lastmod":"2026-11-19T08:24Z","nid":"1420721"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/adding-nss-feeds-session-logs","lastmod":"2026-12-03T20:06Z","nid":"1420721"} -->
 ## Adding NSS Feeds for Session Logs
 
 - Source: https://help.zscaler.com/zero-trust-cloud/adding-nss-feeds-session-logs
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Nanolog Streaming Service > NSS Feeds > Adding NSS Feeds > Adding NSS Feeds for Session Logs
-- Last modified: 2026-11-19T08:24Z
+- Last modified: 2026-12-03T20:06Z
 - Summary: Information on how to add NSS feeds for Session logs in the Zscaler Admin Console.
 
 You can configure up to 8 Nanolog Streaming Service (NSS) feeds to specify the data from the Session logs that the NSS sends to the security information and event management (SIEM) system. For each feed, you can configure multiple types of filters. A large number of filters or complex filters, such as string searches, can impact the performance of the NSS.
@@ -9972,13 +10031,13 @@ To test the SAML admin SSO, you can initiate the SAML connection from the Zscale
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/analyzing-amazon-web-services-account-details","lastmod":"2026-11-01T23:53Z","nid":"1529425"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/analyzing-amazon-web-services-account-details","lastmod":"2026-12-02T06:06Z","nid":"1529425"} -->
 ## Analyzing Amazon Web Services Account Details
 
 - Source: https://help.zscaler.com/zero-trust-cloud/analyzing-amazon-web-services-account-details
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Administration > Cloud Connector Partner Integrations > AWS Partner Integrations > Analyzing Amazon Web Services Account Details
-- Last modified: 2026-11-01T23:53Z
+- Last modified: 2026-12-02T06:06Z
 - Summary: Information on the Amazon Web Services (AWS) account details in the Zscaler Admin Console.
 
 The Amazon Web Services (AWS) account details page provides general and management information for a selected AWS account. You can access the AWS account details page by going to the Partner Integrations page and clicking the name of an account on the [AWS Accounts](https://help.zscaler.com/cloud-branch-connector/about-amazon-web-services-accounts) page.
@@ -10054,13 +10113,13 @@ Supported regions for AWS include:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/analyzing-amazon-web-services-account-group-details","lastmod":"2026-11-01T23:53Z","nid":"1529426"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/analyzing-amazon-web-services-account-group-details","lastmod":"2026-12-02T06:06Z","nid":"1529426"} -->
 ## Analyzing Amazon Web Services Account Group Details
 
 - Source: https://help.zscaler.com/zero-trust-cloud/analyzing-amazon-web-services-account-group-details
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Administration > Cloud Connector Partner Integrations > AWS Partner Integrations > Analyzing Amazon Web Services Account Group Details
-- Last modified: 2026-11-01T23:53Z
+- Last modified: 2026-12-02T06:06Z
 - Summary: Information on the Amazon Web Services (AWS) account group details in the Zscaler Admin Console.
 
 The Amazon Web Services (AWS) account group details page provides general and management information for a selected AWS account group. You can access the AWS account group details page by clicking the name of an account group on the [AWS Groups](https://help.zscaler.com/cloud-branch-connector/about-amazon-web-services-account-groups) page.
@@ -11120,34 +11179,29 @@ You can:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/analyzing-zero-trust-gateways","lastmod":"2026-11-01T23:53Z","nid":"1516906"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/analyzing-zero-trust-gateways","lastmod":"2026-12-04T10:56Z","nid":"1516906"} -->
 ## Analyzing Zero Trust Gateways
 
 - Source: https://help.zscaler.com/zero-trust-cloud/analyzing-zero-trust-gateways
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zero Trust Gateway Management > Analyzing Zero Trust Gateways
-- Last modified: 2026-11-01T23:53Z
+- Last modified: 2026-12-04T10:56Z
 - Summary: Information on the Zero Trust Gateway page in the Zscaler Admin Console.
 
-The Zero Trust Gateway page provides information on the name, location, entitlement status, and health status of your Zero Trust Gateway. You can use the **Refresh**icon ([Image: Refresh Icon on the Traffic Monitoring Page in the Zscaler Cloud & Branch Connector Admin Portal]) to refresh the dashboard to view the most recent information.
+The Zero Trust Gateway Overview page provides information on the name, location, entitlement status, and health status of your Zero Trust Gateway. You can use the **Refresh**icon ([Image: Refresh Icon on the Traffic Monitoring Page in the Zscaler Cloud & Branch Connector Admin Portal]) to refresh the dashboard to view the most recent information.
 
-## Understanding the Zero Trust Gateway Page
+## Understanding the Overview Page
 
 ### Location Filtering
 
-You can filter gateways using the drop-down menu for **AWS Regions** and **GCP**.
-
-By default, the filter is set to **Any**, which indicates that no filter is applied.
+You can filter gateways using the drop-down menu for **AWS** and **GCP**.
 
 To apply filters:
 
 1. Select the locations from the filter drop-down menu.
-2. Click **Done** to confirm your selections.
-3. Click **Apply**.
+2. Click **Apply**.
 
-You can adjust the filters as needed or remove all of them by clicking **Reset**.
-
-See image.
+You can adjust the filters as needed or remove all of them by clicking **Clear**.
 
 ### Widgets
 
@@ -11171,42 +11225,28 @@ After the **Geo View** section, the monitoring table displays the following info
 - **Availability Zones**: The number of availability zones associated with the gateway
 - **Endpoints**: The number of endpoints associated with the gateway
 
-[Image: The Zero Trust Gateway Monitoring table in the Zscaler Admin Console]
+[Image: The Zero Trust Gateway Overview page in the Zscaler Admin Console]
 
 The **Entitlement Status** chart displays the number of availability zones in which you can deploy Zero Trust Gateway instances. For example, if you have two regions, and each region has three availability zones and two gateways, the number of deployed entitlements is 6. **Total Entitled** shows the total number of availability zones that you are licensed for.
 
 You can use the location filters to see the entitlement status only for the filtered gateways and locations.
 
-See image.
-
 The **Health Status** chart displays the health status of deployed gateways. You can use the location filters to see the health status only for the filtered gateways and locations.
-
-See image.
 
 The **Geo View** displays the geographic locations of all Zero Trust Gateways deployed. You can use location filtering to show only particular gateways based on your requirements. The map displays the number of gateways deployed in different regions. You can click the cluster to view all the gateways in a particular region along with their cloud provider type. Amazon Web Services (AWS) and Google Cloud Platform (GCP) are supported. You can also click any gateway to view more information (i.e., **Deployment Type**, **Name**, **Region**, **Location**, **Endpoints**, and **Service Status**). If a gateway is inactive, the reason is displayed.
 
 You can click and drag the map to view different regions. You can also zoom in and out of the map to better view regions of interest.
-
-See image.
-
-[Image: The Zero Trust Gateway location filtering options in the Zscaler Admin Console]
-
-[Image: A pie chart in the form of circle around the words "200 Total Entitled." The chart shows a yellow section labeled 186 and a green section labeled 14. A color guide indicates that green represents Deployed and yellow represents Available.]
-
-[Image: A pie chart in the form of a circle around the words "14 Total Deployed." The chart shows a green section labeled 14 and an unlabeled red section. A color guide indicates that green represents Healthy and red represents Unhealthy.]
-
-[Image: The Zero Trust Gateway geo view in the Zscaler Admin Console]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/configuring-advanced-settings-cloud-connector","lastmod":"2026-11-19T15:09Z","nid":"1420861"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/configuring-advanced-settings-cloud-connector","lastmod":"2026-12-03T20:06Z","nid":"1420861"} -->
 ## Configuring Advanced Settings for Cloud Connector
 
 - Source: https://help.zscaler.com/zero-trust-cloud/configuring-advanced-settings-cloud-connector
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Deployment Management for Virtual Devices > Configuring Advanced Settings for Cloud Connector
-- Last modified: 2026-11-19T15:09Z
+- Last modified: 2026-12-03T20:06Z
 - Summary: Information on how to configure advanced settings in the Zscaler Admin Console.
 
 On the Cloud Provider Account Import page, your imported ID is added to your [session logs](https://help.zscaler.com/cloud-branch-connector/session-insights-logs-columns) to correlate your workloads with your Amazon Web Services (AWS) account, Microsoft Azure subscription, and/or Google Cloud Platform (GCP) subscription.
@@ -11224,13 +11264,13 @@ To configure advanced settings:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/configuring-branch-connector-configuration-template","lastmod":"2026-11-01T23:52Z","nid":"1420656"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/configuring-branch-connector-configuration-template","lastmod":"2026-12-02T07:10Z","nid":"1420656"} -->
 ## Configuring a Branch Connector Configuration Template
 
 - Source: https://help.zscaler.com/zero-trust-cloud/configuring-branch-connector-configuration-template
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Branch Connector Management > Configuring a Branch Connector Configuration Template
-- Last modified: 2026-11-01T23:52Z
+- Last modified: 2026-12-02T07:10Z
 - Summary: How to configure a branch configuration template in the Zscaler Admin Console.
 
 The Branch Connector Configuration Template provides configuration information for virtual and physical branch devices. The configuration URL is required for deploying virtual and physical branch devices. For virtual branch devices, the administrator provides the configuration URL to the virtual device. For physical branch devices, you retrieve the configuration URL using the Zero Touch Provisioning process.
@@ -11724,13 +11764,13 @@ To learn more about DHCP options, refer to the [IANA documentation](https://www.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/configuring-cloud-provisioning-template","lastmod":"2026-11-01T23:52Z","nid":"1420466"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/configuring-cloud-provisioning-template","lastmod":"2026-12-02T06:06Z","nid":"1420466"} -->
 ## Configuring a Cloud Provisioning Template
 
 - Source: https://help.zscaler.com/zero-trust-cloud/configuring-cloud-provisioning-template
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Administration > Provisioning & Configuration > Configuring a Cloud Provisioning Template
-- Last modified: 2026-11-01T23:52Z
+- Last modified: 2026-12-02T06:06Z
 - Summary: How to configure a cloud provisioning template in the Zscaler Admin Console.
 
 This article provides information on how to configure a [cloud provisioning template](https://help.zscaler.com/cloud-branch-connector/about-cloud-provisioning-templates) to create a cloud provisioning URL within the Zscaler Admin Console. This URL is used for deploying Cloud Connector as a virtual machine (VM) in Amazon Web Services (AWS), Microsoft Azure, and Google Cloud Platform (GCP). To learn more, see [Deploying Zscaler Cloud Connector with Amazon Web Services](https://help.zscaler.com/cloud-branch-connector/deploying-cloud-connector-amazon-web-services), [Deploying Zscaler Cloud Connector with Microsoft Azure](https://help.zscaler.com/cloud-branch-connector/deploying-cloud-connector-microsoft-azure), and [Deploying Zscaler Cloud Connector on the Google Cloud Platform](https://help.zscaler.com/cloud-branch-connector/deploying-zscaler-cloud-connector-google-cloud-platform).
@@ -11809,13 +11849,13 @@ To use wildcard FQDN destination IP groups, design your network so that workload
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/configuring-dns-filtering-rule","lastmod":"2026-11-01T23:52Z","nid":"1420516"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/configuring-dns-filtering-rule","lastmod":"2026-11-30T14:28Z","nid":"1420516"} -->
 ## Configuring the DNS Filtering Rule
 
 - Source: https://help.zscaler.com/zero-trust-cloud/configuring-dns-filtering-rule
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Forwarding > DNS Policies > Configuring the DNS Filtering Rule
-- Last modified: 2026-11-01T23:52Z
+- Last modified: 2026-11-30T14:28Z
 - Summary: How to create a DNS filtering rule to control DNS requests and responses in the Zscaler Admin Console.
 
 Configuring a DNS Filtering rule provides you with greater control over how your DNS traffic is forwarded.
@@ -11828,11 +11868,11 @@ To configure a DNS Filtering rule:
   1. In the **DNS Filtering Rule** section, enter the rule attributes:
     - **Rule Order**: Enter the order of the rule. The Zscaler service evaluates forwarding rules in ascending numerical order (Rule 1 before Rule 2, and so on). The rule order setting reflects this rule's place in the order. You can change the value based on your requirement.
     - **Rule Name**: Enter a user-friendly name for the rule. The maximum length is 31 characters. Avoid using the names of rules that were previously deleted. If you reuse an old name, the service displays the logs for both the deleted rule and the new rule when you view the logs.
-    - **Rule Status**: Enable this option to actively enforce the rule. Disabling this option does not actively enforce the rule, and the service skips it and moves to the next rule. However, the rule does not lose its place in the rule order.
+    - **Status**: Enable this option to actively enforce the rule. Disabling this option does not actively enforce the rule, and the service skips it and moves to the next rule. However, the rule does not lose its place in the rule order.
   2. In the **Criteria**section, configure the following:
     - On the **General** tab, define one of the following criteria to which this rule applies:
-      - **Location/Sublocation**: Select **Any** to apply the rule to all locations, or select up to 8 locations or sublocations. You can also search for and select a location.
-      - **Cloud & Branch Connector Groups**: Select **Any** to apply the rule to all groups, or select specific groups to apply the rule to. You can also search for groups and select them.
+      - **Locations**: Select **Any** to apply the rule to all locations, or select up to 8 locations or sublocations. You can also search for and select a location.
+      - **Connector Groups**: Select **Any** to apply the rule to all groups, or select specific groups to apply the rule to. You can also search for groups and select them.
     - On the **Source** tab, define the following criteria to which this rule applies:
       - **Source IP Groups**: Select any number of source IP address groups. If you do not select a source IP address group, the rule applies to all source IP address groups.
       - **Source IP Addresses**: Enter the source IP address in any of the following formats: To prevent App Connector looping, either exclude IP addresses that your App Connector device uses to open connections or include IP addresses of all non-App Connector devices.
@@ -11840,12 +11880,12 @@ To configure a DNS Filtering rule:
         - A subnet (e.g., `192.0.2.0/24`)
         - An IP address range (e.g., `192.0.2.1-192.0.2.5`)
     - On the **DNS Application** tab, define one of the following criteria to which this rule applies:
-      - **Destination IPv4 Groups**: Although you can configure this field, Zscaler does not support destination IPv4 groups for DNS Filtering rules.
+      - **Destination IP Groups (optional)**: Although you can configure this field, Zscaler does not support destination IPv4 groups for DNS Filtering rules.
       - **FQDNs / Domains**: Enter one or more FQDNs/domains.
 4. In the **Action** section, select the **Network Traffic** action that the Zscaler service takes when a session matches the criteria:
   - **Allow**: Allows DNS requests and responses that match the rule.
   - **Block**: Silently blocks all DNS requests and responses that match the rule.
-  - **Resolved by ZPA**: Requests the Cloud or Branch Connector to resolve DNS requests using the IP pool. In the **IP Pool**field, you can select the default ZPA IP pool or any other IP pool from the drop-down menu.
+  - **Resolved by ZPA**: Requests the connecot to resolve DNS requests using the IP pool. In the **IP Pool**field, you can select the default ZPA IP pool or any other IP pool from the drop-down menu.
   - **Redirect Request**: Redirects all DNS requests and responses to a DNS gateway.
   - **DNS Gateway**: Select a DNS gateway where requests are redirected. This option appears only when you select **Redirect Request**.
 5. In the **Description** field, enter additional notes or information. The description cannot exceed 10,240 characters.
@@ -11988,13 +12028,13 @@ In the Zscaler Admin Console, you can use the **Application (client) ID**, **Dir
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/configuring-internet-access-gateway","lastmod":"2026-11-09T14:20Z","nid":"1420561"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/configuring-internet-access-gateway","lastmod":"2026-12-02T07:11Z","nid":"1420561"} -->
 ## Configuring an Internet Access Gateway
 
 - Source: https://help.zscaler.com/zero-trust-cloud/configuring-internet-access-gateway
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Administration > Forwarding Methods > Configuring an Internet Access Gateway
-- Last modified: 2026-11-09T14:20Z
+- Last modified: 2026-12-02T07:11Z
 - Summary: Information on how to configure Internet Access gateways in the Zscaler Admin Console.
 
 You can create gateway objects to configure the proxy gateway which enables you to forward any traffic to specific destinations via Internet & SaaS. A proxy gateway allows you to define a primary proxy and a secondary proxy to which the traffic can be forwarded and define how traffic should be handled when both the proxies are unreachable.
@@ -12010,11 +12050,11 @@ To add an Internet Access Gateway:
     - **Disable**: Allows the traffic directly to the server without forwarding it to the proxy service when both proxies are unreachable.
   - **Primary**: Select the primary proxy for the gateway.
     - **Automatic**: Forwards traffic through an automatic proxy.
-    - **Manual**: Forwards traffic through the selected data centers.
+    - **Manual**: Forwards traffic through the selected service locations.
     - **Override**: Forwards traffic through the specified IP address or domain name.
   - **Secondary**: Select the secondary proxy for the gateway. This is used when the primary proxy is unreachable. The secondary proxy switches to the primary proxy upon confirmation of reachability.
     - **Automatic**: Forwards traffic through an automatic proxy.
-    - **Manual**: Forwards traffic through the selected data centers.
+    - **Manual**: Forwards traffic through the selected service locations.
     - **Override**: Forwards traffic through the specified IP address or domain name.
   - **Description**: (Optional) Enter additional notes or information. The description cannot exceed 10,240 characters. See image.
 4. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console). You can create up to 32 gateway objects. For more information, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations).
@@ -12090,13 +12130,13 @@ To configure a location template:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/configuring-log-and-control-forwarding-rule","lastmod":"2026-11-01T23:52Z","nid":"1420506"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/configuring-log-and-control-forwarding-rule","lastmod":"2026-11-30T14:43Z","nid":"1420506"} -->
 ## Configuring a Log and Control Forwarding Rule
 
 - Source: https://help.zscaler.com/zero-trust-cloud/configuring-log-and-control-forwarding-rule
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Forwarding > Log and Control Forwarding > Configuring a Log and Control Forwarding Rule
-- Last modified: 2026-11-01T23:52Z
+- Last modified: 2026-11-30T14:43Z
 - Summary: How to add a log and control forwarding rule in the Zscaler Cloud & Branch Connector Admin Portal.
 
 You can configure a log and control forwarding rule to control how the traffic logs and the operational messages are forwarded to the Zscaler cloud.
@@ -12111,24 +12151,24 @@ A default log and control forwarding rule with a default gateway forwarding acti
   - In the **Forwarding Rule** section, enter the rule attributes:
     - **Rule Order**:Enter the order of the rule. Forwarding rules are evaluated in ascending numerical order (Rule 1 before Rule 2), and the Rule Order reflects this rule's place in the order. You can change the value based on your requirements.
     - **Rule Name**: Enter a user-friendly name for the rule. Zscaler automatically creates a rule name, which you can change. The maximum length is 31 characters.
-    - **Rule Status**:Select **Enabled** to actively enforce the rule. When you select **Disabled**, the service skips it and moves to the next rule. However, the rule does not lose its place in the Rule Order.
-  - In the **Source**section, configure one of the following rule attributes:
-    - **Location/Sublocation**: Click **Select** **All** to apply the rule to all locations, or select up to 8 locations. You can also search for and select a location.
-    - **Cloud & Branch Connector Groups**: Click **Select** **All** to apply the rule to all groups, or select specific groups to apply the rule. You can also search for groups and select them.
-  - From the **Gateway** drop-down menu, choose an appropriate [Log and Control Gateway​​​](https://help.zscaler.com/cloud-branch-connector/configuring-log-and-control-gateway).
+    - **Status**:Select **Enabled** to actively enforce the rule. When you select **Disabled**, the service skips it and moves to the next rule. However, the rule does not lose its place in the Rule Order.
+  - In the **Criteria**section, configure one of the following rule attributes:
+    - **Locations**: Click **Select** **All** to apply the rule to all locations, or select up to 8 locations. You can also search for and select a location.
+    - **Connector Groups**: Click **Select** **All** to apply the rule to all groups, or select specific groups to apply the rule. You can also search for groups and select them.
+  - From the **Action** section **Gateway** drop-down menu, choose an appropriate [Log and Control Gateway​​​](https://help.zscaler.com/cloud-branch-connector/configuring-log-and-control-gateway).
   - In the **Description** field, enter additional notes or information. The description cannot exceed 10,240 characters.
 4. Click **Save** and activate the change.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/configuring-log-and-control-gateway","lastmod":"2026-11-09T14:21Z","nid":"1420571"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/configuring-log-and-control-gateway","lastmod":"2026-12-02T07:11Z","nid":"1420571"} -->
 ## Configuring a Log and Control Gateway
 
 - Source: https://help.zscaler.com/zero-trust-cloud/configuring-log-and-control-gateway
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Administration > Forwarding Methods > Configuring a Log and Control Gateway
-- Last modified: 2026-11-09T14:21Z
+- Last modified: 2026-12-02T07:11Z
 - Summary: Information on how to add a log and control gateway in the Zscaler Admin Console.
 
 You can configure a log and control gateway to control the traffic logs and the operational messages that are forwarded to the Zscaler cloud. This gateway allows you to define a primary proxy and a secondary proxy to which the traffic can be forwarded.
@@ -12141,11 +12181,11 @@ To configure a log and control gateway:
   - **Name**: Enter a user-friendly name for the gateway.
   - **Primary**: Select the primary proxy for the gateway.
     - **Automatic**: Forwards traffic through an automatic proxy.
-    - **Manual**: Forwards traffic through the selected data centers.
+    - **Manual**: Forwards traffic through the selected service locations.
     - **Override**: Forwards traffic through the specified IP address or domain name.
   - **Secondary**: Select the secondary proxy for the gateway. This is used when the primary proxy is unreachable.
     - **Automatic**: Forwards traffic through an automatic proxy.
-    - **Manual**: Forwards traffic through the selected data centers.
+    - **Manual**: Forwards traffic through the selected service locations.
     - **Override**: Forwards traffic through the specified IP address or domain name.
   - **Description**: (Optional) Enter additional notes or information. See image.
 4. Click **Save** and [activate the changes](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
@@ -12314,13 +12354,13 @@ To create a source IP address group:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/configuring-traffic-forwarding-rule","lastmod":"2026-11-01T23:52Z","nid":"1420496"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/configuring-traffic-forwarding-rule","lastmod":"2026-12-03T16:00Z","nid":"1420496"} -->
 ## Configuring Traffic Forwarding Rules
 
 - Source: https://help.zscaler.com/zero-trust-cloud/configuring-traffic-forwarding-rule
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Forwarding > Traffic Forwarding > Configuring Traffic Forwarding Rules
-- Last modified: 2026-11-01T23:52Z
+- Last modified: 2026-12-03T16:00Z
 - Summary: How to configure traffic forwarding rules in the Zscaler Admin Console.
 
 You can configure a traffic forwarding rule to forward select traffic to specific endpoints by different forwarding methods based on your requirements. You can forward specific traffic through Internet & SaaS (ZIA) or application traffic through Private Access (ZPA). You can also use the direct, drop, or local forwarding methods to forward your traffic. The local forwarding method is only available for Cloud Connector and Zero Trust Gateways.
@@ -12336,13 +12376,13 @@ To use traffic forwarding rules that use wildcard domains and/or FQDNs, design y
 A default forwarding rule with a default gateway is predefined for Internet & SaaS. To configure rules to forward specific traffic through the Internet & SaaS gateway:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Cloud > Policy > Traffic Forwarding**.
-2. Click **Add Traffic Forwarding Rule**. The**Add Traffic Forwarding Rules** window appears.
+2. Click **Add Policy**. The**Add Traffic Forwarding Rules** window appears.
 3. In the **Add Traffic Forwarding Rules** window:
   1. In the **Forwarding Rule** section, configure the following: See image.
     - **Rule Order**: Enter the order of the rule. The Zscaler service evaluates forwarding rules in ascending numerical order (Rule 1 before Rule 2, and so on). The rule order setting reflects this rule's place in the order. You can change the value based on your requirement.
     - **Rule Name**: Enter a user-friendly name for the rule. The forwarding control feature automatically creates a rule name, which you can change. The maximum length is 31 characters.
     - **Rule Status**: Enable this option to actively enforce the rule. If you disable this option, the service skips the rule and moves to the next one. However, the rule does not lose its place in the rule order.
-    - **Forwarding Method**: From the drop-down menu, select the forwarding method to be used for this rule. Select **ZIA**. This method forwards internet-bound traffic that matches an Internet & SaaS rule to Internet & SaaS gateways over a configurable encrypted or unencrypted tunnel. Additionally, you can configure destination NAT options for AWS, Azure, and Google Cloud Platform (GCP):
+    - **Forward Methods**: From the drop-down menu, select the forwarding method to be used for this rule. Select **Internet & SaaS**. This method forwards internet-bound traffic that matches an Internet & SaaS rule to Internet & SaaS gateways over a configurable encrypted or unencrypted tunnel. Additionally, you can configure destination NAT options for AWS, Azure, and Google Cloud Platform (GCP):
       - The destination NAT (DNAT) option allows you to overcome traffic forwarding limitations. By using DNAT from the internal load balancer's virtual IP address to a Zscaler virtual IP address, you solve the forwarding issue caused by overlapping IP address ranges. Enter a destination IP address. You also have the option to enter a destination port.
       - Rule labels are also supported. See [About Rule Labels](https://help.zscaler.com/zia/about-rule-labels).
   2. In the **Criteria** section, configure the following:
@@ -12351,10 +12391,11 @@ A default forwarding rule with a default gateway is predefined for Internet & Sa
     - Applications
     - Source
     - Destination
-  3. In the **Action** section, configure the following: See image.
-    - **Forward to Proxy Gateway**: (Optional) From the drop-down menu, select a proxy gateway​​​.
+  3. In the **Actions** section, configure the following: See image.
+    - **Gateway**: From the drop-down menu, select a gateway​​​.
     - **WAN Selection**: This field is set to **None** by default. If **None** is selected, the wide-area network (WAN) is set to the configuration selected in the Traffic Distribution section of [Configuring a Branch Configuration Template](https://help.zscaler.com/cloud-branch-connector/configuring-branch-configuration-template#GatewayWAN). To distribute traffic evenly, select **Balanced**. To always forward the traffic via the best-performing WAN link, select **Best Link**. WAN selection is only applicable when configuring a hardware device deployed in gateway mode. In the Cloud & Branch Connector group column, ensure that the Branch Connector group or location is only for devices deployed in gateway mode.
-  4. (Optional) In the **Description** field, enter a description for the rule.
+  4. In the NAT secion
+  5. (Optional) In the **Description** field, enter a description for the rule.
 4. Click **Save** and activate the change.
 
 - **Location/Sublocation**: Select up to 8 locations or sublocations. If you do not select a location, the rule applies to all locations. You can choose either Location/Sublocation or Cloud & Branch Connector Groups, but not both.
@@ -12403,13 +12444,13 @@ To configure rules to forward application traffic through Private Access:
     - **Rule Order**: Enter the order of the rule. The Zscaler service evaluates forwarding rules in ascending numerical order (Rule 1 before Rule 2, and so on). The rule order setting reflects this rule's place in the order. You can change the value based on your requirement.
     - **Rule Name**: Enter a user-friendly name for the rule. The forwarding control feature automatically creates a rule name, which you can change. The maximum length is 31 characters.
     - **Rule Status**: Enable this option to actively enforce the rule. If you disable this option, the service skips the rule and moves to the next one. However, the rule does not lose its place in the rule order.
-    - **Forwarding Method**: Select the forwarding method to be used for this rule. Select **ZPA**. This method forwards the private application traffic that matches a Private Access rule to Private Access over an encrypted tunnel. You cannot configure a forwarding gateway for Private Access. You can only use the default gateway as the forwarding gateway for Private Access. See image.
+    - **Forwarding Method**: Select the forwarding method to be used for this rule. Select **Private Access**. This method forwards the private application traffic that matches a Private Access rule to Private Access over an encrypted tunnel. You cannot configure a forwarding gateway for Private Access. You can only use the default gateway as the forwarding gateway for Private Access. See image.
   2. In the **Criteria** section, configure the following:
     - General
     - Source
     - Destination
-  3. In the **Action** section, configure the following:
-    - **Forward to ZPA Gateway**: This field is set to **Default Gateway** and cannot be configured.
+  3. In the **Actions** section, configure the following:
+    - **Forward to a Private Access Gateway**: This field is set to **Default Gateway** and cannot be configured.
     - **WAN Selection**: This field is set to **None** by default. If **None** is selected, the wide-area network (WAN) is set to the configuration selected in the Traffic Distribution section of [Configuring a Branch Configuration Template](https://help.zscaler.com/cloud-branch-connector/configuring-branch-configuration-template#GatewayWAN). To distribute traffic evenly, select **Balanced**. To always forward the traffic via the best-performing WAN link, select **Best Link**. WAN selection is only applicable when configuring a hardware device deployed in gateway mode. In the Cloud & Branch Connector group column, ensure that the Branch Connector group or location is only for devices deployed in gateway mode. See image.
 4. (Optional) In the **Description** field, enter a description for the rule.
 5. Click **Save** and activate the change.
@@ -12447,7 +12488,7 @@ To configure the forwarding rules to forward traffic directly to the destination
     - Application
     - Source
     - Destination
-  3. In the **Action** section, from the **WAN Selection** drop-down menu, **None** is set by default. If **None** is selected, the WAN is set to the configuration selected in the Traffic Distribution section of [Configuring a Branch Configuration Template](https://help.zscaler.com/cloud-branch-connector/configuring-branch-configuration-template#GatewayWAN). Select **Balanced** for the traffic to be evenly distributed or select **Best Link** for the traffic to always be forwarded via the best-performing WAN link. See image. WAN selection is only applicable when configuring a hardware device deployed in gateway mode. In the Cloud & Branch Connector group column, ensure that the Branch Connector group or location is only for devices deployed in gateway mode.
+  3. In the **Actions** section, from the **WAN Selection** drop-down menu, **None** is set by default. If **None** is selected, the WAN is set to the configuration selected in the Traffic Distribution section of [Configuring a Branch Configuration Template](https://help.zscaler.com/cloud-branch-connector/configuring-branch-configuration-template#GatewayWAN). Select **Balanced** for the traffic to be evenly distributed or select **Best Link** for the traffic to always be forwarded via the best-performing WAN link. See image. WAN selection is only applicable when configuring a hardware device deployed in gateway mode. In the Cloud & Branch Connector group column, ensure that the Branch Connector group or location is only for devices deployed in gateway mode.
   4. (Optional) In the **Description** field, enter a description for the rule.
 4. Click **Save** and activate the change.
 
@@ -12656,13 +12697,13 @@ The local forwarding method facilitates subnet-to-subnet or virtual private clou
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/configuring-vdi-forwarding-profiles","lastmod":"2026-11-01T23:53Z","nid":"1471726"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/configuring-vdi-forwarding-profiles","lastmod":"2026-12-03T14:53Z","nid":"1471726"} -->
 ## Configuring VDI Forwarding Profiles
 
 - Source: https://help.zscaler.com/zero-trust-cloud/configuring-vdi-forwarding-profiles
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Client Connector for VDI Management > Configuring VDI Forwarding Profiles
-- Last modified: 2026-11-01T23:53Z
+- Last modified: 2026-12-03T14:53Z
 - Summary: Information on how to configure a VDI Forwarding Profile in the Zscaler Admin Console.
 
 This article provides information on how to configure a Virtual Desktop Infrastructure (VDI) forwarding profile and bypass information. To learn more about VDI forwarding profiles, see [About VDI Forwarding Profiles](https://help.zscaler.com/cloud-branch-connector/about-vdi-agent-forwarding-profiles).
@@ -12705,13 +12746,13 @@ If your Citrix environment uses any of the Rendezvous protocols, then it might n
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/configuring-vdi-groups","lastmod":"2026-11-01T23:53Z","nid":"1471701"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/configuring-vdi-groups","lastmod":"2026-12-03T14:30Z","nid":"1471701"} -->
 ## Configuring VDI Groups
 
 - Source: https://help.zscaler.com/zero-trust-cloud/configuring-vdi-groups
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Client Connector for VDI Management > Configuring VDI Groups
-- Last modified: 2026-11-01T23:53Z
+- Last modified: 2026-12-03T14:30Z
 - Summary: How to configure a VDI group in the Zscaler Admin Console.
 
 This article provides information on how to configure a dynamic Virtual Desktop Infrastructure (VDI) group. To learn more, see [About VDI Groups](https://help.zscaler.com/cloud-branch-connector/about-vdi-groups).
@@ -12743,13 +12784,13 @@ To add a VDI group:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/configuring-vdi-templates","lastmod":"2026-11-01T23:53Z","nid":"1471711"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/configuring-vdi-templates","lastmod":"2026-12-03T14:36Z","nid":"1471711"} -->
 ## Configuring VDI Templates
 
 - Source: https://help.zscaler.com/zero-trust-cloud/configuring-vdi-templates
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Client Connector for VDI Management > Configuring VDI Templates
-- Last modified: 2026-11-01T23:53Z
+- Last modified: 2026-12-03T14:36Z
 - Summary: Information on how to configure a VDI template in the Zscaler Admin Console.
 
 This article provides information on how to configure a Virtual Desktop Infrastructure (VDI) template. To learn more, see [About VDI Templates.](https://help.zscaler.com/cloud-branch-connector/about-vdi-agent-templates)
@@ -12760,8 +12801,8 @@ To add a VDI template:
 2. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector** > **VDI Templates**.
 3. Click **Add VDI Template**.
 4. In the **Add VDI Template** drawer: The authentication type you select here must match the authentication type that Internet & SaaS is currently using.Select **IdP** only if Internet & SaaS is configured for Security Assertion Markup Language (SAML) authentication, and select **Hosted DB** only if Internet & SaaS is configured for Form-Based authentication. To learn more, see [Configuring the Default Authentication Profile](https://help.zscaler.com/zia/configuring-default-authentication-profile). See image.
-  - **Name**: Enter a name for the template.
-  - **Description**: Enter a description for the template.
+  - **Template Name**: Enter a name for the template.
+  - **Description (Optional)**: Enter a description for the template.
   - **Auth Type**: Select **IdP** or **Hosted DB**as your authentication type.
   - If you select **IdP**, [enable SCIM in Private Access](https://help.zscaler.com/zpa/about-scim). Use the same IdP in Internet & SaaS and Private Access. Then configure the following fields:
     - **Domains**: Leave this field empty.
@@ -12830,13 +12871,13 @@ To add an Azure account:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/configuring-workload-discovery-workloads-amazon-web-services","lastmod":"2026-11-01T23:53Z","nid":"1470596"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/configuring-workload-discovery-workloads-amazon-web-services","lastmod":"2026-12-02T06:06Z","nid":"1470596"} -->
 ## Configuring Workload Discovery for Workloads in Amazon Web Services
 
 - Source: https://help.zscaler.com/zero-trust-cloud/configuring-workload-discovery-workloads-amazon-web-services
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Administration > Cloud Connector Partner Integrations > AWS Partner Integrations > Configuring Workload Discovery for Workloads in Amazon Web Services
-- Last modified: 2026-11-01T23:53Z
+- Last modified: 2026-12-02T06:06Z
 - Summary: Information on how to configure workload discovery for workloads in Amazon Web Services (AWS).
 
 The workload discovery service is a Zscaler-managed service that discovers workloads in your Amazon Web Services (AWS) account. The service also fetches associated metadata such as user-defined tags and cloud service provider-generated attributes. These user-defined tags and cloud service provider-generated attributes are used in security policies.
@@ -14949,13 +14990,13 @@ After verifying deployment, you can configure the following policies:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/deploying-zscaler-cloud-connector-microsoft-azure","lastmod":"2026-11-24T14:35Z","nid":"1420751"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/deploying-zscaler-cloud-connector-microsoft-azure","lastmod":"2026-12-02T07:11Z","nid":"1420751"} -->
 ## Deploying Zscaler Cloud Connector with Microsoft Azure
 
 - Source: https://help.zscaler.com/zero-trust-cloud/deploying-zscaler-cloud-connector-microsoft-azure
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Deployment Management for Virtual Devices > Cloud Connector Deployment Management > Cloud Connector Deployment Management for Azure > Deploying Zscaler Cloud Connector with Microsoft Azure
-- Last modified: 2026-11-24T14:35Z
+- Last modified: 2026-12-02T07:11Z
 - Summary: How to deploy Zscaler Cloud Connector on Microsoft Azure, including prerequisites and post-deployment verification checks.
 
 This deployment guide provides information on prerequisites, how to deploy Zscaler Cloud Connector as a virtual machine (VM) in Microsoft Azure, and post-deployment configurations.
@@ -15284,7 +15325,7 @@ After verifying deployment, you can configure the following policies:
 - [Log and Control Forwarding](https://help.zscaler.com/cloud-branch-connector/about-log-and-control-forwarding)
 - [DNS Control](https://help.zscaler.com/cloud-branch-connector/about-dns-control)
 
-If you are deploying Cloud Connector in China, Zscaler recommends creating a custom gateway with Zscaler China data centers and traffic forwarding policies referencing your China location and custom gateway. To learn more, see [China Premium Internet Access](https://help.zscaler.com/zia/china-premium-internet-access)and[Deploying Zscaler Internet Access in China](https://help.zscaler.com/zia/deploying-zscaler-internet-access-china).
+If you are deploying Cloud Connector in China, Zscaler recommends creating a custom gateway with Zscaler China service locations and traffic forwarding policies referencing your China location and custom gateway. To learn more, see [China Premium Internet Access](https://help.zscaler.com/zia/china-premium-internet-access)and[Deploying Zscaler Internet Access in China](https://help.zscaler.com/zia/deploying-zscaler-internet-access-china).
 
 [Image: The Add Admin Role window demonstrating the dedicated admin role for Cloud Connector deployment]
 
@@ -15349,13 +15390,13 @@ If you are deploying Cloud Connector in China, Zscaler recommends creating a cus
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/deployment-templates-branch-connector-app-connector","lastmod":"2026-11-16T08:55Z","nid":"1444481"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/deployment-templates-branch-connector-app-connector","lastmod":"2026-11-30T20:06Z","nid":"1444481"} -->
 ## Deployment Templates for Branch Connector & App Connector
 
 - Source: https://help.zscaler.com/zero-trust-cloud/deployment-templates-branch-connector-app-connector
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Branch Connector Management > Deployment Management for Virtual Devices > Deployment Templates for Branch Connector & App Connector
-- Last modified: 2026-11-16T08:55Z
+- Last modified: 2026-11-30T20:06Z
 - Summary: Information about the Zscaler Branch Connector Deployment templates on GitHub.
 
 Infrastructure as Code (IaC) deployment templates are available in [GitHub](https://github.com/zscaler) to assist in the deployment of Zscaler Branch Connector or Branch Connector & App Connector in VMware ESXi or Linux KVM. IaC deployment templates are not available for Branch Connector deployment on Hyper-V platforms.

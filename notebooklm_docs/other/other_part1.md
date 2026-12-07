@@ -1,7 +1,7 @@
 # Zscaler Help — Other (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-04 00:45 UTC
+Generated: 2026-12-07 12:05 UTC
 Articles in this file: 81
 
 ---
@@ -260,7 +260,7 @@ For each incident in the list, you can click to see a detailed view of data abou
 
 - Source: https://help.zscaler.com/agentic-soc/about-soc-workbench-dashboard
 - Product: Agentic SOC
-- Path: Agentic SOC Help > Analytics > About the SOC Workbench Dashboard
+- Path: Agentic SOC Help > Analyze > About the SOC Workbench Dashboard
 - Last modified: 2026-09-17T11:44Z
 - Summary: Information on how the SOC Workbench dashboard for Agentic SOC helps your organization monitor threat activity across your organization.
 
@@ -615,7 +615,7 @@ To view incident workflow audit logs:
 
 - Source: https://help.zscaler.com/agentic-soc/configuring-severity-categories
 - Product: Agentic SOC
-- Path: Agentic SOC Help > Administration > Incidents & Alerts > Configuring Severity Categories
+- Path: Agentic SOC Help > Incidents & Alerts > Configuring Severity Categories
 - Last modified: 2026-10-02T12:49Z
 - Summary: How to assign severity score to severity categories for findings in Zscaler Agentic SOC.
 
@@ -674,56 +674,43 @@ To create a custom incident:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/agentic-soc/customizing-alert-and-incident-detail-pages","lastmod":"2026-11-11T08:51Z","nid":"1534217"} -->
-## Customizing Alert and Incident Detail Pages
+<!-- ZS-ARTICLE {"url":"/agentic-soc/customizing-alert-and-incident-detail-pages","lastmod":"2026-12-04T13:12Z","nid":"1534217"} -->
+## Customizing Incident and Alert Detail Pages
 
 - Source: https://help.zscaler.com/agentic-soc/customizing-alert-and-incident-detail-pages
 - Product: Agentic SOC
-- Path: Agentic SOC Help > Incidents & Alerts > Customizing Alert and Incident Detail Pages
-- Last modified: 2026-11-11T08:51Z
+- Path: Agentic SOC Help > Incidents & Alerts > Customizing Incident and Alert Detail Pages
+- Last modified: 2026-12-04T13:12Z
 - Summary: How to customize the incident and alert detail pages in Zscaler Agentic SOC.
 
-To help make Agentic SOC incident and alert data easier to parse, you can customize the detail pages you see when you click an incident on the [Incidents page](https://help.zscaler.com/agentic-soc/about-incidents) or an alert on the [Alerts page](https://help.zscaler.com/agentic-soc/about-alerts).
-
-See image.
-
-Agentic SOC provides a default view with important alert and incident details, but you can customize the default configuration or create new configurations. The tiles on the page (e.g., Details, Entities) appear as tabs on the detail pages for both incidents and alerts.
+Agentic SOC provides a default view with important alert and incident details, but you can customize the default configuration or create new configurations. The tiles on the page (e.g., Details, Entities) appear as tabs on the detail pages for both incidents and alerts. To help make Agentic SOC incident and alert data easier to parse, you can customize the detail pages you see when you click an incident on the [Incidents page](https://help.zscaler.com/agentic-soc/about-incidents) or an alert on the [Alerts page](https://help.zscaler.com/agentic-soc/about-alerts).
 
 See image.
 
 The following steps explain how to customize the Alert Detail page, but the process is the same for customizing both alert details and incident details.
 
-To customize the **Incident Detail** page:
+To customize the Alert Detail page:
 
-1. [Access the Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal).
-2. From the top navigation, click **Agentic SOC**.
-3. In the left-side navigation, go to **Settings** > **UI Config**. The **Alert UI Configuration** page opens. To switch to the **Incident UI Configuration** page, select **Incident**from the **Entity** drop-down menu.
-
-See image.
-
-1. (Optional) To remove the **Severity** and **Status Timeline** data from the incident detail, deselect the checkboxes for those settings.
-2. Click **Add Field** to add a new field or table to a tab:
-3. Do one of the following:
+1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal), click **Agentic SOC**.
+2. In the left-side navigation, go to **Settings** > **UI Config**. The **UI Config** page appears. See image.
+3. Next to **UI Config**, click the drop-down menu and select **Alert**. To customize the **Incident Detail**page, select**Incident**. See image.
+4. (Optional) To remove the **Severity** and **Status Timeline** data from the incident detail, deselect the checkboxes for those settings.
+5. Click **Add Field** to add a new field or table to a tab:
+6. Do one of the following actions:
   - Add a Field
   - Add a Table
-4. Hover over the tiles and fields to see options for editing, moving, or deleting each element, and do one or more of the following:
+7. Hover over the tiles and fields to see options for editing, moving, or deleting each element, and do one or more of the following actions:
   - Click **Edit** to update information for elements:
     - Fields
     - Tables
   - Click and drag tiles to reorder them on the page.
   - Click the **Delete**icon to delete an element.
-5. To add a tab to the selected page, click **Add Tab** > **Add Custom Tab**, then populate the following fields: See image.
+8. To add a tab to the selected page, click **Add Tab** > **Add Custom Tab**, then populate the following fields: See image.
   - **Tab Name**: Enter a name for the tab on the **Alert Detail** page.
   - **Tab main projection**: (Optional) Select an option from the drop-down menu for what users will see when they drill down on the data on the tab.
-  - **Should show the tab by field**: (Optional) Select an option from the drop-down menu to specify the data field that appears first on the tab.
+  - **Should show the tab by field (Optional)**: Select an option from the drop-down menu to specify the data field that appears first on the tab.
   - **Type**: Select whether to display data on the tab as **Fields**, **2 Columns**, **Text**, or **Table**.
-6. Click **Save** to save the existing configuration, or click **Save as New Type** to save a new configuration.
-
-[Image: Incident and alert detail pages in the Agentic SOC Portal]
-
-[Image: The default incident detail page layout example in the Agentic SOC Portal]
-
-[Image: The Entity drop-down menu on the incident detail page in the Agentic SOC Portal]
+9. Click **Save** to save the existing configuration, or click **Save as New Type** to save a new configuration.
 
 1. Populate the following fields: See image.
   - **Display Name**: Enter the name for the field on the **Alert Detail** page.
@@ -757,15 +744,23 @@ See image.
   - **Display When Empty**: Select to include the field even if it contains no data.
 2. Click **Apply**.
 
-[Image: Adding a tab on the Alert UI Configuration page in the Agentic SOC Portal]
+[Image: Incident detail page tabs]
 
-[Image: Adding a field on the Alert UI Configuration page in the Agentic SOC Portal]
+[Image: Alert detail page tabs]
 
-[Image: Adding a table on the Alert UI Configuration page in the Agentic SOC Portal]
+[Image: UI Config page]
 
-[Image: Editing a field on the Alert UI Configuration page in the Agentic SOC Portal]
+[Image: UI Config dropdown options]
 
-[Image: Editing a table on the Alert UI Configuration page in the Agentic SOC Portal]
+[Image: Custom tab options]
+
+[Image: Add Field options]
+
+[Image: Add table options]
+
+[Image: Edit field options]
+
+[Image: Edit table options]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -975,7 +970,7 @@ To learn more about configuring and evaluating playbook execution results, see [
 
 - Source: https://help.zscaler.com/agentic-soc/understanding-severity-scores
 - Product: Agentic SOC
-- Path: Agentic SOC Help > Administration > Incidents & Alerts > Understanding Severity Scores
+- Path: Agentic SOC Help > Incidents & Alerts > Understanding Severity Scores
 - Last modified: 2026-09-17T11:46Z
 - Summary: Information on how Agentic SOC severity scores are calculated.
 
@@ -1174,13 +1169,13 @@ On the Agent Connection Status Logs page (Data Explorer > Microsegmentation > Ag
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/microsegmentation/about-agent-groups","lastmod":"2026-11-01T23:34Z","nid":"1531955"} -->
+<!-- ZS-ARTICLE {"url":"/microsegmentation/about-agent-groups","lastmod":"2026-12-02T06:06Z","nid":"1531955"} -->
 ## About Agent Groups
 
 - Source: https://help.zscaler.com/microsegmentation/about-agent-groups
 - Product: Microsegmentation
 - Path: Microsegmentation Help > Agent Management > Agent Groups > About Agent Groups
-- Last modified: 2026-11-01T23:34Z
+- Last modified: 2026-12-02T06:06Z
 - Summary: Information about the Agent Groups page for Microsegmentation in the Zscaler Admin Console.
 
 The Agent Groups page gives insight into your organization's agent group data. It allows you to monitor and analyze the data for all configured agent groups in your organization.
@@ -1641,16 +1636,16 @@ On the Cluster Resources page (Zero Trust Cloud > Microsegmentation > Resources 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/microsegmentation/about-microsegmentation-policies","lastmod":"2026-11-01T23:34Z","nid":"1531962"} -->
+<!-- ZS-ARTICLE {"url":"/microsegmentation/about-microsegmentation-policies","lastmod":"2026-12-02T06:36Z","nid":"1531962"} -->
 ## About Microsegmentation Policies
 
 - Source: https://help.zscaler.com/microsegmentation/about-microsegmentation-policies
 - Product: Microsegmentation
 - Path: Microsegmentation Help > Policy Management > Resource Policies > About Microsegmentation Policies
-- Last modified: 2026-11-01T23:34Z
+- Last modified: 2026-12-02T06:36Z
 - Summary: Information about Microsegmentation policies.
 
-Admins can create Layer 3 and Layer 4 Microsegmentation enforcement policies to protect east-west traffic in both cloud and data center environments. By anchoring the policy with a [resource group](https://help.zscaler.com/zpa/about-resource-groups), a rule is built around that with other dynamic criteria to enforce either allowing or blocking certain traffic.
+Admins can create Layer 3 and Layer 4 Microsegmentation enforcement policies to protect east-west traffic in both cloud and service location environments. By anchoring the policy with a [resource group](https://help.zscaler.com/zpa/about-resource-groups), a rule is built around that with other dynamic criteria to enforce either allowing or blocking certain traffic.
 
 The Resource Policies page provides the following benefits and enables you to:
 
@@ -1837,13 +1832,13 @@ On the Perimeter Policies page (Zero Trust Cloud > Microsegmentation > Perimeter
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/microsegmentation/about-policy-recommendations-resource-groups","lastmod":"2026-11-01T23:34Z","nid":"1542953"} -->
+<!-- ZS-ARTICLE {"url":"/microsegmentation/about-policy-recommendations-resource-groups","lastmod":"2026-12-02T06:06Z","nid":"1542953"} -->
 ## About Policy Recommendations for Resource Groups
 
 - Source: https://help.zscaler.com/microsegmentation/about-policy-recommendations-resource-groups
 - Product: Microsegmentation
 - Path: Microsegmentation Help > Policy Management > Resource Policies > About Policy Recommendations for Resource Groups
-- Last modified: 2026-11-01T23:34Z
+- Last modified: 2026-12-02T06:06Z
 - Summary: Information about policy recommendations for resource groups in the Zscaler Admin Console.
 
 Microsegmentation provides policy recommendations for resource groups based on historical network flows. Recommendations are listed on a page within the [Application Map](https://help.zscaler.com/zpa/viewing-application-map) and organized by managed and unmanaged flows. You can filter managed and unmanaged flows by direction (i.e., inbound and outbound).
@@ -2061,13 +2056,13 @@ On the Tag Management page (Zero Trust Cloud > Microsegmentation > Tag Managemen
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/microsegmentation/adding-perimeter-policy","lastmod":"2026-11-01T23:34Z","nid":"1543028"} -->
+<!-- ZS-ARTICLE {"url":"/microsegmentation/adding-perimeter-policy","lastmod":"2026-12-02T06:06Z","nid":"1543028"} -->
 ## Adding a Perimeter Policy
 
 - Source: https://help.zscaler.com/microsegmentation/adding-perimeter-policy
 - Product: Microsegmentation
 - Path: Microsegmentation Help > Policy Management > Perimeter Policies > Adding a Perimeter Policy
-- Last modified: 2026-11-01T23:34Z
+- Last modified: 2026-12-02T06:06Z
 - Summary: How to add a perimeter policy for Microsegmentation in the Zscaler Admin Console.
 
 You can create perimeter policies to easily define how Microsegmentation handles inbound, outbound, and internal traffic (e.g., Block, Sim Block, Allow) for managed resource groups.
@@ -2099,13 +2094,13 @@ The perimeter policy is added to the Perimeter Policies page.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/microsegmentation/configuring-agent-groups","lastmod":"2026-11-01T23:34Z","nid":"1531956"} -->
+<!-- ZS-ARTICLE {"url":"/microsegmentation/configuring-agent-groups","lastmod":"2026-12-02T06:36Z","nid":"1531956"} -->
 ## Configuring Agent Groups
 
 - Source: https://help.zscaler.com/microsegmentation/configuring-agent-groups
 - Product: Microsegmentation
 - Path: Microsegmentation Help > Agent Management > Agent Groups > Configuring Agent Groups
-- Last modified: 2026-11-01T23:34Z
+- Last modified: 2026-12-02T06:36Z
 - Summary: How to configure agent groups for Microsegmentation in the Zscaler Admin Console.
 
 Agents in Microsegmentation are installed on servers' workloads, such as virtual machines, bare metal servers, or Kubernetes clusters. You can install agents using most configuration management tools that accommodate Windows `.msi` files or Linux `.deb` and `.rpm` files. Agent groups allow admins to group together different agents to organize them depending on different local machines they are deployed to.
@@ -2117,7 +2112,7 @@ Use the following procedures to configure an agent group based on type:
 
 Admins can [edit](https://help.zscaler.com/zpa/editing-agent-groups) and [delete](https://help.zscaler.com/zpa/deleting-agent-groups) agent groups as needed.
 
-You must place agents in the same group based on the upgrade plan and location. For the upgrade plan, agents in the same agent group inherit the same upgrade plan, including version profile, upgrade schedule, upgrade order (serial or parallel), and upgrade failure behavior (halt or skip). For agents deployed in on-premises data center environments, you must provide the admin-supplied region, virtual private cloud (VPC), and Subnet IDs. These attributes are inherited by all agents in the group.
+You must place agents in the same group based on the upgrade plan and location. For the upgrade plan, agents in the same agent group inherit the same upgrade plan, including version profile, upgrade schedule, upgrade order (serial or parallel), and upgrade failure behavior (halt or skip). For agents deployed in on-premises service location environments, you must provide the admin-supplied region, virtual private cloud (VPC), and Subnet IDs. These attributes are inherited by all agents in the group.
 
 To configure a VM agent group:
 
@@ -2230,16 +2225,16 @@ Your new AppZone appears in the list of AppZones.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/microsegmentation/configuring-microsegmentation-policies","lastmod":"2026-11-01T23:34Z","nid":"1531966"} -->
+<!-- ZS-ARTICLE {"url":"/microsegmentation/configuring-microsegmentation-policies","lastmod":"2026-12-02T06:36Z","nid":"1531966"} -->
 ## Configuring Microsegmentation Policies
 
 - Source: https://help.zscaler.com/microsegmentation/configuring-microsegmentation-policies
 - Product: Microsegmentation
 - Path: Microsegmentation Help > Policy Management > Resource Policies > Configuring Microsegmentation Policies
-- Last modified: 2026-11-01T23:34Z
+- Last modified: 2026-12-02T06:36Z
 - Summary: How to configure Microsegmentation policies.
 
-Admins can create Layer 3 and Layer 4 Microsegmentation enforcement policies to protect east-west traffic in both cloud and data center environments. Policies are applied between resource groups or between a resource group and any other [resource](https://help.zscaler.com/zpa/about-resources). Policies are evaluated from highest priority (lowest integer) to lowest priority (highest integer). No two policies can have the same priority.
+Admins can create Layer 3 and Layer 4 Microsegmentation enforcement policies to protect east-west traffic in both cloud and service location environments. Policies are applied between resource groups or between a resource group and any other [resource](https://help.zscaler.com/zpa/about-resources). Policies are evaluated from highest priority (lowest integer) to lowest priority (highest integer). No two policies can have the same priority.
 
 ## Prerequisites
 
@@ -2318,13 +2313,13 @@ Your custom namespace appears in the list.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/microsegmentation/configuring-resource-groups","lastmod":"2026-11-01T23:33Z","nid":"1531946"} -->
+<!-- ZS-ARTICLE {"url":"/microsegmentation/configuring-resource-groups","lastmod":"2026-12-05T06:06Z","nid":"1531946"} -->
 ## Configuring Resource Groups
 
 - Source: https://help.zscaler.com/microsegmentation/configuring-resource-groups
 - Product: Microsegmentation
 - Path: Microsegmentation Help > Resource Management > Configuring Resource Groups
-- Last modified: 2026-11-01T23:33Z
+- Last modified: 2026-12-05T06:06Z
 - Summary: How to configure resource groups for Microsegmentation in the Zscaler Admin Console.
 
 Resource groups are collections of resources. Policies are applied to traffic between two resource groups. To learn more, see [About Resource Groups](https://help.zscaler.com/zpa/about-resource-groups), [About System Resource Groups](https://help.zscaler.com/zpa/about-system-resource-groups), and [About Microsegmentation Policies](https://help.zscaler.com/zpa/about-microsegmentation-policies).
@@ -2634,13 +2629,13 @@ The page reloads and your namespace is removed from the list.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/microsegmentation/deleting-perimeter-policy","lastmod":"2026-11-01T23:34Z","nid":"1545487"} -->
+<!-- ZS-ARTICLE {"url":"/microsegmentation/deleting-perimeter-policy","lastmod":"2026-12-02T06:06Z","nid":"1545487"} -->
 ## Deleting a Perimeter Policy
 
 - Source: https://help.zscaler.com/microsegmentation/deleting-perimeter-policy
 - Product: Microsegmentation
 - Path: Microsegmentation Help > Policy Management > Perimeter Policies > Deleting a Perimeter Policy
-- Last modified: 2026-11-01T23:34Z
+- Last modified: 2026-12-02T06:06Z
 - Summary: How to delete a perimeter policy.
 
 To delete a perimeter policy:
@@ -2922,13 +2917,13 @@ The page reloads and the changes to your custom namespace appear in the list.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/microsegmentation/editing-perimeter-policy","lastmod":"2026-11-01T23:34Z","nid":"1545486"} -->
+<!-- ZS-ARTICLE {"url":"/microsegmentation/editing-perimeter-policy","lastmod":"2026-12-02T06:06Z","nid":"1545486"} -->
 ## Editing a Perimeter Policy
 
 - Source: https://help.zscaler.com/microsegmentation/editing-perimeter-policy
 - Product: Microsegmentation
 - Path: Microsegmentation Help > Policy Management > Perimeter Policies > Editing a Perimeter Policy
-- Last modified: 2026-11-01T23:34Z
+- Last modified: 2026-12-02T06:06Z
 - Summary: How to edit a perimeter policy.
 
 To edit a perimeter policy:
@@ -3145,13 +3140,13 @@ For Windows:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/microsegmentation/managing-agent-groups","lastmod":"2026-11-01T23:34Z","nid":"1540845"} -->
+<!-- ZS-ARTICLE {"url":"/microsegmentation/managing-agent-groups","lastmod":"2026-12-02T06:06Z","nid":"1540845"} -->
 ## Managing Agent Groups
 
 - Source: https://help.zscaler.com/microsegmentation/managing-agent-groups
 - Product: Microsegmentation
 - Path: Microsegmentation Help > Agent Management > Agent Groups > Managing Agent Groups
-- Last modified: 2026-11-01T23:34Z
+- Last modified: 2026-12-02T06:06Z
 - Summary: How to manage agent groups for Microsegmentation in the Zscaler Admin Console.
 
 [Agent groups](https://help.zscaler.com/zpa/about-agent-groups) are agents that are manually organized together based on upgrade plan and location. You can make bulk updates to a set of agents by managing a single agent group.
@@ -3173,13 +3168,13 @@ To manage an agent group:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/microsegmentation/release-upgrade-summary-2026","lastmod":"2026-11-29T15:15Z","nid":"1547080"} -->
+<!-- ZS-ARTICLE {"url":"/microsegmentation/release-upgrade-summary-2026","lastmod":"2026-12-05T16:30Z","nid":"1547080"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/microsegmentation/release-upgrade-summary-2026
 - Product: Microsegmentation
 - Path: Microsegmentation Help > Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-11-29T15:15Z
+- Last modified: 2026-12-05T16:30Z
 - Summary: Release Upgrade Summary for Microsegmentation deployed per cloud in 2026.
 
 This article provides a summary of all new features and enhancements per Zscaler cloud for the Zscaler Admin Console. To see scheduled maintenance updates for your cloud, visit the [Trust Portal](https://trust.zscaler.com/).
@@ -3191,13 +3186,13 @@ Release notes published prior to November 2026 can be found in the [Private Acce
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/microsegmentation/reviewing-policy-recommendations-resource-groups","lastmod":"2026-11-01T23:34Z","nid":"1542954"} -->
+<!-- ZS-ARTICLE {"url":"/microsegmentation/reviewing-policy-recommendations-resource-groups","lastmod":"2026-12-02T06:06Z","nid":"1542954"} -->
 ## Reviewing Policy Recommendations for Resource Groups
 
 - Source: https://help.zscaler.com/microsegmentation/reviewing-policy-recommendations-resource-groups
 - Product: Microsegmentation
 - Path: Microsegmentation Help > Policy Management > Resource Policies > Reviewing Policy Recommendations for Resource Groups
-- Last modified: 2026-11-01T23:34Z
+- Last modified: 2026-12-02T06:06Z
 - Summary: How to review policy recommendations for resource groups in the Zscaler Admin Console
 
 Microsegmentation provides policy recommendations for resource groups based on historical network flows. Recommendations are listed on a page within the resource group and organized by managed and unmanaged flows. You can filter managed and unmanaged flows by direction (i.e., inbound and outbound).
@@ -3537,20 +3532,20 @@ The Overview dashboard displays the following information and functionality:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/microsegmentation/what-is-microsegmentation","lastmod":"2026-11-01T23:33Z","nid":"1531937"} -->
+<!-- ZS-ARTICLE {"url":"/microsegmentation/what-is-microsegmentation","lastmod":"2026-12-02T06:36Z","nid":"1531937"} -->
 ## What Is Microsegmentation?
 
 - Source: https://help.zscaler.com/microsegmentation/what-is-microsegmentation
 - Product: Microsegmentation
 - Path: Microsegmentation Help > What Is Microsegmentation?
-- Last modified: 2026-11-01T23:33Z
+- Last modified: 2026-12-02T06:36Z
 - Summary: Information about Microsegmentation in the Zscaler Admin Console.
 
 Zscaler Microsegmentation is a platform within the Zscaler Admin Console that provides the capability to visualize traffic flows within private applications and segment them on a fractional level, reducing the attack surface and preventing lateral movement of any threats on your network. It is a multi-tenant Software as a Service solution optimized for security, reliability, and scale, using a system divided into the Zscaler cloud and deployed agents. The Zscaler cloud and agents work together to collect and analyze application flow and telemetry data and also monitor the health of all managed systems.
 
 Microsegmentation agents and Zscaler Client Connector are not compatible and should not be installed on the same host.
 
-The deployed agents sit on Windows or Linux hosts in your environment and collect information about application activity. Agents are deployed to your servers, whether they are virtual or physical, cloud based, or in your data center. The agents are responsible for downloading the latest access policies from the Zscaler cloud and translating them to rules that are specific to local OS enforcement points (e.g., Windows Filtering Platform and Linux nftables). You can create [Agent Groups](https://help.zscaler.com/zpa/configuring-agent-groups), [Resource Groups](https://help.zscaler.com/zpa/configuring-resource-groups), and [AppZones](https://help.zscaler.com/zpa/configuring-appzones) that group together specific machines and their applications that you want to monitor for certain data flows.
+The deployed agents sit on Windows or Linux hosts in your environment and collect information about application activity. Agents are deployed to your servers, whether they are virtual or physical, cloud based, or in your service location. The agents are responsible for downloading the latest access policies from the Zscaler cloud and translating them to rules that are specific to local OS enforcement points (e.g., Windows Filtering Platform and Linux nftables). You can create [Agent Groups](https://help.zscaler.com/zpa/configuring-agent-groups), [Resource Groups](https://help.zscaler.com/zpa/configuring-resource-groups), and [AppZones](https://help.zscaler.com/zpa/configuring-appzones) that group together specific machines and their applications that you want to monitor for certain data flows.
 
 The backend application is hosted and managed by the Zscaler cloud and is available across the US region. The data collection is localized to the region of choice of the administrator, and the data retention cycle is a 14-day rolling period. You can deploy the agent to resources in any region. The installed agents operate in continuous mode.
 

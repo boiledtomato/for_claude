@@ -1,8 +1,689 @@
 # Zscaler Help — ZPA — Private Access (part 4)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-04 00:46 UTC
-Articles in this file: 51
+Generated: 2026-12-07 12:05 UTC
+Articles in this file: 63
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zpa/understanding-user-status-vpn-service-edge-log-fields","lastmod":"2026-10-15T11:53Z","nid":"1538713"} -->
+## Understanding User Status - VPN Service Edge Log Fields
+
+- Source: https://help.zscaler.com/zpa/understanding-user-status-vpn-service-edge-log-fields
+- Product: Private Access (ZPA)
+- Path: Private Access (ZPA) Help > Log Streaming Service > Understanding User Status - VPN Service Edge Log Fields
+- Last modified: 2026-10-15T11:53Z
+- Summary: Information on the various User Status - VPN Service Edge log fields captured by Log Streaming Service (LSS) log receivers.
+
+The Log Streaming Service (LSS) can send User Status - VPN Service Edge log information to any third-party log analytics tool. By default, the User Status - VPN Service Edge log type includes the fields listed in the following table for each log template (i.e., CSV, JSON, TSV). While configuring your log receiver, you can edit the default log stream content to capture only specific fields, and create a custom log template.
+
+You can use the shared `ConnectionID` key field to merge user status logs produced by both VPN Service Edge and [VPN Service Edge (IP Address Reservation)](https://help.zscaler.com/zpa/understanding-user-status-vpn-service-edge-ip-address-reservation-log-fields). This common identifier enables SIEM servers to effectively link, correlate, and integrate the data from both sources.
+
+- View a User Status - VPN Service Edge log example.
+
+The following table includes descriptions and supported field format specifications for each field within the template. To learn more about the format specifications listed for each field, including examples, see [Understanding the Log Stream Content Format](https://help.zscaler.com/zpa/understanding-log-stream-content-format).
+
+| Field | Description | Supported Field Format Specifications |
+| --- | --- | --- |
+| LogTimestamp | The timestamp when the log was generated | %[OPT]s; %[OPT]j; %[OPT]J |
+| Customer | The customer name | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| VPNState | The status of the VPN connection: Connecting; Connected; Disconnected | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| Version | The VPN Service Edge version | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| Hostname | The name of the device reported by Zscaler Client Connector. This field only provides valid values for Zscaler Client Connector and machine tunnel client types. | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| ConnectionID | The unique identifier for the user connection | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| VPNServiceEdge | The VPN Service Edge used for the traffic | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| CertificateCN | The Common Name component of the SSL/TLS certificate for identifying the primary identity | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| VPNClientIP | The client's VPN IP address | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| ClientPublicIP | The client's public IP address | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| ClientPort | The port number for the client | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
+| LatestHandshakeTime | The latest handshake time | %[OPT]s; %[OPT]j; %[OPT]J |
+| BytesReceivedTotal | The total bytes of data received during the session | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
+| BytesSentTotal | The total bytes of data sent during the session | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
+
+```
+{"LogTimestamp": "Mon Mar 23 15:01:49 2026","Customer": "VishnuVarshitha Automation1","ConnectionID": "4+QuTvrVsfUHHds3km5z","VPNState": "connected","Version": "26.54.0-PR-13494-6-g484d548ee1","VPNServiceEdge": "varshitha txnVisibilty 1","CertificateCN": "dec1bb9059eb7f3392ad3630820f881939d6b3dd4b77795fddc7@vishnu1.uk","Hostname": "","VPNClientIP": "50.50.50.1","ClientPublicIP": "199.168.150.161","ClientPort": 36196,"LatestHandshakeTime": "2026-03-23T14:59:39.000Z","BytesReceivedTotal": 24480,"BytesSentTotal": 28720}
+```
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zpa/understanding-zpa-appliances","lastmod":"2026-12-02T06:40Z","nid":"1540960"} -->
+## Understanding ZPA Appliances
+
+- Source: https://help.zscaler.com/zpa/understanding-zpa-appliances
+- Product: Private Access (ZPA)
+- Path: Private Access (ZPA) Help > ZPA Appliance > Understanding ZPA Appliances
+- Last modified: 2026-12-02T06:40Z
+- Summary: Information on ZPA appliances for App Connector and Private Service Edge.
+
+Private Access (ZPA) enables organizations to provide access to internal applications and services while ensuring the security of their networks. Private Access is an easier to deploy, more cost-effective, and more secure alternative to VPNs. Unlike VPNs, which require users to connect to your network to access your enterprise applications, Private Access allows you to give users policy-based secure access only to the internal apps they need. With Private Access, application access does not require network access.
+
+This feature is in limited availability. To learn more, contact your Zscaler Account team.
+
+While Private Access is for connecting users to an enterprise's internal applications, Internet & SaaS (ZIA) is for connecting users to public applications on the internet. To learn more, see [Understanding the Zscaler Cloud Architecture for Internet & SaaS](https://help.zscaler.com/zia/understanding-zscaler-cloud-architecture).
+
+Additionally, Private Access decouples applications from the physical network so you can provide seamless connectivity to private internal applications and assets, whether they are in the cloud, the service location, or both. It also adjusts dynamically to network changes, so you can move your resources without impacting user access.
+
+For customers who have multiple global sites with a need for high-performance connectivity between these sites (such as users accessing large files and medical records, without virtual computing power available), high-performance and high-throughput hardware appliances are available for Private Access App Connectors and Private Service Edges.
+
+The ZPA appliance is subject to maintenance or alterations, updates, enhancements, additions, or improvements at any time. To learn more, see [Hardware Usage Terms](https://help.zscaler.com/product-usage-terms/hardware-usage-terms-policy).
+
+## ZS-ZPA-APPL-800 Appliance Details
+
+ZPA appliances include a single, high-performance App Connector with scaling to meet smaller throughput requirements. The following table shows appliance details:
+
+| Attributes | App Connector Appliance |
+| --- | --- |
+| Hardware Model | ZS-ZPA-APPL-800-APPC |
+| CPU / Memory / Storage | 8C / 32GB / 512GB |
+| Ports | 4x GbE RJ45 + 2 x 1GE SFP (fiber) [+ 2x USB 2.0, 1 x RJ45 console] |
+| Form Factor | Desktop (1 x PSU) |
+| Throughput | 1 Gbps |
+
+## ZS-ZPA-APPL-8010 Appliance Details
+
+ZPA appliances include a single, high-performance App Connector or Private Service Edge with scaling to meet large throughput requirements. The following table shows appliance details:
+
+| Attributes | App Connector Appliance | Private Service Edge Appliance |
+| --- | --- | --- |
+| Hardware Model | ZS-ZPA-APPL-8010-APPC | ZS-ZPA-APPL-8010-PSE |
+| CPU / Memory / Storage | 16C / 128GB / 1TB | 16C / 128GB / 1TB |
+| Ports | 10x 1GbE 8x 10 GbE (SFP+) | 10x 1GbE 8x 10 GbE (SFP+) |
+| Form Factor | 1U (2 x PSU) | 1U (2 x PSU) |
+| Throughput | 3 Gbps | 3 Gbps |
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zpa/universal-ztna-zscaler-private-access-private-service-edge","lastmod":"2026-12-02T06:41Z","nid":"1485496"} -->
+## Universal ZTNA with Zscaler Private Access Private Service Edge
+
+- Source: https://help.zscaler.com/zpa/universal-ztna-zscaler-private-access-private-service-edge
+- Product: Private Access (ZPA)
+- Path: Private Access (ZPA) Help > Reference Architecture > Universal ZTNA with Zscaler Private Access Private Service Edge
+- Last modified: 2026-12-02T06:41Z
+- Summary: The Universal Zero Trust Network Access (ZTNA) with Zscaler Private Access (ZPA) Private Service Edge reference architecture guide that steers you through the architecture process, and provides technical deep dives into specific platform functionality and integrations.
+
+The Zscaler Reference Architecture series delivers best practices based on real-world deployments. The recommendations in this series were developed by Zscaler's transformation experts from across the company. This guide will steer you through the architecture process and provide technical deep dives into specific platform functionality and integrations. The Zscaler Reference Architecture series is designed to be modular, so this guide will show you how to configure a different aspect of the platform in order to allow you meet your specific policy goals.
+
+Zero trust network access (ZTNA), also known as the software-defined perimeter (SDP), is a set of technologies and functionalities that enable secure access to internal applications for users. It operates on an adaptive trust model, where trust is never implicit, and access is granted on a least privileged basis defined by granular policies. ZTNA gives remote users seamless, secure connectivity to private applications without ever placing them on the network or exposing apps to the internet. Zscaler Private Access (ZPA) delivers ZTNA to organizations that need to access internal applications in public clouds, private clouds, and in the organization's service locations, through policies made up of criteria you define.
+
+[Universal ZTNA with Zscaler Private Access Private Service Edge: Reference Architecture Guide](https://help.zscaler.com/downloads/zpa/reference-architecture/universal-ztna-zscaler-private-access-private-service-edge/Universal-ZTNA-with-Zscaler-Private-Access-Private-Service-Edge.pdf) [Download PDF](https://help.zscaler.com/downloads/zpa/reference-architecture/universal-ztna-zscaler-private-access-private-service-edge/Universal-ZTNA-with-Zscaler-Private-Access-Private-Service-Edge.pdf)
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zpa/updating-host-os-and-software-packages","lastmod":"2026-12-03T08:21Z","nid":"1484916"} -->
+## Updating the Host OS and Software Packages
+
+- Source: https://help.zscaler.com/zpa/updating-host-os-and-software-packages
+- Product: Private Access (ZPA)
+- Path: Private Access (ZPA) Help > Private Access Software Components > Private Access Software Component Updates > Updating the Host OS and Software Packages
+- Last modified: 2026-12-03T08:21Z
+- Summary: How to upgrade the App Connector, Private Service Edge for Private Access (ZPA), Private Cloud Controller, and Network Connector host operating system (OS).
+
+Software components are licensed so that Zscaler can periodically update their software. However, updates to the host operating system (OS) and software packages are the organization's responsibility. Zscaler ensures that the virtual machine software is the latest version. Software components refer to App Connectors, Private Service Edges for Private Access (ZPA), Private Cloud Controllers, and Network Connectors. The software component is designed to be compatible with updates to the host OS. To learn more, see [Managing Deployed Software Components](https://help.zscaler.com/zpa/managing-deployed-software-components).
+
+You can use this article to update RHEL 9.4 and 9.5 to RHEL 9.6 and later.
+
+## Prerequisites
+
+Before you update a software component's host OS, ensure the following prerequisites are met:
+
+- Determine the frequency that the host OS should be updated. Zscaler recommends updating the OS at least every 5 weeks.
+- Validate the software components and connectivity to the update servers.
+- For prebuilt images, software components must be provisioned to a Private Access tenant to receive software updates via the OS package manager.
+
+For enhanced security, you must use the `passwd` command to change the credentials on the default admin account if you have not already done so.
+
+1. Enter the [admin credentials](https://help.zscaler.com/zpa/managing-deployed-software-components#Default) for the software component:
+
+```
+login: admin 
+Password: *******
+```
+
+1. Test connectivity by running the following command:
+
+```
+curl https://yum.private.zscaler.com
+```
+
+This validates that connectivity to the specific update URL is working. If you are waiting for the command to time out, and you don't get any errors, you must troubleshoot connectivity. To learn more, see [Troubleshooting App Connectors](https://help.zscaler.com/zpa/troubleshooting-app-connectors), [Troubleshooting Private Service Edges](https://help.zscaler.com/zpa/troubleshooting-zpa-private-service-edges), or [Troubleshooting Private Cloud Controllers](https://help.zscaler.com/zpa/troubleshooting-private-cloud-controllers).
+
+## Updating the Host OS and Software Packages
+
+The update of the host OS is scheduled according to local policy. Zscaler recommends notifying users of the potential for rolling reconnections during the update window. Each software component is estimated to be down for 20 minutes during the update.
+
+To avoid application access and performance issues, you should not upgrade all App Connectors within an App Connector group or Private Service Edges within a Private Service Edge group at the same time. You can upgrade multiple App Connectors or Private Service Edges in a group simultaneously, provided that there are enough running App Connectors or Private Service Edges in the group to handle the traffic load.
+
+Starting with App Connector version 24.650.4 and later, a version check is performed during an initial connection. To learn more, see [Zscaler Trust](https://trust.zscaler.com/private.zscaler.com/security-advisories).
+
+For host OS and software package updates, choose the component you want to update:
+
+- App Connector
+- Private Service Edge
+- Private Cloud Controller
+- Network Connector
+
+1. (Optional) Disable the App Connector you want to update. When you disable the App Connector in the Zscaler Admin Console prior to stopping the service and updating, Private Access no longer routes new connections through the component and existing connections will continue through to their conclusion. If you stop the service without first disabling the App Connector and allowing traffic to drain, it results in forced connection resets for users connected through that App Connector.
+  1. Log in to the Zscaler Admin Console.
+  2. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Private Access** > **Private Infrastructure** > **App Connectors**.
+  3. Click the **Edit** icon for the App Connector you want to update.
+  4. Select **Disabled** under **Status** to disable the individual App Connector in the group. See image.
+  5. Access the [App Connector Status](https://help.zscaler.com/zpa/about-connector-diagnostics) log type in the Zscaler Admin Console to view the list of currently active App Connectors to make sure any existing or long-lived critical transactions have ended or stopped.
+2. Log in to the App Connector console using your admin credentials.
+3. Stop the ZPA service using the following command:
+
+```
+$ sudo systemctl stop zpa-connector
+```
+
+1. Remove all cached files using the following command:
+
+```
+$ sudo yum clean all
+```
+
+Only use this command when Disaster Recovery Mode or Business Continuity is not activated, and the system has full access to the repository.
+
+1. Using the following commands, remove old packages that are not used:
+
+```
+sudo yum remove --oldinstallonly -y
+sudo yum autoremove -y
+```
+
+1. After stopping the ZPA service and removing the old packages, log in and enter the following command to update the local system software:
+
+```
+$ sudo yum update -y
+```
+
+1. After completing the update, reboot the App Connector using the following command:
+
+```
+$ sudo reboot
+```
+
+1. After the reboot, go to the Zscaler Admin Console and click the **Edit**icon for the App Connector.
+2. Select **Enabled** to enable the App Connector.
+
+See image.
+
+1. Click **Save**.
+
+1. (Optional) Disable the Private Service Edge you want to update.
+  1. Log in to the Zscaler Admin Console.
+  2. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Private Access** > **Private Infrastructure** > **Private Service Edges**.
+  3. Click the **Edit** icon for the Private Service Edge that you want to update.
+  4. Select **Disabled** under **Status** to disable the individual Private Service Edge in the group. See image.
+  5. Access the [Private Service Edge Status log type](https://help.zscaler.com/zpa/accessing-zpa-service-edge-status-diagnostics) in the Zscaler Admin Console to view the list of currently active Private Service Edges to make sure any existing or long-lived critical transactions have ended or stopped.
+2. Log in to the Private Service Edge console using your admin credentials.
+3. Stop the `zpa-service-edge` using the following command:
+
+```
+sudo systemctl stop zpa-service-edge
+```
+
+1. Remove all cached files using the following command:
+
+```
+$ sudo yum clean all
+```
+
+Only use this command when Disaster Recovery Mode or Business Continuity is not activated, and the system has full access to the repository.
+
+1. Using the following commands, remove old packages that are not used:
+
+```
+sudo yum remove --oldinstallonly -y
+sudo yum autoremove -y
+```
+
+1. After stopping the ZPA service and removing the old packages, log in and enter the following command to update the local system software:
+
+```
+$ sudo yum update -y
+```
+
+1. After completing the update, reboot the Private Service Edge using the following command:
+
+```
+$ sudo reboot
+```
+
+1. After the reboot, go to the Zscaler Admin Console and click the **Edit**icon to edit the Private Service Edge.
+2. Select **Enabled** to enable the Private Service Edge.
+
+See image.
+
+1. Click **Save**.
+
+1. (Optional) Disable the Private Cloud Controller you want to update.
+  1. Log in to the Zscaler Admin Console.
+  2. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** >Business Continuity > **Private Cloud Controllers**.
+  3. Click the **Edit** icon for the Private Cloud Controller that you want to update.
+  4. Select **Disabled** under **Status** to disable the individual Private Cloud Controller in the group. See image.
+  5. Access the [Private Cloud Controller Status log type](https://help.zscaler.com/zpa/accessing-private-cloud-controller-status-diagnostics) in the Zscaler Admin Console to view the list of currently active Private Cloud Controllers to make sure any existing or long-lived critical transactions have ended or stopped.
+2. Log in to the Private Cloud Controller console using your admin credentials.
+3. Stop the `zpa-pcc-service` using the following command:
+
+```
+$ sudo systemctl stop zpa-pcc
+```
+
+1. Remove all cached files using the following command:
+
+```
+$ sudo yum clean all
+```
+
+Only use this command when Disaster Recovery Mode or Business Continuity is not activated, and the system has full access to the repository.
+
+1. Using the following commands, remove old packages that are not used:
+
+```
+sudo yum remove --oldinstallonly -y
+sudo yum autoremove -y
+```
+
+1. After stopping the service and removing the old packages, log in and enter the following command to update the local system software:
+
+```
+$ sudo yum update -y
+```
+
+1. After completing the update, reboot the Private Cloud Controller using the following command:
+
+```
+$ sudo reboot
+```
+
+1. After the reboot, go to the Zscaler Admin Console and click the **Edit**icon for the Private Cloud Controller.
+2. Select **Enabled** to enable the Private Cloud Controller.
+
+See image.
+
+1. Click **Save**.
+
+[Image: Disabling an App Connector]
+
+[Image: Enabling an App Connector]
+
+[Image: Disabling a Private Service Edge]
+
+[Image: Enabling a Private Service Edge]
+
+[Image: Disabling a Private Cloud Controller]
+
+[Image: Enabling a Private Cloud Controller]
+
+1. (Optional) Disable the Network Connector you want to update.
+  1. Log in to the Zscaler Admin Console.
+  2. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Private Access** > **VPN (for Legacy Apps)** > **Network Connectors**.
+  3. Click the **Edit** icon for the Network Connector you want to update.
+  4. Select **Disabled** under **Status** to disable the individual Network Connector in the group. See image.
+  5. Access the [Network Connector Status](https://help.zscaler.com/zpa/about-vpn-support-information) log type in the Zscaler Admin Console to view the list of currently active Network Connectors to make sure any existing or long-lived critical transactions have ended or stopped.
+2. Log in to the Network Connector console using your admin credentials.
+3. Stop the ZPA service using the following command:
+
+```
+$ sudo systemctl stop np-connector
+```
+
+1. Remove all cached files using the following command:
+
+```
+$ sudo yum clean all
+```
+
+1. Using the following commands, remove old packages that are not used:
+
+```
+sudo yum remove --oldinstallonly -y
+sudo yum autoremove -y
+```
+
+1. After stopping the ZPA service and removing the old packages, log in and enter the following command to update the local system software:
+
+```
+$ sudo yum update -y
+```
+
+1. After completing the update, reboot the Network Connector using the following command:
+
+```
+$ sudo reboot
+```
+
+1. After the reboot, go to the Zscaler Admin Console and click the **Edit**icon for the Network Connector.
+2. Select **Enabled** to enable the Network Connector.
+
+See image.
+
+1. Click **Save**.
+
+[Image: Disabling a Network Connector]
+
+[Image: Enabling a Network Connector]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zpa/uploading-and-downloading-file-transfer","lastmod":"2026-11-13T08:15Z","nid":"1485546"} -->
+## Uploading and Downloading with File Transfer
+
+- Source: https://help.zscaler.com/zpa/uploading-and-downloading-file-transfer
+- Product: Private Access (ZPA)
+- Path: Private Access (ZPA) Help > Privileged Remote Access Management > Privileged Consoles > Uploading and Downloading with File Transfer
+- Last modified: 2026-11-13T08:15Z
+- Summary: Information on how to use the File Transfer feature within a privileged console for Privileged Remote Access (PRA).
+
+All file transfers (both uploads and downloads) take place in a Zscaler-generated drive on your [privileged console](https://help.zscaler.com/zpa/about-privileged-consoles). When you click the **File Transfer** icon () within a privileged console, the File Transfer window appears. In this window, you can inspect, upload, and download files based on the [consoles policies](https://help.zscaler.com/zpa/configuring-privileged-capabilities-policies) that you have set. The Upload and Download options are disabled by default, but you can still open File Transfer and view the files. If the Upload and Download options are enabled, you can still upload and download files from the File Transfer window even if your screen is locked.
+
+If you have the [PRA File Transfer System](https://help.zscaler.com/zpa/about-privileged-remote-access-pra-file-transfer-system), the steps to upload and transfer files are different. To learn more, see [Uploading and Transferring Files for the PRA File Transfer System](https://help.zscaler.com/zpa/uploading-and-transferring-files-pra-file-system).
+
+If you are using a Windows-based privileged console with an RDP protocol, a remote drive is automatically mounted and all transferred files are handled here. Files can be copied in and out of that drive folder. If the target Windows system has Device and Resource redirection disabled in the local group policy editor, the File Transfer feature is not possible due to the drive not being mounted with Privileged Remote Access (PRA). You must have Windows version 7 or later to use the File Transfer feature.
+
+If you are using a privileged console with a VNC or RealVNC protocol, the SFTP service needs to be previously enabled on the VNC or RealVNC server, and the authentication for SFTP needs to match the VNC or RealVNC configuration.
+
+If SFTP is not configured on the VNC or RealVNC target, and a consoles policy with file transfer is configured for the associated privileged console, then end users cannot connect to that privileged console.
+
+To learn more about PRA, see [Understanding Privileged Remote Access](https://help.zscaler.com/zpa/understanding-privileged-remote-access). To set up PRA, see [Step-by-Step Configuration Guide for Privileged Remote Access](https://help.zscaler.com/zpa/step-step-configuration-guide-privileged-remote-access).
+
+## Uploading Files
+
+To upload files:
+
+1. Go into the privileged console.
+2. Click the **File Transfer** icon at the bottom of the screen.
+
+The **File Transfer** window appears.
+
+1. In the **File Transfer** window, select the files you want to upload and click **Upload File**.
+
+See image.
+
+The **Upload Progress** window appears. If you enabled **Inspect**, then the files are inspected prior to uploading. If **Inspect** is not enabled, then this step is bypassed.
+
+When uploading a file, choose a writable directory from a local machine. If you attempt to upload files from a local machine to a non-writable directory, the upload will fail. After it fails, if you navigate from a non-writable directory to a writable directory with the File Transfer window open, and then use File Transfer to select files from a local machine to a writable directory, it also fails the first time. Additional file uploading attempts to a writable directory should succeed.
+
+See image.
+
+1. When the file upload is complete, the **Completed** step is highlighted.
+
+If there is an issue with the file inspection, then the upload is paused and you receive a notification that the inspection wasn't completed.
+
+If you want to cancel an upload in progress, click **Cancel**. This stops the upload from completing.
+
+See image.
+
+## Downloading Files
+
+To download files:
+
+1. Go into the privileged console.
+2. Click the **File Transfer** icon at the bottom of the screen.
+
+The **File Transfer** window appears.
+
+1. In the **File Transfer**window, a **Download File** link appears next to files with download capabilities.
+
+See image.
+
+1. Click **Download File**. The files are downloaded, and a notification appears at the bottom left of your screen.
+
+[Image: The Upload feature in the File Transfer window within a privileged console]
+
+[Image: Upload progress bar within the Upload Progress window for File Transfer]
+
+[Image: Cancel button in the Upload Progress window]
+
+[Image: Using the download feature in the File Transfer window within a privileged console]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zpa/uploading-and-transferring-files-pra-file-transfer-system","lastmod":"2026-10-23T09:21Z","nid":"1508961"} -->
+## Uploading and Transferring Files for the PRA File Transfer System
+
+- Source: https://help.zscaler.com/zpa/uploading-and-transferring-files-pra-file-transfer-system
+- Product: Private Access (ZPA)
+- Path: Private Access (ZPA) Help > Privileged Remote Access Management > Privileged Portals > Uploading and Transferring Files for the PRA File Transfer System
+- Last modified: 2026-10-23T09:21Z
+- Summary: Information on how to upload files in a Privileged Remote Access (PRA) Portal and transfer files in a privileged console for the PRA File Transfer System.
+
+If you have the[PRA File Transfer System](https://help.zscaler.com/zpa/about-pra-file-system), you can upload files from your system directly to the Privileged Remote Access (PRA) cloud using the PRA Portal where you can manage your uploaded files. After you have uploaded files to the PRA File System, you can then transfer those files to a privileged console.
+
+If you don't have the PRA File Transfer System, you can upload and download files directly to and from a privileged console. To learn more, see [Uploading and Downloading with File Transfer](https://help.zscaler.com/zpa/uploading-and-downloading-file-transfer).
+
+To learn more about PRA, see [Understanding Privileged Remote Access](https://help.zscaler.com/zpa/understanding-privileged-remote-access). To set up PRA, see [Step-by-Step Configuration Guide for Privileged Remote Access](https://help.zscaler.com/zpa/step-step-configuration-guide-privileged-remote-access).
+
+## Uploading a File to the PRA File Transfer System
+
+To upload a file to the PRA File Transfer System:
+
+1. Click the **My Files** icon on the PRA Portal homepage.
+2. Click the **Upload** icon on the My Files page.
+
+Your system's file window appears.
+
+1. In your system's file window, select the file you want to upload and click **Open**. You can upload up to 10 files at one time.
+
+See image.
+
+The status of the uploading process can be tracked in the bottom right window. If you click Cancel, a window appears to confirm the cancelation. If you cancel a file upload, the file won't appear on the My Files page.
+
+1. When the file is uploading, you can view the status on the My Files page.
+
+If the file isn't uploaded, then it shows as canceled in the bottom right window.
+
+## Transferring a File to a Privileged Console
+
+To transfer a file to a privileged console:
+
+1. Select the privileged console from the PRA Portal homepage.
+2. Click the **My Files** icon at the bottom of the screen.
+
+The **File Transfer** window appears and the files you've uploaded to the My Files page are displayed.
+
+See image.
+
+1. On the **My Files** page, select the files that you want to transfer, and select the directory you want to transfer the files to. You can upload up to 10 files at one time. Malicious files cannot be transferred.
+
+You can store up to 10 GB in My Files.
+
+1. Click the arrow icon to transfer the file.
+
+The file is transferred from the PRA File System to the privileged console.
+
+[Image: Selecting files to upload to the My Files page in a PRA privileged portal]
+
+[Image: Selecting files to transfer from My Files to a privileged console]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zpa/uploading-enrollment-ca-certificates-and-certificate-chain","lastmod":"2026-11-09T09:28Z","nid":"1484076"} -->
+## Uploading Enrollment (CA) Certificates and the Certificate Chain
+
+- Source: https://help.zscaler.com/zpa/uploading-enrollment-ca-certificates-and-certificate-chain
+- Product: Private Access (ZPA)
+- Path: Private Access (ZPA) Help > Certificate Management > Enrollment Certificates > Uploading Enrollment (CA) Certificates and the Certificate Chain
+- Last modified: 2026-11-09T09:28Z
+- Summary: How to create and upload a CA certificate chain file and how to upload signed CA certificates that are used for App Connector and Zscaler Client Connector enrollment for Private Access.
+
+A CA certificate is required for enrolling Zscaler Client Connector and when [configuring an App Connector](https://help.zscaler.com/zpa/configuring-connectors) for enrollment. You can upload up to 1,000 enrollment (CA) certificates. For a complete list of ranges and limits per feature, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#private-applications).
+
+The uploaded signed certificate must include the private key.
+
+To upload the certificate chain and CA certificates for enrolling Zscaler Client Connector and App Connectors:
+
+- Step 1: Create CA Certificate Chain File
+- Step 2: Upload CA Certificate Chain File
+- Step 3: Upload Signed CA Certificates
+
+You only need to upload the certificate chain once for your CA certificates. If you have already uploaded the certificate chain, skip to [Step 3: Upload Signed CA Certificates](https://help.zscaler.com/zpa/uploading-enrollment-ca-certificates-and-certificate-chain#UploadNotPending) to upload your CA certificates.
+
+1. Download all of your intermediate certificates and the root certificate as Base64-encoded ASCII PEM-formatted files.
+2. Using a text editor, create a new certificate file (e.g., certificate_chain.pem).
+3. Within the new file, include all of the certificate information up to and including the root certificate. Also, make sure that the certificate order within the file starts from the intermediate certificate.
+  1. Intermediate certificate 1
+  2. Intermediate certificate 2 above that, etc.
+  3. Root certificate
+
+For example, your certificate chain file should appear as follows:
+
+```
+-----BEGIN CERTIFICATE-----
+MIICujCCAaICAQAwdTEQMA4GA1UEChMHWnNjYWxlcjEXMBUGA1UECxMOUHJpdmF0
+ZSBBY2Nlc3MxSDBGBgNVBAMTP21vY2tjb21wYW55LmNvbS9Nb2NrIENvbXBhbnkg
+wMFowgYcxCzAJBgNVBAYTAlVTMREwDwYDVQQIEwhNYXJ5bGFuZDESMBAwMFowgYc
+MDEyMDAwMFowgYcxCzAJBgNVBAYTAlVTMREwDwYDVQQIEwhNYXJ5bGFuZDESMBAG
+v+PMGxmcJcqnBrJT3yOyzxIZow==
+-----END CERTIFICATE-----
+-----BEGIN CERTIFICATE-----
+MIIClDCCAXwCAQAwTzEQMA4GA1UEChMHWnNjYWxlcjEXMBUGA1UECxMOUHJpdmF0
+ZSBBY2Nlc3MxIjAgBgNVBAMTGW15LW1vY2tjb21wYW55LmNvbS9hZHNkc2QwggEi
+MA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQC2meeeh24wzQQ48o2lcbhBFYhi
+slXkLGtB8L5cRspKKaBIXiDSRf8F3jSvcEuBOeLKB1d8tjHcISnivpcOd5AUUUDh
+v+PMGxmcJcqnBrJT3yOyzxIZow==
+-----END CERTIFICATE-----
+-----BEGIN CERTIFICATE-----
+MIICtzCCAZ8CAQAwcjEQMA4GA1UEChMHWnNjYWxlcjEXMBUGA1UECxMOUHJpdmF0
+ZSBBY2Nlc3MxRTBDBgNVBAMTPG1vY2tjb21wYW55LmNvbS9Nb2NrIENvbXBhbnkg
+Q2xpZW50IFByb3Zpc2lvbmluZyBDZXJ0aWZpY2F0ZTCCASIwDQYJKoZIhvcNAQEB
+BQADggEPADCCAQoCggEBAK0vUQx3UYZ1Krlxk2uPfntu8HSDnn+Jwnj7WLkanyvJ
+YHIHKHFYNs9mHRL2JsMgV3FxOuVMde7y0cdEXOovDsIVF9y/DHNh4cDVN4fKqfcy
+CAUw7C29C79Fv1C5qfPrmAESrciIxpg0X40KPMbp1ZWVbd4=
+-----END CERTIFICATE-----
+```
+
+1. Make sure that you have completed Step 1.
+2. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Private Access** > **Private Infrastructure** > **Enrollment Certificates**.
+3. On the **Enrollment Certificates** page, upload the root certificate: [Image: Uploading a certificate chain from the Enrollment Certificates page]
+  1. Click **Upload Certificate Chain**. The **Upload Certificate Chain** drawer opens.
+  2. In the **Upload Certificate Chain** drawer:
+    1. **Name**: Enter a name for the root certificate. The name cannot contain special characters, with the exception of periods (.), hyphens (-), and underscores ( _ ).
+    2. **Description**: (Optional) Enter a description.
+    3. **Certificate**: Click the field and navigate to the root certificate.
+  3. Click **Upload**.
+4. On the **Enrollment Certificates** page, upload the PEM-formatted file:
+
+Prior to uploading the PEM file, you must upload the root file. If the root file is not uploaded first, then the PEM file will not upload.
+
+1. Click **Upload Certificate Chain**. The **Upload Certificate Chain** drawer opens.
+2. In the **Upload Certificate Chain** drawer:
+  1. **Name**: Enter a name for the certificate chain. The name cannot contain special characters, with the exception of periods (.), hyphens (-), and underscores ( _ ).
+  2. **Description**: (Optional) Enter a description.
+  3. **Certificate**: Click the field and navigate to a Base64-encoded ASCII PEM-formatted file that includes the certificate chain of trust for your signed CA certificates.
+3. Click **Upload**.
+
+Make sure that you have uploaded the certificate chain associated to your CA certificates. If you have not done so, complete [Steps 1 and 2](https://help.zscaler.com/zpa/about-uploadingEnrollmentCertificate#UploadPending).
+
+1. Locate the **Certificate Pending**icon ([Image: Certificate Pending icon]) next to the certificate name, and click the **Edit** icon.
+
+The **Upload Signed Certificate** drawer opens.
+
+1. In the **Upload Signed Certificate** drawer: [Image: Uploading a signed certificate from the Enrollment Certificates page]
+  1. **Name**: Enter a name for the signed certificate. The name cannot contain special characters, with the exception of periods (.), hyphens (-), and underscores ( _ ).
+  2. **Description**: (Optional) Enter a description.
+  3. **Certificate Signing Request**: The CSR text is displayed here.
+  4. **Certificate**: Click **Select File** and navigate to the signed CA certificate (i.e., the .pem file).
+2. Click **Upload**.
+
+After uploading the signed CA certificate, click the **Edit**icon next to the certificate name again and make sure that the **Client Certificate Type**option is set correctly. This option specifies whether the signed CA certificate is used to enroll Zscaler Client Connector, App Connectors, Private Service Edges for Private Access, or Zero Trust Browser clients:
+
+- If you are using the enrollment (CA) certificate for AppProtection, select **Auto App Protection CA**.
+- If you are using the enrollment (CA) certificate for Zscaler Client Connector, select **Client Connector**.
+- If you are using the enrollment (CA) certificate for Zero Trust Browser clients, select **Isolation Client**.
+- If you are using the enrollment (CA) certificate for App Connectors and Private Service Edges, select **None**.
+
+[Image: Editing a certificate from the Enrollment Certificates page]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zpa/uploading-web-server-certificates","lastmod":"2026-11-11T11:00Z","nid":"1484061"} -->
+## Uploading (Web Server) Certificates
+
+- Source: https://help.zscaler.com/zpa/uploading-web-server-certificates
+- Product: Private Access (ZPA)
+- Path: Private Access (ZPA) Help > Certificate Management > Certificates > Uploading (Web Server) Certificates
+- Last modified: 2026-11-11T11:00Z
+- Summary: How to upload a Browser Access (web server) certificate within the Zscaler Admin Console.
+
+After a certificate used for web servers is uploaded, it can then be selected when [defining an application](https://help.zscaler.com/zpa/configuring-defined-application-segments#tab1) within an application segment. For defined applications with Browser Access enabled, if the certificate is signed by a public certificate authority (CA), then HTTPS should be selected as the protocol. If the certificate is self-signed, or Zscaler is unable to verify the chain of trust to the public CA, select HTTP. Private Access (ZPA) supports HTTP and HTTPS protocols, and inserts a Via header in HTTP requests (e.g., `Via: 1.1 Zscaler-p.zpa-auth.net`). To learn more, see [Configuring Defiend Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments#tab1).
+
+The uploaded signed certificate must include the unencrypted private key.
+
+You can upload up to 1,000 certificates. For a complete list of ranges and limits per feature, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#private-applications).
+
+To upload a certificate:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Browser**>**Clientless Portal**>**Certificates**.
+2. On the **Certificates** page: You must upload a single Base64-encoded ASCII .pem file, which includes the certificate and unencrypted private key. If your PKI provided you with separate files or a file in the wrong format, you can use the following OpenSSL commands to create a single .pem file that includes the certificate and key. See instructions.
+  - Upload a web server certificate.
+  - Upload a web server certificate for a pending CSR.
+3. Click **Upload**.
+
+The following command creates a combined certificate and unencrypted private key PKCS#12 file (.pfx):
+
+```
+openssl pkcs12 -export -in
+<certificate>
+.pem -inkey
+<unencrypted private key>
+.key -out
+<combined cert and key>
+.pfx
+```
+
+For example:
+
+```
+openssl pkcs12 -export -in cert.pem -inkey unencrypted.key -out combined.pfx
+```
+
+The following command converts the PKCS#12 file (.pfx) containing the combined certificate and unencrypted private key file to PEM format (.pem):
+
+```
+openssl pkcs12 -in
+<combined cert and key>
+.pfx -out
+<combined cert and key>
+.pem -nodes
+```
+
+For example:
+
+```
+openssl pkcs12 -in combined.pfx -out combined.pem -nodes
+```
+
+1. Click **Upload Server Certificate**.
+
+The **Upload Server Certificate** drawer opens.
+
+1. In the **Upload Server Certificate** drawer: [Image: Uploading a server certificate from the Certificates page]
+  1. **Name**: Enter a name for the web server certificate. The name cannot contain special characters, with the exception of periods (.), hyphens (-), and underscores ( _ ).
+  2. **Description**: (Optional) Enter a description.
+  3. **Certificate**: Click the field and navigate to the web server certificate that was signed using your public key infrastructure (PKI) (i.e., a Base64-encoded ASCII PEM-formatted file), then click **Open**. Make sure that the .pem file also includes the unencrypted private key.
+
+1. Locate the **Certificate Pending icon** ([Image: Certificate Pending icon]) next to the certificate name, and click the **Edit** icon.
+
+The **Upload Server Certificate** drawer opens.
+
+1. In the **Upload Server Certificate** drawer: [Image: Uploading a server certificate from the Certificates page]
+  1. **Name**: Make sure that the correct name was entered.
+  2. **Description**: (Optional) Enter a description.
+  3. **Certificate Signing Request**: The CSR text is displayed here.
+    1. Click the **Copy** icon ([Image: Copy icon]) to copy the CSR file. You can also download the CSR file for the certificate on the [Certificates](https://help.zscaler.com/zpa/about-web-server-certificates) page.
+    2. Sign the copied CSR file using your public key infrastructure (PKI) to create a valid signed web server certificate.
+    3. Save the certificate in Base64-encoded ASCII PEM format (.pem).
+  4. **Certificate**: Click the field and navigate to the signed web server certificate you created (i.e., the .pem file).
+<!-- /ZS-ARTICLE -->
 
 ---
 
@@ -609,13 +1290,13 @@ The widget displays the top 10 users by control violations within the selected t
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/viewing-and-managing-events-diagnostics","lastmod":"2026-09-23T13:11Z","nid":"1485451"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/viewing-and-managing-events-diagnostics","lastmod":"2026-12-03T08:45Z","nid":"1485451"} -->
 ## Viewing and Managing Events Diagnostics
 
 - Source: https://help.zscaler.com/zpa/viewing-and-managing-events-diagnostics
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Dashboard & Diagnostics > Viewing and Managing Events Diagnostics
-- Last modified: 2026-09-23T13:11Z
+- Last modified: 2026-12-03T08:45Z
 - Summary: Information about Events diagnostics and data related to the events, accessible within the Zscaler Admin Console.
 
 This article describes how to view and filter event logs for notifications. Admins subscribe to events to receive email notifications from the Zscaler Admin Console. After an event is triggered, admins receive alerts of these notifications via email. To learn more, see [About Notifications](https://help.zscaler.com/zpa/about-notifications). The Events Diagnostics page displays these notifications.
@@ -629,8 +1310,7 @@ To access diagnostics for events:
 
 By default, the information for all events is displayed for notifications that occurred in the last 24 hours. You can do the following:
 
-- Click the **Calendar** drop-down menu to change the time range. In the **Calendar** drop-down menu, you can select a preset range or specify a custom start and end date. If you use **Custom Range**, the start date must be within the last 14 days.
-- Click the **Time Zone** icon to change the time zone.
+- Click the **Calendar** drop-down menu to change the time range. You can select a preset range or specify a custom start and end date. If you use **Custom Range**, the start date must be within the last 14 days.
 - Click the **Refresh** icon to refresh the diagnostics page.
 - Click the **Settings**icon to configure the diagnostics settings.
 
@@ -649,7 +1329,7 @@ See image.
 
 [Image: Events Diagnostics tools]
 
-By default, the table displays the **Total**number of events. To change this, select one of the following filters:
+By default, the table displays the total number of events. To change this, select one of the following filters:
 
 - **High Priority**: The number of high priority events.
 - **Medium Priority**: The number of medium priority events.
@@ -663,8 +1343,8 @@ See image.
 
 To configure settings for diagnostics pages in the Zscaler Admin Console:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer> Private Access > Private Diagnostics**.
-2. Click the **Settings** icon. The **Settings** drawer appears.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer**>**Private Access**>**Private Diagnostics**.
+2. Click the **Settings** icon. The **Settings** drawer opens.
 3. In the **Settings** drawer, select the default filter operator (i.e., **Equals** or **Contains**) from thedrop-down menu. The **Default Filter Operator** is set to **Equals** by default. See image.
 4. Click **Save** to apply your changes. The selected filter operator is saved for future sessions.
 
@@ -722,12 +1402,11 @@ The data and time when the event log was generated. The column sorts requests by
 
 The time displayed is based on the time the event was triggered.
 
-Expanding an event provides the following:
+Expanding an event includes the following Event Log icons:
 
-- Event Log: View, download, and copy the raw JSON for the event:
-  - Click the **View Log** icon ([Image: View Log icon]) to display the Raw JSON for the event within the Zscaler Admin Console.
-  - Click the **Download**icon ([Image: Download icon]) to download the raw JSON for the event to a text (.txt) file.
-  - Click the **Copy** icon ([Image: Copy icon]) to copy the raw JSON text for the event to your clipboard.
+- Click the **View**icon ([Image: View Log icon]) to display the raw JSON for the event within the Zscaler Admin Console.
+- Click the **Download**icon ([Image: Download icon]) to download the raw JSON for the event to a text (.txt) file.
+- Click the **Copy** icon ([Image: Copy icon]) to copy the raw JSON text for the event to your clipboard.
 
 The type of event that triggered the notification.
 
@@ -750,8 +1429,10 @@ The following table provides a list of events, as well as the category and compo
 | Disk Space Exceeded Limit | Usage Metrics | App Connectors, Network Connectors, Private Cloud Controllers, Private Service Edges | An event indicating when the component's available disk space is less than the indicated threshold. The Disk Space Exceeded Limit value must be an integer between 0 and 2,048 MB. The default value is set to 2,048. To learn more, see [Monitoring App Connector Performance](https://help.zscaler.com/zpa/monitoring-connector-performance#diskspace). |
 | Duplicate Certificate Signing Request | Enrollment | App Connectors, Private Service Edges, Cloud Connectors | An event indicating that there is a duplicate CSR for the selected components. |
 | Duplicate Serial Number | Enrollment | Zscaler Client Connector | An event indicating that there is a duplicate serial number during Zscaler Client Connector enrollment. |
-| Enrollment Certificate Expired | Enrollment | App Connectors, Private Service Edges, Cloud Connectors | An event indicating when an enrollment certificate has expired for the selected component. To learn more, see [About Enrollment (CA) Certificates](https://help.zscaler.com/zpa/about-enrollment-ca-certificates). |
+| Enrollment Certificate Expired | Enrollment | App Connectors, Private Service Edges, Cloud Connectors | An event indicating when an enrollment signing (CA) certificate has expired for the selected component. To learn more, see [About Enrollment (CA) Certificates](https://help.zscaler.com/zpa/about-enrollment-ca-certificates). |
 | Enrollment Certificate Invalid | Enrollment | App Connectors, Private Service Edges, Cloud Connectors | An event indicating an invalid enrollment certificate for the selected components. |
+| Enrollment Client Certificate Renewal Failed | Enrollment | App Connectors, Private Service Edges, Cloud Connectors | An event indicating that a client certificate renewal failed because the client certificate was expired for the selected component. |
+| Enrollment Client Certificate Renewal Success | Enrollment | App Connectors, Private Service Edges, Cloud Connectors | An event indicating that a client certificate renewal succeeded for the selected component. |
 | Enrollment Completed | Enrollment | App Connectors, Private Service Edges, Cloud Connectors | An event indicating when the enrollment of the component is completed. |
 | Enrollment Failed | Enrollment | App Connectors, Private Service Edges, Cloud Connectors | An event indicating when the enrollment for the selected component has failed. |
 | Entity Limit Exceeded | Enrollment | App Connectors, Private Service Edges, Cloud Connectors | An event indicating when an entity limit is exceeded for a component. To learn more, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations). |
@@ -813,10 +1494,10 @@ Click the **Add Notification** icon ([Image: Add Notification icon]) to open the
 
 On the **Add Notification** page:
 
-- Step 1: General Information
-- Step 2: Events
-- Step 3: Action
-- Step 4: Review
+- General Information
+- Events
+- Action
+- Review
 
 1. On the **General Information** tab, provide the necessary details for the following sections:
 
@@ -844,13 +1525,13 @@ See image.
 
 On the **Action**tab:
 
-- Configure the Throttling
-- Configure the Recipients
+- Throttling
+- Recipients
 
 1. Review your notification settings.
 2. Click **Save**.
 
-[Image: Step 2 of the Add Notification window]
+[Image: The General Information tab on the Add Notification page]
 
 Select a component from the drop-down menu. The following is a list of available components. To learn more, see the Component section.
 
@@ -858,41 +1539,41 @@ Click the **Delete**icon ([Image: Delete icon]) to remove a selected component. 
 
 After a component is selected, select the desired App Connectors, Cloud Connectors, or Private Service Edges from the list of available components:
 
-A drop-down menu is not available for the **Zscaler Client Connector**component.
+A drop-down menu is not available for the **Zscaler Client Connector**,**Appliance**, and**Federation**components.
 
-- **App Connectors**: Select an App Connector from the drop-down menu. You can search for a specific App Connector, select an individual App Connector, click **Select All Displayed** to select all App Connectors displayed in the drop-down menu, click **Clear All** to remove all selections, or click the **Delete**icon next to the selected App Connector to remove it. All App Connectors are selected by default.
-- **Cloud Connectors**: Select a Cloud Connector from the drop-down menu. You can search for a specific Cloud Connector, select an individual Cloud Connector, click **Select All Displayed** to select all Cloud Connectors displayed in the drop-down menu, click **Clear All** to remove all selections, or click the **Delete**icon next to the selected Cloud Connector to remove it. All Cloud Connectors are selected by default.
-- **Private Service Edges**: Select a Private Service Edge from the drop-down menu. You can search for a specific Private Service Edge, select an individual Private Service Edge, click **Select All Displayed** to select all Private Service Edges displayed in the drop-down menu, click **Clear All** to remove all selections, or click the **Delete**icon next to the selected Private Service Edge to remove it. All Private Service Edges are selected by default.
+- **App Connectors**: Select an App Connector from the drop-down menu. You can search for a specific App Connector, select an individual App Connector, click **Select All**to select all App Connectors, click **Remove All** to remove all selections, or click the **Delete**icon next to the selected App Connector to remove it. All App Connectors are selected by default.
+- **Cloud Connectors**: Select a Cloud Connector from the drop-down menu. You can search for a specific Cloud Connector, select an individual Cloud Connector, click **Select All**to select all Cloud Connectors, click **Remove All** to remove all selections, or click the **Delete**icon next to the selected Cloud Connector to remove it. All Cloud Connectors are selected by default.
+- **Private Service Edges**: Select a Private Service Edge from the drop-down menu. You can search for a specific Private Service Edge, select an individual Private Service Edge, click **Select All**to select all Private Service Edges, click **Remove All** to remove all selections, or click the **Delete**icon next to the selected Private Service Edge to remove it. All Private Service Edges are selected by default.
 
-Select a category from the drop-down menu. You can select an individual category, click **Select All**to select all categories displayed in the drop-down menu, or click **Clear All** to remove all selections. All categories are selected by default. To learn more, see the Categorysection.
+Select a category from the drop-down menu. You can select an individual category, click **Select All**to select all categories, or click **Remove All** to remove all selections. All categories are selected by default. To learn more, see the Category section.
 
-Select the priority of the notification (i.e., **Low**, **Medium**, and **High**). You can select an individual priority, click **Select All**to select all priorities displayed in the drop-down menu, or click **Clear All** to remove all selections. All priorities are selected by default.
+Select the priority of the notification (i.e., **Low**, **Medium**, and **High**). You can select an individual priority, click **Select All**to select all priorities, or click **Remove All** to remove all selections. All priorities are selected by default.
 
-**Throttling**enforces limits and timeout durations on the notification. Throttling is set to **Disabled**by default. When **Throttling**is **Enabled**, the **Throttling Limit** and **Throttling Timeout** fields appear.
+Throttling enforces limits and timeout durations on the notification. Throttling is set to **Disabled**by default. When **Throttling**is **Enabled**, the **Throttling Limit** and **Throttling Timeout** fields appear.
 
 - **Throttling Limit**: Enter an integer value to indicate the throttling limit.
 - **Throttling Timeout**: Enter an integer value in hours to indicate the throttling timeout.
 
-For example, the **Throttling Limit** value is 3, and the **Throttling Timeout**value is 1 hour. If the notification is set to trigger when the App Connector CPU is greater than 80%, the recipients receive only three email notifications within the last hour if the CPU of the App Connector exceeds the 80% threshold.
+For example, the **Throttling Limit** value is 3, and the **Throttling Timeout**value is 1 hour. If the notification is set to trigger when the App Connector CPU is greater than 80%, the recipients receive three email notifications within the last hour if the CPU of the App Connector exceeds the 80% threshold.
 
 See image.
 
 [Image: Throttling in the Add Notification page]
 
-Under the Recipients section:
+Under the **Recipients**section:
 
-1. Select the recipients from the drop-down menu. You can search for a specific recipient, select an individual recipient, click **Select All Displayed** to select all recipients displayed in the drop-down menu, click **Clear All** to remove all selections, or click the **Delete** icon next to the selected recipient to remove it.
-2. In the **Distribution List** field, enter the desired distribution list alias in the following format: `example@test.com`.
+1. **Recipients:**Select the recipients to send notifications to from the drop-down menu. You can search for a specific recipient, select an individual recipient, click **Select All**to select all recipients, click **Remove All** to remove all selections, or click the **Delete** icon next to the selected recipient to remove it.
+2. **Distribution List**: Enter an email or distribution list in the following format: `example@test.com`.
 
-A maximum of 5 recipients combined (this includes both **Recipients** and **Distribution Lists**) is allowed.
+A maximum of 5 recipients combined (this includes both **Recipients** and **Distribution List**) is allowed.
 
-1. Click **Add Items** so that the distribution list receives notifications after the notification is configured.
+1. Click **Add**after each recipient.
 
 See image.
 
 1. Click **Next**.
 
-[Image: Step 3 of the Add Notification window]
+[Image: The Actions tab on the Add Notification page]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -1919,6 +2600,34 @@ The widget displays the top 10 profile violations within the selected time frame
 
 ---
 
+<!-- ZS-ARTICLE {"url":"/zpa/viewing-attribute-values","lastmod":"2026-12-02T13:32Z","nid":"1547963"} -->
+## Viewing Attribute Values
+
+- Source: https://help.zscaler.com/zpa/viewing-attribute-values
+- Product: Private Access (ZPA)
+- Path: Private Access (ZPA) Help > Authentication > Identity Management > Viewing Attribute Values
+- Last modified: 2026-12-02T13:32Z
+- Summary: How to view SCIM attribute values.
+
+You can view internal user ID attribute values for the [SCIM user](https://help.zscaler.com/zpa/about-scim-users).
+
+To view attribute values:
+
+1. From the navigation menu, go to **Administration**> **Private Access Authentication** > **SCIM Users**.
+2. Click the name of the SCIM user. The **Attribute Values** drawer opens.
+3. In the **Attribute Values** drawer, you can view the following:
+  - **Username**: The user ID used for authentication.
+  - **First Name**: The first name of the user.
+  - **Last Name**: The last name of the user.
+  - **Formatted Name**: The formatted name of the user.
+  - **Title**: The title of the user.
+  - **Department**: The department that the user belongs to.
+
+[Image: Viewing the SCIM user's attribute values]
+<!-- /ZS-ARTICLE -->
+
+---
+
 <!-- ZS-ARTICLE {"url":"/zpa/viewing-bgp-peers-dashboard","lastmod":"2026-10-08T13:19Z","nid":"1534094"} -->
 ## Viewing the BGP Peers Dashboard
 
@@ -2032,16 +2741,20 @@ The table covers:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/viewing-business-continuity-insights","lastmod":"2026-11-27T06:06Z","nid":"1540856"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/viewing-business-continuity-insights","lastmod":"2026-12-02T11:35Z","nid":"1540856"} -->
 ## Viewing Business Continuity Insights
 
 - Source: https://help.zscaler.com/zpa/viewing-business-continuity-insights
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Dashboard & Diagnostics > Applications & Users Monitoring > Applications & Users Insights > Viewing Business Continuity Insights
-- Last modified: 2026-11-27T06:06Z
+- Last modified: 2026-12-02T11:35Z
 - Summary: How to view and understand Private Access Business Continuity insights.
 
 The Business Continuity Insights page provides analysis of Private Access (ZPA) Business Continuity configurations and Private Cloud Controller data for your organization.
+
+See image.
+
+Click **Planner** to view the [Business Continuity Insights Planner](https://help.zscaler.com/zpa/viewing-business-continuity-insights-planner) for a deeper analysis of deployed Private Cloud Controllers and Private Service Edges for Private Access to help with accurate sizing and resilient Business Continuity deployments.
 
 See image.
 
@@ -2069,11 +2782,11 @@ The Transactions in Business Continuity Mode line graph shows the trends and cha
 
 See image.
 
-This widget displays the number of users, App Connectors, Private Service Edges for Private Access, and Private Cloud Controllers for the selected time range.
+This widget displays the number of users, App Connectors, Private Service Edges, and Private Cloud Controllers for the selected time range.
 
 [Image: Stats for Business Continuity Mode widget on the Business Continuity Insights page]
 
-This widget displays the following details highlighting the Business Continuity operational efficiency for the selected time frame:
+This widget displays the following details highlighting the Business Continuity operational efficiency for the selected time range:
 
 - **IdP Successful**: The total users successfully redirected to the identity provider (IdP) by the Private Cloud Controller.
 - **IdP Failed**: The total users that the Private Cloud Controller failed to redirect to the IdP.
@@ -2084,7 +2797,7 @@ This widget displays the following details highlighting the Business Continuity 
 
 [Image: Business Continuity Efficiency widget]
 
-This widget displays the following policy enforcement trends for the selected time frame:
+This widget displays the following policy enforcement trends for the selected time range:
 
 - **Total Allowed**: The total number of allowed policies.
 - **Total Blocked**: The total number of blocked policies.
@@ -2096,11 +2809,136 @@ This widget displays the following policy enforcement trends for the selected ti
 
 [Image: Business Continuity Insights page]
 
+[Image: Business Continuity Insights Planner]
+
 [Image: Business Continuity Insights time range]
 
 [Image: Viewing the Users in Business Continuity Mode bar graph]
 
 [Image: Transactions in Business Continuity Mode graph on the Business Continuity Insights page]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zpa/viewing-business-continuity-insights-planner","lastmod":"2026-12-02T11:46Z","nid":"1542739"} -->
+## Viewing the Business Continuity Insights Planner
+
+- Source: https://help.zscaler.com/zpa/viewing-business-continuity-insights-planner
+- Product: Private Access (ZPA)
+- Path: Private Access (ZPA) Help > Dashboard & Diagnostics > Applications & Users Monitoring > Applications & Users Insights > Viewing the Business Continuity Insights Planner
+- Last modified: 2026-12-02T11:46Z
+- Summary: How to view and understand the Private Access Business Continuity Insights Planner.
+
+The Business Continuity Insights Planner page provides analysis of deployed Private Cloud Controllers and Private Service Edges for Private Access (ZPA) to ensure accurate sizing and resilient Business Continuity deployments. To view the page, go to Data Explorer > Usage > Business Continuity Insights > Planner.
+
+See image.
+
+You can use the following tools on the Planner page:
+
+- Click the **Time Range** drop-down menu to view Private Access Traffic Insights data over a period between one hour and 14 days, or select **Custom Range**. If you use **Custom Range**, the start and end dates must be within the last 14 days. This filter applies to all graphs, widgets, and tables on the page. By default, the page displays information for events that occurred in the last hour. Data is aggregated using a 60-day time range for bandwidth and user counts across specific global regions per tenant ID.
+- Apply a filter, or click **Clear** to clear all applied filters.
+  - View the filters.
+
+See image.
+
+Recommendations are provided at the top of the page based on the current Private Access traffic. This section provides the following widgets:
+
+- Private Service Edges
+- Private Cloud Controllers
+
+[Image: Planner icon within the Business Continuity Insights page]
+
+[Image: Tools on the Business Continuity Insights Planner page]
+
+- **Regions**: The regions that the top users connect from.
+- **Subregions**: The subregions that the top users connect from. The values for this filter are only populated after a value for the Regions filter is selected.
+- **Client Type**: The name of the device the user's client is connecting from. The following client types are supported:
+  - **Client Connector**: To learn more, see [What Is Zscaler Client Connector?](https://help.zscaler.com/zscaler-client-connector/what-is-zscaler-client-connector)
+  - **Client Connector for VDI**: To learn more, see [What Is Zscaler Client Connector for VDI?](https://help.zscaler.com/cloud-branch-connector/what-zscaler-client-connector-vdi)
+  - **Client Connector Partner**: To learn more, see [About Partner Devices](https://help.zscaler.com/client-connector/about-partner-devices).
+  - **Cloud Browser**: To learn more, see [What Is Zero Trust Browser?](https://help.zscaler.com/zero-trust-browser/what-is-zero-trust-browser)
+  - **Cloud Connector**: To learn more, see [About Cloud Connectors](https://help.zscaler.com/zpa/about-cloud-connectors).
+  - **Extranet**: To learn more, see [About Extranet](https://help.zscaler.com/zia/about-extranet).
+  - **Machine Tunnel**: To learn more, see [About Machine Tunnels](https://help.zscaler.com/zscaler-client-connector/about-machine-tunnels).
+  - **Web Browser**: To learn more, see [About Browser Access](https://help.zscaler.com/zpa/about-BrowserAccess).
+  - **Web Browser Unauthenticated**: To learn more, see [About Browser Access](https://help.zscaler.com/zpa/about-BrowserAccess).
+  - **Zero Trust Branch**: To learn more, see [What Is Zero Trust Branch?](https://help.zscaler.com/zero-trust-branch/what-zero-trust-branch)
+  - **ZIA Service Edge**: To learn more, see [Understanding Source IP Anchoring](https://help.zscaler.com/zia/about-source-ip-anchoring).
+  - **ZPA LSS**: To learn more, see [About the Log Streaming Service](https://help.zscaler.com/zpa/about-log-streaming-service).
+
+This widget provides the recommended total number of Private Service Edges and the recommended number of Private Service Edges by region.
+
+[Image: Recommendations Based on Current Private Access Traffic for Private Service Edges]
+
+You can click **View Details** to view the Private Service Edge Recommendationsdrawer. Within the drawer, you can view further details regarding the recommended sizing per region and why it was recommended. You can click **Sizing Legend** to view the different tiers of VMs that are supported. To learn more, see [Private Service Edge Deployment Prerequisites](https://help.zscaler.com/zpa/service-edge-deployment-prerequisites#SpecsSizing).
+
+[Image: Private Service Edge Recommendations drawer]
+
+This widget provides the recommended total number of Private Cloud Controllers and the recommended number of Private Cloud Controllers by region.
+
+[Image: Recommendations Based on Current Private Access Traffic for Private Cloud Controllers]
+
+Click **View Details** to view the Private Cloud Controller Recommendations drawer. Within the drawer, you can view further details regarding the recommended sizing per region and why it was recommended. You can click **Sizing Legend** to view the different tiers of VMs that are supported. To learn more, see [Private Cloud Controller Deployment Prerequisites](https://help.zscaler.com/zpa/private-cloud-controller-deployment-prerequisites#SpecsSizing).
+
+[Image: Private Cloud Controller Recommendations drawer]
+
+## Private Access Traffic Insights Widgets
+
+The Planner page provides the following widgets:
+
+- Peak Bandwidth
+- P95 Bandwidth
+- P99 Bandwidth
+- Total Unique Users
+
+This widget displays the peak bandwidth throughput for the selected time range. The peak bandwidth throughput is measured in gigabytes or megabytes per second depending on traffic.
+
+[Image: Peak Bandwidth widget]
+
+This widget displays the 95th percentile bandwidth throughput in gigabytes per second for the selected time range.
+
+[Image: P95 Bandwidth widget]
+
+This widget displays the 99th percentile bandwidth throughput in gigabytes per second for the selected time range.
+
+[Image: P99 Bandwidth widget]
+
+This widget displays the total unique number of users for the selected time range.
+
+[Image: Total Unique Users widget]
+
+## Private Access Traffic Insights Graphs
+
+The Planner page provides the following graphs:
+
+- Overall Traffic
+- Unique Users
+
+By default, data is aggregated using a 60-day time range for bandwidth and user counts across specific global regions per tenant ID. You can also filter by regions, subregions, and client type.
+
+This graph displays the overall traffic by bandwidth for the selected time range. Data in the Overall Traffic graph is split into peak traffic bandwidth, 95th percentile bandwidth, and 99th percentile bandwidth.
+
+[Image: Overall Traffic graph]
+
+This graph displays the total number of unique users for the selected time range. Data in the Unique Users graph is split into peak traffic bandwidth, 95th percentile bandwidth, and 99th percentile bandwidth.
+
+[Image: Unique Users graph]
+
+## Bandwidth and User Summary by Region Table
+
+This table lets you view a summary of the highest bandwidth and the top users across regions that users connect from. You can view the following information in the table:
+
+- **Region**: The region that the top users connect from. Click the region name to open a drawer with additional details regarding the subregion. See image.
+- **# of Subregions**: The number of subregions that the top users connect from.
+- **P95 Bandwidth (% of Total)**: The 95th percentile bandwidth in gigabytes per second and the percentage of the total.
+- **P99 Bandwidth (% of Total)**: The 99th percentile bandwidth in gigabytes per second and the percentage of the total.
+- **Users (% of Total)**: The number of users and the percentage of the total.
+
+See image.
+
+[Image: Bandwidth and User Summary by Region table]
+
+[Image: Region drawer]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -2145,18 +2983,18 @@ You can edit any configuration objects to ensure they meet the configuration req
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/viewing-extranet-dashboard","lastmod":"2026-09-23T13:23Z","nid":"1510081"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/viewing-extranet-dashboard","lastmod":"2026-12-02T06:40Z","nid":"1510081"} -->
 ## Viewing the Extranet Dashboard
 
 - Source: https://help.zscaler.com/zpa/viewing-extranet-dashboard
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Dashboard & Diagnostics > Applications & Users Monitoring > Viewing the Extranet Dashboard
-- Last modified: 2026-09-23T13:23Z
+- Last modified: 2026-12-02T06:40Z
 - Summary: Information about the Extranet Dashboard and widgets available within the Zscaler Admin Console.
 
 The Extranet dashboard uses information gathered from Internet & SaaS (ZIA) to display extranet resources and locations with the lowest health score for overall performance and reliability in your organization. To view the dashboard in the Zscaler Admin Console, go to **Private Access** > **Dashboards** > **Applications** from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal).
 
-The health score represents the health of an IPSec connection between the extranet resource's (partner) data center and the Zscaler cloud. It is a cumulative score of all the components and functions for that connection. You can have multiple connections between an extranet resource and the Zscaler cloud. Each extranet resource can have multiple locations, and each location can have multiple tunnels to the Zscaler cloud.
+The health score represents the health of an IPSec connection between the extranet resource's (partner) service location and the Zscaler cloud. It is a cumulative score of all the components and functions for that connection. You can have multiple connections between an extranet resource and the Zscaler cloud. Each extranet resource can have multiple locations, and each location can have multiple tunnels to the Zscaler cloud.
 
 To learn more, see [About Extranet](https://help.zscaler.com/zia/about-extranet).
 
@@ -2364,20 +3202,20 @@ For each Private Service Edge, you can view more information about it by hoverin
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/viewing-idp-configuration-details","lastmod":"2026-11-19T16:04Z","nid":"1547817"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/viewing-idp-configuration-details","lastmod":"2026-11-30T13:19Z","nid":"1547817"} -->
 ## Viewing IdP Configuration Details
 
 - Source: https://help.zscaler.com/zpa/viewing-idp-configuration-details
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Authentication > IdP Configuration > Viewing IdP Configuration Details
-- Last modified: 2026-11-19T16:04Z
+- Last modified: 2026-11-30T13:19Z
 - Summary: How to view a user's detailed information for identity provider (IdP) configurations.
 
 You can view detailed information about information associated with an [identity provider (IdP) configuration](https://help.zscaler.com/zpa/about-idp-configuration), and can also edit or delete an IdP configuration.
 
 To view the IdP configuration details:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **Private Access Authentication** > **IdP Configuration**. The **IdP Configuration**page appears.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **Private Access Authentication** > **IdP Configuration**.
 2. Click the name of the IdP configuration. The **IdP Configuration Details** drawer opens.
 3. In the **IdP Configuration Details** drawer, you can view the following: See image.
   - **ZPA (SP) SAML Request**: Indicates if Private Access is the service provider (SP) for a **Signed**or **Unsigned**SAML request towards the IdP.
@@ -2415,6 +3253,34 @@ To view the IdP configuration details:
 [Image: SCIM Configuration details]
 
 [Image: Actions drop-down menu]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zpa/viewing-ip-range-details","lastmod":"2026-12-02T11:41Z","nid":"1547936"} -->
+## Viewing IP Range Details
+
+- Source: https://help.zscaler.com/zpa/viewing-ip-range-details
+- Product: Private Access (ZPA)
+- Path: Private Access (ZPA) Help > Administration > Peer-to-Peer Connectivity > Viewing IP Range Details
+- Last modified: 2026-12-02T11:41Z
+- Summary: How to view virtual Zscaler IP range details.
+
+You can view detailed information about information associated with a [Zscaler virtual IP address range](https://help.zscaler.com/zpa/about-client-connector-ip-assignment), and can also edit an IP address range.
+
+To view the IP address range details:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Private Access** > **Resources** > **IP Ranges**.
+2. Click the name of the IP address range. The **IP Range Details** drawer opens.
+3. In the **IP Range Details** drawer, you can view the following: [Image: IP Range Details drawer]
+  - **Name**: The name of the IP address range.
+  - **IP Range or IP Subnet**: The beginning and ending IP address range, or the IP address subnet in Classless Inter-Domain Routing (CIDR) notation.
+  - **Location Details**: The location of the IP address range or IP subnet.
+  - **Total IPs**: The total number of IP addresses in the range.
+  - **Used IPs**: The total number of IP addresses currently used.
+  - **Status**: The status of the IP address range (i.e., **Enabled** or **Disabled**).
+
+In the top-right of the drawer, the **Actions**drop-down menu contains the **Edit** action to [edit the IP address range](https://help.zscaler.com/zpa/editing-ip-ranges).
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -3177,13 +4043,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/viewing-quarterly-business-review-reports","lastmod":"2026-09-24T06:27Z","nid":"1519176"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/viewing-quarterly-business-review-reports","lastmod":"2026-12-02T06:40Z","nid":"1519176"} -->
 ## Viewing Quarterly Business Review Reports
 
 - Source: https://help.zscaler.com/zpa/viewing-quarterly-business-review-reports
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Dashboard & Diagnostics > Applications & Users Monitoring > Applications & Users Insights > Viewing Quarterly Business Review Reports
-- Last modified: 2026-09-24T06:27Z
+- Last modified: 2026-12-02T06:40Z
 - Summary: Descriptions of individual sections within a Private Access (ZPA) Quarterly Business Review report.
 
 Quarterly Business Review (QBR) reports are available for download to all users. The reports provide extensive insight into emerging traffic trends based on private application usage and the types of threats Zscaler blocks to protect your network.
@@ -3199,7 +4065,7 @@ Each report provides the following information:
 - **Quarterly Snapshot**: The growth in your organization's applications (FQDNs), configured app segments, app segments for browser-related access, and transaction count between the last and current quarter.
 - **ZPA Secures User Access to Private Applications**: Displays the quarterly overview of the most used application segments across users, the number of application segments with traffic usage, and the percentage growth.
 - **Most Used Application Segments**: Displays the quarterly overview of the top 10 application segments and data transfer (in TBytes) across your organization.
-- **Where are my apps hosted?**: A geospatial distribution of your users around the world by showing the number of users, number of App Connectors, and traffic percentage originating from each location. If hosting provider details are not determined, **Unknown** appears next to the name of the private applications in the Bar and Map views. For example, if the provider and region can't be found, but the app's country is Australia, you see **Unknown, Unknown, AU**. For accurate location tracking regarding data center environments, edit the App Connector group, set Hosting Detection to Manual, and then select or enter host data center information. To learn more, see [Configuring App Connectors](https://help.zscaler.com/zpa/configuring-connectors) and [Editing App Connector Groups](https://help.zscaler.com/zpa/editing-connector-groups).
+- **Where are my apps hosted?**: A geospatial distribution of your users around the world by showing the number of users, number of App Connectors, and traffic percentage originating from each location. If hosting provider details are not determined, **Unknown** appears next to the name of the private applications in the Bar and Map views. For example, if the provider and region can't be found, but the app's country is Australia, you see **Unknown, Unknown, AU**. For accurate location tracking regarding service location environments, edit the App Connector group, set Hosting Detection to Manual, and then select or enter host service location information. To learn more, see [Configuring App Connectors](https://help.zscaler.com/zpa/configuring-connectors) and [Editing App Connector Groups](https://help.zscaler.com/zpa/editing-connector-groups).
 - **Reduce Lateral Threat Movement with User-to-App-Segmentation**: The growth of your private applications, configured application segments, and configured access policies to build granular privileged access.
 
 ## Downloading QBR Reports
@@ -3312,6 +4178,71 @@ The widget displays the top application segments by bandwidth for the selected t
 - Hover over a section of the pie or horizontal bar chart to see the applications. Click **View Applications** to view the top five applications for the selected application segment.
 - Click the **Pie**or **Bar**icon () to display data in pie or bar format.
 - Click the **Download**icon () to export a file (.csv) containing information on top application segments by bandwidth.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zpa/viewing-user-behavior-anomalies","lastmod":"2026-12-04T07:48Z","nid":"1535188"} -->
+## Viewing User Behavior Anomalies
+
+- Source: https://help.zscaler.com/zpa/viewing-user-behavior-anomalies
+- Product: Private Access (ZPA)
+- Path: Private Access (ZPA) Help > Dashboard & Diagnostics > Applications & Users Monitoring > Applications & Users Insights > Viewing User Behavior Anomalies
+- Last modified: 2026-12-04T07:48Z
+- Summary: Viewing and understanding user behavior anomalies and compromised users on the User Behavior Anomalies page.
+
+The User Behavior Anomalies page provides information about outlier user usage and user behavior anomalies.
+
+See image.
+
+[Image: Viewing the User Behavior Anomalies Page]
+
+By default, the data on the User Behavior Anomalies page is displayed for events that occurred over a period of 7 days.
+
+## Widgets
+
+The User Behavior Anomalies page provides the following widgets:
+
+- Total Users with Anomalies
+- User Distribution by Anomaly Type
+- Top Users with Port Scanning Activity
+- Recent Users with Geographic Anomalies
+- Recent Users with Dormant Account Activity
+- Top Users with Restricted Port Activity
+
+This widget displays the total users with detected anomalies within the past 7 days.
+
+[Image: Viewing the Total Users with Anomalies widget on the User Behavior Anomalies page]
+
+This widget displays total user distribution by anomaly type within the past 7 days.
+
+[Image: Viewing the User Distribution by Anomaly Type widget on the User Behavior Anomalies page]
+
+This widget displays the top 10 users with port scanning activity within the past 7 days.
+
+Hover over a user to see the total number of unique combinations.
+
+You can also perform the following actions:
+
+- Click **View Combinations** to open a drawer with unique combinations and domains for the particular user. In the drawer, you can click **Actions**> **View Logs**to see the [User Activity Diagnostics](https://help.zscaler.com/zpa/about-user-activity-diagnostics) page filtered for the particular user in the widget, or enter text into the Search field to search the table by the entered keywords.
+- Click **View Logs**to see the [User Activity Diagnostics](https://help.zscaler.com/zpa/about-user-activity-diagnostics) page filtered for the particular user in the widget.
+- Click **View All Users** to open the **Users** drawer where you can see a list of all users.
+
+This widget displays real-time information about the total number of users with geographic anomalies within the past 7 days.
+
+[Image: Viewing the Recent Users with Geographic Anomalies widget in the User Behavior Anomalies page]
+
+You can also click **View All Users** to open the **Users** drawer where you can see a list of all users and the date of the geographic anomaly.
+
+This widget displays the total number of users with dormant account activity within the past 7 days.
+
+You can also click **View All Users** to open the **Users** drawer where you can see a list of all users and the date of the dormant account activity.
+
+This widget displays the top 10 users with restricted port activity within the past 7 days.
+
+[Image: Viewing the Top Users with Restricted Port Activity widget on the User Behavior Anomalies page]
+
+You can also click **View All Users** to open the **Users** drawer where you can see a list of all users with restricted port activity.
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -3491,13 +4422,13 @@ The following widgets are available:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/viewing-where-your-apps-are-served","lastmod":"2026-04-21T16:21Z","nid":"1529636"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/viewing-where-your-apps-are-served","lastmod":"2026-12-02T06:42Z","nid":"1529636"} -->
 ## Viewing Where Your Apps Are Served
 
 - Source: https://help.zscaler.com/zpa/viewing-where-your-apps-are-served
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Dashboard & Diagnostics > Applications & Users Monitoring > Applications & Users Insights > Viewing Where Your Apps Are Served
-- Last modified: 2026-04-21T16:21Z
+- Last modified: 2026-12-02T06:42Z
 - Summary: How to view the Where are my apps being served from? insights.
 
 The Where are my apps being served from? page provides a view of hosting providers and analytical details of the App Connectors that have been serving your applications for the last quarter. You can view and understand where your applications are hosted because App Connectors act as a good proxy for your private applications in certain cases. While observing and understanding trends, you can filter and sort to customize your view to focus on details based on your selection.
@@ -3505,7 +4436,7 @@ The Where are my apps being served from? page provides a view of hosting provide
 The report is generated on the same schedule as the [quarterly business reports](https://help.zscaler.com/zpa/viewing-quarterly-business-review-reports).
 
 If hosting provider details are not determined, **Unknown** appears next to the name of the private applications in the Bar and Map views. For example, if the provider and region can't be found, but the app's country is Australia, you see **Unknown, Unknown, AU**.
-For accurate location tracking regarding data center environments, edit the App Connector group, set Hosting Detection to Manual, and then select or enter host data center information. To learn more, see [Configuring App Connectors](https://help.zscaler.com/zpa/configuring-connectors) and [Editing App Connector Groups](https://help.zscaler.com/zpa/editing-connector-groups).
+For accurate location tracking regarding service location environments, edit the App Connector group, set Hosting Detection to Manual, and then select or enter host service location information. To learn more, see [Configuring App Connectors](https://help.zscaler.com/zpa/configuring-connectors) and [Editing App Connector Groups](https://help.zscaler.com/zpa/editing-connector-groups).
 
 ## Bar View
 
@@ -3516,11 +4447,11 @@ The Bar view provides a visual and analytical representation of the number of FQ
 In the Bar view, you can:
 
 - Sort by **FQDNs**, **App Segments**, **Users**, or **Transactions** in ascending or descending order to view private applications. See image.
-- Filter private applications based upon selection (**AWS**, **Azure**, **Google Cloud**, **Data Center**). At least one private application must be selected to display data. See image.
+- Filter private applications based upon selection (**AWS**, **Azure**, **Google Cloud**, **Service Location**). At least one private application must be selected to display data. See image.
 - Switch between the Map and Bar view.
 - Hover over a bar to view the number of FQDNs, App Segments, Users, Transactions, and Location details. See image.
 
-If hosting provider details are not determined, **Unknown** appears next to the name of the private applications in Bar view. For accurate location tracking regarding data center environments, edit the App Connector group, set **Hosting Detection** to **Manual**, and then select or enter host data center information. To learn more, see [Configuring App Connectors](https://help.zscaler.com/zpa/configuring-connectors) and [Editing App Connector Groups](https://help.zscaler.com/zpa/editing-connector-groups).
+If hosting provider details are not determined, **Unknown** appears next to the name of the private applications in Bar view. For accurate location tracking regarding service location environments, edit the App Connector group, set **Hosting Detection** to **Manual**, and then select or enter host service location information. To learn more, see [Configuring App Connectors](https://help.zscaler.com/zpa/configuring-connectors) and [Editing App Connector Groups](https://help.zscaler.com/zpa/editing-connector-groups).
 
 ## Map View
 
@@ -3531,7 +4462,7 @@ The Map view displays the geographic locations of all cloud providers based upon
 In the Map view, you can:
 
 - Sort by **FQDNs**, **App Segments**, **Users**, or **Transactions** in ascending or descending order to view a list of private applications. Click **Prev** or **Next** to navigate between items. The map automatically adjusts its location based on the items selected. See image.
-- Filter private applications based upon selection (**AWS**, **Azure**, **Google Cloud**, **Data Center**). See image.
+- Filter private applications based upon selection (**AWS**, **Azure**, **Google Cloud**, **Service Location**). See image.
 - Switch between the Map and Bar view.
 - Zoom in, zoom out, center your position, or reset your view to review areas of interest. You can zoom in and out with your mouse's scroll wheel. See image.
 - Hover over a marked location to view the number of FQDNs, application segments, users, transactions, and location details. See image.
@@ -3553,13 +4484,13 @@ In the Map view, you can:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/vpn-redundancy-deployment-guide","lastmod":"2026-10-08T12:28Z","nid":"1535291"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/vpn-redundancy-deployment-guide","lastmod":"2026-12-02T06:40Z","nid":"1535291"} -->
 ## VPN Redundancy Deployment Guide
 
 - Source: https://help.zscaler.com/zpa/vpn-redundancy-deployment-guide
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > VPN (for Legacy Apps) > VPN Redundancy Deployment Guide
-- Last modified: 2026-10-08T12:28Z
+- Last modified: 2026-12-02T06:40Z
 - Summary: Information on how to enable VPN redundancy for your Network Connectors.
 
 This guide explains how to configure VPN redundancy for your organization's traffic using Network Connectors that support redundancy within a Network Connector group. Network Connectors that support redundancy solve the following failure scenarios:
@@ -3568,7 +4499,7 @@ This guide explains how to configure VPN redundancy for your organization's traf
 - An internal link failure towards a customer router
 - An external link failure towards the VPN Service Edge
 - A complete Network Connector node failure
-- A data center failure with traffic being rerouted towards another data center
+- A service location failure with traffic being rerouted towards another service location
 
 With the help of Border Gateway Protocol (BGP), you can scale your network with Equal-Cost Multi-Path (ECMP) to load balance traffic to the Network Connectors from the VPN Service Edges, and the traffic from the routers to the Network Connectors.
 
@@ -3652,20 +4583,20 @@ To add access polices, see the following articles:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/what-zscaler-private-access","lastmod":"2026-10-21T07:51Z","nid":"1483511"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/what-zscaler-private-access","lastmod":"2026-12-02T06:41Z","nid":"1483511"} -->
 ## What Is Private Access?
 
 - Source: https://help.zscaler.com/zpa/what-zscaler-private-access
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > What Is Private Access?
-- Last modified: 2026-10-21T07:51Z
+- Last modified: 2026-12-02T06:41Z
 - Summary: Introductory information about Private Access and its cloud-based infrastructure.
 
 The Private Access (ZPA) service enables organizations to provide access to internal applications and services while ensuring the security of their networks. Private Access is an easier-to-deploy, more cost-effective, and more secure alternative to VPNs. Unlike VPNs, which require users to connect to your network to access your enterprise applications, Private Access allows you to give users policy-based secure access only to the internal apps they need to get their work done. With Private Access, application access does not require network access.
 
 While Private Access is for connecting users to an enterprise's internal applications, Internet & SaaS (ZIA) is for connecting users to public applications on the internet. To learn more about Internet & SaaS architecture, see [Understanding the Zscaler Cloud Architecture for Internet & SaaS](https://help.zscaler.com/zia/understanding-zscaler-cloud-architecture).
 
-Additionally, Private Access decouples applications from the physical network so you can provide seamless connectivity to private internal applications and assets, whether they are in the cloud, the data center, or both. It also adjusts dynamically to network changes, so you can move your resources without impacting user access.
+Additionally, Private Access decouples applications from the physical network so you can provide seamless connectivity to private internal applications and assets, whether they are in the cloud, the service location, or both. It also adjusts dynamically to network changes, so you can move your resources without impacting user access.
 
 You can configure settings and policies in a central [Zscaler Admin Console](https://help.zscaler.com/unified/signing-zscaler-admin-console), which also features dashboards where you can see your [users](https://help.zscaler.com/zpa/about-users-dashboard) and the [apps](https://help.zscaler.com/zpa/viewing-applications-dashboard) they access, and [monitor the health of your servers and resources](https://help.zscaler.com/zpa/understanding-health-reporting). You can configure Private Access to automatically discover servers and applications when users request them, or you can configure them manually as well. You then define [policies](https://help.zscaler.com/zpa/policies) that specify which apps users or groups can use, and Private Access allows them to connect to those apps only. Private Access renders your applications invisible to all but the authorized users and unroutable to anyone.
 
@@ -3692,7 +4623,7 @@ Private Access uses Zscaler's cloud-based, elastically scalable infrastructure t
 
 Zscaler Client Connector can also forward your users' traffic to the ZTE to secure their internet traffic as well. To learn more, see [What Is Zscaler Client Connector?](https://help.zscaler.com/zscaler-client-connector/what-is-zscaler-client-connector)
 
-- App Connectors: Lightweight virtual machines (VM) that are installed in the data centers that host your servers and applications. They connect to Public Service Edges or Private Service Edges only to provide users access to applications in your data center, and do not accept inbound connections. To learn more, see [About App Connectors](https://help.zscaler.com/zpa/about-connectors).
+- App Connectors: Lightweight virtual machines (VM) that are installed in the service locations that host your servers and applications. They connect to Public Service Edges or Private Service Edges only to provide users access to applications in your service location, and do not accept inbound connections. To learn more, see [About App Connectors](https://help.zscaler.com/zpa/about-connectors).
 - Global Zscaler cloud: Stitches all components together. The Central Authority (CA) provides a central location for software updates as well as policy and configuration settings. The Public Service Edges or Private Service Edges enforce user policies and provide secure transport to the App Connectors.
 
 Users install Zscaler Client Connector on their devices and can then log into an application using SAML 2.0-based SSO credentials. When users request access to an internal application, Zscaler Client Connector uses geolocation technology to locate the Public Service Edge or Private Service Edge closest to them. Zscaler Client Connector presents its certificate to the Public Service Edge or Private Service Edge to confirm its identity, and then establishes a secure tunnel to the Public Service Edge or Private Service Edge. The Public Service Edge or Private Service Edge then retrieves the user's policies from the CA, and depending on the internal application requested by the user, the Public Service Edge or Private Service Edge contacts the appropriate App Connector. The App Connector presents its certificate to the Public Service Edge or Private Service Edge, and when the Public Service Edge or Private Service Edge confirms the App Connector's identity, it allows the App Connector to connect to it.
@@ -4175,13 +5106,13 @@ This article provides a summary of all new features and enhancements released pe
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/zpa-private-service-edge-release-summary-2026","lastmod":"2026-11-29T01:00Z","nid":"1534307"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/zpa-private-service-edge-release-summary-2026","lastmod":"2026-12-05T17:05Z","nid":"1534307"} -->
 ## ZPA Private Service Edge Release Summary (2026)
 
 - Source: https://help.zscaler.com/zpa/zpa-private-service-edge-release-summary-2026
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Release Notes > ZPA Private Service Edge Release Notes > ZPA Private Service Edge Release Summary (2026)
-- Last modified: 2026-11-29T01:00Z
+- Last modified: 2026-12-05T17:05Z
 - Summary: Zscaler Private Access (ZPA) Private Service Edge release summary for updates deployed, per version, in 2026.
 
 This article provides a summary of all new features and enhancements released per Zscaler Private Access (ZPA) Private Service Edge version.

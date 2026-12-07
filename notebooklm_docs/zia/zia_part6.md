@@ -1,18 +1,250 @@
 # Zscaler Help — ZIA — Internet & SaaS (part 6)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-04 00:46 UTC
-Articles in this file: 107
+Generated: 2026-12-07 12:05 UTC
+Articles in this file: 111
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/monitoring-virtual-service-edge-clusters-internet-saas","lastmod":"2026-10-04T23:21Z","nid":"1398876"} -->
+<!-- ZS-ARTICLE {"url":"/zia/modifying-predefined-dns-control-rules","lastmod":"2026-09-29T03:07Z","nid":"1399921"} -->
+## Modifying the Predefined DNS Control Rules
+
+- Source: https://help.zscaler.com/zia/modifying-predefined-dns-control-rules
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Firewall > DNS Control > Modifying the Predefined DNS Control Rules
+- Last modified: 2026-09-29T03:07Z
+- Summary: How to modify the default DNS Control rules in the Zscaler Admin Console.
+
+The DNS Control policy has predefined rules based on best practice recommendations to manage specific types of traffic. These rules can be used readily by an organization to protect its traffic against specific threats. Depending on the rule functionality and the severity of threats against which they offer protection, some rules are highly restrictive and do not support customization for rule conditions and actions, whereas others allow for greater flexibility, including rule deletion. Similarly, certain rules contain system-defined Rule Order (i.e., default Rule Order), which cannot be modified by admins. These rules with default Rule Order always maintain the lowest precedence.
+
+- Predefined DNS rules can be enabled or disabled based on your organization's requirements. However, these rules cannot be deleted unless specified otherwise.
+- In the event of false positives triggered by predefined DNS rules, you can either create custom rules using higher ranks or disable the rule that's causing the false positives.
+
+## Predefined DNS Control Rules
+
+The Zscaler service provides a set of predefined rules for managing your DNS traffic.
+
+List of Predefined DNS Control Rules
+
+## Modifying a Predefined DNS Control Rule
+
+To modify a predefined DNS rule:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Internet Access** > **Policy** > **DNS Control**.
+2. Click the **Edit** icon for the rule you want to modify. The **Edit Rule** page appears.
+3. On the**Edit Rule** page, you can modify the rule attributes, criteria, and actions that are available to edit for the selected predefined rule:
+  - Unknown DNS Traffic
+  - Default Firewall DNS Rule
+  - Fallback ZPA Resolver for Locations
+  - Fallback ZPA Resolver for Road Warrior
+  - Critical Risk DNS Categories
+  - Critical Risk DNS Tunnels
+  - High-Risk DNS Categories
+  - High-Risk DNS Tunnels
+  - Risky DNS Categories
+  - Risky DNS Tunnels
+4. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
+
+The following table provides the list of predefined DNS rules along with their description.
+
+| Rule Name | Description |
+| --- | --- |
+| Unknown DNS Traffic | The Unknown DNS Traffic rule is predefined to take action on suspected malformed traffic, non-standard DNS traffic, or even non-DNS traffic attempting to conceal itself as DNS traffic (not otherwise identified as another application). Zscaler recommends blocking the traffic matching this rule. |
+| Default Firewall DNS Rule | The Default Firewall DNS Rule is predefined to manage all the DNS traffic that is not specifically defined and actioned in the higher-ranked, user-defined rules. Zscaler recommends blocking the traffic matching the rule, but only if the permitted DNS traffic is defined in a higher-ranked rule. If a higher-ranked allow rule is not defined, then many applications fail as DNS is essential for their operation. |
+| Fallback ZPA Resolver for Locations | The Fallback ZPA Resolver for Locations rule is predefined to redirect source IP anchored traffic from location users to the preconfigured IP pools during control plane maintenance. You can edit the IP address range configured for the IP pools on the [IP Pool](https://help.zscaler.com/zia/about-ip-pool) page. This rule is disabled by default and cannot be deleted. It is only enabled during control plane maintenance to ensure the resiliency of the Source IP Anchoring feature. |
+| Fallback ZPA Resolver for Road Warrior | The Fallback ZPA Resolver for Road Warrior rule is predefined to redirect source IP anchored traffic of remote users to the preconfigured IP pools during control plane maintenance. You can edit the IP address range configured for the IP pools on the [IP Pool](https://help.zscaler.com/zia/about-ip-pool) page. This rule is disabled by default and cannot be deleted. It is only enabled during control plane maintenance to ensure the resiliency of the Source IP Anchoring feature. |
+| Critical Risk DNS Categories | The Critical Risk DNS Categories rule is predefined to block DNS traffic with the highest security risks in DNS request and response categories that are encountered by every organization. This block rule is implemented by all organizations, unless they are exceptional and very permissive circumstances. It blocks traffic that matches known or suspected critical security threats in DNS requests and responses, such as malicious IP addresses and FQDNs, Domain Generation Algorithm (DGA) domains, and other advanced security threats. This rule is enabled by default and is created with a higher rule order. The Critical Risk DNS Categories rule contains predefined values for specific rule attributes, conditions, and action. While the rule attributes, such as Rule Order and Rule Label, are modifiable by admins to suit their organization's requirements, the rule conditions and action, are read-only fields and can only use default values. |
+| Critical Risk DNS Tunnels | The Critical Risk DNS Tunnels rule is predefined to block DNS tunnels with the highest security risks (e.g., commonly blocked DNS tunnels) that are encountered by every organization. This block rule is implemented by all organizations, unless they are exceptional and very permissive circumstances. This rule is enabled by default and is created with a higher rule order. The Critical Risk DNS Tunnels rule contains predefined values for specific rule attributes, conditions, and action. While the rule attributes, such as Rule Order and Rule Label, are modifiable by admins to suit their organization's requirements, the rule conditions and action, are read-only fields and can only use default values. |
+| High-Risk DNS Categories | The High-Risk DNS Categories rule is predefined to block DNS traffic with high security risks to an organization's network. It blocks DNS traffic that matches newly registered and observed domains, newly revived domains, and other similar security threats in DNS requests and responses. This rule warrants careful consideration by an organization, and it is strongly recommended by Zscaler to implement this block rule. This rule is enabled by default and is created with a higher rule order. The High-Risk DNS Categories rule contains predefined values for specific rule attributes, conditions, and action. While the rule attributes, such as Rule Order and Rule Label, are modifiable by admins to suit their organization's requirements, the rule conditions and action, are read-only fields and can only use default values. |
+| High-Risk DNS Tunnels | The High-Risk DNS Tunnels rule is predefined to block DNS tunnels with high security risks (e.g., unknown DNS tunnels) to an organization's network. This rule warrants careful consideration by an organization, and it is strongly recommended by Zscaler to implement this block rule. This rule is enabled by default and is created with a higher rule order. The High-Risk DNS Tunnels rule contains predefined values for specific rule attributes, conditions, and action. While the rule attributes, such as Rule Order and Rule Label, are modifiable by admins to suit their organization's requirements, the rule conditions and action, are read-only fields and can only use default values. |
+| Risky DNS Categories | The Risky DNS Categories rule is recommended and predefined to block common DNS security threats to an organization's network. It blocks traffic that matches risky categories in DNS requests and responses, including content representing abuse or exploitative behavior, adult material, militancy/hate and extremism, violence, malicious content, etc. Blocking these categories is recommended, but the rule implementation might vary depending on your organization's requirements and corporate policies. The Risky DNS Categories rule is not enabled by default. Admins of sufficient rank can enable, fully customize, or delete this rule. |
+| Risky DNS Tunnels | The Risky DNS Tunnels rule is recommended and predefined to block DNS tunnels that are common security threats to an organization's network. Blocking these tunnels is recommended but the rule implementation might vary depending on your organization's requirements and corporate policies. The Risky DNS Tunnels rule is not enabled by default. Admins of sufficient rank can enable, fully customize, or delete this rule. |
+
+The **Notification** option appears only when you select **Block** for **Network Traffic**.
+
+1. Select a **Rule Label** for the rule.
+2. Select an action for the **Network Traffic**field:
+  - **Allow**: Allows the DNS requests and responses.
+  - **Block**: Silently blocks all DNS requests and responses.
+3. Configure an end user notification (EUN) using one of the following options: Both Client Connector EUN and Web EUN cannot function simultaneously. When both options are enabled, the Web EUN takes precedence and only this notification is displayed to users. To learn more, see [DNS End User Notifications](https://help.zscaler.com/zia/dns-end-user-notifications) and [Configuring the DNS Control Policy](https://help.zscaler.com/zia/configuring-dns-control-policy).
+  - **Client Connector EUN**: (Requires Advanced DNS provided by Advanced Firewall) Enabling this option shows pop-up notifications to users via Zscaler Client Connector for DNS transactions that match the configured policy action. When this option is enabled, an additional Notification Message drop-down menu appears. You can select from default and [custom notification messages](https://help.zscaler.com/zia/configuring-euns-dns-control) to display for users.
+  - **Web EUN**: Enable to show a web notification to end users when they access domains that are blocked by this rule. This EUN is a standard web EUN page provided by Zscaler with support for customization.
+
+The **Notification** option appears only when you select **Block** for **Network Traffic**.
+
+1. Select a **Rule Label** for the rule.
+2. Select an action for the **Network Traffic**field:
+  - **Allow**: Allows the DNS requests and responses.
+  - **Block**: Silently blocks all DNS requests and responses.
+3. Configure an end user notification (EUN) using one of the following options: Both Client Connector EUN and Web EUN cannot function simultaneously. When both options are enabled, the Web EUN takes precedence and only this notification is displayed to users. To learn more, see [DNS End User Notifications](https://help.zscaler.com/zia/dns-end-user-notifications) and [Configuring the DNS Control Policy](https://help.zscaler.com/zia/configuring-dns-control-policy).
+  - **Client Connector EUN**: (Requires Advanced DNS provided by Advanced Firewall) Enabling this option shows pop-up notifications to users via Zscaler Client Connector for DNS transactions that match the configured policy action. When this option is enabled, an additional Notification Message drop-down menu appears. You can select from default and [custom notification messages](https://help.zscaler.com/zia/configuring-euns-dns-control) to display for users.
+  - **Web EUN**: Enable to show a web notification to end users when they access domains that are blocked by this rule. This EUN is a standard web EUN page provided by Zscaler with support for customization.
+
+Choose the **Rule Label** for the rule.
+
+Choose the **Rule Label** for the rule.
+
+1. Configure the rule attributes listed as follows:
+  - Modify the **Rule Order** as per your requirements. If [Admin Rank](https://help.zscaler.com/zia/about-admin-rank) is enabled, your assigned admin rank determines the Rule Order values you can select.
+  - Modify the **Rule Status** to enable or disable the rule.
+  - Configure the **Rule Label**.
+2. View the rule criteria (read-only) information in the following bulleted list: The rule is configured only with specific criteria in the **DNS Application** category.
+  - **Request Categories**: Botnet Callback, Domain Generation Algorithm (DGA) Domains, Malicious Content, Phishing, and Spyware/Adware are selected.
+  - **Response Categories**: Botnet Callback, Domain Generation Algorithm (DGA) Domains, Malicious Content, Phishing, and Spyware/Adware are selected.
+3. View the rule action details and configure the Traffic Capture option as follows:
+  - **Network Traffic**: (Non-modifiable) **Block** is selected.
+  - **Logging**: (Non-modifiable) **Full Logging** is configured.
+  - **Capture**: (Modifiable) If [Traffic Capture is enabled](https://help.zscaler.com/zia/configuring-traffic-capture), the Capture option appears. By enabling this option, you can capture blocked traffic and store it in PCAP files for later analysis. To learn more, see [About Traffic Capture Settings](https://help.zscaler.com/zia/about-traffic-capture).
+4. Configure an end user notification (EUN) using one of the following options: Both Client Connector EUN and Web EUN cannot function simultaneously. When both options are enabled, the Web EUN takes precedence and only this notification is displayed to users. To learn more, see [DNS End User Notifications](https://help.zscaler.com/zia/dns-end-user-notifications) and [Configuring the DNS Control Policy](https://help.zscaler.com/zia/configuring-dns-control-policy).
+  - **Client Connector EUN**: (Requires Advanced DNS provided by Advanced Firewall) Enabling this option shows pop-up notifications to users via Zscaler Client Connector for DNS transactions that match the configured policy action. This EUN is supported for **Block**, **Block with Response Code**, and **Redirect Response** actions. When this option is enabled, an additional Notification Message drop-down menu appears. You can select from default and [custom notification messages](https://help.zscaler.com/zia/configuring-euns-dns-control) to display for users.
+  - **Web EUN**: Enable to show a web notification to end users when they access domains that are blocked by this rule. This EUN is a standard web EUN page provided by Zscaler with support for customization. This EUN is supported for the **Block**action.
+
+1. Configure the rule attributes listed as follows:
+  - Change the **Rule Order** as per your requirements. If [Admin Rank](https://help.zscaler.com/zia/about-admin-rank) is enabled, your assigned admin rank determines the Rule Order values you can select.
+  - Change the **Rule Status** to enable or disable the rule.
+  - Configure the **Rule Label**.
+2. View the rule criteria information (read-only) in the following bulleted list: The rule is configured only with specific criteria in the **DNS Application** category.
+  - **DNS Tunnels & Network Apps**: All DNS tunnels that are classified under the **Commonly Blocked DNS Tunnels** category by Zscaler are selected.
+3. View the rule action details and configure the Traffic Capture option as follows:
+  - **Network Traffic**: (Non-modifiable) **Block** is selected.
+  - **Logging**: (Non-modifiable) **Full Logging** is configured.
+  - **Capture**: (Modifiable) If [Traffic Capture is enabled](https://help.zscaler.com/zia/configuring-traffic-capture), the Capture option appears. By enabling this option, you can capture blocked traffic and store it in PCAP files for later analysis. To learn more, see [About Traffic Capture Settings](https://help.zscaler.com/zia/about-traffic-capture).
+4. Configure an end user notification (EUN) using one of the following options: Both Client Connector EUN and Web EUN cannot function simultaneously. When both options are enabled, the Web EUN takes precedence and only this notification is displayed to users. To learn more, see [DNS End User Notifications](https://help.zscaler.com/zia/dns-end-user-notifications) and [Configuring the DNS Control Policy](https://help.zscaler.com/zia/configuring-dns-control-policy).
+  - **Client Connector EUN**: (Requires Advanced DNS provided by Advanced Firewall) Enabling this option shows pop-up notifications to users via Zscaler Client Connector for DNS transactions that match the configured policy action. This EUN is supported for **Block**, **Block with Response Code**, and **Redirect Response** actions. When this option is enabled, an additional Notification Message drop-down menu appears. You can select from default and [custom notification messages](https://help.zscaler.com/zia/configuring-euns-dns-control) to display for users.
+  - **Web EUN**: Enable to show a web notification to end users when they access domains that are blocked by this rule. This EUN is a standard web EUN page provided by Zscaler with support for customization. This EUN is supported for the **Block**action.
+
+1. Configure the rule attributes listed as follows:
+  - Change the **Rule Order** as per your requirements. If [Admin Rank](https://help.zscaler.com/zia/about-admin-rank) is enabled, your assigned admin rank determines the Rule Order values you can select.
+  - Change the **Rule Status** to enable or disable the rule.
+  - Configure the **Rule Label**.
+2. View the rule criteria information (read-only) in the following bulleted list. The rule is configured only with specific criteria in the DNS Application category.
+  - **Request Categories**: Newly Registered and Observed Domains, Newly Revived Domains, and Other Security are selected.
+  - **Response Categories**: Newly Registered and Observed Domains, Newly Revived Domains, and Other Security are selected.
+3. View the rule action details and configure the Traffic Capture option as follows:
+  - **Network Traffic**: (Non-modifiable) **Block** is selected.
+  - **Logging**: (Non-modifiable) **Full Logging** is configured.
+  - **Capture**: (Modifiable) If [Traffic Capture is enabled](https://help.zscaler.com/zia/configuring-traffic-capture), the Capture option appears. By enabling this option, you can capture blocked traffic and store it in PCAP files for later analysis. To learn more, see [About Traffic Capture Settings](https://help.zscaler.com/zia/about-traffic-capture).
+4. Configure an end user notification (EUN) using one of the following options: Both Client Connector EUN and Web EUN cannot function simultaneously. When both options are enabled, the Web EUN takes precedence and only this notification is displayed to users. To learn more, see [DNS End User Notifications](https://help.zscaler.com/zia/dns-end-user-notifications) and [Configuring the DNS Control Policy](https://help.zscaler.com/zia/configuring-dns-control-policy).
+  - **Client Connector EUN**: (Requires Advanced DNS provided by Advanced Firewall) Enabling this option shows pop-up notifications to users via Zscaler Client Connector for DNS transactions that match the configured policy action. This EUN is supported for **Block**, **Block with Response Code**, and **Redirect Response** actions. When this option is enabled, an additional Notification Message drop-down menu appears. You can select from default and [custom notification messages](https://help.zscaler.com/zia/configuring-euns-dns-control) to display for users.
+  - **Web EUN**: Enable to show a web notification to end users when they access domains that are blocked by this rule. This EUN is a standard web EUN page provided by Zscaler with support for customization. This EUN is supported for the **Block**action.
+
+1. Configure the rule attributes listed as follows:
+  - Change the **Rule Order** as per your requirements. If [Admin Rank](https://help.zscaler.com/zia/about-admin-rank) is enabled, your assigned admin rank determines the Rule Order values you can select.
+  - Change the **Rule Status** to enable or disable the rule.
+  - Configure the **Rule Label**.
+2. View the rule criteria information (read-only) in the following bulleted list. The rule is configured only with specific criteria in the DNS Application category.
+  - **DNS Tunnels & Network Apps**: All DNS tunnels that are classified under the **Unknown DNS Tunnels** category by Zscaler are selected.
+3. View the rule action details and configure the Traffic Capture option as follows:
+  - **Network Traffic**: (Non-modifiable) **Block** is selected.
+  - **Logging**: (Non-modifiable) **Full Logging** is configured.
+  - **Capture**: (Modifiable) If [Traffic Capture is enabled](https://help.zscaler.com/zia/configuring-traffic-capture), the Capture option appears. By enabling this option, you can capture blocked traffic and store it in PCAP files for later analysis. To learn more, see [About Traffic Capture Settings](https://help.zscaler.com/zia/about-traffic-capture).
+4. Configure an end user notification (EUN) using one of the following options: Both Client Connector EUN and Web EUN cannot function simultaneously. When both options are enabled, the Web EUN takes precedence and only this notification is displayed to users. To learn more, see [DNS End User Notifications](https://help.zscaler.com/zia/dns-end-user-notifications) and [Configuring the DNS Control Policy](https://help.zscaler.com/zia/configuring-dns-control-policy).
+  - **Client Connector EUN**: (Requires Advanced DNS provided by Advanced Firewall) Enabling this option shows pop-up notifications to users via Zscaler Client Connector for DNS transactions that match the configured policy action. This EUN is supported for **Block**, **Block with Response Code**, and **Redirect Response** actions. When this option is enabled, an additional Notification Message drop-down menu appears. You can select from default and [custom notification messages](https://help.zscaler.com/zia/configuring-euns-dns-control) to display for users.
+  - **Web EUN**: Enable to show a web notification to end users when they access domains that are blocked by this rule. This EUN is a standard web EUN page provided by Zscaler with support for customization. This EUN is supported for the **Block**action.
+
+You can customize all attributes of the rule, rule conditions, action, and end user notifications. To learn how to configure DNS Control rules, see [Configuring the DNS Control Policy](https://help.zscaler.com/zia/configuring-dns-control-policy).
+
+The rule cannot have different sets of URL categories selected under **Request Categories** and **Response Categories**. However, you can have only one of the two conditions configured for the rule by clearing the selection for the other condition.
+
+You can customize all attributes of the rule, rule conditions, action, and end user notifications. To learn how to configure DNS Control rules, see [Configuring the DNS Control Policy](https://help.zscaler.com/zia/configuring-dns-control-policy).
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/modifying-predefined-network-services","lastmod":"2026-10-05T21:06Z","nid":"1399961"} -->
+## Modifying Predefined Network Services
+
+- Source: https://help.zscaler.com/zia/modifying-predefined-network-services
+- Product: Internet & SaaS
+- Path: Internet & SaaS Help > Policies > Firewall > Firewall Policy Resources > Modifying Predefined Network Services
+- Last modified: 2026-10-05T21:06Z
+- Summary: How to modify the ports of a predefined network service in the Zscaler Admin Console.
+
+Zscaler provides more than 50 predefined [network services](https://help.zscaler.com/zia/about-network-services), including the typical TCP and UDP source and destination ports on which these services operate. You can customize the ports assigned to these predefined services by adding new ports, as well as modifying or deleting existing ones.
+
+The following predefined network services are view-only and cannot be modified: ESP, GRE, ICMP, TCP, UDP, and Zscaler Proxy Network Services (includes all Zscaler-specific web proxy ports including customer-specific Dedicated Proxy Ports).
+
+To modify the ports of a predefined network service:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Internet Access**> **Resources** >**Network Services**.
+2. Locate the predefined network service you want to modify and click the **Edit** icon displayed for the service. The **Edit Network Service** drawer appears.
+3. In the **Edit Network Service** drawer, you can modify: See image.
+  - **Description**: Additional notes or information about the network service.
+  - **TCP Ports**: TCP source and destination ports used by the network service.
+  - **UDP Ports**: UDP source and destination ports used by the network service.
+4. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
+
+Similarly, you can edit custom network services and modify their port assignments.
+
+[Image: Edit a network service by modifying the description and the ports]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/modifying-zscaler-incident-receiver","lastmod":"2026-11-04T20:06Z","nid":"1401731"} -->
+## Modifying a Zscaler Incident Receiver
+
+- Source: https://help.zscaler.com/zia/modifying-zscaler-incident-receiver
+- Product: Internet & SaaS
+- Path: Internet & SaaS Help > Policies > Data Loss Prevention > DLP Incident Receiver > Modifying a Zscaler Incident Receiver
+- Last modified: 2026-11-04T20:06Z
+- Summary: How to edit a Zscaler Incident Receiver, including how to delete the incident receiver and download or regenerate the certificate.
+
+To edit or delete a Zscaler Incident Receiver:
+
+1. Go to **Data Security**> **Common Resources**> **DLP Incident Receiver**
+2. Select the **Zscaler Incident Receiver** tab.
+3. Locate the Zscaler Incident Receiver in the table and click **Edit**.
+
+The **Edit Zscaler Incident Receiver** window appears.
+
+1. In the **Edit Zscaler Incident Receiver** window:
+  - **Name**: Change the Incident Receiver Name.
+  - **Status**: Change the status to **Enabled** or **Disabled**.
+  - **Server URI**: Change the Incident Receiver URI. If you change the URI, make sure you update the Incident Receiver virtual machine (VM). To learn more, see [Configuring the Zscaler Incident Receiver](https://help.zscaler.com/zia/configuring-zscaler-incident-receiver).
+  - **Certificate**: Download or regenerate the certificate. If you regenerate the certificate, make sure you update the Incident Receiver VM with the new file. To learn more, see [Configuring the Zscaler Incident Receiver](https://help.zscaler.com/zia/configuring-zscaler-incident-receiver).
+
+If you want to remove the Incident Receiver, click **Delete**.
+
+See image.
+
+1. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
+
+[Image: The Edit Zscaler Incident Receiver window]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/monitoring-or-blocking-outbound-content-data-size","lastmod":"2026-10-31T12:37Z","nid":"1400001"} -->
+## Monitoring or Blocking Outbound Content by Data Size
+
+- Source: https://help.zscaler.com/zia/monitoring-or-blocking-outbound-content-data-size
+- Product: Internet & SaaS
+- Path: Internet & SaaS Help > Policies > Data Loss Prevention > Monitoring or Blocking Outbound Content by Data Size
+- Last modified: 2026-10-31T12:37Z
+- Summary: How to create a Data Loss Prevention (DLP) policy to monitor or block outbound content by file size using the Zscaler service.
+
+You might want to leverage Zscaler's Data Loss Prevention (DLP) policy to monitor or block specific types of outbound content by file size, without scanning for specific files within the content. For example, you could block outbound image files (such as GIF or JPEG). In Internet Access > Policy > File Type Control, you can set the policy to block image files. You can set the policy to block images on the [File Type Control page](https://help.zscaler.com/zia/about-file-type-control-policy).
+
+For this scenario, you can leverage the Rule Without Content Inspection policy option. When configuring the policy, you can specify the criteria Zscaler uses for monitoring or blocking content, but refrain from specifying an ICAP server. Zscaler monitors or blocks outbound content based on the criteria you specify, but does not send content to any external DLP engines. The following illustration details the process that takes place when you configure DLP policies for this scenario:
+
+[Image: Diagram showing the process that takes place when you configure DLP policies for the External DLP Engine policy option]
+
+To configure rules for this scenario:
+
+1. [Configure your DLP notification templates](https://help.zscaler.com/zia/configuring-dlp-notification-templates). When configured, email notifications are sent to your organization's auditor when DLP rules are applied to users' content.
+2. [Define your DLP policy rule without content inspection](https://help.zscaler.com/zia/configuring-dlp-policy-rules-without-content-inspection#Add).
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/monitoring-virtual-service-edge-clusters-internet-saas","lastmod":"2026-12-03T21:29Z","nid":"1398876"} -->
 ## Monitoring Virtual Service Edge Clusters for Internet & SaaS
 
 - Source: https://help.zscaler.com/zia/monitoring-virtual-service-edge-clusters-internet-saas
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Service Edges > Monitoring Virtual Service Edge Clusters for Internet & SaaS
-- Last modified: 2026-10-04T23:21Z
+- Last modified: 2026-12-03T21:29Z
 - Summary: Information on how to monitor a Virtual Service Edge cluster for Internet & SaaS (ZIA) with a management system that supports SNMPv3. Listed are MIB objects queried to retrieve Virtual Service Edge cluster information.
 
 If you configure a GRE tunnel or Layer 2 forwarding from your router to a Virtual Service Edge for Internet & SaaS (ZIA), you can enable IPSLAs to monitor the tunnels. Additionally, Virtual Service Edges support NET-SNMP, a collection of applications that are used to implement the SNMP protocol. To learn more about NET-SNMP and the Management Information Base (MIB) files distributed with NET-SNMP, refer to the [NET-SNMP documentation](http://net-snmp.sourceforge.net/).
@@ -38,7 +270,7 @@ The following are the Zscaler-recommended MIB objects for monitoring Virtual Ser
 | --- | --- |
 | Object | Description |
 | VSE-MIB::vseName ( .1.3.6.1.4.1.46262.9.2) | The name of the Virtual Service Edge. |
-| VSE-MIB::ca_connectivity (.1.3.6.1.4.1.46262.9.2.1.5) | The Virtual Service Edge connection to Zscaler Central Authority (CA). It's set to 3 if the connection is established. The connection is not established between Virtual Service Edge and Zscaler Central Authority (CA) if one of the following values is returned: 0: Virtual Service Edge is not authenticated; 1: Virtual Service Edge authentication is bypassed; 2: Virtual Service Edge authentication is bypassed with probe; 4: Virtual Service Edge is down |
+| VSE-MIB::ca_connectivity (.1.3.6.1.4.1.46262.9.2.1.5) | The Virtual Service Edge connection to Zscaler Central Authority (CA). It's set to 3 if the connection is established. The connection is not established between Virtual Service Edge and CA if one of the following values is returned: 0: Virtual Service Edge is not authenticated; 1: Virtual Service Edge authentication is bypassed; 2: Virtual Service Edge authentication is bypassed with probe; 4: Virtual Service Edge is down |
 | VSE-MIB::smsm_connectivity (.1.3.6.1.4.1.46262.9.2.1.6) | The Virtual Service Edge connection to Zscaler log and reporting infrastructure. It's set to 4 or 5 if the connection is established. The connection is not established between Virtual Service Edge and Zscaler log and reporting infrastructure if one of the following values is returned: 2: Initiated logging server connection; 3: Waiting for the logging server to connect to Virtual Service Edge; 6: Closing logging server connection; 7: Closed logging server connection |
 | VSE-MIB::cpu_percentage (.1.3.6.1.4.1.46262.4.2.1.12.1) | The CPU usage percentage. It's in integer values (e.g., 5,000); divide the integer value by 100 to get a percentage value (e.g., 5,000/100 = 50%). A CPU usage percentage less than 90% is acceptable. If the CPU usage percentage is more than 90%, an alert must be triggered. |
 | VSE-MIB::swapinfo (.1.3.6.1.4.1.46262.6.2.1.11) | The swap memory usage percentage. It's in integer values (e.g., 3,500); divide the integer value by 100 to get a percentage value (e.g., 3,500/100 = 35%). A swap memory usage percentage of less than 50% is acceptable. If the swap memory usage percentage is more than 50%, an alert must be triggered. |
@@ -174,6 +406,14 @@ The Zscaler service performs ICMP and HTTP monitoring from the Load Balancer (LB
 8. Enter the following command prompt: curl -v http://<Virtual Service Edge IP>:3128/index.html?=100The number 100 represents the size of the response sent back to the client making the cURL request. Therefore, if the monitoring tool makes a request to the URL http://<Virtual Service Edge IP>:3128/index.html?=100, the Virtual Service Edge responds with a 200 OK and a payload size of 100 bytes.
 
 After the commands have been applied, you can use the LB to fetch the page and investigate the availability of a particular Virtual Service Edge. This does not include ICMP monitoring.
+
+If you cannot monitor the health status of the Virtual Service Edge connectivity to the CA using the `VSE-MIB::ca_connectivity` MIB (listed in the Zscaler-Recommended MIBs for Monitoring Virtual Service Edges section), you can verify the connectivity status directly using the command-line interface (CLI).
+
+To check the connectivity status:
+
+1. Run the following command: `sudo ZSINSTANCE=/sc/sme/ /sc/sme/bin/smmgr -ys show=auth`
+2. Verify the output. If the output shows the following line, the Virtual Service Edge connectivity to the CA is established and healthy: `SMCA HEALTH = SMCROLE_HEALTHY`If the `SMCA HEALTH` parameter does not show `SMCROLE_HEALTHY`, verify that the network can reach the CA.
+3. Run the following command to check the CA's reachability: `sudo vzen test-firewall`If the reachability is good and the connectivity to the CA still remains unhealthy, contact Zscaler Support.
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -1413,8 +1653,8 @@ In the event of a connection loss between the NSS server and the cloud [Nanolog]
 ## NSS Deployment Guide for Google Cloud Platform
 
 - Source: https://help.zscaler.com/zia/nss-deployment-guide-google-cloud-platform
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Nanolog Streaming Service > NSS Deployment Guides > NSS Deployment Guide for Google Cloud Platform
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Deployment Guides > NSS Deployment Guide for Google Cloud Platform
 - Last modified: 2026-11-11T20:06Z
 - Summary: Information on the tasks required to deploy Nanolog Streaming Service (NSS) via Google Cloud Platform.
 
@@ -5150,8 +5390,8 @@ The following table displays information about the 3rd-Party App Governance log 
 ## NSS Feed Output Format: Admin Audit Logs
 
 - Source: https://help.zscaler.com/zia/nss-feed-output-format-admin-audit-logs
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Nanolog Streaming Service > NSS Feeds > Formatting NSS Feeds > NSS Feed Output Format: Admin Audit Logs
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Formatting NSS Feeds > NSS Feed Output Format: Admin Audit Logs
 - Last modified: 2026-11-13T20:06Z
 - Summary: Information on the admin audit log fields and their sample values.
 
@@ -5270,13 +5510,13 @@ Fields that support obfuscation are documented in the following tables with the 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/nss-feed-output-format-dns-logs","lastmod":"2026-11-16T20:06Z","nid":"1400571"} -->
+<!-- ZS-ARTICLE {"url":"/zia/nss-feed-output-format-dns-logs","lastmod":"2026-12-02T06:16Z","nid":"1400571"} -->
 ## NSS Feed Output Format: DNS Logs
 
 - Source: https://help.zscaler.com/zia/nss-feed-output-format-dns-logs
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Formatting NSS Feeds > NSS Feed Output Format: DNS Logs
-- Last modified: 2026-11-16T20:06Z
+- Last modified: 2026-12-02T06:16Z
 - Summary: Information on the DNS log fields and their sample values.
 
 The DNS Nanolog Streaming Service (NSS) feed specifies the data from the DNS logs that the NSS sends to the security information and event management (SIEM) system. You can configure an NSS feed by including one or more fields. The fields and their values display in the NSS feed output.
@@ -5284,6 +5524,8 @@ The DNS Nanolog Streaming Service (NSS) feed specifies the data from the DNS log
 - View a sample DNS log.
 
 The following tables display information about the DNS fields and example values for those fields. If applicable, the DNS fields are mapped to their corresponding columns in [DNS Insights Logs](https://help.zscaler.com/zia/dns-insights-logs-columns) (Data Explorer > Internet & SaaS > DNS Insights > Logs).
+
+For DNS App Category mapping, the NSS fields differ from the representation of information in the Insights logs: [Download](https://help.zscaler.com/downloads/zia/nanolog-streaming-service/nss-feeds/formatting-nss-feeds/nss-feed-output-format-dns-logs/DNS-App-Category-Mapping-12-1-2026.xlsx)
 
 ## Date/Time
 
@@ -5380,15 +5622,15 @@ The following are Zscaler Client Connector device fields:
 | %s{deviceappversion} | The app version that the device uses | 4.3.0.18 | Enrolled Device appversion |
 | %s{devicetype} | The type of device | Zscaler Client Connector; Cloud Browser isolation; VDI; IOTG |  |
 
-## Data Center
+## Service Location
 
-The following are data center fields:
+The following are service location fields:
 
 | Field | Description | Example | Insights Logs |
 | --- | --- | --- | --- |
-| %s{datacenter} | The name of the data center | CA Client Node DC | Data Center |
-| %s{datacentercity} | The city where the data center is located | Sa |  |
-| %s{datacentercountry} | The country where the data center is located | US |  |
+| %s{datacenter} | The name of the service location | CA Client Node DC | Service Location |
+| %s{datacentercity} | The city where the service location is located | Sa |  |
+| %s{datacentercountry} | The country where the service location is located | US |  |
 
 ## Obfuscated Fields
 
@@ -5422,13 +5664,13 @@ The following are hex-encoded fields:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/nss-feed-output-format-email-dlp-logs","lastmod":"2026-11-27T20:06Z","nid":"1483226"} -->
+<!-- ZS-ARTICLE {"url":"/zia/nss-feed-output-format-email-dlp-logs","lastmod":"2026-12-02T06:16Z","nid":"1483226"} -->
 ## NSS Feed Output Format: Email DLP Logs
 
 - Source: https://help.zscaler.com/zia/nss-feed-output-format-email-dlp-logs
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Formatting NSS Feeds > NSS Feed Output Format: Email DLP Logs
-- Last modified: 2026-11-27T20:06Z
+- Last modified: 2026-12-02T06:16Z
 - Summary: Information on Email Data Loss Prevention (DLP) log fields and their sample values.
 
 The Email Data Loss Prevention (DLP) Nanolog Streaming Service (NSS) feed specifies the data from the Email DLP logs that the NSS sends to the security information and event management (SIEM) system. You can configure an NSS feed by including one or more fields. The fields and their values display in the NSS feed output.
@@ -5463,15 +5705,15 @@ The following are date and time fields:
 | %u{ryyyy} | Year as recorded in the feed time (`%s{rtime}`) | 2024 |
 | %s{tz} | The time zone. This is the same as the time zone you specified when you configured the NSS feed. | GMT |
 
-## Data Center Information
+## Service Location Information
 
-The following are data center information fields:
+The following are service location information fields:
 
 | Field | Description | Example |
 | --- | --- | --- |
-| %s{datacenter} | The name of the data center | Georgia |
-| %s{datacentercity} | The city where the data center is located | Atlanta |
-| %s{datacentercountry} | The country where the data center is located | US |
+| %s{datacenter} | The name of the service location | Georgia |
+| %s{datacentercity} | The city where the service location is located | Atlanta |
+| %s{datacentercountry} | The country where the service location is located | US |
 
 ## User Information
 
@@ -5557,13 +5799,13 @@ The following are hex-encoded fields:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/nss-feed-output-format-endpoint-dlp-logs","lastmod":"2026-11-08T06:06Z","nid":"1461946"} -->
+<!-- ZS-ARTICLE {"url":"/zia/nss-feed-output-format-endpoint-dlp-logs","lastmod":"2026-12-02T06:16Z","nid":"1461946"} -->
 ## NSS Feed Output Format: Endpoint DLP Logs
 
 - Source: https://help.zscaler.com/zia/nss-feed-output-format-endpoint-dlp-logs
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Nanolog Streaming Service > NSS Feeds > Formatting NSS Feeds > NSS Feed Output Format: Endpoint DLP Logs
-- Last modified: 2026-11-08T06:06Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Formatting NSS Feeds > NSS Feed Output Format: Endpoint DLP Logs
+- Last modified: 2026-12-02T06:16Z
 - Summary: Information on Endpoint Data Loss Prevention (DLP) log fields and their sample values.
 
 The Zscaler Endpoint Data Loss Prevention (DLP) Nanolog Streaming Service (NSS) feed specifies the data from the Endpoint DLP logs that the NSS sends to the security information and event management (SIEM) system. You can configure an NSS feed by including one or more fields. The fields and their values display in the NSS feed output.
@@ -5636,15 +5878,15 @@ The following are device information fields:
 | %s{devicehostname} | The device hostname | Host |
 | %s{odevicehostname} | The obfuscated version of the device hostname. This displays a random string. |  |
 
-## Data Center Information
+## Service Location Information
 
-The following are data center information fields:
+The following are service location information fields:
 
 | Field | Description | Example |
 | --- | --- | --- |
-| %s{datacenter} | The name of the data center | Georgia |
-| %s{datacentercity} | The city where the data center is located | Atlanta |
-| %s{datacentercountry} | The country where the data center is located | US |
+| %s{datacenter} | The name of the service location | Georgia |
+| %s{datacentercity} | The city where the service location is located | Atlanta |
+| %s{datacentercountry} | The country where the service location is located | US |
 
 ## File Information
 
@@ -5750,13 +5992,13 @@ The following are hex-encoded fields:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/nss-feed-output-format-firewall-logs","lastmod":"2026-11-13T20:06Z","nid":"1400561"} -->
+<!-- ZS-ARTICLE {"url":"/zia/nss-feed-output-format-firewall-logs","lastmod":"2026-12-02T06:16Z","nid":"1400561"} -->
 ## NSS Feed Output Format: Firewall Logs
 
 - Source: https://help.zscaler.com/zia/nss-feed-output-format-firewall-logs
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Formatting NSS Feeds > NSS Feed Output Format: Firewall Logs
-- Last modified: 2026-11-13T20:06Z
+- Last modified: 2026-12-02T06:16Z
 - Summary: Information on the Firewall log fields and their sample values.
 
 The Firewall Nanolog Streaming Service (NSS) feed specifies the data from the Firewall logs that the NSS sends to the security information and event management (SIEM) system. You can configure an NSS feed by including one or more fields. The fields and their values display in the NSS feed output.
@@ -5906,15 +6148,15 @@ The following are Zscaler Client Connector device fields:
 | %s{bypass_etime} | The date and time when the traffic bypassed the Zscaler Client Connector | Mon Oct 16 22:55:48 2023 | Bypassed Session Event Time |
 | %s{flow_type} | The flow type of the transaction | Direct; Loopback; VPN; VPN Tunnel; ZIA; ZPA | Flow Type |
 
-## Data Center
+## Service Location
 
-The following are data center fields:
+The following are service location fields:
 
 | Field | Description | Example | Insights Logs |
 | --- | --- | --- | --- |
-| %s{datacenter} | The name of the data center | CA Client Node DC | Data Center |
-| %s{datacentercity} | The city where the data center is located | Sa |  |
-| %s{datacentercountry} | The country where the data center is located | US |  |
+| %s{datacenter} | The name of the service location | CA Client Node DC | Service Location |
+| %s{datacentercity} | The city where the service location is located | Sa |  |
+| %s{datacentercountry} | The country where the service location is located | US |  |
 
 ## Forwarding Control
 
@@ -6084,13 +6326,13 @@ The following are SaaS Security activity fields:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/nss-feed-output-format-saas-security-logs","lastmod":"2026-04-10T16:29Z","nid":"1401651"} -->
+<!-- ZS-ARTICLE {"url":"/zia/nss-feed-output-format-saas-security-logs","lastmod":"2026-12-02T06:13Z","nid":"1401651"} -->
 ## NSS Feed Output Format: SaaS Security Logs
 
 - Source: https://help.zscaler.com/zia/nss-feed-output-format-saas-security-logs
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Formatting NSS Feeds > NSS Feed Output Format: SaaS Security Logs
-- Last modified: 2026-04-10T16:29Z
+- Last modified: 2026-12-02T06:13Z
 - Summary: Information on the SaaS Security log fields and their sample values.
 
 Some sections in this article include table pagination. Use the Search function in those tables to find your desired field.
@@ -6109,9 +6351,9 @@ The following are collaboration application fields:
 
 | Field | Description | Example |
 | --- | --- | --- |
-| %s{datacenter} | The name of the data center | CA Client Node DC |
-| %s{datacentercity} | The city where the data center is located | Sa |
-| %s{datacentercountry} | The country where the data center is located | US |
+| %s{datacenter} | The name of the service location | CA Client Node DC |
+| %s{datacentercity} | The city where the service location is located | Sa |
+| %s{datacentercountry} | The country where the service location is located | US |
 | %s{policy} | The Data at Rest Scanning policy rule action | None; Revoke Sharing/Make Private; Failed to revoke Sharing/Make Private; Make internal sharing read only; Quarantine Malware |
 | %s{rulelabel} | The name of the rule that triggered on the session or aggregated sessions | DLP-Rule-1 |
 | %s{orulelabel} | The obfuscated name of the rule that triggered on the session or aggregated sessions | 3399565100 |
@@ -6171,9 +6413,9 @@ The following are CRM application fields:
 
 | Field | Description | Example |
 | --- | --- | --- |
-| %s{datacenter} | The name of the data center | CA Client Node DC |
-| %s{datacentercity} | The city where the data center is located | Sa |
-| %s{datacentercountry} | The country where the data center is located | US |
+| %s{datacenter} | The name of the service location | CA Client Node DC |
+| %s{datacentercity} | The city where the service location is located | Sa |
+| %s{datacentercountry} | The country where the service location is located | US |
 | %s{policy} | The Data at Rest Scanning policy rule action | None; Revoke Sharing/Make Private; Failed to revoke Sharing/Make Private; Make internal sharing read only; Quarantine Malware |
 | %s{rulelabel} | The name of the rule that triggered on the session or aggregated sessions | DLP-Rule-1 |
 | %s{orulelabel} | The obfuscated name of the rule that triggered on the session or aggregated sessions | 3399565100 |
@@ -6240,9 +6482,9 @@ The following are email application fields:
 
 | Field | Description | Example |
 | --- | --- | --- |
-| %s{datacenter} | The name of the data center | CA Client Node DC |
-| %s{datacentercity} | The city where the data center is located | Sa |
-| %s{datacentercountry} | The country where the data center is located | US |
+| %s{datacenter} | The name of the service location | CA Client Node DC |
+| %s{datacentercity} | The city where the service location is located | Sa |
+| %s{datacentercountry} | The country where the service location is located | US |
 | %s{policy} | The Data at Rest Scanning policy rule action | None; Revoke Sharing/Make Private; Failed to revoke Sharing/Make Private; Make internal sharing read only; Quarantine Malware |
 | %s{rulelabel} | The name of the rule that triggered on the session or aggregated sessions | DLP-Rule-1 |
 | %s{orulelabel} | The obfuscated name of the rule that triggered on the session or aggregated sessions | 3399565100 |
@@ -6311,9 +6553,9 @@ The following are file application fields:
 
 | Field | Description | Example |
 | --- | --- | --- |
-| %s{datacenter} | The name of the data center | CA Client Node DC |
-| %s{datacentercity} | The city where the data center is located | Sa |
-| %s{datacentercountry} | The country where the data center is located | US |
+| %s{datacenter} | The name of the service location | CA Client Node DC |
+| %s{datacentercity} | The city where the service location is located | Sa |
+| %s{datacentercountry} | The country where the service location is located | US |
 | %s{policy} | The Data at Rest Scanning policy rule action | None; Revoke Sharing/Make Private; Failed to revoke Sharing/Make Private; Make internal sharing read only; Quarantine Malware |
 | %s{rulelabel} | The name of the rule that triggered on the session or aggregated sessions | DLP-Rule-1 |
 | %s{orulelabel} | The obfuscated name of the rule that triggered on the session or aggregated sessions | 3399565100 |
@@ -6427,9 +6669,9 @@ The following are generative AI application fields:
 | %d{filesize} | The size of the file in bytes | 4061912 |
 | %s{filemd5} | The MD5 hash for the file | 3ce0e6d87e586b7e898b624e4a7cf4ef |
 | %s{filesha} | The SHA-256 hash for the file | ceeedc88dc02cd599865e89696f2bc33a049dc823a698183d429b9bc65735a3a |
-| %s{datacenter} | The name of the data center | CA Client Node DC |
-| %s{datacentercity} | The city where the data center is located | Sa |
-| %s{datacentercountry} | The country where the data center is located | US |
+| %s{datacenter} | The name of the service location | CA Client Node DC |
+| %s{datacentercity} | The city where the service location is located | Sa |
+| %s{datacentercountry} | The country where the service location is located | US |
 | %d{scan_time} | The amount of time (in milliseconds) the Data at Rest Scanning policy took to scan content within the tenant | 2128 |
 | %d{download_time} | The download time (in milliseconds) of the suspicious file detected by the Data at Rest Scanning policy | 1469 |
 | %d{scanid} | The unique identifier of the scan defined in the Historic Scan Configuration | 2 |
@@ -6442,9 +6684,9 @@ The following are IT service management application fields:
 
 | Field | Description | Example |
 | --- | --- | --- |
-| %s{datacenter} | The name of the data center | CA Client Node DC |
-| %s{datacentercity} | The city where the data center is located | Sa |
-| %s{datacentercountry} | The country where the data center is located | US |
+| %s{datacenter} | The name of the service location | CA Client Node DC |
+| %s{datacentercity} | The city where the service location is located | Sa |
+| %s{datacentercountry} | The country where the service location is located | US |
 | %s{policy} | The Data at Rest Scanning policy rule action | None; Revoke Sharing/Make Private; Failed to revoke Sharing/Make Private; Make internal sharing read only; Quarantine Malware |
 | %s{rulelabel} | The name of the rule that triggered on the session or aggregated sessions | DLP-Rule-1 |
 | %s{orulelabel} | The obfuscated name of the rule that triggered on the session or aggregated sessions | 3399565100 |
@@ -6510,9 +6752,9 @@ The following are public cloud storage application fields:
 
 | Field | Description | Example |
 | --- | --- | --- |
-| %s{datacenter} | The name of the data center | CA Client Node DC |
-| %s{datacentercity} | The city where the data center is located | Sa |
-| %s{datacentercountry} | The country where the data center is located | US |
+| %s{datacenter} | The name of the service location | CA Client Node DC |
+| %s{datacentercity} | The city where the service location is located | Sa |
+| %s{datacentercountry} | The country where the service location is located | US |
 | %s{policy} | The Data at Rest Scanning policy rule action | None; Revoke Sharing/Make Private; Failed to revoke Sharing/Make Private; Make internal sharing read only; Quarantine Malware |
 | %s{rulelabel} | The name of the rule that triggered on the session or aggregated sessions | DLP-Rule-1 |
 | %s{orulelabel} | The obfuscated name of the rule that triggered on the session or aggregated sessions | 3399565100 |
@@ -6570,9 +6812,9 @@ The following are repository application fields:
 
 | Field | Description | Example |
 | --- | --- | --- |
-| %s{datacenter} | The name of the data center | CA Client Node DC |
-| %s{datacentercity} | The city where the data center is located | Sa |
-| %s{datacentercountry} | The country where the data center is located | US |
+| %s{datacenter} | The name of the service location | CA Client Node DC |
+| %s{datacentercity} | The city where the service location is located | Sa |
+| %s{datacentercountry} | The country where the service location is located | US |
 | %s{policy} | The Data at Rest Scanning policy rule action | None; Revoke Sharing/Make Private; Failed to revoke Sharing/Make Private; Make internal sharing read only; Quarantine Malware |
 | %s{rulelabel} | The name of the rule that triggered on the session or aggregated sessions | DLP-Rule-1 |
 | %s{orulelabel} | The obfuscated name of the rule that triggered on the session or aggregated sessions | 3399565100 |
@@ -6705,13 +6947,13 @@ The following are hex-encoded fields:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/nss-feed-output-format-sandbox-verdict-logs","lastmod":"2026-11-13T20:06Z","nid":"1520341"} -->
+<!-- ZS-ARTICLE {"url":"/zia/nss-feed-output-format-sandbox-verdict-logs","lastmod":"2026-12-02T06:16Z","nid":"1520341"} -->
 ## NSS Feed Output Format: Sandbox Verdict Logs
 
 - Source: https://help.zscaler.com/zia/nss-feed-output-format-sandbox-verdict-logs
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Nanolog Streaming Service > NSS Feeds > Formatting NSS Feeds > NSS Feed Output Format: Sandbox Verdict Logs
-- Last modified: 2026-11-13T20:06Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Formatting NSS Feeds > NSS Feed Output Format: Sandbox Verdict Logs
+- Last modified: 2026-12-02T06:16Z
 - Summary: Information on Sandbox verdict log fields and their sample values.
 
 The Sandbox verdict Nanolog Streaming Service (NSS) feed specifies the data from the Sandbox verdict logs that the NSS sends to the security information and event management (SIEM) system. You can configure an NSS feed by including one or more fields. The fields and their values display in the NSS feed output.
@@ -6749,15 +6991,15 @@ The following are date and time fields:
 | %s{eventtime} | The event time (i.e., when the Sandbox analysis response is processed by the Public Service Edge for Internet Access (ZIA)). The Public Service Edge sends the payload to the Sandbox for analysis at time X and processes the response from the Sandbox at time X+2, which is the event time. | Mon Oct 13 22:55:48 2025 |
 | %u{int_eventtime} | The event time (i.e., when the Sandbox analysis response is processed by the Public Service Edge for Internet Access) in integer format | 1739463780 |
 
-## Data Center Information
+## Service Location Information
 
-The following are data center information fields:
+The following are service location information fields:
 
 | Field | Description | Example |
 | --- | --- | --- |
-| %s{datacenter} | The name of the data center | Georgia |
-| %s{datacentercity} | The city where the data center is located | Atlanta |
-| %s{datacentercountry} | The country where the data center is located | US |
+| %s{datacenter} | The name of the service location | Georgia |
+| %s{datacentercity} | The city where the service location is located | Atlanta |
+| %s{datacentercountry} | The country where the service location is located | US |
 
 ## Company Information
 
@@ -6820,8 +7062,8 @@ The following are hex-encoded fields:
 ## NSS Feed Output Format: SCIM Logs
 
 - Source: https://help.zscaler.com/zia/nss-feed-output-format-scim-logs
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Nanolog Streaming Service > NSS Feeds > Formatting NSS Feeds > NSS Feed Output Format: SCIM Logs
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Formatting NSS Feeds > NSS Feed Output Format: SCIM Logs
 - Last modified: 2026-05-20T07:06Z
 - Summary: Information on the SCIM log fields and their sample values.
 
@@ -7043,13 +7285,13 @@ The following are obfuscated fields:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/nss-feed-output-format-web-logs","lastmod":"2026-11-13T20:06Z","nid":"1400566"} -->
+<!-- ZS-ARTICLE {"url":"/zia/nss-feed-output-format-web-logs","lastmod":"2026-12-02T06:16Z","nid":"1400566"} -->
 ## NSS Feed Output Format: Web Logs
 
 - Source: https://help.zscaler.com/zia/nss-feed-output-format-web-logs
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Formatting NSS Feeds > NSS Feed Output Format: Web Logs
-- Last modified: 2026-11-13T20:06Z
+- Last modified: 2026-12-02T06:16Z
 - Summary: Information on the web log fields and their sample values.
 
 The web Nanolog Streaming Service (NSS) feed specifies the data from the web logs that the NSS sends to the security information and event management (SIEM) system. You can configure an NSS feed by including one or more fields. The fields and their values display in the NSS feed output.
@@ -7124,15 +7366,15 @@ The following are cloud application fields:
 | %s{inst_level3_id} | The level 3 ID associated with the discovered cloud application instance. To learn more, see [About the Instance Discovery Report](https://help.zscaler.com/zia/about-instance-discovery-report). | Vertex AI | App Instance Level 3 |
 | %s{inst_level3_name} | Additional information regarding the discovered cloud application instance, if available. | None |  |
 
-## Data Center
+## Service Location
 
-The following are data center fields:
+The following are service location fields:
 
 | Field | Description | Example | Insights Logs |
 | --- | --- | --- | --- |
-| %s{datacenter} | The name of the data center | CA Client Node DC | Data Center |
-| %s{datacentercity} | The city where the data center is located | Sa |  |
-| %s{datacentercountry} | The country where the data center is located | US |  |
+| %s{datacenter} | The name of the service location | CA Client Node DC | Service Location |
+| %s{datacentercity} | The city where the service location is located | Sa |  |
+| %s{datacentercountry} | The country where the service location is located | US |  |
 
 ## Data Loss Prevention (DLP)
 
@@ -7474,8 +7716,8 @@ The following are hex-encoded fields:
 ## OAuth 2.0 Configuration Guide for PingFederate
 
 - Source: https://help.zscaler.com/zia/oauth-2-0-configuration-guide-pingfederate
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > API Security > OAuth 2.0 Configuration Guide for PingFederate
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > API Security > OAuth 2.0 Configuration Guide for PingFederate
 - Last modified: 2026-09-29T22:37Z
 - Summary: How to configure OAuth 2.0 authentication for Internet & SaaS (ZIA) APIs in the PingFederate admin console and Zscaler Admin Console.
 
@@ -7644,8 +7886,8 @@ To learn more about the configuration steps, refer to the [PingFederate document
 ## OAuth 2.0 Configuration Guide for Microsoft Entra ID
 
 - Source: https://help.zscaler.com/zia/oauth-2.0-configuration-guide-microsoft-entra-id
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > API Security > OAuth 2.0 Configuration Guide for Microsoft Entra ID
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > API Security > OAuth 2.0 Configuration Guide for Microsoft Entra ID
 - Last modified: 2026-09-29T22:55Z
 - Summary: Information on how to configure OAuth 2.0 authentication for Internet & SaaS (ZIA) APIs with Microsoft Entra ID.
 
@@ -8218,13 +8460,13 @@ For convenience, Zscaler recommends creating the admin role first so you can ass
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/permissions-onboarding-saas-apps-SSPM","lastmod":"2026-11-19T01:06Z","nid":"1532890"} -->
+<!-- ZS-ARTICLE {"url":"/zia/permissions-onboarding-saas-apps-SSPM","lastmod":"2026-12-03T00:00Z","nid":"1532890"} -->
 ## Permissions for Onboarding SaaS Apps for SSPM
 
 - Source: https://help.zscaler.com/zia/permissions-onboarding-saas-apps-SSPM
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > SaaS Security > Posture Management > Permissions for Onboarding SaaS Apps for SSPM
-- Last modified: 2026-11-19T01:06Z
+- Last modified: 2026-12-03T00:00Z
 - Summary: Information on the read-only permissions for SaaS apps.
 
 You can onboard Software as a Service (SaaS) applications for the SaaS Security Posture Management (SSPM) scan with read-only permissions. SSPM typically requires read-only access to perform posture assessments.
@@ -8268,6 +8510,11 @@ A user with Global Administrator privileges is required to onboard Microsoft 365
 | Exchange.ManageAsApp | Application (Admin) | No | No | Yes | Yes | To access all config options in Exchange and provide management |
 | Sites.ReadWrite.All | Application (Admin) | No | No | Yes | Yes | To scan and remediate SharePoint/ OneDrive SSPM |
 | Sites.FullControl.All | Application (Admin) | No | No | Yes | Yes | To enable product functionality via powershell usage to access additional attributes not available via API |
+| GroupSettings.Read.All | Application (Admin) | Yes | No | Yes | No | To read all group setting configurations |
+| Policy.Read.DeviceConfiguration | Application (Admin) | Yes | No | Yes | No | To read organization's device configuration policies |
+| Policy.Read.AuthenticationMethod | Application (Admin) | Yes | No | Yes | No | To read authentication method policies |
+| SharePointTenantSettings.Read.All | Application (Admin) | Yes | No | Yes | No | To read SharePoint and OneDrive tenant settings |
+| DeviceManagementServiceConfig.Read.All | Application (Admin) | Yes | No | Yes | No | To read Microsoft Intune configurations |
 
 **Prerequisites**
 
@@ -8660,8 +8907,8 @@ This article provides an explanation of the policy actions that are seen in Insi
 ## Pre-Vetting Apps
 
 - Source: https://help.zscaler.com/zia/pre-vetting-apps
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > SaaS Security > 3rd-Party App Governance > Using 3rd-Party App Governance > Pre-Vetting Apps
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > SaaS Security > 3rd-Party App Governance > Using 3rd-Party App Governance > Pre-Vetting Apps
 - Last modified: 2026-09-15T21:06Z
 - Summary: How to add apps from the 3rd-Party App Governance App Catalog to your inventory and submit apps for sandboxing.
 
@@ -8710,8 +8957,8 @@ The same summary appears when you [upload apps in bulk](https://help.zscaler.com
 ## Printing Reports
 
 - Source: https://help.zscaler.com/zia/printing-reports
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Dashboard & Analytics > Reports > Printing Reports
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > Printing Reports
 - Last modified: 2026-09-28T09:16Z
 - Summary: Information on how to print reports in the Interactive Reports page in the Zscaler Admin Console.
 
@@ -8837,8 +9084,8 @@ To provide feedback:
 ## Recommended Advanced Threat Protection Policy
 
 - Source: https://help.zscaler.com/zia/recommended-advanced-threat-protection-policy
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Advanced Threat Protection > Recommended Advanced Threat Protection Policy
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Advanced Threat Protection > Recommended Advanced Threat Protection Policy
 - Last modified: 2026-10-22T08:56Z
 - Summary: View the Zscaler recommended configuration for the Advanced Threat Protection policy.
 
@@ -8979,8 +9226,8 @@ The Zscaler service includes the recommended FTP Control policy on the [FTP Cont
 ## Recommended IPS Control Policy
 
 - Source: https://help.zscaler.com/zia/recommended-ips-control-policy
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Firewall > IPS Control > Recommended IPS Control Policy
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Firewall > IPS Control > Recommended IPS Control Policy
 - Last modified: 2026-09-22T10:57Z
 - Summary: Information on the recommended IPS Control policy that helps leverage Zscaler's Intrustion Prevention System (IPS).
 
@@ -9004,8 +9251,8 @@ To learn more about how to configure this rule, see [Configuring IPS Control Pol
 ## Recommended Malware Protection Policy
 
 - Source: https://help.zscaler.com/zia/recommended-malware-protection-policy
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Malware Protection > Recommended Malware Protection Policy
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Malware Protection > Recommended Malware Protection Policy
 - Last modified: 2026-08-17T14:32Z
 - Summary: View the Zscaler-recommended configuration for the Malware Protection policy.
 
@@ -9061,8 +9308,8 @@ Zscaler recommends that you [configure](https://help.zscaler.com/zia/configuring
 ## Recommended Mobile Malware Protection Policy
 
 - Source: https://help.zscaler.com/zia/recommended-mobile-malware-protection-policy
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Mobile Security > Mobile Malware Protection > Recommended Mobile Malware Protection Policy
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Mobile Security > Mobile Malware Protection > Recommended Mobile Malware Protection Policy
 - Last modified: 2026-06-24T00:50Z
 - Summary: View the Mobile Malware Protection policy configuration Zscaler recommends.
 
@@ -9088,8 +9335,8 @@ To learn more, see [Configuring the Mobile Malware Protection Policy](https://he
 ## Recommended Sandbox Policy
 
 - Source: https://help.zscaler.com/zia/recommended-sandbox-policy
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Sandbox > Recommended Sandbox Policy
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Sandbox > Recommended Sandbox Policy
 - Last modified: 2026-04-28T09:27Z
 - Summary: View the Zscaler recommended configuration for the Sandbox policy.
 
@@ -9306,8 +9553,8 @@ See image.
 ## Recommended URL Filtering Policy
 
 - Source: https://help.zscaler.com/zia/recommended-url-filtering-policy
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > URL Filtering > Recommended URL Filtering Policy
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > URL Filtering > Recommended URL Filtering Policy
 - Last modified: 2026-10-29T23:36Z
 - Summary: Information on Zscaler's recommended policy configurations for URL Filtering and Cloud App Control.
 
@@ -9333,13 +9580,13 @@ Zscaler recommends that you [configure](https://help.zscaler.com/zia/configuring
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/release-upgrade-summary-2019","lastmod":"2026-11-04T02:03Z","nid":"1401411"} -->
+<!-- ZS-ARTICLE {"url":"/zia/release-upgrade-summary-2019","lastmod":"2026-12-02T06:20Z","nid":"1401411"} -->
 ## Release Upgrade Summary (2019)
 
 - Source: https://help.zscaler.com/zia/release-upgrade-summary-2019
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Release Notes > Internet & SaaS Service Release Notes > Release Upgrade Summary (2019)
-- Last modified: 2026-11-04T02:03Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Release Notes > Internet & SaaS Service Release Notes > Release Upgrade Summary (2019)
+- Last modified: 2026-12-02T06:20Z
 - Summary: Zscaler Internet Access (ZIA) Release Upgrade Summary for service updates deployed per cloud in 2019.
 
 This article provides a summary of all new features and enhancements per Zscaler cloud for Zscaler Internet Access (ZIA). Zscaler will email a notification to your organization's registered support contacts approximately one week before your cloud is upgraded. To see scheduled maintenance updates for your cloud, visit the [Trust Portal](https://trust.zscaler.com).
@@ -9347,13 +9594,13 @@ This article provides a summary of all new features and enhancements per Zscaler
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/release-upgrade-summary-2020","lastmod":"2026-11-04T02:03Z","nid":"1401416"} -->
+<!-- ZS-ARTICLE {"url":"/zia/release-upgrade-summary-2020","lastmod":"2026-12-02T06:19Z","nid":"1401416"} -->
 ## Release Upgrade Summary (2020)
 
 - Source: https://help.zscaler.com/zia/release-upgrade-summary-2020
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Release Notes > Internet & SaaS Service Release Notes > Release Upgrade Summary (2020)
-- Last modified: 2026-11-04T02:03Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Release Notes > Internet & SaaS Service Release Notes > Release Upgrade Summary (2020)
+- Last modified: 2026-12-02T06:19Z
 - Summary: Zscaler Internet Access (ZIA) Release Upgrade Summary for service updates deployed per cloud in 2020.
 
 This article provides a summary of all new features and enhancements per Zscaler cloud for Zscaler Internet Access (ZIA). Zscaler will email a notification to your organization's registered support contacts approximately one week before your cloud is upgraded. To see scheduled maintenance updates for your cloud, visit the [Trust Portal](https://trust.zscaler.com).
@@ -9361,13 +9608,13 @@ This article provides a summary of all new features and enhancements per Zscaler
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/release-upgrade-summary-2021","lastmod":"2026-11-04T02:03Z","nid":"1401841"} -->
+<!-- ZS-ARTICLE {"url":"/zia/release-upgrade-summary-2021","lastmod":"2026-12-02T06:20Z","nid":"1401841"} -->
 ## Release Upgrade Summary (2021)
 
 - Source: https://help.zscaler.com/zia/release-upgrade-summary-2021
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Release Notes > Internet & SaaS Service Release Notes > Release Upgrade Summary (2021)
-- Last modified: 2026-11-04T02:03Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Release Notes > Internet & SaaS Service Release Notes > Release Upgrade Summary (2021)
+- Last modified: 2026-12-02T06:20Z
 - Summary: Zscaler Internet Access (ZIA) Release Upgrade Summary for service updates deployed per cloud in 2021.
 
 This article provides a summary of all new features and enhancements per Zscaler cloud for Zscaler Internet Access (ZIA). Zscaler will email a notification to your organization's registered support contacts approximately one week before your cloud is upgraded. To see scheduled maintenance updates for your cloud, visit the [Trust Portal](https://trust.zscaler.com).
@@ -9375,13 +9622,13 @@ This article provides a summary of all new features and enhancements per Zscaler
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/release-upgrade-summary-2022","lastmod":"2026-11-16T22:15Z","nid":"1402321"} -->
+<!-- ZS-ARTICLE {"url":"/zia/release-upgrade-summary-2022","lastmod":"2026-12-02T06:19Z","nid":"1402321"} -->
 ## Release Upgrade Summary (2022)
 
 - Source: https://help.zscaler.com/zia/release-upgrade-summary-2022
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Release Notes > Internet & SaaS Service Release Notes > Release Upgrade Summary (2022)
-- Last modified: 2026-11-16T22:15Z
+- Last modified: 2026-12-02T06:19Z
 - Summary: Zscaler Internet Access (ZIA) Release Upgrade Summary for service updates deployed per cloud in 2022.
 
 This article provides a summary of all new features and enhancements per Zscaler cloud for Zscaler Internet Access (ZIA). Zscaler will email a notification to your organization's registered support contacts approximately one week before your cloud is upgraded. To see scheduled maintenance updates for your cloud, visit the [Trust Portal](https://trust.zscaler.com).
@@ -9389,13 +9636,13 @@ This article provides a summary of all new features and enhancements per Zscaler
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/release-upgrade-summary-2023","lastmod":"2026-11-04T02:03Z","nid":"1440561"} -->
+<!-- ZS-ARTICLE {"url":"/zia/release-upgrade-summary-2023","lastmod":"2026-12-02T06:19Z","nid":"1440561"} -->
 ## Release Upgrade Summary (2023)
 
 - Source: https://help.zscaler.com/zia/release-upgrade-summary-2023
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Release Notes > Internet & SaaS Service Release Notes > Release Upgrade Summary (2023)
-- Last modified: 2026-11-04T02:03Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Release Notes > Internet & SaaS Service Release Notes > Release Upgrade Summary (2023)
+- Last modified: 2026-12-02T06:19Z
 - Summary: Zscaler Internet Access (ZIA) Release Upgrade Summary for service updates deployed per cloud in 2023.
 
 This article provides a summary of all new features and enhancements per Zscaler cloud for Zscaler Internet Access (ZIA). Zscaler will email a notification to your organization's registered support contacts approximately one week before your cloud is upgraded. To see scheduled maintenance updates for your cloud, visit the [Trust Portal](https://trust.zscaler.com).
@@ -9403,13 +9650,13 @@ This article provides a summary of all new features and enhancements per Zscaler
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/release-upgrade-summary-2024","lastmod":"2026-11-04T02:02Z","nid":"1473531"} -->
+<!-- ZS-ARTICLE {"url":"/zia/release-upgrade-summary-2024","lastmod":"2026-12-02T06:26Z","nid":"1473531"} -->
 ## Release Upgrade Summary (2024)
 
 - Source: https://help.zscaler.com/zia/release-upgrade-summary-2024
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Release Notes > Internet & SaaS Service Release Notes > Release Upgrade Summary (2024)
-- Last modified: 2026-11-04T02:02Z
+- Last modified: 2026-12-02T06:26Z
 - Summary: Zscaler Internet Access (ZIA) Release Upgrade Summary for service updates deployed per cloud in 2024.
 
 This article provides a summary of all new features and enhancements per Zscaler cloud for Zscaler Internet Access (ZIA). Zscaler will email a notification to your organization's registered support contacts approximately one week before your cloud is upgraded. To see scheduled maintenance updates for your cloud, visit the [Trust Portal](https://trust.zscaler.com).
@@ -9417,13 +9664,13 @@ This article provides a summary of all new features and enhancements per Zscaler
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/release-upgrade-summary-2025","lastmod":"2026-11-04T02:02Z","nid":"1515996"} -->
+<!-- ZS-ARTICLE {"url":"/zia/release-upgrade-summary-2025","lastmod":"2026-12-02T06:28Z","nid":"1515996"} -->
 ## Release Upgrade Summary (2025)
 
 - Source: https://help.zscaler.com/zia/release-upgrade-summary-2025
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Release Notes > Internet & SaaS Service Release Notes > Release Upgrade Summary (2025)
-- Last modified: 2026-11-04T02:02Z
+- Last modified: 2026-12-02T06:28Z
 - Summary: Zscaler Internet Access (ZIA) Release Upgrade Summary for service updates deployed per cloud in 2025.
 
 This article provides a summary of all new features and enhancements per Zscaler cloud for Zscaler Internet Access (ZIA). Zscaler will email a notification to your organization's registered support contacts approximately one week before your cloud is upgraded. To see scheduled maintenance updates for your cloud, visit the [Trust Portal](https://trust.zscaler.com).
@@ -9431,13 +9678,13 @@ This article provides a summary of all new features and enhancements per Zscaler
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/release-upgrade-summary-2026","lastmod":"2026-11-29T05:15Z","nid":"1534325"} -->
+<!-- ZS-ARTICLE {"url":"/zia/release-upgrade-summary-2026","lastmod":"2026-12-05T17:45Z","nid":"1534325"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/zia/release-upgrade-summary-2026
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Release Notes > Internet & SaaS Service Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-11-29T05:15Z
+- Last modified: 2026-12-05T17:45Z
 - Summary: Zscaler Internet Access (ZIA) Release Upgrade Summary for service updates deployed per cloud in 2026.
 
 This article provides a summary of all new features and enhancements per Zscaler cloud for Zscaler Internet Access (ZIA). Zscaler will email a notification to your organization's registered support contacts approximately one week before your cloud is upgraded. To see scheduled maintenance updates for your cloud, visit the [Trust Portal](https://trust.zscaler.com).
@@ -9449,8 +9696,8 @@ This article provides a summary of all new features and enhancements per Zscaler
 ## Removing Disabled Users in the Active Directory from the Zscaler User Database
 
 - Source: https://help.zscaler.com/zia/removing-disabled-users-active-directory-zscaler-user-database
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > User Management & Authentication Settings > Active Directory & LDAP > Removing Disabled Users in the Active Directory from the Zscaler User Database
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > Active Directory & LDAP > Removing Disabled Users in the Active Directory from the Zscaler User Database
 - Last modified: 2026-10-09T13:56Z
 - Summary: How to remove disabled users in the Active Directory from the Zscaler user database.
 
@@ -9974,8 +10221,8 @@ Following are the validation error codes when [adding SaaS applications](https:/
 ## Safeguarding SSL/TLS Keys & Data Collected During SSL/TLS Inspection
 
 - Source: https://help.zscaler.com/zia/safeguarding-ssltls-keys-and-data-collected-during-ssltls-inspection
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > SSL/TLS Inspection > Safeguarding SSL/TLS Keys & Data Collected During SSL/TLS Inspection
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > SSL/TLS Inspection > Safeguarding SSL/TLS Keys & Data Collected During SSL/TLS Inspection
 - Last modified: 2026-04-15T23:29Z
 - Summary: Information on how Zscaler software architecture is engineered to minimize exposure of the private keys and the SSL/TLS intercepted data collected during SSL/TLS Inspection.
 
@@ -10764,8 +11011,8 @@ return "DIRECT";
 ## SAML Configuration Guide for OneLogin
 
 - Source: https://help.zscaler.com/zia/saml-configuration-guide-onelogin
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > User Management & Authentication Settings > SAML & SCIM > SAML Configuration Guide for OneLogin
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > SAML & SCIM > SAML Configuration Guide for OneLogin
 - Last modified: 2026-11-13T20:06Z
 - Summary: How to configure OneLogin as an identity provider for the Zscaler service.
 
@@ -11948,8 +12195,8 @@ This testing method only applies if you're forwarding traffic using PAC files, G
 ## SAML & SCIM Configuration Guide for PingOne
 
 - Source: https://help.zscaler.com/zia/saml-scim-configuration-guide-pingone
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > User Management & Authentication Settings > SAML & SCIM > SAML & SCIM Configuration Guide for PingOne
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > SAML & SCIM > SAML & SCIM Configuration Guide for PingOne
 - Last modified: 2026-11-13T20:06Z
 - Summary: How to configure SAML and SCIM with PingOne as the identity provider for the Zscaler service.
 
@@ -12192,8 +12439,8 @@ To perform SP-initiated SSO:
 ## Sandbox Verdict Insights Logs: Columns
 
 - Source: https://help.zscaler.com/zia/sandbox-verdict-insights-logs-columns
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Dashboard & Analytics > Insights > Logs > Sandbox Verdict Insights Logs: Columns
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Insights > Logs > Sandbox Verdict Insights Logs: Columns
 - Last modified: 2026-09-30T08:57Z
 - Summary: Information on the different columns in the Sandbox Insights Logs page in the Zscaler Admin Console.
 
@@ -12243,13 +12490,13 @@ You can select from the following Sandbox Verdict Insights Log filters:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/scheduling-reports","lastmod":"2026-09-28T08:51Z","nid":"1399411"} -->
+<!-- ZS-ARTICLE {"url":"/zia/scheduling-reports","lastmod":"2026-12-03T07:46Z","nid":"1399411"} -->
 ## Scheduling Reports
 
 - Source: https://help.zscaler.com/zia/scheduling-reports
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > Scheduling Reports
-- Last modified: 2026-09-28T08:51Z
+- Last modified: 2026-12-03T07:46Z
 - Summary: How to view and manage scheduled reports from the Scheduled Reports tab in the Zscaler Admin Console.
 
 You can schedule standard and custom reports for regular distribution to specified recipients. To learn more about scheduled reports, see [About Scheduled Reports](https://help.zscaler.com/zia/about-scheduled-reports).
@@ -12261,7 +12508,7 @@ A super admin can view and edit all scheduled reports. Other administrators can 
 To schedule a report:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Analytics** > **Interactive Reports** > **Scheduled Reports**, and then click **Add**. See image. The **Add Scheduled** **Report**window appears.
-2. In the **Add Scheduled Report** window:
+2. In the **Add Scheduled Report** window: See image.
   - **Schedule Name:** Enter a unique name for the schedule.
   - **Report:**Choose the report that you want to schedule.
   - **Recipients:** Enter the email addresses of the recipients. Each email address must be on a separate line. You can send the report to up to 32 email addresses.
@@ -12271,7 +12518,7 @@ To schedule a report:
     - Select **Weekly** if you want the report delivered to the specified recipients every Monday at 9:00 AM.
     - Select **Monthly** if you want the report delivered to the specified recipients on the first day of every month.
   - **Sent at:**The time at which the report is to be sent.
-  - **Time Zone:** Choose the time zone that the service uses when it generates the report. See image.
+  - **Time Zone:** Choose the time zone that the service uses when it generates the report.
 3. Click**Save**. The service sends the report to the specified recipients, as scheduled. The recipients receive an email with a link to the report. When the recipients click the link, they see the report in Print View. See image. Anyone who has the link can access the report. The link is valid for 15 days only.
 
 For a daily report, the link displays the report for the time interval for which the report was scheduled. For example, if an administrator receives a scheduled report email for the current day data once a month, but does not open it for a week, the report displays data for the first of the month and not the date that the report was viewed.
@@ -12291,8 +12538,8 @@ Recipients can only view the report; they cannot edit it or navigate to any othe
 ## Scheduling the Sandbox Activity Report Weekly Email
 
 - Source: https://help.zscaler.com/zia/scheduling-sandbox-activity-report-weekly-email
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Dashboard & Analytics > Reports > Scheduling the Sandbox Activity Report Weekly Email
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > Scheduling the Sandbox Activity Report Weekly Email
 - Last modified: 2026-09-16T07:54Z
 - Summary: How to schedule the delivery of a weekly email that contains a preview of the Sandbox Activity Report and a link to the full report.
 
@@ -12331,8 +12578,8 @@ You can edit or delete the scheduled email deliveries at any time. To learn more
 ## Scheduling the Sandbox Files Found Malicious Report Weekly Email
 
 - Source: https://help.zscaler.com/zia/scheduling-sandbox-files-found-malicious-report-weekly-email
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Dashboard & Analytics > Reports > Scheduling the Sandbox Files Found Malicious Report Weekly Email
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > Scheduling the Sandbox Files Found Malicious Report Weekly Email
 - Last modified: 2026-09-16T08:15Z
 - Summary: How to schedule the delivery of a weekly email that contains a preview of the Sandbox Files Found Malicious Report and a link to the full report.
 
@@ -12842,8 +13089,8 @@ See image.
 ## Securing Internet & SaaS APIs with OAuth 2.0
 
 - Source: https://help.zscaler.com/zia/securing-internet-saas-apis-oauth-2.0
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > API Security > Securing Internet & SaaS APIs with OAuth 2.0
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > API Security > Securing Internet & SaaS APIs with OAuth 2.0
 - Last modified: 2026-09-29T06:55Z
 - Summary: Information on Internet & SaaS (ZIA) API authentication using OAuth 2.0, including terminologies and concepts, OAuth workflow, OAuth setup, and more.
 
@@ -12930,13 +13177,13 @@ You can add and manage your authorization servers from the OAuth 2.0 Authorizati
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/security-policy-audit-report","lastmod":"2026-10-21T16:23Z","nid":"1400711"} -->
+<!-- ZS-ARTICLE {"url":"/zia/security-policy-audit-report","lastmod":"2026-12-03T06:29Z","nid":"1400711"} -->
 ## Security Policy Audit Report
 
 - Source: https://help.zscaler.com/zia/security-policy-audit-report
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > Security Policy Audit Report
-- Last modified: 2026-10-21T16:23Z
+- Last modified: 2026-12-03T06:29Z
 - Summary: Information about the Security Policy Audit Report, which shows your Security Policy settings and best practices guidelines.
 
 The Security Policy Audit Report allows you to view your Security Policy settings and improve them by following best practices guidelines.
@@ -12984,7 +13231,7 @@ This section includes the following settings:
   - Suspicious destination
 - **Browser Control**: This includes checks and Allow All Browsers. It's recommended to enable **Checks & User Notification**and block older browsers.
 
-In **Policies**> **Cybersecurity**> **Inline Security**> **Secure Browsing**> **Browser Control**, the Browser Vulnerability Protection section is only applicable when you are using browser-based authentication.
+In **Zero Trust Browser** > **Browser Isolation Internet Access** > **Browser Control**, the **Browser Vulnerability Protection** section is only applicable when you are using browser-based authentication.
 
 - **Sandbox**: This includes Sandbox policies 1 through 4.
 
@@ -13028,13 +13275,13 @@ If you don't follow the best practice settings for all other areas, your grade f
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/self-provisioning-gre-tunnels","lastmod":"2026-10-20T09:15Z","nid":"1401931"} -->
+<!-- ZS-ARTICLE {"url":"/zia/self-provisioning-gre-tunnels","lastmod":"2026-12-02T06:16Z","nid":"1401931"} -->
 ## Self-Provisioning of GRE Tunnels
 
 - Source: https://help.zscaler.com/zia/self-provisioning-gre-tunnels
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > GRE > Self-Provisioning of GRE Tunnels
-- Last modified: 2026-10-20T09:15Z
+- Last modified: 2026-12-02T06:16Z
 - Summary: How to self-provision GRE tunnels using the Zscaler Admin Console.
 
 You can self-provision your GRE tunnels to connect to the Zscaler service via the Zscaler Admin Console. To learn more, see [About GRE Tunnels](https://help.zscaler.com/zia/about-gre-tunnels).
@@ -13049,10 +13296,10 @@ To configure the self-service GRE tunnels from the Zscaler Admin Console:
   - **Static IP Address**: Select an available static IP address that you want to map to your GRE tunnel. You can map only one static IP address with a GRE tunnel. You cannot modify this field if you are editing an existing configuration. A static IP address that is already mapped with a location is not available for mapping with a GRE tunnel and therefore does not appear in the drop-down menu.
   - **Description**: (Optional) Enter additional information or note about the GRE Tunnel.
 4. Click **Next**.
-5. On the **Data Center** tab:
-  - **Domestic Preference**: &lt;!--td {border: 1px solid #ccc;}br {mso-data-placement:same-cell;}--&gt; Enable this option to prioritize Zscaler data centers from the country of origin of the IP address, even if they are farther away from other Zscaler data centers.
-  - **Primary Data Center VIP**: &lt;!--td {border: 1px solid #ccc;}br {mso-data-placement:same-cell;}--&gt; Select a primary data center VIP address that is active on the Zscaler cloud. This field lists the 5 geographically closest data centers to choose from. By default, an active data center VIP address is auto-selected based on geographical proximity. If **Domestic Preference** is enabled, then an active data center VIP address within the country of origin of the IP address is auto-selected.
-  - **Secondary Data Center VIP**: Select a secondary data center VIP address that is active on the Zscaler cloud. Ensure that the primary and the secondary VIP address destinations do not point to the same data center. This field lists the 5 geographically closest data centers to choose from. By default, an active data center VIP address is auto-selected based on geographical proximity. If **Domestic Preference** is enabled, then an active data center VIP address within the country of origin of the IP address is auto-selected. If your organization uses Private Service Edges for Internet & SaaS, the **Primary** and **Secondary Data Center VIP** fields first list Private Service Edge VIP addresses.; Data centers marked with the Do Not Provision (DNP) flag on the [config.zscaler.com](http://config.zscaler.com) page are not displayed in the **Primary**and **Secondary Data Center VIP** lists. To learn more about these data centers, contact Zscaler Support.
+5. On the **Service Location** tab:
+  - **Domestic Preference**: &lt;!--td {border: 1px solid #ccc;}br {mso-data-placement:same-cell;}--&gt; Enable this option to prioritize Zscaler service locations from the country of origin of the IP address, even if they are farther away from other Zscaler service locations.
+  - **Primary Service Location VIP**: &lt;!--td {border: 1px solid #ccc;}br {mso-data-placement:same-cell;}--&gt; Select a primary service location VIP address that is active on the Zscaler cloud. This field lists the 5 geographically closest service locations to choose from. By default, an active service location VIP address is auto-selected based on geographical proximity. If **Domestic Preference** is enabled, then an active service location VIP address within the country of origin of the IP address is auto-selected.
+  - **Secondary Service Location VIP**: Select a secondary service location VIP address that is active on the Zscaler cloud. Ensure that the primary and the secondary VIP address destinations do not point to the same service location. This field lists the 5 geographically closest service locations to choose from. By default, an active service location VIP address is auto-selected based on geographical proximity. If **Domestic Preference** is enabled, then an active service location VIP address within the country of origin of the IP address is auto-selected. If your organization uses Private Service Edges for Internet & SaaS, the **Primary** and **Secondary Service Location VIP** fields first list Private Service Edge VIP addresses.; Data centers marked with the Do Not Provision (DNP) flag on the [config.zscaler.com](http://config.zscaler.com) page are not displayed in the **Primary**and **Secondary Service Location VIP** lists. To learn more about these service locations, contact Zscaler Support.
 6. Click **Next**.
 7. On the **Internal IP Range** tab:
   1. **Is Unnumbered IP**: Enable this option if you do not require an internal IP address on each side of your GRE tunnel.
@@ -13104,8 +13351,8 @@ To configure the self-service static IP address from the Zscaler Admin Console:
 ## Signing a CSR Using the Active Directory Certificate Services
 
 - Source: https://help.zscaler.com/zia/signing-csr-using-active-directory-certificate-services
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > SSL/TLS Inspection > Signing a CSR Using the Active Directory Certificate Services
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > SSL/TLS Inspection > Signing a CSR Using the Active Directory Certificate Services
 - Last modified: 2026-04-20T20:02Z
 - Summary: How to sign the certificate signing request (CSR) using the Active Directory Certificate Services.
 
@@ -13290,8 +13537,8 @@ With ZIA, inspection at scale is not a concern. The Zscaler Zero Trust Exchange 
 ## Step-by-Step Configuration Guide for Zscaler Endpoint DLP
 
 - Source: https://help.zscaler.com/zia/step-by-step-endpoint-dlp
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Endpoint Data Loss Prevention > Step-by-Step Configuration Guide for Zscaler Endpoint DLP
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Endpoint Data Loss Prevention > Step-by-Step Configuration Guide for Zscaler Endpoint DLP
 - Last modified: 2026-10-08T10:36Z
 - Summary: A high-level overview of how to use Zscaler Endpoint Data Loss Prevention (DLP) to prevent data loss on endpoints.
 
@@ -13626,8 +13873,8 @@ To learn more, see [About Insights Logs](https://help.zscaler.com/zia/about-insi
 ## Step-by-Step Configuration Guide for Zscaler Client Connector-Based EUNs
 
 - Source: https://help.zscaler.com/zia/step-step-configuration-guide-zscaler-client-connector-based-euns
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > End User Notifications (EUNs) > Zscaler Client Connector EUNs > Step-by-Step Configuration Guide for Zscaler Client Connector-Based EUNs
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > End User Notifications (EUNs) > Zscaler Client Connector EUNs > Step-by-Step Configuration Guide for Zscaler Client Connector-Based EUNs
 - Last modified: 2026-09-11T04:31Z
 - Summary: Step-by-step guide for configuring Zscaler Client Connector-based end user notifications in the Zscaler Admin Console
 
@@ -13744,8 +13991,8 @@ To learn more, see:
 ## Step-by-Step Configuration Guide for Zscaler Outbound Email DLP
 
 - Source: https://help.zscaler.com/zia/step-step-configuration-guide-zscaler-outbound-email-dlp
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Outbound Email Data Loss Prevention > Step-by-Step Configuration Guide for Zscaler Outbound Email DLP
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Outbound Email Data Loss Prevention > Step-by-Step Configuration Guide for Zscaler Outbound Email DLP
 - Last modified: 2026-11-12T09:37Z
 - Summary: A high-level overview of how to use Zscaler Outbound Email Data Loss Prevention (DLP) to prevent data loss in outbound email sent to external domains.
 
@@ -13813,8 +14060,8 @@ To learn more, see [About the Email Security Report](https://help.zscaler.com/zi
 ## Supported Cipher Suites in SSL/TLS Inspection
 
 - Source: https://help.zscaler.com/zia/supported-cipher-suites-ssltls-inspection
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > SSL/TLS Inspection > Supported Cipher Suites in SSL/TLS Inspection
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > SSL/TLS Inspection > Supported Cipher Suites in SSL/TLS Inspection
 - Last modified: 2026-10-30T05:09Z
 - Summary: Information on the cipher suites supported for the different TLS protocols and configuring the SSL/TLS Inspection policy to allow or block undecryptable traffic.
 
@@ -14684,20 +14931,20 @@ After the end user review or revoke/ban process is complete, a summary appears i
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/traffic-forwarding-zscaler-internet-access","lastmod":"2024-06-11T07:06Z","nid":"1417716"} -->
+<!-- ZS-ARTICLE {"url":"/zia/traffic-forwarding-zscaler-internet-access","lastmod":"2026-12-02T06:15Z","nid":"1417716"} -->
 ## Traffic Forwarding in Zscaler Internet Access
 
 - Source: https://help.zscaler.com/zia/traffic-forwarding-zscaler-internet-access
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Reference Architecture > Traffic Forwarding in Zscaler Internet Access
-- Last modified: 2024-06-11T07:06Z
+- Last modified: 2026-12-02T06:15Z
 - Summary: The Traffic Forwarding with Zscaler Internet Access (ZIA) reference architecture guide steers you through the architecture process, and provides technical deep dives into specific platform functionality and integrations.
 
 The Zscaler Reference Architecture series delivers best practices based on real-world deployments. The recommendations in this series were developed by Zscaler's transformation experts from across the company. This guide will steer you through the architecture process and provide technical deep dives into specific platform functionality and integrations. The Zscaler Reference Architecture series is designed to be modular, so this guide will show you how to configure a different aspect of the platform in order to allow you meet your specific policy goals.
 
 Zscaler Internet Access (ZIA) provides a full security stack with ZIA Service Edges enforcing your policies and protecting your users wherever they are, from the head office to their home offices. The same authentication and policy follow the user, and that policy can be adjusted based on location, device in use, and more. User traffic is inspected and forwarded on or blocked according to your defined policy.
 
-Unlike previous centralized models that back hauled traffic to a central location, ZIA is available in 150+ data centers around the world. Many of these data centers are in internet exchange peering points with other cloud infrastructure and application providers, such as Microsoft, Amazon, and Google. This guide discusses best practices for forwarding traffic to a ZIA Service Edge, where your users are authenticated and your policy is enforced.
+Unlike previous centralized models that back hauled traffic to a central location, ZIA is available in 150+ service locations around the world. Many of these service locations are in internet exchange peering points with other cloud infrastructure and application providers, such as Microsoft, Amazon, and Google. This guide discusses best practices for forwarding traffic to a ZIA Service Edge, where your users are authenticated and your policy is enforced.
 
 [Traffic Forwarding in Zscaler Internet Access: Reference Architecture Guide](https://help.zscaler.com/downloads/zia/reference-architecture/traffic-forwarding-zscaler-internet-access/traffic-forwarding-in-zscaler-internet-access.pdf) [Download PDF](https://help.zscaler.com/downloads/zia/reference-architecture/traffic-forwarding-zscaler-internet-access/traffic-forwarding-in-zscaler-internet-access.pdf)
 <!-- /ZS-ARTICLE -->
@@ -14835,8 +15082,8 @@ In the event of a connection loss between the NSS server and the cloud [Nanolog]
 ## Troubleshooting Kerberos Authentication
 
 - Source: https://help.zscaler.com/zia/troubleshooting-kerberos-authentication
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > User Management & Authentication Settings > Kerberos Authentication > Troubleshooting Kerberos Authentication
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > Kerberos Authentication > Troubleshooting Kerberos Authentication
 - Last modified: 2026-11-13T20:06Z
 - Summary: How to troubleshoot Kerberos authentication on your domain controller and user devices.
 
@@ -15093,21 +15340,21 @@ The user's browser is displaying a basic pop-up login; authentication isn't tran
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/troubleshooting-users-traffic-not-going-nearest-public-service-edge-internet-saas","lastmod":"2026-05-21T21:06Z","nid":"1398986"} -->
+<!-- ZS-ARTICLE {"url":"/zia/troubleshooting-users-traffic-not-going-nearest-public-service-edge-internet-saas","lastmod":"2026-12-02T06:13Z","nid":"1398986"} -->
 ## Troubleshooting Users' Traffic not Going to the Nearest Public Service Edge for Internet & SaaS
 
 - Source: https://help.zscaler.com/zia/troubleshooting-users-traffic-not-going-nearest-public-service-edge-internet-saas
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Troubleshooting Users' Traffic not Going to the Nearest Public Service Edge for Internet & SaaS
-- Last modified: 2026-05-21T21:06Z
+- Last modified: 2026-12-02T06:13Z
 - Summary: How to edit your PAC file to resolve your users' traffic is not going to the closest Public Service Edge for Internet & SaaS (ZIA).
 
 At times, users might experience slower than expected performance because their traffic is not being routed to the nearest [Public Service Edge for Internet & SaaS](https://help.zscaler.com/zia/about-public-service-edges-internet-saas) (ZIA). Zscaler determines the closest available Public Service Edge based on the geolocation information associated with the IP address that sent the request to resolve the Zscaler gateway name (for example, zscaler.net) or the IP address from which the PAC file was downloaded. You can edit your PAC file to resolve this issue.
 
 The following are some potential causes and solutions:
 
-- The PAC file uses `gateway.``<*zscaler_cloud*>` to define the Public Service Edge (for example, `gateway.zscaler.net:80`), and the DNS server is not in the same geographic region as your Internet gateway location. This is not recommended because the resolution of this domain name is based on the DNS server used. When the DNS server receives a request to resolve the hostname, it returns the IP address of the Public Service Edge in the Zscaler data center that it is closest to, which might not be the closest Public Service Edge to the user. You can determine the IP address of the DNS server that resolved the Zscaler gateway name by resolving the following hostname: `*whoami.akamai.net*`. To resolve this issue, edit the PAC file and use `${GATEWAY}:80` for the primary proxy and `${SECONDARY_GATEWAY}:80` for the secondary proxy.
-- The PAC file specifies the IP address of a Zscaler data center. This is not recommended, as this might cause problems when the user is remote and is far from the Public Service Edge. Edit the PAC file and use `${GATEWAY}:80` for the primary Public Service Edge and `${SECONDARY_GATEWAY}:80`for the secondary Public Service Edge.
+- The PAC file uses `gateway.``<*zscaler_cloud*>` to define the Public Service Edge (for example, `gateway.zscaler.net:80`), and the DNS server is not in the same geographic region as your Internet gateway location. This is not recommended because the resolution of this domain name is based on the DNS server used. When the DNS server receives a request to resolve the hostname, it returns the IP address of the Public Service Edge in the Zscaler service location that it is closest to, which might not be the closest Public Service Edge to the user. You can determine the IP address of the DNS server that resolved the Zscaler gateway name by resolving the following hostname: `*whoami.akamai.net*`. To resolve this issue, edit the PAC file and use `${GATEWAY}:80` for the primary proxy and `${SECONDARY_GATEWAY}:80` for the secondary proxy.
+- The PAC file specifies the IP address of a Zscaler service location. This is not recommended, as this might cause problems when the user is remote and is far from the Public Service Edge. Edit the PAC file and use `${GATEWAY}:80` for the primary Public Service Edge and `${SECONDARY_GATEWAY}:80`for the secondary Public Service Edge.
 - The PAC file uses `${GATEWAY}:80`for the primary Public Service Edge and `${SECONDARY_GATEWAY}:80` for the secondary Public Service Edge. This is the preferred method because the service uses the GeoIP coordinates of the source IP address to determine the nearest Public Service Edge. Zscaler uses MaxMind databases to associate the longitude/latitude coordinates with the source IP address. If the GeoIP coordinates are incorrect in the database, the user's traffic might be forwarded to a farther node. If this occurs, please open a support ticket so that Zscaler Support can override the GeoIP coordinates accordingly.
 <!-- /ZS-ARTICLE -->
 
@@ -15238,14 +15485,14 @@ The following are the tunnel data types and their filters:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/tunnel-insights-logs-columns","lastmod":"2026-04-27T02:33Z","nid":"1401061"} -->
+<!-- ZS-ARTICLE {"url":"/zia/tunnel-insights-logs-columns","lastmod":"2026-12-04T14:05Z","nid":"1401061"} -->
 ## Tunnel Insights Logs: Columns
 
 - Source: https://help.zscaler.com/zia/tunnel-insights-logs-columns
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Dashboard & Analytics > Insights > Logs > Tunnel Insights Logs: Columns
-- Last modified: 2026-04-27T02:33Z
-- Summary: Information on the different columns in the Tunnel Insights Logs page in the Zscaler Admin Console
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Insights > Logs > Tunnel Insights Logs: Columns
+- Last modified: 2026-12-04T14:05Z
+- Summary: Information on the different columns in the Tunnel Insights Logs page in the Zscaler Admin Console.
 
 You can customize your tunnel logs using the columns. To learn more about logs, see [About Insights Logs](https://help.zscaler.com/zia/about-insights-logs).
 
@@ -15268,7 +15515,7 @@ Following are the tunnel columns you can select:
 - **Cipher Protocol**: The cipher protocol used by the tunnel (i.e., TLS or DTLS).
 - **Cipher**: The ciphers used for the control and data channel of the tunnel.
 - **Cloud Connector Instance**: The specific Zscaler software instance from which you want to view the tunnel logs.
-- **Data Center**: The data center associated with the tunnel.
+- **Service Location**: The service location associated with the tunnel.
 - **Encryption Algorithm**: The encryption algorithm used to encrypt handshakes (IPSec Phase 1) and data (IPSec Phase 2). The following algorithms appear under this column:
   - DES-IV64
   - DES
@@ -15301,7 +15548,7 @@ Following are the tunnel columns you can select:
   - ESP
   - ISAKMP
   - IPComp
-- **Keep-Alive Packets**: The Keep-Alive packet ensures that the SSL VPN connection remains open even when the device is inactive.
+- **Keep-Alive Packets**: The keep-alive packet ensures that the SSL VPN connection remains open even when the device is inactive.
 - **Location**: The [location](https://help.zscaler.com/zia/about-locations) associated with the tunnel.
 - **Life Bytes**: The total number of life bytes that is transmitted over an IPSec SA before it expires.
 - **Logged Time**: The date and time the event was logged.
@@ -15365,13 +15612,13 @@ The tunnel status **None** indicates that there is no change to the status of th
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/tunnel-insights-logs-filters","lastmod":"2026-07-28T10:11Z","nid":"1401056"} -->
+<!-- ZS-ARTICLE {"url":"/zia/tunnel-insights-logs-filters","lastmod":"2026-12-03T19:51Z","nid":"1401056"} -->
 ## Tunnel Insights Logs: Filters
 
 - Source: https://help.zscaler.com/zia/tunnel-insights-logs-filters
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Insights > Logs > Tunnel Insights Logs: Filters
-- Last modified: 2026-07-28T10:11Z
+- Last modified: 2026-12-03T19:51Z
 - Summary: Information on the different filters in the Tunnel Insights Logs page in the Zscaler Admin Console.
 
 Filters define the traffic information that you view in your Tunnel Insights Logs. To learn more about logs, see [About Insights Logs](https://help.zscaler.com/zia/about-insights-logs).
@@ -15389,6 +15636,7 @@ Following are the tunnel log filters you can select:
   - IoT Traffic Group
   - Server Traffic Group
   - Unassigned Locations
+  - Workload Traffic Group
 - **Tunnel Destination IP**: Use this filter to view metrics associated with a destination IP address. If you want to filter by multiple IP addresses, you can enter:
   - individual IP addresses separated by commas (e.g., 192.0.2.0, 192.0.2.1)
   - a range of IP addresses (e.g., 192.0.2.0-192.0.2.100)
@@ -15399,8 +15647,10 @@ Following are the tunnel log filters you can select:
   - a subnet mask (e.g., 192.0.2.0/24)
 - **Tunnel Type**: Use this filter to view metrics based on different types of tunnels. The default option for this filter is **All**. You can search for a specific tunnel type. The following types appear under this filter:
   - All
+  - Extranet
   - GRE
   - IPSec
+  - Z-Tunnel 2.0
 - **VPN Credential**: Use this filter to view metrics associated with a specific [VPN credential](https://help.zscaler.com/zia/about-vpn-credentials). The default option for this filter is **All**. You can search for specific VPN credentials.
 <!-- /ZS-ARTICLE -->
 
@@ -15562,18 +15812,18 @@ The following table outlines how admin scope impacts the ability to access Zscal
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/understanding-advanced-dlp-private-service-edge-internet-saas","lastmod":"2026-10-12T21:06Z","nid":"1529876"} -->
+<!-- ZS-ARTICLE {"url":"/zia/understanding-advanced-dlp-private-service-edge-internet-saas","lastmod":"2026-12-02T06:13Z","nid":"1529876"} -->
 ## Understanding Advanced DLP Private Service Edge for Internet & SaaS
 
 - Source: https://help.zscaler.com/zia/understanding-advanced-dlp-private-service-edge-internet-saas
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Service Edges > Private Service Edge > Understanding Advanced DLP Private Service Edge for Internet & SaaS
-- Last modified: 2026-10-12T21:06Z
+- Last modified: 2026-12-02T06:13Z
 - Summary: Information on the prerequisites and deployment methods for properly configuring and installing Advanced Data Loss Prevention (DLP) – Private Service Edge for Internet & SaaS (ZIA) on the Zscaler cloud.
 
 Zscaler can extend its patented Advanced Data Loss Prevention (DLP) architecture to an organization's premises by providing Advanced DLP Private Service Edge for Internet & SaaS (ZIA) devices. While using the same hardware as a normal [Public Service Edge for Internet & SaaS](https://help.zscaler.com/zia/about-zscaler-enforcement-nodes), the Advanced DLP Private Service Edge is a complementary, dedicated hardware role within the Zscaler cloud that can be deployed to provide on-premises support for Private Service Edge customers who also require Advanced DLP product features, such as [Exact Data Match (EDM)](https://help.zscaler.com/zia/about-exact-data-match) and [Indexed Data Match (IDM)](https://help.zscaler.com/zia/about-indexed-document-match). It communicates with other nodes in the Zscaler cloud, such as the Zscaler Central Authority (CA) and DLP Configuration nodes for EDM and IDM policy updates, and can generate and transmit [ICAP traffic](https://help.zscaler.com/zia/about-icap-receivers-dlp), as well. To learn more about Private Service Edges without Advanced DLP, see [Understanding Private Service Edge for Internet & SaaS](https://help.zscaler.com/zia/understanding-private-service-edge-internet-saas).
 
-Advanced DLP Private Service Edges are installed in an organization’s data center in tandem with standard Private Service Edges and are dedicated to the organization’s EDM and IDM workload traffic. All devices are still managed and maintained by Zscaler Cloud Operations, and Zscaler monitors and maintains the Advanced DLP Private Service Edges with a near-zero touch from your organization. To learn more, see [Hardware Usage Terms](https://help.zscaler.com/product-usage-terms/hardware-usage-terms-policy).
+Advanced DLP Private Service Edges are installed in an organization’s service location in tandem with standard Private Service Edges and are dedicated to the organization’s EDM and IDM workload traffic. All devices are still managed and maintained by Zscaler Cloud Operations, and Zscaler monitors and maintains the Advanced DLP Private Service Edges with a near-zero touch from your organization. To learn more, see [Hardware Usage Terms](https://help.zscaler.com/product-usage-terms/hardware-usage-terms-policy).
 
 [Image: Diagram showing a Private Service Edge deployment]
 

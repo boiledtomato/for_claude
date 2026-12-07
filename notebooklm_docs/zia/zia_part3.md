@@ -1,8 +1,62 @@
 # Zscaler Help — ZIA — Internet & SaaS (part 3)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-04 00:46 UTC
+Generated: 2026-12-07 12:05 UTC
 Articles in this file: 106
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/adding-tcp-nss-feeds-endpoint-dlp-logs","lastmod":"2026-11-11T20:06Z","nid":"1461931"} -->
+## Adding TCP NSS Feeds for Endpoint DLP Logs
+
+- Source: https://help.zscaler.com/zia/adding-tcp-nss-feeds-endpoint-dlp-logs
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Adding TCP NSS Feeds > Adding TCP NSS Feeds for Endpoint DLP Logs
+- Last modified: 2026-11-11T20:06Z
+- Summary: How to add TCP NSS feeds for Endpoint Data Loss Prevention (DLP) logs in the Zscaler Admin Console.
+
+You can configure up to 16 TCP Nanolog Streaming Service (NSS) feeds to specify the data from the Endpoint Data Loss Prevention (DLP) logs that the NSS sends to the security information and event management (SIEM) system.
+
+A large number of filters or complex filters, such as string searches, can impact the NSS performance. Before you start configuring a feed for Endpoint DLP logs, consider the [guidelines for configuring feeds](https://help.zscaler.com/zia/general-guidelines-nss-feeds-and-feed-formats).
+
+To configure a TCP NSS feed for Endpoint DLP logs:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer** > **Log Streaming** > **Internet Log Streaming** - **Nanolog Streaming Service**.
+2. On the **NSS Feeds** tab, click **Add TCP NSS Feed**. The **Add TCP NSS Feed** window appears.
+3. In the**Add TCP NSS Feed** window:
+  - **Feed Name:**Enter the name of the feed. Each feed is a connection between the NSS and your SIEM.
+  - **NSS Type**: **NSS for Web** is selected by default.
+  - **NSS Server**:Select an NSS server from the list. A [configured NSS server](https://help.zscaler.com/zia/adding-nss-servers) is required to add an NSS feed.
+  - **Status:**The NSS feed is **Enabled** by default. Select **Disabled** if you want to activate it at a later time.
+  - **SIEM Destination Type**: Select the type of destination:
+    - **SIEM IP Address**:Appears when **IP Address** is selected as the destination type.Enter the IP address of the SIEM to which the logs are streamed.
+    - **SIEM FQDN**: Appears when **FQDN** is selected as the destination type. Enter the destination for the TCP connection to which the logs are streamed. This allows failover from one IP to the other without manual intervention, but rather relying on updating the DNS entry. NSS re-resolves the FQDN only when the existing connection goes down. This feature cannot be used for DNS-based load balancing.
+  - **SIEM TCP Port**: Enter the port number of the SIEM to which the logs are streamed. Ensure that the SIEM is configured to accept the feed from the NSS.
+  - **SIEM Rate**: Leave as **Unlimited**, unless you need to throttle the output stream due to SIEM licensing or other constraints.
+    - **SIEM Rate Limit (Events per Second)**: Enter an appropriate rate limit for the events per second that you want to be streamed to your SIEM. A limit that is too low for the traffic volume causes log loss. This field is available only if you select **Limited** in the **SIEM Rate**field.
+  - **Log Type**:Select **Endpoint DLP**.
+  - **Feed Output Type**:The output is a comma-separated (**CSV**) list by default. Select **Tab-separated**to create a tab-separated list. Select **Custom**to use a different delimiter, such as a dash, and enter the delimiter when you specify the **Feed Output Format**.
+  - **Feed Escape Character**: The Zscaler service hex encodes all non-printable ASCII characters that are in URLs when it sends logs to the NSS. Any URL character that is less than 0x21, or above 0x7E, is encoded as `%HH`. This ensures that your SIEM is able to parse the URLs in case they contain non-printable characters. For example, a `\n` char in a URL is encoded as `%0A`, and a space is encoded as `%20`. In this field, you can specify additional characters that you want to encode. For example, enter a comma (`,`) to encode it as `%2C`. This is useful if you are using this character as your delimiter and want to ensure it does not cause erroneous delimitation. Note that the service encodes characters in URLs, hostnames, and referrer URLs only. If custom encoding is done for a record, the `%s{eedone}` field is `YES` for that record.
+  - **Feed Output Format**:These are the fields that display in the output. You can edit the default list and if you select **Custom**as the **Feed Output Type**, change the delimiter as well. To learn more about the available fields and their syntax, see [NSS Feed Output Format: Endpoint DLP Logs](https://help.zscaler.com/zia/nss-feed-output-format-endpoint-dlp-logs).
+  - **Time Zone**:By default, this is set to the organization's time zone. The time zone you set applies to the time field in the output file. The time zone automatically adjusts to changes in daylight saving in the specific time zone. The configured time zone can be output to the logs as a separate field. The list of time zones is derived from the IANA Time Zone database. Direct GMT offsets can also be specified.
+  - **Duplicate Logs**: To ensure that no logs are skipped during downtime, specify the number of minutes that the NSS sends duplicate logs. Zscaler recommends setting the number to 5 minutes, or more if required. This allows the NSS to send up to 60 minutes (one hour) of logs to the SIEM after the connection is restored. To learn more, see [General Guidelines for NSS Feeds and Feed Formats](https://help.zscaler.com/zia/general-guidelines-nss-feeds-and-feed-formats#duplicate-logs-example).
+4. Define the filters:
+  - Who
+  - File Type
+  - DLP
+5. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
+
+- **File Type Category**: Use this filter to limit the logs based on the [file type categories](https://help.zscaler.com/zia/about-file-type-control) that were detected from the content. Multiple selections are allowed.
+- **File Type**: Use this filter to limit the logs based on the [file types](https://help.zscaler.com/zia/about-file-type-control) that were detected from the content. Multiple selections are allowed.
+
+- **Users**: Use this filter to limit the logs to specific users who generated transactions. You can search for users by username or email address. Click **Select All** to select all results. Deleted users appear with a strikethrough line. Select **Hide Deleted** to hide these deleted users from the list.
+- **Departments**: Use this filter to limit the logs to specific departments that generated transactions. You can search for departments. Click **Select All** to select all results. Deleted departments appear with a strikethrough line. Select **Hide Deleted** to hide these deleted departments from the list.
+
+- **DLP Engines**: Use this filter to limit the logs to transactions in which data leakage was detected based on specific [DLP engines](https://help.zscaler.com/zia/about-dlp-engines). Multiple selections are allowed.
+- **DLP Dictionaries**: Use this filter to limit the logs to transactions in which data leakage was detected based on specific [DLP dictionaries](https://help.zscaler.com/zia/about-dlp-dictionaries). Multiple selections are allowed.
+- **Severity**: Use this filter to limit the logs based on the severity of the incidents detected by the [Endpoint DLP](https://help.zscaler.com/zia/about-endpoint-dlp) policy. Multiple selections are allowed.
+- **Record Type**: Use this filter to limit the logs based on record type. DLP incidents are user activities in which DLP policy rules were violated. Sensitive activities are activities in which movement of sensitive data was detected based on the file content. Multiple selections are allowed.
+<!-- /ZS-ARTICLE -->
 
 ---
 
@@ -471,13 +525,13 @@ To configure a TCP NSS feed for SCIM logs:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/adding-tcp-nss-feeds-tunnel-logs","lastmod":"2026-11-11T20:06Z","nid":"1400956"} -->
+<!-- ZS-ARTICLE {"url":"/zia/adding-tcp-nss-feeds-tunnel-logs","lastmod":"2026-12-02T06:13Z","nid":"1400956"} -->
 ## Adding TCP NSS Feeds for Tunnel Logs
 
 - Source: https://help.zscaler.com/zia/adding-tcp-nss-feeds-tunnel-logs
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Nanolog Streaming Service > NSS Feeds > Adding TCP NSS Feeds > Adding TCP NSS Feeds for Tunnel Logs
-- Last modified: 2026-11-11T20:06Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Adding TCP NSS Feeds > Adding TCP NSS Feeds for Tunnel Logs
+- Last modified: 2026-12-02T06:13Z
 - Summary: How to add NSS feeds for tunnel logs in the Zscaler Admin Console.
 
 You can configure up to 16 TCP Nanolog Streaming Service (NSS) feeds to specify the data from the tunnel logs that the NSS sends to the security information and event management (SIEM) system.
@@ -514,7 +568,7 @@ To configure a TCP NSS feed for tunnel logs:
 4. Define the filters:
   - **Tunnel Type**: You can limit the logs based on the tunnel types:
     - **EAS Client Tunnel**: The tunnel type for the extranet broker connection.
-    - **Extranet**: IPSec tunnels that connect a business partner’s data center to the Zscaler service. The partner (i.e., Extranet Resource) establishes the connection to Zscaler. To learn more, see [About Extranet](https://help.zscaler.com/zia/about-extranet).
+    - **Extranet**: IPSec tunnels that connect a business partner’s service location to the Zscaler service. The partner (i.e., Extranet Resource) establishes the connection to Zscaler. To learn more, see [About Extranet](https://help.zscaler.com/zia/about-extranet).
     - **GRE**: Generic Routing Encapsulation tunnels.
     - **IPSec IKEv1**: IPSec tunnels that use the Internet Key Exchange Version 1 negotiation process.
     - **IPSec IKEv2**: IPSec tunnels that use the Internet Key Exchange Version 2 negotiation process.
@@ -671,13 +725,13 @@ To configure a TCP NSS feed for web logs:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/adding-tenant-profiles","lastmod":"2026-10-16T05:42Z","nid":"1401746"} -->
+<!-- ZS-ARTICLE {"url":"/zia/adding-tenant-profiles","lastmod":"2026-12-02T22:11Z","nid":"1401746"} -->
 ## Adding Tenant Profiles
 
 - Source: https://help.zscaler.com/zia/adding-tenant-profiles
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Cloud Apps > Tenant Restriction > Adding Tenant Profiles
-- Last modified: 2026-10-16T05:42Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Cloud Apps > Tenant Restriction > Adding Tenant Profiles
+- Last modified: 2026-12-02T22:11Z
 - Summary: Information on how to add a tenant profile in the Zscaler Admin Console.
 
 Zscaler's tenancy restriction feature allows you to restrict access either to personal accounts, business accounts, or both for certain cloud applications. The feature consists of two parts: creating [tenant profiles](https://help.zscaler.com/zia/about-tenant-profiles) and associating the profiles with the [Cloud App Control policy rules](https://help.zscaler.com/zia/adding-rules-cloud-app-control-policy).
@@ -778,6 +832,10 @@ You can configure the following tenant profile types for Microsoft Login Service
 - Version 2
 
 The version of the tenant profiles can be changed only when the profiles are not associated with any policy.
+
+Tenant Restrictions v2 does not work with the macOS Platform SSO feature with client signaling via a corporate proxy if the corporate proxy uses a certificate trust chain outside the Apple system root certificates. This is an Apple limitation where Platform SSO is incompatible with tenant restrictions when an intermediary network solution injects headers using untrusted certificates. Apple does not support adding your own PKI certificates to the Apple system trusted root certificate store.
+
+TLS inspection for tenant restrictions is compatible with Platform SSO if the system-provided root Certificate Authorities (CAs) include the issuer of the TLS certificate. For alternative options, refer to the [Microsoft Tenant Restriction documentation](https://learn.microsoft.com/en-us/entra/external-id/tenant-restrictions-v2#known-limitations).
 
 The Zscaler service inserts the following headers when a tenant profile is associated with the [Cloud App Control](https://help.zscaler.com/zia/adding-it-services-rule-cloud-app-control) policy rule and there is an incoming request to login.microsoftonline.com, login.microsoft.com, login.windows.net, or login.live.com:
 
@@ -1072,8 +1130,8 @@ To learn how this policy fits into the overall order of policy enforcement, see 
 ## Adding Users
 
 - Source: https://help.zscaler.com/zia/adding-users
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > User Management & Authentication Settings > User Management > Users > Adding Users
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > User Management > Users > Adding Users
 - Last modified: 2026-10-27T09:57Z
 - Summary: How to add user accounts in the Zscaler Admin Console.
 
@@ -1104,8 +1162,8 @@ To add a user:
 ## Adding Virtual Service Edge Clusters for Internet & SaaS
 
 - Source: https://help.zscaler.com/zia/adding-virtual-service-edge-clusters-internet-saas
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Traffic Forwarding > Service Edges > Virtual Service Edge > Adding Virtual Service Edge Clusters for Internet & SaaS
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Service Edges > Virtual Service Edge > Adding Virtual Service Edge Clusters for Internet & SaaS
 - Last modified: 2026-11-12T01:19Z
 - Summary: Information on how to add a Virtual Service Edge cluster for Internet & SaaS (ZIA) in the Zscaler Admin Console.
 
@@ -1153,8 +1211,8 @@ Ensure that the Virtual Service Edge cluster, proxy, load balancer, and gateway 
 ## Adding Virtual Service Edge Instances for Internet & SaaS
 
 - Source: https://help.zscaler.com/zia/adding-virtual-service-edge-instances-internet-saas
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Traffic Forwarding > Service Edges > Virtual Service Edge > Adding Virtual Service Edge Instances for Internet & SaaS
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Service Edges > Virtual Service Edge > Adding Virtual Service Edge Instances for Internet & SaaS
 - Last modified: 2026-11-12T00:59Z
 - Summary: How to add a Virtual Service Edge instance for Internet & SaaS (ZIA) in the Zscaler Admin Console.
 
@@ -1260,8 +1318,8 @@ See image.
 ## Adding a Webhook
 
 - Source: https://help.zscaler.com/zia/adding-webhook
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Security & UEBA Alerts > Adding a Webhook
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Security & UEBA Alerts > Adding a Webhook
 - Last modified: 2026-11-12T20:06Z
 - Summary: Information on how to add a webhook in the Zscaler Admin Console.
 
@@ -1294,8 +1352,8 @@ To add a webhook:
 ## Adding a Webmail Rule for Cloud App Control
 
 - Source: https://help.zscaler.com/zia/adding-webmail-rule-cloud-app-control
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Cloud Apps > Cloud App Control Policies > Adding a Webmail Rule for Cloud App Control
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Cloud Apps > Cloud App Control Policies > Adding a Webmail Rule for Cloud App Control
 - Last modified: 2026-10-23T03:50Z
 - Summary: Information on how to add a rule for Webmail cloud apps as part of your Cloud App policy in the Zscaler Admin Console.
 
@@ -1495,8 +1553,8 @@ To add a ZAB:
 ## Adding the Zscaler Client Connector Portal as an IdP
 
 - Source: https://help.zscaler.com/zia/adding-zscaler-client-connector-portal-idp
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > User Management & Authentication Settings > SAML & SCIM > Adding the Zscaler Client Connector Portal as an IdP
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > SAML & SCIM > Adding the Zscaler Client Connector Portal as an IdP
 - Last modified: 2026-11-13T20:06Z
 - Summary: How to add the Zscaler Client Connector Portal as an identity provider in the Zscaler Admin Console.
 
@@ -1534,8 +1592,8 @@ To add the Zscaler Client Connector Portal as the IdP in the Zscaler Admin Conso
 ## Adding a Zscaler Incident Receiver
 
 - Source: https://help.zscaler.com/zia/adding-zscaler-incident-receiver
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Data Loss Prevention > DLP Incident Receiver > Adding a Zscaler Incident Receiver
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Incident Receiver > Adding a Zscaler Incident Receiver
 - Last modified: 2026-09-30T11:09Z
 - Summary: How to add an Incident Receiver in the Zscaler Admin Console.
 
@@ -1920,8 +1978,8 @@ The following sections are available in the Timeline tab:
 ## Analyzing Printer Details
 
 - Source: https://help.zscaler.com/zia/analyzing-printer-details
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > Inventory > Analyzing Printer Details
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > Inventory > Analyzing Printer Details
 - Last modified: 2026-11-04T21:46Z
 - Summary: Information about the Printer Details page in Endpoint Data Scan.
 
@@ -2127,13 +2185,13 @@ However, if Host Corp. has authentication disabled at the location, the Guest us
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/authorizing-custom-zscaler-connector-google-applications","lastmod":"2026-10-30T05:46Z","nid":"1493761"} -->
+<!-- ZS-ARTICLE {"url":"/zia/authorizing-custom-zscaler-connector-google-applications","lastmod":"2026-12-04T04:24Z","nid":"1493761"} -->
 ## Authorizing a Custom Zscaler Connector for Google Applications
 
 - Source: https://help.zscaler.com/zia/authorizing-custom-zscaler-connector-google-applications
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > SaaS Security > SaaS Application Tenants > Authorizing a Custom Zscaler Connector for Google Applications
-- Last modified: 2026-10-30T05:46Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > SaaS Security > SaaS Application Tenants > Authorizing a Custom Zscaler Connector for Google Applications
+- Last modified: 2026-12-04T04:24Z
 - Summary: Authorize a custom Zscaler connector for Gmail, Google Cloud Platform, Google Drive, and Google Workspace.
 
 The Zscaler service supports custom, client-side connector onboarding for access to Gmail, Google Cloud Platform, Google Drive, and Google Workspace. With this functionality, instead of requiring full administrator credentials, the Zscaler service can use a minimum set of credentials to access these Google applications.
@@ -2503,7 +2561,7 @@ These instructions allow Zscaler to make API calls to the project resource by en
 2. Go to **Security** > **Access and Data Control** > **API controls**. See image.
 3. Click **MANAGE DOMAIN WIDE DELEGATION**.
 4. Click **Add New**. See image.
-5. Add the Service Account Client ID noted down earlier to the **Client ID** field, paste in the following scopes to the **OAuth Scopes** field, and click **AUTHORIZE**. For more information about the APIs or OAuth Scopes, see the API/Oauth Scope Permissions table. `https://www.googleapis.com/auth/admin.directory.user, https://www.googleapis.com/auth/drive, https://www.googleapis.com/auth/admin.reports.audit.readonly, https://www.googleapis.com/auth/admin.reports.usage.readonly, https://www.googleapis.com/auth/admin.directory.user.security, https://www.googleapis.com/auth/admin.directory.group.readonly, https://www.googleapis.com/auth/admin.directory.orgunit.readonly, https://www.googleapis.com/auth/drive.admin.labels`
+5. Add the Service Account Client ID noted down earlier to the **Client ID** field, paste in the following scopes to the **OAuth Scopes** field, and click **AUTHORIZE**. For more information about the APIs or OAuth Scopes, see the API/Oauth Scope Permissions table. `https://www.googleapis.com/auth/admin.directory.user, https://www.googleapis.com/auth/drive, https://www.googleapis.com/auth/admin.reports.audit.readonly, https://www.googleapis.com/auth/admin.reports.usage.readonly, https://www.googleapis.com/auth/admin.directory.user.security, https://www.googleapis.com/auth/admin.directory.group.readonly, https://www.googleapis.com/auth/admin.directory.orgunit.readonly, https://www.googleapis.com/auth/drive.admin.labels`If you selected **User Offboarding** in the Zscaler Admin Console, ensure that `https://www.googleapis.com/auth/admin.datatransfer` is included in the comma-delimited **OAuth scopes** before clicking **Authorize**. Append it to the existing scopes if it is not already included. This additional scope is not required if **User Offboarding** is not selected.
 
 1. From the Google Admin Console, go to **Account** > **Admin roles**. See image.
 2. Verify that you have one of the following roles:
@@ -2613,13 +2671,13 @@ These instructions allow Zscaler to make API calls to the project resource by en
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/authorizing-custom-zscaler-connector-microsoft-applications","lastmod":"2026-11-29T06:06Z","nid":"1483116"} -->
+<!-- ZS-ARTICLE {"url":"/zia/authorizing-custom-zscaler-connector-microsoft-applications","lastmod":"2026-12-06T06:06Z","nid":"1483116"} -->
 ## Authorizing a Custom Zscaler Connector for Microsoft Applications
 
 - Source: https://help.zscaler.com/zia/authorizing-custom-zscaler-connector-microsoft-applications
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > SaaS Security > SaaS Application Tenants > Authorizing a Custom Zscaler Connector for Microsoft Applications
-- Last modified: 2026-11-29T06:06Z
+- Last modified: 2026-12-06T06:06Z
 - Summary: Information on how to configure Microsoft applications to use a custom Zscaler connector.
 
 The Zscaler service supports custom, client-side connector onboarding for access to the following Microsoft applications: Exchange, Microsoft Information Protection (MIP) Labels, OneDrive, SharePoint, Microsoft Azure Blob Storage, Teams, Dynamics 365, Copilot, and Microsoft 365. With this functionality, instead of requiring full administrator credentials, the Zscaler service can use a minimum set of credentials to access your Microsoft applications.
@@ -3300,6 +3358,11 @@ See image.
 | Microsoft Graph | PublicKeyInfrastructure.Read.All | Scanning |
 | Microsoft Graph | ReportSettings.Read.All | Scanning |
 | Microsoft Graph | Community.Read.All | Scanning |
+| Microsoft Graph | GroupSettings.Read.All | Scanning |
+| Microsoft Graph | Policy.Read.DeviceConfiguration | Scanning |
+| Microsoft Graph | Policy.Read.AuthenticationMethod | Scanning |
+| Microsoft Graph | SharePointTenantSettings.Read.All | Scanning |
+| Microsoft Graph | DeviceManagementServiceConfig.Read.All | Scanning |
 
 [Image: App registrations page with annotation around New registration button]
 
@@ -3320,8 +3383,8 @@ See image.
 ## Authorizing a Custom Zscaler Connector for Salesforce
 
 - Source: https://help.zscaler.com/zia/authorizing-custom-zscaler-connector-salesforce
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > SaaS Security > SaaS Application Tenants > Authorizing a Custom Zscaler Connector for Salesforce
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > SaaS Security > SaaS Application Tenants > Authorizing a Custom Zscaler Connector for Salesforce
 - Last modified: 2026-10-28T07:22Z
 - Summary: Information on how to configure Salesforce to use a custom Zscaler connector.
 
@@ -3854,13 +3917,13 @@ To find your Slack Workspace ID for your account type, follow the respective ste
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/avoiding-google-captcha-and-geolocation-issues","lastmod":"2026-02-19T23:46Z","nid":"1398966"} -->
+<!-- ZS-ARTICLE {"url":"/zia/avoiding-google-captcha-and-geolocation-issues","lastmod":"2026-12-02T06:13Z","nid":"1398966"} -->
 ## Avoiding Google Captcha and Geolocation Issues
 
 - Source: https://help.zscaler.com/zia/avoiding-google-captcha-and-geolocation-issues
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Troubleshooting > Avoiding Google Captcha and Geolocation Issues
-- Last modified: 2026-02-19T23:46Z
+- Last modified: 2026-12-02T06:13Z
 - Summary: Information on potential issues with Google Captcha and geolocation, and how the Zscaler service resolves them.
 
 Google Search is the world's most popular search engine with billions of web searches performed every day. Google also provides a suite of productivity apps, G Suite, along with many other consumer tools, such as Maps and Gmail. By default, the Google Search home page and other Google Enterprise services are accessed over an SSL/TLS connection.
@@ -3872,7 +3935,7 @@ Occasionally, Zscaler customers have reported the following issues while accessi
 
 Zscaler has taken multiple steps to mitigate these issues:
 
-- Google and Zscaler are in constant communication regarding Zscaler's multi-tenant data center footprint and IP address ranges.
+- Google and Zscaler are in constant communication regarding Zscaler's multi-tenant service location footprint and IP address ranges.
 - The Zscaler Operations team performs automated monitoring for Google reCAPTCHA and geolocation issues.
 - Zscaler has an agreement with Google to use XFF headers to isolate offending Zscaler clients.
 
@@ -3886,13 +3949,13 @@ Zscaler recommends that customers enable [SSL/TLS Inspection](https://help.zscal
 
 ## Resolving Geolocation Issues
 
-Geolocation errors occur when the Zscaler data center IP address ranges are incorrectly interpreted by Google's Geo-IP mapping system. This might lead to an IP address being incorrectly mapped to a different region. For example, an IP address in Miami can be mapped to an IP address in Mexico City.
+Geolocation errors occur when the Zscaler service location IP address ranges are incorrectly interpreted by Google's Geo-IP mapping system. This might lead to an IP address being incorrectly mapped to a different region. For example, an IP address in Miami can be mapped to an IP address in Mexico City.
 
 To resolve this issue, Zscaler has shared its IP ranges with Google, and barring a rare corruption of the Geo-IP system, this issue is fixed.
 
-Also, in certain regions, geolocation errors occur when Zscaler customers are sending data to Zscaler from countries where Zscaler doesn't have a data center. In this case, Google returns content based on the IP address of the Zscaler data center.
+Also, in certain regions, geolocation errors occur when Zscaler customers are sending data to Zscaler from countries where Zscaler doesn't have a service location. In this case, Google returns content based on the IP address of the Zscaler service location.
 
-To resolve this issue, Zscaler recommends that customers turn on SSL/TLS Inspection. This allows Google to read a customer's actual IP address along with the Zscaler data center IP address and return geolocalized content. Customers who cannot enable SSL/TLS can run into this issue. Additionally, to avoid geolocation errors, ask your users to use Google's NCR plugin for the Chrome browser to bookmark google.com/ncr to redirect your traffic to google.com instead of a local, geolocalized Google page. SSL/TLS Inspection should be enabled for either google.com or the Web Search URL category. To enable SSL/TLS Inspection, see [Configuring SSL/TLS Inspection Policy](https://help.zscaler.com/zia/configuring-ssl-inspection-policy).
+To resolve this issue, Zscaler recommends that customers turn on SSL/TLS Inspection. This allows Google to read a customer's actual IP address along with the Zscaler service location IP address and return geolocalized content. Customers who cannot enable SSL/TLS can run into this issue. Additionally, to avoid geolocation errors, ask your users to use Google's NCR plugin for the Chrome browser to bookmark google.com/ncr to redirect your traffic to google.com instead of a local, geolocalized Google page. SSL/TLS Inspection should be enabled for either google.com or the Web Search URL category. To enable SSL/TLS Inspection, see [Configuring SSL/TLS Inspection Policy](https://help.zscaler.com/zia/configuring-ssl-inspection-policy).
 
 You can go to Google’s [Report IP problems](https://support.google.com/websearch/contact/ip) page to log any inconsistencies with GeoIP lookups directly with Google, or you can work with your internet service provider (ISP) to update the Google GeoIP database for the IP addresses assigned to you at [Google ISP Portal](https://isp.google.com/).
 
@@ -3971,13 +4034,13 @@ The following scenarios illustrate how the service allocates bandwidth as bandwi
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/best-practices-deploying-gre-tunnels","lastmod":"2026-05-28T22:02Z","nid":"1399746"} -->
+<!-- ZS-ARTICLE {"url":"/zia/best-practices-deploying-gre-tunnels","lastmod":"2026-12-02T06:15Z","nid":"1399746"} -->
 ## Best Practices for Deploying GRE Tunnels
 
 - Source: https://help.zscaler.com/zia/best-practices-deploying-gre-tunnels
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > GRE > Best Practices for Deploying GRE Tunnels
-- Last modified: 2026-05-28T22:02Z
+- Last modified: 2026-12-02T06:15Z
 - Summary: Best practices for deploying GRE tunnels to forward traffic to the Zscaler service.
 
 Zscaler recommends that organizations use a combination of GRE tunneling, [PAC files](https://help.zscaler.com/zia/understanding-pac-file), [Surrogate IP](https://help.zscaler.com/zia/about-surrogate-ip), and [Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/what-is-zscaler-client-connector) to forward traffic to the Zscaler service. This article provides best practices for deploying GRE tunnels.
@@ -3990,7 +4053,7 @@ The following are the best practices for deploying GRE:
 
 - Zscaler recommends that you configure two GRE tunnels from an internal router behind the firewall to the Public Service Edges for Internet & SaaS (ZIA). To learn more, see [Understanding the Zscaler Cloud Architecture for Internet & SaaS](https://help.zscaler.com/zia/understanding-zscaler-cloud-architecture) and [GRE Deployment Scenarios](https://help.zscaler.com/zia/gre-deployment-scenarios).
 - Zscaler requires building primary and backup GRE tunnels from every internet egress location and, if applicable, from each internet service provider.
-- Zscaler recommends using one of the following methods to provision a GRE tunnel to your account: When you provision GRE tunnels, regional surcharge and premium data centers are excluded from the picker due to possible additional costs or specialized usage restrictions.
+- Zscaler recommends using one of the following methods to provision a GRE tunnel to your account: When you provision GRE tunnels, regional surcharge and premium service locations are excluded from the picker due to possible additional costs or specialized usage restrictions.
   - [Submit a Zscaler Support ticket or contact Zscaler Support](https://help.zscaler.com/zia/configuring-gre-tunnels#step2-substep) to receive the GRE tunneling configuration.
   - [Self-provision a GRE tunnel using the Zscaler Admin Console](https://help.zscaler.com/zia/self-provisioning-gre-tunnels)
 - Zscaler recommends that you calculate the maximum transmission unit (MTU) and maximum segment size (MSS) values on the GRE tunnel based on the MTU and MSS configuration of the WAN interface. An incorrectly configured MTU results in higher fragmentation, leading to performance degradation.
@@ -4030,7 +4093,7 @@ For health check, send an HTTP raw request to the following URL: http://gateway.
 - See sample IPSLA configuration for a Cisco router.
 
 - This example includes only a single test. You can configure multiple tests for your deployment if required.
-- Configure latency thresholds based on the response time observed between a client location and the Zscaler data center. In the following example, `500` is the threshold Round Trip Time.
+- Configure latency thresholds based on the response time observed between a client location and the Zscaler service location. In the following example, `500` is the threshold Round Trip Time.
 - The delay down command prevents frequent failovers due to short-lived flaps in the connection. This command ensures that the failover happens only when multiple connection drops are observed consecutively. The HTTP SLA probes are generated once in `60` seconds. In the following example, the delay time to mark an IP SLA test as down is configured as `120` seconds. The delay time to mark an object as up is configured as `180`seconds. The router generates an HTTP SLA probe once every `60` seconds. This means that the router waits for two consecutive failures before marking the connection as down, and it waits for three consecutive successes before marking the connection as up.
 
 ```
@@ -4686,8 +4749,8 @@ Alternatively, you can:
 ## Capturing HTTP Headers on Mozilla Firefox
 
 - Source: https://help.zscaler.com/zia/capturing-http-headers-mozilla-firefox
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Troubleshooting > Capturing HTTP Headers on Mozilla Firefox
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Troubleshooting > Capturing HTTP Headers on Mozilla Firefox
 - Last modified: 2026-08-31T01:00Z
 - Summary: How to capture HTTP headers on Mozilla Firefox.
 
@@ -4724,8 +4787,8 @@ To capture header in Mozilla Firefox:
 ## Capturing HTTP Headers on Safari
 
 - Source: https://help.zscaler.com/zia/capturing-http-headers-safari
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Troubleshooting > Capturing HTTP Headers on Safari
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Troubleshooting > Capturing HTTP Headers on Safari
 - Last modified: 2026-08-28T01:56Z
 - Summary: How to capture HTTP headers on Safari.
 
@@ -4861,13 +4924,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/choosing-between-private-service-edge-and-virtual-service-edge-internet-saas","lastmod":"2026-09-25T21:06Z","nid":"1401146"} -->
+<!-- ZS-ARTICLE {"url":"/zia/choosing-between-private-service-edge-and-virtual-service-edge-internet-saas","lastmod":"2026-12-02T06:15Z","nid":"1401146"} -->
 ## Choosing Between Private Service Edge and Virtual Service Edge for Internet & SaaS
 
 - Source: https://help.zscaler.com/zia/choosing-between-private-service-edge-and-virtual-service-edge-internet-saas
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Traffic Forwarding > Service Edges > Choosing Between Private Service Edge and Virtual Service Edge for Internet & SaaS
-- Last modified: 2026-09-25T21:06Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Service Edges > Choosing Between Private Service Edge and Virtual Service Edge for Internet & SaaS
+- Last modified: 2026-12-02T06:15Z
 - Summary: Information on the differences between Private Service Edge and Virtual Service Edge for Internet & SaaS (ZIA).
 
 Zscaler can extend its patented cloud architecture to an organization's premises by providing Private Service Edge and Virtual Service Edge for Internet & SaaS (ZIA). These platforms are part of the Zscaler cloud and perform the same service as the [Public Service Edge for Internet & SaaS](https://help.zscaler.com/zia/about-public-service-edges).
@@ -4883,9 +4946,9 @@ Although they both provide the full benefits of the Zscaler cloud, there are sti
 
 | **Private Service Edges** | **Virtual Service Edges** |
 | --- | --- |
-| Private Service Edges are devices installed in your organization's data center. They function as a full-featured Public Service Edge dedicated to your organization's traffic. To learn more, see [Understanding Private Service Edge for Internet & SaaS](https://help.zscaler.com/zia/understanding-private-service-edge). | Virtual Service Edges use a virtual machine (VM) to function as a full-featured Public Service Edge dedicated to your organization's traffic. To learn more, see [About Virtual Service Edges for Internet & SaaS](https://help.zscaler.com/zia/about-virtual-service-edges-internet-saas). |
+| Private Service Edges are devices installed in your organization's service location. They function as a full-featured Public Service Edge dedicated to your organization's traffic. To learn more, see [Understanding Private Service Edge for Internet & SaaS](https://help.zscaler.com/zia/understanding-private-service-edge). | Virtual Service Edges use a virtual machine (VM) to function as a full-featured Public Service Edge dedicated to your organization's traffic. To learn more, see [About Virtual Service Edges for Internet & SaaS](https://help.zscaler.com/zia/about-virtual-service-edges-internet-saas). |
 | **Benefits** Full benefits of the Zscaler cloud.; Good choice for high throughput, especially when the overall uplink throughput traffic is above 1 Gbps.; Support remote user traffic.; Have the inbuilt ability to perform SSL inspection. | **Benefits** Full benefits of the Zscaler cloud.; Easy to deploy.; Can handle remote user traffic. To learn more, see [Traffic from Home Users](https://help.zscaler.com/zia/forwarding-traffic-virtual-service-edges-internet-saas#traffic-from-home-user).; Flexible deployment in the DMZ, your internal network, or in the public cloud.; Virtual form factor that is horizontally scalable.; Instantly available, with no need to wait for shipping.; No need to use or purchase public IPs.; Built-in load balancer. |
-| **Requirements** You must have at least two Private Service Edges for redundancy.; You must install and maintain the devices in your data centers.; Cloud Operations configures, maintains, and monitors the Private Service Edge. To learn more, see [Maintenance Support for Private Service Edge for Internet & SaaS](https://help.zscaler.com/zia/terms-and-conditions-private-service-edge).; Zscaler provides hardware and software for Private Service Edge. | **Requirements** You must deploy them either in clusters or standalone for production.; You are responsible for the deployment, configuration, and maintenance. However, upgrades are automatic.; An SSL acceleration card is recommended for deployments requiring a throughput of 100 Mbps or more in order to perform SSL inspection on Virtual Service Edges. To learn more, refer to [Marvell documentation](https://www.marvell.com/documents/zp00wx3p3215m8sbzykb/).; You provide the hardware and hypervisor, while Zscaler provides the Zscaler host software that runs on the VMs. |
+| **Requirements** You must have at least two Private Service Edges for redundancy.; You must install and maintain the devices in your service locations.; Cloud Operations configures, maintains, and monitors the Private Service Edge. To learn more, see [Maintenance Support for Private Service Edge for Internet & SaaS](https://help.zscaler.com/zia/terms-and-conditions-private-service-edge).; Zscaler provides hardware and software for Private Service Edge. | **Requirements** You must deploy them either in clusters or standalone for production.; You are responsible for the deployment, configuration, and maintenance. However, upgrades are automatic.; An SSL acceleration card is recommended for deployments requiring a throughput of 100 Mbps or more in order to perform SSL inspection on Virtual Service Edges. To learn more, refer to [Marvell documentation](https://www.marvell.com/documents/zp00wx3p3215m8sbzykb/).; You provide the hardware and hypervisor, while Zscaler provides the Zscaler host software that runs on the VMs. |
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -5111,13 +5174,13 @@ The following tables list the benefits and requirements for the 7 supported auth
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/choosing-traffic-forwarding-methods","lastmod":"2026-06-02T22:41Z","nid":"1398846"} -->
+<!-- ZS-ARTICLE {"url":"/zia/choosing-traffic-forwarding-methods","lastmod":"2026-12-02T06:15Z","nid":"1398846"} -->
 ## Choosing Traffic Forwarding Methods
 
 - Source: https://help.zscaler.com/zia/choosing-traffic-forwarding-methods
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Choosing Traffic Forwarding Methods
-- Last modified: 2026-06-02T22:41Z
+- Last modified: 2026-12-02T06:15Z
 - Summary: Information on traffic forwarding mechanisms that organizations can combine to forward traffic to the Zscaler service.
 
 Zscaler supports the following traffic forwarding mechanisms. Depending on your environment and requirements, you can choose one or a combination of the following traffic forwarding methods. Zscaler recommends that you use a combination of tunneling, PAC files, Zscaler Client Connector, and Zscaler Cloud Connector to forward traffic to the Zscaler service. To learn more, see [Best Practices for Traffic Forwarding](https://help.zscaler.com/zia/best-practices-traffic-forwarding).
@@ -5144,7 +5207,7 @@ To learn more about Zscaler Client Connector, see [What Is Zscaler Client Connec
 
 To learn more about configuring Zscaler Client Connector, see [Step-by-Step Configuration Guide for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/step-step-configuration-guide-zscaler-client-connector).
 
-A GRE tunnel can be used for forwarding internet-bound traffic from your corporate network to the Zscaler service. If your organization has an internal router or switch that supports GRE and its egress port has a static address, you can configure a GRE tunnel. To learn more, see [Understanding Generic Routing Encapsulation (GRE)](https://help.zscaler.com/zia/understanding-generic-routing-encapsulation-gre). Zscaler recommends that you configure two GRE tunnels from an internal router behind the firewall to the Public Service Edges for Internet & SaaS (ZIA): a primary tunnel to a Public Service Edge in one data center and a secondary tunnel to a Public Service Edge in another data center. These deployments provide visibility into internal IP addresses, which can be used for security policies and logging.
+A GRE tunnel can be used for forwarding internet-bound traffic from your corporate network to the Zscaler service. If your organization has an internal router or switch that supports GRE and its egress port has a static address, you can configure a GRE tunnel. To learn more, see [Understanding Generic Routing Encapsulation (GRE)](https://help.zscaler.com/zia/understanding-generic-routing-encapsulation-gre). Zscaler recommends that you configure two GRE tunnels from an internal router behind the firewall to the Public Service Edges for Internet & SaaS (ZIA): a primary tunnel to a Public Service Edge in one service location and a secondary tunnel to a Public Service Edge in another service location. These deployments provide visibility into internal IP addresses, which can be used for security policies and logging.
 
 | Benefits | Limitations |
 | --- | --- |
@@ -5156,7 +5219,7 @@ A GRE tunnel can be used for forwarding internet-bound traffic from your corpora
 
 To learn more about setting up GRE tunnels, see [Configuring GRE Tunnels](https://help.zscaler.com/zia/configuring-gre-tunnels).
 
-IPSec is a suite of protocols that provide network-layer security to a virtual private network (VPN). If your router does not support GRE or if you use dynamic IP addresses, you can configure IPSec VPN tunnels. To learn more, see [Understanding IPSec VPNs](https://help.zscaler.com/zia/understanding-ipsec-vpns). Zscaler recommends that you configure two IPSec tunnels from an internal router behind the firewall to the Public Service Edges: a primary tunnel to a Public Service Edge in one data center and a secondary tunnel to a Public Service Edge in another data center. These deployments provide visibility into internal IP addresses, which can be used for security policies and logging.
+IPSec is a suite of protocols that provide network-layer security to a virtual private network (VPN). If your router does not support GRE or if you use dynamic IP addresses, you can configure IPSec VPN tunnels. To learn more, see [Understanding IPSec VPNs](https://help.zscaler.com/zia/understanding-ipsec-vpns). Zscaler recommends that you configure two IPSec tunnels from an internal router behind the firewall to the Public Service Edges: a primary tunnel to a Public Service Edge in one service location and a secondary tunnel to a Public Service Edge in another service location. These deployments provide visibility into internal IP addresses, which can be used for security policies and logging.
 
 | Benefits | Limitations |
 | --- | --- |
@@ -5190,7 +5253,7 @@ Proxy chaining involves forwarding traffic from one proxy server to another. It'
 
 To learn how to configure proxy chaining, see [Configuring Proxy Chaining](https://help.zscaler.com/zia/configuring-proxy-chaining).
 
-Zscaler Cloud Connector works similarly to Zscaler Client Connector, using software-defined networking (SDN) principles. It relies on a unified Zero Trust Architecture for connectivity, security, and access to the Zscaler cloud. It works by establishing zero trust access for server-to-server traffic, east-west traffic in a public cloud, IT/OT networks, and data centers. Cloud Connector simplifies traffic forwarding to the Zscaler service by securing server access to the internet and providing highly secure and simplified access to the Zscaler cloud. Using Cloud Connector, you can forward specific web traffic or application traffic through the Zscaler cloud.
+Zscaler Cloud Connector works similarly to Zscaler Client Connector, using software-defined networking (SDN) principles. It relies on a unified Zero Trust Architecture for connectivity, security, and access to the Zscaler cloud. It works by establishing zero trust access for server-to-server traffic, east-west traffic in a public cloud, IT/OT networks, and service locations. Cloud Connector simplifies traffic forwarding to the Zscaler service by securing server access to the internet and providing highly secure and simplified access to the Zscaler cloud. Using Cloud Connector, you can forward specific web traffic or application traffic through the Zscaler cloud.
 
 To learn more, see [What Is Zscaler Cloud Connector?](https://help.zscaler.com/cloud-branch-connector/what-zscaler-cloud-connector)
 
@@ -5202,13 +5265,13 @@ To learn more, see [What Is Zscaler Cloud Connector?](https://help.zscaler.com/c
 
 To learn more about configuring Cloud Connector, see [Step-by-Step Configuration Guide for Zscaler Cloud Connector](https://help.zscaler.com/cloud-branch-connector/step-step-configuration-guide-zscaler-cloud-connector).
 
-​Zscaler Branch Connector is a virtual machine (VM) that simplifies traffic forwarding to Zscaler services. It relies on Zscaler Zero Trust Exchange (ZTE) to ensure fast and secure access to the internet and private applications through a direct-to-cloud architecture. Branch Connector streamlines traffic forwarding by establishing direct branch-to-internet and branch-to-private app connections using a full proxy architecture. All branch traffic is forwarded directly to ZTE, where Internet & SaaS or Private Access policies are applied for security inspection and then the traffic is forwarded to any destination. This architecture reduces the network attack surface and ensures efficient communication between branch offices and data centers.
+​Zscaler Branch Connector is a virtual machine (VM) that simplifies traffic forwarding to Zscaler services. It relies on Zscaler Zero Trust Exchange (ZTE) to ensure fast and secure access to the internet and private applications through a direct-to-cloud architecture. Branch Connector streamlines traffic forwarding by establishing direct branch-to-internet and branch-to-private app connections using a full proxy architecture. All branch traffic is forwarded directly to ZTE, where Internet & SaaS or Private Access policies are applied for security inspection and then the traffic is forwarded to any destination. This architecture reduces the network attack surface and ensures efficient communication between branch offices and service locations.
 
 To learn more, see [What Is Zscaler Branch Connector?](https://help.zscaler.com/cloud-branch-connector/what-zscaler-branch-connector)
 
 | Benefits | Limitations |
 | --- | --- |
-| Provides seamless connectivity from private applications to the internet.; Enables ZTE everywhere, monitoring users, devices, servers, Internet of Things (IoT), and Operational Technology (OT).; Ensures a secure connection between branches, data center, multi-cloud, and SaaS applications that enables east-west segmentation, preventing lateral threat movement.; Reduces attack surfaces by connecting branch offices and the data centers directly through ZTE.; Provides visibility over device health and traffic monitoring information.; Applies fine-grained forwarding policies for internet and private application traffic using Internet & SaaS, Private Access, or Direct, bypassing Zscaler services.; Ensures automatic fail over with N+1 redundancy.; Eliminates legacy castle-and-moat architecture. Legacy products such as Squid proxies, NAT gateways, IPS, etc. are not required. | If a public IP address is mapped to the user's location, then some of the location-based policies such as Firewall, Forwarding Control, and DNS apply to the user's Zscaler Client Connector traffic.; Complexity in large deployments of Zero Trust SD-WAN as Branch Connector VMs. |
+| Provides seamless connectivity from private applications to the internet.; Enables ZTE everywhere, monitoring users, devices, servers, Internet of Things (IoT), and Operational Technology (OT).; Ensures a secure connection between branches, service location, multi-cloud, and SaaS applications that enables east-west segmentation, preventing lateral threat movement.; Reduces attack surfaces by connecting branch offices and the service locations directly through ZTE.; Provides visibility over device health and traffic monitoring information.; Applies fine-grained forwarding policies for internet and private application traffic using Internet & SaaS, Private Access, or Direct, bypassing Zscaler services.; Ensures automatic fail over with N+1 redundancy.; Eliminates legacy castle-and-moat architecture. Legacy products such as Squid proxies, NAT gateways, IPS, etc. are not required. | If a public IP address is mapped to the user's location, then some of the location-based policies such as Firewall, Forwarding Control, and DNS apply to the user's Zscaler Client Connector traffic.; Complexity in large deployments of Zero Trust SD-WAN as Branch Connector VMs. |
 | **Requirements** |  |
 | The Branch Connector users must be provisioned on the Zscaler service for them to authenticate. If you are using Private Access, ensure that your organization’s DNS traffic goes through Branch Connector. |  |
 
@@ -5217,16 +5280,16 @@ To learn more about configuring Branch Connector, see [Step-by-Step Configuratio
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/cipa-compliance-report","lastmod":"2026-09-16T08:21Z","nid":"1401296"} -->
+<!-- ZS-ARTICLE {"url":"/zia/cipa-compliance-report","lastmod":"2026-12-03T06:22Z","nid":"1401296"} -->
 ## CIPA Compliance Report
 
 - Source: https://help.zscaler.com/zia/cipa-compliance-report
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Dashboard & Analytics > Reports > CIPA Compliance Report
-- Last modified: 2026-09-16T08:21Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > CIPA Compliance Report
+- Last modified: 2026-12-03T06:22Z
 - Summary: Information about the CIPA Compliance Report, which shows who and what is blocked from accessing obscene or harmful material.
 
-The CIPA Compliance Report is an interactive report that provides information on the top URL categories that are blocked from the Legal Liability class, and the top users and domains blocked from accessing obscene or harmful material. To learn more, see [Understanding CIPA Compliance](https://zia/understanding-cipa-compliance).
+The CIPA Compliance Report is an interactive report that provides information on the top URL categories that are blocked from the Legal Liability class, and the top users and domains blocked from accessing obscene or harmful material. To learn more, see [Understanding CIPA Compliance](https://help.zscaler.com/zia/understanding-cipa-compliance).
 
 To display the CIPA Compliance Report within Interactive Reports, you must have CIPA Compliance enabled within Advanced Policy Settings. To learn more, see [Configuring Advanced URL Policy Settings](https://help.zscaler.com/zia/configuring-advanced-url-policy-settings).
 
@@ -5559,8 +5622,8 @@ For rules that are configured with an action other than Confirm (i.e., Allow, Bl
 ## Configuring Advanced NSS Settings
 
 - Source: https://help.zscaler.com/zia/configuring-advanced-nss-settings
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Nanolog Streaming Service > NSS Deployment Guides > Configuring Advanced NSS Settings
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Deployment Guides > Configuring Advanced NSS Settings
 - Last modified: 2026-09-18T18:06Z
 - Summary: How to deploy NSS in cases where you have specific requirements or restrictions.
 
@@ -6009,13 +6072,13 @@ Zscaler's DLP inspection and prompt capture capabilities are currently limited t
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-advanced-settings","lastmod":"2026-11-29T06:06Z","nid":"1399146"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-advanced-settings","lastmod":"2026-12-06T06:06Z","nid":"1399146"} -->
 ## Configuring Advanced Settings
 
 - Source: https://help.zscaler.com/zia/configuring-advanced-settings
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Configuring Advanced Settings
-- Last modified: 2026-11-29T06:06Z
+- Last modified: 2026-12-06T06:06Z
 - Summary: Information on how to configure the Advanced Settings page in the Zscaler Admin Console.
 
 On the Advanced Settings page in the Zscaler Admin Console, you can configure settings for a variety of Zscaler service features.
@@ -6262,13 +6325,13 @@ The transactions are, however, made distinct using the **Configuration** column 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-advanced-threat-protection-policy","lastmod":"2026-11-13T18:31Z","nid":"1398741"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-advanced-threat-protection-policy","lastmod":"2026-12-04T09:01Z","nid":"1398741"} -->
 ## Configuring the Advanced Threat Protection Policy
 
 - Source: https://help.zscaler.com/zia/configuring-advanced-threat-protection-policy
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Advanced Threat Protection > Configuring the Advanced Threat Protection Policy
-- Last modified: 2026-11-13T18:31Z
+- Last modified: 2026-12-04T09:01Z
 - Summary: How to configure the Advanced Threat Protection policy, which protects traffic from fraud, unauthorized communication, and malicious objects and scripts.
 
 Hackers routinely embed malicious scripts and applications not only on their own websites but on legitimate websites that they have hacked, as well. To ensure your organization's web security, the Zscaler service can identify a variety of these objects and scripts and prevent them from downloading to the end user's browser. Zscaler does this by using a combination of methods to detect various phishing techniques, including signature-based and AI/ML models, and offers protection against URL-based phishing techniques, such as typosquatting, punycode, character substitution, domain hijacking, and many more. Zscaler also offers the Advanced Threats Protection policy which protects your traffic from fraud, unauthorized communication, and other malicious objects and scripts.
@@ -6303,6 +6366,7 @@ To configure the Advanced Threat Protection policy:
 - P2P File Sharing Protection
 - P2P Anonymizer Protection
 - P2P VoIP Protection
+- Content Anomaly Protection
 
 If Traffic Capture is enabled, the **Capture** option appears when **Block** is selected. To capture web and non-web [threat category](https://help.zscaler.com/zia/about-threat-categories) traffic with the **Allow** and **Block** actions, see [Configuring the IPS Control Policy](https://help.zscaler.com/zia/configuring-ips-control-policy). Captured traffic is stored in PCAP files for later analysis. To enable Traffic Capture for this policy, see [Configuring Traffic Capture Settings](https://help.zscaler.com/zia/configuring-traffic-capture-settings).
 
@@ -6357,6 +6421,8 @@ Unauthorized communications refer to IRC tunneling applications and "anonymizer"
 - **SSH Tunneling**:Choose to **Allow** or **Block**.This refers to SSH traffic being tunneled over HTTP/S.
 - **Anonymizers**:Choose to **Allow** or **Block**applications and methods used to obscure the destination and the content accessed by the user. The use of anonymizers might enable users to bypass policies that control access to websites and internet resources.
 - **WPAD Protocol**: Choose to **Allow**or **Block**the use of the Web Proxy Auto-Discovery (WPAD) protocol from external sources to automatically discover proxy settings by locating a PAC file via DHCP or DNS queries.
+- **Rogue or Vulnerable MCP Servers**: Choose to **Allow**or **Block**connections to Model Context Protocol (MCP) servers. The **Threat Name** column in the Web Insights Logs displays if the connection was identified as malicious, rogue, or vulnerable.
+- **Agentic AI Downloads**: Choose to **Allow**or **Block** communication with Agentic AI tools. This does not affect any tools that are already downloaded.
 
 Cross-Site Scripting (XSS) attacks are a type of injection in which malicious scripts are injected into otherwise benign and trusted websites. XSS includes the following:
 
@@ -6378,6 +6444,10 @@ To fully block Tor usage, you must set the **Tor** toggle to **Block** and then 
 P2P VoIP lists several popular Voices over Internet Protocol (VoIP) applications. While VoIP can be encouraged for its telephone cost savings, it can also be discouraged because of the high bandwidth usage associated with it.
 
 Google Hangouts has been deprecated by Google and replaced by Google Chat. To locate controls for Google Chat and other cloud applications, go to **Data Security**> **Inline CASB**> **SaaS/Cloud App Policy**, and select an **Instant Messaging Rule**to edit. To learn more, see [Adding an Instant Messaging Rule for Cloud App Control](https://help.zscaler.com/zia/adding-instant-messaging-rule-cloud-app-control).
+
+To provide control over how suspicious detections and content anomalies are enforced in your environment, you can enable Content Anomaly Protection. Content Anomaly Protection provides suspicious detection alerts for traffic that is identified as suspicious. When a detection occurs, the service generates a detection event and records the configured action. An alert does not mean that the traffic is confirmed malicious. Choose the action that fits your organization’s risk tolerance and operational needs.
+
+**Suspicious Detection**: Choose whether to **Allow**or **Block**traffic that matches suspicious detections. Suspicious Detections identify potential payload evasion by detecting discrepancies between Content-Type headers and their actual bodies.
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -6577,13 +6647,13 @@ To learn more, see [URL Format Guidelines](https://help.zscaler.com/zia/url-form
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-attack-surface-report-notification","lastmod":"2026-09-18T04:25Z","nid":"1401991"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-attack-surface-report-notification","lastmod":"2026-12-03T06:42Z","nid":"1401991"} -->
 ## Configuring the Attack Surface Report Notification
 
 - Source: https://help.zscaler.com/zia/configuring-attack-surface-report-notification
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > Configuring the Attack Surface Report Notification
-- Last modified: 2026-09-18T04:25Z
+- Last modified: 2026-12-03T06:42Z
 - Summary: Information on how to configure the Attack Surface Report notification.
 
 The [Attack Surface Report](https://help.zscaler.com/zia/attack-surface-report) notification keeps you posted on the latest available report for download by sending an email notification to the configured email address.
@@ -6592,7 +6662,7 @@ To configure an email notification:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Analytics** > **Reports** > **Attack Surface Report**.
 2. Click **Notify**. The **Notify** window appears.
-3. In the **Notify** window, enter the email address in the **Email Address** field, then click **Add Items**. You can enter multiple entries. Press Enter after each entry, then click **Add Items**. For item lists, you can view up to 32 items; filter the list by searching for a word, phrase, or number contained in an item; and remove all items from the list (**Remove All**) or only specific items from the list (**X**).
+3. In the **Notify** window, enter the email address in the **Email Address** field, then click **Add Items**. You can enter multiple entries. Press `Enter` after each entry, then click **Add Items**. For item lists, you can view up to 32 items; filter the list by searching for a word, phrase, or number contained in an item; and remove all items from the list (**Remove All**) or only specific items from the list (**X**).
 4. Click **Submit**.
 
 [Image: Notify window with a list of email addresses to choose from]
@@ -6600,13 +6670,13 @@ To configure an email notification:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-azure-vwan-locations","lastmod":"2026-10-29T21:06Z","nid":"1400941"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-azure-vwan-locations","lastmod":"2026-12-02T06:13Z","nid":"1400941"} -->
 ## Configuring Azure Virtual WAN Locations
 
 - Source: https://help.zscaler.com/zia/configuring-azure-vwan-locations
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Location Management > Configuring Azure Virtual WAN Locations
-- Last modified: 2026-10-29T21:06Z
+- Last modified: 2026-12-02T06:13Z
 - Summary: How to sync Microsoft Azure Virtual WAN (VWAN) hubs, as well as set up their tunnel configurations, locations, and VPN credentials information for the Zscaler service.
 
 To configure an Azure Virtual WAN (VWAN) location:
@@ -6633,7 +6703,7 @@ When you start the configuration, the status changes to **In Progress**. During 
 
 1. Check with Azure to obtain hub configuration information.
 
-- Find the closest Zscaler data center (DC) and configure the hub to create an outbound tunnel to that DC.
+- Find the closest Zscaler service location (DC) and configure the hub to create an outbound tunnel to that DC.
 - Fetch the IPSec pre-shared key for the VPN site from the hub.
 - Provision the hub's IP address for the proper Zscaler cloud and organization.
 - Create the VPN credentials using the IPSec pre-shared key associated to the VPN site and the hub's IP address.
@@ -7064,13 +7134,13 @@ In addition to the notification text configured here, the quarantine notificatio
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-browser-eun-template","lastmod":"2026-09-15T12:41Z","nid":"1487361"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-browser-eun-template","lastmod":"2026-12-02T23:10Z","nid":"1487361"} -->
 ## Configuring Browser EUN Template
 
 - Source: https://help.zscaler.com/zia/configuring-browser-eun-template
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > End User Notifications (EUNs) > Browser EUNs > Templates > Configuring Browser EUN Template
-- Last modified: 2026-09-15T12:41Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > End User Notifications (EUNs) > Browser EUNs > Templates > Configuring Browser EUN Template
+- Last modified: 2026-12-02T23:10Z
 - Summary: Information on how to customize the browser EUN template for the Cloud App Control and URL Filtering policy rules.
 
 You can configure the browser End User Notification (EUN) templates with custom block and caution messages. To display the EUN for a specific Cloud App Control Policy rule, URL Filtering rule, or File Type Control rule, select the respective [notification template](https://help.zscaler.com/zia/about-browser-eun-template) configured for that particular rule. To learn more, see [Configuring the URL Filtering Policy](https://help.zscaler.com/zia/configuring-url-filtering-policy), [Adding Rules to the Cloud App Control Policy](https://help.zscaler.com/zia/adding-rules-cloud-app-control-policy), and [Configuring the File Type Control Policy](https://help.zscaler.com/zia/configuring-file-type-control-policy).
@@ -7086,7 +7156,7 @@ To add a browser EUN template:
   1. Under **General**:
     - **Name**: Enter a unique name for the custom message.
     - **Channel**: Select the policy type (**Cloud App Control**, **URL Filtering**, or **File Type Control**) to which the notification message is added.
-  2. Under **Messages**, enter text to customize the **Block** and **Caution** notification messages that appear when an end user's activity triggers a Cloud App Control policy, URL Filtering rule, or File Type Control policy. The **Reset All** option allows you to restore the default notification messages provided by the service. **Caution Interval**: Choose how often the service displays the **Caution** notification when a user is browsing a restricted site. For example, if you choose **5 minutes**, the service displays the **Caution** notification every 5 minutes while the user is browsing a restricted site. The recommended setting for complex websites (e.g., social networking sites) is at least 5 minutes. As another example, if a URL Filtering rule is configured with the **Caution** action for multiple URL categories (e.g., Travel and Online Shopping) and the caution interval is set to **15 minutes**, the caution interval is applied to URLs across the categories, and the service displays the **Caution** notification when a user accesses a URL in either of the two categories for the first time. However, the service does not show the **Caution** notification for any other URLs that the user accesses in either category until 15 minutes have elapsed. You can set one of the following time intervals as a caution interval: **30 seconds**, **1 minute**, **5 minutes**, **15 minutes**, **1 hour**, **6 hours**, **8 hours**, **12 hours**, **1 day**, **2 days**, **3 days**, **4 days**, **5 days**, **6 days**, or **7 days**. The Zscaler service displays the **Caution** notification in an interval configured in a custom message if that message is associated with a Cloud App Control policy, URL Filtering rule, or File Type Control policy. If not, the service displays the **Caution** notification based on the caution interval configured on the **Global EUN Configuration** tab. If you have **Enforce Authentication** disabled for a location or sublocation, then you must select **Enable Caution** for the location, and set the **Caution Interval** to be greater than 1 minute to allow the service to display **Caution** notifications to unauthenticated users. To learn more, see [Configuring Locations](https://help.zscaler.com/zia/configuring-locations#EnforceAuthentication).; The EUN is supported for either the Block or Caution action in the [Cloud App Control policy](https://help.zscaler.com/zia/adding-rules-cloud-app-control-policy), [URL Filtering rule](https://help.zscaler.com/zia/configuring-url-filtering-policy), or [File Type Control policy](https://help.zscaler.com/zia/configuring-file-type-control-policy).
+  2. Under **Messages**, select your preferred language for the customized notificationmessagesfrom the **Language** drop-down menu. The default language is **English**. Enter text to customize the **Block** and **Caution** notification messages that appear when an end user's activity triggers a Cloud App Control policy, URL Filtering rule, or File Type Control policy. The **Reset All** option allows you to restore the default notification messages provided by the service. **Caution Interval**: Choose how often the service displays the **Caution** notification when a user is browsing a restricted site. For example, if you choose **5 minutes**, the service displays the **Caution** notification every 5 minutes while the user is browsing a restricted site. The recommended setting for complex websites (e.g., social networking sites) is at least 5 minutes. As another example, if a URL Filtering rule is configured with the **Caution** action for multiple URL categories (e.g., Travel and Online Shopping) and the caution interval is set to **15 minutes**, the caution interval is applied to URLs across the categories, and the service displays the **Caution** notification when a user accesses a URL in either of the two categories for the first time. However, the service does not show the **Caution** notification for any other URLs that the user accesses in either category until 15 minutes have elapsed. You can set one of the following time intervals as a caution interval: **30 seconds**, **1 minute**, **5 minutes**, **15 minutes**, **1 hour**, **6 hours**, **8 hours**, **12 hours**, **1 day**, **2 days**, **3 days**, **4 days**, **5 days**, **6 days**, or **7 days**. The Zscaler service displays the **Caution** notification in an interval configured in a custom message if that message is associated with a Cloud App Control policy, URL Filtering rule, or File Type Control policy. If not, the service displays the **Caution** notification based on the caution interval configured on the **Global EUN Configuration** tab. If you have **Enforce Authentication** disabled for a location or sublocation, then you must select **Enable Caution** for the location, and set the **Caution Interval** to be greater than 1 minute to allow the service to display **Caution** notifications to unauthenticated users. To learn more, see [Configuring Locations](https://help.zscaler.com/zia/configuring-locations#EnforceAuthentication).; The EUN is supported for either the Block or Caution action in the [Cloud App Control policy](https://help.zscaler.com/zia/adding-rules-cloud-app-control-policy), [URL Filtering rule](https://help.zscaler.com/zia/configuring-url-filtering-policy), or [File Type Control policy](https://help.zscaler.com/zia/configuring-file-type-control-policy).
   3. Under **Additional Information**, select the information that must be displayed in the notification for the following policy type:
     - Cloud App Control
     - URL Filtering
@@ -7257,8 +7327,8 @@ After you have created a custom file type, you can add it to your File Type Cont
 ## Configuring Custom IPS Signature Rules
 
 - Source: https://help.zscaler.com/zia/configuring-custom-ips-signature-rules
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Firewall > IPS Control > Configuring Custom IPS Signature Rules
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Firewall > IPS Control > Configuring Custom IPS Signature Rules
 - Last modified: 2026-09-24T00:43Z
 - Summary: Information on end-to-end configuration workflow for custom IPS signature rules, including how to add, validate, and enable custom IPS signature rules in the Zscaler Admin Console.
 
@@ -7492,13 +7562,13 @@ Admin A has a Location Group scope of England. The England location group contai
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-data-rest-scanning-dlp-policy-content-inspection","lastmod":"2026-11-23T23:48Z","nid":"1529452"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-data-rest-scanning-dlp-policy-content-inspection","lastmod":"2026-11-30T03:46Z","nid":"1529452"} -->
 ## Configuring the Data at Rest Scanning DLP Policy with Content Inspection
 
 - Source: https://help.zscaler.com/zia/configuring-data-rest-scanning-dlp-policy-content-inspection
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > SaaS Security > Data at Rest Scanning Policies > Configuring the Data at Rest Scanning DLP Policy with Content Inspection
-- Last modified: 2026-11-23T23:48Z
+- Last modified: 2026-11-30T03:46Z
 - Summary: How to configure Zscaler SaaS Security Data at Rest Scanning DLP policy rules using Zscaler DLP engines for content inspection.
 
 The SaaS Security Data at Rest Scanning [Data Loss Prevention (DLP)](https://help.zscaler.com/zia/about-data-rest-scanning-dlp) policy allows you to create rules to discover and protect sensitive data at rest in sanctioned SaaS applications. You can use the Zscaler DLP engines to detect data, specify actions based on tenant type, and notify your organization's auditor when a user's transaction triggers a SaaS Security Data at Rest Scanning DLP rule.
@@ -8381,16 +8451,16 @@ To create exceptions for source code repository applications:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-dedicated-ip-gateways","lastmod":"2026-09-15T05:24Z","nid":"1499511"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-dedicated-ip-gateways","lastmod":"2026-12-02T06:16Z","nid":"1499511"} -->
 ## Configuring Dedicated IP Gateways
 
 - Source: https://help.zscaler.com/zia/configuring-dedicated-ip-gateways
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Forwarding Control > Dedicated IP > Zscaler-Managed Dedicated IP > Configuring Dedicated IP Gateways
-- Last modified: 2026-09-15T05:24Z
+- Last modified: 2026-12-02T06:16Z
 - Summary: Information on configuring the Dedicated IP gateways in the Zscaler Admin Console.
 
-You can create gateways with primary and secondary data centers to forward traffic to specific destinations. Only the data centers available on the [IP Addresses](https://help.zscaler.com/zia/about-dedicated-ip-addresses) page (i.e., the data centers that have a dedicated IP address assigned to your organization) can be selected as the primary and secondary data centers. By default, the primary data center is used to forward all traffic to the destination and the secondary data center acts as a backup.
+You can create gateways with primary and secondary service locations to forward traffic to specific destinations. Only the service locations available on the [IP Addresses](https://help.zscaler.com/zia/about-dedicated-ip-addresses) page (i.e., the service locations that have a dedicated IP address assigned to your organization) can be selected as the primary and secondary service locations. By default, the primary service location is used to forward all traffic to the destination and the secondary service location acts as a backup.
 
 The configured gateways are used when creating a [Forwarding rule](https://help.zscaler.com/zia/configuring-forwarding-policy) to forward traffic to a dedicated egress IP address.
 
@@ -8403,8 +8473,8 @@ To configure a gateway:
 3. Click **Add Gateway**. The **Add Gateway** drawer appears.
 4. In the **Add Gateway** drawer: See image.
   - **Name**: Enter a name for the gateway.
-  - **Primary DC**: From the drop-down menu, select the location of the primary data center. This field lists only the data centers for which a dedicated IP address is provisioned by Zscaler.
-  - **Secondary DC**: From the drop-down menu, select the location for the secondary data center. This field lists only the data centers for which a dedicated IP address is provisioned by Zscaler. Select **Auto**to allow the Zscaler service to automatically assign a data center based on geographical proximity to the Public Service Edge for Internet & SaaS (ZIA) servicing the traffic.
+  - **Primary DC**: From the drop-down menu, select the location of the primary service location. This field lists only the service locations for which a dedicated IP address is provisioned by Zscaler.
+  - **Secondary DC**: From the drop-down menu, select the location for the secondary service location. This field lists only the service locations for which a dedicated IP address is provisioned by Zscaler. Select **Auto**to allow the Zscaler service to automatically assign a service location based on geographical proximity to the Public Service Edge for Internet & SaaS (ZIA) servicing the traffic.
   - **Description**: (Optional) Enter additional notes or information about the gateway.
 5. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
 
@@ -8531,8 +8601,8 @@ Depending on the [Synchronization Frequency](https://help.zscaler.com/zia/config
 ## Configuring the Default Sandbox Rule
 
 - Source: https://help.zscaler.com/zia/configuring-default-sandbox-rule
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Sandbox > Configuring the Default Sandbox Rule
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Sandbox > Configuring the Default Sandbox Rule
 - Last modified: 2026-10-29T08:57Z
 - Summary: How to configure the default Zscaler Sandbox rule in the Zscaler Admin Console.
 
@@ -8628,8 +8698,8 @@ If a file doesn't match the criteria of the default Sandbox rule, then the file 
 ## Configuring Destination IP Groups
 
 - Source: https://help.zscaler.com/zia/configuring-destination-ip-groups
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Firewall > Firewall Policy Resources > Configuring Destination IP Groups
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Firewall > Firewall Policy Resources > Configuring Destination IP Groups
 - Last modified: 2026-10-28T16:18Z
 - Summary: How to group together destination IP addresses or FQDNs, countries, and URL categories using destination groups for use in Internet & SaaS (ZIA) Firewall policies.
 
@@ -8767,8 +8837,8 @@ zscalerbeta.net
 ## Configuring DLP Advanced Settings
 
 - Source: https://help.zscaler.com/zia/configuring-dlp-advanced-settings
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Data Loss Prevention > Configuring DLP Advanced Settings
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > Configuring DLP Advanced Settings
 - Last modified: 2026-11-08T06:06Z
 - Summary: How to configure Data Loss Prevention (DLP) Advanced Settings in the Zscaler Admin Console.
 
@@ -9022,8 +9092,8 @@ If you are configuring with Workflow Automation, two different buckets were crea
 ## Configuring DLP Cloud-to-Cloud Incident Forwarding for Google Cloud
 
 - Source: https://help.zscaler.com/zia/configuring-dlp-cloud-cloud-incident-forwarding-for-google-cloud
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Data Loss Prevention > DLP Incident Receiver > Cloud to Cloud Incident Forwarding > Configuring DLP Cloud-to-Cloud Incident Forwarding for Google Cloud
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Incident Receiver > Cloud to Cloud Incident Forwarding > Configuring DLP Cloud-to-Cloud Incident Forwarding for Google Cloud
 - Last modified: 2026-11-13T12:42Z
 - Summary: Information on how to configure cloud storage to set up for Cloud-to-Cloud Incident Forwarding for Google Cloud.
 
@@ -9931,13 +10001,13 @@ The attached content triggered an Endpoint DLP rule for your organization.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-dlp-policy-rules-content-inspection","lastmod":"2026-11-29T06:06Z","nid":"1400121"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-dlp-policy-rules-content-inspection","lastmod":"2026-12-06T06:06Z","nid":"1400121"} -->
 ## Configuring DLP Policy Rules with Content Inspection
 
 - Source: https://help.zscaler.com/zia/configuring-dlp-policy-rules-content-inspection
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > Configuring DLP Policy Rules with Content Inspection
-- Last modified: 2026-11-29T06:06Z
+- Last modified: 2026-12-06T06:06Z
 - Summary: How to configure a Data Loss Prevention (DLP) policy for the Zscaler service using Zscaler DLP engines.
 
 This article does not apply to organizations with Evaluate All Rules mode enabled. To learn more, see [Configuring DLP Policy Rules with Evaluate All Rules Mode Enabled](https://help.zscaler.com/zia/configuring-dlp-policy-rules-evaluate-all-rules-mode-enabled).
@@ -10106,13 +10176,13 @@ If you enabled the policy for unauthenticated users under[Advanced Settings](htt
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-dlp-policy-rules-evaluate-all-rules-mode-enabled","lastmod":"2026-11-29T06:06Z","nid":"1471836"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-dlp-policy-rules-evaluate-all-rules-mode-enabled","lastmod":"2026-12-06T06:06Z","nid":"1471836"} -->
 ## Configuring DLP Policy Rules with Evaluate All Rules Mode Enabled
 
 - Source: https://help.zscaler.com/zia/configuring-dlp-policy-rules-evaluate-all-rules-mode-enabled
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > Configuring DLP Policy Rules with Evaluate All Rules Mode Enabled
-- Last modified: 2026-11-29T06:06Z
+- Last modified: 2026-12-06T06:06Z
 - Summary: How to configure a Data Loss Prevention (DLP) policy for the Zscaler service using Evaluate All Rules mode.
 
 This article applies only to organizations with Evaluate All Rules mode enabled. To access this feature, contact your Zscaler Account team.
@@ -10613,13 +10683,13 @@ Otherwise, the information that Zscaler sends to your solution regarding a parti
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-dlp-policy-rules-without-content-inspection","lastmod":"2026-11-29T06:06Z","nid":"1400126"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-dlp-policy-rules-without-content-inspection","lastmod":"2026-12-06T06:06Z","nid":"1400126"} -->
 ## Configuring DLP Policy Rules without Content Inspection
 
 - Source: https://help.zscaler.com/zia/configuring-dlp-policy-rules-without-content-inspection
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > Configuring DLP Policy Rules without Content Inspection
-- Last modified: 2026-11-29T06:06Z
+- Last modified: 2026-12-06T06:06Z
 - Summary: How to configure a Data Loss Prevention (DLP) policy for the Zscaler service using external DLP engines.
 
 This article does not apply to organizations with Evaluate All Rules mode enabled. To learn more, see [Configuring DLP Policy Rules with Evaluate All Rules Mode Enabled](https://help.zscaler.com/zia/configuring-dlp-policy-rules-evaluate-all-rules-mode-enabled).
@@ -10818,8 +10888,8 @@ To create a DNS application group:
 ## Configuring the DNS Control Policy
 
 - Source: https://help.zscaler.com/zia/configuring-dns-control-policy
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Firewall > DNS Control > Configuring the DNS Control Policy
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Firewall > DNS Control > Configuring the DNS Control Policy
 - Last modified: 2026-09-29T02:43Z
 - Summary: Information on how to create a DNS Control policy rule to control DNS requests and responses in the Zscaler Admin Console.
 
@@ -11103,8 +11173,8 @@ Iterative DNS requests from DNS servers should only transit Internet & SaaS (i.e
 ## Configuring Dynamic Location Groups
 
 - Source: https://help.zscaler.com/zia/configuring-dynamic-location-groups
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Traffic Forwarding > Location Management > Configuring Dynamic Location Groups
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Location Management > Configuring Dynamic Location Groups
 - Last modified: 2026-10-15T01:45Z
 - Summary: How to add, edit, and delete dynamic location groups within the Zscaler Admin Console.
 
@@ -11924,8 +11994,8 @@ In the **What is being accessed**section:
 ## Configuring EUNs for Cloud App Control
 
 - Source: https://help.zscaler.com/zia/configuring-euns-cloud-app-control
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > End User Notifications (EUNs) > Zscaler Client Connector EUNs > Configuring EUNs for Cloud App Control
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > End User Notifications (EUNs) > Zscaler Client Connector EUNs > Configuring EUNs for Cloud App Control
 - Last modified: 2026-09-15T12:36Z
 - Summary: How to customize notification messages for Zscaler Client Connector-based EUNs triggered by Cloud App Control policy in the Zscaler Admin Console.
 
@@ -12004,112 +12074,4 @@ You can edit custom notification messages, but the **Channel** field cannot be m
 After customizing the notification message, you must enable the EUN for a [DNS Control rule](https://help.zscaler.com/zia/configuring-dns-control-policy) and associate an appropriate notification message. To learn more, see the [Step-by-Step Configuration Guide for Zscaler Client Connector-Based EUNs](https://help.zscaler.com/zia/step-step-configuration-guide-zscaler-client-connector-based-euns).
 
 [Image: Add custom message for DNS channel of Zscaler Client Connector EUN]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/configuring-euns-endpoint-dlp","lastmod":"2026-09-21T21:39Z","nid":"1486511"} -->
-## Configuring EUNs for Endpoint DLP
-
-- Source: https://help.zscaler.com/zia/configuring-euns-endpoint-dlp
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > End User Notifications (EUNs) > Zscaler Client Connector EUNs > Configuring EUNs for Endpoint DLP
-- Last modified: 2026-09-21T21:39Z
-- Summary: How to customize notification messages for Zscaler Client Connector-based EUNs triggered by Endpoint DLP policy in the Zscaler Admin Console.
-
-You can customize the Zscaler Client Connector-based notifications displayed to end users when an [Endpoint Data Loss Prevention (DLP) policy](https://help.zscaler.com/zia/about-endpoint-dlp) is triggered by their activity. For example, you can block your organization's users from transferring sensitive corporate data from their endpoints to their personal cloud storage accounts and display a notification explaining policy violation. In another scenario, you can allow your users to print documents containing sensitive data using a network printer, but display a notification that cautions them about the associated risks.
-
-These end user notifications (EUNs) are triggered by Zscaler service based on your policy configuration and are delivered by Zscaler Client Connector installed on users' endpoints. The Zscaler service provides a default notification for each supported Endpoint DLP channel including Printing, Removable Storage, Network Share, and Personal Cloud Storage. You can also create custom messages and associate distinct notifications with individual Endpoint DLP rules based on context. To learn more, see [About Zscaler Client Connector-Based End User Notifications](https://help.zscaler.com/zia/about-zscaler-client-connector-based-end-user-notifications).
-
-The following sections describe the steps required to create custom notification messages for supported Endpoint DLP policy channels.
-
-- Removable Storage
-- Printing
-- Network Share
-- Personal Cloud Storage
-
-You can edit custom notification messages, but the **Channel** field cannot be modified.
-
-After customizing the notification message, you must enable the EUN for an [Endpoint DLP rule](https://help.zscaler.com/zia/configuring-endpoint-dlp-policy-rules) and associate the appropriate notification message. To learn more, see the [Step-by-Step Configuration Guide for Zscaler Client Connector-Based EUNs](https://help.zscaler.com/zia/step-step-configuration-guide-zscaler-client-connector-based-euns).
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **End User Notification** > **End User Notifications**.
-2. Select the **Client Connector** tab.
-3. Click **Add Custom Message**. The **Add Custom Message** drawer appears.
-4. In the **Add Custom Message** drawer: See image.
-  1. Under **General**:
-    - **Name**: Enter a unique name for the custom message.
-    - **Channel**: Select **Removable Storage**.
-  2. Under **Message**, select the language in which you want to customize the notification message from the drop-down menu. Preconfigured messages appear for supported policy actions in the selected language. You can customize this message for each policy action as needed: You can embed links in the message content by using the following format: `__url[Link text | example.com]` (note the double underscore at the beginning). For example, `__url[Learn more | https://acme.com/policy]`. You can also introduce line breaks in the message content by using the `//n` character. When you modify one or more preconfigured messages, a **Reset All** option appears. Clicking this option restores the original messages for all available actions. For Endpoint DLP rules that are configured with the Confirm action, the Zscaler service provides an EUN message that is customized separately. To learn more, see [Configuring User Confirmation Notification Templates](https://help.zscaler.com/zia/configuring-user-confirmation-notification-templates).
-    - **Allow**: Customize the notification message that appears when an end user's activity triggers an Endpoint DLP rule, but the service allows the traffic and logs the activity.
-    - **Block**: Customize the notification message that appears when an end user's activity triggers an Endpoint DLP rule and the service blocks the activity.
-    - **Protect**: Customize the notification message that appears when an end user's activity triggers a rule and the service encrypts an affected file. When a file is encrypted, users who receive the file must use the Zscaler service to decrypt the file.
-  3. Under **Additional Information**, select the matched rule details that you want to display in the notification:
-    - **File Name**: Include the name of the file that triggered the rule.
-    - **Destination**: Include the destination IP address or domain name that triggered the rule.
-    - **Rule Name**: Include the name of the triggered rule.
-    - **DLP Engines**: Include the DLP engines that triggered the rule.
-  4. Under **Preview**, you can view your configured notification messages by clicking the respective message tabs. You can view the full message by clicking **Show more**. The notification preview also includes the customization made under [Settings](https://help.zscaler.com/zia/configuring-settings-zscaler-client-connector-based-euns), which are general settings applicable to all Zscaler Client Connector-based EUNs.
-5. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **End User Notification** > **End User Notifications**.
-2. Select the **Client Connector** tab.
-3. Click **Add Custom Message**. The **Add Custom Message** drawer appears.
-4. In the **Add Custom Message** drawer: See image.
-  1. Under **General**:
-    - **Name**: Enter a unique name for the custom message.
-    - **Channel**: Select **Printing**.
-  2. Under **Message**, select the language in which you want to customize the notification message from the drop-down menu. Preconfigured messages appear for supported policy actions in the selected language. You can customize this message for each policy action as needed: You can embed links in the message content by using the following format: `__url[Link text | example.com]` (note the double underscore at the beginning). For example, `__url[Learn more | https://acme.com/policy]`. You can also introduce line breaks in the message content by using the `//n` character. When you modify one or more preconfigured messages, a **Reset All** option appears. Clicking this option restores the original messages for all available actions. For Endpoint DLP rules that are configured with the Confirm action, the Zscaler service provides an EUN message that is customized separately. To learn more, see [Configuring User Confirmation Notification Templates](https://help.zscaler.com/zia/configuring-user-confirmation-notification-templates).
-    - **Allow**: Customize the notification message that appears when an end user's activity triggers an Endpoint DLP rule, but the service allows the traffic and logs the activity.
-    - **Block**: Customize the notification message that appears when an end user's activity triggers an Endpoint DLP rule and the service blocks the activity.
-  3. Under **Additional Information**, select the matched rule details that you want to display in the notification:
-    - **File Name**: Include the name of the file that triggered the rule.
-    - **Destination**: Include the destination IP address or domain name that triggered the rule.
-    - **Rule Name**: Include the name of the triggered rule.
-    - **DLP Engines**: Include the DLP engines that triggered the rule.
-  4. Under **Preview**, you can view your configured notification messages by clicking the respective message tabs. You can view the full message by clicking **Show more**. The notification preview also includes the customization made under [Settings](https://help.zscaler.com/zia/configuring-settings-zscaler-client-connector-based-euns), which are general settings applicable to all Zscaler Client Connector-based EUNs.
-5. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **End User Notification** > **End User Notifications**.
-2. Select the **Client Connector** tab.
-3. Click **Add Custom Message**. The **Add Custom Message** drawer appears.
-4. In the **Add Custom Message** drawer: See image.
-  1. Under **General**:
-    - **Name**: Enter a unique name for the custom message.
-    - **Channel**: Select **Network Share**.
-  2. Under **Message**, select the language in which you want to customize the notification message from the drop-down menu. Preconfigured messages appear for supported policy actions in the selected language. You can customize this message for each policy action as needed: You can embed links in the message content by using the following format: `__url[Link text | example.com]` (note the double underscore at the beginning). For example, `__url[Learn more | https://acme.com/policy]`. You can also introduce line breaks in the message content by using the `//n` character. When you modify one or more preconfigured messages, a **Reset All** option appears. Clicking this option restores the original messages for all available actions. For Endpoint DLP rules that are configured with the Confirm action, the Zscaler service provides an EUN message that is customized separately. To learn more, see [Configuring User Confirmation Notification Templates](https://help.zscaler.com/zia/configuring-user-confirmation-notification-templates).
-    - **Allow**: Customize the notification message that appears when an end user's activity triggers an Endpoint DLP rule, but the service allows the traffic and logs the activity.
-    - **Block**: Customize the notification message that appears when an end user's activity triggers an Endpoint DLP rule and the service blocks the activity.
-  3. Under **Additional Information**, select the matched rule details that you want to display in the notification:
-    1. **File Name**: Include the name of the file that triggered the rule.
-    2. **Destination**: Include the destination IP address or domain name that triggered the rule.
-    3. **Rule Name**: Include the name of the triggered rule.
-    4. **DLP Engines**: Include the DLP engines that triggered the rule.
-  4. Under **Preview**, you can view your configured notification messages by clicking the respective message tabs. You can view the full message by clicking **Show more**. The notification preview also includes the customization made under [Settings](https://help.zscaler.com/zia/configuring-settings-zscaler-client-connector-based-euns), which are general settings applicable to all Zscaler Client Connector-based EUNs.
-5. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **End User Notification** > **End User Notifications**.
-2. Select the **Client Connector** tab.
-3. Click **Add Custom Message**. The **Add Custom Message** drawer appears.
-4. In the **Add Custom Message** drawer: See image.
-  1. Under **General**:
-    - **Name**: Enter a unique name for the custom message.
-    - **Channel**: Select **Personal Cloud Storage**.
-  2. Under **Message**, select the language in which you want to customize the notification message from the drop-down menu. Preconfigured messages appear for supported policy actions in the selected language. You can customize this message for each policy action as needed: You can embed links in the message content by using the following format: `__url[Link text | example.com]` (note the double underscore at the beginning). For example, `__url[Learn more | https://acme.com/policy]`. You can also introduce line breaks in the message content by using the `//n` character. When you modify one or more preconfigured messages, a **Reset All** option appears. Clicking this option restores the original messages for all available actions. For Endpoint DLP rules that are configured with the Confirm action, the Zscaler service provides an EUN message that is customized separately. To learn more, see [Configuring User Confirmation Notification Templates](https://help.zscaler.com/zia/configuring-user-confirmation-notification-templates).
-    - **Allow**: Customize the notification message that appears when an end user's activity triggers an Endpoint DLP rule, but the service allows the traffic and logs the activity.
-    - **Block**: Customize the notification message that appears when an end user's activity triggers an Endpoint DLP rule and the service blocks the activity.
-  3. Under **Additional Information**, select the matched rule details that you want to display in the notification:
-    1. **File Name**: Include the name of the file that triggered the rule.
-    2. **Destination**: Include the destination IP address or domain name that triggered the rule.
-    3. **Rule Name**: Include the name of the triggered rule.
-    4. **DLP Engines**: Include the DLP engines that triggered the rule.
-  4. Under **Preview**, you can view your configured notification messages by clicking the respective message tabs. You can view the full message by clicking **Show more**. The notification preview also includes the customization made under [Settings](https://help.zscaler.com/zia/configuring-settings-zscaler-client-connector-based-euns), which are general settings applicable to all Zscaler Client Connector-based EUNs.
-5. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
-
-[Image: Configuring custom Zscaler Client Connector EUN message for Removable Storage channel]
-
-[Image: Configuring custom Zscaler Client Connector EUN message for Printing channel]
-
-[Image: Configuring custom Zscaler Client Connector EUN message for Network Share channel]
-
-[Image: Configuring custom Zscaler Client Connector EUN message for Personal Cloud Storage channel]
 <!-- /ZS-ARTICLE -->

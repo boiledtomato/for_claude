@@ -1,7 +1,7 @@
 # Zscaler Help — Zscaler Deception (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-04 00:45 UTC
+Generated: 2026-12-07 12:05 UTC
 Articles in this file: 295
 
 ---
@@ -636,20 +636,20 @@ On the Deception Strategy page (Miragemaker > Strategy Builder > Deception Strat
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/deception/about-decoy-connectors","lastmod":"2026-11-17T20:49Z","nid":"1545665"} -->
+<!-- ZS-ARTICLE {"url":"/deception/about-decoy-connectors","lastmod":"2026-12-02T07:27Z","nid":"1545665"} -->
 ## About Decoy Connectors 
 
 - Source: https://help.zscaler.com/deception/about-decoy-connectors
 - Product: Deception
 - Path: Deception Help > Settings > Topology > Decoy Connectors > About Decoy Connectors 
-- Last modified: 2026-11-17T20:49Z
+- Last modified: 2026-12-02T07:27Z
 - Summary: Information on Decoy Connectors and the Decoy Connectors page within the Zscaler Deception Admin Portal.
 
 [Watch a video on Adding and Connecting Decoy Connectors.](https://fast.wistia.net/embed/iframe/u6tiabaqnr)
 
 Decoy Connectors (formerly known as Appliances) are lightweight virtual machines (VMs) that host network decoys. They also act as a network broker to connect the Zscaler Deception service to on-premises systems and Active Directory (AD) decoys in your environment.
 
-Deception distributes a standard VM image for deploying Decoy Connectors in enterprise data centers and cloud environments for various supported platforms.
+Deception distributes a standard VM image for deploying Decoy Connectors in enterprise service locations and cloud environments for various supported platforms.
 
 Decoy Connectors provide the following benefits and enable you to:
 
@@ -14068,13 +14068,13 @@ A profile with a Full Disk Access grant must be deployed before installing Landm
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/deception/installing-landmine-agent-using-active-directory-gpo","lastmod":"2026-11-17T20:49Z","nid":"1545863"} -->
+<!-- ZS-ARTICLE {"url":"/deception/installing-landmine-agent-using-active-directory-gpo","lastmod":"2026-12-02T07:34Z","nid":"1545863"} -->
 ## Installing a Landmine Agent Using an Active Directory Group Policy Object
 
 - Source: https://help.zscaler.com/deception/installing-landmine-agent-using-active-directory-gpo
 - Product: Deception
 - Path: Deception Help > Settings > Endpoint Settings > Agents > Installing a Landmine Agent Using an Active Directory Group Policy Object
-- Last modified: 2026-11-17T20:49Z
+- Last modified: 2026-12-02T07:34Z
 - Summary: How to install a landmine agent on domain-joined user machines using Active Directory’s (AD) Group Policy Object (GPO).
 
 You can install a landmine agent on domain-joined user machines using Active Directory (AD) Group Policy Object (GPO).
@@ -14098,7 +14098,7 @@ To install a landmine agent using an AD GPO:
 
 1. [Download the Windows EXE installer](https://help.zscaler.com/deception/downloading-landmine-agents) file and copy the installation command from the Deception Admin Portal. See image.
 2. Create a batch file using the following installation command: Landmine.exe /qn CMC=<Deception Admin Portal instance> REGKEY=<Key> /l*v <Path to Landmine installation logs>The command must contain the complete path of the landmine EXE installer if it is stored in a shared folder. The last part of the command `/l*v <Path to Landmine installation logs>` is optional.; If a proxy is required to access the Zscaler Deception from endpoints, then add the proxy parameters to the installation command. To learn more, see [Installing a Landmine Agent on Windows](https://help.zscaler.com/deception/installing-landmine-agent-windows).
-3. Press the `Windows key+R` in your domain controller (DC).
+3. Press the `Windows key+R` in your domain controller.
 4. In the **Run** window, enter `gpmc.msc` to open the Group Policy Management console.
 5. Create or select a GPO on which you want to install the landmine agent. To create a GPO, refer to the [Microsoft Technical documentation](https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/create-a-group-policy-object).
 6. Go to **Computer configuration** > **Policies** > **Windows settings** > **Scripts (Startup/Shutdown)**.
@@ -17724,13 +17724,13 @@ The following table shows features supported in the [Advanced Deception Capabili
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/deception/supported-mcp-server-decoy-applications-and-tools","lastmod":"2026-11-17T20:49Z","nid":"1545987"} -->
+<!-- ZS-ARTICLE {"url":"/deception/supported-mcp-server-decoy-applications-and-tools","lastmod":"2026-12-02T07:27Z","nid":"1545987"} -->
 ## Supported MCP Server Decoy Applications and Tools
 
 - Source: https://help.zscaler.com/deception/supported-mcp-server-decoy-applications-and-tools
 - Product: Deception
 - Path: Deception Help > Deceive  > Gen AI Decoys > Supported MCP Server Decoy Applications and Tools
-- Last modified: 2026-11-17T20:49Z
+- Last modified: 2026-12-02T07:27Z
 - Summary: Information about the list of supported MCP decoy applications and tools.
 
 The [Model Context Protocol (MCP) server decoy](https://help.zscaler.com/deception/configuring-services-network-decoy#deception-config-service-gen-ai-mcp-server-app-section) integrates an AI application or a Large Language Model (LLM) chatbot with decoy applications and tools. The AI application or LLM uses these decoy tools to generate fake responses. The following tables show the supported MCP applications and tools:
@@ -17758,7 +17758,7 @@ To add a new application or tool, contact Zscaler Support.
 | --- | --- | --- |
 | Cassandra | list_keyspaces | Retrieves keyspace names (strings), which include additional driver-specific metadata (e.g., durable_writes, replication, etc.). |
 | execute_select_query | Returns query results as a list of row objects (mapping column names to values), along with optional metadata (columns and paging information). |  |
-| server_info | Returns cluster or server details such as cluster name, release version, data centers, and node/host information. |  |
+| server_info | Returns cluster or server details such as cluster name, release version, service locations, and node/host information. |  |
 | Elasticsearch | list_indices | Returns a list of indices, such as name, health/status, document count, and store size. Some implementations might return only the index names. |
 | search_logs | Searches log indices. Returns log hits (e.g., timestamp, message, host, service, and level), total hit count, and any aggregations. |  |
 | cluster_info | Returns cluster details, such as cluster name, status/health, number of nodes, version, and node roles. |  |
