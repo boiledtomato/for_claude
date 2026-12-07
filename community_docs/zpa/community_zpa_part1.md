@@ -1,8 +1,8 @@
 # Zscaler Zenith Community — ZPA — Private Access (part 1)
 
 Source: https://community.zscaler.com
-Generated: 2026-11-30 14:17 UTC
-Posts in this file: 325
+Generated: 2026-12-07 14:05 UTC
+Posts in this file: 329
 
 > これはユーザー投稿のコミュニティフォーラムの内容であり、Zscaler の公式ドキュメントではない。
 
@@ -8893,6 +8893,917 @@ Important considerations
 Enable the setting only on application segments that require the additional IP-based policy evaluation.
 
 Ensure the IP-based application segment and its access policy cover the server IP addresses that may be returned by DNS. If DNS returns an address that does not match an IP-based segment, the initial FQDN-based decision is retained.
+
+Please reach out to us in the comments if you have any questions.
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Guide Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Guides/aSoPJ0000006yKr0AI/secure-saas-access-for-3rd-party-or-unmanaged-devices-through-zero-trust-browser","lastmod":"2026-11-30T11:25:25.000Z","id":"aSoPJ0000006yKr0AI"} -->
+## Secure SaaS Access for 3rd Party or Unmanaged Devices Through Zero Trust Browser
+
+- Source: https://community.zscaler.com/s/Guides/aSoPJ0000006yKr0AI/secure-saas-access-for-3rd-party-or-unmanaged-devices-through-zero-trust-browser
+- Type: Guide
+- Last activity: 2026-11-30T11:25:25.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Guide Details
+
+Technical Guides
+
+Yashraj Singha
+
+(Employee) posted a Guide
+
+17h ago
+
+Secure SaaS Access for 3rd Party or Unmanaged Devices Through Zero Trust Browser
+
+Note:
+
+Special thanks to
+
+Ankit Jain
+
+for their contributions to this guide. If you require help with the implementation of your specific configuration, please contact our
+
+Zscaler Deployment Services team for assistance.
+
+_______________________________________________________________________________________
+
+Introduction
+
+This guide describes how to let third-party or unmanaged devices access software-as-a-service (SaaS) applications through Zscaler Internet Access (ZIA), while sending SaaS authentication traffic through Zscaler Private Access (ZPA) app connectors. This design allows identity provider (IdP) authentication traffic to egress from the customer’s public IP addresses, which can help meet IdP conditional access or IP allow-listing requirements.
+
+Prerequisites
+
+ZPA with Browser Access and Isolation enabled
+
+IdP that supports conditional access/IP allow-listing (Entra ID/Okta, etc.).
+
+ZPA App Connector deployed
+
+Solution
+
+Create ZPA Isolation Profile and enable ZIA forwarding
+
+In Experience Center: Zero Trust Browser > Browser Isolation Private Apps > Isolation Profiles > Add.
+
+Define the SaaS as a Browser Access application
+
+Create an Application Segment for the SaaS and enable Browser Access.
+
+Use a placeholder FQDN in a domain you own (e.g., salesforce.customer.com) that transforms to the true SaaS FQDN.
+
+Define the IDP as an Application Segment in ZPA
+
+Create an Application Segment for the IDP (Do not enable Browser Access for this), but keep it "Disabled" to avoid any issues with existing ZCC/ZPA user where IDP traffic is currently not going via ZPA.
+
+Create Client Forwarding Policy to control when IDP goes via ZPA
+
+Things to keep in mind here
+
+Create client forwarding policy to only send IDP traffic via ZPA if it is initiated from Isolation (Cloud Browser)
+
+If the IDP traffic is initiated from ZCC then you or your customer might not want to send that via ZPA
+
+Client Forwarding Policy
+
+Send IDP traffic via ZPA when coming from Isolation. In the Experience Center, Private access > Steering > Client forwarding policy > Add Rule with rule action as only forward allowed application
+
+Enable the IDP App Segment
+
+After you have configured the Client Forwarding Policy to only send traffic via ZPA if it initiated from "Cloud Browser" and not from ZCC, then enable the IDP app segment that we disabled earlier.
+
+Isolation and Access policies in ZPA
+
+Isolation Policy: Isolate the SaaS application segment and attach the Step 1 Isolation Profile.
+
+Access Policy: Allow access to the SaaS BA app for client types Web Browser/Cloud Browser as applicable (at minimum allow Cloud Browser for unmanaged access).
+
+Access Policy: Allow access to IDP app segment for client type "Cloud Browser"
+
+Create ZPA User Portal 2.0
+
+In Experience Center: Zero Trust Browser >Clientless Portal > User Portal: create portal (select Zscaler Managed Cert.
+
+Portal Links: add the Browser Access application URL so users can launch via ZT Browser. This step is required for the BA apps to be auto available on Enterprise Browser home page.
+
+IdP Conditional Access
+
+Configure IdP policy to allow access when source IP = your ZPA App Connector's Public IP(s) and to allow managed devices by posture; block all other sources. Exclude ZIA/ZPA themselves from app targets so users can authenticate to the Zscaler services from any IP/device as required.
+
+Validate end-to-end
+
+From an unmanaged device, open the Enterprise Browser, authenticate to ZPA and then launch the SaaS tile; verify isolated session and that ZPA logs show IDP traffic egresses via App Connector's IP.
+
+Please reach out to us in the comments if you have any questions.
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Guide Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Guides/aSoPJ0000006zAT0AY/how-to-import-bulk-applications-to-zpa-app-segments-using-the-swagger-api","lastmod":"2026-12-04T04:07:56.000Z","id":"aSoPJ0000006zAT0AY"} -->
+## How to Import Bulk Applications to ZPA App Segments Using the Swagger API
+
+- Source: https://community.zscaler.com/s/Guides/aSoPJ0000006zAT0AY/how-to-import-bulk-applications-to-zpa-app-segments-using-the-swagger-api
+- Type: Guide
+- Last activity: 2026-12-04T04:07:56.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Guide Details
+
+Technical Guides
+
+Yashraj Singha
+
+(Employee) posted a Guide
+
+Edited December 4, 2026 at 4:07 AM
+
+How to Import Bulk Applications to ZPA App Segments Using the Swagger API
+
+Note:
+
+Special thanks to
+
+Aman
+
+for their contributions to this guide. If you require help with the implementation of your specific configuration, please contact our
+
+Zscaler Deployment Services team for assistance.
+
+_______________________________________________________________________________________
+
+Introduction
+
+This article explains how to add multiple fully qualified domain names (FQDNs) or domains to an existing Zscaler Private Access (ZPA) App Segment using the Swagger API.
+
+To update an App Segment, first retrieve the full App Segment configuration with a GET request. Then, add the new domains to the
+
+domainNames
+
+array and submit the complete updated JSON object with a PUT request.
+
+Note
+
+: Do not send only a partial
+
+domainNames
+
+payload. A partial request body can overwrite the existing App Segment configuration.
+
+Prerequisites
+
+Before you begin, make sure you have:
+
+Access to the Zscaler Experience Center.
+
+Administrator permissions to create or view legacy API credentials.
+
+Access to the ZPA tenant where the App Segment is configured.
+
+The ZPA tenant ID, also referred to as the customer ID.
+
+The App Segment ID for the App Segment you want to update.
+
+The list of FQDNs or domains you want to add.
+
+Solution
+
+Firstly, visit the Swagger API link:
+
+http://config.private.zscaler.com/
+
+Visit Zscaler Experience Center and search for API Key. Later Navigate to Administration > API > Legacy API
+
+Add an API Key to get Client ID and Client Secret. Paste this Client ID and Client Secret in the Swagger API Portal to login.
+
+Getting the Customer ID from Experience Centre
+
+Go to Administration
+
+Click on Private Access tenant
+
+Copy the ZPA Tenant ID displayed on the screen
+
+Getting the App Segment ID
+
+In Swagger API Portal, under application-controller.
+
+Run
+
+GET /mgmtconfig/v1/admin/customers/{customerId}/application
+
+(set your customerId) to list segments and identify the target App Segment ID.
+
+After entering the customerId in GET request , click on Execute.
+
+This will get the request body containing all the App Segments, copy the Application Segment ID of the required App Segments where you want to add the Applications.
+
+Getting the Full App Segment JSON
+
+Next, run
+
+GET /mgmtconfig/v1/admin/customers/{customerId}/application/{applicationId}
+
+to fetch the full JSON of that Application segment.
+
+Enter the Customer ID and the Application Segment ID. After entering these details, click on execute. Copy the response body to edit.
+
+Adding Domains to the JSON Body
+
+In the copied JSON, update the
+
+domainNames
+
+array to include the new FQDNs and keep the existing ones. Do not send a partial body for
+
+domainNames
+
+, as that can overwrite existing entries. Use the full object returned by GET as your base.
+
+In our example, the highlighted domains ("
+
+httpforever.com
+
+" and "
+
+snitch.com
+
+") were already there in the JSON Body:
+
+"modifiedTime": "1790236432",
+
+"creationTime": "1767936442",
+
+"modifiedBy": "72059939090071734",
+
+"id": "72059939090071665",
+
+"domainNames": [
+
+httpforever.com
+
+",
+
+snitch.com
+
+],
+
+"name": "AppProt_Lab",
+
+"serverGroups": [
+
+"id": "72059939090071664",
+
+"modifiedTime": "1767936442",
+
+"creationTime": "1767936442",
+
+"modifiedBy": "72059939090071587",
+
+"name": "AppProt_Lab",
+
+"enabled": true,
+
+"configSpace": "DEFAULT",
+
+"weight": "0",
+
+"passive": false,
+
+"extranetEnabled": false,
+
+"dynamicDiscovery": true
+
+],
+
+"enabled": true,
+
+"passiveHealthEnabled": true,
+
+"tcpPortRanges": [
+
+"80",
+
+"130",
+
+"145",
+
+"145"
+
+],
+
+"udpPortRanges": [
+
+"150",
+
+"150"
+
+],
+
+"tcpPortRange": [
+
+"from": "80",
+
+"to": "80"
+
+},
+
+"from": "130",
+
+"to": "130"
+
+},
+
+"from": "145",
+
+"to": "145"
+
+],
+
+"udpPortRange": [
+
+"from": "150",
+
+"to": "150"
+
+],
+
+"doubleEncrypt": false,
+
+"configSpace": "DEFAULT",
+
+"bypassType": "NEVER",
+
+"healthCheckType": "DEFAULT",
+
+"icmpAccessType": "NONE",
+
+"stickyEntity": "USER",
+
+"stickyGroup": "DOMAIN",
+
+"isCnameEnabled": true,
+
+"inspectionApps": [
+
+"id": "72059939090071666",
+
+"name": "
+
+httpforever.com
+
+",
+
+"enabled": true,
+
+"applicationPort": "80",
+
+"applicationProtocol": "HTTP",
+
+"domain": "
+
+httpforever.com
+
+",
+
+"appId": "72059939090071665",
+
+"trustUntrustedCert": false
+
+],
+
+"ipAnchored": false,
+
+"bypassOnReauth": false,
+
+"inspectTrafficWithZia": false,
+
+"healthReporting": "ON_ACCESS",
+
+"useInDrMode": false,
+
+"tcpKeepAlive": "0",
+
+"selectConnectorCloseToApp": false,
+
+"matchStyle": "EXCLUSIVE",
+
+"isIncompleteDRConfig": false,
+
+"adpEnabled": false,
+
+"autoAppProtectEnabled": false,
+
+"hbrEnabled": false,
+
+"apiProtectionEnabled": false,
+
+"fqdnDnsCheck": false,
+
+"weightedLoadBalancing": false,
+
+"extranetEnabled": false,
+
+"policyStyle": "NONE",
+
+"readOnly": false,
+
+"zscalerManaged": false,
+
+"microtenantName": "Default",
+
+"segmentGroupId": "72059939090071663",
+
+"segmentGroupName": "AppProt_Lab"
+
+Later we add two more domains ("
+
+traderjoes.com
+
+" and "
+
+formula1.com
+
+") to the example JSON Body. Here's the updated JSON Body:
+
+"modifiedTime": "1790236432",
+
+"creationTime": "1767936442",
+
+"modifiedBy": "72059939090071734",
+
+"id": "72059939090071665",
+
+"domainNames": [
+
+httpforever.com
+
+",
+
+snitch.com
+
+",
+
+traderjoes.com
+
+",
+
+formula1.com
+
+],
+
+"name": "AppProt_Lab",
+
+"serverGroups": [
+
+"id": "72059939090071664",
+
+"modifiedTime": "1767936442",
+
+"creationTime": "1767936442",
+
+"modifiedBy": "72059939090071587",
+
+"name": "AppProt_Lab",
+
+"enabled": true,
+
+"configSpace": "DEFAULT",
+
+"weight": "0",
+
+"passive": false,
+
+"extranetEnabled": false,
+
+"dynamicDiscovery": true
+
+],
+
+"enabled": true,
+
+"passiveHealthEnabled": true,
+
+"tcpPortRanges": [
+
+"80",
+
+"130",
+
+"145",
+
+"145"
+
+],
+
+"udpPortRanges": [
+
+"150",
+
+"150"
+
+],
+
+"tcpPortRange": [
+
+"from": "80",
+
+"to": "80"
+
+},
+
+"from": "130",
+
+"to": "130"
+
+},
+
+"from": "145",
+
+"to": "145"
+
+],
+
+"udpPortRange": [
+
+"from": "150",
+
+"to": "150"
+
+],
+
+"doubleEncrypt": false,
+
+"configSpace": "DEFAULT",
+
+"bypassType": "NEVER",
+
+"healthCheckType": "DEFAULT",
+
+"icmpAccessType": "NONE",
+
+"stickyEntity": "USER",
+
+"stickyGroup": "DOMAIN",
+
+"isCnameEnabled": true,
+
+"inspectionApps": [
+
+"id": "72059939090071666",
+
+"name": "
+
+httpforever.com
+
+",
+
+"enabled": true,
+
+"applicationPort": "80",
+
+"applicationProtocol": "HTTP",
+
+"domain": "
+
+httpforever.com
+
+",
+
+"appId": "72059939090071665",
+
+"trustUntrustedCert": false
+
+],
+
+"ipAnchored": false,
+
+"bypassOnReauth": false,
+
+"inspectTrafficWithZia": false,
+
+"healthReporting": "ON_ACCESS",
+
+"useInDrMode": false,
+
+"tcpKeepAlive": "0",
+
+"selectConnectorCloseToApp": false,
+
+"matchStyle": "EXCLUSIVE",
+
+"isIncompleteDRConfig": false,
+
+"adpEnabled": false,
+
+"autoAppProtectEnabled": false,
+
+"hbrEnabled": false,
+
+"apiProtectionEnabled": false,
+
+"fqdnDnsCheck": false,
+
+"weightedLoadBalancing": false,
+
+"extranetEnabled": false,
+
+"policyStyle": "NONE",
+
+"readOnly": false,
+
+"zscalerManaged": false,
+
+"microtenantName": "Default",
+
+"segmentGroupId": "72059939090071663",
+
+"segmentGroupName": "AppProt_Lab"
+
+Updating the App Segment
+
+In the Swagger API Portal, run
+
+PUT /mgmtconfig/v1/admin/customers/{customerId}/application/{applicationid}
+
+Paste the full edited JSON (including
+
+domainNames
+
+applicationGroupId
+
+segment
+
+group
+
+serverGroups
+
+ports
+
+, etc.) and execute.
+
+After the execution, you should be able to see them added in the App Segment as shown in the example below:
+
+Please reach out to us in the comments if you have any questions.
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Guide Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Guides/aSoPJ0000006zFJ0AY/performing-a-penetration-testassessment-for-zpa-or-zscaler-products","lastmod":"2026-12-04T10:16:38.000Z","id":"aSoPJ0000006zFJ0AY"} -->
+## Performing a Penetration Test/assessment for ZPA or Zscaler Products
+
+- Source: https://community.zscaler.com/s/Guides/aSoPJ0000006zFJ0AY/performing-a-penetration-testassessment-for-zpa-or-zscaler-products
+- Type: Guide
+- Last activity: 2026-12-04T10:16:38.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Guide Details
+
+Technical Guides
+
+Yashraj Singha
+
+(Employee) posted a Guide
+
+20h ago
+
+Performing a Penetration Test/assessment for ZPA or Zscaler Products
+
+Note:
+
+Special thanks to
+
+Emmanuel Quiros Vargas
+
+for their contributions to this guide. If you require help with the implementation of your specific configuration, please contact our
+
+Zscaler Deployment Services team for assistance.
+
+_______________________________________________________________________________________
+
+Introduction
+
+This guide explains how to request authorization for penetration testing of internal applications protected by Zscaler Private Access (ZPA) or other Zscaler products. Customers must work with their Zscaler Account team before performing testing that may involve Zscaler services or infrastructure.
+
+Penetration testing can help validate the security posture of your environment. However, testing that interacts with Zscaler infrastructure, ZPA components, or other Zscaler-managed services must be reviewed and approved before it begins.
+
+Solution
+
+To request approval for a penetration test, contact your Zscaler Account team.
+
+Your Account team will guide you through the authorization process and help confirm the required details, such as:
+
+The Zscaler products included in the assessment.
+
+The applications, sites, or services in scope.
+
+The planned test dates and duration.
+
+The source IP addresses or testing locations.
+
+The testing methods or tools to be used.
+
+Any restrictions or controls required by Zscaler policy.
+
+Do not begin testing against Zscaler infrastructure, ZPA components, or Zscaler-managed services until you receive formal approval.
+
+Note
+
+: Zscaler Support cannot approve penetration testing requests. Your Zscaler Account team must guide the approval process. This process is distinct from typical support engagements, which are focused on resolving operational issues.
 
 Please reach out to us in the comments if you have any questions.
 
@@ -67241,4 +68152,103 @@ FAQ
 Copyright 2008-2026 Zscaler
 
 How DNS with ZPA works?
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000017QoFs0AK/zpa-browser-access-unable-to-view-and-open-files-on-sharepoint","lastmod":"2026-12-07T00:59:12.000Z","id":"0D5PJ000017QoFs0AK"} -->
+## ZPA Browser Access - unable to view and open files on Sharepoint
+
+- Source: https://community.zscaler.com/s/question/0D5PJ000017QoFs0AK/zpa-browser-access-unable-to-view-and-open-files-on-sharepoint
+- Type: Q&A
+- Last activity: 2026-12-07T00:59:12.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+ZPA - Browser Access
+
+Raj909
+
+(Customer) asked a question
+
+Edited 12h ago
+
+ZPA Browser Access - unable to view and open files on Sharepoint
+
+We have recently configured ZPA Browser Access for a Sharepoint application.  External guests setup as Entra B2B are able to sign in from non-corporate devices, access the Sharepoint page just fine and navigate.
+
+However, they are facing issues when opening MS Word and Excel files.  When clicking on 'View in Browser' you get an unexpected error.  When clicking on
+
+'Open in Excel' or 'Open in Word'  you get a file is corrupt message.  PDF documents open just fine within the browser.
+
+Has anyone come across this?  Not sure if this is a limitation of BA...
+
+ZPA - Browser Access
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+No posts to show.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+ZPA Browser Access - unable to view and open files on Sharepoint
 <!-- /ZS-POST -->

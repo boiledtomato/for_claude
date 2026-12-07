@@ -1,8 +1,8 @@
 # Zscaler Zenith Community — その他 (part 1)
 
 Source: https://community.zscaler.com
-Generated: 2026-10-19 09:15 UTC
-Posts in this file: 733
+Generated: 2026-12-07 14:05 UTC
+Posts in this file: 736
 
 > これはユーザー投稿のコミュニティフォーラムの内容であり、Zscaler の公式ドキュメントではない。
 
@@ -19504,6 +19504,227 @@ Associated Tags
 android
 
 accesspolicy
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Article Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Articles/aSmPJ00000GfNXJ0A3/fear-no-block-the-zerodowntime-guide-to-enforcing-microsegmentation","lastmod":"2026-12-02T20:21:02.000Z","id":"aSmPJ00000GfNXJ0A3"} -->
+## Fear No Block: The Zero-Downtime Guide to Enforcing Microsegmentation
+
+- Source: https://community.zscaler.com/s/Articles/aSmPJ00000GfNXJ0A3/fear-no-block-the-zerodowntime-guide-to-enforcing-microsegmentation
+- Type: Article
+- Last activity: 2026-12-02T20:21:02.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Article Details
+
+Zscaler Microsegmentation (ZMS)
+
+Malitha Thirumalai
+
+(Employee) posted an Article
+
+Edited December 2, 2026 at 8:21 PM
+
+Fear No Block: The Zero-Downtime Guide to Enforcing Microsegmentation
+
+From Simulation to Lockdown: Enforcing Microsegmentation Without the Outages
+
+How to eliminate policy anxiety and transition Zscaler Microsegmentation (ZMS) rules from observation to strict enforcement without disrupting production.
+
+The Dilemma: Why SecOps Fears the "Block" Button
+
+Every security engineer who has touched network access controls knows the distinct anxiety of pushing a blocking policy to production. In traditional firewalls or legacy segmentation tools, an unintended drop doesn't just block unauthorized traffic—it can sever an unmapped database connection, halt batch billing processing, or bring down customer-facing web services.
+
+This fear often paralyzes microsegmentation initiatives. Projects frequently stall during the discovery phase, leaving security teams with detailed visibility maps but zero actual enforcement.
+
+Zscaler Microsegmentation (ZMS) solves this operational bottleneck through a deterministic policy graduation lifecycle:
+
+ALLOW  →  SIM_BLOCK  →  BLOCK
+
+By leveraging Simulation Mode (SIM_BLOCK), SecOps teams can test least-privilege boundary rules against live production workloads with complete safety, identifying hidden dependencies and irregular traffic cycles before a single packet is ever dropped.
+
+The Three-Stage Policy Graduation Lifecycle
+
+Policy graduation in ZMS is structured to shift the burden of validation from post-deployment troubleshooting to automated pre-enforcement auditing.
+
+Phase Breakdown
+
+Phase
+
+Policy State
+
+Packet Action
+
+Telemetry Generated
+
+Primary Objective
+
+Phase 1
+
+ALLOW
+
+Forwarded
+
+Sampled flow logs, connection telemetry
+
+Map dependencies, build App Maps, identify protocols and endpoints.
+
+Phase 2
+
+SIM_BLOCK
+
+Forwarded (Permitted)
+
+Detailed SIMULATED_DENY security logs
+
+Verify rule boundaries, uncover long-tail periodic flows, eliminate false positives.
+
+Phase 3
+
+BLOCK
+
+Dropped (In-Kernel)
+
+High-fidelity DENY alerts, SOC violation feeds
+
+Strictly contain lateral movement, protect critical assets, enforce Zero Trust.
+
+Under the Hood: What Happens During SIM_BLOCK?
+
+Running in SIM_BLOCK is only as effective as your review process. When simulated violations surface in your logs, use this 3-step triage checklist to categorize the traffic before flipping the switch to hard enforcement.
+
+1. Identify Infrequent & Long-Tail Business Workloads
+
+Standard network traffic profiling typically runs over 7 or 14-day rolling windows. However, critical enterprise flows often fall outside this timeframe:
+
+Disaster Recovery (DR) Drills: Quarterly synchronization or test failovers.
+
+Month-End / Quarter-End Financial Runs: Scheduled batch database synchronizations.
+
+Monthly Patch Deployments: Unscheduled SCCM or Ansible maintenance pushes.
+
+Action: If a simulated denial matches a legitimate scheduled job, adjust the Resource Group membership or add a scoped service exception before enforcement.
+
+2. Isolate Shadow Protocols and Legacy Dependencies
+
+SIM_BLOCK frequently uncovers outdated protocols that application teams assumed were decommissioned years ago—such as clear-text LDAP (port 389 instead of 636), internal SMBv1 shares, or unmanaged monitoring probes.
+
+Action: Work with application owners to point workloads to modern, encrypted interfaces. Do not expand the policy to allow deprecated, insecure protocols unless strictly documented as a temporary risk exception.
+
+3. Validate Directionality
+
+A common mistake in microsegmentation is building unidirectional rules that don't account for client/server reciprocity, callback webhooks, or asynchronous database polling.
+
+Action: Inspect the connection initiation vector. If host A initiates outbound calls to host B, confirm whether host B also needs to initiate return sessions on a separate socket.
+
+A Step-by-Step Runbook: 4-Week Path to Zero-Downtime Enforcement
+
+Follow this practical deployment schedule to move an application tier from initial discovery to hard ring-fencing without risk:
+
+Week 1: Baseline & Dependency Mapping (ALLOW)
+
+Deploy the ZMS agent across target servers in passive monitoring mode.
+
+Group workloads into logical Resource Groups (RGs) using metadata tags (e.g., Env: Prod, App: Billing, Tier: App).
+
+Review the active App Map to visualize incoming and outgoing communication paths.
+
+Week 2: Draft Policies & Application Owner Alignment
+
+Draft least-privilege policies allowing only confirmed application dependency flows.
+
+Set default catch-all perimeter rules to SIM_BLOCK.
+
+Review rule drafts with application owners to confirm expected port assignments and service accounts.
+
+Week 3: The Simulation Burn-In Window
+
+Run the policies in SIM_BLOCK for a minimum of 7 to 14 days to capture weekly cyclical traffic.
+
+Conduct weekly log triage using the Flow Log Aggregation reports.
+
+Refine Resource Group tag definitions and add missing service exceptions.
+
+Week 4: Graduated Hard Enforcement (BLOCK)
+
+Once simulated denials drop to zero unexplained events, promote the policy to BLOCK.
+
+Monitor live drop counters during the initial 48 hours.
+
+Integrate ZMS drop events into your SIEM/SOAR platform; any drop after this stage represents an unauthorized lateral movement attempt or genuine breach indicator.
+
+Conclusion: From Guesswork to Predictable Zero Trust
+
+Enforcing microsegmentation has historically felt like defusing a bomb in the dark, where one wrong move silently breaks an essential database connection or halts a critical application. However, production outages during segmentation are not an inevitable cost of security. They are simply the result of enforcing policies blindly.
+
+By adopting a structured graduation model and moving deliberately from ALLOW through SIM_BLOCK to hard BLOCK enforcement, security teams can trade guesswork for visibility. The simulation window gives you the breathing room to catch those rare monthly batch jobs, identify legacy protocols, and map connection paths before a single legitimate packet is actually dropped.
+
+Achieving Zero Trust does not require a chaotic weekend of fire-fighting or a blind leap of faith. With a methodical transition plan and clear simulated telemetry, you can shut down lateral movement with absolute confidence, turning a high-risk security project into a routine, zero-downtime operational success.
+
+Associated Tags
+
+best-practice
 
 Do you like what
 
@@ -44413,6 +44634,305 @@ Blog Details
 
 ---
 
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Blogs/aSnPJ0000000jd30AA/the-agentless-trap-how-to-microsegment-what-you-cant-install-on","lastmod":"2026-12-02T20:20:59.000Z","id":"aSnPJ0000000jd30AA"} -->
+## The Agentless Trap: How to Microsegment What You Can’t Install On
+
+- Source: https://community.zscaler.com/s/Blogs/aSnPJ0000000jd30AA/the-agentless-trap-how-to-microsegment-what-you-cant-install-on
+- Type: Blog
+- Last activity: 2026-12-02T20:20:59.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Blog Details
+
+Zscaler Microsegmentation (ZMS)
+
+Malitha Thirumalai
+
+(Employee) posted a Blog
+
+Edited 19h ago
+
+The Agentless Trap: How to Microsegment What You Can’t Install On
+
+No Agent? No Problem: Mastering Managed & Unmanaged Workloads in ZMS
+
+How to architect hybrid Zero Trust boundaries that seamlessly protect legacy mainframes, PaaS services, OT devices, and agent-backed workloads using Zscaler Microsegmentation (ZMS).
+
+The Enterprise Reality: You Cannot Agent Everything
+
+When enterprise security teams embark on a microsegmentation journey, the initial vision often looks deceptively simple: install an agent on every operating system, auto-discover dependencies, and lock down east-west traffic.
+
+Then reality strikes.
+
+Enterprise environments are messy and heterogeneous. Alongside modern Linux and Windows virtual machines, real-world architectures are packed with systems where installing a third-party host agent is either operationally forbidden or technically impossible:
+
+Managed Cloud PaaS & SaaS:
+
+AWS RDS, Aurora, Azure SQL, Google Cloud SQL, and object storage endpoints.
+
+Network & Security Appliances:
+
+Hardware firewalls, load balancers (F5, NetScaler, AWS ALB/NLB), and VPN gateways.
+
+Legacy & Proprietary Operating Systems:
+
+AIX, Solaris, HP-UX, mainframes, or legacy Linux distributions running outdated kernels.
+
+Specialized Infrastructure:
+
+OT/IoT devices, branch office controllers, storage arrays (NetApp, EMC), and medical equipment.
+
+Third-Party & Vendor-Managed Systems:
+
+Workloads maintained by contractors, external partners, or software vendors who prohibit software installations.
+
+If your microsegmentation platform requires 100% agent coverage before delivering value, your project stalls before it starts.
+
+With Zscaler Microsegmentation (ZMS), you don't need ubiquitous agent presence to lock down lateral movement. By combining agent-enforced workloads with Unmanaged Resource Groups (URGs), ZMS delivers asymmetric, host-based enforcement that establishes zero-trust boundaries around unmanaged systems.
+
+Architectural Definitions: Managed vs. Unmanaged
+
+In ZMS, policies are decoupled from raw IP addresses through Resource Groups (RGs). An RG is a logical container that groups workloads based on how ZMS interacts with and identifies them.
+
+Comparison Matrix
+
+Attribute
+
+Managed Resource Group (Managed RG)
+
+Unmanaged Resource Group (Unmanaged RG)
+
+Agent Requirement
+
+Yes (ZMS host agent running on OS).
+
+None (Agentless).
+
+Membership Definition
+
+Dynamic metadata tags (e.g., Env: Prod, App: Billing, Tier: DB).
+
+Static CIDR blocks, discrete IP ranges, subnets, or FQDNs.
+
+Enforcement Vector
+
+Dual-ended (enforced at both source egress and destination ingress socket layers).
+
+Single-ended (enforced on the managed node during ingress from, or egress to, the unmanaged asset).
+
+Visibility Depth
+
+Full process name, process hash, user context, connection socket, and flow volume.
+
+Network layer 4 telemetry (Source/Dest IP, Port, Transport Protocol) observed by agented peers.
+
+Typical Target Workloads
+
+AWS EC2, Azure VMs, GCP Compute, on-prem VMware/KVM instances, bare-metal Linux/Windows.
+
+AWS RDS, Snowflake, SAN storage arrays, mainframe DB2, legacy Solaris, external SaaS/partner APIs.
+
+The Enforcement Mechanics: Dual-Ended vs. Single-Ended
+
+The core architectural breakthrough of ZMS lies in its ability to enforce deterministic policy rules even when one end of the conversation cannot host an agent.
+
+1. Dual-Ended Enforcement (Managed ⟷ Managed)
+
+When both workloads run the ZMS agent, policies operate with complete symmetry:
+
+Egress Verification:
+
+The sending host validates the connection against local policy before the packet leaves the network socket.
+
+Ingress Verification:
+
+The receiving host independently verifies the incoming connection against its own ingress rules.
+
+Benefit:
+
+If an attacker compromises Host A and attempts lateral movement to Host B over an unauthorized port, the packet is terminated in-kernel at Host A before consuming wire bandwidth. If an IP spoofing attempt bypasses the source, Host B terminates the connection at the destination socket.
+
+2. Single-Ended Enforcement (Managed ⟷ Unmanaged)
+
+When an agented workload communicates with an unmanaged asset, the ZMS agent on the managed node acts as the enforcement boundary:
+
+Egress to Unmanaged Assets (Scenario B):
+
+A managed application server needs to query an unmanaged cloud database (aws-prod-rds.internal.net:5432). The local ZMS agent inspects the outbound socket call, validates the destination IP or resolved FQDN against the Unmanaged RG rule, and permits or drops the packet directly inside the host kernel.
+
+Ingress from Unmanaged Assets (Scenario C):
+
+An agentless mainframe or IoT device sends data to a managed ingest collector. The receiving host's ZMS agent inspects incoming SYN packets, matches the source IP against the authorized Unmanaged RG, and drops unauthorized traffic before it reaches the receiving application listening port.
+
+Three Core Architectural Design Patterns
+
+Pattern 1: The Core Shared Services Ring-Fence
+
+Infrastructure components like Active Directory domain controllers, NTP servers, DNS resolvers, and SIEM syslog collectors are prime targets for lateral movement, yet security teams often hesitate to install new agents on critical identity infrastructure.
+
+Implementation Strategy:
+
+Model your domain controllers and DNS servers as an Unmanaged Resource Group using their fixed IP addresses or subnets.
+
+Policy Architecture:
+
+Define explicit egress rules from your Managed Application RGs to the Shared Services RG, restricting connectivity strictly to authenticated ports (tcp/88, tcp/389, udp/53).
+
+Security Result:
+
+Even though the domain controllers lack an agent, no managed host in your datacenter can communicate with them over arbitrary, unapproved ports (e.g., preventing SMB exploitation or lateral RDP sessions).
+
+Pattern 2: Cloud PaaS & SaaS Egress Control via FQDN
+
+Cloud-native applications depend heavily on managed services whose underlying IP addresses change continuously (e.g., Snowflake data warehouses, AWS RDS instances, third-party payment gateways).
+
+The Problem with CIDRs
+
+: Hardcoding cloud IP ranges in traditional firewalls leads to over-permissive rules, as cloud providers reuse large shared CIDR blocks across multiple tenants.
+
+The ZMS FQDN Approach:
+
+Model cloud endpoints as Unmanaged Resource Groups defined by FQDN (e.g.,
+
+prod-db.us-east-1.rds.amazonaws.com
+
+or api.stripe.com).
+
+Runtime Mechanics:
+
+The ZMS host agent monitors DNS lookups initiated by local processes. When the local application resolves the FQDN, the agent tracks the dynamically returned IP address mapped directly to that process session, allowing precise outbound traffic without opening entire public subnets.
+
+Pattern 3: Legacy Mainframe & On-Prem Subnet Carve-Out
+
+When legacy infrastructure lives within a dedicated on-prem VLAN, teams often struggle to isolate it from modern compute clusters.
+
+Implementation Strategy:
+
+Define the entire mainframe subnet (192.168.10.0/24) as an Unmanaged Resource Group.
+
+Strict Least-Privilege:
+
+Create a policy allowing only verified production API gateways to initiate TCP sessions on specific service ports (e.g., port 50000 for IBM DB2). All other managed environments (such as developer staging or general corporate workloads) are blocked from accessing the legacy subnet entirely.
+
+FQDN vs. CIDR Blocks: Operational Traps and Best Practices
+
+When configuring Unmanaged Resource Groups, choosing between CIDR definitions and FQDN specifications impacts security posture and operational overhead.
+
+Best Practice Rules for Unmanaged RGs:
+
+Never Use Overly Broad Public Wildcards:
+
+Avoid configuring *.amazonaws.com or *.blob.core.windows.net. Because cloud providers assign endpoints to any customer within these domains, an over-permissive wildcard rule allows an infected workload to exfiltrate data to an attacker-controlled S3 bucket or blob store. Use exact FQDNs (e.g., company-prod-data.s3.amazonaws.com).
+
+Reserve CIDRs for Deterministic Subnets:
+
+Use CIDR notation strictly when IP addresses are statically assigned and governed by strict IPAM policies (such as dedicated database subnets or hardware management VLANs).
+
+Audit DNS TTL Synchronization:
+
+When using FQDN-based Unmanaged RGs, ensure that workloads use standard enterprise DNS resolvers so that agent cache TTLs match client application lookup cycles.
+
+The 3-Phase Subnet Migration Playbook: From Coarse CIDR to Fine-Grained Zero Trust
+
+Deploying microsegmentation across a brownfield data center does not happen overnight. Use this phased migration strategy to graduate from coarse unmanaged definitions to granular zero-trust tags:
+
+Phase 1: Coarse Macro-Segmentation
+
+Define broad unmanaged subnets (e.g., 10.20.0.0/16 for Datacenter East).
+
+Prevent unmonitored cross-datacenter or east-west traffic between macro zones without having to deploy a single agent.
+
+Phase 2: Progressive Tag-Based Carve-Out
+
+Deploy the ZMS host agent systematically across standard Linux and Windows workloads within the subnet.
+
+Assign metadata tags (Tier: App, Env: Prod).
+
+The ZMS Precedence Advantage: As soon as an agent is registered on a host, ZMS automatically prioritizes its Managed Resource Group identity over the broader Unmanaged CIDR definition.
+
+Phase 3: Residual Legacy Ring-Fencing
+
+Once all eligible workloads are agented and tagged, review the remaining traffic to the Unmanaged RG.
+
+Shrink the Unmanaged RG from a broad /16 or /24 subnet down to explicit /32 host IPs representing the true legacy or agentless machines.
+
+Apply strict port- and process-level restrictions to those residual legacy hosts.
+
+Conclusion: Zero Trust Without Compromise
+
+Microsegmentation cannot succeed if it demands perfection on Day 1. Waiting for an enterprise-wide agent rollout across every server, appliance, and cloud dependency creates friction, stalls project momentum, and leaves critical assets vulnerable during months of planning.
+
+By combining Managed and Unmanaged Resource Groups, Zscaler Microsegmentation transforms this all-or-nothing dilemma into a progressive, pragmatic architecture. Dual-ended enforcement delivers deep, process-aware protection between modern compute instances, while single-ended enforcement allows those same agented hosts to act as protective bastions around legacy mainframes, PaaS databases, and shared services.
+
+With this hybrid approach, organizations eliminate lateral threat movement immediately - securing what they can agent today, ring-fencing what they cannot agent tomorrow, and delivering measurable Zero Trust value across the entire enterprise estate from the very first deployment.
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Blog Details
+<!-- /ZS-POST -->
+
+---
+
 <!-- ZS-POST {"url":"https://community.zscaler.com/s/Guides/aSoPJ00000062S90AI/test45","lastmod":"2026-02-21T10:58:51.000Z","id":"aSoPJ00000062S90AI"} -->
 ## Error
 
@@ -66325,4 +66845,107 @@ FAQ
 Copyright 2008-2026 Zscaler
 
 How to sign up for the upcoming Zscaler for Users Administrator Lab on 10/8/26?
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000016zXPo0AM/unable-to-get-video-lecture","lastmod":"2026-12-02T20:20:33.000Z","id":"0D5PJ000016zXPo0AM"} -->
+## unable to get  video lecture
+
+- Source: https://community.zscaler.com/s/question/0D5PJ000016zXPo0AM/unable-to-get-video-lecture
+- Type: Q&A
+- Last activity: 2026-12-02T20:20:33.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Zscaler Cyber Academy for Students
+
+User_005PJ000008t24bYAA
+
+(Prospect) asked a question
+
+Edited December 2, 2026 at 8:20 PM
+
+unable to get  video lecture
+
+Hi,
+
+Today, I have received a mail regarding i can access Zscaler content but when I saw it there is not video lectures are available . Could you please help me figure out these lectures.
+
+I would be gratefull to you.
+
+Regards,
+
+Neelam
+
+Zscaler Cyber Academy for Students
+
+Associated Tags
+
+ZDX
+
+certification
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+No posts to show.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+unable to get  video lecture
 <!-- /ZS-POST -->

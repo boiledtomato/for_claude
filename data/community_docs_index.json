@@ -1,6 +1,6 @@
 {
  "fetch_mode": "prerender",
- "generated_at": "2026-11-30T14:17:31Z",
+ "generated_at": "2026-12-07T14:05:27Z",
  "posts": {
   "https://community.zscaler.com/s/Articles/aSmPJ000009yj3V0AQ/exciting-news-new-content-types-now-available-on-zenith-community": {
    "category": "platform",
@@ -2844,6 +2844,13 @@
    "title": "Android ZCC 5.0 Modern Experience Overview",
    "type": "zenith_article__c"
   },
+  "https://community.zscaler.com/s/Articles/aSmPJ00000GfNXJ0A3/fear-no-block-the-zerodowntime-guide-to-enforcing-microsegmentation": {
+   "category": "other",
+   "hash": "65d29af663f0e070",
+   "lastmod": "2026-12-02T20:21:02.000Z",
+   "title": "Fear No Block: The Zero-Downtime Guide to Enforcing Microsegmentation",
+   "type": "zenith_article__c"
+  },
   "https://community.zscaler.com/s/Blogs/aSnPJ00000000b70AA/zscaler-certification-at-pub-sec-in-march": {
    "category": "platform",
    "hash": "8633d81ea7f79560",
@@ -5467,6 +5474,20 @@
    "hash": "eb675244248f182c",
    "lastmod": "2026-11-10T18:22:40.000Z",
    "title": "How Zscaler Perimeter Policies Cut Policy Bloat",
+   "type": "zenith_blog__c"
+  },
+  "https://community.zscaler.com/s/Blogs/aSnPJ0000000jd30AA/the-agentless-trap-how-to-microsegment-what-you-cant-install-on": {
+   "category": "other",
+   "hash": "999fb8cacdc4db60",
+   "lastmod": "2026-12-02T20:20:59.000Z",
+   "title": "The Agentless Trap: How to Microsegment What You Can’t Install On",
+   "type": "zenith_blog__c"
+  },
+  "https://community.zscaler.com/s/Blogs/aSnPJ0000000jpx0AA/evolving-with-zero-trust-meet-certified-champion-raj-khatri": {
+   "category": "zia",
+   "hash": "8fc721200b2ce826",
+   "lastmod": "2026-11-30T21:24:19.000Z",
+   "title": "Evolving with Zero Trust: Meet Certified Champion Raj Khatri",
    "type": "zenith_blog__c"
   },
   "https://community.zscaler.com/s/Guides/aSoPJ0000000E6D0AU/welcome-to-zscaler-cellular": {
@@ -8372,6 +8393,41 @@
    "hash": "7b136ac5ac7b388a",
    "lastmod": "2026-11-13T06:22:23.000Z",
    "title": "How to configure FQDN-to-IP Policy Evaluation per Application Segment in ZPA",
+   "type": "zenith_guide__c"
+  },
+  "https://community.zscaler.com/s/Guides/aSoPJ0000006yKr0AI/secure-saas-access-for-3rd-party-or-unmanaged-devices-through-zero-trust-browser": {
+   "category": "zpa",
+   "hash": "45bf4f785dd8199b",
+   "lastmod": "2026-11-30T11:25:25.000Z",
+   "title": "Secure SaaS Access for 3rd Party or Unmanaged Devices Through Zero Trust Browser",
+   "type": "zenith_guide__c"
+  },
+  "https://community.zscaler.com/s/Guides/aSoPJ0000006z7F0AQ/how-to-restrict-claude-tenancy-through-zia": {
+   "category": "zia",
+   "hash": "a1929add5f860503",
+   "lastmod": "2026-12-03T18:15:00.000Z",
+   "title": "How to Restrict Claude Tenancy through ZIA",
+   "type": "zenith_guide__c"
+  },
+  "https://community.zscaler.com/s/Guides/aSoPJ0000006zAT0AY/how-to-import-bulk-applications-to-zpa-app-segments-using-the-swagger-api": {
+   "category": "zpa",
+   "hash": "0d6fbc77e8964a5e",
+   "lastmod": "2026-12-04T04:07:56.000Z",
+   "title": "How to Import Bulk Applications to ZPA App Segments Using the Swagger API",
+   "type": "zenith_guide__c"
+  },
+  "https://community.zscaler.com/s/Guides/aSoPJ0000006zFJ0AY/performing-a-penetration-testassessment-for-zpa-or-zscaler-products": {
+   "category": "zpa",
+   "hash": "c1f3418252ec4c1f",
+   "lastmod": "2026-12-04T10:16:38.000Z",
+   "title": "Performing a Penetration Test/assessment for ZPA or Zscaler Products",
+   "type": "zenith_guide__c"
+  },
+  "https://community.zscaler.com/s/Guides/aSoPJ0000006zLl0AI/how-to-configure-an-idm-dictionary-and-engine-for-endpoint-dlp": {
+   "category": "zia",
+   "hash": "8e377c346436d67d",
+   "lastmod": "2026-12-04T12:07:07.000Z",
+   "title": "How to Configure an IDM Dictionary and Engine for Endpoint DLP",
    "type": "zenith_guide__c"
   },
   "https://community.zscaler.com/s/question/0D54u00009eviNaCAI/unusual-ip-connections-from-zscalertunnel-process": {
@@ -25624,8 +25680,8 @@
   },
   "https://community.zscaler.com/s/question/0D5PJ00000dRg6c0AC/failed-client-ssl-handshake": {
    "category": "data_security",
-   "hash": "77fd78e8ce6b4c7a",
-   "lastmod": "2025-08-22T07:37:03.000Z",
+   "hash": "226255639cde9457",
+   "lastmod": "2026-12-01T01:13:55.000Z",
    "title": "failed client SSL handshake",
    "type": "question"
   },
@@ -26170,8 +26226,8 @@
   },
   "https://community.zscaler.com/s/question/0D5PJ00000m6Pt20AE/browser-extension-block": {
    "category": "zia",
-   "hash": "59643f1ae96d09c5",
-   "lastmod": "2025-12-17T14:33:35.000Z",
+   "hash": "d821c8945bae8b63",
+   "lastmod": "2026-12-07T01:25:32.000Z",
    "title": "Browser Extension Block",
    "type": "question"
   },
@@ -26254,8 +26310,8 @@
   },
   "https://community.zscaler.com/s/question/0D5PJ00000nN0uh0AC/search-functionality-within-zoom-workplace-not-functional-when-zscaler-is-used": {
    "category": "zcc",
-   "hash": "7fc33ef204086550",
-   "lastmod": "2026-01-14T19:02:09.000Z",
+   "hash": "55c2705f2f8715fd",
+   "lastmod": "2026-12-07T01:13:24.000Z",
    "title": "Search Functionality within Zoom workplace not functional when Zscaler is used",
    "type": "question"
   },
@@ -26345,8 +26401,8 @@
   },
   "https://community.zscaler.com/s/question/0D5PJ00000og1y00AA/using-firewall-rules-without-affecting-browser-web-traffic": {
    "category": "zia",
-   "hash": "a2d5be600a7ac3e9",
-   "lastmod": "2026-02-05T15:01:02.000Z",
+   "hash": "eb62a1317d0b74cc",
+   "lastmod": "2026-12-01T01:07:10.000Z",
    "title": "Using Firewall Rules Without Affecting Browser Web Traffic",
    "type": "question"
   },
@@ -26387,8 +26443,8 @@
   },
   "https://community.zscaler.com/s/question/0D5PJ00000otE8v0AE/remove-proxy-server-config": {
    "category": "zia",
-   "hash": "4d58623e1427178f",
-   "lastmod": "2026-02-25T09:27:40.000Z",
+   "hash": "3e3b024858c9be4e",
+   "lastmod": "2026-12-01T01:05:14.000Z",
    "title": "Remove Proxy server config",
    "type": "question"
   },
@@ -26982,8 +27038,8 @@
   },
   "https://community.zscaler.com/s/question/0D5PJ00000zAVVt0AO/zcc-v-48-macos-golden-gate-testing": {
    "category": "zcc",
-   "hash": "cb6291d11859b075",
-   "lastmod": "2026-07-28T17:04:18.000Z",
+   "hash": "0f1064d14cc7dbf9",
+   "lastmod": "2026-12-07T00:21:57.000Z",
    "title": "ZCC v 4.8 + MacOS Golden Gate testing",
    "type": "question"
   },
@@ -27164,8 +27220,8 @@
   },
   "https://community.zscaler.com/s/question/0D5PJ0000143lUL0AY/disable-authenticate-early-option-in-zcc": {
    "category": "zcc",
-   "hash": "145e226530d1346a",
-   "lastmod": "2026-10-10T01:49:58.000Z",
+   "hash": "b13bf2aa0a9d78db",
+   "lastmod": "2026-12-07T00:25:54.000Z",
    "title": "Disable \"Authenticate Early\" option in ZCC",
    "type": "question"
   },
@@ -27262,15 +27318,15 @@
   },
   "https://community.zscaler.com/s/question/0D5PJ000016ZGhE0AW/google-ai-mode-uploadonly-block": {
    "category": "zia",
-   "hash": "b9d4885f0ff83bd5",
-   "lastmod": "2026-11-17T10:37:34.000Z",
+   "hash": "97eaa5c0a550fcdc",
+   "lastmod": "2026-12-02T18:40:09.000Z",
    "title": "Google AI Mode Upload-Only Block",
    "type": "question"
   },
   "https://community.zscaler.com/s/question/0D5PJ000016ZR1Q0AW/ms-copilot-implementing-tenant-restriction": {
    "category": "zia",
-   "hash": "7050c82497b2074a",
-   "lastmod": "2026-11-21T06:42:05.000Z",
+   "hash": "3c93d17ba6da68bd",
+   "lastmod": "2026-12-07T01:40:56.000Z",
    "title": "MS Copilot - Implementing Tenant Restriction",
    "type": "question"
   },
@@ -27281,11 +27337,25 @@
    "title": "How DNS with ZPA works?",
    "type": "question"
   },
+  "https://community.zscaler.com/s/question/0D5PJ000016zXPo0AM/unable-to-get-video-lecture": {
+   "category": "other",
+   "hash": "e5350b28bd74d696",
+   "lastmod": "2026-12-02T20:20:33.000Z",
+   "title": "unable to get  video lecture",
+   "type": "question"
+  },
   "https://community.zscaler.com/s/question/0D5PJ000017BUY20AO/not-able-to-login-for-the-certification-program": {
    "category": "platform",
-   "hash": "8e4ea45aaae07d57",
-   "lastmod": "2026-11-27T14:29:57.000Z",
+   "hash": "aeda216f3144701d",
+   "lastmod": "2026-12-02T20:19:42.000Z",
    "title": "Not able to login for the certification program",
+   "type": "question"
+  },
+  "https://community.zscaler.com/s/question/0D5PJ000017QoFs0AK/zpa-browser-access-unable-to-view-and-open-files-on-sharepoint": {
+   "category": "zpa",
+   "hash": "e765153816f48a0f",
+   "lastmod": "2026-12-07T00:59:12.000Z",
+   "title": "ZPA Browser Access - unable to view and open files on Sharepoint",
    "type": "question"
   }
  },

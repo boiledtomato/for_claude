@@ -1,10 +1,724 @@
 # Zscaler Zenith Community — ZIA — Internet & SaaS (part 4)
 
 Source: https://community.zscaler.com
-Generated: 2026-11-23 13:33 UTC
-Posts in this file: 178
+Generated: 2026-12-07 14:05 UTC
+Posts in this file: 182
 
 > これはユーザー投稿のコミュニティフォーラムの内容であり、Zscaler の公式ドキュメントではない。
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000AbX7GBCQ0/generating-report-on-site-visit-counts","lastmod":"2024-09-19T18:30:02.000Z","id":"0D54u0000AbX7GBCQ0"} -->
+## Generating  report on site visit counts
+
+- Source: https://community.zscaler.com/s/question/0D54u0000AbX7GBCQ0/generating-report-on-site-visit-counts
+- Type: Q&A
+- Last activity: 2024-09-19T18:30:02.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+ZIA - Logging
+
+igado19
+
+(Customer) asked a question.
+
+September 16, 2024 at 6:33 AM
+
+Generating  report on site visit counts
+
+Hi Zscaler Community,
+
+Has anyone found a way to generate reports based on site visit counts? Generating such report in Z Analytics normally are transaction/session based which is not reliable since it logs as well those that are not actually a website visit. Any work arounds or recommendations?
+
+ZIA - Logging
+
+3 answers
+
+421 views
+
+manuel
+
+(Customer)
+
+2 years ago
+
+Hello Igado19,
+
+hm, good question. I think there is no way atm to do this by the report function. But you should be able to export logs via WebInsight to csv and then do some filtering on particular websites e.g. with empty referer URL field and maybe combined with some other fields like request method or content type.
+
+BR
+
+Manuel
+
+1 like
+
+Ramesh Mani
+
+(Partner)
+
+2 years ago
+
+Go to web insights - select time frame , apply filter
+
+click overall traffic - select URL host and top 100
+
+In the top right most, click print view
+
+1 like
+
+manuel
+
+(Customer)
+
+2 years ago
+
+You will only get "transactions" for listed sites by this. But transactions do not necessarily reflect the number how often a site has been called by users in their browsers as one call to a dedicated website usually causes many following "transactions" to this website (e.g. by loading assets or css etc.).
+
+Therefore filtering a csv and removing all "Referrer URL" entries containing the URL in questions will return complete other numbers.
+
+Log In to Answer
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+6/8/2023
+
+at
+
+08:51 PM
+
+URL Reporting
+
+ZIA - Logging
+
+akita_down
+
+12
+
+12 Views
+
+0 Likes
+
+4 Comments
+
+11/3/2023
+
+at
+
+06:08 PM
+
+ZIA - NSS Feed Status
+
+ZIA - Logging
+
+Rallis
+
+614
+
+614 Views
+
+0 Likes
+
+3 Comments
+
+2/21/2024
+
+at
+
+10:43 PM
+
+Find if User is behind a VPN
+
+ZIA - Logging
+
+venG
+
+542
+
+542 Views
+
+0 Likes
+
+2 Comments
+
+3/13/2025
+
+at
+
+01:56 AM
+
+How to Extract Logs from Web Insight
+
+ZIA - Logging
+
+JSK27
+
+667
+
+667 Views
+
+0 Likes
+
+8 Comments
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Generating  report on site visit counts
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000Ac6WyXCQU/how-to-block-rammerhead-interstellar-doge-etc-","lastmod":"2024-09-24T12:48:09.000Z","id":"0D54u0000Ac6WyXCQU"} -->
+## How to Block Rammerhead, Interstellar, Doge etc ?
+
+- Source: https://community.zscaler.com/s/question/0D54u0000Ac6WyXCQU/how-to-block-rammerhead-interstellar-doge-etc-
+- Type: Q&A
+- Last activity: 2024-09-24T12:48:09.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+ZIA - URL Filtering
+
+Chatter is not enabled
+
+Associated Tags
+
+accesspolicy
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+12/2/2022
+
+at
+
+06:35 PM
+
+SafeSearch Forces YouTube into Restricted Mode
+
+ZIA - URL Filtering
+
+Chunter
+
+5 Views
+
+0 Likes
+
+3 Comments
+
+9/29/2022
+
+at
+
+08:51 PM
+
+What takes precedence - File type control or Cloud App Control
+
+ZIA - URL Filtering
+
+cnicholas
+
+5 Views
+
+0 Likes
+
+2 Comments
+
+11/24/2021
+
+at
+
+08:22 AM
+
+How to prioritize user-defined URLs over URLs defined in the super category
+
+ZIA - URL Filtering
+
+Nyajima
+
+4 Views
+
+0 Likes
+
+4 Comments
+
+2/23/2020
+
+at
+
+11:49 AM
+
+Cloud App Control - whatsapp web
+
+ZIA - URL Filtering
+
+eli.shauly
+
+5,930
+
+5930 Views
+
+2 Likes
+
+20
+
+20 Comments
+
+10/24/2019
+
+at
+
+03:36 PM
+
+Automated way of Cleaning Known Malicious Sites
+
+ZIA - URL Filtering
+
+chsmith
+
+895
+
+895 Views
+
+0 Likes
+
+4 Comments
+
+See More >>
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+How to Block Rammerhead, Interstellar, Doge etc ?
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000Ac8AnpCQE/zscaler-email-dlp-policies-finetuning","lastmod":"2024-09-24T09:21:51.000Z","id":"0D54u0000Ac8AnpCQE"} -->
+## Zscaler email dlp policies finetuning
+
+- Source: https://community.zscaler.com/s/question/0D54u0000Ac8AnpCQE/zscaler-email-dlp-policies-finetuning
+- Type: Q&A
+- Last activity: 2024-09-24T09:21:51.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Policy Rules
+
+rohinr
+
+(Partner) asked a question.
+
+September 23, 2024 at 5:21 AM
+
+Zscaler email dlp policies finetuning
+
+Hello. I am currently working on finetuning zscaler email dlp policies for our client organization. I intend to reduce the false positives and increase the efficiency of exact data match my introducing new pattern matching techniques like regular expressions or adding words in dictionaries. Any kind of suggestions, resources, links would be appreciated. Hoping to connect!
+
+Policy Rules
+
+2 answers
+
+304 views
+
+Ramesh Mani
+
+(Partner)
+
+2 years ago
+
+Step by step configuration :
+
+https://help.zscaler.com/zia/policies/outbound-email-data-loss-prevention
+
+Ramesh Mani
+
+(Partner)
+
+2 years ago
+
+See this community link. this will help
+
+Step-by-step instructions to set up sample DLP rules (zscaler.com)
+
+Log In to Answer
+
+Associated Tags
+
+accesspolicy
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+No posts to show.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Zscaler email dlp policies finetuning
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000AcYhqOCQS/troubleshooting","lastmod":"2024-10-08T13:58:31.000Z","id":"0D54u0000AcYhqOCQS"} -->
+## Troubleshooting
+
+- Source: https://community.zscaler.com/s/question/0D54u0000AcYhqOCQS/troubleshooting
+- Type: Q&A
+- Last activity: 2024-10-08T13:58:31.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+ZUG - India
+
+rohinr
+
+(Partner) asked a question.
+
+Edited September 25, 2024 at 9:48 AM
+
+Troubleshooting
+
+Hi, I would be grateful if anyone shares some resources (links/articles/documents) which can help me troubleshoot issues faced by my clients due to Zscaler. A proper guide or user manual can prove extremely helpful. Also any tips or suggestions regarding Zscaler troubleshooting process would be appreciated
+
+ZUG - India
+
+3 answers
+
+516 views
+
+GordonWright
+
+(Customer)
+
+2 years ago
+
+Troubleshooting | Zscaler
+
+1 like
+
+Ramesh Mani
+
+(Partner)
+
+2 years ago
+
+I would recommend you to go with "support-specialist" certification which help you to identify, isolate and eradicate the issue in a systematic manner
+
+1 like
+
+Meventy
+
+(Customer)
+
+2 years ago
+
+I am able to share this one:
+
+Logs from ZCC:
+
+AppInfo - System and App Info
+
+Setupapi.dev
+
+- Driver/Installation issues
+
+ZSAAuth - Authentication/Login issues
+
+ZSAService - Service/Registry or session related issues.
+
+ZSATray - UI/Interaction or Windows proxy settings.
+
+ZSATunnel - Traffic/Network issues
+
+ZSAUpdate - App update/Auto update issues
+
+And for me were very useful to know that:
+
+ZPHM: Cleanup which is Zscaler Proxy Health Monitoring Cleanup.
+
+And the string in the logs:
+
+INF
+
+notify connectivity change
+
+means that there was a network issue on user end, which leads to the reconnection on Zscaler client side.
+
+I don't know if it is useful for you :)
+
+Log In to Answer
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+7/21/2025
+
+at
+
+07:29 AM
+
+Zscaler Learning Path for Zscaler Private Access
+
+ZUG - India
+
+TechExeprt
+
+220
+
+220 Views
+
+0 Likes
+
+2 Comments
+
+7/7/2026
+
+at
+
+07:26 AM
+
+Guided Tour asking Enter your username or email to sign in -Solution Demo Center
+
+ZUG - India
+
+neerajkumar.jagetia
+
+264
+
+264 Views
+
+2 Likes
+
+5 Comments
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Troubleshooting
+<!-- /ZS-POST -->
 
 ---
 
@@ -31256,19 +31970,19 @@ SSL Inspection / short-lived issuing CA
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000m6Pt20AE/browser-extension-block","lastmod":"2025-12-17T14:33:35.000Z","id":"0D5PJ00000m6Pt20AE"} -->
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000m6Pt20AE/browser-extension-block","lastmod":"2026-12-07T01:25:32.000Z","id":"0D5PJ00000m6Pt20AE"} -->
 ## Browser Extension Block
 
 - Source: https://community.zscaler.com/s/question/0D5PJ00000m6Pt20AE/browser-extension-block
 - Type: Q&A
-- Last activity: 2025-12-17T14:33:35.000Z
+- Last activity: 2026-12-07T01:25:32.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 ZIA - Browser Isolation
 
 gayatri.debnath
 
-(Partner) asked a question.
+(Partner) asked a question
 
 December 17, 2025 at 2:33 PM
 
@@ -31281,10 +31995,6 @@ I am aware of being able to block specific file types or vpn domains , so that t
 However is there a way to straight up block browser extensions itself?
 
 ZIA - Browser Isolation
-
-153 views
-
-Log In to Answer
 
 Associated Tags
 
@@ -32701,21 +33411,21 @@ GRE and tunnel version
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000og1y00AA/using-firewall-rules-without-affecting-browser-web-traffic","lastmod":"2026-02-05T15:01:02.000Z","id":"0D5PJ00000og1y00AA"} -->
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000og1y00AA/using-firewall-rules-without-affecting-browser-web-traffic","lastmod":"2026-12-01T01:07:10.000Z","id":"0D5PJ00000og1y00AA"} -->
 ## Using Firewall Rules Without Affecting Browser Web Traffic
 
 - Source: https://community.zscaler.com/s/question/0D5PJ00000og1y00AA/using-firewall-rules-without-affecting-browser-web-traffic
 - Type: Q&A
-- Last activity: 2026-02-05T15:01:02.000Z
+- Last activity: 2026-12-01T01:07:10.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 ZIA - Cloud Firewall
 
 JeremyPPC
 
-(Customer) asked a question.
+(Customer) asked a question
 
-Edited by Naman February 4, 2026 at 4:22 AM
+Edited December 1, 2026 at 1:07 AM
 
 Using Firewall Rules Without Affecting Browser Web Traffic
 
@@ -32761,9 +33471,41 @@ Thanks!
 
 ZIA - Cloud Firewall
 
-268 views
+Pablo Guzman
 
-Log In to Answer
+(Employee)
+
+5 days ago
+
+*Yes—your observation about ports 80/443 is correct.* However, forwarding browser traffic to the listening proxy does *not* automatically exempt it from Firewall Control.
+
+What the two settings do
+
+•*Redirect Web Traffic to Zscaler Client Connector Listening Proxy* automatically redirects included *TCP 80/443* traffic to the local listener. It does not automatically redirect TCP 8080.
+
+•*Use Z-Tunnel 2.0 for Proxied Web Traffic* controls how traffic _already received by the listener_ is tunneled onward; it does not expand the interception ports.
+
+Your Forwarding Profile PAC approach is therefore valid for sending *proxy-aware browser HTTP/HTTPS traffic on nonstandard ports* to 127.0.0.1:9000. It does not make the proxy-unaware application honor the PAC; that application's traffic still needs Z-Tunnel 2.0 capture.
+
+Recommended configuration
+
+*Separate web from non-web traffic—not simply browsers from other applications.* Firewall rules can also apply to web traffic, and a matching firewall block takes precedence over a web-policy allow.
+
+•*Keep TCP 8080 included in Z-Tunnel 2.0* for the proxy-unaware application. Scope its firewall allow rule to the required destinations, users, and service rather than broadly allowing port 8080 everywhere.
+
+•*Keep both listening-proxy options enabled* for standard web traffic; this is Zscaler’s documented recommendation.
+
+•*For browser HTTP/HTTPS on nonstandard ports*, retain a targeted Forwarding Profile PAC rule sending those requests to the local listener. Avoid interpreting this as a way to proxy arbitrary non-web protocols.
+
+•*Ensure the firewall permits the intended web traffic.* Sending a request through the proxy is not, by itself, a firewall bypass.
+
+Alternatives to a client-side PAC
+
+•*Known custom web ports:* configure a custom network service under *Advanced Settings → Services Forwarded to HTTP Web Proxy*, selecting HTTP Services or HTTPS Services as appropriate.
+
+•*Dynamic/non-defined web ports:* with *Advanced Firewall*, consider *Auto Proxy Forwarding for Non-Defined Ports*. This requires an Allow rule using HTTP/HTTPS as Network Application conditions; it cannot rescue traffic already blocked by an earlier rule.
+
+This is the key distinction: *URL Filtering controls permitted web requests; it does not override a firewall deny.*
 
 Associated Tags
 
@@ -32791,9 +33533,9 @@ ZIA - Cloud Firewall
 
 ram75
 
-1,190
+1,375
 
-1190 Views
+1375 Views
 
 0 Likes
 
@@ -32811,9 +33553,9 @@ ZIA - Cloud Firewall
 
 Sec_def_Def_sec
 
-1,818
+2,035
 
-1818 Views
+2035 Views
 
 1 Like
 
@@ -33350,21 +34092,21 @@ Understanding workflows in Zscaler Workflow Automation
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000otE8v0AE/remove-proxy-server-config","lastmod":"2026-02-25T09:27:40.000Z","id":"0D5PJ00000otE8v0AE"} -->
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000otE8v0AE/remove-proxy-server-config","lastmod":"2026-12-01T01:05:14.000Z","id":"0D5PJ00000otE8v0AE"} -->
 ## Remove Proxy server config
 
 - Source: https://community.zscaler.com/s/question/0D5PJ00000otE8v0AE/remove-proxy-server-config
 - Type: Q&A
-- Last activity: 2026-02-25T09:27:40.000Z
+- Last activity: 2026-12-01T01:05:14.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 ZIA - Posture
 
 GilderJ
 
-(Customer) asked a question.
+(Customer) asked a question
 
-February 6, 2026 at 11:10 AM
+Edited February 9, 2026 at 7:29 AM
 
 Remove Proxy server config
 
@@ -33373,14 +34115,6 @@ Hey,
 we are in the process of moving to ZIA from an on-premise Cisco WSA, we configure the users proxy server via GPO I was wondering if there was a way ZCC could remove that proxy server config without messing with our group policy?
 
 ZIA - Posture
-
-297 views
-
-Saffiiqq
-
-likes this.
-
-Log In to Answer
 
 Associated Tags
 
@@ -33408,9 +34142,9 @@ ZIA - Posture
 
 Diode
 
-1,609
+1,939
 
-1609 Views
+1939 Views
 
 0 Likes
 
@@ -41190,12 +41924,12 @@ ZIA shows “No scopes available” on my OneAPI API client in ZiDentity
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000016ZGhE0AW/google-ai-mode-uploadonly-block","lastmod":"2026-11-17T10:37:34.000Z","id":"0D5PJ000016ZGhE0AW"} -->
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000016ZGhE0AW/google-ai-mode-uploadonly-block","lastmod":"2026-12-02T18:40:09.000Z","id":"0D5PJ000016ZGhE0AW"} -->
 ## Google AI Mode Upload-Only Block
 
 - Source: https://community.zscaler.com/s/question/0D5PJ000016ZGhE0AW/google-ai-mode-uploadonly-block
 - Type: Q&A
-- Last activity: 2026-11-17T10:37:34.000Z
+- Last activity: 2026-12-02T18:40:09.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 ZIA - CASB
@@ -41204,7 +41938,7 @@ hansa.sethi199907
 
 (Partner) asked a question
 
-15h ago
+Edited December 2, 2026 at 6:40 PM
 
 Google AI Mode Upload-Only Block
 
@@ -41217,6 +41951,28 @@ via URL filtering can restrict uploads.
 Has anyone implemented this solution successfully as of now and can confirm, or completed this use case through other means?
 
 ZIA - CASB
+
+Chris Henson
+
+(Employee)
+
+3 days ago
+
+Hi  Hansa -  I may have something you can look at + course of action. You may be able to achieve this by blocking the specific upload-related URL
+
+lensfrontend-pa.clients6.google.com/v1/crupload
+
+through URL filtering, rather than fully blocking Google AI Mode.
+
+Since upload policies do not appear to be applying correctly at this time, this would be a reasonable workaround to test. We would recommend confirming: that requests to this exact URL are visible in the logs,
+
+that SSL inspection is enabled so the URL can be matched consistently, that blocking this path prevents uploads without disrupting the rest of the Google AI Mode experience.
+
+Re: if we have seen this before....  our official support channels would know best. if you have not already done so, we would also recommend opening an informational-only case with Zscaler Support so they can confirm current product behavior, in your tenant, plus supported policy controls, and whether there is an officially recommended approach for Google AI Mode upload-only blocking. I hope this helps some!
+
+with gratitude,
+
+Chris
 
 Associated Tags
 
@@ -41244,9 +42000,9 @@ ZIA - CASB
 
 Danielo
 
-669
+704
 
-669 Views
+704 Views
 
 0 Likes
 
@@ -41307,12 +42063,12 @@ Google AI Mode Upload-Only Block
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000016ZR1Q0AW/ms-copilot-implementing-tenant-restriction","lastmod":"2026-11-21T06:42:05.000Z","id":"0D5PJ000016ZR1Q0AW"} -->
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000016ZR1Q0AW/ms-copilot-implementing-tenant-restriction","lastmod":"2026-12-07T01:40:56.000Z","id":"0D5PJ000016ZR1Q0AW"} -->
 ## MS Copilot - Implementing Tenant Restriction
 
 - Source: https://community.zscaler.com/s/question/0D5PJ000016ZR1Q0AW/ms-copilot-implementing-tenant-restriction
 - Type: Q&A
-- Last activity: 2026-11-21T06:42:05.000Z
+- Last activity: 2026-12-07T01:40:56.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 ZIA - CASB
@@ -41321,7 +42077,7 @@ hansa.sethi199907
 
 (Partner) asked a question
 
-Edited 15h ago
+Edited November 18, 2026 at 3:39 PM
 
 MS Copilot - Implementing Tenant Restriction
 
@@ -41365,9 +42121,9 @@ ZIA - CASB
 
 Danielo
 
-673
+701
 
-673 Views
+701 Views
 
 0 Likes
 

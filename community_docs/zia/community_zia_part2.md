@@ -1,10 +1,769 @@
 # Zscaler Zenith Community — ZIA — Internet & SaaS (part 2)
 
 Source: https://community.zscaler.com
-Generated: 2026-11-23 13:33 UTC
-Posts in this file: 294
+Generated: 2026-12-07 14:05 UTC
+Posts in this file: 295
 
 > これはユーザー投稿のコミュニティフォーラムの内容であり、Zscaler の公式ドキュメントではない。
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u00009evmo1CAA/specific-sites-are-not-blocked-in-chrome-when-behind-ipsec","lastmod":"2023-07-06T13:00:53.000Z","id":"0D54u00009evmo1CAA"} -->
+## Specific sites are not blocked in Chrome when behind IPsec
+
+- Source: https://community.zscaler.com/s/question/0D54u00009evmo1CAA/specific-sites-are-not-blocked-in-chrome-when-behind-ipsec
+- Type: Q&A
+- Last activity: 2023-07-06T13:00:53.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+ZIA - Cloud Firewall
+
+SMenchinger
+
+(Partner) to
+
+sfdc
+
+(Employee): asked a question.
+
+February 15, 2022 at 8:21 PM
+
+Specific sites are not blocked in Chrome when behind IPsec
+
+Currently, when behind an IPsec tunnel, certain sites are not blocked in Chrome despite the proper URL filtering rules in place. QUIC protocol is also blocked under firewall control policy. This is only a problem when using Chrome. I verified that these same URL filtering rules work properly on Firefox and Edge. Two of the sites that I am seeing this with is
+
+Pandora.com
+
+and
+
+music.apple.com
+
+The only resolution is to enable SSL Inspection for those sites. At that point I had cleared all of Chromes data and then reauthenticated. After that, Chrome was blocking both of those sites. I shouldn’t need SSL inspection for these rules to work. Has anyone encountered this and found a fix?
+
+ZIA - Cloud Firewall
+
+Discourse-expand
+
+Far-image
+
+3 answers
+
+1.52K views
+
+Trace Woodbury-RidgeIT
+
+likes this.
+
+Trace Woodbury-RidgeIT
+
+(Partner)
+
+4 years ago
+
+Also for those struggling with this, we found the following article
+
+Configuring Policies for Unauthenticated Traffic | Zscaler
+
+. For our unauthenticated traffic this seemed to do the trick. Administration, Advanced Settings, “Enable Policy for Unauthenticated Traffic?
+
+Trace Woodbury-RidgeIT
+
+(Partner)
+
+Edited by sfdc July 6, 2023 at 12:02 PM
+
+A solution has been found for this issue. First to review the issue at hand, when behind an IPsec tunnel and using location based URL filtering rules. Certain sites are not blocked (
+
+pandora.com
+
+music.apple.com
+
+) within Google Chrome unless SSL inspection is enabled. The same effect was not observed in MS edge or Firefox. Both of these browsers had blocked Pandora with no SSL inspection.
+
+There are 2 steps to take in order to block these sites in Chrome
+
+WITHOUT
+
+SSL inspection.
+
+Update your custom URLs as wildcards. In my case, this was changing
+
+pandora.com
+
+to .pandora.com within my custom URL category.
+
+Enable surrogate IP and change the duration to 8 hours. To do this, go to Administration > Location Management. From here, hit edit on your location or sub-location
+
+Next you will want to scroll down and enable IP surrogate and set your idle time to disassociation to 8 hours.
+
+Image2
+
+1017×97 4.9 KB
+
+This should now allow Chrome to block these sites without needing SSL inspection. In certain deployments from known locations, you can enable the Zscaler surrogate IP service to map a user to a private IP address so it applies the user’s policies, instead of the location’s policies, to traffic that it cannot authenticate, which includes:
+
+Applications that do not support cookies, such as Google Earth and Skydrive
+
+HTTPS transactions that are not decrypted
+
+Transactions that use unknown user agents
+
+If a user browses the internet from multiple private IP addresses, the surrogate IP service maps all the private IP addresses to the user. The service also associates the transactions with the user in the logs.
+
+Pandora could be 1 of them.
+
+1 like
+
+Kaija
+
+(Customer)
+
+4 years ago
+
+Actually you would need SSL inspection to see into these as both Pandora and APPLE are very strict on enforcing encryption on the client, auth and payload — to the point that by default in the Zscaler Tenants - there are entries for Default TLS-bypasses for known software level signed apps for multiple vendors that you can not really ever do full SSL decryption and inspection ------ however they will allow some other software areas of the products to provide for SSL de-cryption and inspection but only to known and trusted 3rd party signed CA s ----- if you are not using the default Zscaler root certs for SSL inspection I would recommend ensuring your ROOTCAs are supplied to the device’s to enable those features on managed devices via GPO policies, Software mgmt and device configuration systems, or MDMs
+
+Log In to Answer
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+11/29/2018
+
+at
+
+01:07 PM
+
+Ip address as criteria in url policy
+
+ZIA - Cloud Firewall
+
+ram75
+
+1,194
+
+1194 Views
+
+0 Likes
+
+1 Comment
+
+10/8/2020
+
+at
+
+08:41 AM
+
+Block All access & Allow certain user or group (ZIA)
+
+ZIA - Cloud Firewall
+
+Sec_def_Def_sec
+
+1,842
+
+1842 Views
+
+1 Like
+
+2 Comments
+
+12/19/2022
+
+at
+
+04:14 PM
+
+URL filtering policy vs Cloud App policy control
+
+ZIA - Cloud Firewall
+
+Ahmed
+
+4 Views
+
+0 Likes
+
+2 Comments
+
+12/9/2022
+
+at
+
+09:40 PM
+
+Apple News RSS Feed
+
+ZIA - Cloud Firewall
+
+Trace Woodbury-RidgeIT
+
+2 Views
+
+0 Likes
+
+1 Comment
+
+9/20/2022
+
+at
+
+03:20 PM
+
+How does Zscaler Internet Access itself route the traffic to the internet, using what outgoing/next hop GW
+
+ZIA - Cloud Firewall
+
+tamerz
+
+6 Views
+
+0 Likes
+
+5 Comments
+
+See More >>
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Specific sites are not blocked in Chrome when behind IPsec
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u00009evmo4CAA/can-you-write-custom-ips-signatures-for-the-cloud-firewall","lastmod":"2023-07-21T17:20:11.000Z","id":"0D54u00009evmo4CAA"} -->
+## Can you write custom IPS signatures for the cloud firewall?
+
+- Source: https://community.zscaler.com/s/question/0D54u00009evmo4CAA/can-you-write-custom-ips-signatures-for-the-cloud-firewall
+- Type: Q&A
+- Last activity: 2023-07-21T17:20:11.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+ZIA - Cloud Firewall
+
+Nikoolayy1
+
+(Customer) to
+
+sfdc
+
+(Employee): asked a question.
+
+February 11, 2022 at 10:04 PM
+
+Can you write custom IPS signatures for the cloud firewall?
+
+Hello,
+
+I saw a video for the new cloud firewall and I had to ask if you can write custom IPS signatures for the cloud firewall as from what I have seen it may not be possible? If this feature is still not present maybe it is on the Zscaler road map.
+
+ZIA - Cloud Firewall
+
+1 answer
+
+361 views
+
+Top Rated Answers
+
+Nikoolayy1
+
+(Customer)
+
+3 years ago
+
+I got my answer after time. Yes as it seems snort is now supported:
+
+https://help.zscaler.com/zia/adding-custom-signature-rules
+
+https://help.zscaler.com/zia/specifications-limitations-custom-signature-rules
+
+Also the zscaler AppProtection Profile for ZPA that is basically a WAF now has a similar feature:
+
+https://help.zscaler.com/zpa/configuring-custom-controls
+
+Selected as Best
+
+All Answers
+
+Nikoolayy1
+
+(Customer)
+
+3 years ago
+
+I got my answer after time. Yes as it seems snort is now supported:
+
+https://help.zscaler.com/zia/adding-custom-signature-rules
+
+https://help.zscaler.com/zia/specifications-limitations-custom-signature-rules
+
+Also the zscaler AppProtection Profile for ZPA that is basically a WAF now has a similar feature:
+
+https://help.zscaler.com/zpa/configuring-custom-controls
+
+Selected as Best
+
+Log In to Answer
+
+Associated Tags
+
+howto
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+11/29/2018
+
+at
+
+01:07 PM
+
+Ip address as criteria in url policy
+
+ZIA - Cloud Firewall
+
+ram75
+
+1,190
+
+1190 Views
+
+0 Likes
+
+1 Comment
+
+10/8/2020
+
+at
+
+08:41 AM
+
+Block All access & Allow certain user or group (ZIA)
+
+ZIA - Cloud Firewall
+
+Sec_def_Def_sec
+
+1,817
+
+1817 Views
+
+1 Like
+
+2 Comments
+
+12/19/2022
+
+at
+
+04:14 PM
+
+URL filtering policy vs Cloud App policy control
+
+ZIA - Cloud Firewall
+
+Ahmed
+
+4 Views
+
+0 Likes
+
+2 Comments
+
+12/9/2022
+
+at
+
+09:40 PM
+
+Apple News RSS Feed
+
+ZIA - Cloud Firewall
+
+Trace Woodbury-RidgeIT
+
+2 Views
+
+0 Likes
+
+1 Comment
+
+9/20/2022
+
+at
+
+03:20 PM
+
+How does Zscaler Internet Access itself route the traffic to the internet, using what outgoing/next hop GW
+
+ZIA - Cloud Firewall
+
+tamerz
+
+6 Views
+
+0 Likes
+
+5 Comments
+
+See More >>
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Can you write custom IPS signatures for the cloud firewall?
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u00009evmo5CAA/diligent-boards-via-zia","lastmod":"2023-05-31T08:45:58.000Z","id":"0D54u00009evmo5CAA"} -->
+## Diligent Boards via ZIA?
+
+- Source: https://community.zscaler.com/s/question/0D54u00009evmo5CAA/diligent-boards-via-zia
+- Type: Q&A
+- Last activity: 2023-05-31T08:45:58.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Client Connector
+
+carol_ostos
+
+(Customer) to
+
+sfdc
+
+(Employee): asked a question.
+
+February 10, 2022 at 8:39 PM
+
+Diligent Boards via ZIA?
+
+Hey guys, we use a SaaS application called Diligent Boards. The Windows app which can be downloaded via Microsoft Store is taking up to 10 minutes to complete sign in process. We have tried with SSL Bypass with a dedicated URL Category (adding all the URLs and IPs provided by the vendor and some that were seeing in data captures) and ZScaler Support tried with pac file, still no joy. Anyone else using Diligent Boards and ZScaler with a good recommendation on what could be causing this? Much appreciated!
+
+Client Connector
+
+4 answers
+
+725 views
+
+carol_ostos
+
+(Customer)
+
+4 years ago
+
+Sorry guys, I moved to another job. The workaround was to have the Board Members to stop using the app and move to use the web based app to avoid the slow login issues.
+
+Thomas Scharl
+
+(Customer)
+
+4 years ago
+
+just a wild guess… proxy authentication?
+
+2wheelsonly
+
+(Customer)
+
+4 years ago
+
+Anyone find a fix for this? I am facing the same thing here.
+
+Vivek_Gupta1
+
+(Customer)
+
+4 years ago
+
+Hi Team,
+
+Did anyone found a workaround for this issue ?
+
+Log In to Answer
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+7/7/2020
+
+at
+
+04:05 AM
+
+Z-App -8 Network Error when users log in on Windows 10
+
+Client Connector
+
+cburge97
+
+2,895
+
+2895 Views
+
+0 Likes
+
+11
+
+11 Comments
+
+7/3/2020
+
+at
+
+11:55 AM
+
+ZAPP intune deployment
+
+Client Connector
+
+Mk001
+
+1,386
+
+1386 Views
+
+0 Likes
+
+4 Comments
+
+1/28/2021
+
+at
+
+03:42 PM
+
+Compare ezAgent and ZCC - when to use which?
+
+Client Connector
+
+hukel
+
+704
+
+704 Views
+
+0 Likes
+
+2 Comments
+
+8/18/2020
+
+at
+
+12:15 PM
+
+MacOS Zscaler App Log Location
+
+Client Connector
+
+brad
+
+3,599
+
+3599 Views
+
+0 Likes
+
+2 Comments
+
+3/7/2022
+
+at
+
+03:41 PM
+
+Can a User with multiple devices use them simultaneously whilst logged in using that same single account
+
+Client Connector
+
+michael.makombe
+
+4 Views
+
+0 Likes
+
+12
+
+12 Comments
+
+See More >>
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Diligent Boards via ZIA?
+<!-- /ZS-POST -->
 
 ---
 
@@ -76560,550 +77319,4 @@ FAQ
 Copyright 2008-2026 Zscaler
 
 Zscaler Proxy PAC
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u00009evn2ZCAQ/dlp-notification-one-click-white-listing-possible","lastmod":"2023-05-31T08:52:46.000Z","id":"0D54u00009evn2ZCAQ"} -->
-## DLP Notification - One Click White listing possible?
-
-- Source: https://community.zscaler.com/s/question/0D54u00009evn2ZCAQ/dlp-notification-one-click-white-listing-possible
-- Type: Q&A
-- Last activity: 2023-05-31T08:52:46.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-ZIA - DLP
-
-Omar
-
-(Customer) to
-
-sfdc
-
-(Employee): asked a question.
-
-May 6, 2019 at 9:12 PM
-
-DLP Notification - One Click White listing possible?
-
-Hi,
-
-I understand that when a DLP policy triggers a DLP notification is sent to an auditor (Whom we specify) to check the notification and take the necessary action.
-
-The first rule in the DLP policy is configured to allow sites that are part of the “Allow DLP? URL category without notifying the auditor, therefore bypass all below DLP rules.
-
-I am looking for a way to embed a link in the DLP notification, when clicked, adds the reported site to the “Allow DLP? URL category instead of logging to Zscaler portal and adding the site the URL category manually. We don’t want to give the auditor access to Zscaler portal.
-
-I am aware of a 3rd party software “Splunk Phantom?, but it is too advanced for such a simple feature.
-
-ZIA - DLP
-
-2 answers
-
-328 views
-
-Omar
-
-(Customer)
-
-7 years ago
-
-Thanks for link, this is really helpful.
-
-thomasquinlan
-
-(Employee)
-
-7 years ago
-
-Hi Omar,
-
-What you’re looking for could likely be scripted with access to the Zscaler API. More information is here:
-
-https://help.zscaler.com/zia/api
-
-Access to the API is not yet generally available but you can request it via a support ticket or your partner/sales rep.
-
-1 like
-
-Log In to Answer
-
-Associated Tags
-
-No tags associated with this post!!
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-2/9/2023
-
-at
-
-05:32 PM
-
-DLP notification via Zscaler Client Connector
-
-ZIA - DLP
-
-thacarvalho123
-
-7 Views
-
-2 Likes
-
-2 Comments
-
-11/20/2022
-
-at
-
-09:26 PM
-
-External DLP Engine
-
-ZIA - DLP
-
-H.zyD.zy
-
-4 Views
-
-0 Likes
-
-3 Comments
-
-11/9/2022
-
-at
-
-04:51 PM
-
-Zscaler Preventing Image Upload and Download on iPhone
-
-ZIA - DLP
-
-MacDanorld1
-
-2 Views
-
-0 Likes
-
-3 Comments
-
-6/20/2022
-
-at
-
-07:53 AM
-
-Error during Microsoft Information Protection(MIP) Integration
-
-ZIA - DLP
-
-ozanogur
-
-3 Views
-
-0 Likes
-
-4 Comments
-
-1/31/2021
-
-at
-
-08:35 PM
-
-Zscaler ZIA and ZPA with NetSkope CASB and DLP services
-
-ZIA - DLP
-
-jonathan.holt
-
-1,337
-
-1337 Views
-
-1 Like
-
-6 Comments
-
-See More >>
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-DLP Notification - One Click White listing possible?
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u00009evn2bCAA/ios-strict-enforcement","lastmod":"2023-07-06T12:56:15.000Z","id":"0D54u00009evn2bCAA"} -->
-## iOS strict enforcement
-
-- Source: https://community.zscaler.com/s/question/0D54u00009evn2bCAA/ios-strict-enforcement
-- Type: Q&A
-- Last activity: 2023-07-06T12:56:15.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-Client Connector
-
-bvh-mcalvert
-
-(Customer) to
-
-sfdc
-
-(Employee): asked a question.
-
-April 8, 2019 at 1:30 PM
-
-iOS strict enforcement
-
-We are working on distributing the Zscaler app among our iOS users and running into some issues trying to figure out how strict enforcement works. I’ve looked through the 7/31 release notes here:
-
-https://help.zscaler.com/z-app/zscaler-app-1.0.1-ios-july-31-2017-release-notes
-
-and using the sample .mobileconfig file, deployed the vpn settings through our MDM with strictenforcement set to 1. Once deployed, I see the vpn establish on the phone, and opening the zscaler app for the first time, a message is presented saying internet access is blocked until you sign in, however it is not actually blocked. You can browse just like normal. I’m wondering if something has changed in iOS since these notes were released. I haven’t been able to find any more recent documentation…I’ve played around with globalproxy as well, but haven’t had satisfactory results there thus far.
-
-TLDR: we want to block all web traffic on iPhones until users are signed into the Zapp… how do you guys accomplish this?
-
-Client Connector
-
-9 answers
-
-2.87K views
-
-Wasim_Natha
-
-(Customer)
-
-Edited by sfdc July 6, 2023 at 11:57 AM
-
-MacDanorld:
-
-Global HTTP Proxy
-
-Exactly same question - where do we configure the Global HTTP Proxy??
-
-MacDanorld1
-
-(Customer)
-
-4 years ago
-
-Hi Dcreedy,
-
-This looks like the solution I have been looking for. However, I do not seem to know where to go in order to set the Global HTTP Proxy.
-
-Is this done in the PAC file, or the VPN profile in MDM?
-
-Thanks
-
-Wasim_Natha
-
-(Customer)
-
-4 years ago
-
-Anyone got this working?
-
-1 like
-
-claymca
-
-(Customer)
-
-4 years ago
-
-Is there a sample PAC that shows a working configuration? I need to get this working in a manner that is the user turns off the VPN traffic goes no where but we can still access from MobileIron and manage the devices. Or be able to deploy ZCC in a manner that is the Global Proxy hits the device before ZCC that ZCC can still download and install.
-
-wattsy
-
-(Customer)
-
-5 years ago
-
-Hello, I’m looking at ZCC on IOS, the devices are supervised and managed with InTune/Endpoint Manager…
-
-I have set strict enforcement to 1, but it doesn’t seem to do anything.
-
-Now set a proxy to 127.0.0.1 on port 9000 and if disconnected from the zScaler VPN I get page cannot be displayed, connect to the VPN and I am okay again…
-
-Is this as good as it gets? no friendly error to prompt the users to opewn the zScaler app?
-
-or am i missing a trick?
-
-1 like
-
-bvh-mcalvert
-
-(Customer)
-
-7 years ago
-
-Success! Thank you for the quick responses and advice! This is exactly what we are looking for.
-
-dcreedy
-
-(Employee)
-
-7 years ago
-
-Hi Marty,
-
-You’d basically set the proxy return statement to 127.0.0.1:9000.
-
-Make sure you bypass anything you need to function in the pac file or it will go no where (e.g. your MDM endpoint).
-
-Regards
-
-David
-
-bvh-mcalvert
-
-(Customer)
-
-7 years ago
-
-We do have supervised devices. I had a feeling the solution was what you have mentioned with the global proxy, but I wasn’t able to figure it out by trial and error. What proxy do I need to return in the pac file to route it to the Z App?
-
-dcreedy
-
-(Employee)
-
-7 years ago
-
-Hi Marty, Welcome to the community!
-
-Yes the behavior has changed slightly. The only way to achieve this behavior is to use a Global HTTP Proxy (requires device supervision), deployed with the MDM solution. We are currently working on documentation for this.
-
-This essentially sets a global system proxy that routes traffic to Z App locally on the device, if Z App isn’t tunneling because the user isn’t logged in, that traffic goes no where.
-
-Are your devices supervised?
-
-Log In to Answer
-
-Associated Tags
-
-No tags associated with this post!!
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-7/7/2020
-
-at
-
-04:05 AM
-
-Z-App -8 Network Error when users log in on Windows 10
-
-Client Connector
-
-cburge97
-
-2,886
-
-2886 Views
-
-0 Likes
-
-11
-
-11 Comments
-
-7/3/2020
-
-at
-
-11:55 AM
-
-ZAPP intune deployment
-
-Client Connector
-
-Mk001
-
-1,379
-
-1379 Views
-
-0 Likes
-
-4 Comments
-
-1/28/2021
-
-at
-
-03:42 PM
-
-Compare ezAgent and ZCC - when to use which?
-
-Client Connector
-
-hukel
-
-704
-
-704 Views
-
-0 Likes
-
-2 Comments
-
-8/18/2020
-
-at
-
-12:15 PM
-
-MacOS Zscaler App Log Location
-
-Client Connector
-
-brad
-
-3,572
-
-3572 Views
-
-0 Likes
-
-1 Comment
-
-3/7/2022
-
-at
-
-03:41 PM
-
-Can a User with multiple devices use them simultaneously whilst logged in using that same single account
-
-Client Connector
-
-michael.makombe
-
-4 Views
-
-0 Likes
-
-12
-
-12 Comments
-
-See More >>
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-iOS strict enforcement
 <!-- /ZS-POST -->

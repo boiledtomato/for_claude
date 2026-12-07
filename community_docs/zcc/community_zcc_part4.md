@@ -1,7 +1,7 @@
 # Zscaler Zenith Community — ZCC — Zscaler Client Connector (part 4)
 
 Source: https://community.zscaler.com
-Generated: 2026-11-02 11:37 UTC
+Generated: 2026-12-07 14:05 UTC
 Posts in this file: 61
 
 > これはユーザー投稿のコミュニティフォーラムの内容であり、Zscaler の公式ドキュメントではない。
@@ -8240,21 +8240,21 @@ App stuck in white screen after entering credentials
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000nN0uh0AC/search-functionality-within-zoom-workplace-not-functional-when-zscaler-is-used","lastmod":"2026-01-14T19:02:09.000Z","id":"0D5PJ00000nN0uh0AC"} -->
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000nN0uh0AC/search-functionality-within-zoom-workplace-not-functional-when-zscaler-is-used","lastmod":"2026-12-07T01:13:24.000Z","id":"0D5PJ00000nN0uh0AC"} -->
 ## Search Functionality within Zoom workplace not functional when Zscaler is used
 
 - Source: https://community.zscaler.com/s/question/0D5PJ00000nN0uh0AC/search-functionality-within-zoom-workplace-not-functional-when-zscaler-is-used
 - Type: Q&A
-- Last activity: 2026-01-14T19:02:09.000Z
+- Last activity: 2026-12-07T01:13:24.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 Client Connector
 
 jby_dw_top
 
-(Customer) asked a question.
+(Customer) asked a question
 
-January 12, 2026 at 1:12 PM
+Edited January 14, 2026 at 7:02 PM
 
 Search Functionality within Zoom workplace not functional when Zscaler is used
 
@@ -8265,10 +8265,6 @@ We have waited for the latest Zoom version 6.6.6 to see if anything changed but 
 Thanks for all ideas.
 
 Client Connector
-
-194 views
-
-Log In to Answer
 
 Associated Tags
 
@@ -8296,9 +8292,9 @@ Client Connector
 
 cburge97
 
-2,888
+3,120
 
-2888 Views
+3120 Views
 
 0 Likes
 
@@ -8318,9 +8314,9 @@ Client Connector
 
 Mk001
 
-1,379
+1,547
 
-1379 Views
+1547 Views
 
 0 Likes
 
@@ -8338,9 +8334,9 @@ Client Connector
 
 hukel
 
-704
+855
 
-704 Views
+855 Views
 
 0 Likes
 
@@ -8358,13 +8354,13 @@ Client Connector
 
 brad
 
-3,575
+4,052
 
-3575 Views
+4052 Views
 
 0 Likes
 
-1 Comment
+2 Comments
 
 3/7/2022
 
@@ -14190,31 +14186,27 @@ On-demand ZCC/ZPA for 3rd Party Vendors
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000zAVVt0AO/zcc-v-48-macos-golden-gate-testing","lastmod":"2026-07-28T17:04:18.000Z","id":"0D5PJ00000zAVVt0AO"} -->
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000zAVVt0AO/zcc-v-48-macos-golden-gate-testing","lastmod":"2026-12-07T00:21:57.000Z","id":"0D5PJ00000zAVVt0AO"} -->
 ## ZCC v 4.8 + MacOS Golden Gate testing
 
 - Source: https://community.zscaler.com/s/question/0D5PJ00000zAVVt0AO/zcc-v-48-macos-golden-gate-testing
 - Type: Q&A
-- Last activity: 2026-07-28T17:04:18.000Z
+- Last activity: 2026-12-07T00:21:57.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 Client Connector
 
 Akanksha.bakshi
 
-(Customer) asked a question.
+(Customer) asked a question
 
-July 24, 2026 at 9:53 PM
+Edited July 28, 2026 at 5:04 PM
 
 ZCC v 4.8 + MacOS Golden Gate testing
 
 Would like to know best practices for ZCC and Golden Gate testing. Beta testing reveals ZCC connection instability for some users. Are there recommended ZCC versions to test with.
 
 Client Connector
-
-8 views
-
-Log In to Answer
 
 Associated Tags
 
@@ -14242,9 +14234,9 @@ Client Connector
 
 cburge97
 
-2,889
+3,135
 
-2889 Views
+3135 Views
 
 0 Likes
 
@@ -14264,9 +14256,9 @@ Client Connector
 
 Mk001
 
-1,381
+1,556
 
-1381 Views
+1556 Views
 
 0 Likes
 
@@ -14284,9 +14276,9 @@ Client Connector
 
 hukel
 
-704
+862
 
-704 Views
+862 Views
 
 0 Likes
 
@@ -14304,13 +14296,13 @@ Client Connector
 
 brad
 
-3,577
+4,073
 
-3577 Views
+4073 Views
 
 0 Likes
 
-1 Comment
+2 Comments
 
 3/7/2022
 
@@ -14883,12 +14875,12 @@ ZCC vs GRE performance for ZIA
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ0000143lUL0AY/disable-authenticate-early-option-in-zcc","lastmod":"2026-10-10T01:49:58.000Z","id":"0D5PJ0000143lUL0AY"} -->
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ0000143lUL0AY/disable-authenticate-early-option-in-zcc","lastmod":"2026-12-07T00:25:54.000Z","id":"0D5PJ0000143lUL0AY"} -->
 ## Disable "Authenticate Early" option in ZCC
 
 - Source: https://community.zscaler.com/s/question/0D5PJ0000143lUL0AY/disable-authenticate-early-option-in-zcc
 - Type: Q&A
-- Last activity: 2026-10-10T01:49:58.000Z
+- Last activity: 2026-12-07T00:25:54.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 Client Connector
@@ -14897,7 +14889,7 @@ to-ol-r
 
 (Prospect) asked a question
 
-Edited 11h ago
+Edited October 10, 2026 at 1:49 AM
 
 Disable "Authenticate Early" option in ZCC
 
@@ -14908,6 +14900,14 @@ Is there any way to disable the "Authenticate Early" option in ZCC?
 This would be a pretty useful feature if it's not available....
 
 Client Connector
+
+Andres Garcia
+
+(Employee)
+
+1 month ago
+
+No. The “Authenticate Early” control can’t be hidden or disabled through a supported ZCC setting.
 
 Associated Tags
 
@@ -14935,9 +14935,9 @@ Client Connector
 
 cburge97
 
-3,011
+3,117
 
-3011 Views
+3117 Views
 
 0 Likes
 
@@ -14957,9 +14957,9 @@ Client Connector
 
 Mk001
 
-1,464
+1,544
 
-1464 Views
+1544 Views
 
 0 Likes
 
@@ -14977,9 +14977,9 @@ Client Connector
 
 hukel
 
-767
+854
 
-767 Views
+854 Views
 
 0 Likes
 
@@ -14997,9 +14997,9 @@ Client Connector
 
 brad
 
-3,924
+4,046
 
-3924 Views
+4046 Views
 
 0 Likes
 
