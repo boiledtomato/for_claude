@@ -1,7 +1,7 @@
 # Zscaler Help — ZIA — Internet & SaaS (part 8)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-07 12:05 UTC
+Generated: 2026-12-14 18:01 UTC
 Articles in this file: 14
 
 ---
@@ -3718,8 +3718,8 @@ This distinction applies only when the **Best Effort Policies** option is used f
 ## What Is 3rd-Party App Governance?
 
 - Source: https://help.zscaler.com/zia/what-3rd-party-app-governance
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > SaaS Security > 3rd-Party App Governance > Getting Started > What Is 3rd-Party App Governance?
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > SaaS Security > 3rd-Party App Governance > Getting Started > What Is 3rd-Party App Governance?
 - Last modified: 2026-09-30T03:24Z
 - Summary: Information on third-party app security using Zscaler 3rd-Party App Governance.
 
@@ -3919,8 +3919,8 @@ Organizations can easily connect their traffic to Internet & SaaS using several 
 ## What Is Zscaler Outbound Email DLP?
 
 - Source: https://help.zscaler.com/zia/what-zscaler-outbound-email-dlp
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Outbound Email Data Loss Prevention > What Is Zscaler Outbound Email DLP?
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Outbound Email Data Loss Prevention > What Is Zscaler Outbound Email DLP?
 - Last modified: 2026-11-12T09:00Z
 - Summary: A high-level overview of what Zscaler Outbound Email Data Loss Prevention (DLP) is and how it uses outbound email policy to prevent the exfiltration of sensitive data in email content.
 
@@ -4598,13 +4598,13 @@ If Kerberos authentication fails, the Zscaler service displays a page with an er
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/zscaler-authentication-bridge-server-certificate-renewal-process","lastmod":"2026-05-07T21:06Z","nid":"1402261"} -->
+<!-- ZS-ARTICLE {"url":"/zia/zscaler-authentication-bridge-server-certificate-renewal-process","lastmod":"2026-12-09T15:21Z","nid":"1402261"} -->
 ## Zscaler Authentication Bridge Server Certificate Renewal Process
 
 - Source: https://help.zscaler.com/zia/zscaler-authentication-bridge-server-certificate-renewal-process
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > User Management & Authentication Settings > Zscaler Authentication Bridge > Zscaler Authentication Bridge Server Certificate Renewal Process
-- Last modified: 2026-05-07T21:06Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > Zscaler Authentication Bridge > Zscaler Authentication Bridge Server Certificate Renewal Process
+- Last modified: 2026-12-09T15:21Z
 - Summary: Information on how to renew the Zscaler Authentication Bridge server certificate when it expires.
 
 A server certificate that is uploaded onto the [Zscaler Authentication Bridge (ZAB)](https://help.zscaler.com/zia/about-zscaler-authentication-bridge) will eventually expire. When the certificate expires, it can be renewed using the following method:
@@ -4626,7 +4626,7 @@ A server certificate that is uploaded onto the [Zscaler Authentication Bridge (Z
 
 1. After the new certificate files are uploaded to the ZAB and services are started, establish the SSL connection to the ZAB by using OpenSSL. Validate that the new certificate is being returned by the ZAB and look for the validity period of the certificate returned. Then, get redirected to the ZAB.
 2. Test the browser and ensure that there are no certificate errors on the ZAB authentication page.
-3. Configure the browser proxy settings to `gateway.<Zscaler cloud name>.net:9443`and add the ZAB hostname to proxy bypass. To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names). With proxy settings in place, access any internet page to get redirected for authentication. On the Zscaler authentication page, use a dummy `user@domain.com` account to get redirected to ZAB.
+3. Configure the browser proxy settings to `gateway.<Zscaler cloud name>.net:9443`and add the ZAB hostname to proxy bypass. To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names). With proxy settings in place, access any internet page to get redirected for authentication. On the Zscaler authentication page, use a dummy `user@domain.com` account to get redirected to the ZAB.
 4. Sign in and validate the new certificate. After clicking **Sign In**, you will be redirected to the ZAB for authentication. Ensure the internet page loads without any certificate errors.
 5. Validate that the new certificate is being presented on the ZAB authentication page.
 <!-- /ZS-ARTICLE -->
@@ -4655,8 +4655,8 @@ Zscaler DNS Security and Control services offer mechanisms to take control of yo
 ## Zscaler Endpoint DLP Release Summary (2026)
 
 - Source: https://help.zscaler.com/zia/zscaler-endpoint-dlp-release-summary-2026
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Release Notes > Zscaler Endpoint DLP Release Notes > Zscaler Endpoint DLP Release Summary (2026)
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Release Notes > Zscaler Endpoint DLP Release Notes > Zscaler Endpoint DLP Release Summary (2026)
 - Last modified: 2026-10-26T09:35Z
 - Summary: Zscaler Endpoint DLP release summary for updates deployed, per OS and version, in 2026.
 

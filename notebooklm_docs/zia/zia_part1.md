@@ -1,8 +1,8 @@
 # Zscaler Help — ZIA — Internet & SaaS (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-07 12:05 UTC
-Articles in this file: 173
+Generated: 2026-12-14 18:01 UTC
+Articles in this file: 175
 
 ---
 
@@ -10,8 +10,8 @@ Articles in this file: 173
 ## 3rd-Party App Governance Policies
 
 - Source: https://help.zscaler.com/zia/3rd-party-app-governance-policies
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > SaaS Security > 3rd-Party App Governance > Using 3rd-Party App Governance > 3rd-Party App Governance Policies
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > SaaS Security > 3rd-Party App Governance > Using 3rd-Party App Governance > 3rd-Party App Governance Policies
 - Last modified: 2026-06-19T02:09Z
 - Summary: How to create policies in 3rd-Party App Governance.
 
@@ -235,37 +235,37 @@ The **Users** widget displays a list of users. Use the drop-down menu to display
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-activities-report","lastmod":"2026-11-23T21:52Z","nid":"1402126"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-activities-report","lastmod":"2026-12-08T23:50Z","nid":"1402126"} -->
 ## About the SaaS Activities Report
 
 - Source: https://help.zscaler.com/zia/about-activities-report
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > SaaS Security > About the SaaS Activities Report
-- Last modified: 2026-11-23T21:52Z
+- Last modified: 2026-12-08T23:50Z
 - Summary: Information about the SaaS Activities Report, which shows the audit trail of all SaaS application activities.
 
-The SaaS Activities page within the SaaS Security Report page shows the data for all the activities performed in various SaaS applications. This data helps in tracking specific activities and view the users who performed the activities for further analysis and action.
+The SaaS Activities page shows the data for all the activities performed in various SaaS applications. This data helps in tracking specific activities and viewing the users who performed the activities for further analysis and action.
 
 The SaaS Activities page provides the following benefits and enables you to:
 
 - View an audit trail of all the activities end users and admins perform in SaaS applications. Activities include uploading, downloading, sharing documents, downloading a report, etc.
-- View granular activities for both the user and administrator, filtered by activity types, SaaS tenants, etc.
+- View granular activities for both the user and admin, filtered by activity types, SaaS tenants, etc.
 
-## About the Activities Page
+## About the SaaS Activities Page
 
 On the SaaS Activities page (Data Security > DSPM > Activities), you can do the following:
 
 1. Filter SaaS Activities using the following filters and click **Apply** to update the page with your selections. You can click **Reset** at any time:
+  - **Time Frame**: Filter activities by the last 24 hours, 7 days, 30 days, 90 days, or choose a custom time frame.
   - **Tenant**: Filter by the name of the SaaS application tenant.
-  - **Activity**: Filter by the type of activities the end users perform: The Activity filter is currently not supported for the Smartsheet application.
+  - **Activity**: Filter by the type of activities the end users perform: The **Activity**filter is currently not supported for the Smartsheet application.
     - Activities
-  - **Time Frame**: Filter activities by the last 24 hours, the last 7 days, the last 30 days, the last 90 days, or choose a custom time frame.
+  - **Activity Role Type**: Filter by the user's role. The following role types are available:
+    - Role Types
   - **Object 1 Type** and **Object 2 Type**: Filter activities by the type of object. If applicable, the activity can have a second object listed. The following object types are available:
     - Object Types
   - **User**: Filter activities by user.
-  - **Activity Role Type**: Filter by the user's role. The following role types are available:
-    - Role Types
-2. **Raw Activities Table**: View a list of all the SaaS activities. For each activity, you can view the following information:
+2. **SaaS Activities Table**: View a list of all the SaaS activities. For each activity, you can view the following information:
   - **User**: The name of the user doing the activity.
   - **Event Time**: The time the activity was done.
   - **Source Location**: The city and country in which the activity was done.
@@ -277,7 +277,7 @@ On the SaaS Activities page (Data Security > DSPM > Activities), you can do the 
   - **Object 2 Type**: The second type of object, if applicable, involved in the activity.
   - **Object 2 Name**: The name of the second object.
 3. Download a CSV file of the report.
-4. [Modify the table and its contents.](https://help.zscaler.com/unified/using-tables)
+4. [Modify the table and its contents](https://help.zscaler.com/unified/using-tables).
 
 [Image: The SaaS Security Activities Report page]
 
@@ -644,13 +644,13 @@ On the Details page (Administration > Alerts > Security & UEBA Alerts > Alerts >
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-alert-rules","lastmod":"2026-11-12T20:06Z","nid":"1415191"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-alert-rules","lastmod":"2026-12-09T21:39Z","nid":"1415191"} -->
 ## About Alert Rules
 
 - Source: https://help.zscaler.com/zia/about-alert-rules
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Security & UEBA Alerts > About Alert Rules
-- Last modified: 2026-11-12T20:06Z
+- Last modified: 2026-12-09T21:39Z
 - Summary: Information about the overview of the alert rules page in the Zscaler Admin Console.
 
 The Alert Rules page provides a graphical representation of the top 5 security and UEBA alerts by the rule type and the number of rules that have been enabled or disabled.
@@ -664,28 +664,31 @@ The Alert Rules page also lists the preconfigured rules in a table where you can
 
 ## About the Alert Rules Page
 
-On the Alert Rules page (Administration > Alerts > Security & UEBA Alerts > Alerts > Alert Rules), you can do the following:
+On the Alert Rules page (Administration > Alerts > Security & UEBA Alerts > Alert Rules), you can do the following:
 
 1. View the top 5 security alerts by rule name.
 2. Select the time period to display the top 5 alerts.
 3. View the top 5 UEBA alerts by rule name.
 4. Select the time period to display the top 5 alerts.
 5. View the total number of enabled or disabled alert rules.
-6. [Add a new alert rule](https://help.zscaler.com/zia/configuring-alert-rule).
-7. View the alert rules table. You can also [modify the table and its columns](https://help.zscaler.com/unified/using-tables). You can view the following information:
-  - **Alert Name**: Displays the name of the alert.
-  - **Alert Class**: Displays the type of alert, UEBA or Security.
-  - **Event Type**: Displays the event category of each alert.
+6. Search for the alert rules.
+7. [Add a new alert rule](https://help.zscaler.com/zia/configuring-alert-rule).
+8. [Modify the table and its columns](https://help.zscaler.com/unified/using-tables#hide).
+9. View a list of the alert rules. For each alert rule, you can view:
+  - **Alert Name**: The name of the alert.
+  - **Alert Class**: The type of alert, UEBA or Security.
+  - **Event Type**: The event category of each alert.
+  - **Alert Type**: The type of the alert.
   - **Applies To**: Displays if the alert is applicable to an organization or a location.
-  - **Recipients**: Displays the number of recipients receiving the triggered alert.
-  - **Status**: Displays the enabled or disabled status of the alert.
-  - **Alert Type**: Displays the type of the alert.
-8. [Edit an existing alert rule](https://help.zscaler.com/zia/configuring-alert-rule).
-9. Delete an existing alert rule.
-10. [Go to the Alerts page](https://help.zscaler.com/zia/about-security-ueba-alerts).
-11. [Go to the Webhooks page](https://help.zscaler.com/zia/about-webhooks).
+  - **Recipients**: The number of recipients receiving the triggered alert.
+  - **Status**: The enabled or disabled status of the alert.
+10. [Edit an existing alert rule](https://help.zscaler.com/zia/configuring-alert-rule).
+11. Delete an existing alert rule.
+12. [Go to the Ongoing Alerts page](https://help.zscaler.com/zia/about-security-ueba-alerts).
+13. [Go to the Alert History page](https://help.zscaler.com/zia/about-alert-history).
+14. [Go to the Webhooks page](https://help.zscaler.com/zia/about-webhooks).
 
-[Image: The Alert Rule window helps to configure and edit various rules for different events]
+[Image: About Alert Rules Page]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -1014,13 +1017,13 @@ You must have user or admin permissions to add notes to the app. To learn more, 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-application-information","lastmod":"2026-10-29T08:42Z","nid":"1451681"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-application-information","lastmod":"2026-12-08T23:45Z","nid":"1451681"} -->
 ## About the Application Information
 
 - Source: https://help.zscaler.com/zia/about-application-information
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > SaaS Security > About the Application Information
-- Last modified: 2026-10-29T08:42Z
+- Last modified: 2026-12-08T23:45Z
 - Summary: Information about the applications in the SaaS Security Report.
 
 The Application Information page shows you information on the specific application you selected to view on the [Shadow IT](https://help.zscaler.com/zia/about-saas-security-report) page.
@@ -1041,7 +1044,7 @@ Application Information provides the following benefits and enables you to:
 On the Application Information page (Data Security > Inline CASB > Shadow IT > any application in the Cloud Applications table), you can do the following:
 
 1. View the application name, the time duration for which the report is filtered, and the application's last seen date within the specified duration.
-2. Print a PDF version of this page or view the logs for the application; you are redirected to the [Web Insights](https://help.zscaler.com/zia/about-insights) page.
+2. Print a PDF version of this page or view the logs for the application; if you click **View Logs**, you are redirected to the [Web Insights](https://help.zscaler.com/zia/about-insights) page.
 3. View or edit the following information about the application:
   - **Total Bytes**: The total bytes consumed by the application, both upload and download. However, in some cases, the total bytes might not be equivalent to the sum of upload and download bytes because the uploaded and downloaded bytes distribution data might not be available for the Web Search application. In such cases, only the total bytes metrics are considered for that application.
   - **Upload Bytes**: The total upload data bytes for the application.
@@ -1240,13 +1243,13 @@ See image.
   - **Yes** = thumbs down
   - **No**= thumbs up
 
-[Image: Override Risk Index window in the Application Information page]
+[Image: Override Risk Index drawer in the Application Information page]
 
-[Image: About the Application Information Page]
+[Image: The Application Information page shows details about a specific application from the Shadow IT Report]
 
 [Image: Risk Attributes of an Application]
 
-[Image: Screenshot of 3rd Party Integrations tab in the Application Information Report]
+[Image: The 3rd Party Integrations tab in the Application Information Report]
 
 [Image: Usage tab in the Application Information Report]
 <!-- /ZS-ARTICLE -->
@@ -1300,13 +1303,13 @@ Use the arrows at the bottom of the page to go to view the next entries. You can
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-application-investigation-overview","lastmod":"2026-11-04T07:37Z","nid":"1547060"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-application-investigation-overview","lastmod":"2026-12-07T22:19Z","nid":"1547060"} -->
 ## About the Application Investigation Overview
 
 - Source: https://help.zscaler.com/zia/about-application-investigation-overview
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > About the Application Investigation Overview
-- Last modified: 2026-11-04T07:37Z
+- Last modified: 2026-12-07T22:19Z
 - Summary: This article contains information about Application Investigation Overview in Endpoint Data Scan.
 
 The Application Investigation Overview page facilitates comprehensive visibility into the executable files and applications across your endpoints, enabling the detailed monitoring of software, processes, and libraries essential for security auditing, compliance, and threat identification.
@@ -1324,16 +1327,16 @@ On the Overview page (Data Security > Endpoint DLP > Endpoint Data Scan > Applic
 1. **Detected Applications**: The number of applications detected on Windows and macOS endpoints, the number of distinct applications, and the number of applications with CVE.
 2. **Instances by Code Signing Certificate Status**: Distribution of application grouped by the code signing status (i.e., **Valid Signature**, **Certificate Expired**, **Unsigned**, **Not Valid**, or **Invalid Signature**).
 3. **Instances by Threat Type**: A breakdown of application instances based on the application's threat types (i.e., **Benign**, **Malicious**, **Suspicious**, or **Unknown**).
-4. **Top Applications Versions with Vulnerabilities**: Top applications with vulnerabilities are listed with their version numbers and the number of instances on the endpoints. You can filter data by the level of the vulnerability's severity (i.e., **Low**, **Medium**, **High**, or **Critical**). Click an application name or executable file to view details in a side drawer. To learn more, see [Analyzing Application Details](https://help.zscaler.com/zia/analyzing-application-details).
+4. **Top Applications Versions with Vulnerabilities**: Top applications with vulnerabilities are listed with their version numbers and the number of instances on the endpoints. You can filter data by the level of the vulnerability's severity (i.e., **Low**, **Medium**, **High**, or **Critical**). Click an application name or executable file to view details in a side drawer. To learn more, see [Analyzing Application Details](https://help.zscaler.com/zia/analyzing-applications-details).
 5. **Top Applications by Category**: Top applications found on devices can be viewed based on the application category, such as AI Assistance, Browsers, DBA Tools, Email Clients, File Sharing, Productivity Applications, Video Conference & Collaborations, and Windows Utilities. Click **View All** to view detailed information on the [Application Investigation Inventory Page](https://help.zscaler.com/zia/about-application-investigation-inventory).
 6. **Top Applications with Threats**: Top applications filtered by the threat type, (i.e., Suspicious or Malicious). Click **View All** to view detailed information on the [Application Investigation Inventory Page](https://help.zscaler.com/zia/about-application-investigation-inventory). The endpoint detects the application threat type by performing a local signature check to instantly verify applications from trusted providers. If a signature is unknown or compromised, ZDP automatically consults the Zscaler Zero Trust Exchange, which cross-references the file against global threat feeds, proprietary intelligence, and an extensive sandbox history to determine a final safety verdict (Benign, Suspicious, Malicious, or Unknown).
 7. **Top Applications with Custom Certificate Trust Store**: Top applications that maintain and use non-system certificate trust stores.
-8. **Top Applications by Number of Installed Versions**: Applications are listed by the order of the number of installed versions. Click the application name or executable file to open a drawer that shows details of that application or executable file. To learn more, see [Analyzing Application Details](https://help.zscaler.com/zia/analyzing-application-details). Click **View All** to view detailed information on the [Application Investigation Inventory Page](https://help.zscaler.com/zia/about-application-investigation-inventory).
+8. **Top Applications by Number of Installed Versions**: Applications are listed by the order of the number of installed versions. Click the application name or executable file to open a drawer that shows details of that application or executable file. To learn more, see [Analyzing Application Details](https://help.zscaler.com/zia/analyzing-applications-details). Click **View All** to view detailed information on the [Application Investigation Inventory Page](https://help.zscaler.com/zia/about-application-investigation-inventory).
 9. **Top AI Applications**: The top AI applications and the number of instances. Click the displayed value to view detailed information in a drawer. See image.
 
-[Image: The Top AI Applications section provides a drill-down of instances, versions, and other application details.]
+[Image: The Top AI Applications section provides a drill-down of instances, versions, and other application details]
 
-[Image: Application Investigation Overview summarizes detected apps, code signing status, threat types, and instance details.]
+[Image: Application Investigation Overview summarizes detected apps, code signing status, threat types, and instance details]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -2033,8 +2036,8 @@ There are two types of changes you can view:
 ## About Auditors
 
 - Source: https://help.zscaler.com/zia/about-auditors
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > Administrator & Role Management > About Auditors
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > Administrator & Role Management > About Auditors
 - Last modified: 2026-10-23T11:44Z
 - Summary: Information on the Zscaler Auditors page and its features in the Zscaler Admin Console.
 
@@ -2109,13 +2112,13 @@ On the Default Settings page (Administration > Internet & SaaS Authentication > 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-authentication-profiles","lastmod":"2026-10-14T21:06Z","nid":"1458911"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-authentication-profiles","lastmod":"2026-12-08T14:05Z","nid":"1458911"} -->
 ## About Authentication Profiles
 
 - Source: https://help.zscaler.com/zia/about-authentication-profiles
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > About Authentication Profiles
-- Last modified: 2026-10-14T21:06Z
+- Last modified: 2026-12-08T14:05Z
 - Summary: Information about the Authentication Profiles page in the Zscaler Admin Console.
 
 Zscaler allows for granular control of the authentication timeout on a per-location basis. You can create and manage custom authentication profiles on this page. To learn more, see [Configuring Custom Authentication Timeout Profiles](https://help.zscaler.com/zia/configuring-custom-authentication-timeout-profiles).
@@ -2139,23 +2142,23 @@ On the Authentication Profiles page (Administration > Internet & SaaS Authentica
   - **Name**: The name of the authentication profile.
   - **Authentication Frequency**: The amount of time that passes before users are forced to authenticate. The minimum frequency is 5 minutes and the maximum is 999 days. Zscaler recommends a frequency of at least 30 minutes for the best user experience.
 4. [Modify the table and its columns](https://help.zscaler.com/unified/using-tables).
-5. [Edit or delete an authentication profile.](https://help.zscaler.com/zia/editing-deleting-duplicating-items)
-6. Go to the [Default Settings page](https://help.zscaler.com/zia/about-authentication-default-settings).
-7. Go to the [Identity Providers page](https://help.zscaler.com/zia/about-identity-providers).
-8. Go to the [Authentication Bridges page](https://help.zscaler.com/zia/about-zscaler-authentication-bridge).
+5. [Edit or delete an authentication profile](https://help.zscaler.com/zia/editing-deleting-duplicating-items).
+6. [Go to the Default Settings page](https://help.zscaler.com/zia/about-authentication-default-settings).
+7. [Go to the Identity Providers page](https://help.zscaler.com/zia/about-identity-providers).
+8. [Go to the Authentication Bridges page](https://help.zscaler.com/zia/about-zscaler-authentication-bridge).
 
 [Image: Options on the Authentication Profiles page]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-backup-and-restore","lastmod":"2026-12-06T06:06Z","nid":"1398956"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-backup-and-restore","lastmod":"2026-12-13T06:06Z","nid":"1398956"} -->
 ## About Backup and Restore
 
 - Source: https://help.zscaler.com/zia/about-backup-and-restore
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Authentication & Administration > Backup & Restore > About Backup and Restore
-- Last modified: 2026-12-06T06:06Z
+- Last modified: 2026-12-13T06:06Z
 - Summary: Information about backing up and restoring policies and configuration settings in the Zscaler Admin Console.
 
 [Watch a video about Backup & Restore.](https://fast.wistia.net/embed/iframe/t0q87g3oly)
@@ -2380,8 +2383,8 @@ The following are the best practices for setting up the bandwidth control policy
 ## About Browser EUN Template
 
 - Source: https://help.zscaler.com/zia/about-browser-eun-template
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > End User Notifications (EUNs) > Browser EUNs > Templates > About Browser EUN Template
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > End User Notifications (EUNs) > Browser EUNs > Templates > About Browser EUN Template
 - Last modified: 2026-09-15T23:45Z
 - Summary: Information on the Zscaler's browser end user notification template. These notification appear on the browser when a URL filtering or cloud app control policy block or caution rule is trigerred.
 
@@ -3306,8 +3309,8 @@ You must have user or admin permissions to add notes to the control. To learn mo
 ## About Custom IPS Signature Rules
 
 - Source: https://help.zscaler.com/zia/about-custom-ips-signature-rules
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Firewall > IPS Control > About Custom IPS Signature Rules
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Firewall > IPS Control > About Custom IPS Signature Rules
 - Last modified: 2026-09-24T00:49Z
 - Summary: Information on custom IPS signatures that can be created and deployed on Zscaler's Intrusion Prevention System (IPS) to protect your organization's traffic against malicious activities and threats.
 
@@ -3497,16 +3500,16 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-dashboards","lastmod":"2026-10-30T03:42Z","nid":"1399451"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-dashboards","lastmod":"2026-12-08T09:58Z","nid":"1399451"} -->
 ## About Dashboards
 
 - Source: https://help.zscaler.com/zia/about-dashboards
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > About Dashboards
-- Last modified: 2026-10-30T03:42Z
+- Last modified: 2026-12-08T09:58Z
 - Summary: Information on the basic functionality of dashboards in the Zscaler Admin Console.
 
-Predefined dashboards (previously called *Web Overview*) are available in the Zscaler Admin Console. These dashboards contain widgets according to your organization's subscriptions. For example, if your organization has a subscription to the web security service only, you can see dashboards and widgets that report on web traffic, but not those that report on mobile traffic. Each dashboard contains [widgets](https://help.zscaler.com/zia/what-widget) that present data in interactive charts, so you can instantly jump from a chart to individual transactions. A dashboard or widget displays the message "View Restricted"when you do not have the appropriate permissions to view its content.
+Predefined dashboards are available in the Zscaler Admin Console. These dashboards contain widgets according to your organization's subscriptions. For example, if your organization has a subscription to the web security service only, you can see dashboards and widgets that report on web traffic, but not those that report on mobile traffic. Each dashboard contains [widgets](https://help.zscaler.com/zia/what-widget) that present data in interactive charts, so you can instantly jump from a chart to individual transactions. A dashboard or widget displays the message "View Restricted"when you do not have the appropriate permissions to view its content.
 
 Depending on your [role permission](https://help.zscaler.com/zia/how-do-i-add-admin-roles) and [scope](https://help.zscaler.com/zia/what-admin-scope), you can customize, view and edit the predefined dashboards. When you customize a dashboard, the changes are visible only to you. To view any newly-released widgets, the customized dashboards must be reset.
 
@@ -3548,6 +3551,7 @@ This dashboard provides a high-level view of your organization's web traffic.
 - The **Social Networking Applications** widget displays the number of transactions for the top applications in the Social Networking application class.
 - The **Streaming Media Applications** widget displays the bandwidth usage for the top streaming media and file share sites that were accessed by your users.
 - The **Top Advanced Threats** widget lists the number of transactions that were blocked due to threats in the Advanced Threats category.
+- The **Location Type** widget displays the traffic categorized by the type of network environment.
 - The **Top Application Segments**widget displays the number of transactions for the top application segments.
 
 See image.
@@ -3561,8 +3565,6 @@ The service classifies threats into two classes: Viruses and Spyware, and Advanc
 If you have Advanced Sandbox and don't see the **Sandbox Patient 0 Events** widget, [reset](https://help.zscaler.com/zia/about-dashboards#what-to-do) the Security dashboard.
 
 - The **Top Application Segments**widget displays the transactions that were blocked for application segments.
-
-See image.
 
 This dashboard provides visibility into the browsing activity of your organization.
 
@@ -3589,6 +3591,7 @@ The Miscellaneous <Cloud Application Category> Apps (e.g., Miscellaneous Finance
 - The **Social Networking Users** widget lists the top users of these applications by the number of transactions.
 - The **Streaming Applications** widget displays the bandwidth used by the top applications in this class.
 - The **Streaming Users** widget lists the top users of these applications by bandwidth usage.
+- The **DNS over HTTPS Applications** widget displays the number of transactions for the top applications.
 
 See image.
 
@@ -3600,6 +3603,7 @@ This dashboard provides visibility into the traffic from your organization's mob
 - The **Mobile App Category Summary** widget displays the number of transactions for each mobile application category.
 - The **Top Mobile Users** widget displays the top users of mobile devices.
 - The **Top Blocked Mobile Users** lists the users who may have violated policies.
+- The **Location Type** widget displays the traffic categorized by the type of network environment.
 
 See image.
 
@@ -3614,8 +3618,6 @@ This dashboard is only visible to users who are admins.
 - The **Outbound Email Type** displays the number of outbound emails that fall into a policy type.
 - The **Top Recipients** widget displays a list of the users who receive the most email and how many emails they received.
 
-See image.
-
 This dashboard provides data about the DNS traffic of your organization.
 
 - The **Top DNS Tunnels & Network Apps** widget displays what type of tunnels and network applications were most commonly detected.
@@ -3625,6 +3627,7 @@ This dashboard provides data about the DNS traffic of your organization.
 - The **Top Users** widget lists the users with the most browsing activity, from the user with the most number of transactions to the least.
 - The **Top Blocked Rules Hit** widget lists the [DNS policy](https://help.zscaler.com/zia/about-dns-control) rules that were enforced when traffic was blocked.
 - The **Top Blocked Users** widget lists the users with the most blocked transactions due to the DNS policy.
+- The **Location Type** widget displays the traffic categorized by the type of network environment.
 - The **DNS Protocol Distribution** widget shows what protocols are in use and which rules they are associated with.
 - The **Top Response Categories**widget displays the number of transactions for each DNS response category.
 - The **Top Blocked Response Categories**widget displays the number of attempts to access a blocked DNS response category that were blocked due to the configured DNS Control policies.
@@ -3641,6 +3644,7 @@ This dashboard provides data about the [firewall](https://help.zscaler.com/zia/a
 - The **Top Blocked Rules Hit** widget lists the [firewall policy rules](https://help.zscaler.com/zia/understanding-firewall-capabilities) that were enforced when traffic was blocked.
 - The **Top Blocked Users** widget lists the users with the most blocked transactions due to the firewall policy.
 - The **Top Application Segments**widget displays the application segments with the highest number of sessions to the least.
+- The **Location Type** widget displays the traffic categorized by the type of network environment.
 
 See image.
 
@@ -3648,7 +3652,7 @@ This dashboard provides real-time visibility into your organization's bandwidth 
 
 - The **Total Bandwidth Consumption** widget displays your organization's bandwidth usage (in bits per second) in a line chart. By default, the dashboard displays bandwidth usage for the past 24 hours. You can choose a different time frame from the menu. When you choose 30 days as the time frame, the widget displays the 95th percentile trend line, which is based on the 95th percentile of inbound or outbound traffic; whichever is highest. From the 30-day view, you can drill down to a 5-minute view right on the chart. The Total Bandwidth Consumption widget displays the 95th percentile line only 30 days after the [Bandwidth Control policy](https://help.zscaler.com/zia/about-bandwidth-control)has been enabled.
 - The **Top Throttled Locations** widget displays locations with the most throttled transactions and their corresponding throttled bandwidth.
-- The **Top Bandwidth Classes** widget displays the top five bandwidth classes by bandwidth usage.
+- The **Top Bandwidth Classes** widget displays the top 5 bandwidth classes by bandwidth usage.
 - The **Top Bandwidth Locations** widget displays the top locations with the highest bandwidth.
 - The **Bandwidth Control Rules** widget displays the rules that used the maximum bandwidth.
 
@@ -3673,8 +3677,6 @@ This dashboard provides real-time visibility into your organization's [IPS](http
 - The **Top Rules Hit** widget lists the top IPS policy rules that were enforced.
 - The **Top Application Segments**widget displays the number of sessions for each application segment.
 
-See image.
-
 This dashboard provides real-time visibility into your organization's Endpoint Data Loss Prevention (DLP) traffic.
 
 - The **Top Users** widget lists the top users generating the incidents and the number of incidents per user.
@@ -3685,8 +3687,6 @@ This dashboard provides real-time visibility into your organization's Endpoint D
 - The **Top Rules** widget lists the top Endpoint DLP policy rules that were triggered.
 - The **Justification Options**widget displays the top justifications provided by the users to complete their activities.
 
-See image.
-
 This dashboard provides real-time visibility into your organization's Email DLP traffic.
 
 - The **Incidents by Severity** widget displays the number of incidents by severity.
@@ -3696,18 +3696,23 @@ This dashboard provides real-time visibility into your organization's Email DLP 
 - The **Top Machine Learning Categories**widget displays the top ML categories with incidents and the number of incidents for each category.
 - The **Top Users** widget lists the top users generating the incidents and the number of incidents per user.
 
-See image.
-
 ## About the Dashboard Pages
 
 On any Dashboard page (Internet Access > Dashboards), you can do the following:
 
-1. View another dashboard. In the left-side navigation, click **Dashboard** to see a list of dashboards. Then click the dashboard you want to view.
-2. Change the title of the dashboard. A dashboard title can contain up to 50 characters. Click the title of the dashboard and enter a new name. Click anywhere outside of the title field to save the change.
-3. Choose a different time frame from the menu. By default, dashboards display data for the last 24 hours. The time frame is retained when you navigate to other dashboards. The Bandwidth Control and Office 365 dashboards are the only dashboards that offer a 30-day time frame. Selecting multiple days results in seeing the sum of bytes/transactions per day in charts.
-4. View, edit, delete, resize, and move the widgets that the dashboard contains. To learn more, see [About Widgets](https://help.zscaler.com/zia/about-widgets).
-5. Edit or delete a note in the dashboard. To learn more, see [Adding Notes to Dashboards and Interactive Reports](https://help.zscaler.com/zia/adding-notes-dashboard-interactive-reports).
-6. Hover over chart data to obtain more information about a section, click it, and select one of the following options: If you select this optionfor the following widgets on the Office 365 dashboard, then some predefined filters are automatically set on the [Insights Logs](https://help.zscaler.com/zia/about-insights-logs) page: Total Office 365 Traffic Volume; Office 365 App Traffic Volume; Top Office 365 Locations; Total Traffic Volume; Top Office 365 Users
+When you click **Dashboards**in the navigation menu, the Web Overview dashboard is the default dashboard that appears.
+
+1. View another dashboard. In the left-side navigation, click the dashboards you want to view from the list.
+2. Change the title of the dashboard. A dashboard title can contain up to 50 characters. Click the **Edit**icon next to the title's name. In the **Edit dashboard name** drawer that appears, enter a new name and click **Save**.
+3. [Hide or show all notes](https://help.zscaler.com/zia/adding-notes-dashboard-interactive-reports).
+4. [Add a note to the dashboard](https://help.zscaler.com/zia/adding-notes-dashboard-interactive-reports).
+5. [Add a new widget](https://help.zscaler.com/zia/configuring-widgets). A dashboard can contain up to 12 widgets.
+6. Reset the dashboard to its original settings and view any newly released widgets. You lose any changes you made, including new widgets that you created.
+7. Choose a different time frame from the menu. By default, dashboards display data for the last 24 hours. The time frame is retained when you navigate to other dashboards. The Bandwidth Control and Office 365 dashboards are the only dashboards that offer a 30-day time frame. Selecting multiple days results in seeing the sum of bytes/transactions per day in charts.
+8. [View, edit, delete, resize, and move the widgets that the dashboard contains](https://help.zscaler.com/zia/configuring-widgets).
+9. [Edit or remove a widget in the dashboard](https://help.zscaler.com/zia/configuring-widgets).
+10. [Edit or delete a note in the dashboard](https://help.zscaler.com/zia/adding-notes-dashboard-interactive-reports).
+11. Hover over chart data to obtain more information about a section, click it, and select one of the following options: If you select this optionfor the following widgets on the Office 365 dashboard, then some predefined filters are automatically set on the [Insights Logs](https://help.zscaler.com/zia/about-insights-logs) page: Total Office 365 Traffic Volume; Office 365 App Traffic Volume; Top Office 365 Locations; Total Traffic Volume; Top Office 365 Users
   - **View Logs** to see its associated logs. This option is not available for charts that display secure browsing class, data or status, because they only use samples as their data units. To learn more, see [About Insights Logs](https://help.zscaler.com/zia/about-insights-logs).
   - **Analyze Chart** to view the chart in the **Analytics**tab where you can interactively drill down to the logs. To learn more, see [Analyzing Traffic Using Insights](https://help.zscaler.com/zia/analyzing-traffic-using-insights).
 
@@ -3903,16 +3908,11 @@ For this widget, on the **Web Insights** page, the [data type and filters](https
   - Skype
   - Yammer
 
-A widget displays the top five items and groups everything else under **Other**. Click **Show Details** to see the items that were grouped under **Other**.
+A widget displays the top 5 items and groups everything else under **Other**. Click **Other**> **Show Details** to see the items that were grouped under **Other**.
 
 See image.
 
-1. Hide or show all notes. To learn more, see [Adding Notes to Dashboards and Interactive Reports](https://help.zscaler.com/zia/how-do-i-add-notes-dashboard-and-interactive-reports).
-2. Reset the dashboard to its original settings and view any newly released widgets. You lose any changes you made, including new widgets that you created.
-3. Add a note to the dashboard. To learn more, see [Adding Notes to Dashboards and Interactive Reports](https://help.zscaler.com/zia/how-do-i-add-notes-dashboard-and-interactive-reports).
-4. Create a new widget. A dashboard can contain up to 12 widgets. To learn more, see [About Widgets](https://help.zscaler.com/zia/what-widget).
-
-[Image: A dashboard and the different widgets and parts]
+[Image: Dashboard Example]
 
 A description of the fields available in the Cloud Application Trend CSV file.
 
@@ -3991,8 +3991,6 @@ To learn more, see [Hosting and Security Characteristics](https://help.zscaler.c
 
 [Image: A Bandwidth Control dashboard]
 
-[Image: An Email Overview dashboard]
-
 [Image: A Firewall Overview dashboard]
 
 [Image: An Office 365 dashboard]
@@ -4001,15 +3999,7 @@ To learn more, see [Hosting and Security Characteristics](https://help.zscaler.c
 
 [Image: A Web Overview dashboard]
 
-[Image: A Security dashboard]
-
 [Image: A Mobile Applications dashboard]
-
-[Image: An IPS Overview Dashboard]
-
-[Image: An Endpoint DLP Dashboard]
-
-[Image: An Email DLP Dashboard]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -4565,13 +4555,13 @@ On the Gateways page (Infrastructure > Internet & SaaS > Dedicated IP > Gateways
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-departments","lastmod":"2026-12-04T14:54Z","nid":"1399866"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-departments","lastmod":"2026-12-09T11:40Z","nid":"1399866"} -->
 ## About Departments
 
 - Source: https://help.zscaler.com/zia/about-departments
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > User Management > Departments > About Departments
-- Last modified: 2026-12-04T14:54Z
+- Last modified: 2026-12-09T11:40Z
 - Summary: Information on the Internet & SaaS Departments page and its features in the Zscaler Admin Console.
 
 Departments are used in policies and reports, so consider your reporting needs when defining departments in the Zscaler service. Ensure that the departments are structured according to your reporting needs so that you get the desired department-based reports.
@@ -4604,8 +4594,9 @@ On the Departments page (Administration > Internet & SaaS Authentication > Inter
 8. [Edit a configured department](https://help.zscaler.com/zia/how-do-i-edit-delete-or-duplicate-items-admin-portal).
 9. [Delete a configured department](https://help.zscaler.com/zia/editing-deleting-duplicating-items).
 10. View the default Service Admin department.
-11. Go to the [Users](https://help.zscaler.com/zia/about-users) page.
-12. Go to the [Groups](https://help.zscaler.com/zia/about-groups) page.
+11. [Go to the Users page](https://help.zscaler.com/zia/about-users).
+12. [Go to the Groups page](https://help.zscaler.com/zia/about-groups).
+13. View a list of predefined groups created by the Zscaler service.
 
 [Image: Screenshot of the Departments page and its features]
 <!-- /ZS-ARTICLE -->
@@ -5946,8 +5937,8 @@ On the **Endpoint Application Tags** page, you can do the following:
 ## About DLP Engines
 
 - Source: https://help.zscaler.com/zia/about-dlp-engines
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Data Loss Prevention > DLP Dictionaries & Engines > About DLP Engines
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Dictionaries & Engines > About DLP Engines
 - Last modified: 2026-11-12T01:39Z
 - Summary: Information on Data Loss Prevention (DLP) engines within the Zscaler service and how you can use them to create rules to detect content that includes more than one DLP dictionary.
 
@@ -6110,8 +6101,8 @@ On the DLP User Confirmation Templates page (Administration > End User Notificat
 ## About DNS Application Groups
 
 - Source: https://help.zscaler.com/zia/about-dns-application-groups
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Firewall > Firewall Policy Resources > About DNS Application Groups
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Firewall > Firewall Policy Resources > About DNS Application Groups
 - Last modified: 2026-10-05T21:06Z
 - Summary: Information about DNS application groups that allow grouping together DNS tunnel types and specific web applications for use in DNS policy rules.
 
@@ -6265,8 +6256,8 @@ For DNS requests that come from the internal DNS server, you can only apply poli
 ## About DNS Gateways
 
 - Source: https://help.zscaler.com/zia/about-dns-gateways
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Firewall > Firewall Policy Resources > About DNS Gateways
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Firewall > Firewall Policy Resources > About DNS Gateways
 - Last modified: 2026-09-21T07:24Z
 - Summary: Information on DNS Gateways and how they can be used in Internet & SaaS (ZIA) to set up DNS high availability and perform protocol translation for DNS lookup by external DNS services.
 
@@ -6479,13 +6470,13 @@ On the EDNS Client Subnet page (Internet Access > Resources > EDNS Client Subnet
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-email-labels","lastmod":"2026-12-06T06:06Z","nid":"1444161"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-email-labels","lastmod":"2026-12-13T06:06Z","nid":"1444161"} -->
 ## About Email Labels
 
 - Source: https://help.zscaler.com/zia/about-email-labels
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > Labels and Tags > About Email Labels
-- Last modified: 2026-12-06T06:06Z
+- Last modified: 2026-12-13T06:06Z
 - Summary: Information on how to create email labels for Gmail and Microsoft Exchange clients.
 
 Email labels provide the option of adding response actions to Gmail and Microsoft Exchange clients based on the email content. Applying email labels creates categories in the users' email accounts automatically. These labels serve as indications to the users about the type of email content and the level of sensitivity.
@@ -6717,8 +6708,8 @@ On the **Inventory** page, you can do the following:
 ## About Endpoint Data Scan
 
 - Source: https://help.zscaler.com/zia/about-endpoint-data-scan
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > About Endpoint Data Scan
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > About Endpoint Data Scan
 - Last modified: 2026-11-04T07:22Z
 - Summary: Information about the Endpoint Data Scan page in the ZIA Admin Portal.
 
@@ -6767,13 +6758,13 @@ On the Endpoint Data Scan page (Data Security > Endpoint DLP > Endpoint Data Sca
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-endpoint-data-scan-sensitive-information-exact-data-match","lastmod":"2026-11-04T08:05Z","nid":"1547091"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-endpoint-data-scan-sensitive-information-exact-data-match","lastmod":"2026-12-07T22:44Z","nid":"1547091"} -->
 ## About Endpoint Data Scan Sensitive Information: Exact Data Match
 
 - Source: https://help.zscaler.com/zia/about-endpoint-data-scan-sensitive-information-exact-data-match
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > Sensitive Information > About Endpoint Data Scan Sensitive Information: Exact Data Match
-- Last modified: 2026-11-04T08:05Z
+- Last modified: 2026-12-07T22:44Z
 - Summary: Information about Endpoint Exact Data Matching (EDM) page in the Endpoint Data Scan.
 
 Exact Data Matching (EDM) utilizes a unique hybrid architecture to balance precision and performance. To learn more, see [Understanding Exact Data Matching](https://help.zscaler.com/zia/understanding-exact-data-matching).
@@ -6812,11 +6803,11 @@ On the Exact Data Matching (EDM) Page (Data Security > Endpoint DLP > Endpoint D
   - **Original File Size**: The size of the source CSV file used to generate the prefilter.
   - **Indexed By**: The name of the authorized user who ran the EDM Optimizer to create the file.
   - **Indexed Data**: The timestamp indicating when the prefilter criteria were successfully generated and indexed.
-5. [Modify the table and its columns.](https://help.zscaler.com/unified/using-tables)
+5. [Modify the table and its columns](https://help.zscaler.com/unified/using-tables).
 6. Select, deselect, or reorder the data fields displayed in the table.
 7. Click the **Edit** icon to disable the exact data match prefilter file. You can also view information about the prefiltered columns (field names and data types). See image.
-8. [Go to the Indexed Document Match (IDM) page.](https://help.zscaler.com/zia/about-sensitive-information-indexed-documents-match-idm)
-9. [Go to the Share Files Externally page.](https://help.zscaler.com/zia/about-endpoint-data-scan-sensitive-information-share-files-externally)
+8. [Go to the Indexed Document Match (IDM) page](https://help.zscaler.com/zia/about-sensitive-information-indexed-documents-match-idm).
+9. [Go to the Share Files Externally page](https://help.zscaler.com/zia/about-endpoint-data-scan-sensitive-information-share-files-externally).
 
 [Image: You can disable the EDM file and also view pre-filtered column data by clicking the Edit icon]
 
@@ -6827,13 +6818,13 @@ On the Exact Data Matching (EDM) Page (Data Security > Endpoint DLP > Endpoint D
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-endpoint-data-scan-sensitive-information-share-files-externally","lastmod":"2026-11-04T08:07Z","nid":"1547090"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-endpoint-data-scan-sensitive-information-share-files-externally","lastmod":"2026-12-07T22:39Z","nid":"1547090"} -->
 ## About Endpoint Data Scan Sensitive Information: Share Files Externally
 
 - Source: https://help.zscaler.com/zia/about-endpoint-data-scan-sensitive-information-share-files-externally
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > Sensitive Information > About Endpoint Data Scan Sensitive Information: Share Files Externally
-- Last modified: 2026-11-04T08:07Z
+- Last modified: 2026-12-07T22:39Z
 - Summary: Information about the Share Files Externally page for Endpoint DLP in Endpoint Data Scan.
 
 Endpoint DLP monitors and protects files intended for external use. Sharing is managed through a secure workflow where administrators define both the users permitted to share data and the recipient's domains authorized to receive it. This ensures that sensitive information remains secure and accessible only to the intended parties when it is outside the organization. An authorized user can right-click the desired file on their endpoint, and select Zscaler > Share Files Externally to protect files. To decrypt the file, the user must download and use the ZscalerSecure File Viewer tool. To learn more, see [Understanding Sharing Files Externally](https://help.zscaler.com/zia/understanding-sharing-files-externally).
@@ -6859,7 +6850,7 @@ On the Share Files Externally page (Data Security > Endpoint DLP > Endpoint Data
   - **Shared On**: The specific date and time the file was encrypted for external sharing.
   - **DLP Engines**: The DLP that identified sensitive data matches within the shared file.
   - **AI & ML Categories**: The classifications assigned to the file by Zscaler's artificial intelligence and machine learning models.
-4. [Modify the table and its columns.](https://help.zscaler.com/unified/using-tables)
+4. [Modify the table and its columns](https://help.zscaler.com/unified/using-tables).
 5. **Customize Columns**: Select, deselect, or reorder the data fields displayed in the table.
 6. Click the **Edit** icon to view details of the file shared, (i.e., File Name, Owner, Shared on, DLP Engines, AI & ML Categories, and Shared With). You can also view the following information:
   - **Recipients**: View the recipient email details. See image.
@@ -7111,8 +7102,8 @@ On the Extranet page (Private Access > B2B Exchange > Extranet), you can do the 
 ## About File Type Control Policy
 
 - Source: https://help.zscaler.com/zia/about-file-type-control-policy
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > File Type Control > About File Type Control Policy
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > File Type Control > About File Type Control Policy
 - Last modified: 2026-11-03T12:14Z
 - Summary: Information on the Zscaler File Type Control policy and its features in the Zscaler Admin Console.
 
@@ -7552,13 +7543,13 @@ On the GRE Tunnels page (Infrastructure > Location Management > Static IPs & GRE
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-groups","lastmod":"2026-12-04T14:47Z","nid":"1399886"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-groups","lastmod":"2026-12-09T11:32Z","nid":"1399886"} -->
 ## About Groups
 
 - Source: https://help.zscaler.com/zia/about-groups
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > User Management > Groups > About Groups
-- Last modified: 2026-12-04T14:47Z
+- Last modified: 2026-12-09T11:32Z
 - Summary: Information on the Zscaler Groups page and its features in the Zscaler Admin Console.
 
 Groups are used in policies. You can control access to apps based on user groups. For example, you can define groups and policies based on the apps that users are allowed to access. You can create a Facebook-users group and a Twitter-users group, define a policy that allows access to Facebook and apply it to the Facebook-users group, and define another policy that allows access to Twitter and apply it to the Twitter-users group. Users can belong to one or both groups, depending on their business needs. A user can belong to up to 128 groups.
@@ -7572,9 +7563,9 @@ Groups provide the following benefits and enable you to:
 
 On the Groups page, groups are listed as view-only with limited options (i.e., download group data and search for groups) if you use Authentication Service for Admins and Users. To manage groups with Authentication Service, see [About User Groups](https://help.zscaler.com/authentication-service/about-user-groups). If you use Authentication Service for Admins, the Groups page appears with full functionality.
 
-## About the Groups Tab
+## About the Groups Page
 
-On the Groups tab (Administration > Internet & SaaS Authentication > Internet & SaaS Users > Groups), you can do the following:
+On the Groups page (Administration > Internet & SaaS Authentication > Internet & SaaS Users > Groups), you can do the following:
 
 1. [Import new groups or modify existing groups, using a CSV file](https://help.zscaler.com/zia/importing-group-information-csv-file).
 2. Download a Sample Import CSV file that shows the correct CSV format for adding or modifying groups.
@@ -7591,8 +7582,9 @@ On the Groups tab (Administration > Internet & SaaS Authentication > Internet & 
 10. [Edit a configured group](https://help.zscaler.com/zia/how-do-i-edit-delete-or-duplicate-items-admin-portal).
 11. [Delete a group](https://help.zscaler.com/zia/editing-deleting-duplicating-items).
 12. View the default Service Admin group.
-13. Go to the [Users](https://help.zscaler.com/zia/about-users) tab.
-14. Go to the [Departments](https://help.zscaler.com/zia/about-departments) tab.
+13. [Go to the Users page](https://help.zscaler.com/zia/about-users).
+14. View a list of predefined groups created by the Zscaler service.
+15. [Go to the Departments page](https://help.zscaler.com/zia/about-departments).
 
 [Image: Screenshot of the Groups page and its features]
 <!-- /ZS-ARTICLE -->
@@ -7646,8 +7638,8 @@ On the Hosted PAC Files page (Infrastructure > Internet & SaaS > Hosted PAC File
 ## About HTTP Header Insertion Profile
 
 - Source: https://help.zscaler.com/zia/about-http-header-insertion-profile
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > HTTP Header Control > About HTTP Header Insertion Profile
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > HTTP Header Control > About HTTP Header Insertion Profile
 - Last modified: 2026-10-15T05:44Z
 - Summary: Information about how to use the HTTP header insertion profile in the Zscaler Admin Console.
 
@@ -7683,8 +7675,8 @@ On the HTTP Header Insertion Profile page (Internet Access > Policy > HTTP Heade
 ## About HTTP Header Profile
 
 - Source: https://help.zscaler.com/zia/about-http-header-profile
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > HTTP Header Control > About HTTP Header Profile
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > HTTP Header Control > About HTTP Header Profile
 - Last modified: 2026-10-15T05:19Z
 - Summary: Information on how to use HTTP header profiles in the Zscaler Admin Console.
 
@@ -7761,8 +7753,8 @@ On the ICAP Settings page (Data Security > Common Resources > DLP Incident Recei
 ## About ICAP Receivers for URL Filtering
 
 - Source: https://help.zscaler.com/zia/about-icap-receivers-url-filtering
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > URL Filtering > ICAP Receivers > About ICAP Receivers for URL Filtering
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > URL Filtering > ICAP Receivers > About ICAP Receivers for URL Filtering
 - Last modified: 2026-10-02T04:52Z
 - Summary: Information on Internet Content Adaptation Protocol (ICAP) receivers for the URL Filtering policies and how they can be configured in the Zscaler Admin Console.
 
@@ -7795,13 +7787,13 @@ On the ICAP Receiver page (Internet Access > Traffic Capture > ICAP Receiver), y
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-identity-providers","lastmod":"2026-11-13T20:06Z","nid":"1401376"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-identity-providers","lastmod":"2026-12-11T15:14Z","nid":"1401376"} -->
 ## About Identity Providers
 
 - Source: https://help.zscaler.com/zia/about-identity-providers
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > User Management & Authentication Settings > SAML & SCIM > About Identity Providers
-- Last modified: 2026-11-13T20:06Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > SAML & SCIM > About Identity Providers
+- Last modified: 2026-12-11T15:14Z
 - Summary: Information on the configured identity providers (IdPs) in the Zscaler Admin Console.
 
 When configuring [SAML single sign-on](https://help.zscaler.com/zia/configuring-saml) and [SCIM provisioning](https://help.zscaler.com/zia/configuring-scim) for users, you can configure multiple identity providers (IdPs) based on your organization's requirements. The Zscaler service redirects users to different SAML URLs based on configured IdP criteria. The service can support up to 64 different SAML IdPs per organization. To learn more about IdP criteria, see [Understanding Identity Provider Criteria](https://help.zscaler.com/zia/understanding-identity-provider-criteria). You can manage and view general information about your configured IdPs on the Identity Providers page.
@@ -7811,7 +7803,7 @@ Identity Providers provide the following benefits and enable you to:
 - Configure IdPs to authenticate your users.
 - Provide a quick and simple way for admins to assign multiple users to an IdP.
 
-The Identity Providers page is not available if you're subscribed to the Authentication Service. To learn more, see [What Is Authentication Service?](https://help.zscaler.com/authentication-service/what-authentication-service)
+The Identity Providers page is not available if you're subscribed to Authentication Service. To learn more, see [What Is Authentication Service?](https://help.zscaler.com/authentication-service/what-authentication-service)
 
 ## About the Identity Providers Page
 
@@ -7835,24 +7827,29 @@ You can't delete the default IdP. You must set another existing IdP as the defau
 1. [Modify the table and its columns](https://help.zscaler.com/unified/using-tables).
 2. [Edit a configured IdP](https://help.zscaler.com/zia/editing-deleting-duplicating-items).
 3. Save your changes if you modify the default IdP.
-4. Go to the [Default Settings page](https://help.zscaler.com/zia/about-authentication-default-settings).
-5. Go to the [Authentication Bridges page](https://help.zscaler.com/zia/about-zscaler-authentication-bridge).
+4. [Go to the Default Settings page](https://help.zscaler.com/zia/about-authentication-default-settings).
+5. [Go to the Authentication Bridges page](https://help.zscaler.com/zia/about-zscaler-authentication-bridge).
 
 [Image: Image of the Identity Providers page]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-identity-proxy-settings","lastmod":"2026-11-16T20:06Z","nid":"1400186"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-identity-proxy-settings","lastmod":"2026-12-08T12:24Z","nid":"1400186"} -->
 ## About Identity Proxy Settings
 
 - Source: https://help.zscaler.com/zia/about-identity-proxy-settings
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Authentication & Administration > Identity Proxy Settings > About Identity Proxy Settings
-- Last modified: 2026-11-16T20:06Z
-- Summary: Information on the Identity Proxy Settings page. This is where Zscaler users can view and modify Identity Proxy settings for cloud apps (Box, Google Apps, Salesforce, ShareFile, or GitHub).
+- Last modified: 2026-12-08T12:24Z
+- Summary: Information on the Identity Proxy Settings page where Zscaler users can view and modify Identity Proxy settings for cloud apps.
 
-You can view and modify Identity Proxy settings for [cloud apps](https://help.zscaler.com/zia/about-cloud-app-control). Enabling Identity Proxy settings for certain cloud apps (e.g., Box, Google Apps, Microsoft 365, Salesforce, ServiceNow, Slack, etc.) will allow you to configure the Zscaler Identity Proxy for cloud apps. To learn more, see [Configuring the Zscaler Identity Proxy for Cloud Apps](https://help.zscaler.com/zia/configuring-zscaler-identity-proxy-cloud-apps).
+You can view and modify Identity Proxy settings for [cloud apps](https://help.zscaler.com/zia/about-cloud-app-control). Enabling Identity Proxy settings for certain cloud apps (e.g., Box, Google Apps, Microsoft 365, Salesforce, ServiceNow, Slack, etc.) allows you to configure the Zscaler Identity Proxy for cloud apps. To learn more, see [Configuring the Zscaler Identity Proxy for Cloud Apps](https://help.zscaler.com/zia/configuring-zscaler-identity-proxy-cloud-apps).
+
+The Identity Proxy Settings page provides the following benefits and enables you to:
+
+- Configure the Zscaler service as an identity provider (IdP) proxy to force users to access supported cloud applications through the Zscaler service.
+- Enforce Zscaler Internet & SaaS (ZIA) security policies, inspect traffic, and log transactions when users access sanctioned SaaS applications from unmanaged endpoints.
 
 ## About the Identity Proxy Settings Page
 
@@ -7874,18 +7871,18 @@ On the Identity Proxy Settings page (Administration > Internet & SaaS Authentica
 4. [Modify the table and its columns](https://help.zscaler.com/unified/using-tables).
 5. [Edit the Identity Proxy setting for a cloud app](https://help.zscaler.com/zia/editing-deleting-duplicating-items).
 
-[Image: Screenshot of highlighting the features on the Identity Proxy Settings.]
+[Image: The features on the Identity Proxy Settings]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-index-tool","lastmod":"2026-12-06T06:06Z","nid":"1400641"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-index-tool","lastmod":"2026-12-13T06:06Z","nid":"1400641"} -->
 ## About the Index Tool
 
 - Source: https://help.zscaler.com/zia/about-index-tool
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Index Tool > About the Index Tool
-- Last modified: 2026-12-06T06:06Z
+- Last modified: 2026-12-13T06:06Z
 - Summary: Information on Index Tool Configurations and the Index Tool virtual machine (VM), which are used to create index templates that can be applied to custom Data Loss Prevention (DLP) dictionaries and engines for the Zscaler service.
 
 The Index Tool allows you to configure index templates that can be applied when creating custom Data Loss Prevention (DLP) dictionaries and engines for the Zscaler service.
@@ -8115,188 +8112,13 @@ On the Insights Logs pages(Data Explorer > Internet & SaaS > [choose the Insight
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-instance-discovery-report","lastmod":"2026-11-26T20:06Z","nid":"1506326"} -->
-## About the Instance Discovery Report
-
-- Source: https://help.zscaler.com/zia/about-instance-discovery-report
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > About the Instance Discovery Report
-- Last modified: 2026-11-26T20:06Z
-- Summary: Information about the Instance Discovery report, which enables organizations to monitor and review application instances accessed by users at the organization, project, and resource hierarchical levels.
-
-The Instance Discovery Report provides visibility into the instances accessed by the users at the various levels of hierarchy for the SaaS applications.
-
-The SaaS applications supported by this discovery and their associated level of instance discovery are listed in the table:
-
-- SaaS Applications and Associated Instance Level Discovery
-
-The Instance Discovery Report provides the following benefits and enables you to:
-
-- Analyze specific application instance usage at different levels in your organization.
-- Gain visibility into tenants of different applications accessed by users, like workspaces for Slack and sites for SharePoint.
-- Discover corporate and non-corporate tenants of SaaS applications and use them in tenant profiles and instance profiles, to enforce control through cloud app control and DLP policies.
-
-To enable the Instance Discovery Report for your organization, contact your Zscaler Account team.
-
-## About the Instance Discovery Report Page
-
-On the Instance Discovery Report page (Data Security > Inline CASB > Instance Discovery View), you can view insights into the various levels of instance discovery for SaaS applications. The widgets displayed in the report are based on the level of instance discovery for a specific SaaS application. By default, the Google Cloud Platform data is displayed in the report. The SaaS applications are categorized based on the level of discovery that is allowed, as follows:
-
-- Level One of Discovery
-- Level Two of Discovery
-- Level Three of Discovery
-
-The level three instance types are:
-
-- Organization > Project > Resource
-- Domain > Tenant > Resource
-
-On the Instance Discovery Report, for the applications supporting level three of discovery, you can do the following:
-
-1. **Analyze More**: Further analyze the instances in a detailed view in the [Resource Discovery Report](https://help.zscaler.com/zia/viewing-resource-discovery-report).
-2. Filter the report for the last 1 day, last 7 days, last 15 days, last month, or last quarter.
-3. Select the SaaS application you want to view the Instance Discovery Report for from the drop-down menu.
-4. **Overview**: This section gives a comprehensive view of the instances discovered for the application you selected. You can view the following details:
-  - **Total Domains**: The number of unique domains discovered.
-  - **Total Tenants**: The number of unique tenants discovered.
-  - **Total Resources**: The number of unique resources discovered.
-  - **Total Bytes**:The total bytes of transactions to the discovered instances.
-  - **Total Users**: The number of unique users accessing the discovered instances.
-5. **Instance Analytics**: View the trend for the number of instances discovered over the period of time selected for **Domains**, **Tenants**, or **Resources** in the form of a line chart.
-6. **Top Domains**: View the analytics around the individual instances discovered in the form of a bar chart. You can filter the data by the **Download Bytes**, **Number of Transactions**, **Total Bytes**, or **Upload Bytes**.
-7. **Top Tenants**: View the analytics around the individual instances discovered in the form of a bar chart. You can filter the data by the **Download Bytes**, **Number of Transactions**, **Total Bytes**, or **Upload Bytes**.
-8. **Top Resources**: View the transaction information for the top 10 discovered resources in the form of a bar chart. You can filter the data by the **Download Bytes**, **Number of Transactions**, **Total Bytes**, or **Upload Bytes**.
-9. **Top Users**: View the transaction information for the top users in the organization in the form of a bar. You can filter the data by **Organizations**, **Projects**, or **Resources**.
-
-[Image: The Instance Discovery Report with Instance Analytics and other widgets for analysis]
-
-On the Instance Discovery Report, for the applications supporting level three of discovery (Organization, Project, and Resource), you can do the following:
-
-1. Filter the report for the last 1 day, last 7 days, last 15 days, last month, or last quarter.
-2. Select the SaaS application you want to view the Instance Discovery Report for from the drop-down menu.
-3. **Overview**: This section gives a comprehensive view of the instances discovered for the application you selected. You can view the following details:
-  - **Total Organizations**: The number of unique organizations discovered.
-  - **Total Projects**: The number of unique projects discovered.
-  - **Total Resources**: The number of unique resources discovered.
-  - **Total Bytes**: The total bytes of transactions to the discovered instances.
-  - **Total Users**: The number of unique users accessing the discovered instances.
-4. **Analyze More**: Further analyze the instances in a detailed view in the [Resource Discovery Report](https://help.zscaler.com/zia/viewing-resource-discovery-report).
-5. **Instance Analytics**: View the trend for the number of instances discovered over the period of time selected for **Organizations**, **Projects**, or **Resources** in the form of a line chart.
-6. **Top Organizations**: View the transaction information for the top 10 organizations in the form of a bar chart. The data is represented for each organization ID. You can filter the data by the **Download Bytes**, **Number of Transactions**, **Total Bytes**, or **Upload Bytes**.
-7. **Top Projects**: View the transaction information for the top 10 projects in the form of a bar chart. You can filter the data by the **Download Bytes**, **Number of Transactions**, **Total Bytes**, or **Upload Bytes**.
-8. **Top Resources**: View the transaction information for the top 10 discovered resources in the form of a bar chart. You can filter the data by the **Download Bytes**, **Number of Transactions**, **Total Bytes**, or **Upload Bytes**.
-9. **Top Users**: View the transaction information for the top users in the organization in the form of a bar. You can filter the data by **Organizations**, **Projects**, or **Resources**.
-
-[Image: The instance Discovery Report with Instance Analytics and other widgets for analysis.ets]
-
-The level one instance types are:
-
-- Domain
-- Tenant
-
-On the Instance Discovery Report, for the applications supporting one level of discovery, you can do the following:
-
-1. **Analyze More**: Further analyze the instances in a detailed view in the [Resource Discovery Report](https://help.zscaler.com/zia/viewing-resource-discovery-report).
-2. Filter the report for the last 1 day, last 7 days, last 15 days, last month, or last quarter.
-3. Select the SaaS application you want to view the Instance Discovery Report for from the drop-down menu.
-4. **Overview:**This section gives a comprehensive view of the instances discovered for the application you selected. You can view the following details:
-  - **Total Domains**: The number of unique domains discovered.
-  - **Download Bytes**: The number of bytes downloaded from discovered instances.
-  - **Upload Bytes**: The number of bytes uploaded from discovered instances.
-  - **Total Bytes:**The total bytes of transactions to the discovered instances.
-  - **Total Users**: The number of unique users accessing the discovered instances.
-5. **Instance Analytics**: View the trend for the number of instances discovered over the period of time selected in the form of a line chart.
-6. **Top Domains**: View the analytics around the individual instances discovered in the form of a bar chart. You can filter the data by the **Download Bytes**, **Number of Transactions**, **Total Bytes**, or **Upload Bytes**.
-7. **Top Users**: View the transaction information for the top 10 users in the organization in the form of a bar chart.
-
-[Image: The Instance Discovery Report showing all the widgets for Level 1 of discovery with instance type - Domain.]
-
-On the Instance Discovery Report, for the applications supporting one level of discovery, you can do the following:
-
-1. **Analyze More**: Further analyze the instances in a detailed view in the [Resource Discovery Report](https://help.zscaler.com/zia/viewing-resource-discovery-report).
-2. Filter the report for the last 1 day, last 7 days, last 15 days, last month, or last quarter.
-3. Select the SaaS application you want to view the Instance Discovery Report for from the drop-down menu.
-4. **Overview:**This section gives a comprehensive view of the instances discovered for the application you selected. You can view the following details:
-  - **Total Domains**: The total number of unique domains discovered.
-  - **Download Bytes**: The number of bytes downloaded from discovered instances.
-  - **Upload Bytes**: The number of bytes uploaded from discovered instances.
-  - **Total Bytes**: The total bytes of transactions to the discovered instances.
-  - **Total Users**: The number of unique users accessing the discovered instances.
-5. **Instance Analytics**: View the trend for the number of instances discovered over the period of time selected.
-6. **Top Tenants**: View the analytics around the individual instances discovered in the form of a bar chart. You can filter the data by the **Download Bytes**, **Number of Transactions**, **Total Bytes**, or **Upload Bytes**.
-7. **Top Users**: View the transaction information for the top 10 users in the organization in the form of a bar chart.
-
-[Image: Instance Discovery Report showing the widgets Instant Analytics, Top Tenants, and Top Users]
-
-The level two instance types are:
-
-- Domain > Workspace
-- Domain > Sites
-
-On the Instance Discovery Report, for the applications supporting level two of discovery, you can do the following:
-
-1. **Analyze More**: Further analyze the instances in a detailed view in the [Resource Discovery Report](https://help.zscaler.com/zia/viewing-resource-discovery-report).
-2. Filter the report for the last 1 day, last 7 days, last 15 days, last month, or last quarter.
-3. Select the SaaS application you want to view the Instance Discovery Report for from the drop-down menu.
-4. **Overview**: This section gives a comprehensive view of the instances discovered for the application you selected. You can view the following details:
-  - **Total Domains**: The total number of unique domains discovered.
-  - **Workspaces**: The number of unique workspaces discovered.
-  - **Upload Bytes**: The number of bytes uploaded from discovered instances.
-  - **Total Bytes:**The total bytes of transactions to the discovered instances.
-  - **Total Users**: The number of unique users accessing the discovered instances.
-5. **Instance Analytics**: View the trend for the number of instances discovered over the period of time selected in the form of a line chart. You can filter the data by **Domains** or **Workspaces**.
-6. **Top Domains**: View the analytics around the individual instances discovered in the form of a bar chart. You can filter the data by the **Download Bytes**, **Number of Transactions**, **Total Bytes**, or **Upload Bytes**.
-7. **Top Workspaces**: View the transaction information for the top 10 workspaces in the form of a bar chart. You can filter the data by the **Download Bytes**, **Number of Transactions**, **Total Bytes**, or **Upload Bytes**.
-8. **Top Users**: View the transaction information for the top 10 users in the organization in the form of a bar. You can filter the data by **Domains**or **Workspaces**.
-
-[Image: Instance Discovery Report shows the Instance Analytics, Top Domains, Top Workspaces, and Top Users .]
-
-On the Instance Discovery Report, for the applications supporting level two of discovery, you can do the following:
-
-1. **Analyze More**: Further analyze the instances in a detailed view in the [Resource Discovery Report](https://help.zscaler.com/zia/viewing-resource-discovery-report).
-2. Filter the report for the last 1 day, last 7 days, last 15 days, last month, or last quarter.
-3. Select the SaaS application you want to view the Instance Discovery Report for from the drop-down menu.
-4. **Overview**: This section gives a comprehensive view of the instances discovered for the application you selected. You can view the following details:
-  - **Total Domains**: The total number of unique domains discovered.
-  - **Total Sites**: The total number of unique sites discovered.
-  - **Upload Bytes**: The number of bytes uploaded from discovered instances.
-  - **Total Bytes**: The total bytes of transactions to the discovered instances.
-  - **Total Users**: The number of unique users accessing the discovered instances.
-5. Select the SaaS application you want to view the Instance Discovery Report for from the drop-down menu.
-6. **Instance Analytics**: View the trend for the number of instances discovered over the period of time selected in the form of a line chart. You can filter the data by **Domains**or **Sites**.
-7. **Top Domains**: View the analytics around the individual instances discovered. You can filter the data by the **Download Bytes**, **Number of Transactions**, **Total Bytes**, or **Upload Bytes**.
-8. **Top Sites**: View the transaction information for the top 10 sites in the form of a bar chart. You can filter the data by the **Download Bytes**, **Number of Transactions**, **Total Bytes**, or **Upload Bytes**.
-9. **Top Users**: View the transaction information for the top users in the organization in the form of a bar. You can filter the data by **Domains**or **Sites**.
-
-[Image: Instance Discovery Report shows the Instance Analytics, Top Domains, Top Sites, and Top Users.]
-
-| Application | Instance Level 1 Type | Instance Level 2 Type | Instance Level 3 Type |
-| --- | --- | --- | --- |
-| Microsoft Azure | Domain | Tenant | Resource |
-| Box | Domain | N/A | N/A |
-| Google Cloud Platform | Organization | Project | Resource |
-| Google Drive | Domain | N/A | N/A |
-| Google Gemini | Domain | N/A | N/A |
-| Gmail | Domain | N/A | N/A |
-| OneDrive | Domain | N/A | N/A |
-| Microsoft Outlook | Domain | N/A | N/A |
-| Microsoft Teams | Domain | N/A | N/A |
-| Microsoft Copilot | Domain | N/A | N/A |
-| Salesforce | Tenant | N/A | N/A |
-| ServiceNow | Tenant | N/A | N/A |
-| SharePoint | Domain | Site | N/A |
-| Slack | Domain | Workspace | N/A |
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/about-intent-control","lastmod":"2026-11-04T07:54Z","nid":"1541924"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-intent-control","lastmod":"2026-12-10T06:06Z","nid":"1541924"} -->
 ## About Indicators of Intent
 
 - Source: https://help.zscaler.com/zia/about-intent-control
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > Indicators of Intent > About Indicators of Intent
-- Last modified: 2026-11-04T07:54Z
+- Last modified: 2026-12-10T06:06Z
 - Summary: Information about Indicators of Intent in Endpoint DLP.
 
 Indicators of Intent detect signals of risky user behavior on the endpoint, such as unusual data movement, policy bypass activity, security setting changes, or attempts to hide sensitive files.
@@ -8544,13 +8366,13 @@ On the Role Management page for Internet & SaaS (Administration > Role Managemen
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-internet-saas-users","lastmod":"2026-10-27T10:01Z","nid":"1399891"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-internet-saas-users","lastmod":"2026-12-09T11:43Z","nid":"1399891"} -->
 ## About Internet & SaaS Users
 
 - Source: https://help.zscaler.com/zia/about-internet-saas-users
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > User Management > Users > About Internet & SaaS Users
-- Last modified: 2026-10-27T10:01Z
+- Last modified: 2026-12-09T11:43Z
 - Summary: Information on the Internet & SaaS Users page and its features in the Zscaler Admin Console.
 
 Zscaler provides a number of ways to provision users, [groups](https://help.zscaler.com/zia/about-groups), and [departments](https://help.zscaler.com/zia/about-departments) as described in [About Provisioning and Authentication Methods](https://help.zscaler.com/zia/choosing-provisioning-and-authentication-methods). This article describes how to manage user accounts on the Users page as well as provides an overview of its features. You can add up to 1400K users. For a complete list of ranges and limits per feature, see [Ranges & Limitations](https://help.zscaler.com/zia/ranges-limitations).
@@ -8560,30 +8382,32 @@ Users provide the following benefits and enable you to:
 - Manage users within your organization who have access to the Internet & SaaS service.
 - View users enrolled for the Internet & SaaS service.
 
-If you select **Active Directory** or **OpenLDAP** when [configuring the default authentication profile](https://help.zscaler.com/zia/configuring-default-authentication-profile), or if your organization uses Authentication Service for Admins, users are listed as view only with limited options (i.e., download user data and search for users). If your organization uses Authentication Service for Admins and Users, users are configured with Authentication Service. To learn more, see [About Users](https://help.zscaler.com/authentication-service/about-users).
+If you select **Active Directory** or **OpenLDAP** when [configuring the default authentication profile](https://help.zscaler.com/zia/configuring-default-authentication-profile), or if your organization uses Authentication Service for Admins and Users, users are listed as view only with limited options (i.e., download user data and search for users). If your organization uses Authentication Service for Admins and Users, users are configured with Authentication Service. To learn more, see [About Users](https://help.zscaler.com/authentication-service/about-users).
 
 ## About the Internet & SaaS Users Page
 
 On the Internet & SaaS Users page (Administration > Internet & SaaS Authentication > Internet & SaaS Users > Users), you can do the following:
 
-1. Search for a configured user.
-2. [Download a CSV file that lists your users](https://help.zscaler.com/zia/downloading-user-information-csv-file).
-3. Select which columns are visible in the table.
-4. Enable or disable filtering for the table.
-5. Filter the table by user ID, name, group, or department.
-6. View a list of configured users. For each user, you can see the following information:
+1. [Import new groups or modify existing groups, using a CSV file](https://help.zscaler.com/zia/importing-user-information-csv-file).
+2. Download a Sample Import CSV file that shows the correct CSV format for adding or modifying groups.
+3. [Download a CSV file that lists your users](https://help.zscaler.com/zia/downloading-user-information-csv-file).
+4. [Add a new user](https://help.zscaler.com/zia/adding-users).
+5. Select which columns are visible in the table.
+6. Enable or disable filtering for the table.
+7. Filter the table by user ID, name, group, or department.
+8. View a list of configured users. For each user, you can see the following information:
   - **User ID or Name**: The user's username or domain name.
   - **Display Name**: The user's display name that is visible throughout the Zscaler Admin Console when configuring policies.
   - **Groups**: The groups the user belongs to.
   - **Department**: The department the user belongs to.
   - **Status**: The status of the user.
-  - **User Risk Profile**: Displays the User Risk Score that is generated based on DLP violations, risky user behavior, unsanctioned cloud application usage, and other suspicious factors. If the score is higher than Low, you can click the Reset icon next to the score to reset it to Low. To learn more, see [About the User Risk Report](https://help.zscaler.com/zia/user-risk-report). This column only appears if you select Enable Real-Time Risk Score Updates in the [Advanced Settings](https://help.zscaler.com/zia/configuring-advanced-settings#risk-score).
+  - **User Risk Profile**: Displays the User Risk Score that is generated based on DLP violations, risky user behavior, unsanctioned cloud application usage, and other suspicious factors. If the score is higher than **Low**, you can click the **Reset** icon next to the score to reset it to **Low**. To learn more, see [About the User Risk Report](https://help.zscaler.com/zia/user-risk-report). This column only appears if you select Enable Real-Time Risk Score Updates in the [Advanced Settings](https://help.zscaler.com/zia/configuring-advanced-settings#risk-score).
   - **Comments**: Comments regarding the user, if available.
-7. [Edit a configured user](https://help.zscaler.com/zia/how-do-i-edit-delete-or-duplicate-items-admin-portal).
-8. Reset the user's risk score.
-9. [Go to the Groups page](https://help.zscaler.com/zia/about-groups).
-10. View a list of predefined groups created by the Zscaler service.
-11. [Go to the Departments page](https://help.zscaler.com/zia/about-departments).
+9. [Edit a configured user](https://help.zscaler.com/zia/how-do-i-edit-delete-or-duplicate-items-admin-portal).
+10. [Delete a configured user](https://help.zscaler.com/zia/deleting-users).
+11. [Go to the Groups page](https://help.zscaler.com/zia/about-groups).
+12. View a list of predefined groups created by the Zscaler service.
+13. [Go to the Departments page](https://help.zscaler.com/zia/about-departments).
 
 [Image: All fields and tabs available on the Internet & SaaS Users page]
 <!-- /ZS-ARTICLE -->
@@ -8594,8 +8418,8 @@ On the Internet & SaaS Users page (Administration > Internet & SaaS Authenticati
 ## About Inventory
 
 - Source: https://help.zscaler.com/zia/about-inventory
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > Inventory > About Inventory
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > Inventory > About Inventory
 - Last modified: 2026-11-04T21:56Z
 - Summary: Information on the Inventory page in the ZIA Admin Portal.
 
@@ -9159,8 +8983,8 @@ The following limitations apply for remediation actions:
 ## About Microsoft Information Protection Labels
 
 - Source: https://help.zscaler.com/zia/about-microsoft-information-protection-labels
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Data Loss Prevention > Labels and Tags > About Microsoft Information Protection Labels
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > Labels and Tags > About Microsoft Information Protection Labels
 - Last modified: 2026-09-09T00:39Z
 - Summary: Information about Microsoft Information Protection (MIP) Labels.
 
@@ -9202,8 +9026,8 @@ On the Microsoft Information Protection (MIP) Labels page (Data Security > Commo
 ## About Mobile App Store Control
 
 - Source: https://help.zscaler.com/zia/about-mobile-app-store-control
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Mobile Security > Mobile App Store Control > About Mobile App Store Control
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Mobile Security > Mobile App Store Control > About Mobile App Store Control
 - Last modified: 2026-09-15T14:13Z
 - Summary: Information on the Mobile App Store Control policy and how to restrict sites from which users can download mobile apps.
 
@@ -9372,8 +9196,8 @@ On the NAT64 Prefixes page (Infrastructure > Internet & SaaS > IPv6 Configuratio
 ## About Network Application Groups
 
 - Source: https://help.zscaler.com/zia/about-network-application-groups
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Firewall > Firewall Policy Resources > About Network Application Groups
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Firewall > Firewall Policy Resources > About Network Application Groups
 - Last modified: 2026-09-10T04:30Z
 - Summary: Information on the network application groups that you can create and use in Internet & SaaS (ZIA) policies.
 
@@ -9409,8 +9233,8 @@ On the Network Application Group page (Internet Access > Resources > Network App
 ## About Network Applications
 
 - Source: https://help.zscaler.com/zia/about-network-applications
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Firewall > Firewall Policy Resources > About Network Applications
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Firewall > Firewall Policy Resources > About Network Applications
 - Last modified: 2026-09-18T00:49Z
 - Summary: Information on the network applications available for use in Internet & SaaS (ZIA) Firewall policies.
 
@@ -9455,8 +9279,8 @@ On the Network Applications page (Internet Access> Resources > Network Applicati
 ## About Network Service Groups
 
 - Source: https://help.zscaler.com/zia/about-network-service-groups
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Firewall > Firewall Policy Resources > About Network Service Groups
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Firewall > Firewall Policy Resources > About Network Service Groups
 - Last modified: 2026-09-15T06:35Z
 - Summary: Information on the network service groups that can be used in Firewall policies in the Zscaler Admin Console.
 
@@ -9650,13 +9474,13 @@ On the NSS Collector Servers page (Data Explorer > Log Streaming > Nanolog Strea
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-nss-feeds","lastmod":"2026-10-19T15:01Z","nid":"1400216"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-nss-feeds","lastmod":"2026-12-07T09:42Z","nid":"1400216"} -->
 ## About NSS Feeds
 
 - Source: https://help.zscaler.com/zia/about-nss-feeds
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Nanolog Streaming Service > NSS Feeds > About NSS Feeds
-- Last modified: 2026-10-19T15:01Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > About NSS Feeds
+- Last modified: 2026-12-07T09:42Z
 - Summary: Information on NSS feeds and the NSS Feeds page in the Zscaler Admin Console.
 
 An NSS feed specifies the data from the logs that the NSS sends to your security information and event management (SIEM) system. You can add as many as 16 feeds per NSS server for a TCP NSS and HTTP NSS together. To ensure optimal performance, [Web](https://help.zscaler.com/zia/adding-nss-feeds-web-logs) and [Firewall](https://help.zscaler.com/zia/adding-nss-feeds-firewall-logs) log types are each limited to 8 feeds per server and the HTTP logs are restricted to 2 feeds within the total.
@@ -9668,7 +9492,7 @@ NSS feeds provide the following benefits and enable you to:
 
 ## About the NSS Feeds Page
 
-On the NSS Feeds page (Data Explorer > Log Streaming > Internet Log Streaming - Nanolog Streaming Service > NSS Feeds), you can do the following:
+On the NSS Feeds page (Data Explorer > Log Streaming > Nanolog Streaming Service > NSS Feeds), you can do the following:
 
 1. [Add a TCP NSS feed](https://help.zscaler.com/zia/adding-tcp-nss-feeds).
 2. [Add an MCAS NSS feed](https://help.zscaler.com/zia/adding-mcas-nss-feeds).
@@ -9683,9 +9507,9 @@ On the NSS Feeds page (Data Explorer > Log Streaming > Internet Log Streaming - 
 6. [Modify the table and its columns](https://help.zscaler.com/unified/using-tables).
 7. Test the connectivity to the SIEM. This field is only populated for the HTTP NSS Feeds. The feed behaves differently according to HTTP/S response status codes from the SIEM. The following responses are not specific to testing connectivity: HTTP code `200` or `204`: The feed considers the batch of logs successfully uploaded.; HTTP code `400`: The feed considers the batch of logs to have a parsing error and drops the batch.; Any other HTTP code (e.g., `401`, `403`, `501`, etc.): The feed repeatedly attempts to upload the same batch until it receives a `200`, `204`, or `400` response from the SIEM up to one hour. After one hour, the batch is dropped.
 8. [Edit an NSS feed](https://help.zscaler.com/zia/editing-deleting-duplicating-items).
-9. [Go to the NSS servers page.](https://help.zscaler.com/zia/about-nss-servers) To learn more about adding NSS servers per platform, see the [NSS Deployment Guides](https://help.zscaler.com/zia/documentation-knowledgebase/analytics/nss/nss-deployment-guides).
+9. [Go to the NSS Servers page.](https://help.zscaler.com/zia/about-nss-servers) To learn more about adding NSS servers per platform, see the [NSS Deployment Guides](https://help.zscaler.com/zia/documentation-knowledgebase/analytics/nss/nss-deployment-guides).
 10. [Go to the Cloud NSS Feeds page.](https://help.zscaler.com/zia/about-cloud-nss-feeds)
-11. [Go to the NSS Collector servers page.](https://help.zscaler.com/zia/adding-nss-collector-servers)
+11. [Go to the NSS Collector Servers page.](https://help.zscaler.com/zia/adding-nss-collector-servers)
 
 [Image: The NSS Feeds page in the Zscaler Admin Console]
 <!-- /ZS-ARTICLE -->
@@ -9737,8 +9561,8 @@ On the NSS Servers page (Data Explorer > Log Streaming > Nanolog Streaming Servi
 ## About OAuth 2.0 Authorization Servers
 
 - Source: https://help.zscaler.com/zia/about-oauth-2.0-authorization-servers
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > API Security > About OAuth 2.0 Authorization Servers
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > API Security > About OAuth 2.0 Authorization Servers
 - Last modified: 2026-10-16T00:13Z
 - Summary: Information about OAuth 2.0 authorization servers that can be added to the Zscaler Admin Console.
 
@@ -9779,13 +9603,13 @@ On the OAuth 2.0 Authorization Servers page (Administration > API > Internet & S
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-ongoing-alerts","lastmod":"2026-11-12T20:06Z","nid":"1415176"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-ongoing-alerts","lastmod":"2026-12-07T02:59Z","nid":"1415176"} -->
 ## About Ongoing Alerts
 
 - Source: https://help.zscaler.com/zia/about-ongoing-alerts
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Security & UEBA Alerts > About Ongoing Alerts
-- Last modified: 2026-11-12T20:06Z
+- Last modified: 2026-12-07T02:59Z
 - Summary: Information about a graphical and detailed view of all the configured alerts and event types.
 
 The Ongoing Alerts page displays the information about all the ongoing alerts in a graphical and detailed view. It provides high-level details of what is happening within your organization during a given time period to quickly take action and prioritize investigation. The page also helps you check the responses based on the type of detectable threats within the organization and the scope of impact.
@@ -10261,13 +10085,13 @@ On the Redaction page (Data Security > DSPM > Rights Management > Redaction), yo
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-resources","lastmod":"2026-11-04T07:58Z","nid":"1542706"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-resources","lastmod":"2026-12-10T06:06Z","nid":"1542706"} -->
 ## About Resources
 
 - Source: https://help.zscaler.com/zia/about-resources
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > Resources > About Resources
-- Last modified: 2026-11-04T07:58Z
+- Last modified: 2026-12-10T06:06Z
 - Summary: Information about Resources in Endpoint DLP.
 
 You can configure device control policies for various resources that you add to the Resources page for Endpoint Data Loss Prevention (DLP).
@@ -13034,13 +12858,13 @@ On the Scan Configuration page (Data Security > DSPM > SaaS Scan Configuration),
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-saas-workflows","lastmod":"2026-10-28T06:50Z","nid":"1532672"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-saas-workflows","lastmod":"2026-12-06T22:16Z","nid":"1532672"} -->
 ## About SaaS Workflows
 
 - Source: https://help.zscaler.com/zia/about-saas-workflows
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > About SaaS Workflows
-- Last modified: 2026-10-28T06:50Z
+- Last modified: 2026-12-06T22:16Z
 - Summary: Information about SaaS Workflows in the Zscaler Admin Console.
 
 SaaS Workflows in the Zscaler Admin Console offer a way to automate routine, manual tasks across your SaaS applications through the creation and execution of automated workflows. This automation helps maintain consistent security and compliance for data at rest by orchestrating actions such as bulk remediation, access and content clean-up, and exposure reduction, thereby minimizing the need for repetitive administrator intervention.
@@ -13057,7 +12881,8 @@ The SaaS Workflows page provides the following benefits and enables you to:
 On the SaaS Workflows page (Data Security > DSPM > Workflows), you can view the following:
 
 1. [View the Microsoft Copilot Readiness Assessment page](https://help.zscaler.com/zia/about-microsoft-copilot-readiness-assessment).
-2. Remediation Jobs:
+2. [Go to the User Offboarding page](https://help.zscaler.com/zia/about-user-offboarding).
+3. Remediation Jobs:
   - **In Progress**: Click to view the remediation jobs that are currently in progress. You can view the following information with regard to the individual assets: See image.
     - **Job ID**: A unique ID generated by the bulk remediation action. You can click the job ID to view all the job details in the **Job Details** drawer. See image.
     - **Policy Action**: Name of the remediation action performed.
@@ -13092,8 +12917,8 @@ On the SaaS Workflows page (Data Security > DSPM > Workflows), you can view the 
 ## About Sandbox
 
 - Source: https://help.zscaler.com/zia/about-sandbox
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Sandbox > About Sandbox
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Sandbox > About Sandbox
 - Last modified: 2026-10-29T08:51Z
 - Summary: Information on the Zscaler Sandbox and its features.
 
@@ -13458,8 +13283,8 @@ A super admin can view and edit all scheduled reports. Other administrators can 
 ## About SCIM Event Logs
 
 - Source: https://help.zscaler.com/zia/about-scim-event-logs
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > Administrator & Role Management > About SCIM Event Logs
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > Administrator & Role Management > About SCIM Event Logs
 - Last modified: 2026-10-13T21:06Z
 - Summary: Information about the SCIM Events Logs page in the Zscaler Admin Console.
 
@@ -13497,65 +13322,13 @@ On the SCIM Event Logs page (Administration > Internet & SaaS Authentication > S
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-security-ueba-alerts","lastmod":"2026-11-12T20:06Z","nid":"1403106"} -->
-## About Security & UEBA Alerts
-
-- Source: https://help.zscaler.com/zia/about-security-ueba-alerts
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Security & UEBA Alerts > About Security & UEBA Alerts
-- Last modified: 2026-11-12T20:06Z
-- Summary: Information on the Security & UEBA Alerts page in the Zscaler Admin Console.
-
-The Security & UEBA alerting framework provides a comprehensive solution to view, manage, create, and adjust alert rules. The security alerts constantly filter and evaluate all the logs generated from your organization's traffic to trigger new alerts. The User and Entity Behavior Analytics (UEBA) alert rules for the inline and API channels cover multiple events and alert types based on your organizational requirements. This article provides the details of security alerts and UEBA alerts.
-
-- Security Alerts
-- UEBA Alerts
-
-Ensure that you enable the alert rules and set up the alert notification delivery. You can either use email aliases or webhooks to receive alert notifications. After the alert rule is set up, you can start investigating the generated alerts by viewing the various available widgets or the alert summary table. You can create new rules or edit existing rules based on organizational requirements or team responsibilities.
-
-The Security and UEBA Alerts provide the following benefits and enable you to:
-
-- View, manage, and customize your alerts with ease.
-- Stay secure and informed about critical security events by constantly evaluating your organization’s logs and real-time notifications.
-- Keep track of all alerts with the help of high-level statistics and a centralized console.
-- Leverage advanced analytics to establish baseline behavior patterns and identify anomalies.
-
-## About the Alerts page
-
-On the Alerts page (Administration > Alerts > Security & UEBA Alerts), you can do the following:
-
-1. [View the details of all ongoing alerts](https://help.zscaler.com/zia/about-ongoing-alerts).
-2. [View the list of alert history](https://help.zscaler.com/zia/about-alert-history).
-3. Select a time period to display the Overview and Alert Summary for the alerts from the drop-down menu.
-4. [View the Overview section](https://help.zscaler.com/zia/about-ongoing-alerts).
-5. [View the Alert Summary table](https://help.zscaler.com/zia/about-ongoing-alerts).
-6. Download a CSV file of the ongoing alert details.
-7. Hide the alert summary table filters.
-8. [Go to the Alert Rules page](https://help.zscaler.com/zia/about-alert-rules).
-9. [Go to the Webhooks page](https://help.zscaler.com/zia/about-webhooks).
-
-[Image: The Alerts page displays the ongoing alerts and alert history details.]
-
-The security alerts constantly filter and evaluate all the logs generated from your organization's traffic to trigger new alerts. The security alerts provide high-level statistics of each event type and threat severity. It is a centralized console to view and manage all alerts within the existing tenants. You can configure various events under Security Alerts.
-
-The security alert workflow is created to ensure optimum security for your organization.
-
-UEBA is a cybersecurity technique that focuses on detecting and analyzing abnormal behaviors exhibited by users and entities within an organization's network environment. It uses advanced analytics to study user activities that indicate potential security threats or insider threats.
-
-By monitoring and analyzing user activities, such as logins, file accesses, data transfers, and application usage, UEBA alerts can detect deviations from normal behavior, flagging suspicious activities for further investigation and response.
-
-The Internet & SaaS (ZIA) UEBA alerts provide extensive functionality to detect and respond to flagged activities. This alert type is available for Inline and API channels for better monitoring.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/about-sensitive-information-indexed-documents-match-idm","lastmod":"2026-11-04T08:03Z","nid":"1547087"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-sensitive-information-indexed-documents-match-idm","lastmod":"2026-12-07T22:22Z","nid":"1547087"} -->
 ## About Sensitive Information: Indexed Documents Match (IDM)
 
 - Source: https://help.zscaler.com/zia/about-sensitive-information-indexed-documents-match-idm
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > Sensitive Information > About Sensitive Information: Indexed Documents Match (IDM)
-- Last modified: 2026-11-04T08:03Z
+- Last modified: 2026-12-07T22:22Z
 - Summary: Information about the Indexed Documents Match (IDM) page in Endpoint Data Scan.
 
 The Indexed Documents Match (IDM) page allows you to view Indexed Document Match (IDM) information, which enables authorized users to fingerprint documents containing sensitive data. These fingerprints are then distributed to all Data Loss Prevention (DLP) endpoints. This process helps identify when parts of these fingerprinted documents are exfiltrated, ensuring compliance with corporate data protection policies. The Endpoint IDM operates in parallel to the Inline DLP IDM. Enforcement and detection are independent and require reindexing of IDM files using the Endpoint DLP. To learn more about how IDM works, see [Configuring Sensitive Information: Indexed Documents Match (IDM) Settings](https://help.zscaler.com/zia/configuring-sensitive-information-indexed-documents-match-idm-settings).
@@ -13590,8 +13363,8 @@ On the Indexed Documents Match (IDM) page (Data Security > Endpoint DLP > Endpoi
   - **Last Indexed:**Timestamp of when the index document activity was performed.
   - **Modified By:**The user who last modified the template.
   - **Last Modified**: Timestamp of when the template was last modified.
-5. [Go to the Exact Data Matching (EDM) page.](https://help.zscaler.com/zia/about-endpoint-data-scan-sensitive-information-exact-data-match)
-6. [Go to the Share Files Externally page.](https://help.zscaler.com/zia/about-endpoint-data-scan-sensitive-information-share-files-externally)
+5. [Go to the Exact Data Matching (EDM) page](https://help.zscaler.com/zia/about-endpoint-data-scan-sensitive-information-exact-data-match).
+6. [Go to the Share Files Externally page](https://help.zscaler.com/zia/about-endpoint-data-scan-sensitive-information-share-files-externally).
 
 [Image: On the Sensitive Information page, Manage IDM templates, assign them to users, and view data in a table]
 <!-- /ZS-ARTICLE -->
@@ -13713,8 +13486,8 @@ On the Traffic Capture Essential settings tab (Internet Access > Traffic Capture
 ## About the Shadow IT Report
 
 - Source: https://help.zscaler.com/zia/about-shadow-it-report
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Dashboard & Analytics > Reports > SaaS Security > About the Shadow IT Report
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > SaaS Security > About the Shadow IT Report
 - Last modified: 2026-11-13T11:07Z
 - Summary: Information about the Shadow IT Report, which shows the number of sanctioned and unsanctioned applications being used and their number of users.
 
@@ -13963,8 +13736,8 @@ The following is a list of filters for hosting and security characteristics:
 ## About Source IP Groups
 
 - Source: https://help.zscaler.com/zia/about-source-ip-groups
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Firewall > Firewall Policy Resources > About Source IP Groups
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Firewall > Firewall Policy Resources > About Source IP Groups
 - Last modified: 2026-10-21T10:49Z
 - Summary: Information on source IP groups that can be used in various policy configurations in Internet & SaaS (ZIA).
 
@@ -14550,8 +14323,8 @@ On the Threat Categories page (Internet Access > Resources > Custom IPS Signatur
 ## About Threat Insights
 
 - Source: https://help.zscaler.com/zia/about-threat-insights
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Dashboard & Analytics > Insights > About Threat Insights
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Insights > About Threat Insights
 - Last modified: 2026-09-30T08:53Z
 - Summary: Information on the Threat Insights page in the Zscaler Admin Console and how it displays organization-specific threats.
 
@@ -15267,13 +15040,13 @@ Use the arrows at the bottom of the page to go to view the next entries. You can
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-user-offboarding","lastmod":"2026-12-04T08:31Z","nid":"1547996"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-user-offboarding","lastmod":"2026-12-08T21:15Z","nid":"1547996"} -->
 ## About User Offboarding
 
 - Source: https://help.zscaler.com/zia/about-user-offboarding
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > About User Offboarding
-- Last modified: 2026-12-04T08:31Z
+- Last modified: 2026-12-08T21:15Z
 - Summary: Information on the User Offboarding page in the Zscaler Admin Console.
 
 The User Offboarding feature mitigates the potential loss of important documents and the compromise of sensitive information that arises when an employee departs. It also provides a systematic process for managing shared access and transferring ownership of a departing employee's Google Drive documents.
@@ -15296,7 +15069,7 @@ On the User Offboarding page (Data Security > DSPM > Workflows > User Offboardin
     - **Application**: The name of the application.
     - **Department**: The department the owner belonged to.
     - **Manager**: The manager of the owner.
-    - **Transfer Type**: The type of transfer (i.e., **Manual**or **Scheduled)**.
+    - **Transfer Type**: The type of transfer (i.e., **Manual**or **Scheduled**).
     - **Action**: The name of the policy action.
     - **Status**: The status of the transfer.
   - **Scheduled Jobs**: For each scheduled job, you can see: See image.
@@ -15384,4 +15157,174 @@ On the **Activities** tab, you can do the following:
 On the **Details** tab, you can view general information about the user, such as email, display name, role, etc.
 
 [Image: User Panel showing Details Tab]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/about-user-risk-report","lastmod":"2026-12-03T06:25Z","nid":"1403126"} -->
+## About the User Risk Report
+
+- Source: https://help.zscaler.com/zia/about-user-risk-report
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > About the User Risk Report
+- Last modified: 2026-12-03T06:25Z
+- Summary: Information about the User Risk Report, which allows organizations to monitor and assess their user-level risk exposure.
+
+The User Risk Report allows you to monitor your organization's risk exposure from a user's perspective. The risk score is generated based on DLP violations, risky user behavior, unsanctioned cloud application usage, and other suspicious factors. If you want to view the report for a different user or date, use the appropriate drop-downs from the top of the page.
+
+See image.
+
+The User Risk Report provides the following benefits and enables you to:
+
+- Configure stronger user-specific policies by monitoring user-level risk exposure.
+- Study users' risk scores over time to determine the effectiveness of various user-specific policy configurations.
+- Compare the user risk scores with your company and Zscaler cloud scores to identify risky users.
+
+## About the User Risk Report Page
+
+On the Company User Risk Score Report page (Analytics > Reports > Company Risk Score > Top Risky Users), you can view the following sections:
+
+1. **Overview**: The section shows the following information about the user:
+  - **Email Address**: The email address of the user.
+  - **Department**: The [department](https://help.zscaler.com/zia/about-departments) that the user belongs to in your organization.
+  - **User Group**: The name of the [groups](https://help.zscaler.com/zia/about-groups) that the user belongs to in your organization.
+  - **Enrolled Devices**: The device names from which the user is enrolled.
+  - **Last Active**: The last time the user was active (day, date, and time).
+  - **Recent Risk Increases**: Any risk score increases since the last daily risk score computation. You can view the recent increases in the recent risk score only when **Real-Time Risk Score Updates**is enabled in the [Advanced Settings](https://help.zscaler.com/zia/configuring-advanced-settings).
+  - The semi-donut chart indicates the current risk category of the user, organization, and the cloud. The following risk categories are available in the chart:
+    - Low (0-25)
+    - Medium (26-50)
+    - High (51-75)
+    - Critical (76-100)
+2. **Risk Score Trend**: The graph shows the risk score trend for the user, company, and cloud. You can filter the graph for the last 7, 15, or 30 days. Click a specific date in the graph to view the risk category for that date. You can also view the events that have contributed to the score by clicking **View** **Events Contributing To The Score**.
+
+Click **View All Events** to view all the events that have contributed to the risk score. Click an event, and you are redirected to the [Web Insights logs](https://help.zscaler.com/zia/about-insights-logs) page, where you can view the logs for that event.
+
+1. **DLP Violations by DLP Engine**: The donut chart indicates the percentage of DLP violations based on the DLP engines. The total number of DLP violations are displayed at the center of the donut. You can filter the data for the last 7, 15, or 30 days.
+2. **Top Unsanctioned Cloud Applications**: The chart shows all the unsanctioned cloud applications accessed by the user. The information can be viewed for the number of transactions or the total bytes used for each of the unsanctioned cloud applications. You can filter the data for the last 7, 15, or 30 days.
+3. **Top Risky URL Categories**: The tile shows the number of transactions made for each of the top risky URL categories. These top risky URL categories are identified by the Zscaler research team. The information can be viewed for the number of transactions or the total bytes used for each URL categories.
+
+Select between **All**, **Allowed**, or **Blocked**tabs to see the URL categories for a specific status. You can filter the data for the last 7, 15, or 30 days.
+
+[Image: The User Risk Report shows organization's risk exposure from a user's perspective through graphs and data]
+
+[Image: User Risk Report - User Section]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/about-vdi-device-groups","lastmod":"2026-11-18T07:51Z","nid":"1547780"} -->
+## About VDI Device Groups
+
+- Source: https://help.zscaler.com/zia/about-vdi-device-groups
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Devices > About VDI Device Groups
+- Last modified: 2026-11-18T07:51Z
+- Summary: Information on the VDI Device Groups tab on the Internet & SaaS Device Management page in the Zscaler Admin Console.
+
+The VDI Device Groups page displays a list of predefined Virtual Desktop Infrastructure (VDI) device groups. The VDI devices that have Zscaler Client Connector for VDI deployed are categorized under respective groups based on their OS type.
+
+The VDI Device Groups page provides you with the following benefits and enables you to:
+
+- Apply Internet & SaaS (ZIA) security policies to many VDI devices at once.
+- View the details of the VDI devices contained in a predefined VDI group.
+
+## About the VDI Device Groups Page
+
+On the VDI Device Groups page (Administration > Internet & SaaS Authentication > Internet & SaaS Device Management > VDI Device Groups), you can do the following:
+
+1. Search for a VDI device group.
+2. [Modify the table and its columns](https://help.zscaler.com/unified/using-tables).
+3. View a list of all configured VDI device groups. For each VDI device group, you can view the following information:
+  - **Group Name**: The name of the VDI device group.
+  - **OS Type**: The OS type of the VDI device.
+  - **No. of Devices**: The number of devices belonging to the VDI device group.
+  - **Description**: The description of the VDI device
+4. View more information about the VDI device group.
+5. Go to the [Devices](https://help.zscaler.com/zia/about-devices), [Device Groups](https://help.zscaler.com/zia/about-device-groups), and [VDI Devices](https://help.zscaler.com/zia/about-vdi-devices) pages.
+
+[Image: The VDI Device Groups tab on the Internet & SaaS Device Management page in the Zscaler Admin Console]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/about-vdi-devices","lastmod":"2026-11-18T07:51Z","nid":"1547779"} -->
+## About VDI Devices
+
+- Source: https://help.zscaler.com/zia/about-vdi-devices
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Devices > About VDI Devices
+- Last modified: 2026-11-18T07:51Z
+- Summary: Information on the VDI Devices tab on the Internet & SaaS Device Management page in the Zscaler Admin Console.
+
+The Internet & SaaS Device Management page displays all the Virtual Desktop Infrastructure (VDI) devices in your organization that have Zscaler Client Connector for VDI deployed. You can select these VDI devices when configuring security policies​​​​​.
+
+The VDI Devices page provides the following benefits and enables you to:
+
+- View the VDI devices with Zscaler Client Connector for VDI installed.
+- Assess the VDI device status and details.
+
+## About the VDI Devices Page
+
+On the VDI Devices page (Administration > Internet & SaaS Authentication > Internet & SaaS Device Management > VDI Devices), you can do the following:
+
+1. Select a search parameter from the drop-down menu (e.g., Device Hostname).
+2. Search for a VDI device.
+3. [Modify the table and its columns](https://help.zscaler.com/unified/using-tables).
+4. View a list of all VDI devices. For each VDI device, you can view the following information:
+  - **Device ID**: The ID of the VDI device.
+  - **Device Name**: The name of the VDI device.
+  - **Device Hostname**: The hostname of the VDI device. This field displays values only if you have configured [Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-collect-hostnames) to collect the hostname information.
+  - **OS Type**: The OS type of the VDI device.
+  - **OS Version**: The OS version of the VDI device.
+  - **Device Model**: The model of the VDI device.
+  - **Device Owner**: The owner of the VDI device.
+  - **Description**: The description of the VDI device.
+5. View more information about the VDI device.
+6. Go to the [Devices](https://help.zscaler.com/zia/about-devices) and [Device Groups](https://help.zscaler.com/zia/about-device-groups) pages.
+7. [Go to the VDI Device Groups page](https://help.zscaler.com/zia/about-vdi-device-groups).
+
+[Image: The VDI Devices tab on the  Internet & SaaS Device Management page in the Zscaler Admin Console]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/about-virtual-service-edge-clusters-internet-saas","lastmod":"2026-12-08T23:35Z","nid":"1401231"} -->
+## About Virtual Service Edge Clusters for Internet & SaaS
+
+- Source: https://help.zscaler.com/zia/about-virtual-service-edge-clusters-internet-saas
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Service Edges > Virtual Service Edge > About Virtual Service Edge Clusters for Internet & SaaS
+- Last modified: 2026-12-08T23:35Z
+- Summary: Information on Virtual Service Edge clusters for Internet & SaaS (ZIA), which provide active-active redundancy and load balancing for the Zscaler service.
+
+For production environments, [Virtual Service Edge](https://help.zscaler.com/zia/about-virtual-service-edge) is deployed in a cluster. A cluster requires at least two Virtual Service Edges for active-active redundancy and load balancing. Each Virtual Service Edge cluster can contain a maximum of 16 Virtual Service Edge instances. Each Virtual Service Edge in a cluster requires a separate Virtual Service Edge subscription.
+
+As shown in the diagram below, each Virtual Service Edge has a load balancer (LB) bundled in. The load balancer is specifically designed to distribute user traffic evenly across the Virtual Service Edges.
+
+Zscaler does not recommend using external load balancers. However, if your organization must use an external load balancer, see [Using an External Load Balancer with Virtual Service Edges](https://help.zscaler.com/zia/using-external-load-balancer-virtual-service-edge-clusters).
+
+To ensure high availability, the Zscaler load balancers use the Common Address Redundancy Protocol (CARP) for active-passive fault tolerance. As shown in the diagram, all Virtual Service Edge instances in the cluster are active, and one load balancer instance is active at a time. The active load balancer receives ingress traffic through the cluster IP address and directs the traffic to the appropriate Virtual Service Edge. If the active load balancer fails, then the passive load balancer automatically takes over, ensuring no disruption in service. Virtual Service Edges also run in Direct Server Return (DSR) mode. DSR allows the requests to go through the load balancer to the Virtual Service Edge, but the response flows from the Virtual Service Edge to the user, skipping the load balancer on the return.
+
+[[Image: Virtual Service Edge Cluster for Internet & SaaS with Load Balancing]](https://help.zscaler.com/downloads/zia/documentation-knowledgebase/traffic-forwarding/zscaler-enforcement-nodes/virtual-service-edge/about-virtual-service-edge-clusters/ZIA-Virtual-Service-Edge-Traffic.png)
+
+For evaluation purposes with test traffic, you can configure a Virtual Service Edge in standalone mode, which does not support failover. Zscaler does not support standalone Virtual Service Edges for production environments with live user traffic.
+
+## About the Virtual Service Edge Clusters Page
+
+On the Virtual Service Edge Clusters page (Infrastructure > Internet & SaaS > Virtual Service Edges> Virtual Service EdgeClusters), you can:
+
+1. Search for a Virtual Service Edge cluster.
+2. [Add a Virtual Service Edge Cluster](https://help.zscaler.com/zia/adding-virtual-service-edge-clusters).
+3. [Modify the column options to view the Virtual Service Edge clusters accordingly](https://help.zscaler.com/unified/using-tables).
+4. View a list of all Virtual Service Edge clusters that were configured for your organization. For each Virtual Service Edge cluster, you can see the following information:
+  - **Name**: The name of the Virtual Service Edge cluster. You can sort this column.
+  - **Status**: Displays whether the Virtual Service Edge cluster is enabled or disabled. You can sort this column.
+  - **Virtual Service Edges**: The Virtual Service Edge instances that are included in the cluster. You can sort this column.
+  - **Cluster IP**: The cluster IP address. You can sort this column.
+  - **IPSec Local Termination**: The status of IPSec local termination for the Virtual Service Edge cluster. You can sort this column.
+5. [Edit or delete a Virtual Service Edge Cluster.](https://help.zscaler.com/zia/editing-deleting-duplicating-items)
+6. [View the Virtual Service Edges page](https://help.zscaler.com/zia/about-virtual-service-edges-internet-saas).
+
+[[Image: Different features on the Virtual Service Edge Clusters page.]](https://help.zscaler.com/downloads/zia/documentation-knowledgebase/traffic-forwarding/zscaler-enforcement-nodes/virtual-service-edge/about-virtual-service-edge-clusters/ZIA-Virtual-Service-Edge-Clusters-Page.png)
 <!-- /ZS-ARTICLE -->

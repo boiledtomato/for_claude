@@ -1,18 +1,18 @@
 # Zscaler Help — AI Security (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-07 12:05 UTC
+Generated: 2026-12-14 18:01 UTC
 Articles in this file: 92
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/about-ai-guard-dashboard","lastmod":"2026-11-25T08:48Z","nid":"1541822"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/about-ai-guard-dashboard","lastmod":"2026-12-10T08:33Z","nid":"1541822"} -->
 ## About AI Guard Dashboard
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/about-ai-guard-dashboard
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Guard for Apps > Monitoring > About AI Guard Dashboard
-- Last modified: 2026-11-25T08:48Z
+- Last modified: 2026-12-10T08:33Z
 - Summary: Learn how to view information on the AI Guard dashboard.
 
 The AI Guard dashboard provides a high-level overview of all AI applications AI Guard manages. This includes information such as the number of apps, number of policy detections, and number of AI bot transactions.
@@ -28,7 +28,7 @@ The AI Guard **Dashboard** page provides the following benefits and enables you 
 On the AI Guard **Dashboard** page (AI Guard > Dashboard), you can do the following:
 
 1. Select the **AI Applications** tab.
-2. Select the date range (up to 90 days) for your data.
+2. Select the date range (up to 30 days) for your data.
 3. Search by a specific policy name.
 4. Filter your data based on criteria such as **Policy Name**, **Severity**, and **Prompt Detections**.
 5. Refresh will update your dashboard with the most current data.
@@ -1151,8 +1151,6 @@ To obtain the Documents Response Path:
 - Summary: Integration Setup information for Amazon Bedrock Agents is provided in this article
 
 After you select your [connection type](https://help.zscaler.com/secure-ai-apps-infra/connecting-ai-app), the **Configure your connection** page appears in the next step and prompts you to enter the required connection details.
-
-IMAGE PLACEHOLDER: Figure 1: Amazon Bedrock Agents
 
 - **Agent Id** - Unique identifier of the Bedrock Agent you want to invoke.
 - **Agent Alias Id** - Identifier of the **agent alias** to invoke. Aliases route traffic to a specific agent version.
@@ -3100,13 +3098,13 @@ To modify an existing AI App or connection setting, do the following:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/managing-tenant-settings","lastmod":"2026-12-02T11:49Z","nid":"1541820"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/managing-tenant-settings","lastmod":"2026-12-10T14:27Z","nid":"1541820"} -->
 ## Managing Tenant Settings
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/managing-tenant-settings
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Guard for Apps > Configuration > General > Managing Tenant Settings
-- Last modified: 2026-12-02T11:49Z
+- Last modified: 2026-12-10T14:27Z
 - Summary: Learn how to manage the following AI Guard tenant settings: Network Access Control Policy, Custom Request Headers, Security Settings, and Syncing ZIA End Users and Groups.
 
 From the AI Guard Tenant Settings page, you can view information and make additional customizations to your AI Guard tenant. In addition to basic tenant information, you can also configure your network access control policy to allow IPv4 CIDR ranges, add custom request headers, and make changes to your security and encryption settings.
@@ -3155,7 +3153,7 @@ To manage your custom request headers:
 
 In the **Security Settings** section, you have the following functionality:
 
-- **Store Prompts/Responses**: Keep a history of all prompts and responses for the last 90 days for auditing.
+- **Store Prompts/Responses**: Keep a history of all prompts and responses for the last 30 days for auditing.
 - **Enable Event Detection Feedback**: Enable feedback submission on detection events. The feedback might be used for local model training. It will be securely stored with encryption.
 - **Enable Custom Header Encryption**: Encrypt the contents of sensitive custom headers.
 - **Enable Content Encryption**: Use customer-managed keys for additional security.
@@ -3847,13 +3845,13 @@ To register a Red Teaming broker, do the following:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/release-upgrade-summary-2026","lastmod":"2026-11-30T07:27Z","nid":"1539124"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/release-upgrade-summary-2026","lastmod":"2026-12-08T04:21Z","nid":"1539124"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/release-upgrade-summary-2026
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-11-30T07:27Z
+- Last modified: 2026-12-08T04:21Z
 - Summary: Secure AI Apps & Infrastructure Release Upgrade Summary for service updates deployed in 2026.
 
 This article provides a summary of all new features and enhancements for Secure AI Apps & Infrastructure.
@@ -5030,13 +5028,13 @@ On the AI Guard**AI Applications Topology** Page (AI Security Admin Portal > AI 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-users/about-ai-guard-dashboard","lastmod":"2026-11-06T08:43Z","nid":"1540886"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-users/about-ai-guard-dashboard","lastmod":"2026-12-10T08:29Z","nid":"1540886"} -->
 ## About AI Guard Dashboard
 
 - Source: https://help.zscaler.com/secure-ai-users/about-ai-guard-dashboard
 - Product: Secure Access to AI Apps
 - Path: Secure Access to AI Apps Help > AI Guard for Users > Monitoring > About AI Guard Dashboard
-- Last modified: 2026-11-06T08:43Z
+- Last modified: 2026-12-10T08:29Z
 - Summary: Learn how to view information on the AI Guard dashboard.
 
 The AI Guard dashboard provides a high-level overview of all the users and AI applications AI Guard manages. This includes information such as the number of users or apps, number of policy detections, and number of AI bot transactions.
@@ -5052,7 +5050,7 @@ The AI Guard **Dashboard** page provides the following benefits and enables you 
 On the AI Guard **Dashboard** page (AI Security Admin Portal > AI Guard > Dashboard), you can do the following:
 
 1. Select the **Users** tab.
-2. Select the date range (up to 90 days) for your data.
+2. Select the date range (up to 30 days) for your data.
 3. Search by a specific policy name.
 4. Filter your data based on criteria such as **Policy Name**, **Severity**, and **Prompt Detections**.
 5. Refresh will update your dashboard with the most current data.
@@ -6319,13 +6317,13 @@ To create a custom block message:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-users/integrating-zia-ai-guard","lastmod":"2026-12-02T11:43Z","nid":"1540870"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-users/integrating-zia-ai-guard","lastmod":"2026-12-10T08:40Z","nid":"1540870"} -->
 ## Integrating ZIA with AI Guard
 
 - Source: https://help.zscaler.com/secure-ai-users/integrating-zia-ai-guard
 - Product: Secure Access to AI Apps
 - Path: Secure Access to AI Apps Help > AI Guard for Users > Getting Started > Integrating ZIA with AI Guard
-- Last modified: 2026-12-02T11:43Z
+- Last modified: 2026-12-10T08:40Z
 - Summary: Learn how to forward traffic from ZIA to AI Guard for processing AI traffic for AI users.
 
 Thanks to the integration of AI Guard with Internet & SaaS (ZIA), you can configure ZIA to invoke AI Guard for processing user's AI traffic.
@@ -6339,7 +6337,7 @@ Before you can integrate ZIA with AI Guard, ensure that you:
   - AI Guard can only be mapped to a single tenant and a single domain. For example, if `acme.com` exists in both the QA and Production tenant, AI Guard can map to either the QA or Production tenant, but not both.
 - Have Experience Center enabled for your tenant. Instructions for ZIA-related configuration assume that it will be performed via Experience Center.
 - Have the CA certificate of the AI Guard endpoint. Contact Zscaler Support if you need help getting it.
-- Are using a supported generative AI application. The following table lists the supported AI applications (last updated: Dec. 01, 2026); use the page controls at the bottom-right of the table to view all providers:
+- Are using a supported generative AI application. The following table lists the supported AI applications (last updated: Dec. 10, 2026); use the page controls at the bottom-right of the table to view all providers:
   | Application | Client Types | Domains Required |
   | --- | --- | --- |
   | Anthropic (Claude) | Web Browsers; Claude Desktop; Claude CLI; Claude Code for VS Code; Claude MS Add-in (Excel/PPT) | `*.claude.ai` `*.api.anthropic.com` |
@@ -6359,7 +6357,7 @@ Before you can integrate ZIA with AI Guard, ensure that you:
   | Grok (xAI) | Web Browsers | `*.grok.com` |
   | Lovable | Web Browsers | `api.lovable.dev` |
   | MaxAI | Web Browsers | `*.api.maxai.me` |
-  | Microsoft 365 Copilot | M365 Web Experience (Web Browser); M365 Desktop App (Windows and Mac); Copilot.com (Web Browser); Copilot in Word (Desktop App and Web Browser); Copilot in Excel (Web Browser); Copilot in Outlook (Web Browser) | `substrate.office.com` `substrate.svc.cloud.microsoft` `copilot.microsoft.com` `api.business.githubcopilot.com` `api.enterprise.githubcopilot.com` `api.individual.githubcopilot.com` `augloop.office.com` `www.copilot.com` |
+  | Microsoft 365 Copilot | M365 Web Experience (Web Browser); M365 Desktop App (Windows and Mac); Copilot.com (Web Browser); Copilot in Word (Desktop App and Web Browser); Copilot in Excel (Web Browser); Copilot in Outlook (Web Browser) | `substrate.office.com` `substrate.svc.cloud.microsoft` `copilot.microsoft.com` `api.business.githubcopilot.com` `api.enterprise.githubcopilot.com` `api.individual.githubcopilot.com` `augloop.office.com` `www.copilot.com` `cloud.microsoft` |
   | Mistral AI | Mistral Vibe (formerly Le Chat) backend | `*.mistral.ai` |
   | Napkin AI | Web Browsers | `*.app.napkin.ai` |
   | NotebookLM | Web Browsers | `*.notebooklm.google.com` |
@@ -6914,13 +6912,13 @@ To learn more about AI Guard System Users, see [Viewing AI Guard System Users](h
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-users/managing-tenant-settings","lastmod":"2026-12-02T11:48Z","nid":"1540885"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-users/managing-tenant-settings","lastmod":"2026-12-10T14:26Z","nid":"1540885"} -->
 ## Managing Tenant Settings
 
 - Source: https://help.zscaler.com/secure-ai-users/managing-tenant-settings
 - Product: Secure Access to AI Apps
 - Path: Secure Access to AI Apps Help > AI Guard for Users > Configuration > Managing Tenant Settings
-- Last modified: 2026-12-02T11:48Z
+- Last modified: 2026-12-10T14:26Z
 - Summary: Learn how to manage the following AI Guard tenant settings: Network Access Control Policy, Custom Request Headers, Security Settings, and Syncing ZIA End Users and Groups.
 
 From the AI Guard **Tenant Settings** page, you can view information and make additional customizations to your AI Guard tenant. In addition to basic tenant information, you can also make changes to your security and encryption settings, and sync your Zscaler Internet Access (ZIA) end users, groups, and domains.
@@ -6938,7 +6936,7 @@ See image.
 
 In the **Security Settings** section, you have the following functionality:
 
-- **Store Prompts/Responses**: Keep a history of all prompts and responses for the last 90 days for auditing.
+- **Store Prompts/Responses**: Keep a history of all prompts and responses for the last 30 days for auditing.
 - **Enable Event Detection Feedback**: Enable feedback submission on detection events. The feedback might be used for local model training. It will be securely stored with encryption.
 - **Enable Custom Header Encryption**: Encrypt the contents of sensitive custom headers.
 - **Enable Content Encryption**: Use customer-managed keys for additional security.

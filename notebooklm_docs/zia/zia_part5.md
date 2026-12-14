@@ -1,119 +1,8 @@
 # Zscaler Help — ZIA — Internet & SaaS (part 5)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-07 12:05 UTC
+Generated: 2026-12-14 18:01 UTC
 Articles in this file: 153
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/deployment-scenarios-ssltls-inspection","lastmod":"2026-09-25T04:55Z","nid":"1401941"} -->
-## Deployment Scenarios for SSL/TLS Inspection
-
-- Source: https://help.zscaler.com/zia/deployment-scenarios-ssltls-inspection
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > SSL/TLS Inspection > Deployment Scenarios for SSL/TLS Inspection
-- Last modified: 2026-09-25T04:55Z
-- Summary: Information on various deployment scenarios for SSL/TLS Inspection using the Zscaler Admin Console.
-
-Zscaler's SSL/TLS Inspection can be deployed in different scenarios. The following scenarios show how the service applies SSL/TLS Inspection based on traffic source and whether authentication or other features are enabled.
-
-- HTTPS Traffic from Known Locations
-- HTTPS Traffic from Remote Users
-
-Be aware of whether you protect HTTPS traffic by deploying SSL/TLS Inspection or by blocking specific HTTPS traffic. The Zscaler Admin Console must first identify the host in an HTTPS request through an explicit or transparent [proxy mode](https://help.zscaler.com/zia/what-proxy-mode).
-
-The Zscaler service supports TLS 1.0, 1.1, and 1.2. When SSL/TLS Inspection is enabled, the service inspects all SSL/TLS sessions, regardless of version.
-
-When an organization’s traffic is forwarded from a known location (an internet gateway configured in the Zscaler Admin Console), the Zscaler service applies [URL Filtering](https://help.zscaler.com/zia/about-url-filtering) and [Cloud App Control](https://help.zscaler.com/zia/about-cloud-app-control) policies as described in the following list, depending on whether user authentication is enabled.
-
-- **Authentication Enabled**: Zscaler recommends this configuration because it enables the service to enforce granular URL and Cloud App Control policies at the user level.
-- **Authentication Disabled**: The service applies location-based URL and Cloud App Control policies. It cannot apply any user or group policies because authentication is disabled. Ensure that the appropriate location is specified in the Location setting of the URL and Cloud App Control policies.
-
-There are some extra steps needed when dealing with remote users, or users from an unknown location. The following are some options:
-
-## Zscaler Client Connector
-
-The recommended option is to install and use Zscaler Client Connector on the client machines of your remote users.
-
-## Dedicated Proxy Port
-
-If your organization has subscribed to a dedicated port and has gateway locations created using the dedicated port, your organization’s users might forward traffic to Zscaler on said port.
-
-Whether SSL/TLS traffic should be inspected or not is something that can be defined by the location configuration. As the port is unique to the organization, it would be used as an identifier to apply your organization's SSL/TLS and authentication bypasses.
-
-However, if the first transaction from a user is from an unregistered IP and is an HTTPS request, the identity of the user is unknown and to accept the traffic the transaction needs to be authenticated. This is to ensure Zscaler is not used as an open proxy by unauthorized users.
-
-If the organization has Show Notifications enabled under Internet Access > Policy > SSL/TLS Inspection in the Zscaler Admin Console, then the transaction is intercepted and checked for a valid authentication cookie. If the cookie is not present, the user is redirected for authentication. After authentication, the traffic is accepted by Zscaler and appropriate policies applied.
-
-The user would need to have appropriate root certificates installed on the user’s browsers to avoid certificate warnings.
-
-If the organization has Show Notifications disabled, then the transaction is dropped. The user would need to access an HTTP page and provide a valid authentication cookie or go through the authentication process before accessing the HTTPS page.
-
-## TCP Port 9443
-
-Users can connect to Public Service Edges for Internet & SaaS (ZIA) on port 9443 and all HTTPS connections are subject to SSL/TLS Inspection. The drawback of this method is that the capability to bypass certain traffic based on URLs and URL categories from SSL/TLS scanning and authentication is lost.
-
-Users should also have the appropriate SSL/TLS certificate installed. If it is not installed and a user forwards traffic to port 9443, the browser displays certificate warnings.
-
-## TCP Port 80/443/9400/9480
-
-Remote users might forward traffic to Zscaler on ports 80/443/9400 and 9480. However, there are a few issues to be aware of:
-
-- SSL/TLS traffic is not intercepted and policies are not implemented on SSL/TLS traffic.
-- If the first transaction from an unregistered IP address and is on HTTPS, the transaction is blocked. The user would need to access an HTTP page and provide a valid authentication cookie or go through the authentication process before accessing the HTTPS page.
-- SSL/TLS and authentication bypass are not applied.
-
-## TCP Port 8800
-
-Remote users might use port 8800 to forward traffic to Zscaler, and Public Service Edges attempt to authenticate the user using the Kerberos method of authentication. The organization might choose to inspect HTTPS traffic by enabling Enable SSL/TLS Inspection for Remote Users with Kerberos under Internet Access > Policy > SSL/TLS Inspection.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/detecting-and-controlling-dns-tunnels","lastmod":"2026-05-25T21:06Z","nid":"1400861"} -->
-## Detecting and Controlling DNS Tunnels
-
-- Source: https://help.zscaler.com/zia/detecting-and-controlling-dns-tunnels
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Policies > Firewall > DNS Control > Detecting and Controlling DNS Tunnels
-- Last modified: 2026-05-25T21:06Z
-- Summary: Information on the Zscaler service's tunneling detection techniques.
-
-The Zscaler service can detect DNS tunneling occurring in your network by using sophisticated machine learning techniques. You can [create granular rules](https://help.zscaler.com/zia/configuring-dns-control-policy) to control DNS tunnels as part of your [DNS Control](https://help.zscaler.com/zia/about-dns-control) policy. You can also analyze and visualize your DNS tunnels and network applications. The service logs all detected DNS tunnels and network apps in [DNS Insights](https://help.zscaler.com/zia/about-insights). You can also view the most commonly encountered tunnels and apps in the DNS Overview [dashboard](https://help.zscaler.com/zia/about-dashboards).
-
-## DNS Tunnels
-
-DNS tunneling is commonly used to circumvent security. Tunneling can be used for benign reasons. For example, an antivirus update done by endpoint software. However, it is also used for more malicious purposes, such as evading captive portals.
-
-To create a DNS tunnel, a user sets up a tunnel client that sends out a request on port 53 to a DNS tunnel server. The DNS tunnel server can use this newly created tunnel to compromise the TXT field of the DNS response message. These payloads can introduce a variety of security hazards which are often not detected due to the trusted character of DNS traffic. If malicious DNS tunneling goes unobserved it creates significant risk, with companies leaving themselves open to data exfiltration, command and control activity, as well as other hazards.
-
-[Image: Diagram showing basic tunneling process]
-
-## How Zscaler DNS Tunneling Detection Works
-
-The Zscaler service enables you to detect and control DNS tunneling occurring in your networks. The service provides a DNS proxy. You can use this proxy as a firewall to DNS traffic. All traffic that goes through this proxy is logged by the service. The Zscaler analytics system then fetches these logs, processes them, and sends them to the DNS tunneling detection engine. The detection engine uses advanced machine learning techniques to compute a risk score to classify domains. When the engine detects a tunnel hostname, the information is propagated to all [Public Service Edges for Internet & SaaS (ZIA)](https://help.zscaler.com/zia/about-public-service-edges-internet-saas). The proxy server then acts according to your policy configuration.
-
-[Image: Diagram demonstrating how Zscaler's tunneling detection works]
-
-The service places any tunnels it detects into one of three categories:
-
-- **Commonly Allowed DNS Tunnels**: This contains tunnels that use DNS tunneling for productive reasons. It is mostly composed of traffic from security services.
-- **Commonly Blocked DNS Tunnels**: This contains tunnels that are malicious, can cause a loss of productivity, or can cause a loss of data.
-- **Unknown DNS Tunnels**: This contains tunnels that are not yet classified.
-
-### DNS Applications
-
-There are 4 additional categories that you can control alongside the DNS tunnels:
-
-- **Network Service**: This contains different network protocols, such as TCP and UDP.
-- **Social Networking**: This contains popular websites with social networking components, such as Facebook and LinkedIn.
-- **Web**: This contains widely used websites, such as Amazon and CNN.
-- **Web Search**: This contains popular search engines, such as Google and Bing.
-
-These categories give administrators the flexibility to control any of these items at the DNS level.
-
-From these categories, users can either select the whole category or individual items to make up a DNS Application Group. To learn more, see [About DNS Application Groups](https://help.zscaler.com/zia/about-dns-application-groups).
-<!-- /ZS-ARTICLE -->
 
 ---
 
@@ -421,8 +310,8 @@ If you experience issues performing the tasks above, Zscaler recommends that you
 ## Distributing a PAC File URL to Users
 
 - Source: https://help.zscaler.com/zia/distributing-pac-file-url-my-users
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Traffic Forwarding > PAC Files > Using PAC Files > Distributing a PAC File URL to Users
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > PAC Files > Using PAC Files > Distributing a PAC File URL to Users
 - Last modified: 2026-09-02T07:40Z
 - Summary: How to distribute PAC file URL to users and to enforce the PAC file settings.
 
@@ -1113,8 +1002,8 @@ To learn more, see [Configuring the DNS Control Policy](https://help.zscaler.com
 ## DNS Insights Logs: Columns
 
 - Source: https://help.zscaler.com/zia/dns-insights-logs-columns
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Dashboard & Analytics > Insights > Logs > DNS Insights Logs: Columns
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Insights > Logs > DNS Insights Logs: Columns
 - Last modified: 2026-10-06T07:18Z
 - Summary: Information on the different columns in the DNS Insights Logs page in the Zscaler Admin Console.
 
@@ -1451,13 +1340,13 @@ These test domains resolve to [Google](https://www.google.com/). You might encou
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/downloading-and-printing-policies","lastmod":"2026-11-03T06:04Z","nid":"1398761"} -->
+<!-- ZS-ARTICLE {"url":"/zia/downloading-and-printing-policies","lastmod":"2026-12-07T01:54Z","nid":"1398761"} -->
 ## Downloading and Printing Policies
 
 - Source: https://help.zscaler.com/zia/downloading-and-printing-policies
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Downloading and Printing Policies
-- Last modified: 2026-11-03T06:04Z
+- Last modified: 2026-12-07T01:54Z
 - Summary: Information on how to download policies in PDF or JSON format or print policies and save them to a PDF file.
 
 You can download all of your organization's configured policies into a PDF or ZIP file. When you download policies in the ZIP format, a single ZIP file containing JSON representation of the policies is generated. One JSON file is created for each policy type within the ZIP file. In addition to downloading policies, you can print your policies.
@@ -1480,18 +1369,18 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/downloading-department-information-csv-file","lastmod":"2026-10-23T14:13Z","nid":"1401116"} -->
+<!-- ZS-ARTICLE {"url":"/zia/downloading-department-information-csv-file","lastmod":"2026-12-08T07:41Z","nid":"1401116"} -->
 ## Downloading Department Information to a CSV File
 
 - Source: https://help.zscaler.com/zia/downloading-department-information-csv-file
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > User Management > Departments > Downloading Department Information to a CSV File
-- Last modified: 2026-10-23T14:13Z
+- Last modified: 2026-12-08T07:41Z
 - Summary: How to obtain a list of departments configured in the Zscaler Admin Console.
 
 To download a CSV file of departments and their information:
 
-1. Go to **Administration**>**Internet & SaaS Authentication**>**Internet & SaaS Users**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Internet & SaaS Authentication**>**Internet & SaaS Users**.
 2. Select the **Departments** tab.
 3. On the **Departments** tab, click **Download**.
 
@@ -1500,18 +1389,18 @@ This CSV file can't be used to [import departments](https://help.zscaler.com/zia
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/downloading-group-information-csv-file","lastmod":"2026-10-23T14:07Z","nid":"1401106"} -->
+<!-- ZS-ARTICLE {"url":"/zia/downloading-group-information-csv-file","lastmod":"2026-12-08T07:39Z","nid":"1401106"} -->
 ## Downloading Group Information to a CSV File
 
 - Source: https://help.zscaler.com/zia/downloading-group-information-csv-file
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > User Management & Authentication Settings > User Management > Groups > Downloading Group Information to a CSV File
-- Last modified: 2026-10-23T14:07Z
-- Summary: How to obtain a list of groups configured in the ZIA Admin Portal.
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > User Management > Groups > Downloading Group Information to a CSV File
+- Last modified: 2026-12-08T07:39Z
+- Summary: How to obtain a list of groups configured in the Zscaler Admin Console.
 
 To download a CSV file of groups and their information:
 
-1. Go to **Administration > Internet & SaaS Authentication > Internet & SaaS Users**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration > Internet & SaaS Authentication > Internet & SaaS Users**.
 2. Select the **Groups** tab.
 3. On the **Groups** tab, click **Download**.
 
@@ -1524,8 +1413,8 @@ This CSV file can't be used to [import groups](https://help.zscaler.com/zia/impo
 ## Downloading Location and Sublocation Information to a CSV File
 
 - Source: https://help.zscaler.com/zia/downloading-location-info-to-CSV
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Traffic Forwarding > Location Management > Downloading Location and Sublocation Information to a CSV File
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Location Management > Downloading Location and Sublocation Information to a CSV File
 - Last modified: 2026-10-13T21:06Z
 - Summary: How to obtain a list of locations and sublocations that identify the various networks from which an organization sends its Internet traffic to the Zscaler service.
 
@@ -1540,18 +1429,18 @@ The CSV file you download here cannot be used to [import location and sublocatio
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/downloading-user-information-csv-file","lastmod":"2026-10-20T14:10Z","nid":"1401096"} -->
+<!-- ZS-ARTICLE {"url":"/zia/downloading-user-information-csv-file","lastmod":"2026-12-08T07:31Z","nid":"1401096"} -->
 ## Downloading User Information to a CSV File
 
 - Source: https://help.zscaler.com/zia/downloading-user-information-csv-file
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > User Management > Users > Downloading User Information to a CSV File
-- Last modified: 2026-10-20T14:10Z
+- Last modified: 2026-12-08T07:31Z
 - Summary: How to obtain a list of users configured in the Zscaler Admin Console.
 
 To download a CSV file of Internet & SaaS users and their information:
 
-1. Go to **Administration**>**Internet & SaaS Authentication**>**Internet & SaaS Users**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Internet & SaaS Authentication**>**Internet & SaaS Users**.
 2. On the **Users**tab, click **Download**.
 
 See image.
@@ -1563,13 +1452,13 @@ This CSV file can't be used to [import users](https://help.zscaler.com/zia/impor
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/downloading-virtual-service-edge-certificates-configuration-files-internet-saas","lastmod":"2026-11-12T02:25Z","nid":"1398926"} -->
+<!-- ZS-ARTICLE {"url":"/zia/downloading-virtual-service-edge-certificates-configuration-files-internet-saas","lastmod":"2026-12-09T00:10Z","nid":"1398926"} -->
 ## Downloading Virtual Service Edge Certificates for Internet & SaaS
 
 - Source: https://help.zscaler.com/zia/downloading-virtual-service-edge-certificates-configuration-files-internet-saas
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Service Edges > Virtual Service Edge > Downloading Virtual Service Edge Certificates for Internet & SaaS
-- Last modified: 2026-11-12T02:25Z
+- Last modified: 2026-12-09T00:10Z
 - Summary: Information on how to download Virtual Service Edge certificates for Internet & SaaS (ZIA), which are used to validate Virtual Service Edge instances within the Zscaler cloud.
 
 Downloading a Virtual Service Edge certificate for Internet & SaaS (ZIA) is one of the tasks you must complete when deploying Virtual Service Edge clusters for production. To learn more, see [Configuring Virtual Service Edge Clusters for Internet & SaaS](https://help.zscaler.com/zia/configuring-virtual-service-edge-clusters-internet-saas).
@@ -1588,13 +1477,13 @@ If you're downloading multiple certificates, you might want to change the certif
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/downloading-virtual-service-edge-vm-internet-saas","lastmod":"2026-11-12T02:12Z","nid":"1398931"} -->
+<!-- ZS-ARTICLE {"url":"/zia/downloading-virtual-service-edge-vm-internet-saas","lastmod":"2026-12-09T00:09Z","nid":"1398931"} -->
 ## Downloading a Virtual Service Edge VM for Internet & SaaS
 
 - Source: https://help.zscaler.com/zia/downloading-virtual-service-edge-vm-internet-saas
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Traffic Forwarding > Service Edges > Virtual Service Edge > Downloading a Virtual Service Edge VM for Internet & SaaS
-- Last modified: 2026-11-12T02:12Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Service Edges > Virtual Service Edge > Downloading a Virtual Service Edge VM for Internet & SaaS
+- Last modified: 2026-12-09T00:09Z
 - Summary: How to download a Virtual Service Edge virtual machine (VM) for Internet & SaaS (ZIA) when deploying Virtual Service Edge clusters for the Zscaler service.
 
 Downloading a Virtual Service Edge virtual machine (VM) for Internet & SaaS (ZIA) is one of the tasks you must complete when deploying Virtual Service Edge clusters for production. To learn more, see [Configuring Virtual Service Edge Clusters for Internet & SaaS](https://help.zscaler.com/zia/configuring-virtual-service-edge-clusters-internet-saas).
@@ -1602,23 +1491,23 @@ Downloading a Virtual Service Edge virtual machine (VM) for Internet & SaaS (ZIA
 To download a Virtual Service Edge VM for each Virtual Service Edge in a cluster:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Internet & SaaS** >**Virtual Service Edges**.
-2. Click **Download Images and Files**and select **Virtual Service Edge VM**. See image.
+2. Click **Download Images and Files**and select the appropriate Virtual Service Edge VM. See image.
 
 [Image: The Virtual Service Edges page showing the Download Images and Files drop-down menu]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/downloading-zscaler-authentication-bridge-vm","lastmod":"2026-11-03T11:39Z","nid":"1401126"} -->
+<!-- ZS-ARTICLE {"url":"/zia/downloading-zscaler-authentication-bridge-vm","lastmod":"2026-12-09T15:17Z","nid":"1401126"} -->
 ## Downloading the Zscaler Authentication Bridge VM
 
 - Source: https://help.zscaler.com/zia/downloading-zscaler-authentication-bridge-vm
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > Zscaler Authentication Bridge > Downloading the Zscaler Authentication Bridge VM
-- Last modified: 2026-11-03T11:39Z
+- Last modified: 2026-12-09T15:17Z
 - Summary: How to download the Zscaler Authentication Bridge virtual machine in the Zscaler Admin Console.
 
-Downloading the Zscaler Authentication Bridge (ZAB) virtual machine (VM) is one of the tasks you must complete when deploying a ZAB. For a complete list of tasks, see [Deploying a Zscaler Authentication Bridge](https://help.zscaler.com/zia/how-do-i-deploy-zscaler-authentication-bridge).
+Downloading the Zscaler Authentication Bridge (ZAB) virtual machine (VM) is one of the tasks you must complete when deploying a ZAB. For a complete list of tasks, see [Deploying a Zscaler Authentication Bridge](https://help.zscaler.com/zia/deploying-zscaler-authentication-bridge).
 
 To download the ZAB VM:
 
@@ -2472,6 +2361,51 @@ See image.
 
 ---
 
+<!-- ZS-ARTICLE {"url":"/zia/editing-internet-saas-admins","lastmod":"2026-12-10T14:36Z","nid":"1399716"} -->
+## Editing Internet & SaaS Admins
+
+- Source: https://help.zscaler.com/zia/editing-internet-saas-admins
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > Administrator & Role Management > Administrators > Editing Internet & SaaS Admins
+- Last modified: 2026-12-10T14:36Z
+- Summary: How to edit Internet & SaaS (ZIA) administrators in the Zscaler Admin Console.
+
+Admins for the Internet & SaaS (ZIA) service are created by [adding users](https://help.zscaler.com/authentication-service/adding-users) and [assigning entitlements](https://help.zscaler.com/authentication-service/assigning-entitlements-users-and-user-groups) to them with Authentication Service. After an Internet & SaaS admin is configured, you can edit the admin to assign a [scope](https://help.zscaler.com/zia/understanding-admin-scope) to them, opt them in to receive updates, and enable or disable access to the [Executive Insights App](https://help.zscaler.com/unified/accessing-and-using-executive-insights-app).
+
+## Editing Admins
+
+To edit an admin:
+
+1. Go to **Administration**> **Legacy Admin Management**> **Internet & SaaS**.
+2. On the **Administrators**tab, click the **Edit**icon for the administrator you want to edit. The **Edit Administrator** window appears.
+3. In the **Edit Administrator** window: See image.
+  - **Login ID**: The admin's login ID is displayed.
+  - **Email**: The admin's email is displayed.
+  - **Name**: The admin's name is displayed.
+  - **Role**: The role selected when configuring the admin through Authentication Service is displayed.
+  - **Status**: Displays if the admin is enabled or disabled.
+  - **Scope**: Choose an [admin scope](https://help.zscaler.com/zia/about-admin-scope) to specify which areas of the organization the admin can manage in the Zscaler Admin Console. Your assigned scope determines the scopes you can choose from the drop-down menu for this new admin.
+    - **Organization**: The admin can manage everything in the Zscaler Admin Console.
+    - **Department**: Choose which departments the admin can manage in the Zscaler Admin Console. You can select a maximum of 2,048 departments. User and location groups cannot be selected by admins with department scope when configuring policies.
+    - **Location**: Choose which locations the admin can manage in the Zscaler Admin Console.
+    - **Location Group**: Choose which location groups the admin can manage in the Zscaler Admin Console.
+  - **Executive Insights App Access**: Enable to allow an admin access to the Executive Insights App. To enable this setting, the admin requires an **Organization** admin scope and an [admin role](https://help.zscaler.com/zia/adding-admin-roles) with **Enable Permissions for Executive Insights App** selected. If access is already enabled, you can [resend the app download email](https://help.zscaler.com/zia/resending-executive-insights-app-download-instructions).
+    - **Authorized Mobile Devices**: Displays the admin’s devices that are authorized to use the Executive Insights App. Admins can register up to 5 devices. You can click the **Unauthorize** icon to remove the device. Only one device can be unauthorized at a time. See image. For each device, you can see its name, ID, and registration date. This field is only visible when editing an existing admin with **Executive Insights App Access** enabled. Consider the following when you're updating an admin's email or role:
+      - If you're updating an email address, any devices for the admin are unauthorized and must be registered with a new address.
+      - If you're updating a role to another one with Enable Permissions for Executive Insights App selected, any devices for the admin are unauthorized.
+      - If you're updating a role to one without Enable Permissions for Executive Insights App selected or update an admin's scope to one other than Organization, the admin no longer has access to the app, and any devices are unauthorized.
+  - **Security Updates**:Enable if you want the admin to receive the latest information on vulnerabilities and threats that might affect your organization.
+  - **Service Updates**:Enable if you want the admin to receive new Zscaler service and product enhancements, including new data center notification and cloud release information.
+  - **Product Updates**:Enable if you want the admin to receive communication regarding important changes and updates for the Zscaler service.
+4. Click **Save**and [activate the change](https://help.zscaler.com/zia/saving-and-activating-changes-admin-portal).
+
+[Image: Screenshot of the Unauthorize icon under Authorized Mobile Devices.]
+
+[Image: A configured admin in the Edit Administrator window.]
+<!-- /ZS-ARTICLE -->
+
+---
+
 <!-- ZS-ARTICLE {"url":"/zia/editing-locations","lastmod":"2026-10-29T21:06Z","nid":"1535315"} -->
 ## Editing Locations
 
@@ -2514,8 +2448,8 @@ To delete an existing location:
 ## Editing Predefined DLP Dictionaries
 
 - Source: https://help.zscaler.com/zia/editing-predefined-dlp-dictionaries
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Data Loss Prevention > DLP Dictionaries & Engines > Editing Predefined DLP Dictionaries
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Dictionaries & Engines > Editing Predefined DLP Dictionaries
 - Last modified: 2026-11-12T01:25Z
 - Summary: How to edit predefined Data Loss Prevention (DLP) dictionaries in the Zscaler Admin Console.
 
@@ -3016,13 +2950,13 @@ Displays Email DLP data associated with users. The trend chart does not support 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/email-dlp-insights-logs-columns","lastmod":"2026-11-12T18:35Z","nid":"1479356"} -->
+<!-- ZS-ARTICLE {"url":"/zia/email-dlp-insights-logs-columns","lastmod":"2026-12-11T08:44Z","nid":"1479356"} -->
 ## Email DLP Insights Logs: Columns
 
 - Source: https://help.zscaler.com/zia/email-dlp-insights-logs-columns
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Insights > Logs > Email DLP Insights Logs: Columns
-- Last modified: 2026-11-12T18:35Z
+- Last modified: 2026-12-11T08:44Z
 - Summary: Information on the different columns in the Email DLP Insights Logs page in the Zscaler Admin Console.
 
 You can customize your Email Data Loss Prevention (DLP) logs by using the column fields. To learn more about logs, see [About Insights Logs](https://help.zscaler.com/zia/about-insights-logs).
@@ -3043,6 +2977,7 @@ The following are the Email DLP column fields:
 - **Severity**: The severity of the activity as per the triggered rule (e.g., Information, Medium).
 - **Action Taken**: The action taken on the user activity per the configured rule.
 - **File Name**: The name of the file that was attached with the email. You can click the file name to view attachments that have details such as file name, document type, file size, file type category, and MD5.
+- **User-Defined File Type**: The user-defined file type associated with the transaction.
 - **Mail Sent Time**: The date and time when the email was sent.
 - **Scan Time**: The duration of time, in milliseconds, from the time Zscaler receives an email until policy evaluation is complete.
 - **Department**: The department to which the user belongs.
@@ -3053,17 +2988,21 @@ The following are the Email DLP column fields:
 - **Zscaler Received Time**: The date and time at which Zscaler received the email.
 - **Subdocument Type**: The type of subdocument uploaded or downloaded during the transaction.
 - **Personal Email**: The personal email address. This is displayed when the email is sent to the user's personal email address.
+- **Delivery Status**: The delivery status of the message (i.e., Failure or Success).
+- **Failure Point**: The point at which message delivery failed (e.g., Next Hop, Zscaler).
+- **Error Code**: The error code for the failed message delivery (e.g., 421 - Service not available).
+- **Error Description**: The error description returned from the service where message delivery failed.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/email-dlp-insights-logs-filters","lastmod":"2026-11-12T18:38Z","nid":"1479671"} -->
+<!-- ZS-ARTICLE {"url":"/zia/email-dlp-insights-logs-filters","lastmod":"2026-12-11T08:44Z","nid":"1479671"} -->
 ## Email DLP Insights Logs: Filters
 
 - Source: https://help.zscaler.com/zia/email-dlp-insights-logs-filters
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Insights > Logs > Email DLP Insights Logs: Filters
-- Last modified: 2026-11-12T18:38Z
+- Last modified: 2026-12-11T08:44Z
 - Summary: Information on the different filters in the Email DLP Insights Logs page in the Zscaler Admin Console.
 
 Filters define the traffic information that you view in your Email Data Loss Prevention (DLP) Insights Logs. To learn more about logs, see [About Insights Logs](https://help.zscaler.com/zia/about-insights-logs).
@@ -3088,6 +3027,7 @@ Following are the Email DLP Insights Logs filters that you can select:
   - 50 MB–100 MB
   - Above 100 MB
   - Custom
+- **Delivery Status**: Use this filter to view messages by delivery status (i.e., **Failure** or **Success**).
 - **Department**: Use this filter to limit the emails of a specific [department](https://help.zscaler.com/zia/about-departments). Select **Hide Deleted**if you want to remove deleted departments from the list. Click **Select All** to select all the configured departments. Use the Search function to find a specific department.
 - **Dictionary Count**: Use this filter to see the number of times a dictionary was triggered.
 - **DLP Dictionaries**: Use this filter to see which email contains a particular dictionary as a trigger. If a dictionary was triggered, the name of the dictionary is displayed along with a match count indicating the search score or match count for this dictionary. The default option for this filter is **None**. You can search for specific DLP dictionaries.
@@ -3108,7 +3048,10 @@ Following are the Email DLP Insights Logs filters that you can select:
   - Technical
   - Transportation and Motor Department
   - Unknown
+- **Error Code**: Use this filter to view messages by delivery error code (e.g., **421 - Service not available**).
+- **Error Description**: Use this filter to sort messages by the error description returned from the service where message delivery failed.
 - **External Users**: Use this filter to limit the email activities of a user who sent the email, but is not provisioned to Internet & SaaS (ZIA).
+- **Failure Point**: Use this filter to view messages by the point at which delivery failed (e.g., **Next Hop**, **Zscaler**).
 - **File MD5**: Use this filter to enter the 32-character file MD5 in the text field.
 - **File Name:** Use this filter to limit emails by specific file name. Enter all or part of the file name in the text field, and choose **Contains**, **Starts With**, **Ends With**, **Exact Match**, **Does Not Contain**, **Does Not End With**, **Does Not Start With**,**Not Null**, or **Is Null**.
 - **File Types**: Use this filter to limit emails by specific file types.
@@ -4237,8 +4180,8 @@ To duplicate a report:
 ## Exporting Your Client IDs from Atlassian
 
 - Source: https://help.zscaler.com/zia/exporting-your-client-ids-atlassian
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > SaaS Security > 3rd-Party App Governance > Getting Started > Find Your Application IDs > Exporting Your Client IDs from Atlassian
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > SaaS Security > 3rd-Party App Governance > Getting Started > Find Your Application IDs > Exporting Your Client IDs from Atlassian
 - Last modified: 2024-03-05T05:06Z
 - Summary: How to export your Client IDs from Atlassian.
 
@@ -4388,13 +4331,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/extranet-data-types-and-filters","lastmod":"2026-10-30T02:49Z","nid":"1506916"} -->
+<!-- ZS-ARTICLE {"url":"/zia/extranet-data-types-and-filters","lastmod":"2026-12-08T23:31Z","nid":"1506916"} -->
 ## Extranet Data Types and Filters
 
 - Source: https://help.zscaler.com/zia/extranet-data-types-and-filters
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Extranet Data Types and Filters
-- Last modified: 2026-10-30T02:49Z
+- Last modified: 2026-12-08T23:31Z
 - Summary: Information on extranet data types and filters to define extranet traffic information in a dashboard, report widget, or when analyzing charts in Extranet Insights.
 
 There are two ways you work with Extranet data types and filters to define extranet traffic information that you want to view: in a dashboard or report [widget](https://help.zscaler.com/zia/what-widget), or when analyzing charts on an Insights page. To learn more about how to analyze your Insights traffic, see [Analyzing Traffic Using Insights](https://help.zscaler.com/zia/analyzing-traffic-using-insights).
@@ -5621,13 +5564,13 @@ return "PROXY ${GATEWAY}:80; PROXY ${SECONDARY_GATEWAY}:80; DIRECT";
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/forwarding-traffic-virtual-service-edges-internet-saas","lastmod":"2026-05-14T21:06Z","nid":"1401276"} -->
+<!-- ZS-ARTICLE {"url":"/zia/forwarding-traffic-virtual-service-edges-internet-saas","lastmod":"2026-12-09T00:18Z","nid":"1401276"} -->
 ## Forwarding Traffic to Virtual Service Edges for Internet & SaaS
 
 - Source: https://help.zscaler.com/zia/forwarding-traffic-virtual-service-edges-internet-saas
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Service Edges > Virtual Service Edge > Forwarding Traffic to Virtual Service Edges for Internet & SaaS
-- Last modified: 2026-05-14T21:06Z
+- Last modified: 2026-12-09T00:18Z
 - Summary: Information on how to forward traffic to Virtual Service Edges for Internet & SaaS (ZIA) using GRE tunnels, PAC files, or L2 forwarding.
 
 Virtual Service Edges for Internet & SaaS (ZIA) are hosted within an organization's premises. Zscaler recommends that you deploy Virtual Service Edges behind your firewall, though you can deploy them in the DMZ as well. The following sections describe the different ways that your organization can forward traffic to a Virtual Service Edge cluster.
@@ -7051,20 +6994,20 @@ The trend toward cloud-based services, internet offloading, and protection for m
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/importing-department-information-csv-file-new","lastmod":"2026-10-23T14:13Z","nid":"1401121"} -->
+<!-- ZS-ARTICLE {"url":"/zia/importing-department-information-csv-file-new","lastmod":"2026-12-08T07:40Z","nid":"1401121"} -->
 ## Importing Department Information from a CSV File
 
 - Source: https://help.zscaler.com/zia/importing-department-information-csv-file-new
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > User Management > Departments > Importing Department Information from a CSV File
-- Last modified: 2026-10-23T14:13Z
+- Last modified: 2026-12-08T07:40Z
 - Summary: How to add new departments, and modify existing departments, using a CSV file.
 
 You can import up to 3,000 departments using a CSV file. If you want to add multiple users to an existing department or change the department for multiple users, you must use the [user sample import CSV file](https://help.zscaler.com/zia/importing-user-information-csv-file).
 
 To import new departments, or modify existing departments, using a CSV file:
 
-1. Go to **Administration**>**Internet & SaaS Authentication**>**Internet & SaaS Users**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Internet & SaaS Authentication**>**Internet & SaaS Users**.
 2. Select the **Departments** tab.
 3. On the **Departments** tab, click **Sample Import CSV file** to download the department information template.
 4. Enter your department information in the CSV file template.
@@ -7167,20 +7110,20 @@ Review your CSV file and ensure that there is no duplication. If you attempt to 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/importing-group-information-csv-file","lastmod":"2026-10-23T14:11Z","nid":"1401111"} -->
+<!-- ZS-ARTICLE {"url":"/zia/importing-group-information-csv-file","lastmod":"2026-12-08T07:38Z","nid":"1401111"} -->
 ## Importing Group Information from a CSV File
 
 - Source: https://help.zscaler.com/zia/importing-group-information-csv-file
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > User Management > Groups > Importing Group Information from a CSV File
-- Last modified: 2026-10-23T14:11Z
+- Last modified: 2026-12-08T07:38Z
 - Summary: How to add new groups, and modify existing groups, using a CSV file.
 
 You can import up to 3,000 user groups onto the Zscaler service at one time by using CSV files. Ensure that the CSV file is in a Zscaler-supported format before importing.
 
 To create and import a Zscaler-supported CSV file:
 
-1. Go to **Administration**>**Internet & SaaS Authentication**>**Internet & SaaS Users**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Internet & SaaS Authentication**>**Internet & SaaS Users**.
 2. Select the **Groups** tab.
 3. To create your CSV file:
   1. Download the group information template by clicking the **Sample Import CSV file** button. See image.
@@ -7212,8 +7155,8 @@ See image.
 ## Importing Location and Sublocation Information from a CSV File
 
 - Source: https://help.zscaler.com/zia/importing-locations-using-a-csv
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Traffic Forwarding > Location Management > Importing Location and Sublocation Information from a CSV File
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Location Management > Importing Location and Sublocation Information from a CSV File
 - Last modified: 2026-10-15T23:30Z
 - Summary: How to import a CSV file in order to add, edit, or delete locations and sublocations for the Zscaler service using the Zscaler Admin Console.
 
@@ -7273,20 +7216,20 @@ Review your CSV file and ensure that there is no duplication. If you attempt to 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/importing-user-information-csv-file","lastmod":"2026-10-20T14:12Z","nid":"1401101"} -->
+<!-- ZS-ARTICLE {"url":"/zia/importing-user-information-csv-file","lastmod":"2026-12-08T07:31Z","nid":"1401101"} -->
 ## Importing User Information from a CSV File
 
 - Source: https://help.zscaler.com/zia/importing-user-information-csv-file
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > User Management > Users > Importing User Information from a CSV File
-- Last modified: 2026-10-20T14:12Z
+- Last modified: 2026-12-08T07:31Z
 - Summary: How to add new users, edit existing user information, and delete users with a CSV file.
 
 You can import up to 3,000 users using a CSV file.
 
 To edit and import a CSV file :
 
-1. Go to **Administration**>**Internet & SaaS Authentication**>**Internet & SaaS Users**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Internet & SaaS Authentication**>**Internet & SaaS Users**.
 2. On the **Users**tab, click **Sample Import CSV file** to download the user information template. When configuring the CSV file, ensure the following:
   - The file name must have a `.csv` extension.
   - The first line of the file is the header row.
@@ -7504,8 +7447,8 @@ To install the LB:
 ## Installing Private Service Edges for Internet & SaaS
 
 - Source: https://help.zscaler.com/zia/installing-private-service-edges-internet-saas
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Traffic Forwarding > Service Edges > Private Service Edge > Installing Private Service Edges for Internet & SaaS
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Service Edges > Private Service Edge > Installing Private Service Edges for Internet & SaaS
 - Last modified: 2026-09-30T21:06Z
 - Summary: Instructions for properly installing Private Service Edge for Internet & SaaS (ZIA) within your organization.
 
@@ -7697,8 +7640,8 @@ Your Databricks organization is now connected. After a connection is achieved, i
 ## Integrating with Adobe Acrobat Sign
 
 - Source: https://help.zscaler.com/zia/integrating-adobe-acrobat-sign
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > SaaS Security > Posture Management > Posture Management - Advanced > Integrating with Adobe Acrobat Sign
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > SaaS Security > Posture Management > Posture Management - Advanced > Integrating with Adobe Acrobat Sign
 - Last modified: 2026-11-05T23:50Z
 - Summary: How to connect Adobe Acrobat Sign to Advanced SSPM.
 
@@ -7797,8 +7740,8 @@ Your Airtable organization is now connected. After integration is completed, a s
 ## Integrating with Bitwarden
 
 - Source: https://help.zscaler.com/zia/integrating-bitwarden
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > SaaS Security > Posture Management > Posture Management - Advanced > Integrating with Bitwarden
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > SaaS Security > Posture Management > Posture Management - Advanced > Integrating with Bitwarden
 - Last modified: 2026-02-03T06:34Z
 - Summary: How to connect Bitwarden to Advanced SSPM.
 
@@ -7884,8 +7827,8 @@ For a list of SIEMs that integrate with the VM-based NSS, see [Integrating VM-Ba
 ## Integrating with CrowdStrike
 
 - Source: https://help.zscaler.com/zia/integrating-crowdstrike
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Partner Integrations > Integrating with CrowdStrike
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Partner Integrations > Integrating with CrowdStrike
 - Last modified: 2026-10-30T21:06Z
 - Summary: How to integrate the Zscaler service with CrowdStrike for endpoint detection and response visibility.
 
@@ -7964,13 +7907,13 @@ To obtain the CrowdStrike customer ID:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/integrating-databricks","lastmod":"2026-06-17T23:39Z","nid":"1541219"} -->
+<!-- ZS-ARTICLE {"url":"/zia/integrating-databricks","lastmod":"2026-12-07T06:39Z","nid":"1541219"} -->
 ## Integrating with Databricks
 
 - Source: https://help.zscaler.com/zia/integrating-databricks
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > SaaS Security > Posture Management > Posture Management - Advanced > Integrating with Databricks
-- Last modified: 2026-06-17T23:39Z
+- Last modified: 2026-12-07T06:39Z
 - Summary: How to connect Databricks to Advanced SSPM.
 
 You can connect your Databricks organization to Advanced SaaS Security Posture Management (SSPM) to continuously monitor and correct Software as a Service (SaaS) security posture and ensure regulatory compliance is maintained across the organization.
@@ -7991,9 +7934,11 @@ See image.
 2. (Optional) In the **Add Integration** window, enter the **Tenant name.**
 3. Enter your **Databricks Account ID**. To learn how to locate your account ID, refer to the [Databricks documentation](https://docs.databricks.com/aws/en/admin/account-settings/#locate-your-account-id).
 4. Create an account-level service principal. To learn more, refer to the [Databricks documentation](https://docs.databricks.com/aws/en/admin/users-groups/manage-service-principals#add-sp).
-5. Assign the Account Admin role to the service principal. To learn more, refer to the [Databricks documentation](https://docs.databricks.com/aws/en/admin/users-groups/manage-service-principals#assign-a-service-principal-to-a-workspace).
-6. Enter the **Client ID** and **Client secret**. To learn how to generate the client ID and client secret, refer to the [Databricks documentation](https://docs.databricks.com/aws/en/dev-tools/auth/oauth-m2m#prerequisites).
-7. Click **Connect** to complete the integration.
+5. On the**Credentials & secrets** tab of the service principal, click **Generate secret.** See image.
+6. In the **Generate OAuth secret** window, add the following scope: `all-apis read`. To learn more, refer to the [Databricks documentation](https://docs.databricks.com/aws/en/dev-tools/auth/oauth-m2m).
+7. Assign the Account Admin role to the service principal. To learn more, refer to the [Databricks documentation](https://docs.databricks.com/aws/en/admin/users-groups/manage-service-principals#assign-a-service-principal-to-a-workspace).
+8. Enter the **Client ID** and **Client secret**. To learn how to generate the client ID and client secret, refer to the [Databricks documentation](https://docs.databricks.com/aws/en/dev-tools/auth/oauth-m2m#prerequisites).
+9. Click **Connect** to complete the integration.
 
 Your Databricks organization is now connected. After integration is completed, a success message appears, and the tenant details are updated on the [Settings](https://help.zscaler.com/zia/about-settings-3rd-party-app-governance) page.
 
@@ -8002,6 +7947,8 @@ Your Databricks organization is now connected. After integration is completed, a
 [Image: Add Databricks Integration]
 
 [Image: Connect Drop-Down Menu showing the integration options]
+
+[Image: Generate OAuth secret window showing scopes]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -8167,8 +8114,8 @@ Your Kintone organization is now connected. After integration is completed, a su
 ## Integrating with Lucid
 
 - Source: https://help.zscaler.com/zia/integrating-lucid
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > SaaS Security > Posture Management > Posture Management - Advanced > Integrating with Lucid
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > SaaS Security > Posture Management > Posture Management - Advanced > Integrating with Lucid
 - Last modified: 2026-03-24T02:33Z
 - Summary: How to connect Lucid to Advanced SSPM.
 
@@ -8232,13 +8179,13 @@ Your Lucid organization is now connected. After integration is completed, a succ
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/integrating-microsoft-azure-virtual-wan","lastmod":"2026-12-02T19:30Z","nid":"1400936"} -->
+<!-- ZS-ARTICLE {"url":"/zia/integrating-microsoft-azure-virtual-wan","lastmod":"2026-12-09T12:42Z","nid":"1400936"} -->
 ## Integrating with Microsoft Azure Virtual WAN
 
 - Source: https://help.zscaler.com/zia/integrating-microsoft-azure-virtual-wan
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Partner Integrations > Integrating with Microsoft Azure Virtual WAN
-- Last modified: 2026-12-02T19:30Z
+- Last modified: 2026-12-09T12:42Z
 - Summary: How to integrate the Zscaler service with Microsoft Azure Virtual WAN (VWAN) to discover and configure Azure hubs.
 
 Zscaler's integration leverages Microsoft's Azure Virtual WAN (VWAN) APIs to discover and configure Azure hubs, including querying and configuring Azure VWAN. When the integration is configured, the Zscaler service can sync hub information from Azure. After hub information is synced to Zscaler, outbound IPSec tunnels from any of the hubs to the nearest Zscaler service location can be created using a one-click configuration process. The one-click process automatically configures the Azure hubs, and provisions [Locations](https://help.zscaler.com/zia/about-locations) and [VPN Credentials](https://help.zscaler.com/zia/about-vpn-credentials) for these hubs, within the Zscaler Admin Console.
@@ -8588,8 +8535,8 @@ See image.
 ## Integrating with Microsoft Defender for Endpoint
 
 - Source: https://help.zscaler.com/zia/integrating-microsoft-defender-endpoint
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Partner Integrations > Integrating with Microsoft Defender for Endpoint
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Partner Integrations > Integrating with Microsoft Defender for Endpoint
 - Last modified: 2026-10-30T21:06Z
 - Summary: How to integrate the Zscaler service with Microsoft Defender for Endpoint for endpoint detection and response visibility.
 
@@ -8643,8 +8590,8 @@ If your Microsoft Defender for Endpoint credentials are valid, the Zscaler servi
 ## Integrating with Okta
 
 - Source: https://help.zscaler.com/zia/integrating-okta
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > SaaS Security > 3rd-Party App Governance > Getting Started > Connecting Your Platforms > Integrating with Okta
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > SaaS Security > 3rd-Party App Governance > Getting Started > Connecting Your Platforms > Integrating with Okta
 - Last modified: 2026-05-11T21:06Z
 - Summary: How to connect Okta to 3rd-Party App Governance.
 
@@ -8822,8 +8769,8 @@ Your OneLogin organization is now connected. After integration is completed, a s
 ## Integrating with OpenAI
 
 - Source: https://help.zscaler.com/zia/integrating-openai
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > SaaS Security > Posture Management > Posture Management - Advanced > Integrating with OpenAI
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > SaaS Security > Posture Management > Posture Management - Advanced > Integrating with OpenAI
 - Last modified: 2026-06-17T23:45Z
 - Summary: How to connect OpenAI to Advanced SSPM.
 
@@ -8856,6 +8803,62 @@ Your OpenAI organization is now connected. After integration is completed, a suc
 [Image: Add OpenAI Integration]
 
 [Image: Connect Drop-Down Menu showing the integration options]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/integrating-ping-one","lastmod":"2026-12-11T00:09Z","nid":"1547916"} -->
+## Integrating with PingOne
+
+- Source: https://help.zscaler.com/zia/integrating-ping-one
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > SaaS Security > Posture Management > Posture Management - Advanced > Integrating with PingOne
+- Last modified: 2026-12-11T00:09Z
+- Summary: How to connect PingOne to Advanced SSPM.
+
+You can connect your PingOne organization to Advanced SaaS Security Posture Management (SSPM) to continuously monitor and correct Software as a Service (SaaS) security posture and ensure regulatory compliance is maintained across the organization.
+
+## Prerequisite
+
+A user with Admin privileges is required to connect Advanced SSPM to your PingOne organization.
+
+## Connecting PingOne to Advanced SSPM
+
+To connect your PingOne organization to Advanced SSPM:
+
+1. Click **Connect** in the upper-right corner of the**SaaS Dashboard**.
+
+See image.
+
+1. From the drop-down menu, select **PingOne**. See image. The**Add Integration** window appears.
+2. (Optional) In the **Add Integration** window, enter the **Tenant name**.
+
+See image.
+
+1. Go to the PingOne console page at `https://console.pingone.{REGION}/index.html?env={ENV_ID}#/adminGettingStarted.` REGION can be any one of the following: com, eu, ca, asia, com.au, or sg. ENV_ID is a universally unique identifier (UUID). Both are unique to the client's environment.
+2. Click **Applications**from the left navigation, and then click the **+**icon. See image. The**Add Application**windowappears. See image.
+3. In the**Add Application**window, enter the **Application Name** and **Description**, then select **Worker**under **Application Type**.
+4. Click **Save**.
+5. On the**Roles** tab of the application, select **Configuration Read Only** and **Identity Read Only,**and enable the toggle to ensure the application is enabled.
+
+See image.
+
+1. On the **Configuration** tab, you can find the **Environment ID**, **Region**, **Client ID**,and**Client secret**.
+2. Back in the**Add Integration** window, enter the **Environment ID**, **Region**, **Client ID**,and**Client secret**, and click **Connect** to complete the integration.
+
+Your PingOne organization is now connected. After integration is completed, a success message appears, and the tenant details are updated on the [Settings](https://help.zscaler.com/zia/about-settings-3rd-party-app-governance) page.
+
+[Image: Connect Button allows you to add new integration]
+
+[Image: Add PingOne Integration]
+
+[Image: Connect Drop-Down Menu showing the integration options]
+
+[Image: PingOne Left Navigation showing Applications option]
+
+[Image: PingOne Add Application Window]
+
+[Image: PingOne Application Roles Tab]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -8957,8 +8960,8 @@ The following table lists the permissions and data collected after integration:
 ## Integrating with Sentry
 
 - Source: https://help.zscaler.com/zia/integrating-sentry
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > SaaS Security > Posture Management > Posture Management - Advanced > Integrating with Sentry
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > SaaS Security > Posture Management > Posture Management - Advanced > Integrating with Sentry
 - Last modified: 2026-02-03T06:40Z
 - Summary: How to connect Sentry to Advanced SSPM.
 
@@ -9093,8 +9096,8 @@ For a list of SIEMs that integrate with Cloud NSS, see [Integrating Cloud NSS wi
 ## Integrating with Atlassian
 
 - Source: https://help.zscaler.com/zia/integrating-with-atlassian
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > SaaS Security > 3rd-Party App Governance > Getting Started > Connecting Your Platforms > Integrating with Atlassian
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > SaaS Security > 3rd-Party App Governance > Getting Started > Connecting Your Platforms > Integrating with Atlassian
 - Last modified: 2026-04-22T01:14Z
 - Summary: How to connect Atlassian to 3rd-Party App Governance.
 
@@ -9232,8 +9235,8 @@ The following table lists the permissions and data collected after integration:
 ## Integrating with Google Workspace
 
 - Source: https://help.zscaler.com/zia/integrating-with-google-workspace
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > SaaS Security > 3rd-Party App Governance > Getting Started > Connecting Your Platforms > Integrating with Google Workspace
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > SaaS Security > 3rd-Party App Governance > Getting Started > Connecting Your Platforms > Integrating with Google Workspace
 - Last modified: 2026-09-23T12:03Z
 - Summary: How to connect Google Workspace to 3rd-Party App Governance.
 
@@ -9589,8 +9592,8 @@ Although the app is requesting an "Administer a workspace" permission, 3rd-Party
 ## Integrating with Zendesk
 
 - Source: https://help.zscaler.com/zia/integrating-zendesk
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > SaaS Security > Posture Management > Posture Management - Advanced > Integrating with Zendesk
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > SaaS Security > Posture Management > Posture Management - Advanced > Integrating with Zendesk
 - Last modified: 2026-03-24T01:54Z
 - Summary: How to connect Zendesk to Advanced SSPM.
 
@@ -9642,8 +9645,8 @@ Your Zendesk organization is now connected. After integration is completed, a su
 ## Internet & SaaS and Application Layer Gateway Enabled Applications
 
 - Source: https://help.zscaler.com/zia/internet-saas-and-application-layer-gateway-enabled-applications
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Firewall > Internet & SaaS and Application Layer Gateway Enabled Applications
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Firewall > Internet & SaaS and Application Layer Gateway Enabled Applications
 - Last modified: 2026-09-01T09:03Z
 - Summary: Information on how application layer gateway (ALG)-enabled applications work with the Zscaler service.
 
@@ -14085,8 +14088,8 @@ You can also look up URLs directly from the Zscaler Admin Console. To learn more
 ## Looking Up URLs in the Zscaler Admin Console
 
 - Source: https://help.zscaler.com/zia/looking-up-urls-zscaler-admin-console
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > URL Filtering > Looking Up URLs in the Zscaler Admin Console
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > URL Filtering > Looking Up URLs in the Zscaler Admin Console
 - Last modified: 2026-10-28T03:07Z
 - Summary: How to look up URL categories by using the Zscaler Admin Console.
 
@@ -14269,13 +14272,13 @@ To disable alerts:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/managing-cddvd-rule","lastmod":"2026-11-04T07:50Z","nid":"1541150"} -->
+<!-- ZS-ARTICLE {"url":"/zia/managing-cddvd-rule","lastmod":"2026-12-10T06:06Z","nid":"1541150"} -->
 ## Managing a CD/DVD Rule
 
 - Source: https://help.zscaler.com/zia/managing-cddvd-rule
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > Device Control > Managing a CD/DVD Rule
-- Last modified: 2026-11-04T07:50Z
+- Last modified: 2026-12-10T06:06Z
 - Summary: Information on how to add and edit CD/DVD rules to prevent data loss on endpoints.
 
 You can define and set up policy rules for device usage based on criteria, severity, action, etc. Additionally, you can create a single rule to manage multiple CD/DVD devices, associating them with specific users. The administrator can perform the following operations:
@@ -14301,6 +14304,10 @@ After the policy rules are set, they need to be activated for them to be enforce
     - **Users**: Select one or more users to apply the rule to those users. You can also search for users.
     - **User Groups**: Select one or more user groups to apply the rule to those user groups. You can also search for user groups.
     - **Departments**: Select one or more departmentsto apply the rule to those departments. You can also search for departments.
+    - **Start Time**: Select the start time when the rule takes effect. When the **Start Time**criterion is used, the **Time Zone Type** field populates:
+      - **Time Zone Type**: Select the time zone type as **UTC Time** or **Endpoint Local Time**.
+    - **End Time**: Select the end time when the rule stops taking effect.
+      - **Time Zone Type**: Select the time zone type as **UTC Time** or **Endpoint Local Time**.
     - **Device**: Select one or more devices to apply the rule to those devices. You can also search for devices.
     - **Device Group**: Select one or more device groups to apply the rule to those device groups. You can also search for device groups.
     - **Network Type**: Select one or more network types to apply the rule to those network types (i.e., **Trusted**, **Off-Trusted**, or **VPN**). Ensure endpoints are running the following Zscaler Client Connector versions for rule enforcement:
@@ -14407,13 +14414,13 @@ To delete the cloud service API key:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/managing-floppy-disk-rule","lastmod":"2026-11-04T07:51Z","nid":"1541153"} -->
+<!-- ZS-ARTICLE {"url":"/zia/managing-floppy-disk-rule","lastmod":"2026-12-10T06:06Z","nid":"1541153"} -->
 ## Managing a Floppy Disk Rule
 
 - Source: https://help.zscaler.com/zia/managing-floppy-disk-rule
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > Device Control > Managing a Floppy Disk Rule
-- Last modified: 2026-11-04T07:51Z
+- Last modified: 2026-12-10T06:06Z
 - Summary: Information on how to add and edit floppy disk rules to prevent data loss on endpoints.
 
 You can define and set up policy rules for device usage based on criteria, severity, action, etc. Additionally, you can create a single rule to manage multiple floppy disks, associating them with specific users. Floppy disk rules are only supported for Windows devices. The admins can perform the following operations:
@@ -14439,6 +14446,10 @@ After the policy rules are set, they need to be activated for them to be enforce
     - **Users**: Select one or more users to apply the rule to those users. You can also search for users.
     - **User Groups**: Select one or more user groups to apply the rule to those user groups. You can also search for user groups.
     - **Departments**: Select one or more departmentsto apply the rule to those departments. You can also search for departments.
+    - **Start Time**: Select the start time when the rule takes effect. When the **Start Time**criterion is used, the **Time Zone Type** field populates:
+      - **Time Zone Type**: Select the time zone type as **UTC Time** or **Endpoint Local Time**.
+    - **End Time**: Select the end time when the rule stops taking effect.
+      - **Time Zone Type**: Select the time zone type as **UTC Time** or **Endpoint Local Time**.
     - **Device**: Select one or more devices to apply the rule to those devices. You can also search for devices.
     - **Device Group**: Select one or more device groups to apply the rule to those device groups. You can also search for device groups.
     - **Network Type**: Select one or more network types to apply the rule to those network types (i.e., **Trusted**, **Off-Trusted**, or **VPN**). Ensure endpoints are running the following Zscaler Client Connector versions for rule enforcement:
@@ -14501,13 +14512,13 @@ This feature doesn't apply to users with Zscaler Client Connector.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/managing-intent-rule","lastmod":"2026-11-04T08:18Z","nid":"1541936"} -->
+<!-- ZS-ARTICLE {"url":"/zia/managing-intent-rule","lastmod":"2026-12-10T06:06Z","nid":"1541936"} -->
 ## Managing an Intent Rule
 
 - Source: https://help.zscaler.com/zia/managing-intent-rule
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > Indicators of Intent > Managing an Intent Rule
-- Last modified: 2026-11-04T08:18Z
+- Last modified: 2026-12-10T06:06Z
 - Summary: Information on how to edit an intent rule and add an exception to prevent data loss on endpoints.
 
 Admins can edit predefined intent rules for criteria, severity, and status. Additionally, admins can add exceptions to the predefined rules:
@@ -14829,13 +14840,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/managing-portable-device-resource","lastmod":"2026-11-04T07:56Z","nid":"1542708"} -->
+<!-- ZS-ARTICLE {"url":"/zia/managing-portable-device-resource","lastmod":"2026-12-10T06:06Z","nid":"1542708"} -->
 ## Managing a Portable Device Resource
 
 - Source: https://help.zscaler.com/zia/managing-portable-device-resource
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > Resources > Managing a Portable Device Resource
-- Last modified: 2026-11-04T07:56Z
+- Last modified: 2026-12-10T06:06Z
 - Summary: Information on how to add, edit, and delete a portable device resource to prevent data loss on endpoints.
 
 You can add resources for which you define and set up policy rules. The admins can perform the following operations:
@@ -14935,13 +14946,13 @@ You can edit the default portable device rule, but you cannot delete it.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/managing-printer-resource","lastmod":"2026-11-04T07:57Z","nid":"1542709"} -->
+<!-- ZS-ARTICLE {"url":"/zia/managing-printer-resource","lastmod":"2026-12-10T06:06Z","nid":"1542709"} -->
 ## Managing a Printer Resource
 
 - Source: https://help.zscaler.com/zia/managing-printer-resource
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > Resources > Managing a Printer Resource
-- Last modified: 2026-11-04T07:57Z
+- Last modified: 2026-12-10T06:06Z
 - Summary: Information on how to add, edit, and delete a printer resource to prevent data loss on endpoints.
 
 You can add resources for which you define and set up policy rules. The admins can perform the following operations:
@@ -15245,13 +15256,13 @@ To create a security policy:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/managing-removable-storage-resource","lastmod":"2026-11-04T07:56Z","nid":"1542707"} -->
+<!-- ZS-ARTICLE {"url":"/zia/managing-removable-storage-resource","lastmod":"2026-12-10T06:06Z","nid":"1542707"} -->
 ## Managing a Removable Storage Resource
 
 - Source: https://help.zscaler.com/zia/managing-removable-storage-resource
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > Resources > Managing a Removable Storage Resource
-- Last modified: 2026-11-04T07:56Z
+- Last modified: 2026-12-10T06:06Z
 - Summary: Information on how to add, edit, and delete a removable storage resource to prevent data loss on endpoints.
 
 You can add resources for which you define and set up policy rules. The admins can perform the following operations:

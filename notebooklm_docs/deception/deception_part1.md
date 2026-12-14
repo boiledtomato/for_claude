@@ -1,7 +1,7 @@
 # Zscaler Help — Zscaler Deception (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-07 12:05 UTC
+Generated: 2026-12-14 18:01 UTC
 Articles in this file: 295
 
 ---
@@ -636,20 +636,20 @@ On the Deception Strategy page (Miragemaker > Strategy Builder > Deception Strat
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/deception/about-decoy-connectors","lastmod":"2026-12-02T07:27Z","nid":"1545665"} -->
+<!-- ZS-ARTICLE {"url":"/deception/about-decoy-connectors","lastmod":"2026-12-08T02:09Z","nid":"1545665"} -->
 ## About Decoy Connectors 
 
 - Source: https://help.zscaler.com/deception/about-decoy-connectors
 - Product: Deception
 - Path: Deception Help > Settings > Topology > Decoy Connectors > About Decoy Connectors 
-- Last modified: 2026-12-02T07:27Z
+- Last modified: 2026-12-08T02:09Z
 - Summary: Information on Decoy Connectors and the Decoy Connectors page within the Zscaler Deception Admin Portal.
 
 [Watch a video on Adding and Connecting Decoy Connectors.](https://fast.wistia.net/embed/iframe/u6tiabaqnr)
 
 Decoy Connectors (formerly known as Appliances) are lightweight virtual machines (VMs) that host network decoys. They also act as a network broker to connect the Zscaler Deception service to on-premises systems and Active Directory (AD) decoys in your environment.
 
-Deception distributes a standard VM image for deploying Decoy Connectors in enterprise service locations and cloud environments for various supported platforms.
+Deception distributes a standard VM image for deploying Decoy Connectors in enterprise data centers and cloud environments for various supported platforms.
 
 Decoy Connectors provide the following benefits and enable you to:
 
@@ -3681,26 +3681,24 @@ To delete a web server banner:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/deception/configuring-browser-lures","lastmod":"2026-11-17T20:49Z","nid":"1545697"} -->
+<!-- ZS-ARTICLE {"url":"/deception/configuring-browser-lures","lastmod":"2026-12-07T05:09Z","nid":"1545697"} -->
 ## Configuring Browser Lures
 
 - Source: https://help.zscaler.com/deception/configuring-browser-lures
 - Product: Deception
 - Path: Deception Help > Deceive  > Landmine Decoys > Policies > Configuring Browser Lures
-- Last modified: 2026-11-17T20:49Z
+- Last modified: 2026-12-07T05:09Z
 - Summary: How to configure landmine policies to deploy various browser lures on endpoints.
 
-The Browser Lures module enables you to add decoy credentials, cookies, and bookmarks to browsers such as Google Chrome, Mozilla Firefox, and Microsoft Edge on endpoints.
+The Browser Lures module enables you to add decoy credentials, cookies, and bookmarks to browsers such as Google Chrome (Windows, macOS, and Linux), Mozilla Firefox (Windows and Linux only), and Microsoft Edge (Windows only) on endpoints.
 
-- Windows endpoints support lures for Chrome, Firefox, and Edge.
-- macOS endpoints support lures for Chrome only.
-- Linux endpoints support lures for Chrome and Firefox.
+Chrome browser lures currently do not function on endpoints running macOS 27 due to changes introduced by Apple. This issue affects both Landmine Agent and Agentless deployments. A fix is planned to address this limitation. When the fix is available, you must grant additional permissions to the Landmine Agent. You can configure and deploy these permissions through MDM.
 
 To configure browser lures via a landmine policy:
 
 1. Go to **Deceive** > **Landmine** > **Policies**.
 2. Locate the policy, and click the **Edit** icon. See image.
-3. In the policy configuration window, click**Browser Lure**s and configure the options:
+3. In the policy configuration window, click**Browser Lures** and configure the options:
   1. **Favorites Folder**: Enter a folder name to use while creating favorites for all supported browsers.
   2. Enable the type of lures you want to deploy (e.g., **Cookies**,**Favorites**, and**Credentials**). For Edge browser lures, if your environment includes endpoints running landmine agent or agentless up to version 4.23, you can select the **Force Apply** option to disable the **Startup boost**option in the browser settings. When the **Startup boost**option is enabled in the browser settings, the browser runs in the background with minimal processes to improve performance. However, this can prevent landmine policies from being applied to the browser. By default, the **Force Apply** option is disabled. For newer versions (later than 4.23) of landmine agent and agentless, the polices are applied even if the **Startup boost**option is enabled in Edge browsers without using the **Force Apply** option. See image. For Chrome browsers, a new profile with a random name is created to store lures. This is maintained as a hidden profile and exists alongside the default user profile. The lures are deployed in the newly created profile.
   3. **Target decoys**: Select one or more decoys from the drop-down menu to use as a target for the lures. If the **Target decoys** field is blank, all of the decoys running the web service are used as a default pool. The landmine agent randomly selects the decoys from the pool of target decoys and adds them to the browser. A maximum of two decoys are deployed for each browser and the type of lure. See image. The **GenAI** icon indicates browser lures that support generative AI decoys as target decoys.; If the target decoy is an authentication-enabled generative AI decoy and the **Credentials**lure option is enabled for a browser, then adversaries can use the fake credentials stored in the browsers to log in to the generative AI decoys. To learn more about authentication-enabled generative AI decoys, see [Configuring Services on a Network Decoy](https://help.zscaler.com/deception/configuring-services-network-decoy).
@@ -8063,13 +8061,13 @@ To create blocklists across multiple Decoy Connectors:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/deception/creating-cloud-sql-decoy-gcp","lastmod":"2026-11-24T06:39Z","nid":"1545991"} -->
+<!-- ZS-ARTICLE {"url":"/deception/creating-cloud-sql-decoy-gcp","lastmod":"2026-12-08T20:06Z","nid":"1545991"} -->
 ## Creating a Cloud SQL Decoy in GCP
 
 - Source: https://help.zscaler.com/deception/creating-cloud-sql-decoy-gcp
 - Product: Deception
 - Path: Deception Help > Deceive  > Cloud Deception > GCP > Creating a Cloud SQL Decoy in GCP
-- Last modified: 2026-11-24T06:39Z
+- Last modified: 2026-12-08T20:06Z
 - Summary: How to configure a Cloud SQL decoy in GCP.
 
 The Cloud SQL in Google Cloud Platform (GCP) is a service that allows you to set up and host relational databases (MySQL or PostgreSQL). You can create Cloud SQL decoy databases (public or private) based on MySQL or PostgreSQL to lure adversaries that are looking for databases to disrupt services or steal data. Optionally, the credentials of the master user (or root) of the database along with the URL can be added to a [landmine policy](https://help.zscaler.com/deception/about-policies) as a lure. You can view and analyze the attack details from the [Zscaler Deception dashboard](https://help.zscaler.com/deception/viewing-investigate-dashboard).
@@ -9265,13 +9263,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/deception/creating-python-based-handler-cve-datasets","lastmod":"2026-11-23T07:06Z","nid":"1546000"} -->
+<!-- ZS-ARTICLE {"url":"/deception/creating-python-based-handler-cve-datasets","lastmod":"2026-12-07T20:06Z","nid":"1546000"} -->
 ## Creating a Python-Based Handler for CVE Datasets
 
 - Source: https://help.zscaler.com/deception/creating-python-based-handler-cve-datasets
 - Product: Deception
 - Path: Deception Help > Miragemaker > Application Datasets > Vulnerable Application Datasets > Creating a Python-Based Handler for CVE Datasets
-- Last modified: 2026-11-23T07:06Z
+- Last modified: 2026-12-07T20:06Z
 - Summary: How to create a Python-based handler for CVE datasets.
 
 A CVE handler is a Python file that teaches a decoy how to respond to exploit attempts targeting a specific vulnerability. When an attacker sends a request matching a known CVE, the handler returns a convincing fake response, making the decoy appear vulnerable which lures the attacker in.
@@ -11177,16 +11175,16 @@ After the Decoy Connector management network is configured, you must [add the De
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/deception/deploying-endpoint-deception-zscaler-client-connector-windows","lastmod":"2026-11-17T20:49Z","nid":"1545800"} -->
+<!-- ZS-ARTICLE {"url":"/deception/deploying-endpoint-deception-zscaler-client-connector-windows","lastmod":"2026-12-10T20:45Z","nid":"1545800"} -->
 ## Deploying Endpoint Deception with Zscaler Client Connector for Windows
 
 - Source: https://help.zscaler.com/deception/deploying-endpoint-deception-zscaler-client-connector-windows
 - Product: Deception
 - Path: Deception Help > Deceive  > Landmine Decoys > Endpoint Deception With Zscaler Client Connector > Deploying Endpoint Deception with Zscaler Client Connector for Windows
-- Last modified: 2026-11-17T20:49Z
+- Last modified: 2026-12-10T20:45Z
 - Summary: How to deploy endpoint deception with Zscaler Client Connector for Windows.
 
-If your organization is provisioned for Zscaler Internet Access (ZIA), you can deploy endpoint deception capabilities on Microsoft Windows machines using Zscaler Client Connector.
+If your organization is provisioned for Internet & SaaS (ZIA), you can deploy endpoint deception capabilities on Microsoft Windows machines using Zscaler Client Connector.
 
 This article provides information on prerequisites and how to deploy endpoint deception with Zscaler Client Connector for the Microsoft Windows operating system.
 
@@ -11210,42 +11208,40 @@ Before deploying endpoint deception with Zscaler Client Connector, ensure that y
 
 Follow these steps to deploy endpoint deception with Zscaler Client Connector:
 
-- Step 1: Enable Deception in the Zscaler Client Connector Portal
+- Step 1: Enable Deception Entitlement for Zscaler Client Connector in the Zscaler Admin Console
 - Step 2: Customize the Zscaler Deception Landmine Installer
 - Step 3: Integrate Zscaler Client Connector with Deception
 - Step 4: Configure a Zscaler Client Connector Profile Policy Rule for Windows
 - Step 5: Verify the Zscaler Deception Service Status in Zscaler Client Connector
 
-1. Log in to the [Zscaler Client Connector Portal](https://help.zscaler.com/zscaler-client-connector/accessing-and-navigating-zscaler-client-connector-portal).
-2. Go to **Zscaler Service Entitlement** > **Zscaler Deception** **(Deception)**.
-3. Enable **Zscaler Deception Enabled by Default** to enable endpoint deception for all Zscaler Client Connector users upgraded to Deception version 4.6 or later for Windows. See image. See image.
+1. Log in to the [Zscaler Admin Console](https://help.zscaler.com/unified/signing-zscaler-admin-console).
+2. Go to **Administration**> **Client Connector Entitlement** > **Deception**.
+3. On the **Deception**page, click **Edit**.
+4. Enable **Zscaler Deception Enabled by Default** to enable endpoint deception for all Zscaler Client Connector users upgraded to Deception version 4.6 or later for Windows. See image. See image.
   - To enable Deception for a specific group of users, disable **Zscaler Deception Enabled by Default**, and then select a group from the **User Groups** drop-down menu. To learn more, see [Enabling Deception for a Group of Users](https://help.zscaler.com/client-connector/selective-entitlement-enabling-deception-group-users).
   - To enable Deception for a specific device group, disable **Zscaler Deception Enabled by Default**, and then select a group from the **Device Groups** drop-down menu. To learn more, see [Enabling Deception for Device Groups](https://help.zscaler.com/zscaler-client-connector/enabling-zscaler-deception-device-groups).
-4. Click **Save**.
+5. Click **Save**.
 
 1. Log in to the Deception Admin Portal.
 2. Go to **Settings**> **Endpoint Settings**> **Agent Configuration**.
-3. Customize the **Name**, **Display Name**, and **Description** of the landmine installer or service to prevent the agent from being fingerprinted. To learn more, see [Customizing Landmine Installer](https://help.zscaler.com/deception/customizing-landmine-installer). See image.
+3. Customize the **Name**, **Display Name**, and **Description**fields of the landmine installer or service to prevent the agent from being fingerprinted. To learn more, see [Customizing Landmine Installer](https://help.zscaler.com/deception/customizing-landmine-installer). See image.
 
-1. Log in to the Zscaler Client Connector Portal.
-2. Click **Administration** on the top menu.
-3. In the left-side navigation, click **Zscaler Deception**.
-4. Verify if the Zscaler Deception installer settings (**Name**, **Display Name**, and **Description**) you see on this page match the settings you entered in [the previous step](https://help.zscaler.com/deception/deploying-endpoint-deception-zscaler-client-connector-windows#endpoint-deception-customize-landmine-agent-service). If they don't match, click **Sync** to get the latest values. To learn more, see [Zscaler Client Connector Integration with Deception](https://help.zscaler.com/client-connector/about-zscaler-client-connector-integration-deception). See image.
+1. In the Zscaler Admin Console, go to **Infrastructure**> **Client Connector**> **Deception**.
+2. Verify if the installer settings (**Name**, **Display Name**, and **Description**) match the settings you entered in the [previous step](https://help.zscaler.com/deception/deploying-endpoint-deception-zscaler-client-connector-windows#endpoint-deception-customize-landmine-agent-service). If they don't match, click **Sync**. To learn more, see [Zscaler Client Connector Integration with Deception](https://help.zscaler.com/client-connector/about-zscaler-client-connector-integration-deception). See image.
 
-1. In the Zscaler Client Connector Portal, click **App Profiles** on the top menu.
-2. On the **App Profiles** page, select **Windows**.
-3. If you already have existing policies configured, click the **Edit**icon for the policy that you want to modify. If you do not have an existing policy, click **Add Windows Policy**. See image.
-4. In the **Edit Windows Policy** (or **Add Windows Policy**) window, enter the **Logout Password**, **Exit Password**, and **Password to access Deception Settings**. See image. If you are adding a new policy, make sure you have configured all necessary fields as required. To learn more, see [Adding a Zscaler Client Connector Profile Policy Rule for Windows](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles#windows). If you are editing an existing policy, make sure **Enable**is selected.
-5. Click **Save**.
+1. In the Zscaler Admin Console, go to **Infrastructure**> **Client Connector**> **Windows**.
+2. If you already have existing policies configured, click the **Edit**icon for the policy that you want to modify. If you do not have an existing policy, click **Add Windows Policy**. See image.
+3. In the **Edit**(or **Add Windows Policy**) drawer, enter the passwords in **Logout Password**, **Exit Password**, and **Password to Access Deception Settings**fields. See image. If you are adding a new policy, make sure you have configured the required fields. To learn more, see [Adding a Zscaler Client Connector Profile Policy Rule for Windows](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles#windows). If you are editing an existing policy, make sure the **Status**is **Enabled**.
+4. Click **Save**.
 
 1. Log in to Zscaler Client Connector on your machine. See image.
 2. In the left-side navigation, click **More**, andthen click **Update Policy.** See image.
 3. After the policy update is complete, click **Update App**. See image.
 4. After the app update is complete, click **Advanced Settings**. See image.
-5. Enter the password you created in [the previous step](https://help.zscaler.com/deception/deploying-endpoint-deception-zscaler-client-connector-windows#endpoint-deception-add-windows-policy). See image.
+5. Enter the password you created in the [previous step](https://help.zscaler.com/deception/deploying-endpoint-deception-zscaler-client-connector-windows#endpoint-deception-add-windows-policy). See image.
 6. Click **OK**. See image. The configuration is successful and the **Service Status** is **Running**.
 
-[Image: Enabling Zscaler Deception by default for all users]
+[Image: Enabling  Zscaler Deception by default for all users]
 
 [Image: Enabling Zscaler Deception for a specific user group or device group.]
 
@@ -11255,7 +11251,7 @@ Follow these steps to deploy endpoint deception with Zscaler Client Connector:
 
 [Image: Add Windows Policy option on the App Profiles page]
 
-[Image: Configure logout, exit, and deception passwords in the rule]
+[Image: Configuren passwords in the Windows policy]
 
 [Image: Signing in to the Zscaler Client Connector]
 
@@ -14068,13 +14064,13 @@ A profile with a Full Disk Access grant must be deployed before installing Landm
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/deception/installing-landmine-agent-using-active-directory-gpo","lastmod":"2026-12-02T07:34Z","nid":"1545863"} -->
+<!-- ZS-ARTICLE {"url":"/deception/installing-landmine-agent-using-active-directory-gpo","lastmod":"2026-12-08T02:14Z","nid":"1545863"} -->
 ## Installing a Landmine Agent Using an Active Directory Group Policy Object
 
 - Source: https://help.zscaler.com/deception/installing-landmine-agent-using-active-directory-gpo
 - Product: Deception
 - Path: Deception Help > Settings > Endpoint Settings > Agents > Installing a Landmine Agent Using an Active Directory Group Policy Object
-- Last modified: 2026-12-02T07:34Z
+- Last modified: 2026-12-08T02:14Z
 - Summary: How to install a landmine agent on domain-joined user machines using Active Directory’s (AD) Group Policy Object (GPO).
 
 You can install a landmine agent on domain-joined user machines using Active Directory (AD) Group Policy Object (GPO).
@@ -14098,7 +14094,7 @@ To install a landmine agent using an AD GPO:
 
 1. [Download the Windows EXE installer](https://help.zscaler.com/deception/downloading-landmine-agents) file and copy the installation command from the Deception Admin Portal. See image.
 2. Create a batch file using the following installation command: Landmine.exe /qn CMC=<Deception Admin Portal instance> REGKEY=<Key> /l*v <Path to Landmine installation logs>The command must contain the complete path of the landmine EXE installer if it is stored in a shared folder. The last part of the command `/l*v <Path to Landmine installation logs>` is optional.; If a proxy is required to access the Zscaler Deception from endpoints, then add the proxy parameters to the installation command. To learn more, see [Installing a Landmine Agent on Windows](https://help.zscaler.com/deception/installing-landmine-agent-windows).
-3. Press the `Windows key+R` in your domain controller.
+3. Press the `Windows key+R` in your domain controller (DC).
 4. In the **Run** window, enter `gpmc.msc` to open the Group Policy Management console.
 5. Create or select a GPO on which you want to install the landmine agent. To create a GPO, refer to the [Microsoft Technical documentation](https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/create-a-group-policy-object).
 6. Go to **Computer configuration** > **Policies** > **Windows settings** > **Scripts (Startup/Shutdown)**.
@@ -16020,13 +16016,13 @@ The illusionblack.com cloud represents all clouds, and updates to specific cloud
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/deception/release-upgrade-summary-2026","lastmod":"2026-11-27T01:30Z","nid":"1545992"} -->
+<!-- ZS-ARTICLE {"url":"/deception/release-upgrade-summary-2026","lastmod":"2026-12-07T07:03Z","nid":"1545992"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/deception/release-upgrade-summary-2026
 - Product: Deception
 - Path: Deception Help > Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-11-27T01:30Z
+- Last modified: 2026-12-07T07:03Z
 - Summary: Zscaler Deception release summary for updates deployed in 2026.
 
 This article provides a summary of all new features and enhancements for Zscaler Deception.
@@ -16615,13 +16611,13 @@ Using this method, you can download the deployment script as a ZIP file, upload 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/deception/setting-cloud-deception-gcp","lastmod":"2026-11-24T06:34Z","nid":"1545999"} -->
+<!-- ZS-ARTICLE {"url":"/deception/setting-cloud-deception-gcp","lastmod":"2026-12-08T20:06Z","nid":"1545999"} -->
 ## Setting Up Cloud Deception with GCP
 
 - Source: https://help.zscaler.com/deception/setting-cloud-deception-gcp
 - Product: Deception
 - Path: Deception Help > Deceive  > Cloud Deception > GCP > Setting Up Cloud Deception with GCP
-- Last modified: 2026-11-24T06:34Z
+- Last modified: 2026-12-08T20:06Z
 - Summary: How to set up Cloud Deception using GCP.
 
 This integration guide provides information on prerequisites and how to integrate Google Cloud Platform (GCP) with Zscaler Deception to set up Cloud Deception by deploying various GCP-specific decoy resources.
@@ -17225,13 +17221,13 @@ To test the Netmonastery DNIF SIEM integration, access a decoy and generate aler
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/deception/siem-configuration-guide-splunk","lastmod":"2026-11-17T20:49Z","nid":"1545782"} -->
+<!-- ZS-ARTICLE {"url":"/deception/siem-configuration-guide-splunk","lastmod":"2026-12-11T04:09Z","nid":"1545782"} -->
 ## SIEM Configuration Guide for Splunk Enterprise and Cloud Platform
 
 - Source: https://help.zscaler.com/deception/siem-configuration-guide-splunk
 - Product: Deception
 - Path: Deception Help > Orchestrate  > SIEM Integrations > SIEM Configuration Guide for Splunk Enterprise and Cloud Platform
-- Last modified: 2026-11-17T20:49Z
+- Last modified: 2026-12-11T04:09Z
 - Summary: How to configure a Service Connector to forward events or audit logs to the Splunk SIEM.
 
 This article provides information on prerequisites and how to configure a Service Connector to forward events or audit logs to the Splunk security information and event management (SIEM) solution.
@@ -17280,9 +17276,9 @@ Follow these steps to forward events to Splunk Enterprise and Cloud Platform:
   - **Type of logs**: Select an option from the drop-down menu.
     - **Events**: Forward events to Splunk.
     - **Audit logs**: Forward audit logs to Splunk.
-  - **Include Safe Events**: Enable to forward the events that are [marked as safe](https://help.zscaler.com/deception/v6.0/v4_31/controlling-threat-events) to Splunk.
+  - **Include Safe Events**: Enable to forward the events that are [marked as safe](https://help.zscaler.com/deception/controlling-threat-events) to Splunk.
   - **Filter**: Enter queries if you want to filter the logs before forwarding them to Splunk. If this field is blank, all logs are forwarded to Splunk. To learn how to build queries, see [Understanding and Building Queries](https://help.zscaler.com/deception/understanding-and-building-queries). The **Filter** option is available only for event logs.
-  - **Host**: Enter the IP address or FQDN of the Splunk server or cloud platform URL. For the Splunk cloud platform, add `http-input-` to the beginning of the URL. For example, if the URL is `<Splunk instance>``.splunkcloud.com`, enter `http-input-``<Splunk instance>``.splunkcloud.com`.
+  - **Host**: Enter the IP address or FQDN of the Splunk server or cloud platform URL. For the Splunk cloud platform, add `http-inputs-` to the beginning of the URL. For example, if the URL is `<Splunk instance>``.splunkcloud.com`, enter `http-inputs-``<Splunk instance>``.splunkcloud.com`.
   - **Port**: Enter `8088`.
   - **Data Source**: Enter a log identifier. You can use this identifier to filter logs in Splunk.
   - **Key**: Enter the token ID that you generated.
@@ -17290,7 +17286,7 @@ Follow these steps to forward events to Splunk Enterprise and Cloud Platform:
   - **Use Proxy Settings (if available)**: Enable if you want to use proxy settings on the Service Connector, if available. This can be useful for Splunk cloud instances. See image.
 4. Click **Save**. The Splunk SIEM integration entry is added.
 
-To test the Splunk SIEM integration, access a decoy and generate alerts on the [Zscaler Deception dashboard](https://help.zscaler.com/deception/viewing-and-managing-zscaler-deception-dashboard). You can see the forwarded logs on the Splunk instance.
+To test the Splunk SIEM integration, access a decoy and generate alerts on the [Zscaler Deception dashboard](https://help.zscaler.com/deception/viewing-investigate-dashboard). You can see the forwarded logs on the Splunk instance.
 
 See image.
 
@@ -17724,13 +17720,13 @@ The following table shows features supported in the [Advanced Deception Capabili
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/deception/supported-mcp-server-decoy-applications-and-tools","lastmod":"2026-12-02T07:27Z","nid":"1545987"} -->
+<!-- ZS-ARTICLE {"url":"/deception/supported-mcp-server-decoy-applications-and-tools","lastmod":"2026-12-08T02:12Z","nid":"1545987"} -->
 ## Supported MCP Server Decoy Applications and Tools
 
 - Source: https://help.zscaler.com/deception/supported-mcp-server-decoy-applications-and-tools
 - Product: Deception
 - Path: Deception Help > Deceive  > Gen AI Decoys > Supported MCP Server Decoy Applications and Tools
-- Last modified: 2026-12-02T07:27Z
+- Last modified: 2026-12-08T02:12Z
 - Summary: Information about the list of supported MCP decoy applications and tools.
 
 The [Model Context Protocol (MCP) server decoy](https://help.zscaler.com/deception/configuring-services-network-decoy#deception-config-service-gen-ai-mcp-server-app-section) integrates an AI application or a Large Language Model (LLM) chatbot with decoy applications and tools. The AI application or LLM uses these decoy tools to generate fake responses. The following tables show the supported MCP applications and tools:
@@ -17758,7 +17754,7 @@ To add a new application or tool, contact Zscaler Support.
 | --- | --- | --- |
 | Cassandra | list_keyspaces | Retrieves keyspace names (strings), which include additional driver-specific metadata (e.g., durable_writes, replication, etc.). |
 | execute_select_query | Returns query results as a list of row objects (mapping column names to values), along with optional metadata (columns and paging information). |  |
-| server_info | Returns cluster or server details such as cluster name, release version, service locations, and node/host information. |  |
+| server_info | Returns cluster or server details such as cluster name, release version, data centers, and node/host information. |  |
 | Elasticsearch | list_indices | Returns a list of indices, such as name, health/status, document count, and store size. Some implementations might return only the index names. |
 | search_logs | Searches log indices. Returns log hits (e.g., timestamp, message, host, service, and level), total hit count, and any aggregations. |  |
 | cluster_info | Returns cluster details, such as cluster name, status/health, number of nodes, version, and node roles. |  |

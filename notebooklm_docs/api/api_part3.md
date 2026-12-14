@@ -1,7 +1,7 @@
 # Zscaler Help — API / SDK (part 3)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-07 12:05 UTC
+Generated: 2026-12-14 18:01 UTC
 Articles in this file: 98
 
 ---
@@ -8305,13 +8305,13 @@ Retrieves all organizations configured for a tenant in the EASM Admin Portal
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/outbound-email-dlp-policy","lastmod":"2026-08-23T07:06Z","nid":"1541555"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/outbound-email-dlp-policy","lastmod":"2026-12-06T20:57Z","nid":"1541555"} -->
 ## Outbound Email DLP Policy
 
 - Source: https://help.zscaler.com/legacy-apis/outbound-email-dlp-policy
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZIA API > API Developer & Reference Guide > Reference Guide > Outbound Email DLP Policy
-- Last modified: 2026-08-23T07:06Z
+- Last modified: 2026-12-06T20:57Z
 
 API Reference Guide for the ZIA Cloud Service and Sandbox Submission APIs
 
@@ -19249,13 +19249,13 @@ To access detailed ZPA API documentation, including references and use cases, re
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/privileged-approval-management","lastmod":"2026-01-06T23:49Z","nid":"1485971"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/privileged-approval-management","lastmod":"2026-12-07T11:27Z","nid":"1485971"} -->
 ## Privileged Approval Management
 
 - Source: https://help.zscaler.com/legacy-apis/privileged-approval-management
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Reference Guide > Privileged Approval Management
-- Last modified: 2026-01-06T23:49Z
+- Last modified: 2026-12-07T11:27Z
 
 To access detailed ZPA API documentation, including references and use cases, refer to the [Zscaler Help Portal](/zpa/about-zpa-api).
 
@@ -19580,13 +19580,13 @@ To access detailed ZPA API documentation, including references and use cases, re
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/privileged-console-management","lastmod":"2026-01-06T23:49Z","nid":"1485976"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/privileged-console-management","lastmod":"2026-12-07T11:20Z","nid":"1485976"} -->
 ## Privileged Console Management
 
 - Source: https://help.zscaler.com/legacy-apis/privileged-console-management
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Reference Guide > Privileged Console Management
-- Last modified: 2026-01-06T23:49Z
+- Last modified: 2026-12-07T11:20Z
 
 To access detailed ZPA API documentation, including references and use cases, refer to the [Zscaler Help Portal](/zpa/about-zpa-api).
 
@@ -19918,13 +19918,13 @@ To access detailed ZPA API documentation, including references and use cases, re
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/privileged-credential-management","lastmod":"2026-01-06T23:49Z","nid":"1485981"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/privileged-credential-management","lastmod":"2026-12-07T11:34Z","nid":"1485981"} -->
 ## Privileged Credential Management
 
 - Source: https://help.zscaler.com/legacy-apis/privileged-credential-management
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Reference Guide > Privileged Credential Management
-- Last modified: 2026-01-06T23:49Z
+- Last modified: 2026-12-07T11:34Z
 
 To access detailed ZPA API documentation, including references and use cases, refer to the [Zscaler Help Portal](/zpa/about-zpa-api).
 
@@ -20153,13 +20153,13 @@ To access detailed ZPA API documentation, including references and use cases, re
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/privileged-portal-management","lastmod":"2026-01-06T23:49Z","nid":"1485986"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/privileged-portal-management","lastmod":"2026-12-07T11:24Z","nid":"1485986"} -->
 ## Privileged Portal Management
 
 - Source: https://help.zscaler.com/legacy-apis/privileged-portal-management
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Reference Guide > Privileged Portal Management
-- Last modified: 2026-01-06T23:49Z
+- Last modified: 2026-12-07T11:24Z
 
 To access detailed ZPA API documentation, including references and use cases, refer to the [Zscaler Help Portal](/zpa/about-zpa-api).
 

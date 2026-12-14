@@ -1,18 +1,18 @@
 # Zscaler Help — Deployment / Operations / Terms (part 2)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-07 12:05 UTC
-Articles in this file: 61
+Generated: 2026-12-14 18:01 UTC
+Articles in this file: 62
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-incidents","lastmod":"2026-12-06T06:06Z","nid":"1420341"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-incidents","lastmod":"2026-12-13T06:06Z","nid":"1420341"} -->
 ## Managing Incidents
 
 - Source: https://help.zscaler.com/workflow-automation/managing-incidents
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Incident Management > Managing Incidents
-- Last modified: 2026-12-06T06:06Z
+- Last modified: 2026-12-13T06:06Z
 - Summary: Information about the Incidents page in the Zscaler Admin Console.
 
 The Incidents page in Workflow Automation captures and displays a list of the transactions that have violated the Data Protection policies (Inline DLP, Endpoint DLP, Email DLP, and SaaS Security DLP) that your organization has configured in the Zscaler Admin Console. Each such recorded transaction is known as an incident. This page enables you to review and remediate Data Loss Prevention (DLP) incidents.
@@ -2118,28 +2118,32 @@ To arrange workflow mapping rules:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-workflow-templates","lastmod":"2026-09-17T06:24Z","nid":"1455806"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-workflow-templates","lastmod":"2026-12-10T07:33Z","nid":"1455806"} -->
 ## Managing Workflow Templates
 
 - Source: https://help.zscaler.com/workflow-automation/managing-workflow-templates
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Workflows > Managing Workflow Templates
-- Last modified: 2026-09-17T06:24Z
+- Last modified: 2026-12-10T07:33Z
 - Summary: How to manage workflow templates in Workflow Automation.
 
-Workflow templates are used as the basis for the workflows you add in Workflow Automation. Workflow Automation provides several different templates that address different scenarios. To add a workflow for your organization, you must select one of the templates provided. Admins use the workflows that are added and mapped to assist them with remediating the incidents that occur in your organization.
+Workflow templates are used as the basis for the workflows you add in Workflow Automation. Workflow Automation provides several different templates that address different scenarios. To add a workflow for your organization, you can select one of the predefined templates provided, or you can manually create a custom workflow without using a template. You can use one of the custom predefined workflow templates for configuring workflows for SaaS Security file-sharing incidents. Admins use the workflows that are added and mapped to assist them with remediating the incidents that occur in your organization.
 
 Workflow Automation provides the following workflow templates:
 
-- Auto Close Data Protection Incident With Resolution Label
-- Auto Close Data Protection Incident
-- Auto Create Tickets
-- Auto Escalate
-- Auto Notify
-- Auto Notify User and Close Incident
-- Auto Notify User and Concurrently Escalate
-- Auto Notify User and Escalate
-- Auto Notify User and Escalate to Manager
+- Predefined Workflow Templates:
+  - Auto Close Data Protection Incident With Resolution Label
+  - Auto Close Data Protection Incident
+  - Auto Create Tickets
+  - Auto Escalate
+  - Auto Notify
+  - Auto Notify User and Close Incident
+  - Auto Notify User and Concurrently Escalate
+  - Auto Notify User and Escalate
+  - Auto Notify User and Escalate to Manager
+- Custom Predefined Workflow Templates: Workflow Automation provides these two customizable predefined templates to assist you with adding workflows specifically for remediating SaaS Security incidents when users share files from Google Drive externally or with their organization. The use of these templates is optional. You can also manually create similar workflows on the custom email builder page without using a template.
+  - Direct Duration Notification
+  - Two-Step Share Authorization
 
 To learn more, see [Understanding Workflows in Workflow Automation](https://help.zscaler.com/workflow-automation/understanding-workflows-workflow-automation).
 
@@ -2154,30 +2158,78 @@ To view workflow templates:
 From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **Workflow Automation** > **Workflow Templates**. The **Workflow Templates** page appears, listing all the workflow templates that Workflow Automation provides. For workflow templates, you can view:
 
 - **Template Name**: The name of the template.
-- **Template Description**: The description for the template.
+- **Template Description**: The description of the template.
 - **Counts**: The number of workflow definitions that have been created using this workflow template.
 
 See image.
 
-To view workflow template definitions:
+You can view the workflow template definitions for predefined workflow templates and for custom predefined workflow templates:
+
+- Viewing Workflow Template Definitions for Predefined Workflow Templates
+- Viewing Workflow Template Definitions for Custom Predefined Workflow Templates
+
+To view workflow template definitions for predefined workflow templates:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **Workflow Automation** > **Workflow Templates**. The **Workflow Templates** page appears, listing all the workflow templates that Workflow Automation provides.
-2. On the **Workflow Templates** page, click the **View Workflow Template** icon in the **Action** column next to the template for which you want to view the definition. The **Workflow Settings** page appears, displaying the workflow definition. On the left side of the page, a graphic representation of the workflow definition is displayed. On the right side of the page, the workflow definition fields that are required for this workflow definition are displayed. The graphic and workflow definition fields vary depending on the workflow template that you select. The **Notification Channel** fields are only available if you have integrated Workflow Automation with Slack or Microsoft Teams. If the **Notification Channel** fields are not available, the notifications are by email. The following image is an example of the Auto Notify User and Escalate template when Workflow Automation has been integrated with Slack or Microsoft Teams.
+2. On the **Workflow Templates** page, click the **View Workflow Template** icon in the **Action** column next to the predefined workflow template for which you want to view the definition. The **Workflow Settings** page appears, displaying the workflow definition. On the left side of the page, a graphic representation of the workflow definition is displayed. On the right side of the page, the workflow definition fields that are required for this workflow definition are displayed. The graphic and workflow definition fields vary depending on the workflow template that you select. The **Notification Channel** fields are only available if you have integrated Workflow Automation with Slack or Microsoft Teams. If the **Notification Channel** fields are not available, the notifications are by email. The following image is an example of the Auto Notify User and Escalate template when Workflow Automation has been integrated with Slack or Microsoft Teams. See image.
+3. Click **Cancel** to return to the **Workflow Templates** page.
 
-See image.
-
-1. Click **Cancel** to return to the **Workflow Templates** page.
-
-To add a workflow:
-
-You can add workflows from the **Workflow Templates** page or the **Workflows** page.
+To view workflow template definitions for custom predefined workflow templates:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **Workflow Automation** > **Workflow Templates**. The **Workflow Templates** page appears, listing all the workflow templates that Workflow Automation provides.
-2. On the **Workflow Templates** page, click the **Add New Workflow Definition** icon in the **Action** column next to the template on which you want to base the workflow. The **Workflow Settings** page appears, displaying the workflow definition for that template. On the left side of the page, a graphic representation of the workflow definition is displayed.
+2. On the **Workflow Templates** page, click the **View Workflow Template** icon in the **Action** column next to the custom predefined template. The templates are **Direct Duration Notification** and **Two-Step Share Authorization**. The custom workflow builder page appears displaying a graphic representation of the workflow definition. The following image is an example of the **Two-Step Share Authorization** template. See image.
+3. Click back on your browser to return to the **Workflow Templates** page.
+
+You can add workflows using predefined workflow templates and custom predefined workflow templates for SaaS Security incidents.
+
+You can add custom workflows manually without using a workflow template. To learn more about adding a custom workflow without using a workflow template, see [Managing Workflows](https://help.zscaler.com/workflow-automation/managing-workflows#heading-adding-custom-workflows).
+
+- Adding Workflows Using Predefined Workflow Templates
+- Adding Workflows Using Custom Predefined Workflow Templates
+
+To add a workflow using a predefined workflow template:
+
+You can add workflows using predefined workflow templates from the **Workflow Templates** page or the **Workflows** page.
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **Workflow Automation** > **Workflow Templates**. The **Workflow Templates** page appears, listing all the workflow templates that Workflow Automation provides.
+2. On the **Workflow Templates** page, click the **Add New Workflow Definition** icon in the **Action** column next to the predefined workflow template on which you want to base the workflow. The **Workflow Settings** page appears, displaying the workflow definition for that template. On the left side of the page, a graphic representation of the workflow definition is displayed.
 3. On the **Workflow Settings** page, on the right side of the page, enter values in the workflow definition fields required for that particular type of workflow.
 4. Click **Save**. The workflow is added. The **Workflows** page appears, listing the workflow.
 
 To learn more about adding workflows, see [Managing Workflows](https://help.zscaler.com/workflow-automation/managing-workflows) and [Managing Workflow Mappings](https://help.zscaler.com/workflow-automation/managing-workflow-mappings).
+
+You can add workflows using the custom predefined workflow templates only from the **Workflow Templates** page. You can use these templates to assist you with adding only custom workflows specifically for remediating SaaS Security incidents where users share files from Google Drive externally or with their organization.
+
+To add a workflow using a custom predefined workflow template:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **Workflow Automation** > **Workflow Templates**. The **Workflow Templates** page appears, listing all the workflow templates that Workflow Automation provides.
+2. On the **Workflow Templates** page, click the **Add New Workflow Definition** icon in the **Action** column next to the custom predefined workflow template on which you want to base the workflow. The templates are **Direct Duration Notification** and **Two-Step Share Authorization**. The custom workflow builder page appears, displaying the workflow definition for that template. See image.
+3. On the custom workflow builder page, click the custom workflow name field at the top of the page and enter a name for the custom workflow.
+4. (Optional) Click **Description** at the top right of the page and change the description for the workflow.
+5. In thecustom workflow design area, click each one of the **Notify** nodes and the **Close Incident** node and configure the action details for each of those nodes. Depending on the action context associated with each **Notify**node (**File Share Confirmation**, **File Share Duration**, or **File Share Acknowledgment**), you can configure different action details. To learn more about configuring the action details, see [Managing Workflows](https://help.zscaler.com/workflow-automation/managing-workflows#heading-add-workflows). See image. You cannot add additional nodes or delete nodes for the workflow if you use one of the custom predefined workflow templates.
+6. (Optional) Click **Save as** **Draft**. The **Workflows** page appears, listing the workflow. You can come back later and continue to work on the custom workflow configuration. The status of the custom workflow is **Draft**.
+7. Click **Publish Workflow**. The custom workflow is published, and a message dialog window appears asking whether you want to create a workflow mapping now. Do one of the following: Workflow Automation only uses published custom workflows for incident remediation.
+  1. If you do not want to immediately create a workflow mapping, click **Cancel**. The **Workflows** page appears, listing the custom workflow. The status of the workflow is **Published**, and the **Add Workflow Mapping** icon appears in the **Mapping** column for the workflow. When you click this icon, the **Workflow Mappings** page appears, where you can map the workflow. To learn more, see [Managing Workflow Mappings](https://help.zscaler.com/workflow-automation/managing-workflow-mappings).
+  2. If you want to create a workflow mapping, click **OK**. The **Workflow Mappings** page appears, where you can map the custom workflow. After the workflow is mapped, when you return to the **Workflows** page, the status of the workflow is **Published**,andthe **Show Workflow Mapping** icon appears in the **Mapping** column for the workflow. To learn more, see [Managing Workflow Mappings](https://help.zscaler.com/workflow-automation/managing-workflow-mappings).
+
+#### Workflow Mapping
+
+For these types of custom workflows, map the workflows to the following attributes:
+
+| Attribute | Operator | Description |
+| --- | --- | --- |
+| Source DLP Type | EQUALS | SaaS Security The incident must originate from the SaaS Security API. |
+| Application Info.Hostname Or Application | EQUALS | Google Drive The application must be Google Drive. |
+| Content Info.Additional Info.Collaboration Scope.Values[*] | CONTAINS_EXACT | (Optional) The applicable collaboration scope (e.g., internal links and external links). |
+| Content Info.Additional Info.Manual Actions.File Link Expiry Date | EXISTS | The file link expiry date must not be present in the incident. Null, empty or absent values all satisfy this condition. |
+
+See image.
+
+[Image: The custom workflow builder for the custom predefined workflow template]
+
+[Image: The custom workflow builder for the custom predefined workflow template displaying the workflow chart and the configurable action items]
+
+[Image: The custom predefined workflow templates on the Workflow Templates page]
 
 [Image: Viewing all the workflow templates on the Workflow Templates page]
 
@@ -2186,16 +2238,22 @@ To learn more about adding workflows, see [Managing Workflows](https://help.zsca
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-workflows","lastmod":"2026-11-19T01:31Z","nid":"1455941"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-workflows","lastmod":"2026-12-10T07:40Z","nid":"1455941"} -->
 ## Managing Workflows
 
 - Source: https://help.zscaler.com/workflow-automation/managing-workflows
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Workflows > Managing Workflows
-- Last modified: 2026-11-19T01:31Z
+- Last modified: 2026-12-10T07:40Z
 - Summary: How to manage predefined and custom workflows in Workflow Automation.
 
-Workflows enable remediation actions to be performed against an incident that occurs in your organization without manual user intervention. You can add a predefined workflow in Workflow Automation based on a workflow template that specifies one or more actions and the order in which those actions are to be performed against an incident, or you can add a custom workflow where you choose and configure the different steps and actions required for the workflow without using a template. In either case, you must then map the workflow to one or more of the attributes available on an incident transaction. Then, when an incident occurs in your organization that contains those attributes, the workflow automatically triggers those actions specified in the workflow.
+Workflows enable remediation actions to be performed against an incident that occurs in your organization without manual user intervention. You can create:
+
+- A workflow using a predefined workflow template that specifies one or more actions and the order in which those actions are to be performed against an incident.
+- A workflow using a custom predefined workflow template specifically for remediating SaaS Security incidents from Google Drive file sharing.
+- An entirely custom workflow where you choose and configure the different steps and actions required for the workflow without using a template.
+
+In all cases, you must then map the workflow to one or more of the attributes available on an incident transaction. Then, when an incident occurs in your organization that contains those attributes, the workflow automatically triggers those actions specified in the workflow.
 
 To learn more, see [Understanding Workflows in Workflow Automation](https://help.zscaler.com/workflow-automation/understanding-workflows-workflow-automation), [Managing Workflow Templates](https://help.zscaler.com/workflow-automation/managing-workflow-templates), [Managing Workflow Mappings](https://help.zscaler.com/workflow-automation/managing-workflow-mappings), [Managing Incidents](https://help.zscaler.com/workflow-automation/managing-incidents), and [Viewing & Managing Incident Details](https://help.zscaler.com/workflow-automation/viewing-managing-incident-details).
 
@@ -2208,9 +2266,10 @@ On the Workflows page in the Zscaler Admin Console, admins can:
 - Add Workflow Mappings
 - View Workflow Mappings
 
-You can add predefined workflows based on a template, or you can add custom workflows that are not based on a template.
+You can add predefined workflows based on a template, custom predefined workflows based on a template, or entirely custom workflows that are not based on a template.
 
 - Adding Predefined Workflows
+- Adding Custom Predefined Workflows for SaaS Security Incidents
 - Adding Custom Workflows
 
 You can add predefined workflows from the **Workflows** page or the **Workflow Templates** page. To learn more, see [Managing Workflow Templates](https://help.zscaler.com/workflow-automation/managing-workflow-templates).
@@ -2373,15 +2432,13 @@ To enter information for an Auto Create Tickets type workflow:
   - **Workflow Template**: Leave the default value of **Auto Create Tickets**.
   - **Workflow Name**: Enter a name for the workflow.
   - **Description**: (Optional) Enter a description for the workflow.
-2. In the **Ticketing Configuration** section:
+2. In the **Ticketing Configuration** section: See image.
   - **Ticketing Service**: From the drop-down menu, select the ticketing service that creates the ticket. Ticketing services are **JiraCloud** and **ServiceNow**. If you select JiraCloud as the service, the **Jira Project** field appears.
   - **Default Ticketing System**: From the drop-down menu, select the tenant ID associated with the ticketing service.
   - **Jira Project**: From the drop-down menu, select the Jira project for the ticket. Workflow Automation fetches all the projects from the Jira Software integration as part of the Jira Software application onboarding. To learn more, see [Managing Workflow Automation Integration with Jira Software](https://help.zscaler.com/workflow-automation/managing-workflow-automation-integration-jira-software).
   - **Default Ticket Assignee Email**: From the drop-down menu, select the email address for the user who will be assigned to the ticket that the workflow creates. The user must be added to the [Integration Users](https://help.zscaler.com/workflow-automation/managing-integration-users).
 
-See image.
-
-The custom workflow functionality in Workflow Automation is currently a preview version, as indicated by the Beta label on the Add Custom Workflow button.
+The custom workflow functionality in Workflow Automation is currently a preview version, as indicated by the Beta label on the Add Custom Workflow button. You can add custom workflows to assist with remediation of all the different types of incidents that occur in your organization.
 
 To add a custom workflow:
 
@@ -2535,7 +2592,7 @@ To add a Close Incident tile:
   - **Notes**: Enter notes to associate with the incident when the workflow closes the incident.
   - **Resolution Label Name**: From the drop-down menu, select a resolution label name to apply to the incident.
   - **Resolution Label Value**: From the drop-down menu, select a resolution label value to apply to the incident. You can only associate one resolution label value with a resolution label name when closing an incident.
-  - **False Positive**: Select this checkbox to indicate that the incident is a false positive.
+  - **False Positive**: If the incident is a false positive, select this checkbox.
 3. Click **OK**.
 4. In the custom workflow design area, depending on the workflow, add one or more edge connectors (i.e., connection lines) between this tile and the other existing tiles in the custom workflow design area. The edge connectors link the tiles in the appropriate order for the workflow. To add an edge connector:
   1. Hover over the small circles on the tile to reveal the connection pointer.
@@ -2603,6 +2660,86 @@ You can also delete a tile by clicking on the tile and then pressing `Backspace`
 
 To delete an edge connector, click the edge connector (i.e., connection line) that you want to delete in the custom workflow design area, and press `Backspace`.
 
+You can add a custom workflow specifically for remediating SaaS Security incidents from Google Drive file sharing using the custom predefined templates (Two-Step Share Authorization and Direct Duration Notification).
+
+When adding this type of workflow using one of the templates, you cannot add additional tiles to the workflow or delete tiles from the workflow.
+
+To add a SaaS Security incident, Google Drive file sharing workflow using a template:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **Workflow Automation** > **Workflow Templates**. The **Workflow Templates** page appears, listing all the available workflow templates.
+2. On the **Workflow Templates** page, click the **Add New Workflow Definition** icon in the **Action** column next to the custom predefined workflow template (Two-Step Share Authorization or Direct Duration Notification) on which you want to base the workflow. The custom workflow builder page appears, displaying the graphical representation of the workflow for that template. The following images show the **Two-Step Share Authorization** template and the **Direct Duration** template. See image.
+3. In the custom workflow design area, complete the configuration for the particular type of template you selected.
+  - Customizing the Configuration for the Two-Step Share Authorization Template
+  - Customizing the Configuration for the Direct Duration Notification Template
+4. (Optional) Click **Validate** to have the system validate the overall structure and configuration details of the workflow. If there are any validation errors in the workflow, the tiles where there are errors are highlighted in red. Click the Information icon on a tile to read an explanation of the error.
+5. (Optional) Click **Save as Draft**. The **Workflows** page appears, listing the workflow. You can come back later and continue to work on the custom workflow configuration. The status of the custom workflow is Draft.
+6. Click **Publish Workflow**. The custom workflow is published, and a message dialog window appears asking whether you want to create a workflow mapping now. Do one of the following: Workflow Automation only uses published custom workflows for incident remediation.
+  - If you do not want to immediately create a workflow mapping, click **Cancel**. The **Workflows** page appears, listing the custom workflow. The status of the workflow is **Published**, and the **Add Workflow Mapping** icon appears in the **Mapping** column for the workflow. When you click this icon, the **Workflow Mappings** page appears, where you can map the workflow. To learn more, see [Managing Workflow Mappings](https://help.zscaler.com/workflow-automation/managing-workflow-mappings).
+  - If you want to create a workflow mapping, click **OK**. The **Workflow Mappings** page appears, where you can map the custom workflow. After the workflow is mapped, when you return to the **Workflows** page, the status of the workflow is **Published**, and the **Show Workflow Mapping** icon appears in the **Mapping** column for the workflow. To learn more, see [Managing Workflow Mappings](https://help.zscaler.com/workflow-automation/managing-workflow-mappings).
+
+#### Workflow Mapping Information
+
+For this type of custom workflow, map the workflow to the following attributes:
+
+| Attribute | Operator | Description |
+| --- | --- | --- |
+| Source DLP Type | EQUALS | SaaS Security The incident must originate from the SaaS Security API. |
+| Application Info.Hostname Or Application | EQUALS | Google Drive The application must be Google Drive. |
+| Content Info.Additional Info.Collaboration Scope.Values[*] | CONTAINS-EXACT | (Optional) The applicable collaboration scope (e.g., internal links and external links). |
+| Content Info.Additional Info.Manual Actions.File Link Expiry Date | EXISTS | The file link expiry date must not be present in the incident. Null, empty, or absent values all satisfy this condition. |
+
+See image.
+
+To complete the configuration for the Two-Step Share Authorization template:
+
+1. Click the first **Notify** tile for a user notification. The **Notify** rich text editor appears. This tile is already configured with the **File Share Confirmation** action context.
+2. In the **Notify** rich text editor: See image.
+  - **Notification Channel**: From the drop-down menu, select one or more notification channels by which the user receives the file share confirmation notification. Notification channels are **Email**and **Slack**.
+  - **Wait time for response**: Enter the number of days, hours, and minutes the workflow waits to receive a response from the user before it proceeds.
+  - **Default Action**: Select the default action you want the workflow to perform against the file that was shared if it doesn't receive a response from the user. Default actions are **Remove Now**, **Remove after Days**, and **Never Remove**. If you select the **Remove after Days** option, you must enter the number of days. The maximum number of days you can enter is 365.
+3. Click **OK**.
+4. Click the second **Notify** tile for a user notification. The **Notify** rich text editor appears. This tile is already configured with the **File Share Duration** action context.
+5. In the **Notify** rich text editor: See image.
+  - **Notification Channel**: From the drop-down menu, select one or more notification channels by which the user receives the file share duration notification. Notification channels are **Email** and **Slack.**
+  - **Wait time for response**: Enter the number of days, hours, and minutes the workflow waits to receive a response from the user before it proceeds.
+  - **File Share Duration**: Select the file duration settings that appear in the file share duration notification that the user receives. Durations are **30 Days**, **60 Days**, and **90 Days**, by default. To add a new file share duration: The maximum number of file share durations you can configure is 5.
+    1. Click **Add Duration**. A set of fields appear where you can enter the new duration. From the number drop-down menu enter the number of days. From the next drop-down menu, select **Days**. You can also use the second drop-down menu to configure a duration of **Never Remove** or **Remove Now**.
+    2. Click **Add**.
+  - **Default Action**: Select the default action you want the workflow to perform against the file that was shared if it doesn't receive a response from the user. Default actions are **Remove Now**, **Remove after Days**, and **Never Remove**. If you select the **Remove after Days** option, you must enter the number of days. The maximum number of days you can enter is 365.
+6. Click **OK**.
+7. Click the third **Notify** tile for a user notification. The **Notify** rich text editor appears. This tile is already configured with the **File Share Acknowledgment** action context.
+8. In the **Notify** rich text editor, from the **Notification Channel** drop-down menu, select one or more notification channels by which the user receives the file share acknowledgment notification. Notification channels are **Email**and **Slack**. See image.
+9. Click **OK**.
+10. Click the **Close Incident** tile. The **Close Incident** rich text editor appears.
+11. In the **Close Incident** rich text editor: See image.
+  - **Notes**: Enter notes to associate with the incident when the workflow closes the incident.
+  - **Resolution Label Name**: From the drop-down menu, select a resolution label name to apply to the incident.
+  - **Resolution Label Value**: From the drop-down menu, select a resolution label value to apply to the incident. You can only associate one resolution label value with a resolution label name when closing an incident.
+  - **False Positive**: If the incident is a false positive, select this checkbox.
+12. Click **OK**.
+
+To complete the configuration for the Direct Duration Notification template:
+
+1. Click the first **Notify** tile for a user notification. The **Notify** rich text editor appears. This tile is already configured with the **File Share Duration** action context.
+2. In the **Notify** rich text editor: See image.
+  - **Notification Channel**: From the drop-down menu, select one or more notification channels by which the user receives the file share duration notification. Notification channels are **Email**, **Slack**, and **Teams**.
+  - **Wait time for response**: Enter the number of days, hours, and minutes the workflow waits to receive a response from the user before it proceeds.
+  - **File Share Duration**: Select the file duration settings that appear in the file share duration notification that the user receives. Durations are **30 Days**, **60 Days**, and **90 Days**, by default. To add a new file share duration: The maximum number of file share durations you can configure is 5.
+    1. Click **Add Duration**. A set of fields appear where you can enter the new duration. From the number drop-down menu, enter the number of days. From the next drop-down menu, select **Days**. You can also use the second drop-down menu to configure a duration of **Never Remove** or **Remove Now**.
+    2. Click **Add**.
+  - **Default Action**: Select the default action you want the workflow to perform against the file that was shared if it doesn't receive a response from the user. Default actions are **Remove Now**, **Remove after Days**, and **Never Remove**. If you select the **Remove after Days** option, you must enter the number of days. The maximum number of days you can enter is 365.
+3. Click **OK**.
+4. Click the second **Notify** tile for a user notification. The **Notify** rich text editor appears. This tile is already configured with the **File Share Acknowledgment** action context.
+5. In the **Notify** rich text editor, from the **Notification Channel** drop-down menu, select one or more notification channels by which the user receives the file share acknowledgment notification. Notification channels are **Email**, **Slack**, and **Teams**. See image.
+6. Click **OK**.
+7. Click the **Close Incident** tile. The **Close Incident** rich text editor appears.
+8. In the **Close Incident** rich text editor: See image.
+  - **Notes**: Enter notes to associate with the incident when the workflow closes the incident.
+  - **Resolution Label Name**: From the drop-down menu, select a resolution label name to apply to the incident.
+  - **Resolution Label Value**: From the drop-down menu, select a resolution label value to apply to the incident. You can only associate one resolution label value with a resolution label name when closing an incident.
+  - **False Positive**: If the incident is a false positive, select this checkbox.
+9. Click **OK**.
+
 From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **Workflow Automation** > **Workflows**. The **Workflows** page appears, listing all the workflows. For each workflow, you can view:
 
 - **Workflow Name**: The name of the workflow.
@@ -2612,13 +2749,13 @@ From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admi
 
 See image.
 
-You can edit a predefined workflow that was configured using a template, and you can edit a custom workflow that was created without using a template.
+You can edit a predefined workflow and custom predefined workflow that was configured using a template, and you can edit a custom workflow that was created without using a template.
 
-- Editing a Predefined Workflow
+- Editing a Predefined or Custom Predefined Workflow
 - Editing a Draft Custom Workflow
 - Editing a Published Custom Workflow
 
-To edit a predefined workflow:
+To edit a predefined or custom predefined workflow:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **Workflow Automation** > **Workflows**. The **Workflows** page appears, listing all the workflows.
 2. (Optional) On the **Workflows** page, apply filtersto locate the workflow you want to edit. To apply filters:
@@ -2726,6 +2863,24 @@ To view workflow mappings:
 2. (Optional) On the **Workflows** page, apply filters or use the **Search** fieldto locate the workflow you want to view the mappings for.
 3. Click the **View** icon in the **Mapping**column next to a workflow. See image. The **Workflow Mappings** page appears, displaying the mapping for the workflow.
 
+[Image: The Two-Step Share Authorization workflow template]
+
+[Image: The Direct Duration Notification workflow template]
+
+[Image: The Notify rich text editor displaying configuration fields for file share confirmation notification for the Two-Step Share Authorization workflow template]
+
+[Image: The Notify rich text editor displaying configuration fields for file share duration notification for the Two-Step Share Authorization workflow template]
+
+[Image: The Notify rich text editor displaying configuration fields for file share acknowledgement notification for the Two-Step Share Authorization workflow template]
+
+[Image: The Close Incident rich text editor displaying configuration fields for closing a file share incident for the Two-Step Share Authorization workflow template]
+
+[Image: The Notify rich text editor displaying configuration fields for file share duration notification for the Direct Duration Notification workflow template]
+
+[Image: The Notify rich text editor displaying configuration fields for file share acknowledgement notification for the Direct Duration Notification workflow template]
+
+[Image: The Close Incident rich text editor displaying configuration fields for closing a file share incident for the Direct Duration Notification workflow template]
+
 [Image: Adding an Auto Notify workflow on the Workflow Settings page]
 
 [[Image: Adding an Auto Notify User and Close Incident workflow on the Workflow Settings page]](https://help.zscaler.com/downloads/zia/workflow-automation/workflows/managing-workflows/ZIA-WA-Workflow-Settings-Page-Add-AutoNotifyCloseIncident.png)
@@ -2744,7 +2899,7 @@ To view workflow mappings:
 
 [Image: Adding an Auto Create Tickets workflow on the Workflow Settings page]
 
-[Image: Viewing the custom workflow builder page. The different areas of the page are highlighted.]
+[Image: Viewing the custom workflow builder page. The page is highlighted to indicate the different areas of the page.]
 
 [Image: Configure Notify Node window with the values populated for a user notification]
 
@@ -2853,13 +3008,13 @@ This article provides a summary of all new features and enhancements for Workflo
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/release-upgrade-summary-2026","lastmod":"2026-12-04T08:50Z","nid":"1534330"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/release-upgrade-summary-2026","lastmod":"2026-12-11T08:15Z","nid":"1534330"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/workflow-automation/release-upgrade-summary-2026
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-12-04T08:50Z
+- Last modified: 2026-12-11T08:15Z
 - Summary: Workflow Automation Release Upgrade Summary for service updates deployed in 2026.
 
 This article provides a summary of all new features and enhancements for Workflow Automation.
@@ -2933,13 +3088,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/responding-end-user-notification","lastmod":"2026-12-06T06:06Z","nid":"1421056"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/responding-end-user-notification","lastmod":"2026-12-13T06:06Z","nid":"1421056"} -->
 ## Responding to an End User Notification
 
 - Source: https://help.zscaler.com/workflow-automation/responding-end-user-notification
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Incident Management > Responding to an End User Notification
-- Last modified: 2026-12-06T06:06Z
+- Last modified: 2026-12-13T06:06Z
 - Summary: Information on how to review and respond to an end user notification from the Zscaler Admin Console.
 
 The format of the notification and survey might not be the same as illustrated in this article. It depends upon the notification and the survey template that your organization configured in Workflow Automation.
@@ -3548,6 +3703,89 @@ See image.
 
 ---
 
+<!-- ZS-ARTICLE {"url":"/workflow-automation/responding-google-drive-file-sharing-user-notifications","lastmod":"2026-12-10T07:40Z","nid":"1548081"} -->
+## Responding to Google Drive File Sharing User Notifications
+
+- Source: https://help.zscaler.com/workflow-automation/responding-google-drive-file-sharing-user-notifications
+- Product: Workflow Automation
+- Path: Workflow Automation Help > Workflow Automation for Data Protection > Workflows > Responding to Google Drive File Sharing User Notifications
+- Last modified: 2026-12-10T07:40Z
+- Summary: Information on responding to user notifications for files shared through Google Drive in Workflow Automation.
+
+The format of the notification might not be the same as illustrated in this article. It depends upon the notification settings that your organization configures in Workflow Automation.
+
+When a user shares a file through Google Drive, either externally or within the organization, Workflow Automation can trigger user notifications for SaaS Security file-sharing incidents. The notifications a user receives depend on the workflow configured for the incident in Workflow Automation.
+
+- If the incident uses the Two-Step Share Authorization workflow, the user receives three notifications: file share confirmation, file share duration, and file share acknowledgment.
+- If the incident uses the Direct Notification workflow, the user receives two notifications: file share duration and file share acknowledgment.
+
+Workflow Automation supports user notifications being sent via email and Slack for SaaS Security file-sharing incidents.
+
+## Viewing and Responding to the Notifications
+
+When a SaaS Security incident occurs (e.g., when you initiate Google Drive file sharing), you receive a notification requesting justification for the action. The notifications are sent through email or Slack. There are three different types of notifications that you receive, in the following order:
+
+- 1. File Share Confirmation
+- 2. File Share Duration
+- 3. File Share Acknowledgment
+
+Depending on your email settings, notification emails might be tagged as spam and sent to your spam folder. Change your settings to receive the notification emails directly in your inbox.
+
+Based on how your organization's admins have classified the incidents in workflows, you might not receive this notification. You receive this notification only if your incident type is configured under the Two-Step Share Authorization workflow. To learn more, see [Managing Workflows](https://help.zscaler.com/workflow-automation/managing-workflows).
+
+When you share a file from Google Drive, a SaaS Security incident is triggered. You receive a file share confirmation notification requesting that you click **Allow** or **Deny** to proceed with the file-sharing process. If you allow the request, the next notification for the process is triggered. If you deny the request, the default action that the admin set for the workflow takes effect. This notification contains the following details:
+
+- The name of the file being shared
+- The URL of the file being shared
+- The type of sensitive information the file contains
+- The option to allow or deny the file share request
+
+The following images are an example of a file share confirmation notification sent by email and Slack. The notifications contain the same information, but the format of the message is different.
+
+See image.
+
+After you accept the file share confirmation request, Workflow Automation triggers the file share duration user notification. This notification requires you to choose a predefined timeline during which the file can be shared with the destination. These durations are set by your organization admins and cannot be customized. If you do not respond to the notification, the default action set by the admin takes effect.
+
+The notification contains the following details:
+
+- The name of the file being shared
+- The URL of the file being shared
+- The type of sensitive information the file contains
+- The timeline options for the file share duration
+- The time limit to select the file share duration
+- The expiry timeline for the sharing request
+
+The following images are an example of a file share duration notification sent by email and Slack. The notifications contain the same information, but the format of the message is different.
+
+See image.
+
+After you select the duration of the file sharing, you receive this final file share acknowledgment notification. This is an automated acknowledgment notification from Workflow Automation that notifies you about the file being shared. You are not required to perform any action on this notification.
+
+This notification contains the following details:
+
+- The name of the file being shared
+- The URL of the file being shared
+- The type of sensitive information the file contains
+
+The following images are an example of a file share acknowledgment notification sent by email and Slack. The notifications contain the same information, but the format of the message is different.
+
+See image.
+
+[Image: Example of the file share confirmation email]
+
+[Image: Example of the file share confirmation Slack message]
+
+[Image: Example of the file share duration email]
+
+[Image: Example of the file share duration Slack message]
+
+[Image: Example of the file share acknowledgment email]
+
+[Image: Example of the file share acknowledgment Slack message]
+<!-- /ZS-ARTICLE -->
+
+---
+
 <!-- ZS-ARTICLE {"url":"/workflow-automation/responding-user-digest-notification","lastmod":"2026-08-12T08:18Z","nid":"1447086"} -->
 ## Responding to a User Digest Notification
 
@@ -4051,27 +4289,32 @@ To learn more, see [Managing Account Settings](https://help.zscaler.com/workflow
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/understanding-workflows-workflow-automation","lastmod":"2026-04-08T11:46Z","nid":"1455976"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/understanding-workflows-workflow-automation","lastmod":"2026-12-10T07:38Z","nid":"1455976"} -->
 ## Understanding Workflows in Workflow Automation
 
 - Source: https://help.zscaler.com/workflow-automation/understanding-workflows-workflow-automation
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Workflows > Understanding Workflows in Workflow Automation
-- Last modified: 2026-04-08T11:46Z
+- Last modified: 2026-12-10T07:38Z
 - Summary: Information about workflows in Workflow Automation.
 
 Workflow Automation enables admins to view and remediate data protection incidents that have occurred in their organization. To remediate incidents, admins can:
 
-- Manually perform different actions (e.g., investigate, notify user, escalate, create ticket, and close incident) for one or more incidents using the Incidents page and Incident Details page. To learn more, see [Managing Incidents](https://help.zscaler.com/workflow-automation/managing-incidents) and [Viewing & Managing Incident Details.](https://help.zscaler.com/workflow-automation/viewing-managing-incident-details)
+- Manually perform different actions (e.g., investigate, notify user, escalate, create ticket, and close incident) for one or more incidents using the Incidents page and Incident Details drawer. To learn more, see [Managing Incidents](https://help.zscaler.com/workflow-automation/managing-incidents) and [Viewing & Managing Incident Details](https://help.zscaler.com/workflow-automation/viewing-managing-incident-details).
 - Configure predefined and custom workflows that automatically perform the different actions (e.g., notify user, escalate, create ticket, and close incident) for one or more incidents. To learn more, see [Managing Workflow Templates](https://help.zscaler.com/workflow-automation/managing-workflow-templates), [Managing Workflows](https://help.zscaler.com/workflow-automation/managing-workflows), and [Managing Workflow Mappings](https://help.zscaler.com/workflow-automation/managing-workflow-mappings).
 
 Admins can use one or both of these methods to remediate the incidents. Depending on the number and type of incidents that occur in your organization, one method might be preferred over the other.
 
-The users, managers, and approvers respond to the actions that a workflow generates (e.g., notify user and escalate) in the same way as if an admin manually performed those actions on the Incidents page or Incident Details page.
+The users, managers, and approvers respond to the actions that a workflow generates (e.g., notify user and escalate) in the same way as if an admin manually performed those actions on the Incidents page or Incident Details drawer.
 
 ## Workflow Configuration
 
-You can configure predefined workflows and custom workflows in Workflow Automation. When you configure a predefined workflow, you must select a workflow template on which to base the workflow and also enter the details for the workflow steps within that particular workflow template. Depending on the workflow template, there might be one or more steps and different details required for each step, such as notification channel and time to wait for user response. Workflow Automation provides the following workflow templates that you can use:
+You can configure predefined workflows and custom workflows in Workflow Automation:
+
+- If you want to configure a predefined workflow, select a workflow template on which to base the workflow and enter the details for the workflow steps within that particular workflow template. Depending on the workflow template, there might be one or more steps and different details required for each step, such as a notification channel and time to wait for user response.
+- If you do not want to use a template, you can create a custom workflow from scratch. Workflow Automation allows you to define the workflow steps and actions, and customize settings such as notification channels and response duration to meet your requirements.
+
+Workflow Automation provides the following predefined workflow templates that you can use:
 
 - **Auto Close Data Protection Incident With Resolution Label**: This template automatically sets the status of the incident as Resolved and adds a resolution label for the closure.
 - **Auto Close Data Protection Incident**: This template automatically sets the status of the incident as Resolved.
@@ -4083,7 +4326,12 @@ You can configure predefined workflows and custom workflows in Workflow Automati
 - **Auto Notify User and Escalate**: This template automatically notifies the user who generated the incident, through the configured channel (i.e., email, Slack, or Microsoft Teams), and escalates to their manager or approver if the user doesn't respond after a configurable time period in seconds.
 - **Auto Notify User and Escalate to Manager**: This template automatically notifies the user who generated the incident, through the configured channel (i.e., email, Slack, or Microsoft Teams), and optionally escalates to their manager if the user doesn't respond after a configurable time period in seconds.
 
-When you configure a custom workflow, you choose and configure the different steps and actions required for the workflow without using one of the templates.
+In addition to standard predefined workflow templates, Workflow Automation provides customizable predefined templates for SaaS Security file-sharing incidents. For files shared through Google Drive, either within or outside your organization, you can use these custom predefined templates as the basis for your workflow. You can tailor the details for the notification, such as duration limit for an end user to respond, configure the default action when no response is received, configure when the request link expires, etc.
+
+Workflow Automation provides the following custom predefined workflow templates for SaaS Security file-sharing incidents:
+
+- **Direct Duration Notification**: This template alerts the user through the configured channel (i.e., email or Slack) about the active file-sharing duration and automatic access expiration.
+- **Two-Step Share Authorization**: This template requires the user to confirm the file-sharing action before sharing. It then sends a follow-up notification through the configured channel (i.e., email or Slack) with the active file-sharing duration limit.
 
 To learn more, see [Managing Workflow Templates](https://help.zscaler.com/workflow-automation/managing-workflow-templates) and [Managing Workflows](https://help.zscaler.com/workflow-automation/managing-workflows).
 
@@ -4264,13 +4512,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/viewing-managing-incident-details","lastmod":"2026-12-06T06:06Z","nid":"1420336"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/viewing-managing-incident-details","lastmod":"2026-12-13T06:06Z","nid":"1420336"} -->
 ## Viewing & Managing Incident Details
 
 - Source: https://help.zscaler.com/workflow-automation/viewing-managing-incident-details
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Incident Management > Viewing & Managing Incident Details
-- Last modified: 2026-12-06T06:06Z
+- Last modified: 2026-12-13T06:06Z
 - Summary: Information about the Incidents Details drawer and how to manage incidents in the Zscaler Admin Console.
 
 Workflow Automation provides access to the Incident Details drawer, which displays detailed information about an incident, such as an overview of the incident, violation details, violation content, and the state changes for the incident. This drawer also allows you to manage and take action on an incident.
@@ -5159,8 +5407,8 @@ The key benefits of using Workflow Automation are:
 ## Access Policy Deployment and Operations Guide
 
 - Source: https://help.zscaler.com/zscaler-deployments-operations/access-policy-deployment-and-operations-guide
-- Product: Deployment & Operations
-- Path: Deployment & Operations > ZPA Deployments & Operations > Access Policy Deployment and Operations Guide
+- Product: Deployments & Operations
+- Path: Deployments & Operations > ZPA Deployments & Operations > Access Policy Deployment and Operations Guide
 - Last modified: 2025-04-18T10:07Z
 - Summary: Describes the benefits of and the steps necessary to enable Zscaler Private Access (ZPA) Access Policies.
 
@@ -5435,8 +5683,8 @@ For more App Connector information and troubleshooting instructions, see the [Zs
 ## Application Discovery Deployment and Operations Guide
 
 - Source: https://help.zscaler.com/zscaler-deployments-operations/application-discovery-deployment-and-operations-guide
-- Product: Deployment & Operations
-- Path: Deployment & Operations > ZPA Deployments & Operations > Application Discovery Deployment and Operations Guide
+- Product: Deployments & Operations
+- Path: Deployments & Operations > ZPA Deployments & Operations > Application Discovery Deployment and Operations Guide
 - Last modified: 2026-02-25T09:16Z
 - Summary: Describes the benefits of and the steps necessary to enable Application Discovery in Zscaler Private Access (ZPA).
 
@@ -5772,8 +6020,8 @@ For more SaaS Security information and troubleshooting instructions, see the [Zs
 ## Browser Access Deployment and Operations Guide
 
 - Source: https://help.zscaler.com/zscaler-deployments-operations/browser-access-deployment-and-operations-guide
-- Product: Deployment & Operations
-- Path: Deployment & Operations > ZPA Deployments & Operations > Browser Access Deployment and Operations Guide
+- Product: Deployments & Operations
+- Path: Deployments & Operations > ZPA Deployments & Operations > Browser Access Deployment and Operations Guide
 - Last modified: 2026-05-13T07:06Z
 - Summary: Describes the benefits of and the steps necessary to enable Browser Access on Zscaler Private Access (ZPA).
 
@@ -6470,13 +6718,13 @@ For more SaaS Security information and troubleshooting instructions, see the [Zs
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-deployments-operations/local-breakouts-deployment-and-operations-guide","lastmod":"2026-12-02T10:01Z","nid":"1414406"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-deployments-operations/local-breakouts-deployment-and-operations-guide","lastmod":"2026-12-10T12:27Z","nid":"1414406"} -->
 ## Local Breakouts Deployment and Operations Guide
 
 - Source: https://help.zscaler.com/zscaler-deployments-operations/local-breakouts-deployment-and-operations-guide
 - Product: Deployments & Operations
 - Path: Deployments & Operations > ZIA Deployments & Operations > Local Breakouts Deployment and Operations Guide
-- Last modified: 2026-12-02T10:01Z
+- Last modified: 2026-12-10T12:27Z
 - Summary: Describes the benefits of and the steps necessary to integrate Zscaler Internet Access (ZIA) using Software-Defined Wide Area Networking (SD-WAN) local breakouts.
 
 This guide describes the benefits of using Software-Defined Wide Area Networking (SD-WAN) local breakouts and the steps necessary for integrating Zscaler Internet Access (ZIA) into your local breakout security posture.
@@ -6529,7 +6777,7 @@ Review the following considerations:
 
 - Verify the cloud enforcement node status before choosing a suitable service location ([Zscaler Cloud Configuration Requirements](https://config.zscaler.us/)):
   - Some service locations have a regional surcharge applied to them. Contact your Zscaler Account team to confirm your organization can use surcharged service locations.
-  - Data centers that have a regional surcharge or are not marked with Auto Geo Proximity Enabled won’t be chosen as the preferred service locations. Contact your Zscaler Account team for instructions on how to include all possible Zscaler service locations in your infrastructure.
+  - Service locations that have a regional surcharge or are not marked with Auto Geo Proximity Enabled won’t be chosen as the preferred service locations. Contact your Zscaler Account team for instructions on how to include all possible Zscaler service locations in your infrastructure.
 - Check round-trip times between the egress and Zscaler’s Public Service Edges to identify the Zscaler service location with the least latency. Reach out to Zscaler Support for assistance.
 
 ## Operations Phase
@@ -6563,8 +6811,8 @@ For more SaaS Security information and troubleshooting instructions, see the [Zs
 ## SaaS Security Deployment and Operations Guide
 
 - Source: https://help.zscaler.com/zscaler-deployments-operations/saas-security-api-deployment-and-operations-guide
-- Product: Deployment & Operations
-- Path: Deployment & Operations > ZIA Deployments & Operations > SaaS Security Deployment and Operations Guide
+- Product: Deployments & Operations
+- Path: Deployments & Operations > ZIA Deployments & Operations > SaaS Security Deployment and Operations Guide
 - Last modified: 2025-08-06T23:32Z
 - Summary: Describes the benefits of and the steps necessary to enable SaaS Security for Zscaler Internet Access (ZIA).
 
@@ -7199,24 +7447,24 @@ For more User Provisioning and Authentication information and troubleshooting in
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-deployments-operations/zia-disaster-recovery-deployment-and-operations-guide","lastmod":"2025-08-06T23:32Z","nid":"1451331"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-deployments-operations/zia-disaster-recovery-deployment-and-operations-guide","lastmod":"2026-12-11T15:24Z","nid":"1451331"} -->
 ## Disaster Recovery Deployment and Operations Guide
 
 - Source: https://help.zscaler.com/zscaler-deployments-operations/zia-disaster-recovery-deployment-and-operations-guide
-- Product: Deployment & Operations
-- Path: Deployment & Operations > ZIA Deployments & Operations > Disaster Recovery Deployment and Operations Guide
-- Last modified: 2025-08-06T23:32Z
-- Summary: Describes the benefits of and the steps necessary to enable Zscaler Internet Access (ZIA) disaster recovery.
+- Product: Deployments & Operations
+- Path: Deployments & Operations > ZIA Deployments & Operations > Disaster Recovery Deployment and Operations Guide
+- Last modified: 2026-12-11T15:24Z
+- Summary: Describes the benefits of and the steps necessary to enable Internet & SaaS (ZIA) disaster recovery.
 
-This deployment and operations guide describes the benefits of using disaster recovery and the steps necessary for configuring Zscaler Internet Access (ZIA) to add disaster recovery to your security posture.
+This deployment and operations guide describes the benefits of using disaster recovery and the steps necessary for adding disaster recovery to your Internet & SaaS (ZIA) security posture.
 
-ZIA Disaster Recovery ensures business continuity when an event impacts the global Zscaler cloud infrastructure. Disaster recovery provides an organization's users access to critical applications by ensuring access even if the Zscaler cloud isn’t accessible.
+Internet & SaaS Disaster Recovery (DR) ensures business continuity when an event impacts the global Zscaler cloud infrastructure. Disaster recovery provides an organization's enrolled users access to critical applications by ensuring access even if the Zscaler cloud isn’t accessible, using either a DNS TXT trigger or Auto Failover, client-enforced forwarding actions (fail-open, fail-close, or policy-based via global allowlist and/or custom DR PAC).
 
 To learn more, see [About Disaster Recovery](https://help.zscaler.com/zia/about-disaster-recovery) and [Zscaler Resilience](https://www.zscaler.com/zscaler-resilience).
 
 ## Value of Deploying Disaster Recovery
 
-ZIA disaster recovery provides the following benefits:
+Internet & SaaS disaster recovery provides the following benefits:
 
 - Business continuity with uninterrupted security in case of:
   - Brownout
@@ -7226,15 +7474,15 @@ ZIA disaster recovery provides the following benefits:
 
 ## Deployment Phase
 
-The deployment phase includes initially setting up and integrating Zscaler solutions into an existing network infrastructure. During the deployment phase, you configure disaster recovery to meet the needs of your infrastructure. The deployment phase includes preparation steps needed to enable disaster recovery. The following sections discuss steps to deploy disaster recovery in ZIA.
+The deployment phase includes initially setting up and integrating Zscaler solutions into an existing network infrastructure. During the deployment phase, you configure disaster recovery to meet the needs of your infrastructure. The following sections discuss necessary steps to deploying disaster recovery in Internet & SaaS.
 
 ### Prerequisites
 
-ZIA disaster recovery might require an additional license for your organization. Check with your Zscaler Account team to verify the necessary licensing requirements.
+Internet & SaaS disaster recovery might require an additional license for your organization. Check with your Zscaler Account team to verify the necessary licensing requirements if uncertain.
 
-The following prerequisites are required for ZIA disaster recovery on the applicable devices:
+The following prerequisites are required for Internet & SaaS disaster recovery on the applicable devices:
 
-- ZIA disaster recovery is available for certain [Zscaler Client Connector versions](https://help.zscaler.com/zscaler-client-connector/what-is-zscaler-client-connector):
+- Internet & SaaS disaster recovery is available for certain [Zscaler Client Connector versions](https://help.zscaler.com/zscaler-client-connector/what-is-zscaler-client-connector):
   - Zscaler Client Connector version 4.0 or later for Windows
   - Zscaler Client Connector version 3.71.38 or later for macOS
 - Disaster recovery must be enabled for your organization. Check with your Zscaler Account team to enable disaster recovery.
@@ -7242,19 +7490,52 @@ The following prerequisites are required for ZIA disaster recovery on the applic
 
 ### Deployment Steps
 
-The following sections cover deployment instructions for ZIA disaster recovery:
+The following sections cover deployment instructions for Internet & SaaS disaster recovery:
 
 1. [Create a DNS TXT Record](https://help.zscaler.com/zpa/creating-dns-txt-records). Modify the record format values according to your organization’s needs. To learn more, see [About the Zscaler DNS Record Generator](https://help.zscaler.com/zpa/about-zscaler-dns-record-generator).
-2. Enable [Disaster Recovery](https://help.zscaler.com/zia/about-disaster-recovery) on an [App Profile](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-profiles):
-  1. Specify the **Activation Domain Name** used for the DNS text (TXT) record.
-  2. (Optional) [Upload a public key](https://help.zscaler.com/zia/about-disaster-recovery) in order to create a signed DNS record.
-  3. Specify a traffic forwarding action in case of disaster recovery:
+  1. Zscaler strongly recommends generating signed TXT records with the Zscaler DNS Record Generator to avoid format or tampering issues. For signed activations, two TXT records are required (n=2) with part indices p=1 and p=2 and a bh signature split across both records; tags v, k, b, m, t, x must match across both parts. Avoid editing signed records in place; republish newly generated signed records to change modes.
+    - Tag references:
+    - v=1 (record version)
+    - k=zia|zpa|all (activation target)
+    - b=on|off|test (mode)
+    - m=fo|fc (Internet & SaaS forwarding override; optional if you do not want to overwrite app profile)
+    - t/x (optional start/end epoch times, seconds)
+    - n=2; p=1|2; bh=… (signed activations only)
+  2. Recommended TTL: Use a low TTL (for example, 30 seconds to 5 minutes) on the TXT record to speed propagation and client switchover/rollback.
+2. Enable [Disaster Recovery](https://help.zscaler.com/zia/about-disaster-recovery) on an [App Profile](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles#ZIA):
+  1. Select Enable Internet & SaaS DR.
+  2. Specify a traffic forwarding action in case of disaster recovery:
     1. **Send Traffic Direct**: All traffic bypasses Zscaler Client Connector, giving the user access to all applications through direct internet access.
     2. **Disable Internet Access**: All traffic is dropped at the endpoint and users do not have access.
-    3. **Pre-selected Destinations**: The admin selects to block or allow access to specific URLs using a custom PAC file:
-      - (Optional) Enable **Use Zscaler Pre-selected Destinations**.
-      - (Optional) Enable **Use Custom Destinations**.
-  4. (Optional) Enable **Part of ZIA Disaster Recovery Test Group** if this profile is for testing purposes. To learn more, see [Configuring Disaster Recovery Test Mode](https://help.zscaler.com/zpa/configuring-disaster-recovery#:~:text=Configuring%20Disaster%20Recovery%20Test%20Mode).
+    3. **Policy-based Access (Web only) or Policy Based Access (All Ports)**: The admin selects to block or allow access to specific URLs using a custom PAC file:
+      - (Optional) Enable **Allow Zscaler Preselected Destinations**. Use Zscaler-provided global database allowlist as linked on the App Profile document above.
+      - (Optional) **Enable DR Custom PAC URL:**
+        - Use a custom PAC file of your design and which takes precedence over the Zscaler Preselected Destinations list.
+        - Custom DR PAC refresh and hosting: DR PAC is refreshed approximately every 24 hours by Zscaler Client Connector during normal operations; once DR is active, Zscaler Client Connector uses the last cached copy. Host DR PAC in a highly available external location and validate reachability periodically.
+  3. Specify the **Activation Domain Name** used for the DNS text (TXT) record.
+  4. (Optional) [Upload a public key](https://help.zscaler.com/zia/about-disaster-recovery) in order to create a signed DNS record.
+  5. (Optional) Enable **Part of Internet & SaaS Disaster Recovery Test Group** if this profile is for testing purposes. To learn more, see [Configuring Disaster Recovery Test Mode](https://help.zscaler.com/zpa/configuring-disaster-recovery#:~:text=Configuring%20Disaster%20Recovery%20Test%20Mode).
+3. Configure App Failover Settings on App Profile: Autonomously switch a device into Internet & SaaS Disaster Recovery if it cannot reach any service edge via Tunnel 2.0, Tunnel 1.0, and gateway.zscaler.net resolution/connectivity checks, without waiting for a DNS TXT “On” trigger. Auto DR accelerates DR entry because it doesn’t depend on DNS TXT activation timing; it complements, and does not replace, the standard DNS TXT activation method and DR Test Mode drills.
+  1. Select the desired action for handling Internet & SaaS Cloud Not Reachable and the Z-Tunnel Failover setting:
+    - Follow Global Config: (Default) Performs whichever action is set globally within Zscaler Client Connector Support settings.
+    - Direct Internet Access & Disable Internet Access are options to bypass or block everything, respectively.
+    - Fallback to Internet & SaaS DR: (Recommended) This allows the client to automatically enter the Disaster Recovery state following the Disaster Recovery settings configured above.
+
+Proxying to customer Internet & SaaS Private/Virtual Service Edge. The custom DR PAC can return PROXY host:port to steer web (80/443) traffic to a customer proxy such as ZIA VSE/PSE, including scenarios where PSE is reached via Private Access. Non-web traffic remains governed by your Z-Tunnel 2.0 failover settings.
+
+Use of VSE is typically not recommended, as they are not designed to scale to cover an entire organization’s traffic; will likely not have the required policy configuration loaded to cover this traffic; and, may be service impacted as part of the greater outage.
+
+Example:
+`````
+`function FindProxyForURL(url, host) {`
+`// allow essential domains`
+`if (dnsDomainIs(host, "example-critical.app")) return "DIRECT";`
+`// steer web to enterprise proxy during DR`
+`return "PROXY pzen.customer.local:8080; DIRECT";`
+`}`
+`````
+
+Private Access interop/prevention of breakage. When using a custom DR PAC alongside Private Access, ensure the PAC does not block Private Access underlay routes and domains (permit 100.64.0.0/16, zpath.net, zpatwo.net).
 
 ### Considerations
 
@@ -7264,22 +7545,25 @@ Review the following considerations:
 - You can define a combination of Zscaler pre-selected destinations and custom destinations for access in a PAC file. This is not a mutually exclusive choice.
 - Custom destination URLs take precedence over Zscaler pre-selected destinations. You can block certain Zscaler pre-selected destinations by placing them in the custom destinations PAC file and forwarding the traffic to destination Block.
 - An example of the custom PAC file syntax is shown in [About Disaster Recovery](https://help.zscaler.com/zia/about-disaster-recovery).
-- You cannot use ZIA Virtual Service Edges or Private Service Edges in conjunction with disaster recovery.
-- You cannot use any other traffic forwarding decisions than allowing direct access or blocking access to destinations in conjunction with disaster recovery.
-- Zscaler recommends testing disaster recovery through the disaster recovery test mode with a handful of users prior to deployment in production environments.
+- When both Zscaler Preselected Destinations and a custom DR PAC are enabled, remove any “return drop;” conflicts that could inadvertently block globally allowed destinations.
+- Private Access interoperability: ensure DR PAC preserves Private Access connectivity (allow 100.64.0.0/16 and zpath/zpatwo underlays).
+- You can use Internet & SaaS Virtual Service Edges or Private Service Edges in conjunction with disaster recovery, though use of VSE is not commonly recommended as they may also be impacted as part of the greater outage.
 - End users receive an HTTP 403 error if they try to open any blocked page when disaster recovery is on.
-- Zscaler Client Connector shows Service Status `Safe Mode` when disaster recovery mode is on.
-- When disaster recovery is triggered for a client, that client can only access destinations that are specified as accessible during disaster recovery. Limited access is enforced until disaster recovery is disabled for the client. Even when ZIA services are restored, client machines do not automatically reconnect to the Zscaler cloud until disaster recovery is disabled.
+- Zscaler Client Connector shows Service Status Safe Mode when disaster recovery mode is on.
+- When disaster recovery is triggered for a client, that client can only access destinations that are specified as accessible during disaster recovery. Limited access is enforced until disaster recovery is disabled for the client.
+- Even when Internet & SaaS services are restored, client machines do not automatically reconnect to the Zscaler cloud until disaster recovery is disabled.
+- DR applies only to already-enrolled users; no new enrollments during DR. Portal configuration changes are not available during a catastrophic event; For DNS TXT-initiated DR, clients remain in DR mode until b=off is published. Source IP dependent workflows may break; blocked pages return HTTP 403.
+- Endpoint Zscaler Client Connector logs show automatic DR activation events and the chosen forwarding behavior when the cloud is unreachable.
 
 ## Operations Phase
 
-This section describes common practices used to operate Zscaler solutions when integrated with your environment. You can enable, monitor, and tune ZIA disaster recovery to meet your infrastructure needs.
+This section describes common practices used to operate Zscaler solutions when integrated with your environment. You can enable, monitor, and tune Internet & SaaS disaster recovery to meet your infrastructure needs.
 
 To enable disaster recovery, customers must adjust the DNS TXT record. At minimum:
 
 - Indicate the DNS record version with `v=1`.
 - Enable disaster recovery with`b=on`.
-- Enable disaster recovery for ZIA with `k=zia` (and potentially ZPA with`k=all`).
+- Enable disaster recovery for Internet & SaaS with `k=zia` (and potentially Private Access with`k=all`).
 
 To learn more, see [About the Zscaler DNS Record Generator](https://help.zscaler.com/zpa/about-zscaler-dns-record-generator).
 
@@ -7289,23 +7573,29 @@ For testing, after completing the deployment steps described previously, adjust 
 
 - v=1
 - b=test
-- k=zia (for ZIA) or k=all (for ZIA and ZPA)
+- k=zia (for Internet & SaaS) or k=all (for Internet & SaaS and Private Access)
 
 For more information see [Configuring Disaster Recovery Test Mode](https://help.zscaler.com/zpa/configuring-disaster-recovery#:~:text=Configuring%20Disaster%20Recovery%20Test%20Mode).
 
 ### Common Troubleshooting Tips
 
-- During a catastrophic failure, assume that the ZIA Admin Portal is inaccessible and configuration changes or client enrollments are not possible.
+- During a catastrophic failure, assume that the Zscaler Admin Console is inaccessible and configuration changes or client enrollments are not possible.
 - Zscaler Client Connector checks the DNS TXT record every 200 seconds.
 - Take DNS propagation times into account when waiting for Safe Mode to trigger in the Zscaler Client Connector after updating the DNS TXT record.
+- “Invalid activation” errors
+- If Zscaler Client Connector shows “Safe Mode verified an invalid activation record,” ensure the DNS record(s) were generated as signed multi-part TXT with consistent tags and were not edited manually, and that both p=1 and p=2 parts exist for n=2.
+- “PAC behavior”
+- During DR, the last successful DR PAC is used from cache; you can force a refresh ahead of time by service restart or allow the normal ~24h refresh outside a DR event.
 
 ## Deployment and Operations Checklist
 
-Zscaler recommends downloading the [ZIA Disaster Recovery Deployment and Operations Checklist](https://help.zscaler.com/downloads/zscaler-deployments-operations/zia-deployments-operations/zia-disaster-recovery-deployment-and-operations-guide/ZIA-Disaster-Recovery-Deployment-Operations-Checklist.pdf) to help plan and implement ZIA disaster recovery: [Download PDF](https://help.zscaler.com/downloads/zscaler-deployments-operations/zia-deployments-operations/zia-disaster-recovery-deployment-and-operations-guide/ZIA-Disaster-Recovery-Deployment-Operations-Checklist.pdf)
+Zscaler recommends downloading the [Internet & SaaS Disaster Recovery Deployment and Operations Checklist](https://help.zscaler.com/downloads/zscaler-deployments-operations/zia-deployments-operations/zia-disaster-recovery-deployment-and-operations-guide/ZIA-Disaster-Recovery-Deployment-Operations-Checklist.pdf) to help plan and implement Internet & SaaS disaster recovery: [Download PDF](https://help.zscaler.com/downloads/zscaler-deployments-operations/zia-deployments-operations/zia-disaster-recovery-deployment-and-operations-guide/ZIA-Disaster-Recovery-Deployment-Operations-Checklist.pdf)
 
 ## Additional Information
 
 For more SaaS Security information and troubleshooting instructions, see the [Zscaler Support Portal](https://zscaler.my.site.com/customers/s/) and the [Zscaler Zenith Community](http://community.zscaler.com/).
+
+For regulated use cases where you need automated failover with policy continuity (no manual DNS trigger), see [Zscaler‑Managed Business Continuity Cloud](https://help.zscaler.com/zia/understanding-zscaler-managed-business-continuity-cloud). Contact your Account team for prerequisites and availability.
 <!-- /ZS-ARTICLE -->
 
 ---

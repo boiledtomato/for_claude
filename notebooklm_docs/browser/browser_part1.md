@@ -1,18 +1,18 @@
 # Zscaler Help — Zero Trust Browser (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-07 12:05 UTC
+Generated: 2026-12-14 18:01 UTC
 Articles in this file: 66
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-browser/about-isolation-banner-notifications-internet-and-saas","lastmod":"2026-11-23T15:15Z","nid":"1539922"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-browser/about-isolation-banner-notifications-internet-and-saas","lastmod":"2026-12-07T20:06Z","nid":"1539922"} -->
 ## About Isolation Banner Notifications for Internet & SaaS
 
 - Source: https://help.zscaler.com/zero-trust-browser/about-isolation-banner-notifications-internet-and-saas
 - Product: Zero Trust Browser
 - Path: Zero Trust Browser Help > Cloud Browser > Profiles > Banner Notifications > Internet & SaaS Banner Notifications > About Isolation Banner Notifications for Internet & SaaS
-- Last modified: 2026-11-23T15:15Z
+- Last modified: 2026-12-07T20:06Z
 - Summary: Information about end-user banner notifications for Zero Trust Browser in Internet & SaaS.
 
 When a user in your organization enters an isolated session, a notification appears to them in the web browser. This end-user notification can be customized to align with an organization's look and feel.
@@ -38,13 +38,13 @@ On the Isolation Banners page (Zero Trust Browser > Browser Isolation Internet A
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-browser/about-isolation-banner-notifications-private-access","lastmod":"2026-11-23T15:18Z","nid":"1539923"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-browser/about-isolation-banner-notifications-private-access","lastmod":"2026-12-07T20:06Z","nid":"1539923"} -->
 ## About Isolation Banner Notifications for Private Access
 
 - Source: https://help.zscaler.com/zero-trust-browser/about-isolation-banner-notifications-private-access
 - Product: Zero Trust Browser
 - Path: Zero Trust Browser Help > Cloud Browser > Profiles > Banner Notifications > Private Access Banner Notifications > About Isolation Banner Notifications for Private Access
-- Last modified: 2026-11-23T15:18Z
+- Last modified: 2026-12-07T20:06Z
 - Summary: Information about end-user banner notifications for Zero Trust Browser in Private Access.
 
 When a user in your organization enters an isolated session, a notification appears to them in the web browser. This end-user notification can be customized to align with an organization's look and feel.
@@ -380,13 +380,13 @@ You can email Zscaler Support with the Network Latency report attached and note 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-browser/adding-banner-theme-isolation-end-user-notification-internet-and-saas","lastmod":"2026-11-23T15:15Z","nid":"1447376"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-browser/adding-banner-theme-isolation-end-user-notification-internet-and-saas","lastmod":"2026-12-07T20:06Z","nid":"1447376"} -->
 ## Adding a Banner Theme for the Isolation End-User Notification in Internet & SaaS
 
 - Source: https://help.zscaler.com/zero-trust-browser/adding-banner-theme-isolation-end-user-notification-internet-and-saas
 - Product: Zero Trust Browser
 - Path: Zero Trust Browser Help > Cloud Browser > Profiles > Banner Notifications > Internet & SaaS Banner Notifications > Adding a Banner Theme for the Isolation End-User Notification in Internet & SaaS
-- Last modified: 2026-11-23T15:15Z
+- Last modified: 2026-12-07T20:06Z
 - Summary: How to add a banner theme for isolation end-user notifications in Internet & SaaS.
 
 End-user notification banner themes are assigned to individual isolation profiles for users to see a message display upon entering and isolated session. They are selected for profiles during profile configuration. To learn more, see [About Isolation Banner Notifications for Internet & SaaS](https://help.zscaler.com/zero-trust-browser/about-isolation-banner-notifications-internet-and-saas) and [Creating Isolation Profiles for Internet & SaaS](https://help.zscaler.com/zero-trust-browser/creating-isolation-profiles-for-internet-and-saas).
@@ -415,13 +415,13 @@ To add a banner theme:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-browser/adding-banner-theme-isolation-end-user-notification-private-access","lastmod":"2026-11-23T15:17Z","nid":"1450606"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-browser/adding-banner-theme-isolation-end-user-notification-private-access","lastmod":"2026-12-07T20:06Z","nid":"1450606"} -->
 ## Adding a Banner Theme for the Isolation End-User Notification in Private Access
 
 - Source: https://help.zscaler.com/zero-trust-browser/adding-banner-theme-isolation-end-user-notification-private-access
 - Product: Zero Trust Browser
 - Path: Zero Trust Browser Help > Cloud Browser > Profiles > Banner Notifications > Private Access Banner Notifications > Adding a Banner Theme for the Isolation End-User Notification in Private Access
-- Last modified: 2026-11-23T15:17Z
+- Last modified: 2026-12-07T20:06Z
 - Summary: How to add a banner theme for the Isolation end-user notification in Private Access.
 
 When a user in your organization enters an isolated session, a notification appears to them in the web browser. This end-user notification can be customized to align with an organization's look and feel.
@@ -993,13 +993,13 @@ You can use this isolation profile to create a policy in Internet & SaaS to allo
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-browser/creating-isolation-profiles-for-private-access","lastmod":"2026-11-23T15:11Z","nid":"1447731"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-browser/creating-isolation-profiles-for-private-access","lastmod":"2026-12-07T20:06Z","nid":"1447731"} -->
 ## Creating Isolation Profiles for Private Access
 
 - Source: https://help.zscaler.com/zero-trust-browser/creating-isolation-profiles-for-private-access
 - Product: Zero Trust Browser
 - Path: Zero Trust Browser Help > Cloud Browser > Profiles > Private Access Profiles > Creating Isolation Profiles for Private Access
-- Last modified: 2026-11-23T15:11Z
+- Last modified: 2026-12-07T20:06Z
 - Summary: How to create an isolation profile for Private Access.
 
 Isolation profiles are an important part of using Zero Trust Browser with Private Access (ZPA). They are part of the steps needed when configuring an Isolation policy. To learn more, see [About Isolation Profiles for Private Access](https://help.zscaler.com/zero-trust-browser/about-isolation-profiles-private-access) and [About Isolation Policy](https://help.zscaler.com/zpa/about-isolation-policy).
@@ -1108,13 +1108,13 @@ To learn more about enabling security controls and configuring isolation profile
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-browser/deleting-banner-theme-isolation-end-user-notification-internet-and-saas","lastmod":"2026-11-23T15:16Z","nid":"1447381"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-browser/deleting-banner-theme-isolation-end-user-notification-internet-and-saas","lastmod":"2026-12-07T20:06Z","nid":"1447381"} -->
 ## Deleting a Banner Theme for the Isolation End-User Notification in Internet & SaaS
 
 - Source: https://help.zscaler.com/zero-trust-browser/deleting-banner-theme-isolation-end-user-notification-internet-and-saas
 - Product: Zero Trust Browser
 - Path: Zero Trust Browser Help > Cloud Browser > Profiles > Banner Notifications > Internet & SaaS Banner Notifications > Deleting a Banner Theme for the Isolation End-User Notification in Internet & SaaS
-- Last modified: 2026-11-23T15:16Z
+- Last modified: 2026-12-07T20:06Z
 - Summary: How to delete a banner theme for the Isolation end-user notification in Internet & SaaS.
 
 Admins manage the [banner themes](https://help.zscaler.com/zero-trust-browser/adding-banner-theme-isolation-end-user-notification-internet-and-saas) for the isolation session's end-user notification. You can delete any banner theme except the Default.
@@ -1135,13 +1135,13 @@ To delete a banner theme:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-browser/deleting-banner-theme-isolation-end-user-notification-private-access","lastmod":"2026-11-23T15:17Z","nid":"1450616"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-browser/deleting-banner-theme-isolation-end-user-notification-private-access","lastmod":"2026-12-07T20:06Z","nid":"1450616"} -->
 ## Deleting a Banner Theme for the Isolation End-User Notification in Private Access
 
 - Source: https://help.zscaler.com/zero-trust-browser/deleting-banner-theme-isolation-end-user-notification-private-access
 - Product: Zero Trust Browser
 - Path: Zero Trust Browser Help > Cloud Browser > Profiles > Banner Notifications > Private Access Banner Notifications > Deleting a Banner Theme for the Isolation End-User Notification in Private Access
-- Last modified: 2026-11-23T15:17Z
+- Last modified: 2026-12-07T20:06Z
 - Summary: How to delete a banner theme for the isolation end-user notification in Private Access.
 
 Admins manage the [banner themes](https://help.zscaler.com/zero-trust-browser/about-isolation-banner-notifications-private-access) for the isolation session's end-user notification. You can delete any banner theme except the Default.
@@ -1161,13 +1161,13 @@ To delete a banner theme:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-browser/deleting-isolation-profile-internet-and-saas","lastmod":"2026-11-23T15:10Z","nid":"1447281"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-browser/deleting-isolation-profile-internet-and-saas","lastmod":"2026-12-07T20:06Z","nid":"1447281"} -->
 ## Deleting an Isolation Profile for Internet & SaaS
 
 - Source: https://help.zscaler.com/zero-trust-browser/deleting-isolation-profile-internet-and-saas
 - Product: Zero Trust Browser
 - Path: Zero Trust Browser Help > Cloud Browser > Profiles > Internet & SaaS Profiles > Deleting an Isolation Profile for Internet & SaaS
-- Last modified: 2026-11-23T15:10Z
+- Last modified: 2026-12-07T20:06Z
 - Summary: How to delete an isolation profile for Internet & SaaS.
 
 After [creating an isolation profile for Internet & SaaS (ZIA)](https://help.zscaler.com/zero-trust-browser/creating-isolation-profiles-for-internet-and-saas), you can [edit](https://help.zscaler.com/zero-trust-browser/editing-your-isolation-profile-internet-and-saas) or delete the profile at any time.
@@ -1273,13 +1273,13 @@ To delete a root certificate:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-browser/editing-banner-theme-isolation-end-user-notification-internet-and-saas","lastmod":"2026-11-23T15:16Z","nid":"1447371"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-browser/editing-banner-theme-isolation-end-user-notification-internet-and-saas","lastmod":"2026-12-07T20:06Z","nid":"1447371"} -->
 ## Editing a Banner Theme for the Isolation End-User Notification in Internet & SaaS
 
 - Source: https://help.zscaler.com/zero-trust-browser/editing-banner-theme-isolation-end-user-notification-internet-and-saas
 - Product: Zero Trust Browser
 - Path: Zero Trust Browser Help > Cloud Browser > Profiles > Banner Notifications > Internet & SaaS Banner Notifications > Editing a Banner Theme for the Isolation End-User Notification in Internet & SaaS
-- Last modified: 2026-11-23T15:16Z
+- Last modified: 2026-12-07T20:06Z
 - Summary: How to edit a banner theme for the isolation end-user notification in Internet & SaaS.
 
 Admins can choose an end-user notification from the available banner themes when [creating](https://help.zscaler.com/zero-trust-browser/creating-isolation-profiles-for-internet-and-saas) or [editing an isolation profile](https://help.zscaler.com/zero-trust-browser/editing-isolation-profile-internet-and-saas). They can also [add](https://help.zscaler.com/zero-trust-browser/adding-banner-theme-isolation-end-user-notification-internet-and-saas) and edit banner themes. The Default banner theme is automatically applied to all the isolation profiles in your organization, unless you edit a specific profile to have a different banner theme. You cannot delete the Default banner theme, but you can edit it.
@@ -1296,13 +1296,13 @@ To edit a banner theme:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-browser/editing-banner-theme-isolation-end-user-notification-private-access","lastmod":"2026-11-23T15:17Z","nid":"1450611"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-browser/editing-banner-theme-isolation-end-user-notification-private-access","lastmod":"2026-12-07T20:06Z","nid":"1450611"} -->
 ## Editing a Banner Theme for the Isolation End-User Notification in Private Access
 
 - Source: https://help.zscaler.com/zero-trust-browser/editing-banner-theme-isolation-end-user-notification-private-access
 - Product: Zero Trust Browser
 - Path: Zero Trust Browser Help > Cloud Browser > Profiles > Banner Notifications > Private Access Banner Notifications > Editing a Banner Theme for the Isolation End-User Notification in Private Access
-- Last modified: 2026-11-23T15:17Z
+- Last modified: 2026-12-07T20:06Z
 - Summary: How to edit a banner theme for the Isolation end-user notification in Private Access.
 
 The Default banner theme is automatically applied to all the isolation profiles in your organization, unless you edit a specific profile to have a different banner theme. You cannot delete the Default banner theme, but you can edit it or edit an existing theme.
@@ -1365,13 +1365,13 @@ You can use this isolation profile to create policies in Internet & SaaS integra
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-browser/editing-isolation-profile-private-access","lastmod":"2026-11-23T15:12Z","nid":"1450576"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-browser/editing-isolation-profile-private-access","lastmod":"2026-12-07T20:06Z","nid":"1450576"} -->
 ## Editing an Isolation Profile for Private Access
 
 - Source: https://help.zscaler.com/zero-trust-browser/editing-isolation-profile-private-access
 - Product: Zero Trust Browser
 - Path: Zero Trust Browser Help > Cloud Browser > Profiles > Private Access Profiles > Editing an Isolation Profile for Private Access
-- Last modified: 2026-11-23T15:12Z
+- Last modified: 2026-12-07T20:06Z
 - Summary: How to edit an isolation profile for Private Access.
 
 After [creating a Private Access (ZPA) isolation profile](https://help.zscaler.com/zero-trust-browser/creating-isolation-profiles-for-private-access), you can edit the profile at any time.
@@ -1964,13 +1964,13 @@ To get Enterprise Browser, contact Zscaler Support. For deployment information, 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-browser/understanding-enterprise-browser-mobile","lastmod":"2026-10-30T06:53Z","nid":"1546247"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-browser/understanding-enterprise-browser-mobile","lastmod":"2026-12-11T06:06Z","nid":"1546247"} -->
 ## Understanding Enterprise Browser for Mobile
 
 - Source: https://help.zscaler.com/zero-trust-browser/understanding-enterprise-browser-mobile
 - Product: Zero Trust Browser
 - Path: Zero Trust Browser Help > Enterprise Browser > Understanding Enterprise Browser for Mobile
-- Last modified: 2026-10-30T06:53Z
+- Last modified: 2026-12-11T06:06Z
 - Summary: Information about Enterprise Browser for Mobile.
 
 Enterprise Browser for Zero Trust Browser is available as a native mobile application for iOS, iPadOS, and Android.
@@ -2169,13 +2169,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-browser/using-browser-extensions-isolation","lastmod":"2026-11-06T07:20Z","nid":"1542899"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-browser/using-browser-extensions-isolation","lastmod":"2026-12-11T06:06Z","nid":"1542899"} -->
 ## Using Browser Extensions in Isolation
 
 - Source: https://help.zscaler.com/zero-trust-browser/using-browser-extensions-isolation
 - Product: Zero Trust Browser
 - Path: Zero Trust Browser Help > Cloud Browser > End User Isolation Experience > Using Browser Extensions in Isolation
-- Last modified: 2026-11-06T07:20Z
+- Last modified: 2026-12-11T06:06Z
 - Summary: Information about using browser extensions in an isolation session for Zero Trust Browser.
 
 Zero Trust Browser supports the use of select browser extensions during an isolation session. Browser extensions such as password managers (e.g., 1Password), Grammarly, and the Okta Browser Plugin play a critical role in key use cases like login assistance, customer support, and credential management. For example, browser extensions can securely prepopulate usernames and passwords for contractors accessing sensitive applications, ensuring secure access without exposing credentials. Similarly, tools like Grammarly support effective communication in scenarios such as call center operations.
@@ -2471,13 +2471,13 @@ To use Sandbox with Zero Trust Browser:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-browser/using-zero-trust-mode-menu-native-browser-experience","lastmod":"2026-11-23T15:21Z","nid":"1386451"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-browser/using-zero-trust-mode-menu-native-browser-experience","lastmod":"2026-12-11T06:06Z","nid":"1386451"} -->
 ## Using the Zero Trust Mode Menu in Native Browser Experience
 
 - Source: https://help.zscaler.com/zero-trust-browser/using-zero-trust-mode-menu-native-browser-experience
 - Product: Zero Trust Browser
 - Path: Zero Trust Browser Help > Cloud Browser > End User Isolation Experience > Using the Zero Trust Mode Menu in Native Browser Experience
-- Last modified: 2026-11-23T15:21Z
+- Last modified: 2026-12-11T06:06Z
 - Summary: Instructions for using the Zero Trust Mode menu in the native browser experience mode for Zero Trust Browser.
 
 In [Native Browser Experience Mode](https://help.zscaler.com/zero-trust-browser/user-experience-modes-isolation) for Zero Trust Browser, users can opt for a typical browser view while still benefiting from the protection of an isolated session.

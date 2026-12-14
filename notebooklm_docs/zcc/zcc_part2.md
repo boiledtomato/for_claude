@@ -1,7 +1,7 @@
 # Zscaler Help — ZCC — Zscaler Client Connector (part 2)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-07 12:05 UTC
+Generated: 2026-12-14 18:01 UTC
 Articles in this file: 68
 
 ---
@@ -164,13 +164,13 @@ You can install Zscaler Client Connector manually on individual devices or use y
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/supported-parameters-zscaler-client-connector-ios","lastmod":"2026-11-13T17:33Z","nid":"1532151"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/supported-parameters-zscaler-client-connector-ios","lastmod":"2026-12-07T10:24Z","nid":"1532151"} -->
 ## Supported Parameters for Zscaler Client Connector for iOS
 
 - Source: https://help.zscaler.com/zscaler-client-connector/supported-parameters-zscaler-client-connector-ios
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Downloading & Deployment > Zscaler Configuration Parameters for Deployment Guides > Supported Parameters for Zscaler Client Connector for iOS
-- Last modified: 2026-11-13T17:33Z
+- Last modified: 2026-12-07T10:24Z
 - Summary: Configurable Zscaler parameters list for Mobile Device Management (MDM) systems when deploying Zscaler Client Connector for iOS.
 
 This table lists the available parameters for devices running Zscaler Client Connector for iOS. You can preconfigure these parameters when deploying Zscaler Client Connector from a mobile device management (MDM) system.
@@ -203,6 +203,7 @@ To learn more, see:
 | MatchDomainsNoSearch | When enabled, Private Access match domains are not appended as search domains on the device. | `1` = Enable `0`= Disable | For Zscaler Client Connector version 5.0 and later for iOS, the default is 1 (Enabled). |
 | disableCaptivePortalNotification | When enabled, Zscaler Client Connector suppresses notifications when it detects a captive portal. | `1` = Enable `0`= Disable (default) |  |
 | SystemDNSEnabled | Zscaler Client Connector uses this parameter to resolve DNS queries which aren't forwarded to the Zscaler cloud. If Zscaler Client Connector fails to resolve the DNS using the system DNS domain, it falls back to Google DNS. | `1` = Enable `2` = Disable (default) |  |
+| ZpaKeepAliveFrequency | Sets the Private Access tunnel initial keep-alive after an iOS device wakes from sleep. Subsequent keep-alives follow the standard interval. | Integer in seconds. The minimum setting is 2 seconds. The default is 50 seconds, which is the maximum setting. Entering `0` results in default behavior. | This parameter must be configured in the VPN profile. Setting this parameter value to a shorter interval impacts battery usage. |
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -471,13 +472,13 @@ The **Troubleshoot** section includes the following features on Linux devices:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/troubleshooting-zscaler-client-connector-modern-ui","lastmod":"2026-12-04T08:18Z","nid":"1546663"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/troubleshooting-zscaler-client-connector-modern-ui","lastmod":"2026-12-10T06:06Z","nid":"1546663"} -->
 ## Troubleshooting Zscaler Client Connector in the Modern UI
 
 - Source: https://help.zscaler.com/zscaler-client-connector/troubleshooting-zscaler-client-connector-modern-ui
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > End User Guide for the Modern UI > Troubleshooting Zscaler Client Connector in the Modern UI
-- Last modified: 2026-12-04T08:18Z
+- Last modified: 2026-12-10T06:06Z
 - Summary: Information on the Troubleshooting window of Zscaler Client Connector.
 
 This article details the Troubleshooting page features of Zscaler Client Connector on different OSs:
@@ -582,7 +583,7 @@ The Troubleshooting page includes the following features on Android devices:
 
 [Image: Actions you can perform on the Zscaler Client Connector Troubleshooting screen for Android devices]
 
-## Troubleshooting
+## Logs
 
 This section displays the following log options:
 
@@ -608,7 +609,7 @@ The Troubleshooting page includes the following features on Android on ChromeOS 
 
 [Image: Actions you can perform on the Zscaler Client Connector Troubleshooting screen for ChromeOS devices]
 
-## Troubleshooting
+## Logs
 
 This section displays the following troubleshooting information:
 
@@ -3108,13 +3109,13 @@ This section displays the following traffic statistics:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/viewing-information-about-private-access-zscaler-client-connector-modern-ui","lastmod":"2026-12-03T18:02Z","nid":"1546638"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/viewing-information-about-private-access-zscaler-client-connector-modern-ui","lastmod":"2026-12-10T06:06Z","nid":"1546638"} -->
 ## Viewing Information About Private Access on Zscaler Client Connector in the Modern UI
 
 - Source: https://help.zscaler.com/zscaler-client-connector/viewing-information-about-private-access-zscaler-client-connector-modern-ui
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > End User Guide for the Modern UI > Viewing Information About Private Access on Zscaler Client Connector in the Modern UI
-- Last modified: 2026-12-03T18:02Z
+- Last modified: 2026-12-10T06:06Z
 - Summary: Information on the Private Access window on Zscaler Client Connector.
 
 This article provides an overview of the Private Access(ZPA) window of Zscaler Client Connector for different OSs. This screen features connectivity information and traffic statistics for [Private Access](https://help.zscaler.com/zpa/what-zscaler-private-access).
@@ -3812,13 +3813,13 @@ This article provides a summary of all new features and enhancements released pe
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/zdx-module-release-summary-2026","lastmod":"2026-12-04T10:11Z","nid":"1534304"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/zdx-module-release-summary-2026","lastmod":"2026-12-09T10:47Z","nid":"1534304"} -->
 ## ZDX Module Release Summary (2026)
 
 - Source: https://help.zscaler.com/zscaler-client-connector/zdx-module-release-summary-2026
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Release Notes > Zscaler Client Connector - ZDX Module Release Notes (per OS) > ZDX Module Release Summary (2026)
-- Last modified: 2026-12-04T10:11Z
+- Last modified: 2026-12-09T10:47Z
 - Summary: Zscaler Client Connector ZDX module summary for updates deployed, per OS and version, in 2026.
 
 This article provides a summary of all new features and enhancements released per operating system (OS) for the Zscaler Digital Experience (ZDX) Module in the Zscaler Client Connector app.
@@ -4338,13 +4339,13 @@ The table below provides a list of error messages your users might see for Zscal
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/zscaler-client-connector-processes-allowlist","lastmod":"2026-12-06T06:06Z","nid":"1285511"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/zscaler-client-connector-processes-allowlist","lastmod":"2026-12-13T06:06Z","nid":"1285511"} -->
 ## Zscaler Client Connector Processes to Allowlist
 
 - Source: https://help.zscaler.com/zscaler-client-connector/zscaler-client-connector-processes-allowlist
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Interoperability > Zscaler Client Connector Processes to Allowlist
-- Last modified: 2026-12-06T06:06Z
+- Last modified: 2026-12-13T06:06Z
 - Summary: Information on Zscaler Client Connector binaries and processes that the users' devices should allowlist.
 
 Zscaler recommends that your users' devices have inbound rules that allow the Zscaler Client Connector binaries and processes.

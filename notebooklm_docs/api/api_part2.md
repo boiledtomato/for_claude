@@ -1,7 +1,7 @@
 # Zscaler Help — API / SDK (part 2)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-07 12:05 UTC
+Generated: 2026-12-14 18:01 UTC
 Articles in this file: 92
 
 ---
@@ -2966,13 +2966,13 @@ A successful response returns code 204. To learn more, see [API Response Codes a
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-timeout-policies-using-api","lastmod":"2026-01-23T15:55Z","nid":"1484806"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-timeout-policies-using-api","lastmod":"2026-12-07T14:35Z","nid":"1484806"} -->
 ## Configuring Timeout Policies Using API
 
 - Source: https://help.zscaler.com/legacy-apis/configuring-timeout-policies-using-api
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Configuring Timeout Policies Using API
-- Last modified: 2026-01-23T15:55Z
+- Last modified: 2026-12-07T14:35Z
 - Summary: Information about the timeout policy use cases applicable to the Zscaler Private Access (ZPA) cloud service API.
 
 This article provides information on managing Zscaler Private Access (ZPA) timeout policy use cases using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).
@@ -9516,13 +9516,13 @@ Retrieves information about the registered device based on the device ID
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/dlp-incidents-workflow-automation-api","lastmod":"2026-11-26T02:27Z","nid":"1451946"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/dlp-incidents-workflow-automation-api","lastmod":"2026-12-11T08:15Z","nid":"1451946"} -->
 ## DLP Incidents
 
 - Source: https://help.zscaler.com/legacy-apis/dlp-incidents-workflow-automation-api
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > Workflow Automation API > API Developer & Reference Guide > Reference Guide > DLP Incidents
-- Last modified: 2026-11-26T02:27Z
+- Last modified: 2026-12-11T08:15Z
 
 Zscaler Workflow Automation - DLP Incident Management API.
 
@@ -9856,10 +9856,11 @@ Gets the evidence URL of the incident. You can use the evidence link to view and
 | `lastUpdatedAt` | string(date-time) | yes |
 | `sourceFirstObservedAt` | string(date-time) | yes |
 | `sourceLastObservedAt` | string | yes |
-| `resolvedAt` | ZSDLPIncidentUserInfo | no |
+| `resolvedAt` | string(date-time) | no |
 | `applicationInfo` | object | no |
 | `contentInfo` | object | no |
 | `networkInfo` | object | no |
+| `userInfo` | ZSDLPIncidentUserInfo | no |
 | `metadataFileUrl` | string | no |
 | `status` | ZSDLPIncidentStatus | no |
 | `resolution` | ZSDLPIncidentResolution | no |
@@ -9871,6 +9872,7 @@ Gets the evidence URL of the incident. You can use the evidence link to view and
 | `incidentGroups` | array<ZSDLPIncidentGroupInfoShort> | no |
 | `dlpIncidentTickets` | array<ZSDLPIncidentTicket> | no |
 | `labels` | array<ZSDLPIncidentLabel> | no |
+| `aiAnalysis` | ZSDLPIncidentAIAnalysis | no |
 
 **`ZSDLPIncidentChangeHistory`**
 
@@ -9965,8 +9967,8 @@ Gets the evidence URL of the incident. You can use the evidence link to view and
 | `dictionariesEmailBody` | array<ZSDLPIncidentMatchingPoliciesDictionary> | no |
 | `enginesEmailSubject` | array<ZSDLPIncidentMatchingPoliciesEngine> | no |
 | `dictionariesEmailSubject` | array<ZSDLPIncidentMatchingPoliciesDictionary> | no |
-| `enginesEmailAttachment` | array<ZSDLPIncidentMatchingPoliciesEngine> | no |
-| `dictionariesEmailAttachment` | array<ZSDLPIncidentMatchingPoliciesDictionary> | no |
+| `enginesEmailAttachment` | object | no |
+| `dictionariesEmailAttachment` | object | no |
 | `enginesPropertiesLocation` | array<ZSDLPIncidentMatchingPoliciesEngine> | no |
 | `dictionaryPropertiesLocation` | array<ZSDLPIncidentMatchingPoliciesDictionary> | no |
 | `dictionariesPropertiesLocation` | array<ZSDLPIncidentMatchingPoliciesDictionary> | no |
@@ -10066,6 +10068,17 @@ Gets the evidence URL of the incident. You can use the evidence link to view and
 | --- | --- | --- |
 | `key` | string | yes |
 | `value` | string | no |
+
+**`ZSDLPIncidentAIAnalysis`**
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `assessment` | ZSDLPIncidentAIAssessment | no |
+| `confidence` | number(double) | no |
+| `reasoning` | string | no |
+| `reasoningTags` | array<string> | no |
+
+- `ZSDLPIncidentAIAssessment`: string (enum: STANDARD, FALSE_POSITIVE)
 
 **`ZSDLPIncidentChange`**
 
@@ -10802,13 +10815,13 @@ Fetches the status of quarantined email release process for the recipients of th
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/emergency-access-user-management","lastmod":"2026-01-06T23:49Z","nid":"1485966"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/emergency-access-user-management","lastmod":"2026-12-07T11:40Z","nid":"1485966"} -->
 ## Emergency Access User Management
 
 - Source: https://help.zscaler.com/legacy-apis/emergency-access-user-management
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Reference Guide > Emergency Access User Management
-- Last modified: 2026-01-06T23:49Z
+- Last modified: 2026-12-07T11:40Z
 
 To access detailed ZPA API documentation, including references and use cases, refer to the [Zscaler Help Portal](/zpa/about-zpa-api).
 
@@ -14475,13 +14488,13 @@ Gets a name and ID dictionary of [time intervals](https://help.zscaler.com/zia/d
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/forwarding-control-policy","lastmod":"2026-12-04T00:46Z","nid":"1468171"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/forwarding-control-policy","lastmod":"2026-12-06T20:18Z","nid":"1468171"} -->
 ## Forwarding Control Policy
 
 - Source: https://help.zscaler.com/legacy-apis/forwarding-control-policy
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZIA API > API Developer & Reference Guide > Reference Guide > Forwarding Control Policy
-- Last modified: 2026-12-04T00:46Z
+- Last modified: 2026-12-06T20:18Z
 
 API Reference Guide for the ZIA Cloud Service and Sandbox Submission APIs
 

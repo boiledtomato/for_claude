@@ -1,7 +1,7 @@
 # Zscaler Help — API / SDK (part 4)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-07 12:05 UTC
+Generated: 2026-12-14 18:01 UTC
 Articles in this file: 42
 
 ---
@@ -1847,13 +1847,13 @@ If you receive a ZDX Score of -1 on the ZDX API, then there is no data available
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/understanding-zia-api","lastmod":"2026-12-02T10:52Z","nid":"1400486"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/understanding-zia-api","lastmod":"2026-12-10T03:21Z","nid":"1400486"} -->
 ## Understanding ZIA APIs
 
 - Source: https://help.zscaler.com/legacy-apis/understanding-zia-api
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZIA API > Understanding ZIA APIs
-- Last modified: 2026-12-02T10:52Z
+- Last modified: 2026-12-10T03:21Z
 - Summary: Introductory information about Zscaler's APIs, which give programmatic access to various Zscaler Internet Access (ZIA) features.
 
 Zscaler Internet Access (ZIA) provides three APIs: the cloud service API, Sandbox Submission API, and 3rd-Party App Governance API. To learn more about authentication, making API calls, and activating configuration changes, see [Getting Started](https://help.zscaler.com/zia/api-getting-started). For detailed information on all available API calls, endpoints, and parameters, see the [Reference Guide](https://help.zscaler.com/zia/about-api). For a table summarizing all available API calls, endpoints, and rate limits, see the [API Rate Limit Summary](https://help.zscaler.com/zia/api-rate-limit-summary). To try out requests and responses for API calls using the Postman app, see [Configuring the Postman REST API Client](https://help.zscaler.com/zia/configuring-postman-rest-api-client).
@@ -2544,13 +2544,13 @@ To learn more, see:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/understanding-zpa-api","lastmod":"2026-12-04T10:20Z","nid":"1484766"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/understanding-zpa-api","lastmod":"2026-12-07T11:44Z","nid":"1484766"} -->
 ## Understanding the ZPA API
 
 - Source: https://help.zscaler.com/legacy-apis/understanding-zpa-api
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZPA API > Understanding the ZPA API
-- Last modified: 2026-12-04T10:20Z
+- Last modified: 2026-12-07T11:44Z
 - Summary: Introductory information about the Zscaler Private Access (ZPA) API, which gives programmatic access to various ZPA features.
 
 The Zscaler Private Access (ZPA) API gives you programmatic access to manage the following ZPA features:
@@ -8752,13 +8752,13 @@ To access detailed ZPA API documentation, including references and use cases, re
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/zscaler-service-endpoints","lastmod":"2026-12-02T10:43Z","nid":"1421001"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/zscaler-service-endpoints","lastmod":"2026-12-10T06:03Z","nid":"1421001"} -->
 ## Zscaler Service Endpoints
 
 - Source: https://help.zscaler.com/legacy-apis/zscaler-service-endpoints
 - Product: Legacy Zscaler APIs
-- Path: Legacy Zscaler APIs Help > ZIA API > Zscaler Data Center VIPs JSON > Zscaler Service Endpoints
-- Last modified: 2026-12-02T10:43Z
+- Path: Legacy Zscaler APIs Help > ZIA API > Zscaler Service Location VIPs JSON > Zscaler Service Endpoints
+- Last modified: 2026-12-10T06:03Z
 - Summary: Information about the various API endpoints offered by Zscaler to deploy the required infrastructure and integrate the Zscaler service with your environment.
 
 This article provides an overview of the various API endpoints offered by Zscaler to enable customers and partners to deploy the required infrastructure and integrate the Zscaler service with their environment. These API endpoints help you automate firewall configuration changes and their propagation in your environments to establish connectivity with the Zscaler cloud infrastructure.

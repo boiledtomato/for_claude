@@ -1,7 +1,7 @@
 # Zscaler Help — ZIA — Internet & SaaS (part 7)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-07 12:05 UTC
+Generated: 2026-12-14 18:01 UTC
 Articles in this file: 95
 
 ---
@@ -1558,8 +1558,8 @@ Ensure that these contacts are always current. You can enter a group email addre
 ## Understanding the Data at Rest Scanning Policy
 
 - Source: https://help.zscaler.com/zia/understanding-data-rest-scanning-policy
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > SaaS Security > Data at Rest Scanning Policies > Understanding the Data at Rest Scanning Policy
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > SaaS Security > Data at Rest Scanning Policies > Understanding the Data at Rest Scanning Policy
 - Last modified: 2026-04-28T07:49Z
 - Summary: How to configure Zscaler SaaS Security Data at Rest Scanning policy, which includes the Data Loss Prevention (DLP) and Malware Detection policies.
 
@@ -2214,8 +2214,8 @@ See image.
 ## Understanding Endpoint Policy Enforcement
 
 - Source: https://help.zscaler.com/zia/understanding-endpoint-policy-enforcement
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Endpoint Data Loss Prevention > Understanding Endpoint Policy Enforcement
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Endpoint Data Loss Prevention > Understanding Endpoint Policy Enforcement
 - Last modified: 2026-07-09T12:30Z
 - Summary: Information on how the Zscaler Endpoint Data Loss Prevention (DLP) uses rules to inspect and enforce policies on the activities that end users take with sensitive data on endpoints.
 
@@ -2342,13 +2342,13 @@ Limitations include:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/understanding-extranet-application-support","lastmod":"2026-12-02T06:13Z","nid":"1508696"} -->
+<!-- ZS-ARTICLE {"url":"/zia/understanding-extranet-application-support","lastmod":"2026-12-09T09:43Z","nid":"1508696"} -->
 ## Understanding Extranet Application Support
 
 - Source: https://help.zscaler.com/zia/understanding-extranet-application-support
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Extranet > Understanding Extranet Application Support
-- Last modified: 2026-12-02T06:13Z
+- Last modified: 2026-12-09T09:43Z
 - Summary: Information on Extranet Application Support and how it is implemented for the Zscaler service.
 
 Zscaler Extranet Application Support leverages both Internet & SaaS (ZIA) and Private Access (ZPA) to provide organizations with a secure way to access resources that are not secured with the Zscaler service. It also allows your business partners to access applications secured with the Zscaler service on your organization's network. This is typically accomplished by building site-to-site VPN tunnels that present several challenges including:
@@ -2376,7 +2376,7 @@ This is the typical traffic flow for users accessing extranet resources:
 4. After DNS resolution, the application payload is sent by the Public Service Edge for Internet & SaaS back to the Public Service Edge for Private Access.
 5. Private Access forwards the application payload to the Zscaler Client Connector user.
 
-[Image: Flow diagram for organization to partner resource access]
+[Image: Extranet organization to partner traffic flow]
 
 This is the typical traffic flow for partners accessing resources on your organization's network:
 
@@ -2386,7 +2386,7 @@ This is the typical traffic flow for partners accessing resources on your organi
 4. The partner user's traffic is inspected by Internet & SaaS policies and validated by the Private Access access policy.
 5. The application is delivered to the partner from your organization's service location through the App Connector, ZTE, and IPSec tunnel.
 
-[Image: Flow diagram for partner to organization resource access]
+[Image: Extranet partner to organization traffic flow]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -2444,8 +2444,8 @@ The following table lists the features and functionalities offered by Standard a
 ## Understanding FTP Control
 
 - Source: https://help.zscaler.com/zia/understanding-ftp-control
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Firewall > FTP Control > Understanding FTP Control
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Firewall > FTP Control > Understanding FTP Control
 - Last modified: 2026-11-09T11:00Z
 - Summary: Information about FTP Control supported by Internet & SaaS (ZIA) that provides additional control over your FTP traffic.
 
@@ -2703,8 +2703,8 @@ The following are a few benefits of using a GeoIP address:
 ## Understanding Global Public Service Edges for Internet & SaaS
 
 - Source: https://help.zscaler.com/zia/understanding-global-public-service-edges-internet-saas
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Traffic Forwarding > Service Edges > Public Service Edge > Understanding Global Public Service Edges for Internet & SaaS
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Service Edges > Public Service Edge > Understanding Global Public Service Edges for Internet & SaaS
 - Last modified: 2026-10-12T21:06Z
 - Summary: Information on Global Public Service Edges for Internet & SaaS (ZIA).
 
@@ -2760,8 +2760,8 @@ return "PROXY ${COUNTRY_GATEWAY_FX}:80; PROXY ${COUNTRY_SECONDARY_GATEWAY_FX}:80
 ## Understanding ICAP Communication Between Zscaler and DLP Servers
 
 - Source: https://help.zscaler.com/zia/understanding-icap-communication-between-zscaler-and-dlp-servers
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Data Loss Prevention > DLP Incident Receiver > Understanding ICAP Communication Between Zscaler and DLP Servers
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Incident Receiver > Understanding ICAP Communication Between Zscaler and DLP Servers
 - Last modified: 2026-10-08T21:06Z
 - Summary: How to enable ICAP communication between Zscaler and an organization's Data Loss Prevention (DLP) server by configuring for enabling secure or unencrypted ICAP.
 
@@ -2821,8 +2821,8 @@ The following diagram illustrates how the Zscaler service handles user authentic
 ## Understanding IPSec VPNs
 
 - Source: https://help.zscaler.com/zia/understanding-ipsec-vpns
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Traffic Forwarding > IPSec > Understanding IPSec VPNs
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > IPSec > Understanding IPSec VPNs
 - Last modified: 2026-07-16T05:42Z
 - Summary: Information on Internet Security Protocols (IPSec) for Virtual Private Networks (VPNs) and the Zscaler-supported IPSec VPN parameters.
 
@@ -3319,8 +3319,8 @@ In addition, the [Nanolog Streaming Service (NSS)](https://help.zscaler.com/zia/
 ## Understanding JWT Authentication
 
 - Source: https://help.zscaler.com/zia/understanding-jwt-authentication
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > User Management & Authentication Settings > JWT Authentication > Understanding JWT Authentication
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > JWT Authentication > Understanding JWT Authentication
 - Last modified: 2026-06-02T05:29Z
 - Summary: Information on using JSON Web Token (JWT) authentication for Internet & SaaS.
 
@@ -4295,13 +4295,13 @@ By default, if a user requests a cloud app that you explicitly allow with Cloud 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/understanding-post-quantum-cryptography-visibility-report","lastmod":"2026-10-26T21:06Z","nid":"1532146"} -->
+<!-- ZS-ARTICLE {"url":"/zia/understanding-post-quantum-cryptography-visibility-report","lastmod":"2026-12-09T09:13Z","nid":"1532146"} -->
 ## Understanding the Post-Quantum Cryptography Visibility Report
 
 - Source: https://help.zscaler.com/zia/understanding-post-quantum-cryptography-visibility-report
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > Understanding the Post-Quantum Cryptography Visibility Report
-- Last modified: 2026-10-26T21:06Z
+- Last modified: 2026-12-09T09:13Z
 - Summary: Information on Post-Quantum Cryptography and key features and benefits of PQC logging in the Zscaler Admin Console.
 
 Quantum computers pose a significant future threat to current cryptographic systems used in TLS, SSH, and IPSec, enabling adversaries to store encrypted data today and decrypt it later. This is driving a global push for Post-Quantum Cryptography (PQC). PQC is a new class of cryptographic algorithms designed to protect data and communications against potential attacks from advanced, large-scale quantum computers. Organizations require visibility into traffic flows to determine PQC compliance and readiness.
@@ -4345,13 +4345,13 @@ To learn more about how to view and analyze the Post-Quantum Visibility Report, 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/understanding-predefined-dlp-dictionaries","lastmod":"2026-12-06T06:06Z","nid":"1447026"} -->
+<!-- ZS-ARTICLE {"url":"/zia/understanding-predefined-dlp-dictionaries","lastmod":"2026-12-13T06:06Z","nid":"1447026"} -->
 ## Understanding Predefined DLP Dictionaries
 
 - Source: https://help.zscaler.com/zia/understanding-predefined-dlp-dictionaries
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Dictionaries & Engines > Understanding Predefined DLP Dictionaries
-- Last modified: 2026-12-06T06:06Z
+- Last modified: 2026-12-13T06:06Z
 - Summary: Information about the predefined Data Loss Prevention (DLP) dictionaries in the Zscaler Admin Console.
 
 Zscaler provides the following Data Loss Prevention (DLP) dictionaries. Dictionaries marked with an asterisk (*) are *not*supported for Endpoint Data Loss Prevention (DLP). To learn more, see [About Endpoint DLP](https://help.zscaler.com/zia/about-endpoint-dlp). To learn more about configuring predefined DLP dictionaries, see [Editing Predefined DLP Dictionaries](https://help.zscaler.com/zia/editing-predefined-dlp-dictionaries).
@@ -6902,8 +6902,8 @@ Lower bandwidths can be considered as exceptions.
 ## Understanding User Provisioning and Authentication
 
 - Source: https://help.zscaler.com/zia/understanding-provisioning-authenticating-users
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > User Management & Authentication Settings > Understanding User Provisioning and Authentication
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > Understanding User Provisioning and Authentication
 - Last modified: 2026-08-07T13:04Z
 - Summary: Information on provisioning and authenticating users for the Zscaler service.
 
@@ -6956,8 +6956,8 @@ The following diagram illustrates how Public Service Edges handle HTTP traffic f
 ## Understanding Proxy Mode
 
 - Source: https://help.zscaler.com/zia/understanding-proxy-mode
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Traffic Forwarding > Understanding Proxy Mode
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Understanding Proxy Mode
 - Last modified: 2026-05-21T21:06Z
 - Summary: Information on proxy modes that are supported by Zscaler service for traffic forwarding.
 
@@ -7070,8 +7070,8 @@ You can configure SSPM while onboarding tenants for the following SaaS applicati
 ## Understanding SaaS Security Scan Schedules
 
 - Source: https://help.zscaler.com/zia/understanding-saas-security-scan-schedules
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > SaaS Security > Data at Rest Scanning Policies > Understanding SaaS Security Scan Schedules
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > SaaS Security > Data at Rest Scanning Policies > Understanding SaaS Security Scan Schedules
 - Last modified: 2026-08-27T00:12Z
 - Summary: Information about the Zscaler SaaS Security API scan schedules, including how to configure and use them.
 
@@ -7349,8 +7349,8 @@ The following is a list of supported activities for SaaS Security applications:
 ## Understanding SAML
 
 - Source: https://help.zscaler.com/zia/understanding-saml
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > User Management & Authentication Settings > SAML & SCIM > Understanding SAML
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > SAML & SCIM > Understanding SAML
 - Last modified: 2026-07-14T09:51Z
 - Summary: Information on Security Assertion Markup Language (SAML) and how it can be used to provision and authenticate users in the Zscaler service.
 
@@ -7572,13 +7572,13 @@ Zscaler supports only SCIM version 2.0 and SAML must be used as your authenticat
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/understanding-sharing-files-externally","lastmod":"2026-11-02T07:50Z","nid":"1547095"} -->
+<!-- ZS-ARTICLE {"url":"/zia/understanding-sharing-files-externally","lastmod":"2026-12-07T22:49Z","nid":"1547095"} -->
 ## Understanding Sharing Files Externally
 
 - Source: https://help.zscaler.com/zia/understanding-sharing-files-externally
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > Sensitive Information > Understanding Sharing Files Externally
-- Last modified: 2026-11-02T07:50Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > Sensitive Information > Understanding Sharing Files Externally
+- Last modified: 2026-12-07T22:49Z
 - Summary: This article describes the Share File Externally workflow in the Endpoint Data Scan page in Endpoint Data Scan.
 
 The Sharing Files Externally workflow can be broken down as follows:
@@ -7605,7 +7605,7 @@ The Sharing Files Externally workflow can be broken down as follows:
   3. Monitor all decryption attempts and successful access events.
   4. Revoke access to any file at any time by deleting it from the list or editing the authorized recipient list.
 
-[Image: Download the Zscaler Secure File Viewer Tool to access the protected files.]
+[Image: Download the Zscaler Secure File Viewer Tool to access the protected files]
 
 [Image: Secure File for External Sharing protects the file from inadvertent sharing of sensitive files.]
 <!-- /ZS-ARTICLE -->
@@ -7616,8 +7616,8 @@ The Sharing Files Externally workflow can be broken down as follows:
 ## Understanding Source IP Anchoring
 
 - Source: https://help.zscaler.com/zia/understanding-source-ip-anchoring
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Forwarding Control > Dedicated IP > Customer-Managed Dedicated IP (Source IP Anchoring) > Understanding Source IP Anchoring
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Forwarding Control > Dedicated IP > Customer-Managed Dedicated IP (Source IP Anchoring) > Understanding Source IP Anchoring
 - Last modified: 2026-06-18T12:38Z
 - Summary: Information about Source IP Anchoring in Zscaler Admin Console.
 
@@ -7912,8 +7912,8 @@ If you want your web traffic to be forwarded to certain Public Service Edges and
 ## Understanding Sublocations
 
 - Source: https://help.zscaler.com/zia/understanding-sublocations
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Traffic Forwarding > Location Management > Understanding Sublocations
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Location Management > Understanding Sublocations
 - Last modified: 2026-10-15T00:34Z
 - Summary: Information on sublocations and how they are used within the Zscaler service.
 
@@ -8220,8 +8220,8 @@ Data Loss Prevention (DLP) policy allows you to monitor, detect, and prevent the
 ## Understanding Workload Groups
 
 - Source: https://help.zscaler.com/zia/understanding-workload-groups
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Workload Groups > Understanding Workload Groups
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Workload Groups > Understanding Workload Groups
 - Last modified: 2026-07-15T21:06Z
 - Summary: Information on what is a workload group in the Zscaler Admin Console.
 
@@ -8337,8 +8337,8 @@ An organization is provisioned on one cloud and its traffic is processed by that
 ## Understanding Zscaler Cookies
 
 - Source: https://help.zscaler.com/zia/understanding-zscaler-cookies
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > User Management & Authentication Settings > Understanding Zscaler Cookies
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > Understanding Zscaler Cookies
 - Last modified: 2026-06-17T08:14Z
 - Summary: Information on the different cookies the Zscaler service uses.
 
@@ -8432,13 +8432,13 @@ For prerequisites and limitations, see [Understanding Business Continuity](https
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/understanding-zscaler-managed-dedicated-ip","lastmod":"2026-12-02T06:15Z","nid":"1468221"} -->
+<!-- ZS-ARTICLE {"url":"/zia/understanding-zscaler-managed-dedicated-ip","lastmod":"2026-12-11T08:57Z","nid":"1468221"} -->
 ## Understanding Zscaler-Managed Dedicated IP
 
 - Source: https://help.zscaler.com/zia/understanding-zscaler-managed-dedicated-ip
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Forwarding Control > Dedicated IP > Zscaler-Managed Dedicated IP > Understanding Zscaler-Managed Dedicated IP
-- Last modified: 2026-12-02T06:15Z
+- Last modified: 2026-12-11T08:57Z
 - Summary: Information on Zscaler's cloud-based service that allows organizations to obtain IP addresses managed by Zscaler and use them as their dedicated source IP address for applications.
 
 Zscaler's customers often access destinations that require traffic to egress from a specific IP address that is unique to the organization for authentication. However, when the traffic is forwarded through Zscaler, the client IP address reaching the destination is replaced with a Zscaler IP address, which leads to the traffic being blocked. In such scenarios, organizations might have to risk bypassing some traffic from the Zscaler service, creating a security gap.
@@ -8454,6 +8454,8 @@ To enable dedicated IP addresses for your tenant, follow these steps:
 5. [Configure dedicated IP forwarding policies](https://help.zscaler.com/zia/configuring-forwarding-policy#dedicated-Ip) and specify all the criteria to be met for forwarding the traffic. Choose the appropriate dedicated IP gateway configured in the previous step to forward traffic using your dedicated egress source IP addresses.
 
 Zscaler recommends subscribing to the Dedicated IP service at a minimum of two Zscaler service locations for redundancy.
+
+Zscaler-Managed Dedicated IPs are not offered in China. For users in China, use the [China Premium and China Premium Plus services](https://help.zscaler.com/zia/managing-internet-saas-use-china). Contact your Zscaler Account team for more information.
 
 You can view the IP addresses provisioned for your organization on the Infrastructure > Internet & SaaS > Network Policies > Dedicated IP > IP Addresses page in the Zscaler Admin Console. Configure granular [forwarding policies](https://help.zscaler.com/zia/configuring-forwarding-policy) in the Zscaler Admin Console to forward traffic using the dedicated IP addresses. Zscaler ensures the traffic is secure and that the source IP address is a dedicated IP address assigned to you.
 <!-- /ZS-ARTICLE -->
@@ -8509,8 +8511,8 @@ You can revert the finding to its default status by setting the status back to *
 ## Updating the App Risk Score
 
 - Source: https://help.zscaler.com/zia/updating-app-risk-score
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > SaaS Security > 3rd-Party App Governance > Using 3rd-Party App Governance > Updating the App Risk Score
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > SaaS Security > 3rd-Party App Governance > Using 3rd-Party App Governance > Updating the App Risk Score
 - Last modified: 2025-10-17T05:18Z
 - Summary: How to update the risk score for an app.
 
@@ -8779,8 +8781,8 @@ With Zscaler Internet Access (ZIA), you can enable zero trust access to internet
 ## Using Custom PAC Files to Forward Traffic to Internet & SaaS
 
 - Source: https://help.zscaler.com/zia/using-custom-pac-file-forward-traffic-internet-saas
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Traffic Forwarding > PAC Files > Using PAC Files > Using Custom PAC Files to Forward Traffic to Internet & SaaS
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > PAC Files > Using PAC Files > Using Custom PAC Files to Forward Traffic to Internet & SaaS
 - Last modified: 2026-09-02T07:28Z
 - Summary: How to use a custom PAC file to forward internet traffic to the Internet & SaaS (ZIA).
 
@@ -8989,8 +8991,8 @@ Zscaler offers the following solutions for organizations to use dedicated source
 ## Using Default PAC Files to Forward Traffic to Internet & SaaS
 
 - Source: https://help.zscaler.com/zia/using-default-pac-files-forward-traffic-internet-saas
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Traffic Forwarding > PAC Files > Using PAC Files > Using Default PAC Files to Forward Traffic to Internet & SaaS
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > PAC Files > Using PAC Files > Using Default PAC Files to Forward Traffic to Internet & SaaS
 - Last modified: 2026-10-28T11:56Z
 - Summary: How to use default PAC files to forward traffic to Internet & SaaS (ZIA).
 
@@ -9052,13 +9054,13 @@ To use the default Kerberos PAC file hosted by the Zscaler service:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/using-external-load-balancer-virtual-service-edge-clusters-internet-saas","lastmod":"2026-05-01T21:06Z","nid":"1420291"} -->
+<!-- ZS-ARTICLE {"url":"/zia/using-external-load-balancer-virtual-service-edge-clusters-internet-saas","lastmod":"2026-12-08T23:38Z","nid":"1420291"} -->
 ## Using an External Load Balancer with Virtual Service Edge Clusters for Internet & SaaS
 
 - Source: https://help.zscaler.com/zia/using-external-load-balancer-virtual-service-edge-clusters-internet-saas
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Traffic Forwarding > Service Edges > Virtual Service Edge > Using an External Load Balancer with Virtual Service Edge Clusters for Internet & SaaS
-- Last modified: 2026-05-01T21:06Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Service Edges > Virtual Service Edge > Using an External Load Balancer with Virtual Service Edge Clusters for Internet & SaaS
+- Last modified: 2026-12-08T23:38Z
 - Summary: Information about using an external load balancer for Virtual Service Edge clustering for Internet & SaaS (ZIA) instead of the built-in load balancer.
 
 Zscaler recommends deploying Virtual Service Edge for Internet & SaaS (ZIA) in cluster mode with a minimum of two Virtual Service Edges to ensure redundancy. The virtual machine (VM) images include a load balancer (LB) along with the Virtual Service Edge. Zscaler recommends using the built-in LB. The benefits of using the Zscaler built-in LB are:
@@ -9116,8 +9118,8 @@ Updates for Virtual Service Edges in standalone mode using an external LB should
 ## Using PAC Files: Private Service Edge for Internet & SaaS Deployments
 
 - Source: https://help.zscaler.com/zia/using-pac-files-private-service-edge-internet-saas-deployments
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Traffic Forwarding > Service Edges > Using PAC Files: Private Service Edge for Internet & SaaS Deployments
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Service Edges > Using PAC Files: Private Service Edge for Internet & SaaS Deployments
 - Last modified: 2026-10-07T21:06Z
 - Summary: Information on how to use PAC files to forward traffic to Private Service Edge for Internet & SaaS (ZIA).
 
@@ -9164,8 +9166,8 @@ To learn more, see [Writing a PAC File](https://help.zscaler.com/zia/writing-pac
 ## Using the Sandbox Scanning Portal
 
 - Source: https://help.zscaler.com/zia/using-sandbox-scanning-portal
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Sandbox > Using the Sandbox Scanning Portal
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Sandbox > Using the Sandbox Scanning Portal
 - Last modified: 2026-10-29T23:25Z
 - Summary: Information on the Zscaler Sandbox Scanning Portal and how to view the status of files uploaded to the portal.
 
@@ -9448,8 +9450,8 @@ To view the list of supported SSPM policies for each tenant and to manage the st
 ## Viewing the CrowdStrike Endpoint Hits Report
 
 - Source: https://help.zscaler.com/zia/viewing-crowdstrike-endpoint-hits-report
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Partner Integrations > Viewing the CrowdStrike Endpoint Hits Report
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Partner Integrations > Viewing the CrowdStrike Endpoint Hits Report
 - Last modified: 2026-09-24T07:06Z
 - Summary: How to view the CrowdStrike Endpoints Hits report in the Zscaler Admin Console.
 
@@ -9767,13 +9769,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/viewing-post-quantum-cryptography-visibility-report","lastmod":"2026-12-02T21:23Z","nid":"1532188"} -->
+<!-- ZS-ARTICLE {"url":"/zia/viewing-post-quantum-cryptography-visibility-report","lastmod":"2026-12-09T09:14Z","nid":"1532188"} -->
 ## Viewing the Post-Quantum Cryptography Visibility Report
 
 - Source: https://help.zscaler.com/zia/viewing-post-quantum-cryptography-visibility-report
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > Viewing the Post-Quantum Cryptography Visibility Report
-- Last modified: 2026-12-02T21:23Z
+- Last modified: 2026-12-09T09:14Z
 - Summary: Information on the Post-Quantum Cryptography Visibility report on the Interactive Reports page in the Zscaler Admin Console.
 
 To view the [Post-Quantum Cryptography Visibility Report](https://help.zscaler.com/zia/understanding-post-quantum-cryptography-visibility-report), from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Analytics**>**Reports**> **Interactive Reports**> **Standard Reports**> **Web** **Activity**> **Post-Quantum Cryptography Visibility**.
@@ -10220,13 +10222,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/virtual-service-edge-internet-saas-configuration-guide-dual-arm-mode","lastmod":"2026-10-20T21:06Z","nid":"1401151"} -->
+<!-- ZS-ARTICLE {"url":"/zia/virtual-service-edge-internet-saas-configuration-guide-dual-arm-mode","lastmod":"2026-12-09T00:15Z","nid":"1401151"} -->
 ## Virtual Service Edge for Internet & SaaS: Configuration Guide for Dual Arm Mode
 
 - Source: https://help.zscaler.com/zia/virtual-service-edge-internet-saas-configuration-guide-dual-arm-mode
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Service Edges > Virtual Service Edge > Virtual Service Edge for Internet & SaaS: Configuration Guide for Dual Arm Mode
-- Last modified: 2026-10-20T21:06Z
+- Last modified: 2026-12-09T00:15Z
 - Summary: Information on how to create a dual arm configuration for Virtual Service Edges for Internet & SaaS (ZIA).
 
 Use a dual arm configuration for your Virtual Service Edges for Internet & SaaS (ZIA) if you have an environment that requires your Virtual Service Edges to use two zones: a disconnected network or isolate the internet zone from the internal users and another that faces the internet.

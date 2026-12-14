@@ -1,8 +1,8 @@
 # Zscaler Help — Other (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-07 12:05 UTC
-Articles in this file: 81
+Generated: 2026-12-14 18:01 UTC
+Articles in this file: 82
 
 ---
 
@@ -94,51 +94,51 @@ On the Agents page (**Agentic SOC** > **Agents**), you can do the following:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/agentic-soc/about-alerts","lastmod":"2026-11-11T08:56Z","nid":"1534212"} -->
+<!-- ZS-ARTICLE {"url":"/agentic-soc/about-alerts","lastmod":"2026-12-07T23:58Z","nid":"1534212"} -->
 ## About Alerts
 
 - Source: https://help.zscaler.com/agentic-soc/about-alerts
 - Product: Agentic SOC
 - Path: Agentic SOC Help > Incidents & Alerts > Alerts > About Alerts
-- Last modified: 2026-11-11T08:56Z
+- Last modified: 2026-12-07T23:58Z
 - Summary: Information on how the Zscaler Agentic SOC Alerts page helps your team monitor alert activity across your organization.
 
-Zscaler Agentic SOC alerts are designed to aggregate data from many different sources to help your Security Operations Center (SOC) team see a larger context and not be pressured into acting quickly based on an accumulation of noise. Instead of using traditional detection techniques to focus on individual alerts, you can instead focus on proactively anticipating and cutting off your adversaries’ next moves. With Agentic SOC alerts, you can take pressure off of your SOC teams and your organization as a whole by taking a proactive (instead of reactive) approach to the alerts being generated across applications.
+Agentic SOC alerts aggregate data from different sources to provide in-depth information to the Security Operations Center (SOC) team. Instead of using traditional detection techniques to focus on individual alerts, the SOC team can focus on proactively anticipating and blocking the adversaries' next moves.
 
 Agentic SOC alerts provide the following benefits and enable you to:
 
-- Aggregate alerts from many different sources to provide a larger context about threats across your organization.
-- Stop focusing on individual alerts and avoid alert fatigue.
-- Help your SOC team take a proactive approach to accumulated alerts from many sources.
+- Aggregate alerts from different sources to provide a larger context about threats across your organization.
+- Focus on the larger context of alerts.
+- Proactively investigate the aggregated alerts.
 
 ## About the Alerts Page
 
-On the Alerts page (Agentic SOC Portal > Alerts), you can do the following:
+On the Alerts page (Agentic SOC > Alerts), you can do the following:
 
 1. Select from system-saved views, or views [you previously saved](https://help.zscaler.com/unified/creating-managing-saved-views).
-2. Search for specific alerts by entering keywords in the search bar.
-3. [Save your view](https://help.zscaler.com/unified/creating-managing-saved-views) for quick access after making adjustments to it (e.g., applying filters, adjusting columns, or grouping).
-4. [Filter](https://help.zscaler.com/unified/using-filters) the incident information on the page, and add new filters to control the information you see.
-5. See the number of alerts received from each integrated product.
-6. View the spread of severity scores across products.
-7. See the number of alerts received from integrated products vs. the number of identified incidents.
+2. Search for specific alerts by entering keywords.
+3. [Save the page view](https://help.zscaler.com/unified/creating-managing-saved-views) for quick access after customizing the page settings.
+4. [Filter](https://help.zscaler.com/unified/using-filters) the incidents, and add filters to view specific data.
+5. View the number of alerts received from each integrated product.
+6. View the distribution of severity scores across products.
+7. View the number of alerts received from integrated products vs. the number of identified incidents.
 8. Update information for one or more alerts selected in the table.
 9. [Create an incident](https://help.zscaler.com/agentic-soc/creating-custom-incident) based on one or more alerts selected in the table.
-10. [Specify grouping](https://help.zscaler.com/unified/grouping-data-entity-pages) for the alerts in the table (e.g., alert first seen, alert last seen, alert tags).
-11. Refresh table data, export table data to a CSV file, and specify the columns available in the table.
-12. View a list of all alerts affecting your organization. For each alert, you can see the following by default:
+10. [Group alerts](https://help.zscaler.com/unified/grouping-data-entity-pages) in the table (e.g., alert first seen, alert last seen, alert tags).
+11. Refresh table data, export table data to a CSV file, and modify the columns displayed in the table.
+12. View a list of all alerts triggered for incidents detected in your organization. For each alert, you can see the following by default:
   - **ID**: The ID number of the alert.
   - **Severity**: The severity of the alert (e.g., **Critical**, **High**, **Medium**).
   - **Severity Score**: The severity score of the alert.
   - **Title**: The title of the alert.
   - **Created**: The date the alert was created.
-  - **Sources**: The source of the alert (e.g., alerts sent by Zscaler use the Zscaler logo).
-  - **Tactic**: The MITRE ATT&CK tactic for the alert.
-  - **Technique**: The MITRE ATT&CK technique for the alert.
-  - **Verdict**: The verdict for the alert (e.g., **Malicious**, **Suspicious**, **Benign**)
+  - **Sources**: The source of the alert (e.g., alerts triggered by Zscaler use the Zscaler logo).
+  - **Tactic**: The MITRE ATT&CK tactic used for the threat.
+  - **Technique**: The MITRE ATT&CK technique used for the threat.
+  - **Verdict**: The verdict for the alert (e.g., **Malicious**, **Suspicious**, **Benign**).
   - **Original Severity**: The severity as determined by the source application.
 
-For each alert in the list, you can click to see a detailed view of data about that alert. You can also customize the detailed view for alerts. To learn more, see [Customizing Alert and Incident Detail Pages](https://help.zscaler.com/agentic-soc/customizing-alert-and-incident-detail-pages).
+For each alert in the list, you can click the alert to [view alert details](https://help.zscaler.com/agentic-soc/viewing-alert-details). You can also [customize the alert details drawer](https://help.zscaler.com/agentic-soc/customizing-alert-and-incident-detail-pages).
 
 [Image: The Alerts page in Zscaler Agentic SOC]
 <!-- /ZS-ARTICLE -->
@@ -812,13 +812,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/agentic-soc/release-upgrade-summary-2026","lastmod":"2026-11-25T07:29Z","nid":"1534331"} -->
+<!-- ZS-ARTICLE {"url":"/agentic-soc/release-upgrade-summary-2026","lastmod":"2026-12-09T06:37Z","nid":"1534331"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/agentic-soc/release-upgrade-summary-2026
 - Product: Agentic SOC
 - Path: Agentic SOC Help > 	Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-11-25T07:29Z
+- Last modified: 2026-12-09T06:37Z
 - Summary: Agentic SOC Release Upgrade Summary for service updates deployed in 2026.
 
 This article provides a summary of all new features and enhancements for Agentic SOC.
@@ -1038,45 +1038,163 @@ With specific recommended actions from the Agentic SOC Response Agent, you can r
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/agentic-soc/viewing-incident-details","lastmod":"2026-11-11T08:55Z","nid":"1540782"} -->
+<!-- ZS-ARTICLE {"url":"/agentic-soc/viewing-alert-details","lastmod":"2026-12-07T23:38Z","nid":"1547774"} -->
+## Viewing Alert Details
+
+- Source: https://help.zscaler.com/agentic-soc/viewing-alert-details
+- Product: Agentic SOC
+- Path: Agentic SOC Help > Incidents & Alerts > Alerts > Viewing Alert Details
+- Last modified: 2026-12-07T23:38Z
+- Summary: How to view alert details in Agentic SOC.
+
+The [Alerts page](https://help.zscaler.com/agentic-soc/about-alerts) provides a centralized view of all security alerts in Agentic SOC, including their sources, severity scores, and verdicts. You can view additional details for the alerts.
+
+To view alert details:
+
+1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform), click **Agentic SOC**.
+2. In the left-side navigation, click **Alerts**.
+3. On the **Alerts** page, click an alert in the table. See image. Alternatively, you can click an alert on the **Alerts** tab on the [Incident Detail page](https://help.zscaler.com/agentic-soc/viewing-incident-details#alerts). The alert details drawer opens.
+4. In the alert details drawer, you can access the following tabs:
+  - Details
+  - Entities
+  - Related Incidents
+  - All alert details
+  - Artifacts
+
+On the **Details** tab, you can view the Triage Agent's review summary. You can also view:
+
+- **Details**: Alert metadata such as the source, number of associated incidents, frequency, created time, and [MITRE ATT&CK](https://attack.mitre.org/) tactic and technique (if available).
+- **Description**: The activity that triggered the alert.
+- **Score Calculation**: The alert factors, values, and score changes used to calculate the alert's risk score.
+
+See image.
+
+On the **Entities** tab, you can view details about the assets and [users](https://help.zscaler.com/unified/viewing-user-details) associated with the alert.
+
+See image.
+
+On the **Related Incidents** tab, you can view the [incidents](https://help.zscaler.com/agentic-soc/about-incidents) for which the alert was triggered. Click an incident to [view incident details](https://help.zscaler.com/agentic-soc/viewing-incident-details).
+
+See image.
+
+On the All alert details tab, you can view and search the alert attributes, such as alert metadata, MITRE ATT&CK mappings, accessed files, process execution details, and user and device information.
+
+See image.
+
+On the **Artifacts** tab, you can view the artifacts associated with the alert (such as file hashes, IP addresses, domains, or URLs), including their type, verdict, confidence level, and agent outcome (if available). Click **View** in the **Agent Outcome** column to view the outcome details.
+
+See image.
+
+[Image: Select an alert from the Alerts table to view additional details]
+
+[Image: The Details tab in the alert details drawer]
+
+[Image: The Entities tab in the alert details drawer]
+
+[Image: The Related Incidents tab in the alert details drawer]
+
+[Image: The All alert details tab in the alert details drawer]
+
+[Image: The Artifacts tab in the alert details drawer]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/agentic-soc/viewing-incident-details","lastmod":"2026-12-07T23:20Z","nid":"1540782"} -->
 ## Viewing Incident Details
 
 - Source: https://help.zscaler.com/agentic-soc/viewing-incident-details
 - Product: Agentic SOC
 - Path: Agentic SOC Help > Incidents & Alerts > Incidents > Viewing Incident Details
-- Last modified: 2026-11-11T08:55Z
+- Last modified: 2026-12-07T23:20Z
 - Summary: Information on how to view incident details in Zscaler Agentic SOC.
 
-The Incidents page is your starting point for investigating and remediating threats. From this page, you can review a list of all incidents and select one to see a detailed breakdown.
-
-On an incident's detail page, you can:
-
-- Review the current verdict and findings and get suggestions for next steps.
-- See which assets and users are impacted.
-- Visualize the threat's progression chronologically and across the [MITRE ATT&CK matrix](https://attack.mitre.org/tactics/enterprise/).
-- Examine individual investigative leads and review how they confirm or eliminate potential threat paths.
-- Coordinate with other analysts by adding comments.
+The Incidents page is your starting point for investigating and remediating threats. From this page, you can review a list of all [incidents](https://help.zscaler.com/agentic-soc/about-incidents) and select an incident to view additional details.
 
 To view incident details:
 
 1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform), click **Agentic SOC**.
 2. In the left-side navigation, click **Incidents**.
-3. On the **Incidents**page, click an incident in the table. See image.
+3. On the **Incidents**page, click an incident in the table. See image. The **Incident Detail** page appears.
+4. On the **Incident Detail** page, you can access the following tabs:
+  - Details
+  - Affected Entities
+  - Timeline
+  - Analysis
+  - Attack Path
+  - Alerts
+  - Activity
+  - Comments
 
-On the incident's detail page, you can view the following tabs:
+On the **Details** tab, you can view:
 
-1. **Details**: Summarizes the activity included in the incident, including the current status of the investigation, any verdict reached so far, and AI-recommended response actions to remediate the incident (if applicable).
-2. **Affected Entities**: Lists the assets and users involved in the incident.
-3. **Timeline**: Displays the chronological order of events included in the incident.
-4. **Attack Path**: Overlays events on the [MITRE ATT&CK matrix](https://attack.mitre.org/tactics/enterprise/), helping you visualize how an adversary might be progressing through an attack chain.
-5. **Analysis**: Summarizes the investigative leads explored by the Investigation Agent.
-6. **Alerts**: Shows which alerts and sources Agentic SOC's Enrichment and Correlation Agents used to create the incident.
-7. **Activity**:Shows an audit log of all activities related to the incident (e.g., user action, sync from third-party systems).
-8. **Comments:** Shows all comments added by analysts.
+- **Details**: The incident type, alert sources, and the number of associated alerts and entities (users and assets).
+- **AI Grouping Explanation**: Why the [Correlation Agent](https://help.zscaler.com/agentic-soc/about-agents) grouped the alerts into the incident and how the priority was scored (if applicable).
+- **AI Incident Summary**: What happened in the incident (if applicable).
+- **Incident Flow**: The stages of the incident and the number of affected users and assets at each stage.
+- **AI Response Actions**: The response actions proposed by the Threat Response Recommendation Agent (if applicable). Click **View** to see entity details. Click **Select Playbook** to [run a playbook](https://help.zscaler.com/unified/manually-triggering-playbook).
 
-[Image: Tabs on the incident's details page]
+See image.
 
-[Image: Select an incident from the Incidents table to see more details]
+On the **Affected Entities** tab, you can view details about the assets and [users](https://help.zscaler.com/unified/viewing-user-details) involved in the incident (e.g., the number of associated alerts).
+
+See image.
+
+On the **Timeline** tab, you can view the chronological order of events included in the incident.
+
+See image.
+
+On the **Analysis** tab, you can view findings from the Investigation Agent (if applicable):
+
+- **Analysis Summary**: A summary of how the incident occurred, why the [verdict](https://help.zscaler.com/agentic-soc/taking-action-incidents) was assigned, and when the summary was last updated.
+- **Agent Plan**: The steps completed by the Investigation Agent to analyze the incident. Click **View more** to see all steps, or click **View in Leads** to view the related lead.
+- **Leads**: The investigative leads analyzed by the Investigation Agent. Select a lead to view its verdict, entities, artifacts, and events. Click an event to view its full details.
+
+See image.
+
+On the **Attack Path** tab, you can view the incident's attack path as a graph that depicts how the attack progressed across different stages. Columns in the graph represent [MITRE ATT&CK tactics](https://attack.mitre.org/tactics/enterprise/). Each node represents a color-coded attack technique:
+
+- **Predicted**: A red node represents machine learning (ML) or model-based forecasts of the next adversary actions.
+- **Observed**: A blue node represents real-time detections, such as alerts and findings.
+- **Possible**: A brown node represents activities that historically or logically lead to the currently observed alert.
+
+See image.
+
+Hover over a node to see the number of affected assets and users (if applicable). Click **Go to Entities tab** or **Go to Alerts tab** to view the related entities or alerts.
+
+See image.
+
+On the **Alerts** tab, you can view the [alerts](https://help.zscaler.com/agentic-soc/about-alerts) triggered by the incident. For each alert, you can also view its associated entities and MITRE ATT&CK tactics and techniques. Agentic SOC uses these tactics and techniques to generate the attack path shown on the Attack Path tab. Click an alert to [view alert details](https://help.zscaler.com/agentic-soc/viewing-alert-details).
+
+See image.
+
+On the **Activity** tab, you can view an audit log of all activities related to the incident (e.g., user action, sync from third-party systems).
+
+See image.
+
+On the **Comments** tab, you can view and add comments for the incident.
+
+See image.
+
+[Image: The Attack Path tab on the Incident Details page]
+
+[Image: Analysis tab on the Incident Detail page]
+
+[Image: The Details tab on the Incident Detail page]
+
+[Image: The Affected Entities tab on the Incident Detail page]
+
+[Image: The Timeline tab on the Incident Detail page]
+
+[Image: The Alerts tab on the Incident Detail page]
+
+[Image: The Activity tab on the Incident Detail page]
+
+[Image: The Comments tab on the Incident Detail page]
+
+[Image: Incidents page showing incident statistics, filters, and a list of incidents]
+
+[Image: The Attack Path tab on the Incident Details page showing node details on hover]
 <!-- /ZS-ARTICLE -->
 
 ---

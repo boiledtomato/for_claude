@@ -1,8 +1,8 @@
 # Zscaler Help — ZIA — Internet & SaaS (part 6)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-07 12:05 UTC
-Articles in this file: 111
+Generated: 2026-12-14 18:01 UTC
+Articles in this file: 112
 
 ---
 
@@ -155,8 +155,8 @@ You can customize all attributes of the rule, rule conditions, action, and end u
 ## Modifying Predefined Network Services
 
 - Source: https://help.zscaler.com/zia/modifying-predefined-network-services
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Firewall > Firewall Policy Resources > Modifying Predefined Network Services
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Firewall > Firewall Policy Resources > Modifying Predefined Network Services
 - Last modified: 2026-10-05T21:06Z
 - Summary: How to modify the ports of a predefined network service in the Zscaler Admin Console.
 
@@ -185,8 +185,8 @@ Similarly, you can edit custom network services and modify their port assignment
 ## Modifying a Zscaler Incident Receiver
 
 - Source: https://help.zscaler.com/zia/modifying-zscaler-incident-receiver
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Data Loss Prevention > DLP Incident Receiver > Modifying a Zscaler Incident Receiver
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Incident Receiver > Modifying a Zscaler Incident Receiver
 - Last modified: 2026-11-04T20:06Z
 - Summary: How to edit a Zscaler Incident Receiver, including how to delete the incident receiver and download or regenerate the certificate.
 
@@ -219,8 +219,8 @@ See image.
 ## Monitoring or Blocking Outbound Content by Data Size
 
 - Source: https://help.zscaler.com/zia/monitoring-or-blocking-outbound-content-data-size
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Data Loss Prevention > Monitoring or Blocking Outbound Content by Data Size
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > Monitoring or Blocking Outbound Content by Data Size
 - Last modified: 2026-10-31T12:37Z
 - Summary: How to create a Data Loss Prevention (DLP) policy to monitor or block outbound content by file size using the Zscaler service.
 
@@ -422,8 +422,8 @@ To check the connectivity status:
 ## Multiple Language Support for EUNs
 
 - Source: https://help.zscaler.com/zia/multiple-language-support-for-euns
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > End User Notifications (EUNs) > Browser EUNs > Global Configuration > Multiple Language Support for EUNs
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > End User Notifications (EUNs) > Browser EUNs > Global Configuration > Multiple Language Support for EUNs
 - Last modified: 2026-09-16T03:53Z
 - Summary: Information about the languages that are supported in the end-user notifications and how users can change the language.
 
@@ -461,8 +461,8 @@ The Zscaler service only displays the Authentication dialog box in English. When
 ## Multiple Language Support for Zscaler Client Connector-Based EUNs
 
 - Source: https://help.zscaler.com/zia/multiple-language-support-zscaler-client-connector-based-euns
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > End User Notifications (EUNs) > Zscaler Client Connector EUNs > Multiple Language Support for Zscaler Client Connector-Based EUNs
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > End User Notifications (EUNs) > Zscaler Client Connector EUNs > Multiple Language Support for Zscaler Client Connector-Based EUNs
 - Last modified: 2026-08-25T09:11Z
 - Summary: Information about the languages that are supported in the Zscaler Client Connector-based end user notifications.
 
@@ -5386,13 +5386,13 @@ The following table displays information about the 3rd-Party App Governance log 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/nss-feed-output-format-admin-audit-logs","lastmod":"2026-11-13T20:06Z","nid":"1402731"} -->
+<!-- ZS-ARTICLE {"url":"/zia/nss-feed-output-format-admin-audit-logs","lastmod":"2026-12-11T12:32Z","nid":"1402731"} -->
 ## NSS Feed Output Format: Admin Audit Logs
 
 - Source: https://help.zscaler.com/zia/nss-feed-output-format-admin-audit-logs
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Formatting NSS Feeds > NSS Feed Output Format: Admin Audit Logs
-- Last modified: 2026-11-13T20:06Z
+- Last modified: 2026-12-11T12:32Z
 - Summary: Information on the admin audit log fields and their sample values.
 
 The admin audit Nanolog Streaming Service (NSS) feed specifies the data from the admin audit logs that the NSS sends to the security information and event management (SIEM) system. You can configure an NSS feed by including one or more fields. The fields and their values display in the NSS feed output.
@@ -5431,11 +5431,11 @@ The following are admin audit fields:
 | %s{subcategory} | The sublocation in the Zscaler Admin Console where the action was performed | DLP Dictionary |
 | %s{resource} | The specific location within a subcategory | SSL Rule Name; User Object Name |
 | %s{interface} | The means by which the user performs their actions | The interface is either the Admin UI or an API |
-| %s{adminid} | The admin ID. Possible field values include: The login ID of a user from your organization's Internet Access (ZIA) tenant; The login ID of a Zscaler partner; [Zscaler Remote Assistance](https://help.zscaler.com/unified/enabling-remote-assistance); Service Support (i.e., when a partner accesses your organization’s Internet Access tenant from the [Zscaler Management Portal for Partners](https://help.zscaler.com/legacy-zia/zscaler-management-portal-partners)); Partner Template (i.e., when a Policy Template is created and applied from the Management Portal for Partners to your organization’s Internet Access tenant) | example@zscaler.com; example@partner.com; Zscaler remote assistance; Service support (Applicable only to Management Portal for Partners tenants); Partner Template (Applicable only to Management Portal for Partners tenants) |
+| %s{adminid} | The admin ID. Possible field values include: The login ID of a user from your organization's Internet & SaaS (ZIA) tenant; The login ID of a Zscaler partner; [Zscaler Remote Assistance](https://help.zscaler.com/unified/enabling-remote-assistance); Service Support (i.e., when a partner accesses your organization’s Internet & SaaS tenant from the [Multi-Tenant Portal for Partners](https://help.zscaler.com/multi-tenant-portal/accessing-and-navigating-zscaler-multi-tenant-portal-for-partners)); Partner Template (i.e., when a Policy Template is created and applied from the Multi-Tenant Portal for Partners to your organization’s Internet & SaaS tenant) | example@zscaler.com; example@partner.com; Zscaler remote assistance; Service support (Applicable only to Multi-Tenant Portal for Partners tenants); Partner Template (Applicable only to Multi-Tenant Portal for Partners tenants) |
 | %s{clientip} | The source IP address for the admin |  |
 | %s{result} | The outcome of an action |  |
 | %s{errorcode} | An optional field that exists only if the result is a failure | AUTHENTICATION_FAILED; INVALID_INPUT_ARGUMENT |
-| %s{auditlogtype} | The admin audit log type | ZIA Portal Audit Log; Branch Connector Portal Audit Log; ZDX Portal Audit Log; Client Connector Portal Audit Log; Authentication Service Admin Audit Log |
+| %s{auditlogtype} | The admin audit log type | ZIA Portal Audit Log; Branch Connector Portal Audit Log; Client Connector Portal Audit Log; Authentication Service Admin Audit Log |
 | %s{preaction} | Data before any policy or configuration changes |  |
 | %s{postaction} | Data after any policy or configuration changes |  |
 
@@ -5460,8 +5460,8 @@ The following are hex-encoded fields:
 ## NSS Feed Output Format: Authentication Logs
 
 - Source: https://help.zscaler.com/zia/nss-feed-output-format-authentication-logs
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Nanolog Streaming Service > NSS Feeds > Formatting NSS Feeds > NSS Feed Output Format: Authentication Logs
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Formatting NSS Feeds > NSS Feed Output Format: Authentication Logs
 - Last modified: 2026-05-31T07:06Z
 - Summary: Information on the Authentication log fields and their sample values.
 
@@ -5510,13 +5510,13 @@ Fields that support obfuscation are documented in the following tables with the 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/nss-feed-output-format-dns-logs","lastmod":"2026-12-02T06:16Z","nid":"1400571"} -->
+<!-- ZS-ARTICLE {"url":"/zia/nss-feed-output-format-dns-logs","lastmod":"2026-12-11T11:50Z","nid":"1400571"} -->
 ## NSS Feed Output Format: DNS Logs
 
 - Source: https://help.zscaler.com/zia/nss-feed-output-format-dns-logs
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Formatting NSS Feeds > NSS Feed Output Format: DNS Logs
-- Last modified: 2026-12-02T06:16Z
+- Last modified: 2026-12-11T11:50Z
 - Summary: Information on the DNS log fields and their sample values.
 
 The DNS Nanolog Streaming Service (NSS) feed specifies the data from the DNS logs that the NSS sends to the security information and event management (SIEM) system. You can configure an NSS feed by including one or more fields. The fields and their values display in the NSS feed output.
@@ -5620,7 +5620,7 @@ The following are Zscaler Client Connector device fields:
 | %s{deviceosversion} | The OS version that the device uses | Microsoft Windows 10 Enterprise;64 bit | Device OS Version |
 | %s{deviceostype} | The OS type of the device | Windows OS | Device OS Type |
 | %s{deviceappversion} | The app version that the device uses | 4.3.0.18 | Enrolled Device appversion |
-| %s{devicetype} | The type of device | Zscaler Client Connector; Cloud Browser isolation; VDI; IOTG |  |
+| %s{devicetype} | The type of device | Zscaler Client Connector; Zero Trust Browser; VDI; IOTG |  |
 
 ## Service Location
 
@@ -5664,13 +5664,13 @@ The following are hex-encoded fields:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/nss-feed-output-format-email-dlp-logs","lastmod":"2026-12-02T06:16Z","nid":"1483226"} -->
+<!-- ZS-ARTICLE {"url":"/zia/nss-feed-output-format-email-dlp-logs","lastmod":"2026-12-11T12:37Z","nid":"1483226"} -->
 ## NSS Feed Output Format: Email DLP Logs
 
 - Source: https://help.zscaler.com/zia/nss-feed-output-format-email-dlp-logs
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Formatting NSS Feeds > NSS Feed Output Format: Email DLP Logs
-- Last modified: 2026-12-02T06:16Z
+- Last modified: 2026-12-11T12:37Z
 - Summary: Information on Email Data Loss Prevention (DLP) log fields and their sample values.
 
 The Email Data Loss Prevention (DLP) Nanolog Streaming Service (NSS) feed specifies the data from the Email DLP logs that the NSS sends to the security information and event management (SIEM) system. You can configure an NSS feed by including one or more fields. The fields and their values display in the NSS feed output.
@@ -5723,7 +5723,7 @@ The following are user information fields:
 | --- | --- | --- |
 | %s{company} | The name of the company | Company Name |
 | %s{departmentname} | The name of the department | Finance |
-| %s{username} | The user who sent the email and is provisioned to Internet Access (ZIA) | name@company.com |
+| %s{username} | The user who sent the email and is provisioned to Internet & SaaS (ZIA) | name@company.com |
 | %s{extusername} | The user who sent the email but is not provisioned to Internet & SaaS. The external user can be within your organization. For example, a new employee joins the company and their company email address is created but their user account is not configured in the Zscaler Admin Console. In this case, the employee is treated as an external or "non-provisioned" user even though they are part of the company and can send email from their official company email address. | name@externalcompany.com |
 | %s{owner} | The username or email address of the user who sent the email. This field is an aggregate of %s{username} and %s{extusername}. If the user is provisioned to Internet & SaaS, they populate in %s{username} and %s{owner}. If the user is not provisioned to Internet & SaaS, they populate in %s{extusername} and %s{owner}. The fields %s{username} and %s{extusername} are not populated at the same time. The field %s{owner} is always populated whether the user is provisioned to Internet & SaaS or not. | name@company.com |
 | %s{sender} | The username or email address of the user who sent the email. This field is an aggregate of %s{username} and %s{extusername}. If the user is provisioned to Internet & SaaS, they populate in %s{username} and %s{sender}. If the user is not provisioned to Internet & SaaS, they populate in %s{extusername} and %s{sender}. The fields %s{username} and %s{extusername} are not populated at the same time. The field %s{sender} is always populated whether the user is provisioned to Internet & SaaS or not. | name@company.com |
@@ -5992,13 +5992,13 @@ The following are hex-encoded fields:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/nss-feed-output-format-firewall-logs","lastmod":"2026-12-02T06:16Z","nid":"1400561"} -->
+<!-- ZS-ARTICLE {"url":"/zia/nss-feed-output-format-firewall-logs","lastmod":"2026-12-11T11:44Z","nid":"1400561"} -->
 ## NSS Feed Output Format: Firewall Logs
 
 - Source: https://help.zscaler.com/zia/nss-feed-output-format-firewall-logs
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Formatting NSS Feeds > NSS Feed Output Format: Firewall Logs
-- Last modified: 2026-12-02T06:16Z
+- Last modified: 2026-12-11T11:44Z
 - Summary: Information on the Firewall log fields and their sample values.
 
 The Firewall Nanolog Streaming Service (NSS) feed specifies the data from the Firewall logs that the NSS sends to the security information and event management (SIEM) system. You can configure an NSS feed by including one or more fields. The fields and their values display in the NSS feed output.
@@ -6167,7 +6167,7 @@ The following are Forwarding Control fields:
 | %s{rdr_rulename} | The name of the redirect/forwarding policy | FWD_Rule_1; Any name under the Rule Name column on the [Forwarding Control](https://help.zscaler.com/zia/about-forwarding-policies) page | Forwarding Rule |
 | %s{fwd_type} | The type of forwarding method used | Direct; Drop; Proxy Chaining; ZPA | Forwarding Method |
 | %s{fwd_gw_name} | The name of the gateway defined in a forwarding rule | FWD_1 | Gateway Name |
-| %s{zpa_app_seg_name} | The name of the Zscaler Private Access (ZPA) application segment | ZPA_test_app_segment | Application Segment |
+| %s{zpa_app_seg_name} | The name of the Private Access (ZIA) application segment | ZPA_test_app_segment | Application Segment |
 
 ```
 "Mon Jun 20 15:35:48 2022","new-gre","Default Department","new-gre","80","36084","80","0","172.17.3.49","216.113.179.53","0.0.0.0","216.113.179.53","10.66.89.115","0","GRE","Drop","No","Yes","No","HTTP","ebay","TCP","Online Shopping","United States","21","Firewall_1","14693","548","0","21","1","None","None","None","NA","NA"
@@ -6947,13 +6947,13 @@ The following are hex-encoded fields:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/nss-feed-output-format-sandbox-verdict-logs","lastmod":"2026-12-02T06:16Z","nid":"1520341"} -->
+<!-- ZS-ARTICLE {"url":"/zia/nss-feed-output-format-sandbox-verdict-logs","lastmod":"2026-12-11T12:42Z","nid":"1520341"} -->
 ## NSS Feed Output Format: Sandbox Verdict Logs
 
 - Source: https://help.zscaler.com/zia/nss-feed-output-format-sandbox-verdict-logs
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Formatting NSS Feeds > NSS Feed Output Format: Sandbox Verdict Logs
-- Last modified: 2026-12-02T06:16Z
+- Last modified: 2026-12-11T12:42Z
 - Summary: Information on Sandbox verdict log fields and their sample values.
 
 The Sandbox verdict Nanolog Streaming Service (NSS) feed specifies the data from the Sandbox verdict logs that the NSS sends to the security information and event management (SIEM) system. You can configure an NSS feed by including one or more fields. The fields and their values display in the NSS feed output.
@@ -6988,8 +6988,8 @@ The following are date and time fields:
 | %u{rmth} | The month of the year as recorded in the feed time (`%s{rtime}`) | 10 |
 | %u{ryyyy} | Year as recorded in the feed time (`%s{rtime}`) | 2025 |
 | %s{tz} | The time zone. This is the same as the time zone you specified when you configured the NSS feed. | GMT |
-| %s{eventtime} | The event time (i.e., when the Sandbox analysis response is processed by the Public Service Edge for Internet Access (ZIA)). The Public Service Edge sends the payload to the Sandbox for analysis at time X and processes the response from the Sandbox at time X+2, which is the event time. | Mon Oct 13 22:55:48 2025 |
-| %u{int_eventtime} | The event time (i.e., when the Sandbox analysis response is processed by the Public Service Edge for Internet Access) in integer format | 1739463780 |
+| %s{eventtime} | The event time (i.e., when the Sandbox analysis response is processed by the Public Service Edge for Internet & SaaS (ZIA)). The Public Service Edge sends the payload to the Sandbox for analysis at time X and processes the response from the Sandbox at time X+2, which is the event time. | Mon Oct 13 22:55:48 2025 |
+| %u{int_eventtime} | The event time (i.e., when the Sandbox analysis response is processed by the Public Service Edge for Internet & SaaS) in integer format | 1739463780 |
 
 ## Service Location Information
 
@@ -7021,7 +7021,7 @@ The following are Sandbox verdict fields:
 | %s{filetype} | The file type | bin |
 | %s{filetypecategory} | The file type category | PLS File (pls) |
 | %s{file_md5} | The file MD5 hash | 61bd49a3522de01c41d4ba107503d3d9 |
-| %s{bamd5url} | The encoded link to the Sandbox MD5 report, which can be retrieved using the Sandbox Submission API. This field is included in the feed output by default. | zsapi/v1/baSso?md5ReportId=8eb2dc2ea50d8b9b654810f11d3e6d93&sourceURL=admin.zscalerthree.net/ |
+| %s{bamd5url} | The encoded link to the Sandbox MD5 report, which can be retrieved using the Zscaler Sandbox Submission API. This field is included in the feed output by default. | zsapi/v1/baSso?md5ReportId=8eb2dc2ea50d8b9b654810f11d3e6d93&sourceURL=admin.zscalerthree.net/ |
 | %s{file_sha256} | The file SHA-256 hash | 1f80ee9949b0d09d4bd5d429435c384a0b75263b382133035bab58b04e4bfb7a |
 | %s{verdict} | The verdict of the Sandbox analysis. Verdicts include Benign, Suspicious, Threat Category, or Sandbox subtypes (i.e., Ransomware, Sandbox Offensive Security Tools, etc.). Sent for Analysis is not included. | Advance Threat Ransomware |
 | %s{threatname} | The name of the threat that was detected in the transaction, if any | Win32.Ransom.HardBit |
@@ -7128,8 +7128,8 @@ The following are hex-encoded fields:
 ## NSS Feed Output Format: Tunnel Logs
 
 - Source: https://help.zscaler.com/zia/nss-feed-output-format-tunnel-logs
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Nanolog Streaming Service > NSS Feeds > Formatting NSS Feeds > NSS Feed Output Format: Tunnel Logs
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Formatting NSS Feeds > NSS Feed Output Format: Tunnel Logs
 - Last modified: 2026-11-13T20:06Z
 - Summary: Information on the tunnel log fields and their sample values.
 
@@ -7285,13 +7285,13 @@ The following are obfuscated fields:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/nss-feed-output-format-web-logs","lastmod":"2026-12-02T06:16Z","nid":"1400566"} -->
+<!-- ZS-ARTICLE {"url":"/zia/nss-feed-output-format-web-logs","lastmod":"2026-12-10T16:20Z","nid":"1400566"} -->
 ## NSS Feed Output Format: Web Logs
 
 - Source: https://help.zscaler.com/zia/nss-feed-output-format-web-logs
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Formatting NSS Feeds > NSS Feed Output Format: Web Logs
-- Last modified: 2026-12-02T06:16Z
+- Last modified: 2026-12-10T16:20Z
 - Summary: Information on the web log fields and their sample values.
 
 The web Nanolog Streaming Service (NSS) feed specifies the data from the web logs that the NSS sends to the security information and event management (SIEM) system. You can configure an NSS feed by including one or more fields. The fields and their values display in the NSS feed output.
@@ -7490,7 +7490,7 @@ The following are network fields:
 | %d{srv_dport} | The server destination port. To enable logging for Server Destination Port, contact Zscaler Support. | 443 | Server Destination Port |
 | %s{proto} | The protocol type of the transaction | HTTP, FTP; The full list is under the Protocol filter on the [Web Insights](https://help.zscaler.com/zia/web-insights-logs-filters) page. | Protocol |
 | %s{alpnprotocol} | The Application-Layer Protocol Negotiation (ALPN) protocol | FTP, SMB; The full list is under the ALPN Protocol filter on the [Web Insights](https://help.zscaler.com/zia/web-insights-logs-filters) page. | ALPN Protocol |
-| %s{trafficredirectmethod} | The traffic forwarding method to Public Service Edges for Internet Access (ZIA) | DNAT (Destination Translation); GRE (GRE Tunnel); IPSEC (IPSec Tunnel); PBF (Policy Based Forwarding); PAC (PAC File); PAC_GRE (PAC File over GRE Tunnel); PAC_IPSEC (PAC File over IPSec Tunnel); Zscaler Client Connector (Zscaler App) | Traffic Forwarding |
+| %s{trafficredirectmethod} | The traffic forwarding method to Public Service Edges for Internet & SaaS (ZIA) | DNAT (Destination Translation); GRE (GRE Tunnel); IPSEC (IPSec Tunnel); PBF (Policy Based Forwarding); PAC (PAC File); PAC_GRE (PAC File over GRE Tunnel); PAC_IPSEC (PAC File over IPSec Tunnel); Zscaler Client Connector (Zscaler App) | Traffic Forwarding |
 | %s{location} | The gateway location or sub-location of the source. To learn more, see [About Locations](https://help.zscaler.com/zia/about-locations). | Headquarters | Location |
 | %s{userlocationname} | Applicable to the web traffic processed via [Zero Trust Browser](https://help.zscaler.com/zero-trust-browser/what-is-zero-trust-browser) (formerly Isolation). The field shows the actual traffic origination point, whereas the `%s{location}` field displays the isolation location. When the web traffic is not handled by Zero Trust Browser, the field value is `None`. |  | User Location |
 
@@ -7557,7 +7557,7 @@ The following are server connection fields:
 | Field | Description | Example | Insights Logs |
 | --- | --- | --- | --- |
 | %s{srvsslcipher} | The negotiated cipher suite for communication between Zscaler and the server | SSL3_CK_RSA_NULL_MD5, SSL3_CK_RSA_NULL_SHA | Server Connection Cipher |
-| %s{srvtlsversion} | The SSL/TLS version used for communication between the Public Service Edge for Internet Access and the server | SSL2; SSL3; TLS1_1; TLS1_2; TLS1_3 | Server Connection TLS Version |
+| %s{srvtlsversion} | The SSL/TLS version used for communication between the Public Service Edge for Internet & SaaS and the server | SSL2; SSL3; TLS1_1; TLS1_2; TLS1_3 | Server Connection TLS Version |
 | %s{serversslsessreuse} | Server cipher reuse information | Unknown; No; Yes | Server Session Reused |
 | %s{srvocspresult} | The OCSP result/certificate revocation result | Good; Revoked; Unknown | Server Connection OCSP Result |
 | %s{srvcertchainvalpass} | The validation of the certificate chain | Unknown; Fail; Pass | Server Connection Cert Chain Validity |
@@ -7565,7 +7565,7 @@ The following are server connection fields:
 | %s{srvcertvalidationtype} | The validation method of the server certificate | EV (Extended Validation); OV (Organization Validation); DV (Domain Validation) | Server Certificate Validation Type |
 | %s{srvcertvalidityperiod} | The expiration of the server certificate | Short (0–3 months); Medium (3–12 months); Long (More than 12 months) | Server Certificate Validity Period |
 | %s{is_ssluntrustedca} | Indicates whether the server certificate is signed by a Zscaler-trusted certificate authority or not | Fail; Pass; None | Certificate Chain Validity |
-| %s{is_sslselfsigned} | Indicates whether the certificate presented by the server to the Public Service Edge for Internet Access was self-signed | No; None; Yes | Server Certificate Self Signed |
+| %s{is_sslselfsigned} | Indicates whether the certificate presented by the server to the Public Service Edge for Internet & SaaS was self-signed | No; None; Yes | Server Certificate Self Signed |
 | %s{is_sslexpiredca} | Indicates whether the certificate presented by the server is expired or not | No; None; Yes | Server Connection Cert Expiry |
 | %s{server_tls_keyex_alg} | The TLS server key exchange algorithm | X23319LMKEM788 | Server Side Key Exchange Algorithm |
 | %s{server_tls_sig_alg} | The TLS server digital signature algorithm | rsa_pss_rsae_sha256 | Server Side Digital Signature Algorithm |
@@ -7604,7 +7604,7 @@ The following are Zscaler Client Connector device fields:
 | %s{devicemodel} | The model of the device | 20L8S7WC08 | Device Model |
 | %s{devicename} | The name of the device | PC11NLPA:5F08D97BBF43257A8FB4BBF4061A38AE324EF734 | Device Name |
 | %s{devicetype} | The type of device | Zscaler Client Connector | Device Type |
-| %s{deviceostype} | The OS type of the device | iOS; Android OS; Windows OS; MAC OS; Other OS | OS Type |
+| %s{deviceostype} | The OS type of the device | iOS; Android OS; Windows OS; macOS; Other OS | OS Type |
 | %s{deviceosversion} | The OS version the device uses | Version 10.14.2 (Build 18C54) | OS Version |
 | %s{deviceowner} | The owner of the device | jsmith | Device Owner |
 | %s{deviceappversion} | The app version the device uses | 2.0.0.120 | Enrolled Device appversion |
@@ -8381,8 +8381,8 @@ For convenience, Zscaler recommends creating the admin role first so you can ass
 ## Obfuscating User Names for Admins
 
 - Source: https://help.zscaler.com/zia/obfuscating-user-names-admins
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > Administrator & Role Management > Obfuscating User Names for Admins
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > Administrator & Role Management > Obfuscating User Names for Admins
 - Last modified: 2026-10-26T11:51Z
 - Summary: How to obfuscate user names for admins viewing dashboards, reports, or insights in the Zscaler Admin Console.
 
@@ -8768,8 +8768,8 @@ A System Administrator User is required to configure the mentioned Access Contro
 ## Policy Reasons
 
 - Source: https://help.zscaler.com/zia/policy-reasons
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Troubleshooting > Policy Reasons
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Troubleshooting > Policy Reasons
 - Last modified: 2026-08-28T03:46Z
 - Summary: A list of Zscaler policy reasons and an explanation of their meaning.
 
@@ -9173,8 +9173,8 @@ The following are examples of the File Type Control policy rules that Zscaler re
 ## Recommended Firewall Control Policy
 
 - Source: https://help.zscaler.com/zia/recommended-firewall-control-policy
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Firewall > Firewall Control > Recommended Firewall Control Policy
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Firewall > Firewall Control > Recommended Firewall Control Policy
 - Last modified: 2026-09-20T06:49Z
 - Summary: Information on the recommended Firewall Filtering policy rule for Internet & SaaS (ZIA).
 
@@ -9205,8 +9205,8 @@ To learn more about the rule attributes, see [Configuring the Firewall Control P
 ## Recommended FTP Control Policy
 
 - Source: https://help.zscaler.com/zia/recommended-ftp-control-policy
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Firewall > FTP Control > Recommended FTP Control Policy
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Firewall > FTP Control > Recommended FTP Control Policy
 - Last modified: 2026-09-22T10:53Z
 - Summary: Information on the FTP Control policy recommended by Zscaler.
 
@@ -9452,8 +9452,8 @@ The following table provides the rule criteria:
 ## Recommended Security Settings for Microsoft Edge Browser
 
 - Source: https://help.zscaler.com/zia/recommended-security-settings-microsoft-edge-browser
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > User Management & Authentication Settings > Recommended Security Settings for Microsoft Edge Browser
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > Recommended Security Settings for Microsoft Edge Browser
 - Last modified: 2026-06-10T14:55Z
 - Summary: Recommended configuration for Microsoft Edge browser security settings.
 
@@ -9636,13 +9636,13 @@ This article provides a summary of all new features and enhancements per Zscaler
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/release-upgrade-summary-2023","lastmod":"2026-12-02T06:19Z","nid":"1440561"} -->
+<!-- ZS-ARTICLE {"url":"/zia/release-upgrade-summary-2023","lastmod":"2026-12-07T04:26Z","nid":"1440561"} -->
 ## Release Upgrade Summary (2023)
 
 - Source: https://help.zscaler.com/zia/release-upgrade-summary-2023
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Release Notes > Internet & SaaS Service Release Notes > Release Upgrade Summary (2023)
-- Last modified: 2026-12-02T06:19Z
+- Last modified: 2026-12-07T04:26Z
 - Summary: Zscaler Internet Access (ZIA) Release Upgrade Summary for service updates deployed per cloud in 2023.
 
 This article provides a summary of all new features and enhancements per Zscaler cloud for Zscaler Internet Access (ZIA). Zscaler will email a notification to your organization's registered support contacts approximately one week before your cloud is upgraded. To see scheduled maintenance updates for your cloud, visit the [Trust Portal](https://trust.zscaler.com).
@@ -9678,13 +9678,13 @@ This article provides a summary of all new features and enhancements per Zscaler
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/release-upgrade-summary-2026","lastmod":"2026-12-05T17:45Z","nid":"1534325"} -->
+<!-- ZS-ARTICLE {"url":"/zia/release-upgrade-summary-2026","lastmod":"2026-12-11T08:40Z","nid":"1534325"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/zia/release-upgrade-summary-2026
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Release Notes > Internet & SaaS Service Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-12-05T17:45Z
+- Last modified: 2026-12-11T08:40Z
 - Summary: Zscaler Internet Access (ZIA) Release Upgrade Summary for service updates deployed per cloud in 2026.
 
 This article provides a summary of all new features and enhancements per Zscaler cloud for Zscaler Internet Access (ZIA). Zscaler will email a notification to your organization's registered support contacts approximately one week before your cloud is upgraded. To see scheduled maintenance updates for your cloud, visit the [Trust Portal](https://trust.zscaler.com).
@@ -9778,6 +9778,27 @@ To resend alerts:
 
 ---
 
+<!-- ZS-ARTICLE {"url":"/zia/resending-executive-insights-app-download-instructions","lastmod":"2026-12-09T14:10Z","nid":"1401196"} -->
+## Resending the Executive Insights App Download Instructions
+
+- Source: https://help.zscaler.com/zia/resending-executive-insights-app-download-instructions
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > Administrator & Role Management > Administrators > Resending the Executive Insights App Download Instructions
+- Last modified: 2026-12-09T14:10Z
+- Summary: How to resend the Executive Insights App download instructions.
+
+To resend an admin the Executive Insights App download instructions:
+
+1. Go to **Administration**> **Legacy Admin Management**> **Internet & SaaS**.
+2. On the **Administrators**tab, click the **Edit** icon for the admin you want to email the download instructions to. The **Edit Administrator** drawer appears.
+3. In the **Edit Administrator** drawer, click **Resend App Download Email**. See image. The **Confirm Sending the Executive Insights App Download Email**window appears.
+4. In the window, click **Send**.
+
+[Image: Resend App Download Email button in the Edit Administrator drawer]
+<!-- /ZS-ARTICLE -->
+
+---
+
 <!-- ZS-ARTICLE {"url":"/zia/retrieving-mip-labels-microsoft-zscaler","lastmod":"2026-09-09T00:40Z","nid":"1402396"} -->
 ## Retrieving MIP Labels from Microsoft to the MIP Account
 
@@ -9811,8 +9832,8 @@ The scan and retrieval of the MIP labels from Microsoft is initiated. The retrie
 ## Revoking and Banning Apps
 
 - Source: https://help.zscaler.com/zia/revoking-banning-apps
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > SaaS Security > 3rd-Party App Governance > Using 3rd-Party App Governance > Revoking and Banning Apps
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > SaaS Security > 3rd-Party App Governance > Using 3rd-Party App Governance > Revoking and Banning Apps
 - Last modified: 2025-05-07T00:36Z
 - Summary: How to revoke or ban an app for users in 3rd-Party App Governance.
 
@@ -10263,8 +10284,8 @@ Zscaler operation processes and its Information Security Management System (ISMS
 ## SAML Configuration Guide for AD FS 2.0
 
 - Source: https://help.zscaler.com/zia/saml-configuration-guide-adfs-2.0
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > User Management & Authentication Settings > SAML & SCIM > SAML Configuration Guide for AD FS 2.0
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > SAML & SCIM > SAML Configuration Guide for AD FS 2.0
 - Last modified: 2026-11-13T20:06Z
 - Summary: How to configure a Windows Server 2008 R2 running AD FS 2.0 as the identity provider for the Zscaler service.
 
@@ -11798,8 +11819,8 @@ To learn more about configuring SCIM in the Zscaler Admin Console, see [Configur
 ## SAML & SCIM Configuration Guide for Okta
 
 - Source: https://help.zscaler.com/zia/saml-scim-configuration-guide-okta
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > User Management & Authentication Settings > SAML & SCIM > SAML & SCIM Configuration Guide for Okta
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > SAML & SCIM > SAML & SCIM Configuration Guide for Okta
 - Last modified: 2026-11-13T20:06Z
 - Summary: How to configure SAML and SCIM with Okta as the identity provider for the Zscaler service.
 
@@ -12141,8 +12162,8 @@ To perform SP-initiated SSO:
 ## SAML & SCIM Configuration Guide for PingFederate
 
 - Source: https://help.zscaler.com/zia/saml-scim-configuration-guide-pingfederate
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > User Management & Authentication Settings > SAML & SCIM > SAML & SCIM Configuration Guide for PingFederate
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > SAML & SCIM > SAML & SCIM Configuration Guide for PingFederate
 - Last modified: 2026-11-13T20:06Z
 - Summary: How to configure Ping Identity's PingFederate server as the identity provider for the Zscaler service.
 
@@ -12461,13 +12482,13 @@ You can view the following Sandbox Verdict Logs column fields:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/sandbox-verdict-insights-logs-filters","lastmod":"2026-09-30T08:49Z","nid":"1529521"} -->
+<!-- ZS-ARTICLE {"url":"/zia/sandbox-verdict-insights-logs-filters","lastmod":"2026-12-06T20:50Z","nid":"1529521"} -->
 ## Sandbox Verdict Insights Logs: Filters
 
 - Source: https://help.zscaler.com/zia/sandbox-verdict-insights-logs-filters
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Insights > Logs > Sandbox Verdict Insights Logs: Filters
-- Last modified: 2026-09-30T08:49Z
+- Last modified: 2026-12-06T20:50Z
 - Summary: Information on the different filters in the Sandbox Verdict Insights Logs page in the Zscaler Admin Console.
 
 Sandbox Verdict Insights Logs provides an overview of all the recent cloud sandbox analysis activity logs. Filters define the traffic information that you view in your Sandbox Verdict Insight Logs. To learn more about logs, see [About Insights Logs](https://help.zscaler.com/zia/about-insights-logs).
@@ -12481,7 +12502,7 @@ You can select from the following Sandbox Verdict Insights Log filters:
 - **Analysis Completed Time**: Use this filter to limit the data to the period when the Sandbox analysis of the payload is completed. You can filter data by **Current Day**, **Current Week**, **Current Month**, **Previous Day**, **Previous Week**, **Previous Month**or **Custom**.
 - **Download File Type**: Use this filter to limit the data based on the downloaded file type in the transaction. The default option for this filter is **Any**.
 - **File MD5**: Use this filter to limit the data based on the file MD5 hash value. Enter all or part of the file MD5 hash value in the text field and choose **Contains**, **Starts With**, **Ends With**, **Exact Match**, **Does Not Contain**, **Does Not End With**, **Not Null**, or **Is Null**.
-- **File SHA256**: Use this filter to limit data based on the file SHA-256 hash value. Enter all or part of the file SHA-256 name in the text field and choose **Contains**, **Starts With**, **Ends With**, **Exact Match**, **Does Not Contain**, **Does Not End With**, **Not Null**, or **Is Null**.
+- **File SHA256**: Use this filter to limit data based on the file SHA-256 hash value. Enter all or part of the file SHA-256 name in the text field and choose **Contains**, **Starts With**, **Ends With**, **Exact Match**, **Does Not Contain**, **Does Not End With**, **Not Null**, or **Verdict**: **Is Null**.
 - **Tactic**: Use this filter to limit the data based on the MITRE ATT&CK tactic. Enter all or part of the name in the text field and choose **Contains**, **Starts With**, **Ends With**, **Exact Match**, **Does Not Contain**, **Does Not End With**, **Not Null**, or **Is Null**.
 - **Technique**: Use this filter to limit the data based on the MITRE ATT&CK technique. Enter all or part of the name in the text field and choose **Contains**, **Starts With**, **Ends With**, **Exact Match**, **Does Not Contain**, **Does Not End With**, **Not Null**, or **Is Null**.
 - **Threat Name**: Use this filter to limit data to specific threats detected in the transaction. Enter all or part of the threat name in the text field and choose **Contains**, **Starts With**, **Ends With**, **Exact Match**, **Does Not Contain**, **Does Not End With**, **Not Null**, or **Is Null**.
@@ -13315,8 +13336,8 @@ To configure the self-service GRE tunnels from the Zscaler Admin Console:
 ## Self-Provisioning of Static IP Addresses
 
 - Source: https://help.zscaler.com/zia/self-provisioning-static-ip-addresses
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Traffic Forwarding > Self-Provisioning of Static IP Addresses
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Self-Provisioning of Static IP Addresses
 - Last modified: 2026-10-27T10:22Z
 - Summary: How to self-provision static IP addresses in the Zscaler Admin Console.
 
@@ -13809,8 +13830,8 @@ You can also utilize the Nanolog Streaming Service (NSS). This uses a virtual ma
 ## Step-by-Step Configuration Guide for Webex Teams Real-Time DLP
 
 - Source: https://help.zscaler.com/zia/step-step-configuration-guide-webex-teams-real-time-dlp
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Data Loss Prevention > Step-by-Step Configuration Guide for Webex Teams Real-Time DLP
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > Step-by-Step Configuration Guide for Webex Teams Real-Time DLP
 - Last modified: 2026-10-30T13:06Z
 - Summary: A high-level overview of how to onboard and configure Webex Teams for Real-time Data Loss Prevention (DLP) for messages and files.
 
@@ -14822,8 +14843,8 @@ See image.
 ## Syslog Overview
 
 - Source: https://help.zscaler.com/zia/syslog-overview
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Nanolog Streaming Service > Syslog Overview
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > Syslog Overview
 - Last modified: 2026-10-28T21:06Z
 - Summary: Information on syslog formatting and the syslog formats used by security information and event management (SIEM) systems.
 
@@ -14955,8 +14976,8 @@ Unlike previous centralized models that back hauled traffic to a central locatio
 ## Troubleshooting AD & LDAP Synchronization Errors
 
 - Source: https://help.zscaler.com/zia/troubleshooting-ad-ldap-synchronization-errors
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > User Management & Authentication Settings > Active Directory & LDAP > Troubleshooting AD & LDAP Synchronization Errors
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > Active Directory & LDAP > Troubleshooting AD & LDAP Synchronization Errors
 - Last modified: 2026-07-10T16:58Z
 - Summary: How to troubleshoot Active Directory and Lightweight Directory Access Protocol (LDAP) synchronization errors.
 
@@ -15165,8 +15186,8 @@ After configuring GPO to push the cross-realm trust to your users, complete the 
 ## Troubleshooting SAML
 
 - Source: https://help.zscaler.com/zia/troubleshooting-saml
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > User Management & Authentication Settings > SAML & SCIM > Troubleshooting SAML
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > SAML & SCIM > Troubleshooting SAML
 - Last modified: 2026-07-13T21:06Z
 - Summary: Troubleshooting information and guidelines on browser settings and the SAML authentication error codes.
 
@@ -15364,8 +15385,8 @@ The following are some potential causes and solutions:
 ## Troubleshooting Virtual Service Edges for Internet & SaaS
 
 - Source: https://help.zscaler.com/zia/troubleshooting-virtual-service-edges-internet-saas
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Traffic Forwarding > Service Edges > Troubleshooting Virtual Service Edges for Internet & SaaS
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Service Edges > Troubleshooting Virtual Service Edges for Internet & SaaS
 - Last modified: 2026-09-25T21:06Z
 - Summary: Provides console commands to troubleshoot configured Virtual Service Edge for Internet & SaaS (ZIA) VMs.
 
@@ -15702,13 +15723,13 @@ Admins are also users that can be specified in the criteria for a particular rul
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/understanding-admin-scope","lastmod":"2026-08-28T19:54Z","nid":"1399731"} -->
+<!-- ZS-ARTICLE {"url":"/zia/understanding-admin-scope","lastmod":"2026-12-10T14:35Z","nid":"1399731"} -->
 ## Understanding Admin Scope
 
 - Source: https://help.zscaler.com/zia/understanding-admin-scope
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Authentication & Administration > Administrator & Role Management > Administrators > Understanding Admin Scope
-- Last modified: 2026-08-28T19:54Z
+- Last modified: 2026-12-10T14:35Z
 - Summary: Information on admin scope as well as the benefits of using a role and scope for admins in the Zscaler Admin Console.
 
 With [role-based administration](https://help.zscaler.com/zia/about-administrators), an admin's scope specifies which areas of the organization an admin can manage in the Zscaler Admin Console. The default admin has scope over the entire organization. For each additional admin you create, you must select one of the following scopes:
@@ -15759,14 +15780,12 @@ As another example, consider Admin B, assigned scope over two departments, HR an
 
 If Admin B selects a department in the Departments criteria, the rule applies to all users in that department, no matter which users Admin B selects in the Users criteria. Thus, specifying users in the Users criteria is useful only if Admin B is selecting users from a department different than the one Admin B selects in the Departments criteria (for example, if Admin B selects the IT department in the Departments criteria and then selects users from HR in the Users criteria).
 
-- Admin B is required to select a group. The rule applies to all members of the specified group, regardless of their department. To limit the rule to just members of the department specified in the Departments criteria, Zscaler recommends that admins choose a group that contains just those department members. For example, if an admin wants to make sure a rule applies just to members of Finance, the admin must create a group with just the Finance department members and then select that group. Zscaler recommends that you avoid selecting “Any” for group.
 - Admin B can select any (or all) locations. The rule applies only to specified users and department or group members in the selected locations.
 
 In the scenario depicted below, Admin B creates a rule and specifies the following for each criteria:
 
 - Users: John Doe from IT
 - Departments: HR
-- Groups: HR-Group
 - Location: Germany, France, and Belgium
 
 This rule applies only to users inside the orange box.

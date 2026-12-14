@@ -1,188 +1,18 @@
 # Zscaler Help — ZIA — Internet & SaaS (part 2)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-07 12:05 UTC
-Articles in this file: 118
+Generated: 2026-12-14 18:01 UTC
+Articles in this file: 115
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-user-risk-report","lastmod":"2026-12-03T06:25Z","nid":"1403126"} -->
-## About the User Risk Report
-
-- Source: https://help.zscaler.com/zia/about-user-risk-report
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > About the User Risk Report
-- Last modified: 2026-12-03T06:25Z
-- Summary: Information about the User Risk Report, which allows organizations to monitor and assess their user-level risk exposure.
-
-The User Risk Report allows you to monitor your organization's risk exposure from a user's perspective. The risk score is generated based on DLP violations, risky user behavior, unsanctioned cloud application usage, and other suspicious factors. If you want to view the report for a different user or date, use the appropriate drop-downs from the top of the page.
-
-See image.
-
-The User Risk Report provides the following benefits and enables you to:
-
-- Configure stronger user-specific policies by monitoring user-level risk exposure.
-- Study users' risk scores over time to determine the effectiveness of various user-specific policy configurations.
-- Compare the user risk scores with your company and Zscaler cloud scores to identify risky users.
-
-## About the User Risk Report Page
-
-On the Company User Risk Score Report page (Analytics > Reports > Company Risk Score > Top Risky Users), you can view the following sections:
-
-1. **Overview**: The section shows the following information about the user:
-  - **Email Address**: The email address of the user.
-  - **Department**: The [department](https://help.zscaler.com/zia/about-departments) that the user belongs to in your organization.
-  - **User Group**: The name of the [groups](https://help.zscaler.com/zia/about-groups) that the user belongs to in your organization.
-  - **Enrolled Devices**: The device names from which the user is enrolled.
-  - **Last Active**: The last time the user was active (day, date, and time).
-  - **Recent Risk Increases**: Any risk score increases since the last daily risk score computation. You can view the recent increases in the recent risk score only when **Real-Time Risk Score Updates**is enabled in the [Advanced Settings](https://help.zscaler.com/zia/configuring-advanced-settings).
-  - The semi-donut chart indicates the current risk category of the user, organization, and the cloud. The following risk categories are available in the chart:
-    - Low (0-25)
-    - Medium (26-50)
-    - High (51-75)
-    - Critical (76-100)
-2. **Risk Score Trend**: The graph shows the risk score trend for the user, company, and cloud. You can filter the graph for the last 7, 15, or 30 days. Click a specific date in the graph to view the risk category for that date. You can also view the events that have contributed to the score by clicking **View** **Events Contributing To The Score**.
-
-Click **View All Events** to view all the events that have contributed to the risk score. Click an event, and you are redirected to the [Web Insights logs](https://help.zscaler.com/zia/about-insights-logs) page, where you can view the logs for that event.
-
-1. **DLP Violations by DLP Engine**: The donut chart indicates the percentage of DLP violations based on the DLP engines. The total number of DLP violations are displayed at the center of the donut. You can filter the data for the last 7, 15, or 30 days.
-2. **Top Unsanctioned Cloud Applications**: The chart shows all the unsanctioned cloud applications accessed by the user. The information can be viewed for the number of transactions or the total bytes used for each of the unsanctioned cloud applications. You can filter the data for the last 7, 15, or 30 days.
-3. **Top Risky URL Categories**: The tile shows the number of transactions made for each of the top risky URL categories. These top risky URL categories are identified by the Zscaler research team. The information can be viewed for the number of transactions or the total bytes used for each URL categories.
-
-Select between **All**, **Allowed**, or **Blocked**tabs to see the URL categories for a specific status. You can filter the data for the last 7, 15, or 30 days.
-
-[Image: The User Risk Report shows organization's risk exposure from a user's perspective through graphs and data]
-
-[Image: User Risk Report - User Section]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/about-vdi-device-groups","lastmod":"2026-11-18T07:51Z","nid":"1547780"} -->
-## About VDI Device Groups
-
-- Source: https://help.zscaler.com/zia/about-vdi-device-groups
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Policies > Devices > About VDI Device Groups
-- Last modified: 2026-11-18T07:51Z
-- Summary: Information on the VDI Device Groups tab on the Internet & SaaS Device Management page in the Zscaler Admin Console.
-
-The VDI Device Groups page displays a list of predefined Virtual Desktop Infrastructure (VDI) device groups. The VDI devices that have Zscaler Client Connector for VDI deployed are categorized under respective groups based on their OS type.
-
-The VDI Device Groups page provides you with the following benefits and enables you to:
-
-- Apply Internet & SaaS (ZIA) security policies to many VDI devices at once.
-- View the details of the VDI devices contained in a predefined VDI group.
-
-## About the VDI Device Groups Page
-
-On the VDI Device Groups page (Administration > Internet & SaaS Authentication > Internet & SaaS Device Management > VDI Device Groups), you can do the following:
-
-1. Search for a VDI device group.
-2. [Modify the table and its columns](https://help.zscaler.com/unified/using-tables).
-3. View a list of all configured VDI device groups. For each VDI device group, you can view the following information:
-  - **Group Name**: The name of the VDI device group.
-  - **OS Type**: The OS type of the VDI device.
-  - **No. of Devices**: The number of devices belonging to the VDI device group.
-  - **Description**: The description of the VDI device
-4. View more information about the VDI device group.
-5. Go to the [Devices](https://help.zscaler.com/zia/about-devices), [Device Groups](https://help.zscaler.com/zia/about-device-groups), and [VDI Devices](https://help.zscaler.com/zia/about-vdi-devices) pages.
-
-[Image: The VDI Device Groups tab on the Internet & SaaS Device Management page in the Zscaler Admin Console]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/about-vdi-devices","lastmod":"2026-11-18T07:51Z","nid":"1547779"} -->
-## About VDI Devices
-
-- Source: https://help.zscaler.com/zia/about-vdi-devices
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Policies > Devices > About VDI Devices
-- Last modified: 2026-11-18T07:51Z
-- Summary: Information on the VDI Devices tab on the Internet & SaaS Device Management page in the Zscaler Admin Console.
-
-The Internet & SaaS Device Management page displays all the Virtual Desktop Infrastructure (VDI) devices in your organization that have Zscaler Client Connector for VDI deployed. You can select these VDI devices when configuring security policies​​​​​.
-
-The VDI Devices page provides the following benefits and enables you to:
-
-- View the VDI devices with Zscaler Client Connector for VDI installed.
-- Assess the VDI device status and details.
-
-## About the VDI Devices Page
-
-On the VDI Devices page (Administration > Internet & SaaS Authentication > Internet & SaaS Device Management > VDI Devices), you can do the following:
-
-1. Select a search parameter from the drop-down menu (e.g., Device Hostname).
-2. Search for a VDI device.
-3. [Modify the table and its columns](https://help.zscaler.com/unified/using-tables).
-4. View a list of all VDI devices. For each VDI device, you can view the following information:
-  - **Device ID**: The ID of the VDI device.
-  - **Device Name**: The name of the VDI device.
-  - **Device Hostname**: The hostname of the VDI device. This field displays values only if you have configured [Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-collect-hostnames) to collect the hostname information.
-  - **OS Type**: The OS type of the VDI device.
-  - **OS Version**: The OS version of the VDI device.
-  - **Device Model**: The model of the VDI device.
-  - **Device Owner**: The owner of the VDI device.
-  - **Description**: The description of the VDI device.
-5. View more information about the VDI device.
-6. Go to the [Devices](https://help.zscaler.com/zia/about-devices) and [Device Groups](https://help.zscaler.com/zia/about-device-groups) pages.
-7. [Go to the VDI Device Groups page](https://help.zscaler.com/zia/about-vdi-device-groups).
-
-[Image: The VDI Devices tab on the  Internet & SaaS Device Management page in the Zscaler Admin Console]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/about-virtual-service-edge-clusters-internet-saas","lastmod":"2026-11-12T01:29Z","nid":"1401231"} -->
-## About Virtual Service Edge Clusters for Internet & SaaS
-
-- Source: https://help.zscaler.com/zia/about-virtual-service-edge-clusters-internet-saas
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Service Edges > Virtual Service Edge > About Virtual Service Edge Clusters for Internet & SaaS
-- Last modified: 2026-11-12T01:29Z
-- Summary: Information on Virtual Service Edge clusters for Internet & SaaS (ZIA), which provide active-active redundancy and load balancing for the Zscaler service.
-
-For production environments, [Virtual Service Edge](https://help.zscaler.com/zia/about-virtual-service-edge) is deployed in a cluster. A cluster requires at least two Virtual Service Edges for active-active redundancy and load balancing. Each Virtual Service Edge cluster can contain a maximum of 16 Virtual Service Edge instances. Each Virtual Service Edge in a cluster requires a separate Virtual Service Edge subscription.
-
-As shown in the diagram below, each Virtual Service Edge has a load balancer (LB) bundled in. The load balancer is specifically designed to distribute user traffic evenly across the Virtual Service Edges.
-
-Zscaler does not recommend using external load balancers. However, if your organization must use an external load balancer, see [Using an External Load Balancer with Virtual Service Edges](https://help.zscaler.com/zia/using-external-load-balancer-virtual-service-edge-clusters).
-
-To ensure high availability, the Zscaler load balancers use the Common Address Redundancy Protocol (CARP) for active-passive fault tolerance. As shown in the diagram, all Virtual Service Edge instances in the cluster are active, and one load balancer instance is active at a time. The active load balancer receives ingress traffic through the cluster IP address and directs the traffic to the appropriate Virtual Service Edge. If the active load balancer fails, then the passive load balancer automatically takes over, ensuring no disruption in service. Virtual Service Edges also run in Direct Server Return (DSR) mode. DSR allows the requests to go through the load balancer to the Virtual Service Edge, but the response flows from the Virtual Service Edge to the user, skipping the load balancer on the return.
-
-[[Image: Virtual Service Edge Cluster for Internet & SaaS with Load Balancing]](https://help.zscaler.com/downloads/zia/documentation-knowledgebase/traffic-forwarding/zscaler-enforcement-nodes/virtual-service-edge/about-virtual-service-edge-clusters/ZIA-Virtual-Service-Edge-Traffic.png)
-
-For evaluation purposes with test traffic, you can configure a Virtual Service Edge in standalone mode, which does not support failover. Zscaler does not support standalone Virtual Service Edges for production environments with live user traffic.
-
-## About the Virtual Service Edge Clusters Page
-
-On the Virtual Service Edge Clusters page (Infrastructure > Internet & SaaS > Virtual Service Edges> Virtual Service EdgeClusters), you can:
-
-1. Search for a Virtual Service Edge cluster.
-2. [Add a Virtual Service Edge Cluster](https://help.zscaler.com/zia/adding-virtual-service-edge-clusters).
-3. [Modify the column options to view the Virtual Service Edge clusters accordingly](https://help.zscaler.com/unified/using-tables).
-4. View a list of all Virtual Service Edge clusters that were configured for your organization. For each Virtual Service Edge cluster, you can see the following information:
-  - **Name**: The name of the Virtual Service Edge cluster. You can sort this column.
-  - **Status**: Displays whether the Virtual Service Edge cluster is enabled or disabled. You can sort this column.
-  - **Virtual Service Edges**: The Virtual Service Edge instances that are included in the cluster. You can sort this column.
-  - **Cluster IP**: The cluster IP address. You can sort this column.
-  - **IPSec Local Termination**: The status of IPSec local termination for the Virtual Service Edge cluster. You can sort this column.
-5. [Edit or delete a Virtual Service Edge Cluster.](https://help.zscaler.com/zia/editing-deleting-duplicating-items)
-6. [View the Virtual Service Edges page](https://help.zscaler.com/zia/about-virtual-service-edges-internet-saas).
-
-[[Image: Different features on the Virtual Service Edge Clusters page.]](https://help.zscaler.com/downloads/zia/documentation-knowledgebase/traffic-forwarding/zscaler-enforcement-nodes/virtual-service-edge/about-virtual-service-edge-clusters/ZIA-Virtual-Service-Edge-Clusters-Page.png)
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/about-virtual-service-edges-internet-saas","lastmod":"2026-11-12T01:43Z","nid":"1401226"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-virtual-service-edges-internet-saas","lastmod":"2026-12-08T23:35Z","nid":"1401226"} -->
 ## About Virtual Service Edges for Internet & SaaS
 
 - Source: https://help.zscaler.com/zia/about-virtual-service-edges-internet-saas
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Service Edges > Virtual Service Edge > About Virtual Service Edges for Internet & SaaS
-- Last modified: 2026-11-12T01:43Z
+- Last modified: 2026-12-08T23:35Z
 - Summary: Information about Virtual Service Edge for Internet & SaaS (ZIA), which uses virtual machines (VMs) to function as a Public Service Edge for Internet & SaaS in the Zscaler cloud.
 
 New or clean deployment of Virtual Service Edge requires a virtual machine (VM) image running on Zscaler OS version 24 or later.
@@ -206,7 +36,7 @@ Virtual Service Edges provide the following benefits and allow you to:
 
 Virtual Service Edges are part of the Zscaler cloud. They communicate with the Zscaler cloud for user authentication, policy updates, logging, and reporting. Admins define policies only once through the Zscaler Admin Console. Additionally, after users are signed in and authenticated to the Zscaler service, the service always applies their policies, whether they connect to an on-premises Virtual Service Edge or to a Public Service Edge anywhere in the world. Logs are transmitted to and stored on the Zscaler cloud as a central repository for integrated analytics, so you can view and monitor internet traffic activity on the dashboard and make full use of the real-time logging and interactive reporting capabilities of the service. Your organization has full access to the Virtual Service Edges for monitoring and configuration. Zscaler does not require access to the Virtual Service Edges.
 
-Virtual Service Edges are supported on [VMware ESX/ESXi](https://help.zscaler.com/zia/configuring-virtual-service-edge-clusters), [Microsoft Azure](https://help.zscaler.com/zia/configuring-virtual-service-edge-microsoft-azure), [Amazon Web Services (AWS) EC2](https://help.zscaler.com/zia/configuring-virtual-service-edge-amazon-web-services), [Microsoft Hyper-V](https://help.zscaler.com/zia/configuring-virtual-service-edge-microsoft-hyper-v), and [Google Cloud Platform (GCP)](https://help.zscaler.com/zia/configuring-virtual-service-edge-google-cloud-platform).
+Virtual Service Edges are supported on [VMware ESX/ESXi](https://help.zscaler.com/zia/configuring-virtual-service-edge-clusters), [Microsoft Azure](https://help.zscaler.com/zia/configuring-virtual-service-edge-microsoft-azure), [Amazon Web Services (AWS) EC2](https://help.zscaler.com/zia/configuring-virtual-service-edge-amazon-web-services), [Microsoft Hyper-V](https://help.zscaler.com/zia/configuring-virtual-service-edge-microsoft-hyper-v), [Google Cloud Platform (GCP)](https://help.zscaler.com/zia/configuring-virtual-service-edge-google-cloud-platform), and [KVM (Red Hat OpenShift and Proxmox VE)](https://help.zscaler.com/zia/configuring-virtual-service-edge-internet-saas-kvm).
 
 [Image: Diagram showing how a Virtual Service Edge forwards traffic.]
 
@@ -220,26 +50,26 @@ Virtual Service Edges are available in a single-sized VM that supports up to 600
 
 Following are the Virtual Service Edge specifications and sizing:
 
-| Virtual Service Edge |  |  |  |  |  |
-| --- | --- | --- | --- | --- | --- |
-| Hypervisor Support | VMware ESXi 6.0 and later | Microsoft Azure | AWS EC2 | Microsoft Hyper-V | GCP |
-| Number of Public Service Edge Instances per VM | 1 | 1 | 1 | 1 | 1 |
-| Number of Load Balancers per VM | 1 | 1 | 1 | 1 | - |
-| Maximum VMs per Cluster | 16 | - | - | 16 | - |
-| vMotion Support | VMware ESXi 7.0 or later | - | - | - | - |
-| **Hypervisor Resource Requirements** |  |  |  |  |  |
-| Number of V-CPUs | 4 | 4 | 4 | 4 | 4 |
-| Minimum Required Memory Allocation for Standalone Deployments | 48 GB | 48 GB | 48 GB | 48 GB | 48 GB |
-| Minimum Required Memory Allocation for Cluster Deployments | 48 GB | - | - | 48 GB | - |
-| Virtual Interfaces | 3 | 3 | 3 | 3 | 3 |
-| SSL Acceleration Card per VM | 1 x Marvell NITROX CNN3510-500-C5-NHB-2.0-G | - | - | - | - |
-| Disk Space | 500 GB | 500 GB | 500 GB | 500 GB | 500 GB |
-| **Throughput & SSL Specifications** |  |  |  |  |  |
-| Total Throughput | 600 Mbps | - | - | - | - |
-| SSL CPS with Acceleration Card | 3500 CPS | - | - | - | - |
-| SSL CPS without Acceleration Card | 400 CPS | 400 CPS | 400 CPS | 400 CPS | 400 CPS |
+| Virtual Service Edge |  |  |  |  |  |  |
+| --- | --- | --- | --- | --- | --- | --- |
+| Hypervisor Support | VMware ESXi 6.0 and later | Microsoft Azure | AWS EC2 | Microsoft Hyper-V | GCP | KVM (Red Hat OpenShift and Proxmox VE) |
+| Number of Public Service Edge Instances per VM | 1 | 1 | 1 | 1 | 1 | 1 |
+| Number of Load Balancers per VM | 1 | 1 | 1 | 1 | - | 1 |
+| Maximum VMs per Cluster | 16 | - | - | 16 | - | 16 |
+| vMotion Support | VMware ESXi 7.0 or later | - | - | - | - | - |
+| **Hypervisor Resource Requirements** |  |  |  |  |  |  |
+| Number of V-CPUs | 4 | 4 | 4 | 4 | 4 | 4 |
+| Minimum Required Memory Allocation for Standalone Deployments | 48 GB | 48 GB | 48 GB | 48 GB | 48 GB | 48 GB |
+| Minimum Required Memory Allocation for Cluster Deployments | 48 GB | - | - | 48 GB | - | 48 GB |
+| Virtual Interfaces | 3 | 3 | 3 | 3 | 3 | 3 |
+| SSL Acceleration Card per VM | 1 x Marvell NITROX CNN3510-500-C5-NHB-2.0-G | - | - | - | - | - |
+| Disk Space | 500 GB | 500 GB | 500 GB | 500 GB | 500 GB | 500 GB |
+| **Throughput & SSL Specifications** |  |  |  |  |  |  |
+| Total Throughput | 600 Mbps | - | - | - | - | - |
+| SSL CPS with Acceleration Card | 3500 CPS | - | - | - | - | - |
+| SSL CPS without Acceleration Card | 400 CPS | 400 CPS | 400 CPS | 400 CPS | 400 CPS | 400 CPS |
 
-Zscaler recommends Virtual Service Edge clusters with at least two Virtual Service Edge instances to provide n+1 redundancy for production. In the VMware ESXi and Microsoft Hyper-V environments, Zscaler recommends utilizing the in-built load balancer for Virtual Service Edges deployed in cluster mode. In certain [situations](https://help.zscaler.com/zia/using-external-load-balancer-virtual-service-edge-clusters), the Virtual Service Edges with an External Load Balancer are deployed. In public cloud environments such as Microsoft Azure, AWS EC2, Microsoft Hyper-V, and GCP, the native cluster mode of deployment is not supported, and you can use public cloud load balancers to ensure redundancy between the Virtual Service Edges.
+Zscaler recommends Virtual Service Edge clusters with at least two Virtual Service Edge instances to provide n+1 redundancy for production. In the VMware ESXi, Microsoft Hyper-V, and KVM (Red Hat OpenShift and Proxmox VE) environments, Zscaler recommends utilizing the in-built load balancer for Virtual Service Edges deployed in cluster mode. In certain [situations](https://help.zscaler.com/zia/using-external-load-balancer-virtual-service-edge-clusters), the Virtual Service Edges with an External Load Balancer are deployed. In public cloud environments such as Microsoft Azure, AWS EC2, Microsoft Hyper-V, and GCP, the native cluster mode of deployment is not supported, and you can use public cloud load balancers to ensure redundancy between the Virtual Service Edges.
 
 ## Maintenance
 
@@ -265,6 +95,7 @@ On the Virtual Service Edges page (Infrastructure > Internet & SaaS > Virtual Se
   - [Download the SNMP MIB files](https://help.zscaler.com/zia/about-the-zscaler-snmp-mibs).
   - [Download the Hyper-V VM](https://help.zscaler.com/zia/configuring-virtual-service-edge-microsoft-hyper-v#download-hyper-v).
   - [Download the Nutanix VM](https://help.zscaler.com/zia/configuring-virtual-service-edge-internet-saas-nutanix).
+  - [Download the KVM VM](https://help.zscaler.com/zia/configuring-virtual-service-edge-internet-saas-kvm).
 3. [Add a Virtual Service Edge instance](https://help.zscaler.com/zia/adding-virtual-service-edge-instances).
 4. [Modify the column options to view the Virtual Service Edge instances accordingly](https://help.zscaler.com/unified/using-tables).
 5. View a list of all Virtual Service Edges that were configured for your organization. For each Virtual Service Edge, you can see the following:
@@ -370,13 +201,13 @@ On the Watermarking page (Data Security > DSPM > Rights Management > Watermarkin
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-webhooks","lastmod":"2026-11-12T20:06Z","nid":"1403111"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-webhooks","lastmod":"2026-12-09T22:00Z","nid":"1403111"} -->
 ## About Webhooks
 
 - Source: https://help.zscaler.com/zia/about-webhooks
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Security & UEBA Alerts > About Webhooks
-- Last modified: 2026-11-12T20:06Z
+- Last modified: 2026-12-09T22:00Z
 - Summary: Information about Webhook in the Zscaler Admin Console.
 
 Webhook configuration in the Zscaler Admin Console allows you to deliver alerts for the configured events in the alert rule to third-party applications (e.g., ServiceNow, Splunk) for incident management.
@@ -390,17 +221,20 @@ The webhook configuration provides the following benefits and enables you to:
 
 On the Webhooks page (Administration > Alerts > Security & UEBA Alerts > Webhooks), you can do the following:
 
-1. [Add a webhook](https://help.zscaler.com/zia/adding-webhook).
-2. Search for a configured webhook.
-3. View a list of all the configured webhooks. For each webhook, you can see the following:
+1. Search for a configured webhook.
+2. [Add a webhook](https://help.zscaler.com/zia/adding-webhook).
+3. [Modify the table and its columns](https://help.zscaler.com/unified/using-tables#hide).
+4. View a list of all the configured webhooks. For each webhook, you can see the following:
   - **Name**: The name of the webhook that is displayed when configuring the alert rule. You can sort this column.
   - **Status**: The status of the webhook (Enabled or Disabled).
-4. [Modify the table and its columns](https://help.zscaler.com/unified/using-tables).
-5. [Edit or delete a webhook](https://help.zscaler.com/zia/editing-deleting-duplicating-items).
-6. [Go to the Alerts page](https://help.zscaler.com/zia/about-security-ueba-alerts).
-7. [Go to the Alert Rules page](https://help.zscaler.com/zia/about-alert-rules).
+5. [Edit a webhook](https://help.zscaler.com/zia/editing-deleting-duplicating-items).
+6. [Delete a webhook](https://help.zscaler.com/zia/editing-deleting-duplicating-items).
+7. The webhooks are paginated with up to 500 webhooks displayed per page.
+8. [Go to the Ongoing Alerts page](https://help.zscaler.com/zia/about-security-ueba-alerts).
+9. [Go to the Alert History page](https://help.zscaler.com/zia/about-alert-history).
+10. [Go to the Alert Rules page](https://help.zscaler.com/zia/about-alert-rules).
 
-[Image: Add webhook to receive notification when an alert is triggered]
+[Image: Webhooks Page]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -449,20 +283,18 @@ On the Workload Groups (Internet Access > Resources > Workload Groups) page, you
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/about-zscaler-authentication-bridge","lastmod":"2026-11-03T10:22Z","nid":"1399631"} -->
+<!-- ZS-ARTICLE {"url":"/zia/about-zscaler-authentication-bridge","lastmod":"2026-12-09T14:57Z","nid":"1399631"} -->
 ## About the Zscaler Authentication Bridge
 
 - Source: https://help.zscaler.com/zia/about-zscaler-authentication-bridge
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > Zscaler Authentication Bridge > About the Zscaler Authentication Bridge
-- Last modified: 2026-11-03T10:22Z
+- Last modified: 2026-12-09T14:57Z
 - Summary: Information on the Zscaler Authentication Bridge, a virtual appliance that you can use to provision and authenticate users.
 
 The Zscaler Authentication Bridge (ZAB) is a virtual appliance that you can use to [provision as well as authenticate users](https://help.zscaler.com/zia/provisioning-and-authenticating-users). You can use the ZAB to automatically import user information from an Active Directory (AD) or a Lightweight Directory Access Protocol (LDAP) server to the Zscaler database, without requiring inbound connections to your directory server. The ZAB can be used solely as a provisioning tool in conjunction with another authentication mechanism, such as [SAML](https://help.zscaler.com/zia/configuring-saml) or [Kerberos](https://help.zscaler.com/zia/about-kerberos-authentication). Alternatively, it can be used for authentication using [LDAP](https://help.zscaler.com/zia/understanding-ldap-user-synchronization) with SSL client certificates.
 
 The ZAB scales to hundreds of thousands of users. It requires minimal administration. After you deploy it, you can configure the Zscaler service to automatically synchronize users on demand, daily, weekly, or monthly. To learn more, see [Deploying a Zscaler Authentication Bridge](https://help.zscaler.com/zia/deploying-zscaler-authentication-bridge).
-
-The Authentication Bridges page is unavailable if you're subscribed to Authentication Service. Users can be imported into Authentication Service through different methods to enroll them in the Internet & SaaS (ZIA) service. To learn more, see [What is Authentication Service?](https://help.zscaler.com/authentication-service/what-authentication-service)
 
 Authentication Bridges provide the following benefits and enable you to:
 
@@ -501,9 +333,9 @@ A ZAB can also be used as an authentication tool. As shown in the diagram, the Z
 7. The user enters the username and password.
 8. After the user is authenticated, the ZAB redirects the browser to the CA.
 9. The CA sets the Zscaler gateway cookie and redirects the browser to the Public Service Edge.
-10. The Public Service Edge for Internet & SaaS sets the domain cookie on the browser and sends the HTTP request to the requested site.
+10. The Public Service Edge sets the domain cookie on the browser and sends the HTTP request to the requested site.
 
-[Image: Authenticating Users Diagram]
+[Image: Authenticating Users diagram]
 
 ## About the Authentication Bridges Page
 
@@ -522,10 +354,10 @@ On the Authentication Bridges page (Administration > Internet & SaaS Authenticat
 6. Download the configuration file, upload the provisioning blob, and view and manage the new client certificate required for ZAB deployment. To learn more, see [Deploying a Zscaler Authentication Bridge](https://help.zscaler.com/zia/deploying-zscaler-authentication-bridge#clientcert).
 7. [Modify the table and its columns](https://help.zscaler.com/unified/using-tables).
 8. [Edit a configured ZAB](https://help.zscaler.com/zia/editing-deleting-duplicating-items).
-9. Go to the [Default Settings](https://help.zscaler.com/zia/about-authentication-default-settings) page.
-10. Go to the [Identity Providers](https://help.zscaler.com/zia/about-identity-providers) page.
+9. [Go to the Default Settings page](https://help.zscaler.com/zia/about-authentication-default-settings).
+10. [Go to the Identity Providers page](https://help.zscaler.com/zia/about-identity-providers).
 
-[Image: Zscaler Authentication Bridge Page]
+[Image: Authentication Bridges page]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -534,8 +366,8 @@ On the Authentication Bridges page (Administration > Internet & SaaS Authenticat
 ## About Zscaler Client Connector-Based End User Notifications
 
 - Source: https://help.zscaler.com/zia/about-zscaler-client-connector-based-end-user-notifications
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > End User Notifications (EUNs) > Zscaler Client Connector EUNs > About Zscaler Client Connector-Based End User Notifications
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > End User Notifications (EUNs) > Zscaler Client Connector EUNs > About Zscaler Client Connector-Based End User Notifications
 - Last modified: 2026-09-15T23:48Z
 - Summary: Information on Zscaler Client Connector-based EUNs displayed for end users when specific policies are triggered by Internet & SaaS (ZIA).
 
@@ -943,8 +775,8 @@ Endpoint Data Loss Prevention (DLP) pulls the policy every 15 minutes.
 ## Active Directory with LDAP to SCIM Provisioning Migration Guide
 
 - Source: https://help.zscaler.com/zia/active-directory-scim-ldap-provisioning-migration-guide
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > User Management & Authentication Settings > SAML & SCIM > Active Directory with LDAP to SCIM Provisioning Migration Guide
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > SAML & SCIM > Active Directory with LDAP to SCIM Provisioning Migration Guide
 - Last modified: 2026-11-13T20:06Z
 - Summary: This article contains information on migrating from Active Directory (AD) to SCIM Provisioning.
 
@@ -1176,8 +1008,8 @@ This action is available only if Zero Trust Browser is enabled for your organiza
 ## Adding Alert Subscriptions
 
 - Source: https://help.zscaler.com/zia/adding-alert-subscriptions
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > Alerts > Adding Alert Subscriptions
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > Alerts > Adding Alert Subscriptions
 - Last modified: 2026-10-20T12:39Z
 - Summary: How to add alert subscriptions in the Zscaler Admin Console.
 
@@ -1201,8 +1033,8 @@ To subscribe and receive the alerts through email:
 ## Adding API Roles
 
 - Source: https://help.zscaler.com/zia/adding-api-roles
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > Administrator & Role Management > Role Management > Adding API Roles
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > Administrator & Role Management > Role Management > Adding API Roles
 - Last modified: 2026-10-23T14:00Z
 - Summary: How to add Internet & SaaS API roles in the Zscaler Admin Console.
 
@@ -1450,8 +1282,8 @@ See image.
 ## Adding Auditors
 
 - Source: https://help.zscaler.com/zia/adding-auditors
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > Administrator & Role Management > Adding Auditors
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > Administrator & Role Management > Adding Auditors
 - Last modified: 2026-10-23T11:51Z
 - Summary: How to add auditors in the Zscaler Admin Console.
 
@@ -1600,8 +1432,8 @@ The cloud application tag is created in the Zscaler Admin Console. You can [edit
 ## Adding Cloud NSS Feeds
 
 - Source: https://help.zscaler.com/zia/adding-cloud-nss-feeds
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Nanolog Streaming Service > NSS Feeds > Adding Cloud NSS Feeds > Adding Cloud NSS Feeds
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Adding Cloud NSS Feeds > Adding Cloud NSS Feeds
 - Last modified: 2026-06-18T11:11Z
 - Summary: How to add Cloud NSS feeds in the Zscaler Admin Console.
 
@@ -1724,8 +1556,8 @@ To configure a Cloud NSS feed for admin audit logs:
 ## Adding Cloud NSS Feeds for Alerts
 
 - Source: https://help.zscaler.com/zia/adding-cloud-nss-feeds-alerts
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Nanolog Streaming Service > NSS Feeds > Adding Cloud NSS Feeds > Adding Cloud NSS Feeds for Alerts
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Adding Cloud NSS Feeds > Adding Cloud NSS Feeds for Alerts
 - Last modified: 2026-06-16T07:24Z
 - Summary: How to add Cloud NSS feeds for alerts in the Zscaler Admin Console.
 
@@ -1920,8 +1752,8 @@ To configure a Cloud NSS feed for DNS logs:
 ## Adding Cloud NSS Feeds for Email DLP Logs
 
 - Source: https://help.zscaler.com/zia/adding-cloud-nss-feeds-email-dlp-logs
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Nanolog Streaming Service > NSS Feeds > Adding Cloud NSS Feeds > Adding Cloud NSS Feeds for Email DLP Logs
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Adding Cloud NSS Feeds > Adding Cloud NSS Feeds for Email DLP Logs
 - Last modified: 2026-11-12T20:06Z
 - Summary: How to add Cloud NSS feeds for Email Data Loss Prevention (DLP) logs in the Zscaler Admin Console.
 
@@ -2148,8 +1980,8 @@ To configure a Cloud NSS feed for Firewall logs:
 ## Adding Cloud NSS Feeds for Posture Management Logs
 
 - Source: https://help.zscaler.com/zia/adding-cloud-nss-feeds-posture-management-logs
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Nanolog Streaming Service > NSS Feeds > Adding Cloud NSS Feeds > Adding Cloud NSS Feeds for Posture Management Logs
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Adding Cloud NSS Feeds > Adding Cloud NSS Feeds for Posture Management Logs
 - Last modified: 2026-08-07T07:06Z
 - Summary: How to add Cloud NSS feeds for Posture Management logs in the Zscaler Admin Console.
 
@@ -2188,8 +2020,8 @@ To configure a Cloud NSS feed for Posture Management logs:
 ## Adding Cloud NSS Feeds for SaaS Security Activity Logs
 
 - Source: https://help.zscaler.com/zia/adding-cloud-nss-feeds-saas-security-activity-logs
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Nanolog Streaming Service > NSS Feeds > Adding Cloud NSS Feeds > Adding Cloud NSS Feeds for SaaS Security Activity Logs
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Adding Cloud NSS Feeds > Adding Cloud NSS Feeds for SaaS Security Activity Logs
 - Last modified: 2026-11-12T20:06Z
 - Summary: How to add Cloud NSS feeds for SaaS Security activity logs in the Zscaler Admin Console.
 
@@ -2389,8 +2221,8 @@ To configure a Cloud NSS feed for SaaS Security logs:
 ## Adding Cloud NSS Feeds for Sandbox Verdict Logs
 
 - Source: https://help.zscaler.com/zia/adding-cloud-nss-feeds-sandbox-verdict-logs
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Nanolog Streaming Service > NSS Feeds > Adding Cloud NSS Feeds > Adding Cloud NSS Feeds for Sandbox Verdict Logs
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Adding Cloud NSS Feeds > Adding Cloud NSS Feeds for Sandbox Verdict Logs
 - Last modified: 2026-11-12T20:06Z
 - Summary: How to add Cloud NSS feeds for Sandbox verdict logs in the Zscaler Admin Console.
 
@@ -2685,8 +2517,8 @@ To configure a Cloud NSS feed for web logs:
 ## Adding a Collaboration & Online Meetings Rule for Cloud App Control
 
 - Source: https://help.zscaler.com/zia/adding-collaboration-online-meetings-rule-for-cloud-app-control
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Cloud Apps > Cloud App Control Policies > Adding a Collaboration & Online Meetings Rule for Cloud App Control
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Cloud Apps > Cloud App Control Policies > Adding a Collaboration & Online Meetings Rule for Cloud App Control
 - Last modified: 2026-10-23T01:36Z
 - Summary: How to add a rule for Collaboration and Online Meeting cloud apps as part of your Cloud App policy in the Zscaler Admin Console.
 
@@ -3193,8 +3025,8 @@ This action is available only if Zero Trust Browser is enabled for your organiza
 ## Adding Custom Certificate to an Application-Specific Trust Store
 
 - Source: https://help.zscaler.com/zia/adding-custom-certificate-application-specific-trust-store
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > SSL/TLS Inspection > Adding Custom Certificate to an Application-Specific Trust Store
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > SSL/TLS Inspection > Adding Custom Certificate to an Application-Specific Trust Store
 - Last modified: 2026-09-17T00:23Z
 - Summary: Information on how to add a custom certificate to an application-specific trust store in the Zscaler Admin Console.
 
@@ -3985,13 +3817,13 @@ To add a custom cloud application:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/adding-custom-dlp-dictionary","lastmod":"2026-12-06T06:06Z","nid":"1400076"} -->
+<!-- ZS-ARTICLE {"url":"/zia/adding-custom-dlp-dictionary","lastmod":"2026-12-13T06:06Z","nid":"1400076"} -->
 ## Adding Custom DLP Dictionaries
 
 - Source: https://help.zscaler.com/zia/adding-custom-dlp-dictionary
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Dictionaries & Engines > Adding Custom DLP Dictionaries
-- Last modified: 2026-12-06T06:06Z
+- Last modified: 2026-12-13T06:06Z
 - Summary: How to add a custom Data Loss Prevention (DLP) dictionary to the Zscaler service.
 
 Adding a custom Data Loss Prevention (DLP) dictionary is one of the tasks you can complete when configuring DLP policy rules. To learn more, see [Configuring DLP Policy Rules with Content Inspection](https://help.zscaler.com/zia/configuring-dlp-policy-rules-content-inspection).
@@ -4177,13 +4009,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/adding-departments","lastmod":"2026-10-27T09:58Z","nid":"1398866"} -->
+<!-- ZS-ARTICLE {"url":"/zia/adding-departments","lastmod":"2026-12-08T07:40Z","nid":"1398866"} -->
 ## Adding Departments
 
 - Source: https://help.zscaler.com/zia/adding-departments
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > User Management > Departments > Adding Departments
-- Last modified: 2026-10-27T09:58Z
+- Last modified: 2026-12-08T07:40Z
 - Summary: How to add a department for your users in the Zscaler Admin Console.
 
 The Zscaler service provides a number of ways to provision [users](https://help.zscaler.com/zia/about-users), [groups](https://help.zscaler.com/zia/about-groups), and departments as described in [About Provisioning and Authentication Methods](https://help.zscaler.com/zia/choosing-provisioning-and-authentication-methods). You can also add departments when you configure policies. This article describes how to add a department on the Departments page in the Zscaler Admin Console.
@@ -4192,7 +4024,7 @@ You can use a [CSV file to add multiple departments](https://help.zscaler.com/zi
 
 To add a new department:
 
-1. Go to **Administration**>**Internet & SaaS Authentication**> **Internet & SaaS Users**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Internet & SaaS Authentication**> **Internet & SaaS Users**.
 2. Select the **Departments** tab.
 3. On the **Departments** tab, click **Add Department**.
 
@@ -4752,8 +4584,8 @@ The custom path is not applicable to TCP and UDP queries and cannot be specified
 ## Adding a DNS Over HTTPS Services Rule for Cloud App Control
 
 - Source: https://help.zscaler.com/zia/adding-dns-over-https-services-rule-cloud-app-control
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Cloud Apps > Cloud App Control Policies > Adding a DNS Over HTTPS Services Rule for Cloud App Control
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Cloud Apps > Cloud App Control Policies > Adding a DNS Over HTTPS Services Rule for Cloud App Control
 - Last modified: 2026-10-23T02:32Z
 - Summary: Information on how to add a rule for DNS Over HTTPS Services cloud apps as part of your Cloud App policy in the Zscaler Admin Console.
 
@@ -4888,13 +4720,13 @@ Choose to conditionally allow the users to access the selected applications.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/adding-domain-profiles","lastmod":"2026-11-04T15:10Z","nid":"1546012"} -->
+<!-- ZS-ARTICLE {"url":"/zia/adding-domain-profiles","lastmod":"2026-12-10T06:06Z","nid":"1546012"} -->
 ## Adding Domain Profiles
 
 - Source: https://help.zscaler.com/zia/adding-domain-profiles
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Outbound Email Data Loss Prevention > Adding Domain Profiles
-- Last modified: 2026-11-04T15:10Z
+- Last modified: 2026-12-10T06:06Z
 - Summary: How to add domain profiles for use in Zscaler Data Loss Prevention (DLP) policy rules.
 
 Zscaler's email profiles allow you to make custom sets of email [domain](https://help.zscaler.com/zia/about-domain-profiles) and [recipient](https://help.zscaler.com/zia/about-recipient-profiles) profiles that you can easily use with Data Loss Prevention (DLP) tools across channels. To learn more, see [About Data Loss Prevention](https://help.zscaler.com/zia/about-data-loss-prevention), [About Data at Rest Scanning DLP](https://help.zscaler.com/zia/about-data-rest-scanning-dlp), and [About Outbound Email Policy](https://help.zscaler.com/zia/about-outbound-email-policy).
@@ -5040,13 +4872,13 @@ To add an ECS prefix:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/adding-email-label","lastmod":"2026-12-06T06:06Z","nid":"1444181"} -->
+<!-- ZS-ARTICLE {"url":"/zia/adding-email-label","lastmod":"2026-12-13T06:06Z","nid":"1444181"} -->
 ## Adding an Email Label
 
 - Source: https://help.zscaler.com/zia/adding-email-label
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > Labels and Tags > Adding an Email Label
-- Last modified: 2026-12-06T06:06Z
+- Last modified: 2026-12-13T06:06Z
 - Summary: How to add an email label for a Gmail or Microsoft Exchange client.
 
 The Zscaler service allows you to create email labels to group Gmail and Microsoft Exchange clients under the Data at Rest Scanning policy into categories based on the sensitivity of the email data.
@@ -5581,14 +5413,14 @@ This action is available only if Zero Trust Browser is enabled for your organiza
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/adding-groups","lastmod":"2026-10-27T09:59Z","nid":"1398831"} -->
+<!-- ZS-ARTICLE {"url":"/zia/adding-groups","lastmod":"2026-12-08T07:38Z","nid":"1398831"} -->
 ## Adding Groups
 
 - Source: https://help.zscaler.com/zia/adding-groups
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > User Management > Groups > Adding Groups
-- Last modified: 2026-10-27T09:59Z
-- Summary: How to add a group for your users in the ZIA Admin Portal.
+- Last modified: 2026-12-08T07:38Z
+- Summary: How to add a group for your users in the Zscaler Admin Console.
 
 The Zscaler service provides a number of ways to provision [users](https://help.zscaler.com/zia/about-users), groups, and [departments](https://help.zscaler.com/zia/about-departments) as described in [About Provisioning and Authentication Methods](https://help.zscaler.com/zia/choosing-provisioning-and-authentication-methods). You can also add groups when you configure policies. This article describes how to add groups on the Groups page in the Zscaler Admin Console.
 
@@ -5596,7 +5428,7 @@ You can use a [CSV file to add multiple groups](https://help.zscaler.com/zia/abo
 
 To add a new group:
 
-1. Go to **Administration**>**Legacy Admin Management**>**Internet & SaaS Users**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Legacy Admin Management**>**Internet & SaaS Users**.
 2. Select the **Groups** tab.
 3. On the **Groups** tab, click **Add Group**. The **Add Group** window appears.
 4. In the **Add Group**window:
@@ -5616,8 +5448,8 @@ After creating the group, you can [add users](https://help.zscaler.com/zia/addin
 ## Adding a Health Care Rule for Cloud App Control
 
 - Source: https://help.zscaler.com/zia/adding-health-care-rule-cloud-app-control
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Cloud Apps > Cloud App Control Policies > Adding a Health Care Rule for Cloud App Control
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Cloud Apps > Cloud App Control Policies > Adding a Health Care Rule for Cloud App Control
 - Last modified: 2026-10-23T02:47Z
 - Summary: Information on how to add a rule for Health Care cloud apps as part of your Cloud App policy in the Zscaler Admin Console.
 
@@ -6048,8 +5880,8 @@ Select this header to control access to browsers. The following fields appear wh
 ## Adding HTTP NSS Feeds
 
 - Source: https://help.zscaler.com/zia/adding-http-nss-feeds
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Nanolog Streaming Service > NSS Feeds > Adding HTTP NSS Feeds > Adding HTTP NSS Feeds
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Adding HTTP NSS Feeds > Adding HTTP NSS Feeds
 - Last modified: 2026-08-07T07:06Z
 - Summary: How to add HTTP NSS feeds in the Zscaler Admin Console.
 
@@ -6127,8 +5959,8 @@ It can take up to two hours for the audit logs to start streaming to HTTP NSS an
 ## Adding HTTP NSS Feeds for Alerts
 
 - Source: https://help.zscaler.com/zia/adding-http-nss-feeds-alerts
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Nanolog Streaming Service > NSS Feeds > Adding HTTP NSS Feeds > Adding HTTP NSS Feeds for Alerts
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Adding HTTP NSS Feeds > Adding HTTP NSS Feeds for Alerts
 - Last modified: 2026-08-07T07:06Z
 - Summary: How to add HTTP NSS feeds for Alerts in the Zscaler Admin Console.
 
@@ -6250,8 +6082,8 @@ To configure an HTTP NSS feed for DNS logs:
 ## Adding HTTP NSS Feeds for Email DLP Logs
 
 - Source: https://help.zscaler.com/zia/adding-http-nss-feeds-email-dlp-logs
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Nanolog Streaming Service > NSS Feeds > Adding HTTP NSS Feeds > Adding HTTP NSS Feeds for Email DLP Logs
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Adding HTTP NSS Feeds > Adding HTTP NSS Feeds for Email DLP Logs
 - Last modified: 2026-09-20T07:06Z
 - Summary: How to add HTTP NSS feeds for Email Data Loss Prevention (DLP) logs in theZscaler Admin Console.
 
@@ -6680,8 +6512,8 @@ To configure an HTTP NSS feed for SaaS Security logs:
 ## Adding HTTP NSS Feeds for Sandbox Verdict Logs
 
 - Source: https://help.zscaler.com/zia/adding-http-nss-feeds-sandbox-verdict-logs
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Nanolog Streaming Service > NSS Feeds > Adding HTTP NSS Feeds > Adding HTTP NSS Feeds for Sandbox Verdict Logs
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Adding HTTP NSS Feeds > Adding HTTP NSS Feeds for Sandbox Verdict Logs
 - Last modified: 2026-08-07T07:06Z
 - Summary: How to add HTTP NSS feeds for Sandbox Verdict logs in the Zscaler Admin Console.
 
@@ -7079,8 +6911,8 @@ This action is available only if Zero Trust Browser is enabled for your organiza
 ## Adding an ICAP Receiver
 
 - Source: https://help.zscaler.com/zia/adding-icap-receiver
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > URL Filtering > ICAP Receivers > Adding an ICAP Receiver
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > URL Filtering > ICAP Receivers > Adding an ICAP Receiver
 - Last modified: 2026-10-02T04:54Z
 - Summary: Information on adding an ICAP receiver for the URL filtering policy in the Zscaler Admin Console.
 
@@ -7111,8 +6943,8 @@ To add an ICAP receiver:
 ## Adding an ICAP Receiver for DLP
 
 - Source: https://help.zscaler.com/zia/adding-icap-receiver-dlp
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Data Loss Prevention > DLP Incident Receiver > Adding an ICAP Receiver for DLP
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Incident Receiver > Adding an ICAP Receiver for DLP
 - Last modified: 2026-10-08T21:06Z
 - Summary: How to add an ICAP receiver for secure and unencrypted ICAP support within the Zscaler service.
 
@@ -7196,8 +7028,8 @@ The **Add IdP** window appears.
 ## Adding an Instant Messaging Rule for Cloud App Control
 
 - Source: https://help.zscaler.com/zia/adding-instant-messaging-rule-cloud-app-control
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Cloud Apps > Cloud App Control Policies > Adding an Instant Messaging Rule for Cloud App Control
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Cloud Apps > Cloud App Control Policies > Adding an Instant Messaging Rule for Cloud App Control
 - Last modified: 2026-10-23T02:51Z
 - Summary: Information on how to add a rule for Instant Messaging cloud apps as part of your Cloud App policy in the Zscaler Admin Console.
 
@@ -8038,18 +7870,18 @@ This action is available only if Zero Trust Browser is enabled for your organiza
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/adding-mcas-nss-feeds","lastmod":"2026-10-28T15:28Z","nid":"1400706"} -->
+<!-- ZS-ARTICLE {"url":"/zia/adding-mcas-nss-feeds","lastmod":"2026-12-07T10:54Z","nid":"1400706"} -->
 ## Adding MCAS NSS Feeds
 
 - Source: https://help.zscaler.com/zia/adding-mcas-nss-feeds
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Nanolog Streaming Service > NSS Feeds > Adding MCAS NSS Feeds > Adding MCAS NSS Feeds
-- Last modified: 2026-10-28T15:28Z
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Adding MCAS NSS Feeds > Adding MCAS NSS Feeds
+- Last modified: 2026-12-07T10:54Z
 - Summary: How to add and configure an MCAS NSS feed through the Zscaler Admin Console.
 
 In order for your MCAS NSS feed to perform optimally, the virtual machine (VM) deployed for the NSS server requires a minimum of 8GB of RAM. To learn more, see [Deploying NSS Virtual Appliances](https://help.zscaler.com/zia/deploying-nss-virtual-appliances) and [Integrating with Microsoft Cloud App Security](https://help.zscaler.com/zia/integrating-microsoft-cloud-app-security).
 
-If you deployed an NSS virtual appliance before the Internet Access (ZIA) 5.6 release, ensure you have the latest version of Java installed into your VM.
+If you deployed an NSS virtual appliance before the Internet & SaaS (ZIA) 5.6 release, ensure you have the latest version of Java installed into your VM.
 
 - Check your latest version of Java.
 - Get the latest version of Java, if you don't have it.
@@ -8100,6 +7932,7 @@ java -version
 
 - **Locations**: Use this filter to limit the logs to specific [locations](https://help.zscaler.com/zia/about-locations) from which transactions were generated. You can search for locations. Click **Select All** to select all results. Deleted locations appear with a strikethrough line. Select **Hide Deleted** to hide these deleted locations from the list.
 - **Departments**: Use this filter to limit the logs to specific departments that generated transactions. You can search for departments. Click **Select All** to select all results. Deleted departments appear with a strikethrough line. Select **Hide Deleted** to hide these deleted departments from the list.
+- **Groups**: Use this filter to limit the logs to specific groups that generated transactions. You can search for groups. Click **Select All** to select all results. Deleted groups appear with a strikethrough line. Select **Hide Deleted** to hide these deleted groups from the list.
 
 - **Locations**: Use this filter to limit the logs to specific [locations](https://help.zscaler.com/zia/about-locations) from which transactions were generated. You can search for locations. Click **Select All** to select all results. Deleted locations appear with a strikethrough line. Select **Hide Deleted** to hide these deleted locations from the list.
 - **Location Groups**: Use this filter to limit the logs to specific [location groups](https://help.zscaler.com/zia/about-location-groups) from which transactions were generated. You can search for location groups. Multiple selections are allowed.
@@ -8111,14 +7944,14 @@ java -version
   - An IP address (e.g., 198.51.100.100)
   - A range of IP addresses (e.g., 192.0.2.1-192.0.2.10)
   - An IP address with a netmask (e.g., 203.0.113.0/24)
-- **Traffic Forwarding**: Use this filter to limit the logs based on the traffic forwarding method to the Public Service Edge for Internet Access.
+- **Traffic Forwarding**: Use this filter to limit the logs based on the traffic forwarding method to the Public Service Edge for Internet & SaaS.
 
 - **Direction**: Use this filter to limit the logs to either inbound or outbound traffic.
 - **User Agents**: Use this filter to limit the logs to transactions associated with the user-agent string that the browser included in its GET request. Choose from the list of predefined user-agent strings or enter custom user-agent strings. Multiple selections are allowed.
 - **Custom User Agent Strings**: Use this filter to limit the logs to specific user-agent strings. A user-agent string contains browser and system information that the destination server can use to provide appropriate content.
 - **Protocol Types**: Use this filter to limit the logs to specific protocols. Supported protocols are HTTP, HTTPS and FTP. Multiple selections are allowed.
 - **Request Methods**: Use this filter to limit the logs based on the HTTP request method obtained from the client request. Multiple selections are allowed.
-- **Response Codes**: Use this filter to limit the logs based on the HTTP response code obtained from the server or generated by the Public Service Edge for Internet Access. Multiple selections are allowed.
+- **Response Codes**: Use this filter to limit the logs based on the HTTP response code obtained from the server or generated by the Public Service Edge for Internet & SaaS. Multiple selections are allowed.
 - **Request Sizes**: Use this filter to limit the logs based on HTTP request size. Enter either a specific size or a range with a dash. By default, the service uses bytes, but you can also specify KB, MB, GB, or TB (e.g.,10KB-1MB, 200). You can enter multiple entries. Press `Enter`after each entry.
 - **Response Sizes**: Use this filter to limit the logs based on HTTP response size. Enter either a specific size or a range with a dash. By default, the service uses bytes, but you can also specify KB, MB, GB, or TB (e.g., 10KB-1MB, 200).You can enter multiple entries. Press `Enter` after each entry.
 - **Transaction Sizes**: Use this filter to limit the logs based on transaction size, which is the header and body request or response size, or the request and response size. Enter either a specific size or a range with a dash. By default, the service uses bytes, but you can also specify KB, MB, GB, or TB (e.g., 10KB-1MB, 200).You can enter multiple entries. Press `Enter` after each entry.
@@ -8153,6 +7986,7 @@ java -version
 - **Advanced Threats**: Use this filter to limit the logs based on the types of advanced threats that were detected. Multiple selections are allowed. The **Advanced Threats** filter falls under the same filter class as the **URL Categories** filter. This means if you select at least one URL category, then you must also select the specific advanced threats that you want included in the logs. When you select at least one URL category, the default **Any** option in the **Advanced Threats** filter does not apply. In this case, you must select all the options in the **Advanced Threats** filter to include any possible advanced threats in the logs.
 - **Threat Names**: Use this filter to limit the logs based on specific threats that were detected. You can specify multiple threat names and use the Search function.
 - **Suspicious Content**: Use this filter to limit the logs based on the [Page Risk Index score](https://help.zscaler.com/zia/about-advanced-threats-protection) of a transaction. Enter either a single value or a range of values, between 0 and 100. Multiple values separated by commas are allowed.
+- **AI/ML Detection Source**: Use this filter to limit the logs based on AI/ML script that was detected. Multiple selections are allowed.
 
 - **Download File Type Category**: Use this filter to limit the logs based on the [category of the type of file downloaded](https://help.zscaler.com/zia/about-file-type-control) during the transaction. Multiple selections are allowed.
 - **Download File Type**: Use this filter to limit the logs based on the [type of file downloaded](https://help.zscaler.com/zia/about-file-type-control) during the transaction. Multiple selections are allowed.
@@ -8255,13 +8089,13 @@ To edit an Index Tool configuration:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/adding-notes-dashboard-interactive-reports","lastmod":"2026-10-30T04:12Z","nid":"1399421"} -->
+<!-- ZS-ARTICLE {"url":"/zia/adding-notes-dashboard-interactive-reports","lastmod":"2026-12-08T23:09Z","nid":"1399421"} -->
 ## Adding Notes to Dashboards and Interactive Reports
 
 - Source: https://help.zscaler.com/zia/adding-notes-dashboard-interactive-reports
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Adding Notes to Dashboards and Interactive Reports
-- Last modified: 2026-10-30T04:12Z
+- Last modified: 2026-12-08T23:09Z
 - Summary: How to add notes to dashboards and interactive reports in the Zscaler Admin Console for a variety of annotation purposes.
 
 You can add notes to [dashboards](https://help.zscaler.com/zia/about-dashboards) and [interactive reports](https://help.zscaler.com/zia/about-interactive-reports) (both standard and [custom reports](https://help.zscaler.com/zia/creating-copying-report)) for a variety of annotation purposes.
@@ -8282,7 +8116,7 @@ The notes function in a similar way forinteractive reports. The notes you create
 
 To add notes:
 
-1. In a dashboard (Internet & SaaS > Analytics > Dashboard), or in one of the interactive reports (Analytics > Reports > Interactive Reports), click the **Add Note**icon.
+1. In a dashboard (Internet Access > Dashboards), or in one of the interactive reports (Analytics > Reports > Interactive Reports), click the **Add Note**icon.
 
 [Image: The Add Note icon on the Zscaler Web Overview dashboard]
 
@@ -8297,11 +8131,11 @@ The**Add Note Description** text editor appears.
 
 To edit or delete notes, hover over a note so that the **Edit** and **Delete** icons appear.
 
-1. To edit the note:
+- To edit the note:
   1. Click the**Edit**icon. The**Add Note Description** text editor appears.
   2. In the **Add Note Description** text editor, modify the text as applicable.
   3. Click **Save**.
-2. To delete the note, click the **Delete** icon.
+- To delete the note, click the **Delete** icon.
 
 [Image: The Edit and Delete icons that appear when you hover your mouse over a note]
 
@@ -8318,13 +8152,13 @@ To show all notes again, click the **Show Notes**icon.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/adding-nss-collector-servers","lastmod":"2026-12-03T20:06Z","nid":"1463361"} -->
+<!-- ZS-ARTICLE {"url":"/zia/adding-nss-collector-servers","lastmod":"2026-12-07T09:33Z","nid":"1463361"} -->
 ## Adding NSS Collector Servers
 
 - Source: https://help.zscaler.com/zia/adding-nss-collector-servers
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > Adding NSS Collector Servers
-- Last modified: 2026-12-03T20:06Z
+- Last modified: 2026-12-07T09:33Z
 - Summary: Information on how to configure an NSS Collector server in the Zscaler Admin Console.
 
 The NSS Collector functionality and the data collected using this functionality are exclusive to the [SaaS Security Report](https://help.zscaler.com/zia/about-saas-security-report). To enable this feature for your organization, contact Zscaler Support.
@@ -8340,7 +8174,9 @@ To add an NSS Collector server:
 
 - **Name**: Enter a name for the NSS Collector server.
 - **Vendor**: Select the vendor of the third-party firewall or web proxy service used by your organization for which the logs must be integrated with Zscaler.
-- **Status**: Select **Enabled** to allow the NSS Collector to process and stream logs from the third-party firewalls or web proxies to the Zscaler service. When disabled, the NSS Collector does not process or stream logs from third-party security solutions. See image.
+- **Status**: Select **Enabled** to allow the NSS Collector to process and stream logs from the third-party firewalls or web proxies to the Zscaler service. When disabled, the NSS Collector does not process or stream logs from third-party security solutions.
+
+See image.
 
 1. Click **Save**.
 
@@ -8354,9 +8190,9 @@ To download the packaged software and the SSL certificate for the server:
 - Under the **SSL Certificate** field, you can download the SSL certificate issued for the NSS Collector server. You can also regenerate a new certificate for the server as required. The SSL certificate must be installed on the NSS Collector VM so that the NSS Collector can authenticate as a client with the Zscaler service.
 - Under the **Software Package** field, you can download the packaged software generated for the server. This packaged software must be deployed in your organization's network perimeter. To learn more about the deployment procedure, see [NSS Collector Deployment Guide for VMware vSphere](https://help.zscaler.com/zia/nss-collector-deployment-guide-vmware-vsphere).
 
-1. Click **Save**.
-
 See image.
+
+1. Click **Save**.
 
 You can also download the SSL certificate directly from the NSS Collector Servers table by clicking the **Download** button for the required NSS Collector server under the **SSL Certificate** column.
 
@@ -8373,13 +8209,13 @@ An organization can have up to 4 NSS Collector servers.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/adding-nss-servers","lastmod":"2026-12-03T20:06Z","nid":"1400036"} -->
+<!-- ZS-ARTICLE {"url":"/zia/adding-nss-servers","lastmod":"2026-12-07T09:30Z","nid":"1400036"} -->
 ## Adding NSS Servers
 
 - Source: https://help.zscaler.com/zia/adding-nss-servers
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > Adding NSS Servers
-- Last modified: 2026-12-03T20:06Z
+- Last modified: 2026-12-07T09:30Z
 - Summary: How to add an NSS server in the Zscaler Admin Console.
 
 Before reading this article, see the Nanolog Streaming Service (NSS) deployment guide for your platform:
@@ -8400,8 +8236,7 @@ To add an NSS server:
   - **Type**: The **NSS for Web**type is selected by default. To configure NSS for firewall logs, select **NSS for Firewall**. If you have Zscaler Cloud & Branch Connector, the **NSS for Firewall** (NSS type) is displayed as **NSS for Firewall, Cloud & Branch Connector**.
   - **Status**: Enable or disable the status of the NSS server.
   - **State**: The health of the NSS server. This field is not able to be configured.
-4. Click **Save**.
-5. The NSS server is added to the Zscaler Admin Console.
+4. Click **Save**. The NSS server is added to the Zscaler Admin Console.
 
 To download the SSL certificate:
 
@@ -8889,8 +8724,8 @@ On the **Endpoint Application Tags** page (**Data Security**> **Endpoint DLP**> 
 ## Adding Restore Points Manually
 
 - Source: https://help.zscaler.com/zia/adding-restore-points-manually
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > Backup & Restore > Adding Restore Points Manually
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > Backup & Restore > Adding Restore Points Manually
 - Last modified: 2026-11-05T14:31Z
 - Summary: Information on how to back up and restore a set of policies and configuration settings in the Zscaler Admin Console.
 
@@ -8958,8 +8793,8 @@ To add a root certificate for proxy chaining:
 ## Adding a Rule Label
 
 - Source: https://help.zscaler.com/zia/adding-rule-label
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Rule Labels > Adding a Rule Label
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Rule Labels > Adding a Rule Label
 - Last modified: 2026-11-02T02:49Z
 - Summary: Information on how to add a rule label in the Zscaler Admin Console.
 
@@ -9169,13 +9004,13 @@ For information on the order in which the service enforces all policies, includi
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/adding-saas-application-tenants","lastmod":"2026-12-04T08:28Z","nid":"1401256"} -->
+<!-- ZS-ARTICLE {"url":"/zia/adding-saas-application-tenants","lastmod":"2026-12-10T22:49Z","nid":"1401256"} -->
 ## Adding SaaS Application Tenants
 
 - Source: https://help.zscaler.com/zia/adding-saas-application-tenants
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > SaaS Security > SaaS Application Tenants > Adding SaaS Application Tenants
-- Last modified: 2026-12-04T08:28Z
+- Last modified: 2026-12-10T22:49Z
 - Summary: How to add a SaaS application tenant for Data at Rest Scanning.
 
 Zscaler Data at Rest Scanning provides visibility and security for [sanctioned SaaS applications](https://help.zscaler.com/zia/about-saas-application-tenants) used in your organization. You can authorize sanctioned SaaS applications with Zscaler by adding them as tenants. Most apps require configuration to provide Zscaler access and enable their full functionality.
@@ -9199,7 +9034,7 @@ Enter basic information about your SaaS application:
 
 1. **Choose the SaaS Application Provider**: Search for or choose from one of the sanctioned SaaS applications. See image.
 2. **Tenant Name**: Enter a unique name for the SaaS application tenant. This name is displayed when configuring the Data at Rest Scanning DLP policy, Malware Detection policy, Workflow Automation, or Scan Configuration depending on the functionality available for that specific application.
-3. **Onboard SaaS Application For**: Select the checkbox for the functionality you want to enable. You can choose from **App Governance**, **DLP and Malware scanning SaaS API**, **SSPM Scan**, **Workflow Automation**, **User Off-boarding** or **Metered APIs for Labeling** if the app supports the functionality. See image. To learn more about the different onboarding functionalities, see [Connecting Your Platforms to 3rd-Party App Governance](https://help.zscaler.com/zia/connecting-your-platforms-3rd-party-app-governance), [About Data at Rest Scanning Malware Detection](https://help.zscaler.com/zia/about-data-rest-scanning-malware-detection), [What Is Advanced Posture Management?](https://help.zscaler.com/zia/what-advanced-posture-management), and [What Is Workflow Automation?](https://help.zscaler.com/workflow-automation/what-workflow-automation) The App Governance functionality cannot be enabled for Okta, Salesforce, and Slack tenants using the **App Governance** checkbox. You must onboard these tenants from the 3rd-Party App Governance Admin Portal. To learn more, see [Connecting Your Platforms to 3rd-Party App Governance](https://help.zscaler.com/zia/connecting-your-platforms-3rd-party-app-governance).; The **Metered APIs for Labeling option** is available only for Microsoft OneDrive and SharePoint. To enable metered API for a connector, refer to the [Pre-Steps to enable metered API for a connector](https://learn.microsoft.com/en-us/graph/metered-api-setup), and for detailed API usage, review the [API Documents](https://learn.microsoft.com/en-us/graph/api/driveitem-assignsensitivitylabel?view=graph-rest-1.0&tabs=http). Further, the **Metered APIs for Labeling** option requires selecting **DLP and Malware scanning SaaS API** checkbox first. See image.; The User Offboarding feature is only available for Google Drive tenants.
+3. **Onboard SaaS Application For**: Select the checkbox for the functionality you want to enable. You can choose from **App Governance**, **DLP and Malware scanning SaaS API**, **SSPM Scan**, **Workflow Automation**, **User Off-boarding** or **Metered APIs for Labeling** if the app supports the functionality. See image. To learn more about the different onboarding functionalities, see [Connecting Your Platforms to 3rd-Party App Governance](https://help.zscaler.com/zia/connecting-your-platforms-3rd-party-app-governance), [About Data at Rest Scanning Malware Detection](https://help.zscaler.com/zia/about-data-rest-scanning-malware-detection), [What Is Advanced Posture Management?](https://help.zscaler.com/zia/what-advanced-posture-management), and [What Is Workflow Automation?](https://help.zscaler.com/workflow-automation/what-workflow-automation) The App Governance functionality cannot be enabled for Okta, Salesforce, and Slack tenants using the **App Governance** checkbox. You must onboard these tenants from the 3rd-Party App Governance Admin Portal. To learn more, see [Connecting Your Platforms to 3rd-Party App Governance](https://help.zscaler.com/zia/connecting-your-platforms-3rd-party-app-governance).; The **Metered APIs for Labeling**option is available only for Microsoft OneDrive and SharePoint. To enable metered APIs for a connector, refer to the [Pre-Steps to enable metered APIs for a connector](https://learn.microsoft.com/en-us/graph/metered-api-setup), and for detailed API usage, review the [API Documents](https://learn.microsoft.com/en-us/graph/api/driveitem-assignsensitivitylabel?view=graph-rest-1.0&tabs=http). Further, select the **DLP and Malware scanning SaaS API** checkbox first to enable the **Metered APIs for Labeling** option. See image.; The User Offboarding feature is only available for Google Drive tenants.
 
 [Image: The Metered APIs for Labeling option for Microsoft OneDrive and SharePoint applications]
 
@@ -9487,11 +9322,11 @@ Zscaler and Box are technology partners. To learn more about the Zscaler and Box
 
 To configure Box:
 
-Under**Register and Authorize**, select a **SaaS Connector** option. A Zscaler-defined connector grants the Zscaler service full administrator privileges to the application; whereas, a custom connector grants only necessary permissions.
+Under**Register and Authorize**, select a **SaaS Connector** option. A Zscaler-defined connector grants the Zscaler service full administrator privileges to the application, whereas a custom connector grants only necessary permissions.
 
 See image.
 
-Tenants onboarded with the Zscaler Defined connector can change their connector type to Custom or vice versa, then revalidate their tenant account.
+Tenants onboarded with the Zscaler-defined connector can change their connector type to custom or vice versa, then revalidate their tenant account.
 
 - Zscaler-Defined
 - Custom
@@ -9516,7 +9351,7 @@ Tenants onboarded with the Zscaler Defined connector can change their connector 
 11. In the Zscaler Admin Console, under **Authorize the SaaS Application**, select **Custom** and then click **Upload File** to upload the JSON file you generated in a previous step. See image.
 12. Click **Authorize** and then click **Next**.
 
-| Box Permissions | Associated Zscale Actions |
+| Box Permissions | Associated Zscaler Actions |
 | --- | --- |
 | Content Actions > Write all files and folders stored in Box | Scanning, Policy Action |
 | Administrative Actions > Manage Users | Scanning, Policy Action |
@@ -9722,7 +9557,7 @@ To learn more about the steps in Dropbox, refer to the [Dropbox documentation](h
 To configure Dynamics 365:
 
 1. Under **Specify Domain Address**, enter the **Organization Domain Address**for your Dynamics 365 instance. See image.
-2. Under **Register and Authorize**, select a **SaaS Connector** option. A Zscaler-defined connector grants the Zscaler service full administrator privileges to the application; whereas, a custom connector grants only necessary permissions. Tenants onboarded with the Zscaler Defined connector can change their connector type to Custom or vice versa, then revalidate their tenant account.
+2. Under **Register and Authorize**, select a **SaaS Connector** option. A Zscaler-defined connector grants the Zscaler service full administrator privileges to the application, whereas a custom connector grants only necessary permissions. Tenants onboarded with the Zscaler-defined connector can change their connector type to custom or vice versa, then revalidate their tenant account.
 3. Click **Provide Admin Credentials** and log in with the Microsoft account associated with your Dynamics 365 instance.
 4. Click **Next**.
 
@@ -9767,11 +9602,11 @@ To learn more about the steps in GitLab, refer to the [GitLab documentation](htt
 
 To configure Gmail:
 
-Under **Register and Authorize**, select a **SaaS Connector** option. A Zscaler-defined connector grants the Zscaler service full administrator privileges to the application; whereas, a custom connector grants only necessary permissions.
+Under **Register and Authorize**, select a **SaaS Connector** option. A Zscaler-defined connector grants the Zscaler service full administrator privileges to the application, whereas a custom connector grants only necessary permissions.
 
 See image.
 
-- Tenants onboarded with the Zscaler Defined connector can change their connector type to Custom or vice versa, then revalidate their tenant account.
+- Tenants onboarded with the Zscaler-defined connector can change their connector type to custom or vice versa, then revalidate their tenant account.
 - Use the Zscaler-defined connector or onboarding method only for Proof of Values (PoVs) and small accounts with fewer than 100 users. For all other scenarios or larger accounts, Zscaler recommends using a custom connector.
 
 - Zscaler Defined
@@ -9818,11 +9653,11 @@ To enable Google Cloud for your organization, contact your Zscaler Account team.
 
 To configure Google Cloud:
 
-Under **Register and Authorize**, select a **SaaS Connector** option. A Zscaler-defined connector grants the Zscaler service full administrator privileges to the application; whereas, a custom connector grants only necessary permissions.
+Under **Register and Authorize**, select a **SaaS Connector** option. A Zscaler-defined connector grants the Zscaler service full administrator privileges to the application, whereas a custom connector grants only necessary permissions.
 
 See image.
 
-- Tenants onboarded with the Zscaler Defined connector can change their connector type to Custom or vice versa, then revalidate their tenant account.
+- Tenants onboarded with the Zscaler-defined connector can change their connector type to custom or vice versa, then revalidate their tenant account.
 - Use the Zscaler-defined connector or onboarding method only for Proof of Values (PoVs) and small accounts with fewer than 100 users. For all other scenarios or larger accounts, Zscaler recommends using a custom connector.
 
 - Zscaler Defined
@@ -9928,11 +9763,11 @@ To create a custom Google Cloud Connector, you must first configure permissions 
 
 To configure Google Drive:
 
-Under**Register and Authorize**, select a **SaaS Connector** option. A Zscaler-defined connector grants the Zscaler service full administrator privileges to the application; whereas, a custom connector grants only necessary permissions.
+Under**Register and Authorize**, select a **SaaS Connector** option. A Zscaler-defined connector grants the Zscaler service full administrator privileges to the application, whereas a custom connector grants only necessary permissions.
 
 See image.
 
-- Tenants onboarded with the Zscaler Defined connector can change their connector type to Custom or vice versa, then revalidate their tenant account.
+- Tenants onboarded with the Zscaler-defined connector can change their connector type to custom or vice versa, then revalidate their tenant account.
 - Use the Zscaler-defined connector or onboarding method only for Proof of Values (PoVs) and small accounts with fewer than 100 users. For all other scenarios or larger accounts, Zscaler recommends using a custom connector.
 
 - Zscaler Defined
@@ -9974,7 +9809,7 @@ The Cloud Identity license must be assigned to the Google Workspace Admin onboar
 
 To configure Google Workspace:
 
-Under **Register and Authorize**, select a **SaaS Connector** option. A Zscaler-defined connector grants the Zscaler service full administrator privileges to the application; whereas, a custom connector grants only necessary permissions.
+Under **Register and Authorize**, select a **SaaS Connector** option. A Zscaler-defined connector grants the Zscaler service full administrator privileges to the application, whereas a custom connector grants only necessary permissions.
 
 See image.
 
@@ -10125,11 +9960,11 @@ To configure JumpCloud:
 
 To configure Microsoft 365:
 
-Under **Register and Authorize**, select a **SaaS Connector** option. A Zscaler-defined connector grants the Zscaler service full administrator privileges to the application; whereas, a custom connector grants only necessary permissions.
+Under **Register and Authorize**, select a **SaaS Connector** option. A Zscaler-defined connector grants the Zscaler service full administrator privileges to the application, whereas a custom connector grants only necessary permissions.
 
 See image.
 
-Tenants onboarded with the Zscaler Defined connector can change their connector type to Custom or vice versa, then revalidate their tenant account.
+Tenants onboarded with the Zscaler-defined connector can change their connector type to custom or vice versa, then revalidate their tenant account.
 
 - Zscaler Defined
 - Custom
@@ -10211,9 +10046,9 @@ See image.
 
 To enable Microsoft Azure for your organization, contact your Zscaler Account team. To learn more about configuring Azure or for help finding your enterprise ID or storage account name, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/azure/?product=popular).
 
-Under**Register and Authorize**, select a **SaaS Connector** option. A Zscaler-defined connector grants the Zscaler service full administrator privileges to the application; whereas, a custom connector grants only necessary permissions.
+Under**Register and Authorize**, select a **SaaS Connector** option. A Zscaler-defined connector grants the Zscaler service full administrator privileges to the application, whereas a custom connector grants only necessary permissions.
 
-Tenants onboarded with the Zscaler Defined connector can change their connector type to Custom or vice versa, then revalidate their tenant account.
+Tenants onboarded with the Zscaler-defined connector can change their connector type to custom or vice versa, then revalidate their tenant account.
 
 - Zscaler Defined
 - Custom
@@ -10272,9 +10107,9 @@ Steps f and g must be done separately for both the **Storage Blob Data Contribut
 
 To configure Microsoft Copilot:
 
-Under **Register and Authorize**, select a **SaaS Connector** option. A Zscaler-defined connector grants the Zscaler service full administrator privileges to the application; whereas, a custom connector grants only necessary permissions.
+Under **Register and Authorize**, select a **SaaS Connector** option. A Zscaler-defined connector grants the Zscaler service full administrator privileges to the application, whereas a custom connector grants only necessary permissions.
 
-Tenants onboarded with the Zscaler Defined connector can change their connector type to Custom or vice versa, then revalidate their tenant account.
+Tenants onboarded with the Zscaler-defined connector can change their connector type to custom or vice versa, then revalidate their tenant account.
 
 - Zscaler Defined
 - Custom
@@ -10291,9 +10126,12 @@ To create a custom Copilot connector, you must first configure permissions in Az
 
 To configure Microsoft Exchange:
 
-1. Under **Register and Authorize**, select a **SaaS Connector** option. A Zscaler-defined connector grants the Zscaler service full administrator privileges to the application; whereas, a custom connector grants only necessary permissions. Tenants onboarded with the Zscaler Defined connector can change their connector type to Custom or vice versa, then revalidate their tenant account.
-  - Zscaler Defined
-  - Custom
+Under **Register and Authorize**, select a **SaaS Connector** option. A Zscaler-defined connector grants the Zscaler service full administrator privileges to the application, whereas a custom connector grants only necessary permissions.
+
+Tenants onboarded with the Zscaler-defined connector can change their connector type to custom or vice versa, then revalidate their tenant account.
+
+- Zscaler Defined
+- Custom
 
 1. Click **Provide Admin Credentials**.
 
@@ -10306,9 +10144,9 @@ To create a custom Exchange connector, you must first configure permissions in A
 
 To configure Microsoft OneDrive:
 
-Under **Register and Authorize**, select a **SaaS Connector** option. A Zscaler-defined connector grants the Zscaler service full administrator privileges to the application; whereas, a custom connector grants only necessary permissions.
+Under **Register and Authorize**, select a **SaaS Connector** option. A Zscaler-defined connector grants the Zscaler service full administrator privileges to the application, whereas a custom connector grants only necessary permissions.
 
-Tenants onboarded with the Zscaler Defined connector can change their connector type to Custom or vice versa, then revalidate their tenant account.
+Tenants onboarded with the Zscaler-defined connector can change their connector type to custom or vice versa, then revalidate their tenant account.
 
 - Zscaler Defined
 - Custom
@@ -10326,9 +10164,9 @@ Zscaler and Microsoft are technology partners. To learn more about the Zscaler a
 
 To configure Microsoft SharePoint:
 
-Under **Register and Authorize**, select a **SaaS Connector** option. A Zscaler-defined connector grants the Zscaler service full administrator privileges to the application; whereas, a custom connector grants only necessary permissions.
+Under **Register and Authorize**, select a **SaaS Connector** option. A Zscaler-defined connector grants the Zscaler service full administrator privileges to the application, whereas a custom connector grants only necessary permissions.
 
-Tenants onboarded with the Zscaler Defined connector can change their connector type to Custom or vice versa, then revalidate their tenant account.
+Tenants onboarded with the Zscaler-defined connector can change their connector type to custom or vice versa, then revalidate their tenant account.
 
 - Zscaler Defined
 - Custom
@@ -10349,7 +10187,7 @@ To configure Microsoft Teams:
   2. In the ZIP file, open the **manifest.json** file in a text editor and replace the three `id` values with your **Zscaler Connector ID** found under the next step in the UI: **Authorize the SaaS Application**. Save the changes to the **manifest.json** file. See image.
   3. Go to Microsoft Teams and navigate to **Apps** > **Manage your apps** > **Upload an app**. See image.
   4. Click **Upload a custom app**, select your AppBundle ZIP file, then return to the **Add SaaS Application Tenant** page in the Zscaler Admin Console. To learn more about packaging or uploading your Microsoft Teams Bot, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/deploy-and-publish/apps-upload#upload-your-app). Microsoft deprecated multi-tenant bot creation for Teams on July 31, 2025. Existing multi-tenant bots are supported as usual. For new bots, use single-tenant or user-assigned managed identity only.
-2. Under **Register and Authorize**, select a **SaaS Connector** option. A Zscaler-defined connector grants the Zscaler service full administrator privileges to the application; whereas, a custom connector grants only necessary permissions. Tenants onboarded with the Zscaler Defined connector can change their connector type to Custom or vice versa, then revalidate their tenant account.
+2. Under **Register and Authorize**, select a **SaaS Connector** option. A Zscaler-defined connector grants the Zscaler service full administrator privileges to the application, whereas a custom connector grants only necessary permissions. Tenants onboarded with the Zscaler-defined connector can change their connector type to custom or vice versa, then revalidate their tenant account.
   - Zscaler Defined
   - Custom
 
@@ -10490,9 +10328,9 @@ To configure Oracle:
 
 Zscaler and Salesforce are technology partners. To learn more about the Zscaler and Salesforce integration, see the [Zscaler and Salesforce Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-salesforce-deployment-guide).To learn more about the prerequisites and permissions for onboarding Salesforce, see [Permissions for Onboarding SaaS Apps for SSPM](https://help.zscaler.com/zia/permissions-onboarding-saas-apps-SSPM).
 
-Under **Register and Authorize**, select a **SaaS Connector** option. A Zscaler-defined connector grants the Zscaler service full administrator privileges to the application; whereas, a custom connector grants only necessary permissions.
+Under **Register and Authorize**, select a **SaaS Connector** option. A Zscaler-defined connector grants the Zscaler service full administrator privileges to the application, whereas a custom connector grants only necessary permissions.
 
-Tenants onboarded with the Zscaler Defined connector can change their connector type to Custom or vice versa, then revalidate their tenant account.
+Tenants onboarded with the Zscaler-defined connector can change their connector type to custom or vice versa, then revalidate their tenant account.
 
 - Zscaler Defined
 - Custom
@@ -11237,7 +11075,7 @@ To configure Zoho:
 7. Log in to the [Zoho Mail Admin console](https://mailadmin.zoho.com/).
 8. Go to **Organization**>**Profile** in the left navigation.
 9. Copy the **Organization ID**. See image.
-10. In the Zscaler Admin Console, under **Register and Authorize**, enter the**Enterprise Admin Email ID**, **Client ID**,**Client Secret**,**Organization ID**, and **Service Location URL**. See image.
+10. In the Zscaler Admin Console, under **Register and Authorize**, enter the**Enterprise Admin Email ID**, **Client ID**,**Client Secret**,**Organization ID**, and **Data Center URL**. See image.
 11. Click **Provide Admin Credentials** and log in to your Zoho account.
 
 1. Sign in to [Zoom](https://zoom.us/signin#/login) with your admin account.
@@ -11372,8 +11210,8 @@ The following list includes details and limitations of the Zoom DLP and Malware 
 ## Adding a Sales & Marketing Rule for Cloud App Control
 
 - Source: https://help.zscaler.com/zia/adding-sales-marketing-rule-cloud-app-control
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Cloud Apps > Cloud App Control Policies > Adding a Sales & Marketing Rule for Cloud App Control
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Cloud Apps > Cloud App Control Policies > Adding a Sales & Marketing Rule for Cloud App Control
 - Last modified: 2026-10-23T03:37Z
 - Summary: Information on how to add a rule for Sales and Marketing cloud apps as part of your Cloud App policy in the Zscaler Admin Console.
 
@@ -11533,8 +11371,8 @@ This action is available only if Zero Trust Browser is enabled for your organiza
 ## Adding SD-WAN Partner API Clients
 
 - Source: https://help.zscaler.com/zia/adding-sd-wan-partner-api-clients
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > Administrator & Role Management > Administrators > Adding SD-WAN Partner API Clients
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > Administrator & Role Management > Administrators > Adding SD-WAN Partner API Clients
 - Last modified: 2026-10-23T12:12Z
 - Summary: How to add and remove SD-WAN partner API clients for the Zscaler service.
 
@@ -11565,8 +11403,8 @@ You can [edit](https://help.zscaler.com/zia/how-do-i-edit-delete-or-duplicate-it
 ## Adding SD-WAN Partner API Roles
 
 - Source: https://help.zscaler.com/zia/adding-sd-wan-partner-api-roles
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Authentication & Administration > Administrator & Role Management > Role Management > Adding SD-WAN Partner API Roles
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > Administrator & Role Management > Role Management > Adding SD-WAN Partner API Roles
 - Last modified: 2026-10-28T16:45Z
 - Summary: How to add and remove SD-WAN partner API roles for the Zscaler service.
 
@@ -11611,8 +11449,8 @@ To add an SD-WAN partner API role:
 ## Adding a Social Networking Rule for Cloud App Control
 
 - Source: https://help.zscaler.com/zia/adding-social-networking-rule-cloud-app-control
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Policies > Cloud Apps > Cloud App Control Policies > Adding a Social Networking Rule for Cloud App Control
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Cloud Apps > Cloud App Control Policies > Adding a Social Networking Rule for Cloud App Control
 - Last modified: 2026-10-23T03:39Z
 - Summary: How to add a rule for Social Networking cloud apps as part of your Cloud App policy in the Zscaler Admin Console.
 
@@ -11790,13 +11628,13 @@ This action is available only if Zero Trust Browser is enabled for your organiza
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/adding-ssl-certificates-nss-servers","lastmod":"2026-12-03T20:06Z","nid":"1546714"} -->
+<!-- ZS-ARTICLE {"url":"/zia/adding-ssl-certificates-nss-servers","lastmod":"2026-12-07T09:28Z","nid":"1546714"} -->
 ## Adding SSL Certificates for NSS Servers
 
 - Source: https://help.zscaler.com/zia/adding-ssl-certificates-nss-servers
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > Adding SSL Certificates for NSS Servers
-- Last modified: 2026-12-03T20:06Z
+- Last modified: 2026-12-07T09:28Z
 - Summary: Information about adding a new SSL certificate for NSS server configuration in the Zscaler Admin Console.
 
 Before reading this article, see the Nanolog Streaming Service (NSS) deployment guide for your platform:
@@ -11812,9 +11650,9 @@ To add an SSL certificate:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer**> **Log Streaming** > **Nanolog Streaming Service**.
 2. From the **NSS Servers**tab, click the **New Client Certificate** icon for the NSS server. The **New Client Certificate** window appears.
-3. In the **New Client Certificate**window:
+3. In the **New Client Certificate**window: See image.
   - **Download Config (Optional)**: Download the configuration script for the new certificate.
-  - **Upload Provisioning Blob**: Select to either enter the blob data in the text field or to upload the blob file. If you select **Upload Blob File**, click **Choose File**, and select a file from your device. See image.
+  - **Upload Provisioning Blob**: Select to either enter the blob data in the text field or to upload the blob file. If you select **Upload Blob File**, click **Choose File**, and select a file from your device.
   - Click the **View Details** dropdown to see the certificate information.
 4. Click **Save**.
 
@@ -12230,13 +12068,13 @@ To configure a TCP NSS feed for 3rd-Party App Governance logs:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/adding-tcp-nss-feeds-admin-audit-logs","lastmod":"2026-11-11T20:06Z","nid":"1402711"} -->
+<!-- ZS-ARTICLE {"url":"/zia/adding-tcp-nss-feeds-admin-audit-logs","lastmod":"2026-12-09T14:33Z","nid":"1402711"} -->
 ## Adding TCP NSS Feeds for Admin Audit Logs
 
 - Source: https://help.zscaler.com/zia/adding-tcp-nss-feeds-admin-audit-logs
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Adding TCP NSS Feeds > Adding TCP NSS Feeds for Admin Audit Logs
-- Last modified: 2026-11-11T20:06Z
+- Last modified: 2026-12-09T14:33Z
 - Summary: How to add TCP NSS feeds for admin audit logs in the Zscaler Admin Console.
 
 The initial audit log Nanolog Streaming Service (NSS) feed can take up to 2 hours to stream to the NSS and your security information and event management (SIEM) system. If you have Authentication Service, the initial feed can take up to 5 hours to stream to the NSS and your SIEM system. However, this delay does not occur if you have already configured and are streaming [SCIM Logs](https://help.zscaler.com/zia/adding-nss-feeds-zidentity-scim-logs).
@@ -12278,7 +12116,7 @@ To configure a TCP NSS feed for admin audit logs:
   - **Application**: Filter logs based on the specific application. You can specify multiple applications. See image.
     - **Branch Connector Portal Audit Log**: Allows real-time streaming of the Zscaler Cloud & Branch Connector audit logs to SIEM.
     - **Client Connector Portal Audit Log**: Allows real-time streaming of the Zscaler Client Connector audit logs to SIEM.
-    - **ZIA Portal Audit Log**: Allows real-time streaming of the Internet Access (ZIA) audit logs to SIEM.
+    - **ZIA Portal Audit Log**: Allows real-time streaming of the Internet & SaaS (ZIA) audit logs to SIEM.
     - **ZIdentity Admin Audit Log**: Allows real-time streaming of the Authentication Service audit logs to SIEM.
 5. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
 
@@ -12293,8 +12131,8 @@ To configure a TCP NSS feed for admin audit logs:
 ## Adding TCP NSS Feeds for Alerts
 
 - Source: https://help.zscaler.com/zia/adding-tcp-nss-feeds-alerts
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Nanolog Streaming Service > NSS Feeds > Adding TCP NSS Feeds > Adding TCP NSS Feeds for Alerts
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Adding TCP NSS Feeds > Adding TCP NSS Feeds for Alerts
 - Last modified: 2026-11-11T20:06Z
 - Summary: How to add TCP NSS feeds for alerts in the Zscaler Admin Console.
 
@@ -12346,8 +12184,8 @@ If the swap memory utilization is more than 30%, a warning alert is sent. If the
 ## Adding TCP NSS Feeds for Authentication Logs
 
 - Source: https://help.zscaler.com/zia/adding-tcp-nss-feeds-authentication-logs
-- Product: Internet & SaaS
-- Path: Internet & SaaS Help > Nanolog Streaming Service > NSS Feeds > Adding TCP NSS Feeds > Adding TCP NSS Feeds for Authentication Logs
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Adding TCP NSS Feeds > Adding TCP NSS Feeds for Authentication Logs
 - Last modified: 2026-06-23T06:59Z
 - Summary: How to add TCP NSS feeds for Authentication logs in the Zscaler Admin Console.
 
@@ -12387,13 +12225,13 @@ To configure a TCP NSS feed for Authentication logs:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/adding-tcp-nss-feeds-dns-logs","lastmod":"2026-11-11T20:06Z","nid":"1399086"} -->
+<!-- ZS-ARTICLE {"url":"/zia/adding-tcp-nss-feeds-dns-logs","lastmod":"2026-12-07T11:40Z","nid":"1399086"} -->
 ## Adding TCP NSS Feeds for DNS Logs
 
 - Source: https://help.zscaler.com/zia/adding-tcp-nss-feeds-dns-logs
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Adding TCP NSS Feeds > Adding TCP NSS Feeds for DNS Logs
-- Last modified: 2026-11-11T20:06Z
+- Last modified: 2026-12-07T11:40Z
 - Summary: How to add TCP NSS feeds for DNS logs in the Zscaler Admin Console.
 
 You can configure up to 16 TCP Nanolog Streaming Service (NSS) feeds to specify the data from the DNS logs that the NSS sends to the security information and event management (SIEM) system. For each feed, you can configure multiple filter types. For example, you can configure separate feeds for each location or for different policy rules. A large number of filters or complex filters, such as string searches, can impact the NSS performance.
@@ -12416,7 +12254,7 @@ To configure a TCP NSS feed for DNS logs:
   - **SIEM Rate**: Leave as **Unlimited**, unless you need to throttle the output stream due to licensing or other constraints.
     - **SIEM Rate Limit (Events per Second)**: This is only applicable if you selected **Limited** under SIEM Rate. Enter an appropriate rate limit for the events per second that you want streamed to your SIEM. This number must be between 100 and 1,000,000. A limit that is too low for the traffic volume causes log loss.
   - **Log Domain**:
-    - If you want to configure NSS for Internet Access (ZIA) DNS logs, choose **Firewall** and follow the successive steps.
+    - If you want to configure NSS for [Internet & SaaS (ZIA) DNS logs, choose **Firewall** and follow the successive steps.
     - If you want to configure NSS for Cloud & Branch Connector logs, choose **Cloud & Branch Connector**and see [Adding NSS Feeds](https://help.zscaler.com/cloud-branch-connector/adding-nss-feeds) for applicable log types.
   - **Log Type**: Choose **DNS Logs.**
   - **Feed Output Type**:The output is a comma-separated (**CSV**) list by default. You can choose **Name-Value Pairs** or **Tab-separated**, if your SIEM accepts any of these formats.
@@ -12432,13 +12270,14 @@ To configure a TCP NSS feed for DNS logs:
   - Session
 5. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
 
-- **Policy Actions**
+- **Policy Action**
   - **Allow**: Use this filter to limit the logs to allowed DNS requests and responses.
   - **Block**: Use this filter to limit the logs to DNS requests and responses that the service dropped.
   - **Redirect**: Use this filter to limit the logs to transactions wherein the service redirected the DNS request or response.
   - **Request Allow**: Use this filter to limit the logs to allowed DNS requests only.
   - **Request Block**: Use this filter to limit the logs to DNS requests that the service dropped.
   - **Request Redirect**: Use this filter to limit the logs to DNS requests that the service redirected.
+  - **Resolve by ZPA**: Use this filter to limit the logs to DNS requests and responses resolved by ZPA.
   - **Response Allow**: Use this filter to limit the logs to allowed DNS responses only.
   - **Response Block**: Use this filter to limit the logs to DNS responses that the service dropped.
   - **Response Redirect**: Use this filter to limit the logs to DNS responses that the service redirected.
@@ -12446,6 +12285,7 @@ To configure a TCP NSS feed for DNS logs:
 
 - **Users**: Use this filter to limit the logs to specific users who generated transactions. You can search for users by username or email address. Click **Select All** to select all results. Deleted users appear with a strikethrough line. Select **Hide Deleted** to hide these deleted users from the list.
 - **Departments**: Use this filter to limit the logs to specific departments that generated transactions. You can search for departments. Click **Select All** to select all results. Deleted departments appear with a strikethrough line. Select **Hide Deleted** to hide these deleted departments from the list.
+- **Groups**: Use this filter to limit the logs to specific groups that generated transactions. You can search for groups. Click Select All to select all results. Deleted groups appear with a strikethrough line. Select Hide Deleted to hide these deleted groups from the list.
 
 - **Locations**: Use this filter to limit the logs to specific [locations](https://help.zscaler.com/zia/about-locations) from which transactions were generated. You can search for locations. Click **Select All** to select all results. Deleted locations appear with a strikethrough line. Select **Hide Deleted** to hide these deleted locations from the list.
 - **Location Groups**: Use this filter to limit the logs to specific [location groups](https://help.zscaler.com/zia/about-location-groups) from which transactions were generated. You can search for location groups. Multiple selections are allowed.
@@ -12475,13 +12315,13 @@ To configure a TCP NSS feed for DNS logs:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/adding-tcp-nss-feeds-email-dlp-logs","lastmod":"2026-11-11T20:06Z","nid":"1483216"} -->
+<!-- ZS-ARTICLE {"url":"/zia/adding-tcp-nss-feeds-email-dlp-logs","lastmod":"2026-12-10T13:31Z","nid":"1483216"} -->
 ## Adding TCP NSS Feeds for Email DLP Logs
 
 - Source: https://help.zscaler.com/zia/adding-tcp-nss-feeds-email-dlp-logs
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Adding TCP NSS Feeds > Adding TCP NSS Feeds for Email DLP Logs
-- Last modified: 2026-11-11T20:06Z
+- Last modified: 2026-12-10T13:31Z
 - Summary: How to add TCP NSS feeds for Email Data Loss Prevention (DLP) logs in the Zscaler Admin Console.
 
 You can configure up to 16 TCP Nanolog Streaming Service (NSS) feeds to specify the data from the Email Data Loss Prevention (DLP) logs that the NSS sends to the security information and event management (SIEM) system.
@@ -12517,6 +12357,7 @@ To configure a TCP NSS feed for Email DLP logs:
 
 - **Users**: Use this filter to limit the logs to specific users who generated transactions. You can search for users by username or email address. Click **Select All** to select all results. Deleted users appear with a strikethrough line. Select **Hide Deleted** to hide these deleted users from the list.
 - **Departments**: Use this filter to limit the logs to specific departments that generated transactions. You can search for departments. Click **Select All** to select all results. Deleted departments appear with a strikethrough line. Select **Hide Deleted** to hide these deleted departments from the list.
+- **Groups**: Use this filter to limit the logs to specific groups that generated transactions. You can search for groups. Click Select All to select all results. Deleted groups appear with a strikethrough line. Select Hide Deleted to hide these deleted groups from the list.
 
 - **DLP Engines**: Use this filter to limit the logs to transactions in which data leakage was detected based on specific DLP engines. Multiple selections are allowed.
 - **DLP Dictionaries**: Use this filter to limit the logs to transactions in which data leakage was detected based on specific DLP dictionaries. Multiple selections are allowed.
@@ -12527,4 +12368,58 @@ To configure a TCP NSS feed for Email DLP logs:
 
 - **Policy Action**: Use this filter to limit the logs to transactions that were either allowed or blocked by the Zscaler service. Select **Custom Header Insertion** to limit the logs to transactions that resulted in a different action (e.g., quarantine) taken by the email application (e.g., Microsoft Exchange) as defined by a custom header (e.g., X-Zscaler-Scan:Quarantine).
 - **Severity**: Use this filter to limit the logs to transactions associated with a specific DLP rule severity as configured in the Outbound Email Policy. Multiple selections are allowed.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/adding-tcp-nss-feeds-endpoint-dlp-logs","lastmod":"2026-12-10T13:28Z","nid":"1461931"} -->
+## Adding TCP NSS Feeds for Endpoint DLP Logs
+
+- Source: https://help.zscaler.com/zia/adding-tcp-nss-feeds-endpoint-dlp-logs
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Adding TCP NSS Feeds > Adding TCP NSS Feeds for Endpoint DLP Logs
+- Last modified: 2026-12-10T13:28Z
+- Summary: How to add TCP NSS feeds for Endpoint Data Loss Prevention (DLP) logs in the Zscaler Admin Console.
+
+You can configure up to 16 TCP Nanolog Streaming Service (NSS) feeds to specify the data from the Endpoint Data Loss Prevention (DLP) logs that the NSS sends to the security information and event management (SIEM) system.
+
+A large number of filters or complex filters, such as string searches, can impact the NSS performance. Before you start configuring a feed for Endpoint DLP logs, consider the [guidelines for configuring feeds](https://help.zscaler.com/zia/general-guidelines-nss-feeds-and-feed-formats).
+
+To configure a TCP NSS feed for Endpoint DLP logs:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer** > **Log Streaming** > **Internet Log Streaming** - **Nanolog Streaming Service**.
+2. On the **NSS Feeds** tab, click **Add TCP NSS Feed**. The **Add TCP NSS Feed** window appears.
+3. In the**Add TCP NSS Feed** window:
+  - **Feed Name:**Enter the name of the feed. Each feed is a connection between the NSS and your SIEM.
+  - **NSS Type**: **NSS for Web** is selected by default.
+  - **NSS Server**:Select an NSS server from the list. A [configured NSS server](https://help.zscaler.com/zia/adding-nss-servers) is required to add an NSS feed.
+  - **Status:**The NSS feed is **Enabled** by default. Select **Disabled** if you want to activate it at a later time.
+  - **SIEM Destination Type**: Select the type of destination:
+    - **SIEM IP Address**:Appears when **IP Address** is selected as the destination type.Enter the IP address of the SIEM to which the logs are streamed.
+    - **SIEM FQDN**: Appears when **FQDN** is selected as the destination type. Enter the destination for the TCP connection to which the logs are streamed. This allows failover from one IP to the other without manual intervention, but rather relying on updating the DNS entry. NSS re-resolves the FQDN only when the existing connection goes down. This feature cannot be used for DNS-based load balancing.
+  - **SIEM TCP Port**: Enter the port number of the SIEM to which the logs are streamed. Ensure that the SIEM is configured to accept the feed from the NSS.
+  - **SIEM Rate**: Leave as **Unlimited**, unless you need to throttle the output stream due to SIEM licensing or other constraints.
+    - **SIEM Rate Limit (Events per Second)**: Enter an appropriate rate limit for the events per second that you want to be streamed to your SIEM. A limit that is too low for the traffic volume causes log loss. This field is available only if you select **Limited** in the **SIEM Rate**field.
+  - **Log Type**:Select **Endpoint DLP**.
+  - **Feed Output Type**:The output is a comma-separated (**CSV**) list by default. Select **Tab-separated**to create a tab-separated list. Select **Custom**to use a different delimiter, such as a dash, and enter the delimiter when you specify the **Feed Output Format**.
+  - **Feed Escape Character**: The Zscaler service hex encodes all non-printable ASCII characters that are in URLs when it sends logs to the NSS. Any URL character that is less than 0x21, or above 0x7E, is encoded as `%HH`. This ensures that your SIEM is able to parse the URLs in case they contain non-printable characters. For example, a `\n` char in a URL is encoded as `%0A`, and a space is encoded as `%20`. In this field, you can specify additional characters that you want to encode. For example, enter a comma (`,`) to encode it as `%2C`. This is useful if you are using this character as your delimiter and want to ensure it does not cause erroneous delimitation. Note that the service encodes characters in URLs, hostnames, and referrer URLs only. If custom encoding is done for a record, the `%s{eedone}` field is `YES` for that record.
+  - **Feed Output Format**:These are the fields that display in the output. You can edit the default list and if you select **Custom**as the **Feed Output Type**, change the delimiter as well. To learn more about the available fields and their syntax, see [NSS Feed Output Format: Endpoint DLP Logs](https://help.zscaler.com/zia/nss-feed-output-format-endpoint-dlp-logs).
+  - **Time Zone**:By default, this is set to the organization's time zone. The time zone you set applies to the time field in the output file. The time zone automatically adjusts to changes in daylight saving in the specific time zone. The configured time zone can be output to the logs as a separate field. The list of time zones is derived from the IANA Time Zone database. Direct GMT offsets can also be specified.
+  - **Duplicate Logs**: To ensure that no logs are skipped during downtime, specify the number of minutes that the NSS sends duplicate logs. Zscaler recommends setting the number to 5 minutes, or more if required. This allows the NSS to send up to 60 minutes (one hour) of logs to the SIEM after the connection is restored. To learn more, see [General Guidelines for NSS Feeds and Feed Formats](https://help.zscaler.com/zia/general-guidelines-nss-feeds-and-feed-formats#duplicate-logs-example).
+4. Define the filters:
+  - Who
+  - File Type
+  - DLP
+5. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
+
+- **File Type Category**: Use this filter to limit the logs based on the [file type categories](https://help.zscaler.com/zia/about-file-type-control) that were detected from the content. Multiple selections are allowed.
+
+- **Users**: Use this filter to limit the logs to specific users who generated transactions. You can search for users by username or email address. Click **Select All** to select all results. Deleted users appear with a strikethrough line. Select **Hide Deleted** to hide these deleted users from the list.
+- **Departments**: Use this filter to limit the logs to specific departments that generated transactions. You can search for departments. Click **Select All** to select all results. Deleted departments appear with a strikethrough line. Select **Hide Deleted** to hide these deleted departments from the list.
+- **Groups**: Use this filter to limit the logs to specific groups that generated transactions. You can search for groups. Click Select All to select all results. Deleted groups appear with a strikethrough line. Select Hide Deleted to hide these deleted groups from the list.
+
+- **DLP Engines**: Use this filter to limit the logs to transactions in which data leakage was detected based on specific [DLP engines](https://help.zscaler.com/zia/about-dlp-engines). Multiple selections are allowed.
+- **DLP Dictionaries**: Use this filter to limit the logs to transactions in which data leakage was detected based on specific [DLP dictionaries](https://help.zscaler.com/zia/about-dlp-dictionaries). Multiple selections are allowed.
+- **Severity**: Use this filter to limit the logs based on the severity of the incidents detected by the [Endpoint DLP](https://help.zscaler.com/zia/about-endpoint-dlp) policy. Multiple selections are allowed.
+- **Record Type**: Use this filter to limit the logs based on record type. DLP incidents are user activities in which DLP policy rules were violated. Sensitive activities are activities in which movement of sensitive data was detected based on the file content. Multiple selections are allowed.
 <!-- /ZS-ARTICLE -->

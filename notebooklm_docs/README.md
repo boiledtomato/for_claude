@@ -5,9 +5,9 @@ Markdown へまとめたものです。NotebookLM に読み込ませる用途を
 
 - 生成: `scripts/build_help_docs.py`
 - 更新: `.github/workflows/notebooklm-weekly.yml`（毎週月曜 09:00 JST）
-- 記事数: **4,275**
-- ファイル数: **35** / 総語数: **4,250,051**
-- 最終更新: 2026-12-07T12:05:52Z
+- 記事数: **4,282**
+- ファイル数: **36** / 総語数: **4,258,654**
+- 最終更新: 2026-12-14T18:01:36Z
 
 ## NotebookLM への読み込み
 
@@ -37,56 +37,57 @@ NotebookLM の制限は「1ノートブックあたりのソース数」と「1�
 
 | ファイル | カテゴリ | 語数 | サイズ |
 |---|---|---|---|
-| `zia/zia_part1.md` | ZIA — Internet & SaaS | 170,578 | 1,169 KB |
-| `zia/zia_part2.md` | ZIA — Internet & SaaS | 169,677 | 1,172 KB |
-| `zia/zia_part3.md` | ZIA — Internet & SaaS | 168,346 | 1,165 KB |
-| `zia/zia_part4.md` | ZIA — Internet & SaaS | 164,782 | 1,168 KB |
-| `zia/zia_part5.md` | ZIA — Internet & SaaS | 170,247 | 1,150 KB |
-| `zia/zia_part6.md` | ZIA — Internet & SaaS | 169,824 | 1,141 KB |
-| `zia/zia_part7.md` | ZIA — Internet & SaaS | 136,759 | 917 KB |
-| `zia/zia_part8.md` | ZIA — Internet & SaaS | 65,902 | 440 KB |
-| *(ZIA — Internet & SaaS 記事数: 887)* | | | |
-| `zpa/zpa_part1.md` | ZPA — Private Access | 160,931 | 1,149 KB |
-| `zpa/zpa_part2.md` | ZPA — Private Access | 158,247 | 1,144 KB |
-| `zpa/zpa_part3.md` | ZPA — Private Access | 156,042 | 1,168 KB |
-| `zpa/zpa_part4.md` | ZPA — Private Access | 53,328 | 362 KB |
-| *(ZPA — Private Access 記事数: 523)* | | | |
-| `zdx/zdx_part1.md` | ZDX — Digital Experience Monitoring | 112,827 | 772 KB |
+| `zia/zia_part1.md` | ZIA — Internet & SaaS | 169,789 | 1,165 KB |
+| `zia/zia_part2.md` | ZIA — Internet & SaaS | 169,247 | 1,168 KB |
+| `zia/zia_part3.md` | ZIA — Internet & SaaS | 168,951 | 1,172 KB |
+| `zia/zia_part4.md` | ZIA — Internet & SaaS | 163,798 | 1,159 KB |
+| `zia/zia_part5.md` | ZIA — Internet & SaaS | 170,278 | 1,151 KB |
+| `zia/zia_part6.md` | ZIA — Internet & SaaS | 169,925 | 1,142 KB |
+| `zia/zia_part7.md` | ZIA — Internet & SaaS | 136,830 | 918 KB |
+| `zia/zia_part8.md` | ZIA — Internet & SaaS | 65,911 | 440 KB |
+| *(ZIA — Internet & SaaS 記事数: 888)* | | | |
+| `zpa/zpa_part1.md` | ZPA — Private Access | 158,733 | 1,131 KB |
+| `zpa/zpa_part2.md` | ZPA — Private Access | 158,636 | 1,148 KB |
+| `zpa/zpa_part3.md` | ZPA — Private Access | 155,661 | 1,166 KB |
+| `zpa/zpa_part4.md` | ZPA — Private Access | 55,356 | 377 KB |
+| *(ZPA — Private Access 記事数: 525)* | | | |
+| `zdx/zdx_part1.md` | ZDX — Digital Experience Monitoring | 112,912 | 773 KB |
 | *(ZDX — Digital Experience Monitoring 記事数: 125)* | | | |
-| `zcc/zcc_part1.md` | ZCC — Zscaler Client Connector | 154,723 | 1,161 KB |
-| `zcc/zcc_part2.md` | ZCC — Zscaler Client Connector | 58,471 | 424 KB |
+| `zcc/zcc_part1.md` | ZCC — Zscaler Client Connector | 155,552 | 1,167 KB |
+| `zcc/zcc_part2.md` | ZCC — Zscaler Client Connector | 58,542 | 424 KB |
 | *(ZCC — Zscaler Client Connector 記事数: 268)* | | | |
-| `api/api_part1.md` | API / SDK | 148,763 | 1,157 KB |
-| `api/api_part2.md` | API / SDK | 143,475 | 1,086 KB |
+| `api/api_part1.md` | API / SDK | 148,556 | 1,155 KB |
+| `api/api_part2.md` | API / SDK | 143,538 | 1,087 KB |
 | `api/api_part3.md` | API / SDK | 163,382 | 1,149 KB |
 | `api/api_part4.md` | API / SDK | 58,959 | 387 KB |
 | *(API / SDK 記事数: 320)* | | | |
-| `deception/deception_part1.md` | Zscaler Deception | 161,268 | 1,165 KB |
+| `deception/deception_part1.md` | Zscaler Deception | 161,279 | 1,165 KB |
 | `deception/deception_part2.md` | Zscaler Deception | 16,475 | 118 KB |
 | *(Zscaler Deception 記事数: 325)* | | | |
-| `data_security/data_security_part1.md` | Data Security — DSPM | 170,292 | 1,171 KB |
-| `data_security/data_security_part2.md` | Data Security — DSPM | 14,645 | 103 KB |
-| *(Data Security — DSPM 記事数: 201)* | | | |
+| `data_security/data_security_part1.md` | Data Security — DSPM | 170,660 | 1,172 KB |
+| `data_security/data_security_part2.md` | Data Security — DSPM | 12,976 | 92 KB |
+| *(Data Security — DSPM 記事数: 199)* | | | |
 | `exposure_mgmt/exposure_mgmt_part1.md` | Risk & Exposure Management | 171,053 | 1,168 KB |
-| `exposure_mgmt/exposure_mgmt_part2.md` | Risk & Exposure Management | 163,968 | 1,160 KB |
-| *(Risk & Exposure Management 記事数: 407)* | | | |
-| `branch/branch_part1.md` | Branch / Cellular / Cloud Connector | 163,725 | 1,140 KB |
-| `branch/branch_part2.md` | Branch / Cellular / Cloud Connector | 82,407 | 666 KB |
+| `exposure_mgmt/exposure_mgmt_part2.md` | Risk & Exposure Management | 87,755 | 601 KB |
+| *(Risk & Exposure Management 記事数: 317)* | | | |
+| `branch/branch_part1.md` | Branch / Cellular / Cloud Connector | 163,626 | 1,140 KB |
+| `branch/branch_part2.md` | Branch / Cellular / Cloud Connector | 83,108 | 670 KB |
 | *(Branch / Cellular / Cloud Connector 記事数: 282)* | | | |
-| `partners/partners_part1.md` | Technology Partners | 28,003 | 269 KB |
-| *(Technology Partners 記事数: 146)* | | | |
-| `platform/platform_part1.md` | Unified Platform / Admin / Logs | 162,706 | 1,171 KB |
-| `platform/platform_part2.md` | Unified Platform / Admin / Logs | 118,363 | 835 KB |
-| *(Unified Platform / Admin / Logs 記事数: 397)* | | | |
-| `ai_security/ai_security_part1.md` | AI Security | 71,238 | 479 KB |
+| `partners/partners_part1.md` | Technology Partners | 28,282 | 272 KB |
+| *(Technology Partners 記事数: 147)* | | | |
+| `platform/platform_part1.md` | Unified Platform / Admin / Logs | 162,453 | 1,170 KB |
+| `platform/platform_part2.md` | Unified Platform / Admin / Logs | 159,626 | 1,157 KB |
+| `platform/platform_part3.md` | Unified Platform / Admin / Logs | 39,668 | 277 KB |
+| *(Unified Platform / Admin / Logs 記事数: 490)* | | | |
+| `ai_security/ai_security_part1.md` | AI Security | 71,232 | 479 KB |
 | *(AI Security 記事数: 92)* | | | |
 | `browser/browser_part1.md` | Zero Trust Browser | 27,733 | 218 KB |
 | *(Zero Trust Browser 記事数: 66)* | | | |
 | `operations/operations_part1.md` | Deployment / Operations / Terms | 167,651 | 1,151 KB |
-| `operations/operations_part2.md` | Deployment / Operations / Terms | 114,426 | 824 KB |
-| *(Deployment / Operations / Terms 記事数: 155)* | | | |
-| `other/other_part1.md` | Other | 30,835 | 226 KB |
-| *(Other 記事数: 81)* | | | |
+| `operations/operations_part2.md` | Deployment / Operations / Terms | 118,997 | 855 KB |
+| *(Deployment / Operations / Terms 記事数: 156)* | | | |
+| `other/other_part1.md` | Other | 31,524 | 231 KB |
+| *(Other 記事数: 82)* | | | |
 
 ## 注意
 

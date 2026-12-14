@@ -1,7 +1,7 @@
 # Zscaler Help — Deployment / Operations / Terms (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-07 12:05 UTC
+Generated: 2026-12-14 18:01 UTC
 Articles in this file: 94
 
 ---
@@ -1044,13 +1044,13 @@ As designed, Offerings may produce Outputs that reveal latent security vulnerabi
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/product-usage-terms/supported-versions","lastmod":"2026-12-01T08:26Z","nid":"1269771"} -->
+<!-- ZS-ARTICLE {"url":"/product-usage-terms/supported-versions","lastmod":"2026-12-09T13:36Z","nid":"1269771"} -->
 ## Supported Versions
 
 - Source: https://help.zscaler.com/product-usage-terms/supported-versions
 - Product: Product Usage Terms & Policies
 - Path: Product Usage Terms & Policies > Product Policy & Support > Supported Versions
-- Last modified: 2026-12-01T08:26Z
+- Last modified: 2026-12-09T13:36Z
 - Summary: Matrix of the supported endpoint application versions for Zscaler.
 
 ## Zscaler Client Connector Supported Versions
@@ -3754,13 +3754,13 @@ Avoid fetching bulk logs and leverage SIEM (NSS) tools for bulk logs. The time t
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/internet-saas-performance-support-troubleshooting-runbook","lastmod":"2026-12-02T09:59Z","nid":"1532325"} -->
+<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/internet-saas-performance-support-troubleshooting-runbook","lastmod":"2026-12-10T12:35Z","nid":"1532325"} -->
 ## Internet & SaaS Performance Support Troubleshooting Runbook
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/internet-saas-performance-support-troubleshooting-runbook
 - Product: Support Troubleshooting Runbooks
 - Path: Support Troubleshooting Runbooks > Internet & SaaS Performance Support Troubleshooting Runbook
-- Last modified: 2026-12-02T09:59Z
+- Last modified: 2026-12-10T12:35Z
 - Summary: This Zscaler runbook outlines troubleshooting steps for general Internet & SaaS performance issues, categorized into three scopes: the type of traffic impacted, whether Z-Tunnel is affected, and if the Public Service Edge is affected.
 
 The Internet & SaaS Performance Support Troubleshooting Runbook outlines a systematic approach to troubleshooting performance slowness experienced by users. It emphasizes understanding the scope of issues, including differentiating between affected traffic types and assessing user connections to the nearest Zscaler service locations. The troubleshooting steps involve validating traffic forwarding methods, configurations, collecting and analyzing data through performance tests and network diagnostic tools. By following this methodology, you can effectively identify the root causes of performance issues and implement corrective actions to optimize user experience.
@@ -3857,7 +3857,7 @@ See image.
 
 For content localization, if users are connected from a location which is closer to a Zscaler service location in the neighboring countries, users should leverage the Country Gateway Variable to connect with an in-country Zscaler service location (if available). The Country Gateway Variable supports auto geo proximity and the subcloud.
 
-Data centers that do not have the Auto Geo Proximity flag enabled are not part of ${GATEWAY} and ${COUNTRY_GATEWAY} PAC resolution by default. The Auto Geo Proximity flags are not enabled for a few Regional Surcharge service locations and some newly provisioned service locations. If a user wants to connect to a service location by proximity, they either must use a subcloud (and include the non-auto proximity service location in it), or must manually add a PAC statement in the App Profile PAC file to connect to that particular service location.
+Service locations that do not have the Auto Geo Proximity flag enabled are not part of ${GATEWAY} and ${COUNTRY_GATEWAY} PAC resolution by default. The Auto Geo Proximity flags are not enabled for a few Regional Surcharge service locations and some newly provisioned service locations. If a user wants to connect to a service location by proximity, they either must use a subcloud (and include the non-auto proximity service location in it), or must manually add a PAC statement in the App Profile PAC file to connect to that particular service location.
 
 Here are the PAC samples if not using subcloud, where users in Taiwan would like to connect to Zscaler Taipei service location.
 
@@ -13387,13 +13387,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-incident-group-mappings","lastmod":"2026-12-06T06:06Z","nid":"1418161"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-incident-group-mappings","lastmod":"2026-12-13T06:06Z","nid":"1418161"} -->
 ## Managing Incident Group Mappings
 
 - Source: https://help.zscaler.com/workflow-automation/managing-incident-group-mappings
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Incident Management > Managing Incident Group Mappings
-- Last modified: 2026-12-06T06:06Z
+- Last modified: 2026-12-13T06:06Z
 - Summary: How to manage incident group mappings in Workflow Automation.
 
 An incident group mapping specifies the incidents that are associated with the incident group. Only admins with full access to Workflow Automation can map the incident groups. Incident groups are mapped to one or more of the attributes available in an incident transaction. These mappings can be simple or more complex to meet your requirements. After incident groups are configured, admins with full access can then assign these incident groups to the admins with restricted access who will be responsible for them. They do these assignments in the Zscaler Admin Console, on the Admin Assignment page. To learn more, see [Managing Admin Assignments](https://help.zscaler.com/workflow-automation/managing-admin-assignments).

@@ -1,7 +1,7 @@
 # Zscaler Help — API / SDK (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-07 12:05 UTC
+Generated: 2026-12-14 18:01 UTC
 Articles in this file: 88
 
 ---
@@ -3430,13 +3430,13 @@ To access detailed ZPA API documentation, including references and use cases, re
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/api-rate-limit-summary","lastmod":"2026-11-18T22:41Z","nid":"1400476"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/api-rate-limit-summary","lastmod":"2026-12-06T20:24Z","nid":"1400476"} -->
 ## API Rate Limit Summary
 
 - Source: https://help.zscaler.com/legacy-apis/api-rate-limit-summary
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZIA API > API Developer & Reference Guide > Reference Guide > API Rate Limit Summary
-- Last modified: 2026-11-18T22:41Z
+- Last modified: 2026-12-06T20:24Z
 - Summary: Summarization of Zscaler's API resources and their rate limits for each method.
 
 The following table summarizes the Zscaler Internet Access (ZIA) API resources and their rate limits for each method.
@@ -3638,6 +3638,7 @@ Rate limits are subject to change. To learn more, see [Understanding Rate Limiti
 | /firewallIpsRules | 2/sec and 1000/hr | 1/sec and 400/hr | - | - |
 | /firewallIpsRules/{ruleId} | 2/sec and 1000/hr | - | 1/sec and 400/hr | 1/sec and 400/hr |
 | /ftpSettings | 2/sec and 1000/hr | - | 1/sec and 400/hr | - |
+| /geoLocalized | 2/sec and 1000/hr | - | - | - |
 | /groups | 1/sec and 400/hr | 1/sec and 400/hr | - | - |
 | /groups/{groupId} | 2/sec and 1000/hr | - | 1/sec and 400/hr | 1/sec and 400/hr |
 | /groups/lite | 2/sec and 1000/hr | - | - | - |
@@ -3866,13 +3867,13 @@ Rate limits are subject to change. To learn more, see [Understanding Rate Limiti
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/api-rate-limit-summary-1","lastmod":"2026-04-19T07:06Z","nid":"1531136"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/api-rate-limit-summary-1","lastmod":"2026-12-06T23:28Z","nid":"1531136"} -->
 ## API Rate Limit Summary
 
 - Source: https://help.zscaler.com/legacy-apis/api-rate-limit-summary-1
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > Zscaler Cloud & Branch Connector API > API Developer & Reference Guide > Reference Guide > API Rate Limit Summary
-- Last modified: 2026-04-19T07:06Z
+- Last modified: 2026-12-06T23:28Z
 - Summary: Summarization of Zscaler Cloud & Branch Connector API resources and their rate limits for each method.
 
 The following table summarizes the Zscaler Cloud & Branch Connector API resources and their rate limits for each method.
@@ -3898,6 +3899,8 @@ Rate limits are subject to change. To learn more, see [Understanding Rate Limits
 | /ecAdminActivateStatus | 10/sec and up to 5,000/hr | - | - | - |
 | /ecAdminActivateStatus/activate | - | - | 1/sec and up to 400/hr | - |
 | /ecCsr | - | 10/min and up to 40/hr | - | - |
+| /ecCsr/signCert | - | 50/min and up to 200/hr | - | - |
+| /ecCsr/pkgSignCert | - | 50/min and up to 200/hr | - | - |
 | /ecgroup | 5/sec and up to 3,000/hr | 5/sec and up to 3,000/hr | 1/sec and up to 400/hr | 1/sec and up to 400/hr |
 | /ecgroup/lite | 5/sec and up to 3,000/hr | 5/sec and up to 3,000/hr | 1/sec and up to 400/hr | - |
 | /ecInstance/lite | 2/sec and up to 1,000/hr | - | - | - |
@@ -5061,13 +5064,13 @@ Updates the App Connector configuration for the specified customer.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/application-segment-management","lastmod":"2026-07-30T16:30Z","nid":"1485246"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/application-segment-management","lastmod":"2026-12-07T12:07Z","nid":"1485246"} -->
 ## Application Segment Management
 
 - Source: https://help.zscaler.com/legacy-apis/application-segment-management
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Reference Guide > Application Segment Management
-- Last modified: 2026-07-30T16:30Z
+- Last modified: 2026-12-07T12:07Z
 
 To access detailed ZPA API documentation, including references and use cases, refer to the [Zscaler Help Portal](/zpa/about-zpa-api).
 
@@ -10809,13 +10812,13 @@ Gets all configured Cloud Connector groups for the specified customer.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/cloud-nanolog-streaming-service-nss","lastmod":"2026-12-06T06:06Z","nid":"1510451"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/cloud-nanolog-streaming-service-nss","lastmod":"2026-12-13T06:06Z","nid":"1510451"} -->
 ## Cloud Nanolog Streaming Service (NSS)
 
 - Source: https://help.zscaler.com/legacy-apis/cloud-nanolog-streaming-service-nss
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZIA API > API Developer & Reference Guide > Reference Guide > Cloud Nanolog Streaming Service (NSS)
-- Last modified: 2026-12-06T06:06Z
+- Last modified: 2026-12-13T06:06Z
 
 API Reference Guide for the ZIA Cloud Service and Sandbox Submission APIs
 
@@ -11193,13 +11196,13 @@ Validates the cloud NSS feed format and returns the validation result
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-access-policies-using-api","lastmod":"2026-11-27T06:06Z","nid":"1484771"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-access-policies-using-api","lastmod":"2026-12-07T14:28Z","nid":"1484771"} -->
 ## Configuring Access Policies Using API
 
 - Source: https://help.zscaler.com/legacy-apis/configuring-access-policies-using-api
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Configuring Access Policies Using API
-- Last modified: 2026-11-27T06:06Z
+- Last modified: 2026-12-07T14:28Z
 - Summary: Information on access policy use cases applicable to the Zscaler Private Access (ZPA) cloud service API.
 
 This article provides information on managing Zscaler Private Access (ZPA) access policy use cases using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).
@@ -11225,7 +11228,7 @@ To get the `policySetId` by policy type:
 
 For example: `/mgmtconfig/v1/admin/customers/217246660302995456/policySet/policyType/ACCESS_POLICY`.
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -11263,7 +11266,7 @@ This API supports pagination. To get a paginated response:
 
 For example: `/mgmtconfig/v1/admin/customers/217246660302995456/policySet/rules/policyType/ACCESS_POLICY?page=1&pagesize=2.`
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -11390,7 +11393,7 @@ This API supports a search option to get rules by action. To search by features 
 
 If not provided, the default page size is 20. The maximum page size is 500.
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -11474,7 +11477,7 @@ To add a new access policy rule for a given policy set and for a given `customer
   - Authorization: `Bearer <access_token>`
 4. Use the entire JSON payload and provide the policy criteria you want for the criteria.
 
-- View the JSON payload
+- View the JSON payload.
 
 ```
 {
@@ -11517,7 +11520,7 @@ To add a new access policy rule for a given policy set and for a given `customer
 }
 ```
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -11561,7 +11564,7 @@ For example: `/mgmtconfig/v1/admin/customers/289370814522851328/policySet/289370
 - Ensure `action` is set to `REQUIRE_APPROVAL`
 - The policy criteria you want to include.
 
-- View the JSON payload
+- View the JSON payload.
 
 ```
 {
@@ -11721,7 +11724,7 @@ For example: `/mgmtconfig/v1/admin/customers/289370814522851328/policySet/289370
 }
 ```
 
-- View an example JSON payload
+- View an example JSON payload.
 
 ```
 {
@@ -11742,7 +11745,7 @@ For example: `/mgmtconfig/v1/admin/customers/289370814522851328/policySet/289370
 }
 ```
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -11817,7 +11820,7 @@ LHS and RHS values differ based on object types. If the `objectType` value withi
 
 In the following example payload, the `values` models are highlighted in red:
 
-- View the example payload
+- View the example payload.
 
 ```
 "conditions": [
@@ -11853,7 +11856,7 @@ If the `objectType` value within the `operands` model is set to the following, t
 
 In the following example payload, the `entryValues` model is highlighted in red:
 
-- View the example payload
+- View the example payload.
 
 ```
 "conditions": [
@@ -11918,7 +11921,7 @@ To get details for a particular access policy rule:
 
 For example: `/mgmtconfig/v1/admin/customers/72057615512764416/policySet/72057615512764594/rule/72057615512764594`.
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -11953,7 +11956,7 @@ To update the details of an access policy rule in the policy set:
 
 If the `objectType` value within the `operands` model is set to specific values (e.g., `APP` or `APP_GROUP`), then you must include attributes in the `values` model (i.e., an array of strings) inside each of the operands as well. If the `objectType` value within the `operands` model is set to specific values (e.g., `POSTURE`, `SAML`, `SCIM`, or `SCIM_GROUP`), then the `entryValues` property must be added to include the related `lhs` and `rhs` values. To learn more, see LHS and RHS Values.
 
-- View the JSON payload
+- View the JSON payload.
 
 ```
 {
@@ -12028,7 +12031,7 @@ For example: `/mgmtconfig/v1/admin/customers/289370814522851328/policySet/289370
 - Ensure `action` is set to `REQUIRE_APPROVAL`
 - The policy criteria you want to include.
 
-- View the JSON payload
+- View the JSON payload.
 
 ```
 {
@@ -12188,7 +12191,7 @@ For example: `/mgmtconfig/v1/admin/customers/289370814522851328/policySet/289370
 }
 ```
 
-- View an example JSON payload
+- View an example JSON payload.
 
 ```
 {
@@ -12239,7 +12242,7 @@ To bulk update the rule order of all rules in a policy set:
   - `policySetId`: The unique identifier of the policy set.
 3. Use the following JSON payload and provide the new order of rule IDs for the rules in the policy set as an array of integers:
 
-- View the JSON payload
+- View the JSON payload.
 
 ```
 [
@@ -12249,7 +12252,7 @@ To bulk update the rule order of all rules in a policy set:
 ]
 ```
 
-- View the sample JSON payload
+- View the sample JSON payload.
 
 ```
 [
@@ -12294,7 +12297,7 @@ To get details of all client types:
 1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/clientTypes`.
 2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint. For example: `/mgmtconfig/v1/admin/customers/217246660302995456/clientTypes`.
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -12322,7 +12325,7 @@ To get the platform types for a customer:
 1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/platform`.
 2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint. For example: `/mgmtconfig/v1/admin/customers/217246660302995456/platform`.
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -13937,14 +13940,14 @@ A successful response returns code 204, meaning the bulk update operation is suc
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-application-segments-using-api","lastmod":"2026-01-06T23:49Z","nid":"1484781"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-application-segments-using-api","lastmod":"2026-12-07T12:24Z","nid":"1484781"} -->
 ## Configuring Application Segments Using API
 
 - Source: https://help.zscaler.com/legacy-apis/configuring-application-segments-using-api
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Configuring Application Segments Using API
-- Last modified: 2026-01-06T23:49Z
-- Summary: Information on application segment use cases applicable to the Zscaler Private Access (ZPA) cloud service API.
+- Last modified: 2026-12-07T12:24Z
+- Summary: Information on application segment use cases applicable to the Zscaler Private Access (ZPA) API.
 
 This article provides information for managing Zscaler Private Access (ZPA) application segments using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).
 
@@ -13975,7 +13978,7 @@ To create an application segment:
 - The TCP and UDP ports. You can provide multiple port ranges using the format in the entire JSON payload. To learn more, see Adding Field Descriptions.
 - Other details like the segment group and server group IDs
 
-- View the entire JSON payload
+- View the entire JSON payload.
 
 ```
 {
@@ -14064,7 +14067,7 @@ To create an application segment:
 }
 ```
 
-- View the minimum criteria JSON payload
+- View the minimum criteria JSON payload.
 
 ```
 {
@@ -14095,7 +14098,7 @@ To create an application segment:
 }
 ```
 
-- View the example response
+- View the example response.
 
 ```
 {
@@ -14229,7 +14232,7 @@ To create an application segment and enable [Active Directory Inspection](https:
 - Set `adpEnabled` as `true`. This field is highlighted in the JSON payload. If `adpEnabled` is set to `true`, then `autoAppProtectEnabled` cannot be set to `true` for inspection by AppProtection. To learn more, see the Adding Field Descriptions section.
 - TCP and UDP protocols. These fields are highlighted in the JSON payload. To learn more, see the Adding Field Descriptions section.
 
-- View the JSON payload
+- View the JSON payload.
 
 ```
 {
@@ -14349,7 +14352,7 @@ To create an application segment and enable [Active Directory Inspection](https:
 }
 ```
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -14474,7 +14477,7 @@ For example: `/mgmtconfig/v1/admin/customers/72057615512764416/application`
 
 1. `Ensure "appTypes": ["INSPECT"]` and the other fields in `"commonAppsDto"` are included in the JSON payload. These fields are highlighted in red.
 
-- View the JSON payload
+- View the JSON payload.
 
 ```
 {
@@ -14522,7 +14525,7 @@ commonAppsDto":{
 }
 ```
 
-- View the example response
+- View the example response.
 
 ```
 {
@@ -14611,7 +14614,7 @@ For example: `/mgmtconfig/v1/admin/customers/72057594037927936/application/72057
 
 Browser Access on an application segment does not persist if the application segment is moved from the default Microtenant to another Microtenant. You must select the web server certificate after the application segment is moved.
 
-- View the JSON payload
+- View the JSON payload.
 
 ```
 {
@@ -14621,7 +14624,7 @@ Browser Access on an application segment does not persist if the application seg
 }
 ```
 
-- View the sample JSON payload
+- View the sample JSON payload.
 
 ```
 {
@@ -14652,7 +14655,7 @@ To create a new application segment with Privileged Remote Access (PRA) enabled 
   - Server Group ID
 5. Ensure `"appTypes": ["SECURE_REMOTE_ACCESS"]` and the other fields in `"commonAppsDto"` are included in the JSON payload.
 
-- View the JSON payload
+- View the JSON payload.
 
 ```
 {
@@ -14694,7 +14697,7 @@ To create a new application segment with Privileged Remote Access (PRA) enabled 
 }
 ```
 
-- View an example JSON payload
+- View an example JSON payload.
 
 ```
 {
@@ -14737,7 +14740,7 @@ To create a new application segment with Privileged Remote Access (PRA) enabled 
 }
 ```
 
-- View the example response
+- View the example response.
 
 ```
 {
@@ -14852,7 +14855,7 @@ To get application segment details:
 
 For example: `/mgmtconfig/v1/admin/customers/144118148382064640/application/144118148382065748`
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -14928,7 +14931,7 @@ To get details of all application segments:
 1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/application`.
 2. Provide the `customerId`, the ZPA tenant ID of the customer, in the endpoint. For example: `/mgmtconfig/v1/admin/customers/72057615512764416/application`
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -15223,7 +15226,7 @@ This API supports pagination. To get a paginated response:
 
 For example: `/mgmtconfig/v1/admin/customers/72057615512764416/application?page=1&pagesize=2`
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -15373,7 +15376,7 @@ To get application type details for the application segment:
 
 For example: `/mgmtconfig/v2/admin/customers/145256180497776640/application/getAppsByType?applicationType=SECURE_REMOTE_ACCESS`
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -15490,7 +15493,7 @@ This API supports a search option to get application type details by Microtenant
 
 For example: `mgmtconfig/v1/admin/customers/145256180497776640/application/getAppsByType?applicationType=SECURE_REMOTE_ACCESS?microtenantId=145260601092866314&search=ownershipType%20EQ%20MICROTENANT_SPECIFIC`
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -15541,7 +15544,7 @@ For example: `/mgmtconfig/v1/admin/customers/72057615512764416/application/21724
 
 You can provide multiple port ranges using the format in the entire JSON payload. To learn more, refer to the entire JSON payload, or see the Adding Field Descriptions section.
 
-- View the entire JSON payload
+- View the entire JSON payload.
 
 ```
 {
@@ -15627,7 +15630,7 @@ You can provide multiple port ranges using the format in the entire JSON payload
 }
 ```
 
-- View the minimum criteria JSON payload
+- View the minimum criteria JSON payload.
 
 ```
 {
@@ -15700,7 +15703,7 @@ You can provide multiple port ranges using the format in the entire JSON payload
 - Set `adpEnabled` as true. This field is highlighted in the JSON payload.
 - TCP and UDP protocols. These fields are highlighted in the JSON payload.
 
-- View the JSON payload
+- View the JSON payload.
 
 ```
 {
@@ -15789,8 +15792,8 @@ A successful response returns code 204, meaning the application segment is updat
 
 The following operations to enable or disable AppProtection on an application are supported for the same endpoint to update an application segment:
 
-- Enable AppProtection on an Existing Application Segment
-- Disable AppProtection on an Existing Application Segment
+- Enable AppProtection on an Existing Application Segment.
+- Disable AppProtection on an Existing Application Segment.
 
 To enable AppProtection on an existing application segment:
 
@@ -15816,7 +15819,7 @@ For example: `/mgmtconfig/v1/admin/customers/72057615512764416/application/21724
 
 1. Ensure`"appTypes": ["INSPECT"]` and the other fields in `"commonAppsDto"` are included in the JSON payload. These fields are highlighted in red.
 
-- View the JSON payload
+- View the JSON payload.
 
 ```
 {
@@ -15870,7 +15873,7 @@ For example: `/mgmtconfig/v1/admin/customers/72057615512764416/application/21724
 }
 ```
 
-- Sample JSON payload
+- Sample JSON payload.
 
 ```
 {
@@ -15947,7 +15950,7 @@ For example: `/mgmtconfig/v1/admin/customers/72057615512764416/application/21724
 
 1. Include the `"deletedInspectApps"` field. This field is highlighted in red.
 
-- View the entire JSON payload
+- View the entire JSON payload.
 
 ```
 {
@@ -15988,7 +15991,7 @@ For example: `/mgmtconfig/v1/admin/customers/72057615512764416/application/21724
 }
 ```
 
-- Sample JSON payload
+- Sample JSON payload.
 
 ```
 {
@@ -16025,7 +16028,7 @@ For example: `/mgmtconfig/v1/admin/customers/72057615512764416/application/21724
 }
 ```
 
-- View the minimum criteria JSON payload
+- View the minimum criteria JSON payload.
 
 ```
 {
@@ -16038,7 +16041,7 @@ For example: `/mgmtconfig/v1/admin/customers/72057615512764416/application/21724
 }
 ```
 
-- Sample JSON payload
+- Sample JSON payload.
 
 ```
 {
@@ -16069,7 +16072,7 @@ For example: `/mgmtconfig/v1/customers/72057594037927936/application/72057594038
 
 1. Use the following JSON payload and provide the `microtenantId`, the unique identifier of the Microtenants you want to share to, in the `shareToMicrotenants` model.
 
-- View the JSON payload
+- View the JSON payload.
 
 ```
 {
@@ -16081,7 +16084,7 @@ For example: `/mgmtconfig/v1/customers/72057594037927936/application/72057594038
 }
 ```
 
-- View the sample JSON payload
+- View the sample JSON payload.
 
 ```
 {
@@ -16109,7 +16112,7 @@ For example: `/mgmtconfig/v1/admin/customers/72057615512764416/application/21724
 
 An object that is referenced in another object cannot be deleted. Error code 400 is returned in this situation.
 
-- View error code 400
+- View error code 400.
 
 ```
 {
@@ -16933,13 +16936,13 @@ A successful response returns code 200. To learn more, see [API Response Codes a
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-appprotection-policies-using-api","lastmod":"2026-01-23T15:47Z","nid":"1485461"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-appprotection-policies-using-api","lastmod":"2026-12-07T14:37Z","nid":"1485461"} -->
 ## Configuring AppProtection Policies Using API
 
 - Source: https://help.zscaler.com/legacy-apis/configuring-appprotection-policies-using-api
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Configuring AppProtection Policies Using API
-- Last modified: 2026-01-23T15:47Z
+- Last modified: 2026-12-07T14:37Z
 - Summary: Information on AppProtection policy use cases applicable to the Zscaler Private Access (ZPA) cloud service API.
 
 This article provides information on managing Zscaler Private Access (ZPA) AppProtection policy use cases using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).
@@ -20093,13 +20096,13 @@ A successful response returns code 204, meaning the certificate is deleted. To l
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-client-forwarding-policies-using-api","lastmod":"2026-01-23T15:50Z","nid":"1484811"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-client-forwarding-policies-using-api","lastmod":"2026-12-07T14:36Z","nid":"1484811"} -->
 ## Configuring Client Forwarding Policies Using API
 
 - Source: https://help.zscaler.com/legacy-apis/configuring-client-forwarding-policies-using-api
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Configuring Client Forwarding Policies Using API
-- Last modified: 2026-01-23T15:50Z
+- Last modified: 2026-12-07T14:36Z
 - Summary: Information about client forwarding policy use cases applicable to the Zscaler Private Access (ZPA) cloud service API.
 
 This article provides information on managing Zscaler Private Access (ZPA) client forwarding policy use cases using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).
@@ -20735,14 +20738,14 @@ A successful response returns code 200. To learn more, see [Understanding Error 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-emergency-access-users-using-api","lastmod":"2026-01-06T23:49Z","nid":"1485936"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-emergency-access-users-using-api","lastmod":"2026-12-07T11:39Z","nid":"1485936"} -->
 ## Configuring Emergency Access Users Using API
 
 - Source: https://help.zscaler.com/legacy-apis/configuring-emergency-access-users-using-api
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Configuring Emergency Access Users Using API
-- Last modified: 2026-01-06T23:49Z
-- Summary: Information on configuring emergency access users using Zscaler Private Access (ZPA) cloud service API.
+- Last modified: 2026-12-07T11:39Z
+- Summary: Information on configuring emergency access users using Zscaler Private Access (ZPA) API.
 
 This article provides information on configuring Zscaler Private Access (ZPA) [emergency access users](https://help.zscaler.com/zpa/about-emergency-access-users) using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).
 
@@ -20750,7 +20753,7 @@ This article provides information on configuring Zscaler Private Access (ZPA) [e
 
 To create a new emergency access user:
 
-1. Send a `POST` request to the following endpoint in the Emergency Access Controller: `/mgmtconfig/v1/admin/customers/{customerId}/emergencyAccess/user`.
+1. Send a `POST` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/emergencyAccess/user`.
 2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint.
 
 For example: `/mgmtconfig/v1/admin/customers/145256180497776640/emergencyAccess/user`.
@@ -20766,7 +20769,7 @@ For example: `/mgmtconfig/v1/admin/customers/145256180497776640/emergencyAccess/
 - `firstName`: The first name of the user that you are giving emergency access to.
 - `lastName`: The last name of the user that you are giving emergency access to.
 
-- View the JSON payload
+- View the JSON payload.
 
 ```
 {
@@ -20783,7 +20786,7 @@ For example: `/mgmtconfig/v1/admin/customers/145256180497776640/emergencyAccess/
 }
 ```
 
-- View an example JSON payload
+- View an example JSON payload.
 
 ```
 {
@@ -20800,7 +20803,7 @@ For example: `/mgmtconfig/v1/admin/customers/145256180497776640/emergencyAccess/
 }
 ```
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -20822,7 +20825,7 @@ A successful response returns code 201. To learn more, see [API Response Codes a
 
 To create a new emergency access user within a Microtenant:
 
-1. Send a `POST` request to the following endpoint in the Emergency Access Controller: `/mgmtconfig/v1/admin/customers/{customerId}/emergencyAccess/user?microtenantId={microtenantId}`.
+1. Send a `POST` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/emergencyAccess/user?microtenantId={microtenantId}`.
 2. Provide the following in the request endpoint:
 
 - `customerId`: The ZPA tenant ID of the customer.
@@ -20841,7 +20844,7 @@ For example: `/mgmtconfig/v1/admin/customers/72057595111669760/emergencyAccess/u
 - `firstName`: The first name of the user that you are giving emergency access to.
 - `lastName`: The last name of the user that you are giving emergency access to.
 
-- View the JSON payload
+- View the JSON payload.
 
 ```
 {
@@ -20858,7 +20861,7 @@ For example: `/mgmtconfig/v1/admin/customers/72057595111669760/emergencyAccess/u
 }
 ```
 
-- View an example JSON payload
+- View an example JSON payload.
 
 ```
 {
@@ -20875,7 +20878,7 @@ For example: `/mgmtconfig/v1/admin/customers/72057595111669760/emergencyAccess/u
 }
 ```
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -20897,12 +20900,12 @@ A successful response returns code 201. To learn more, see [API Response Codes a
 
 To get details of all emergency access users:
 
-1. Send a `GET` request to the following endpoint in the Emergency Access Controller: `/mgmtconfig/v1/admin/customers/{customerId}/emergencyAccess/users`.
+1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/emergencyAccess/users`.
 2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint.
 
 For example: `mgmtconfig/v1/admin/customers/145256180497776640/emergencyAccess/users`.
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -20930,7 +20933,7 @@ A successful response returns code 200. To learn more, see [API Response Codes a
 
 This API supports pagination and Microtenants. To get a paginated response of all emergency access users within a Microtenant:
 
-1. Send a `GET` request to the endpoint `/mgmtconfig/v1/admin/customers/{customerId}/emergencyAccess/users?pagesize={pagesize}&microtenantId={microtenantId}` in the Emergency Access Controller.
+1. Send a `GET` request to the following endpoint `/mgmtconfig/v1/admin/customers/{customerId}/emergencyAccess/users?pagesize={pagesize}&microtenantId={microtenantId}`.
 2. Provide the following in the request endpoint:
 
 - `customerId`: The ZPA tenant ID of the customer.
@@ -20939,7 +20942,7 @@ This API supports pagination and Microtenants. To get a paginated response of al
 
 For example: `/mgmtconfig/v1/admin/customers/289370814522851328/approval?pagesize=5&microtenantId=145260601092866314`.
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -21070,7 +21073,7 @@ A successful response returns code 200. To learn more, see [API Response Codes a
 
 To get details of a particular emergency access user:
 
-1. Send a `GET` request to the endpoint `/mgmtconfig/v1/admin/customers/{customerId}/emergencyAccess/user/{userId}` in the Emergency Access Controller.
+1. Send a `GET` request to the following endpoint `/mgmtconfig/v1/admin/customers/{customerId}/emergencyAccess/user/{userId}`.
 2. Provide the following in the request endpoint:
 
 - `customerId`: The ZPA tenant ID of the customer.
@@ -21078,7 +21081,7 @@ To get details of a particular emergency access user:
 
 For example: `mgmtconfig/v1/admin/customers/145256180497776640/emergencyAccess/user/00u1tjph3y3WjpEaU756`.
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -21099,7 +21102,7 @@ A successful response returns code 201. To learn more, see [API Response Codes a
 
 This API supports Microtenants. To get a particular emergency access user within a Microtenant:
 
-1. Send a `GET` request to the following endpoint in the Emergency Access Controller: `/mgmtconfig/v1/admin/customers/{customerId}/emergencyAccess/user/{userId}?microtenantId={microtenantId}`.
+1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/emergencyAccess/user/{userId}?microtenantId={microtenantId}`.
 2. Provide the following in the request endpoint:
 
 - `customerId`: The ZPA tenant ID of the customer.
@@ -21108,7 +21111,7 @@ This API supports Microtenants. To get a particular emergency access user within
 
 For example: `/mgmtconfig/v1/admin/customers/72057595111669760/emergencyAccess/user/00ualiqq5ibu9fKxT5d7?microtenantId=145260601092866314`.
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -21130,7 +21133,7 @@ A successful response returns code 201. To learn more, see [API Response Codes a
 
 To update an emergency access user:
 
-1. Send a `PUT` request to the following endpoint in the Emergency Access Controller: `/mgmtconfig/v1/admin/customers/{customerId}/emergencyAccess/user/{userId}`.
+1. Send a `PUT` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/emergencyAccess/user/{userId}`.
 2. Provide the following in the request endpoint:
 
 - `customerId`: The ZPA tenant ID of the customer.
@@ -21148,7 +21151,7 @@ For example: `/mgmtconfig/v1/admin/customers/145256180497776640/emergencyAccess/
 - `firstName`: The emergency access user's first name.
 - `lastName`: The emergency access user's last name.
 
-- View the JSON payload
+- View the JSON payload.
 
 ```
 {
@@ -21157,7 +21160,7 @@ For example: `/mgmtconfig/v1/admin/customers/145256180497776640/emergencyAccess/
 }
 ```
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -21178,7 +21181,7 @@ A successful response returns code 200. To learn more, see [API Response Codes a
 
 This API supports Microtenants. To update an emergency access user within a Microtenant:
 
-1. Send a `PUT` request to the following endpoint in the Emergency Access Controller: `/mgmtconfig/v1/admin/customers/{customerId}/emergencyAccess/user/{userId}?microtenantId={microtenantId}`.
+1. Send a `PUT` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/emergencyAccess/user/{userId}?microtenantId={microtenantId}`.
 2. Provide the following in the request endpoint:
 
 - `customerId`: The ZPA tenant ID of the customer.
@@ -21197,7 +21200,7 @@ For example: `/mgmtconfig/v1/admin/customers/145256180497776640/emergencyAccess/
 - `firstName`: The emergency access user's first name.
 - `lastName`: The emergency access user's last name.
 
-- View the JSON payload
+- View the JSON payload.
 
 ```
 {
@@ -21206,7 +21209,7 @@ For example: `/mgmtconfig/v1/admin/customers/145256180497776640/emergencyAccess/
 }
 ```
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -21229,7 +21232,7 @@ A successful response returns code 200. To learn more, see [API Response Codes a
 
 To activate the emergency access user:
 
-1. Send a `PUT` request to the following endpoint in the Emergency Access Controller: `/mgmtconfig/v1/admin/customers/{customerId}/emergencyAccess/user/{userId}/activate`.
+1. Send a `PUT` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/emergencyAccess/user/{userId}/activate`.
 2. Provide the following in the request endpoint:
 
 - `customerId`: The ZPA tenant ID of the customer.
@@ -21246,7 +21249,7 @@ A successful response returns code 200, meaning the emergency access user was ac
 
 This API supports Microtenants. To activate an emergency access user within a Microtenant:
 
-1. Send a `PUT` request to the following endpoint in the Emergency Access Controller: `/mgmtconfig/v1/admin/customers/{customerId}/emergencyAccess/user/{userId}/activate?microtenant={microtenantId}`.
+1. Send a `PUT` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/emergencyAccess/user/{userId}/activate?microtenant={microtenantId}`.
 2. Provide the following in the request endpoint:
 
 - `customerId`: The ZPA tenant ID of the customer.
@@ -21266,7 +21269,7 @@ A successful response returns code 200, meaning the emergency access user was ac
 
 To deactivate the emergency access user:
 
-1. Send a `PUT` request to the following endpoint in the Emergency Access Controller: `/mgmtconfig/v1/admin/customers/{customerId}/emergencyAccess/user/{userId}/deactivate`.
+1. Send a `PUT` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/emergencyAccess/user/{userId}/deactivate`.
 2. Provide the following in the request endpoint:
 
 - `customerId`: The ZPA tenant ID of the customer.
@@ -21283,7 +21286,7 @@ A successful response returns code 200, meaning the emergency access user is dea
 
 This API supports Microtenants. To deactivate the emergency access user within a Microtenant:
 
-1. Send a `PUT` request to the following endpoint in the Emergency Access Controller: `/mgmtconfig/v1/admin/customers/{customerId}/emergencyAccess/user/{userId}/deactivate?microtenantId={microtenantId}`.
+1. Send a `PUT` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/emergencyAccess/user/{userId}/deactivate?microtenantId={microtenantId}`.
 2. Provide the following in the request endpoint:
 
 - `customerId`: The ZPA tenant ID of the customer.
@@ -22648,20 +22651,20 @@ A successful response returns code 200. To learn more, see [API Response Codes a
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-network-segments-using-api","lastmod":"2026-12-03T08:39Z","nid":"1546901"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-network-segments-using-api","lastmod":"2026-12-09T10:40Z","nid":"1546901"} -->
 ## Configuring Network Segments Using API
 
 - Source: https://help.zscaler.com/legacy-apis/configuring-network-segments-using-api
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Configuring Network Segments Using API
-- Last modified: 2026-12-03T08:39Z
-- Summary: Information on Network segment use cases applicable to the ZPA API.
+- Last modified: 2026-12-09T10:40Z
+- Summary: Information on network segment use cases applicable to the ZPA API.
 
-This article provides information on Zscaler Private Access (ZPA) Network segment use cases using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting) and [About Network Segments](https://help.zscaler.com/zpa/about-network-segments).
+This article provides information on Zscaler Private Access (ZPA) network segment use cases using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting) and [About Network Segments](https://help.zscaler.com/zpa/about-network-segments).
 
 ## Getting Details of All Network Segments
 
-To get a paginated list of all Network segments for a customer, with optional search and sorting:
+To get a paginated list of all network segments for a customer, with optional search and sorting:
 
 1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/lansubnets?search={search}&page={page}&pagesize={pagesize}&sortBy={sortBy}&sortDir={sortDir}&microtenantId={microtenantId}`.
 2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/72059816683503616/lansubnets?page=1&pagesize=20&sortBy=name&sortDir=ASC&microtenantId=0`.
@@ -22680,6 +22683,107 @@ To get a paginated list of all Network segments for a customer, with optional se
   - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
 
 - View an example response.
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Getting Details of a Network Segment
+
+To get details of a network segment by its unique identifier:
+
+1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/lansubnet/{lanSubnetId}?microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/72059816683503616/lansubnet/145260601092866514?microtenantId=0`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `lanSubnetId`: The unique identifier of the network segment.
+  - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+
+- View an example response.
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Getting the Regions
+
+To get the names and unique identifiers of regions available to a customer:
+
+1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/npRegions/summary`.
+2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint. For example: `/mgmtconfig/v1/admin/customers/72059816683503616/npRegions/summary`.
+
+- View an example response.
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Creating a Network Segment
+
+To create a network segment:
+
+1. Send a `POST` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/lansubnet?microtenantId={microtenantId}&checkOverlap={checkOverlap}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/72059816683503616/lansubnet?microtenantId=0&checkOverlap=true`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+  - `checkOverlap`: When set to `true`, this field checks for non-exact overlap with existing clients and network segments. By default, this field is set to `false`. This field is not required, and the value is a Boolean.
+3. Include the request headers to provide information about the request context:
+  - Content-Type: `application/json`
+  - Authorization: `Bearer <access_token>`
+4. Use the following JSON payload and provide the following:
+  - `customerId`: The ZPA tenant ID of the customer. This fields is required, and the value is an integer.
+  - `name`: The name of the network segment. Only letters, digits, spaces, hyphens, underscores, and periods are supported. This field is required and must be unique within the Microtenant. The value is a string.
+  - `description`: The description of the network segment. This field is not required, and the value is a string.
+  - `subnet`: A comma-separated list of individual IPv4 addresses or IPv4 addresses in Class Inter-Domain Routing (CIDR) notation. Bare IPv4 addresses are treated as /32 hosts. This field is required, and the value is a string.
+  - `fqdns`: The FQDNs associated with the subnet. FQDNs must be configured together with `npserverIps`. This field is not required, and the value is an array of strings.
+  - `npserverIps`: The VPN (for Legacy Apps) server IPv4 addresses. Each address must be inside one of the network segments. This field is not required, and the value is an array of strings.
+  - `assistantGroupId`: The deprecated single Network Connector group identifier. This field is required when the `assistantGroupIds` value is empty. This field is not required, and the value is an integer. To learn more, see [Managing App Connectors Using API](https://help.zscaler.com/legacy-apis/managing-app-connectors-using-api).
+  - `assistantGroupIds`: The unique identifiers of the Network Connector groups. Each group must exist in the selected Microtenant. This field is not required, and the value is an array of integers. To learn more, see [Managing App Connectors Using API](https://help.zscaler.com/legacy-apis/managing-app-connectors-using-api).
+  - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+  - `sharedToScopeIds`: The unique identifiers of the Microtenants that the network segments are shared to. This field is not required, and the value is an array of integers.
+
+- View the JSON payload.
+- View the example JSON payload.
+
+A successful response returns code 201. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Updating a Network Segment
+
+To update a network segment:
+
+1. Send a `PUT` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/lansubnet/{lanSubnetId}?microtenantId={microtenantId}&checkOverlap={checkOverlap}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/72059816683503616/lansubnet/145260601092866514?microtenantId=0&checkOverlap=true`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `lanSubnetId`: The unique identifier of the network segment.
+  - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+  - `checkOverlap`: When set to `true`, this field checks for non-exact overlap with existing clients and network segments. By default, this field is set to `false`. This field is not required, and the value is a Boolean.
+3. Include the request headers to provide information about the request context:
+  - Content-Type: `application/json`
+  - Authorization: `Bearer <access_token>`
+4. Use the following JSON payload and provide the following:
+  - `customerId`: The ZPA tenant ID of the customer. This fields is required, and the value is an integer.
+  - `name`: The name of the network segment. Only letters, digits, spaces, hyphens, underscores, and periods are supported. This field is required, and the value is a string.
+  - `description`: The description of the network segment. This field is not required, and the value is a string.
+  - `subnet`: A comma-separated list of individual IPv4 addresses or IPv4 addresses in Class Inter-Domain Routing (CIDR) notation. Bare IPv4 addresses are treated as /32 hosts. This field is required, and the value is a string.
+  - `fqdns`: The FQDNs associated with the subnet. FQDNs must be configured together with `npserverIps`. This field is not required, and the value is an array of strings.
+  - `npserverIps`: The VPN (for Legacy Apps) server IPv4 addresses. Each address must be inside one of the network segments. This field is not required, and the value is an array of strings.
+  - `assistantGroupIds`: The unique identifiers of the Network Connector groups. Each group must exist in the selected Microtenant. This field is not required, and the value is an array of integers. To learn more, see [Managing App Connectors Using API](https://help.zscaler.com/legacy-apis/managing-app-connectors-using-api).
+  - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+  - `sharedToScopeIds`: The unique identifiers of the Microtenants that the network segments are shared to. This field is not required, and the value is an array of integers.
+
+- View the JSON payload.
+- View the example JSON payload.
+
+Each subnet must be a valid IPv4 IP address, or a valid IP address in CIDR notation. Catch-all subnets, noncanonical IP addresses in CIDR notation with host bits set, duplicate subnets, exact overlap with network segments, client subnets, or applicable application segment IP addresses are rejected. Multiple IP addresses with CIDR notation require the multi-subnet feature. Removing a member mapped to a Border Gateway Protocol (BGP) summary route is not allowed.
+
+A successful response returns code 204. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Deleting a Network Segment
+
+To delete a network segment and its mappings:
+
+1. Send a `DELETE` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/lansubnet/{lanSubnetId}?microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/72059816683503616/lansubnet/145260601092866514?microtenantId=0`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `lanSubnetId`: The unique identifier of the network segment.
+  - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+
+A network segment with a member mapped to a BGP summary route cannot be deleted.
+
+A successful response returns code 204. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
 
 ```
 {
@@ -22705,20 +22809,6 @@ To get a paginated list of all Network segments for a customer, with optional se
 }
 ```
 
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-## Getting Details of a Network Segment
-
-To get details of a Network segment by its unique identifier:
-
-1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/lansubnet/{lanSubnetId}?microtenantId={microtenantId}`.
-2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/72059816683503616/lansubnet/145260601092866514?microtenantId=0`.
-  - `customerId`: The ZPA tenant ID of the customer.
-  - `lanSubnetId`: The unique identifier of the Network segment.
-  - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
-
-- View an example response.
-
 ```
 {
   "id": 145260601092866514,
@@ -22739,17 +22829,6 @@ To get details of a Network segment by its unique identifier:
 }
 ```
 
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-## Getting the Regions
-
-To get the names and unique identifiers of regions available to a customer:
-
-1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/npRegions/summary`.
-2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint. For example: `/mgmtconfig/v1/admin/customers/72059816683503616/npRegions/summary`.
-
-- View an example response.
-
 ```
 [
   {
@@ -22765,34 +22844,6 @@ To get the names and unique identifiers of regions available to a customer:
 ]
 ```
 
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-## Creating a Network Segment
-
-To create a Network segment:
-
-1. Send a `POST` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/lansubnet?microtenantId={microtenantId}&checkOverlap={checkOverlap}`.
-2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/72059816683503616/lansubnet?microtenantId=0&checkOverlap=true`.
-  - `customerId`: The ZPA tenant ID of the customer.
-  - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
-  - `checkOverlap`: When set to `true`, this field checks for non-exact overlap with existing clients and Network segments. By default, this field is set to `false`. This field is not required, and the value is a Boolean.
-3. Include the request headers to provide information about the request context:
-  - Content-Type: `application/json`
-  - Authorization: `Bearer <access_token>`
-4. Use the following JSON payload and provide the following:
-  - `customerId`: The ZPA tenant ID of the customer. This fields is required, and the value is an integer.
-  - `name`: The name of the Network segment. Only letters, digits, spaces, hyphens, underscores, and periods are supported. This field is required and must be unique within the Microtenant. The value is a string.
-  - `description`: The description of the Network segment. This field is not required, and the value is a string.
-  - `subnet`: A comma-separated list of individual IPv4 addresses or IPv4 addresses in Class Inter-Domain Routing (CIDR) notation. Bare IPv4 addresses are treated as /32 hosts. This field is required, and the value is a string.
-  - `fqdns`: The FQDNs associated with the subnet. FQDNs must be configured together with `npserverIps`. This field is not required, and the value is an array of strings.
-  - `npserverIps`: The VPN (for Legacy Apps) server IPv4 addresses. Each address must be inside one of the Network segments. This field is not required, and the value is an array of strings.
-  - `assistantGroupId`: The deprecated single Network Connector group identifier. This field is required when the `assistantGroupIds` value is empty. This field is not required, and the value is an integer. To learn more, see [Managing App Connectors Using API](https://help.zscaler.com/legacy-apis/managing-app-connectors-using-api).
-  - `assistantGroupIds`: The unique identifiers of the Network Connector groups. Each group must exist in the selected Microtenant. This field is not required, and the value is an array of integers. To learn more, see [Managing App Connectors Using API](https://help.zscaler.com/legacy-apis/managing-app-connectors-using-api).
-  - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
-  - `sharedToScopeIds`: The unique identifiers of the Microtenants that the Network segments are shared to. This field is not required, and the value is an array of integers.
-
-- View the JSON payload.
-
 ```
 {
   "customerId": <integer>,
@@ -22805,8 +22856,6 @@ To create a Network segment:
   "shareToScopeIds": []
 }
 ```
-
-- View the example JSON payload.
 
 ```
 {
@@ -22821,34 +22870,6 @@ To create a Network segment:
 }
 ```
 
-A successful response returns code 201. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-## Updating a Network Segment
-
-To update a Network segment:
-
-1. Send a `PUT` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/lansubnet/{lanSubnetId}?microtenantId={microtenantId}&checkOverlap={checkOverlap}`.
-2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/72059816683503616/lansubnet/145260601092866514?microtenantId=0&checkOverlap=true`.
-  - `customerId`: The ZPA tenant ID of the customer.
-  - `lanSubnetId`: The unique identifier of the Network segment.
-  - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
-  - `checkOverlap`: When set to `true`, this field checks for non-exact overlap with existing clients and Network segments. By default, this field is set to `false`. This field is not required, and the value is a Boolean.
-3. Include the request headers to provide information about the request context:
-  - Content-Type: `application/json`
-  - Authorization: `Bearer <access_token>`
-4. Use the following JSON payload and provide the following:
-  - `customerId`: The ZPA tenant ID of the customer. This fields is required, and the value is an integer.
-  - `name`: The name of the Network segment. Only letters, digits, spaces, hyphens, underscores, and periods are supported. This field is required, and the value is a string.
-  - `description`: The description of the Network segment. This field is not required, and the value is a string.
-  - `subnet`: A comma-separated list of individual IPv4 addresses or IPv4 addresses in Class Inter-Domain Routing (CIDR) notation. Bare IPv4 addresses are treated as /32 hosts. This field is required, and the value is a string.
-  - `fqdns`: The FQDNs associated with the subnet. FQDNs must be configured together with `npserverIps`. This field is not required, and the value is an array of strings.
-  - `npserverIps`: The VPN (for Legacy Apps) server IPv4 addresses. Each address must be inside one of the Network segments. This field is not required, and the value is an array of strings.
-  - `assistantGroupIds`: The unique identifiers of the Network Connector groups. Each group must exist in the selected Microtenant. This field is not required, and the value is an array of integers. To learn more, see [Managing App Connectors Using API](https://help.zscaler.com/legacy-apis/managing-app-connectors-using-api).
-  - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
-  - `sharedToScopeIds`: The unique identifiers of the Microtenants that the Network segments are shared to. This field is not required, and the value is an array of integers.
-
-- View the JSON payload.
-
 ```
 {
   "customerId": <integer>,
@@ -22861,8 +22882,6 @@ To update a Network segment:
   "shareToScopeIds": []
 }
 ```
-
-- View the example JSON payload.
 
 ```
 {
@@ -22877,24 +22896,6 @@ To update a Network segment:
   "shareToScopeIds": []
 }
 ```
-
-Each subnet must be a valid IPv4 IP address, or a valid IP address in CIDR notation. Catch-all subnets, noncanonical IP addresses in CIDR notation with host bits set, duplicate subnets, exact overlap with Network segments, client subnets, or applicable application segment IP addresses are rejected. Multiple IP addresses with CIDR notation require the multi-subnet feature. Removing a member mapped to a Border Gateway Protocol (BGP) summary route is not allowed.
-
-A successful response returns code 204. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-## Deleting a Network Segment
-
-To delete a Network segment and its mappings:
-
-1. Send a `DELETE` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/lansubnet/{lanSubnetId}?microtenantId={microtenantId}`.
-2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/72059816683503616/lansubnet/145260601092866514?microtenantId=0`.
-  - `customerId`: The ZPA tenant ID of the customer.
-  - `lanSubnetId`: The unique identifier of the Network segment.
-  - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
-
-A Network segment with a member mapped to a BGP summary route cannot be deleted.
-
-A successful response returns code 204. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -24674,14 +24675,14 @@ By default, the session is terminated after 300 seconds or 5 minutes.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-privileged-approvals-using-api","lastmod":"2026-01-06T23:49Z","nid":"1485926"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-privileged-approvals-using-api","lastmod":"2026-12-07T11:27Z","nid":"1485926"} -->
 ## Configuring Privileged Approvals Using API
 
 - Source: https://help.zscaler.com/legacy-apis/configuring-privileged-approvals-using-api
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Configuring Privileged Approvals Using API
-- Last modified: 2026-01-06T23:49Z
-- Summary: Information on configuring privileged approvals using Zscaler Private Access (ZPA) cloud service API.
+- Last modified: 2026-12-07T11:27Z
+- Summary: Information on configuring privileged approvals using Zscaler Private Access (ZPA) API.
 
 This article provides information on managing Zscaler Private Access (ZPA) privileged approvals using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).
 
@@ -24693,7 +24694,7 @@ Before creating a new privileged approval, you must get the ID of the applicatio
 
 To create a new privileged approval:
 
-1. Send a `POST` request to the following endpoint in the Privileged Approval Controller: `/mgmtconfig/v1/admin/customers/{customerId}/approval`.
+1. Send a `POST` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/approval`.
 2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint.
 
 For example: `/mgmtconfig/v1/admin/customers/289370814522851328/approval`.
@@ -24709,7 +24710,7 @@ For example: `/mgmtconfig/v1/admin/customers/289370814522851328/approval`.
 - The ID of the application segment you want to include in the privileged approval.
 - The start and end times and dates for time bound access.
 
-- View the JSON payload
+- View the JSON payload.
 
 ```
 {
@@ -24737,7 +24738,7 @@ For example: `/mgmtconfig/v1/admin/customers/289370814522851328/approval`.
 }
 ```
 
-- View an example JSON payload
+- View an example JSON payload.
 
 ```
 {
@@ -24780,7 +24781,7 @@ For example: `/mgmtconfig/v1/admin/customers/289370814522851328/approval`.
 }
 ```
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -24829,7 +24830,7 @@ A successful response returns code 201. To learn more, see [API Response Codes a
 
 To create a new privileged approval within a Microtenant:
 
-1. Send a `POST` request to the following endpoint in the Privileged Approval Controller: `/mgmtconfig/v1/admin/customers/{customerId}/approval?microtenantId={microtenantId}`.
+1. Send a `POST` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/approval?microtenantId={microtenantId}`.
 2. Provide the following in the request endpoint:
 
 - `customerId`: The ZPA tenant ID of the customer.
@@ -24848,7 +24849,7 @@ For example: `/mgmtconfig/v1/admin/customers/289370814522851328/approval?microte
 - The ID of the application segment you want to include in the privileged approval.
 - The start and end times and dates for time bound access.
 
-- View the minimum criteria JSON payload
+- View the minimum criteria JSON payload.
 
 ```
 {
@@ -24876,7 +24877,7 @@ For example: `/mgmtconfig/v1/admin/customers/289370814522851328/approval?microte
 }
 ```
 
-- View the example JSON payload
+- View the example JSON payload.
 
 ```
 {
@@ -24919,7 +24920,7 @@ For example: `/mgmtconfig/v1/admin/customers/289370814522851328/approval?microte
 }
 ```
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -24969,12 +24970,12 @@ A successful response returns code 201. To learn more, see [API Response Codes a
 
 To get details of all privileged approvals:
 
-1. Send a `GET` request to the following endpoint in the Privileged Approval Controller: `/mgmtconfig/v1/admin/customers/{customerId}/approval`.
+1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/approval`.
 2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint.
 
 For example: `/mgmtconfig/v1/admin/customers/72057594037927936/approval`.
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -25038,7 +25039,7 @@ A successful response returns code 200. To learn more, see [API Response Codes a
 
 This API supports pagination. To get a paginated response:
 
-1. Send a `GET` request to the following endpoint in the Privileged Approval Controller: `/mgmtconfig/v1/admin/customers/{customerId}/approval?page=1&pagesize=20&sortBy=status&sortdir=ASC`.
+1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/approval?page=1&pagesize=20&sortBy=status&sortdir=ASC`.
 2. Provide the following in the request endpoint:
 
 - `customerId`: The ZPA tenant ID of the customer.
@@ -25046,7 +25047,7 @@ This API supports pagination. To get a paginated response:
 
 For example: `/mgmtconfig/v1/admin/customers/289370814522851328/approval?page=1&pagesize=20&sortBy=status&sortdir=ASC`.
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -25174,7 +25175,7 @@ A successful response returns code 200. To learn more, see [API Response Codes a
 
 This API supports Microtenants. To get details of all privileged approvals within a Microtenant:
 
-1. Send a `GET` request to the following endpoint in the Privileged Approval Controller: `/mgmtconfig/v1/admin/customers/{customerId}/approval?microtenantId={microtenantId}`.
+1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/approval?microtenantId={microtenantId}`.
 2. Provide the following in the request endpoint:
 
 - `customerId`: The ZPA tenant ID of the customer.
@@ -25182,7 +25183,7 @@ This API supports Microtenants. To get details of all privileged approvals withi
 
 For example: `/mgmtconfig/v1/admin/customers/289370814522851328/approval?microtenantId=145260601092866314`.
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -25314,7 +25315,7 @@ A successful response returns code 200. To learn more, see [API Response Codes a
 
 To get details of a particular privileged approval:
 
-1. Send a `GET` request to the following endpoint in the Privileged Approval Controller: `/mgmtconfig/v1/admin/customers/{customerId}/approval/{id}`.
+1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/approval/{id}`.
 2. Provide the following in the request endpoint:
 
 - `customerId`: The ZPA tenant ID of the customer.
@@ -25322,7 +25323,7 @@ To get details of a particular privileged approval:
 
 For example: `/mgmtconfig/v1/admin/customers/289370814522851328/approval/50`.
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -25379,7 +25380,7 @@ A successful response returns code 200. To learn more, see [API Response Codes a
 
 This API supports Microtenants. To get details for a particular privileged approval within a Microtenant:
 
-1. Send a `GET` request to the following endpoint in the Privileged Approval Controller: `/mgmtconfig/v1/admin/customers/{customerId}/approval/{id}?microtenantId={microtenantId}`.
+1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/approval/{id}?microtenantId={microtenantId}`.
 2. Provide the following in the request endpoint:
 
 - `customerId`: The ZPA tenant ID of the customer.
@@ -25387,7 +25388,7 @@ This API supports Microtenants. To get details for a particular privileged appro
 
 For example: `/mgmtconfig/v1/admin/customers/289370814522851328/approval/50?microtenantId=145260601092866314`.
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -25448,7 +25449,7 @@ A successful response returns code 200. To learn more, see [API Response Codes a
 
 To update a privileged approval:
 
-1. Send a `PUT` request to the following endpoint in the Privileged Approval Controller: `/mgmtconfig/v1/admin/customers/{customerId}/approval/{id}`.
+1. Send a `PUT` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/approval/{id}`.
 2. Provide the following in the request endpoint:
 
 - `customerId`: The ZPA tenant ID of the customer.
@@ -25467,7 +25468,7 @@ For example: `/mgmtconfig/v1/admin/customers/289370814522851328/approval/50.`
 - The ID of the application segment you want to include in the privileged approval.
 - The start and end times and dates for time bound access.
 
-- View the JSON payload
+- View the JSON payload.
 
 ```
 {
@@ -25495,7 +25496,7 @@ For example: `/mgmtconfig/v1/admin/customers/289370814522851328/approval/50.`
 }
 ```
 
-- View an example JSON payload
+- View an example JSON payload.
 
 ```
 {
@@ -25535,7 +25536,7 @@ A successful response returns code 204, meaning the privileged approval was upda
 
 This API supports updating a privileged approval within a Microtenant. To update a privileged approval within a Microtenant:
 
-1. Send a `PUT` request to the following endpoint in the Privileged Approval Controller: `/mgmtconfig/v1/admin/customers/{customerId}/approval/{id}?microtenantId={microtenantId}`.
+1. Send a `PUT` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/approval/{id}?microtenantId={microtenantId}`.
 2. Provide the following in the request endpoint:
 
 - `customerId`: The ZPA tenant ID of the customer.
@@ -25554,7 +25555,7 @@ For example: `/mgmtconfig/v1/admin/customers/289370814522851328/approval/50?micr
 - The ID of the application segment you want to include in the privileged approval.
 - The start and end times and dates for time bound access.
 
-- View the minimum criteria JSON payload
+- View the minimum criteria JSON payload.
 
 ```
 {
@@ -25582,7 +25583,7 @@ For example: `/mgmtconfig/v1/admin/customers/289370814522851328/approval/50?micr
 }
 ```
 
-- View an example JSON payload
+- View an example JSON payload.
 
 ```
 {
@@ -25625,7 +25626,7 @@ A successful response returns code 204, meaning the privileged approval was upda
 
 To delete a privileged approval:
 
-1. Send a `DELETE` request to the following endpoint in the Privileged Approval Controller: `/mgmtconfig/v1/admin/customers/{customerId}/approval/{id}`.
+1. Send a `DELETE` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/approval/{id}`.
 2. Provide the following in the request endpoint:
 
 - `customerId`: The ZPA tenant ID of the customer.
@@ -25637,7 +25638,7 @@ A successful response returns code 204 `No Content`, meaning the privileged appr
 
 This API also supports Microtenants. To delete a privileged approval within a Microtenant:
 
-1. Send a `DELETE` request to the following endpoint in the Privileged Approval Controller: `/mgmtconfig/v1/admin/customers/{customerId}/approval/{id}?microtenantId={microtenantId}`.
+1. Send a `DELETE` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/approval/{id}?microtenantId={microtenantId}`.
 2. Provide the following in the request endpoint:
 
 - `customerId`: The ZPA tenant ID of the customer.
@@ -25651,14 +25652,14 @@ A successful response returns code 204, meaning the privileged approval was dele
 
 To delete all expired privileged approvals:
 
-1. Send a `DELETE` request to the following endpoint in the Privileged Approval Controller: `/mgmtconfig/v1/admin/customers/{customerId}/approval/expired`.
+1. Send a `DELETE` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/approval/expired`.
 2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint.
 
 For example: `/mgmtconfig/v1/admin/customers/289370814522851328/approval/expired`.
 
-A successful response returns code 204. meaning the privileged approvals are deleted. If no records are found, code 200 `OK` is returned. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+A successful response returns code 204, meaning the privileged approvals are deleted. If no records are found, code 200 `OK` is returned. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
 
-- View an example response
+- View an example response.
 
 ```
 HTTP 200 OK
@@ -25683,14 +25684,14 @@ The following table includes descriptions of available fields you can use for th
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-privileged-consoles-using-api","lastmod":"2026-01-06T23:49Z","nid":"1485916"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-privileged-consoles-using-api","lastmod":"2026-12-07T11:13Z","nid":"1485916"} -->
 ## Configuring Privileged Consoles Using API
 
 - Source: https://help.zscaler.com/legacy-apis/configuring-privileged-consoles-using-api
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Configuring Privileged Consoles Using API
-- Last modified: 2026-01-06T23:49Z
-- Summary: Information on Privileged Console use cases applicable to the Zscaler Private Access (ZPA) cloud service API.
+- Last modified: 2026-12-07T11:13Z
+- Summary: Information on Privileged Console use cases applicable to the Zscaler Private Access (ZPA) API.
 
 This article provides information on managing Zscaler Private Access (ZPA) privileged consoles using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).
 
@@ -25702,7 +25703,7 @@ Before creating a new privileged console, you must get details of the applicatio
 
 To create a new privileged console:
 
-1. Send a `POST` request to the endpoint `/mgmtconfig/v1/admin/customers/{customerId}/praConsole` in the Privileged Console Controller.
+1. Send a `POST` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/praConsole`.
 2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint.
 
 For example: `/mgmtconfig/v1/admin/customers/217246660302995456/praConsole`.
@@ -25717,7 +25718,7 @@ For example: `/mgmtconfig/v1/admin/customers/217246660302995456/praConsole`.
 - The name of the privileged console.
 - The details of the application that has PRA enabled. The `praApplication` model is highlighted in red.
 
-- View the JSON payload
+- View the JSON payload.
 
 ```
 {
@@ -25829,7 +25830,7 @@ A successful response returns code 201. To learn more, see [API Response Codes a
 
 To create a new privileged console within a Microtenant:
 
-1. Send a `POST` request to the following endpoint in the Privileged Console Controller: `/mgmtconfig/v1/admin/customers/{customerId}/praConsole?microtenantId={microtenantId}`.
+1. Send a `POST` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/praConsole?microtenantId={microtenantId}`.
 2. Provide the following in the request endpoint:
 
 - `customerId`: The ZPA tenant ID of the customer.
@@ -25847,7 +25848,7 @@ For example: `mgmtconfig/v1/admin/customers/145260601092866048/praConsole?microt
 - The name of the privileged console.
 - The ID of the application that has PRA enabled.
 
-- View the JSON payload
+- View the JSON payload.
 
 ```
 {
@@ -25864,7 +25865,7 @@ For example: `mgmtconfig/v1/admin/customers/145260601092866048/praConsole?microt
 }
 ```
 
-- View a sample JSON payload
+- View a sample JSON payload.
 
 ```
 {
@@ -25882,7 +25883,7 @@ For example: `mgmtconfig/v1/admin/customers/145260601092866048/praConsole?microt
 }
 ```
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -25922,7 +25923,7 @@ A successful response returns code 201. To learn more, see [API Response Codes a
 
 To create a list of PRA consoles:
 
-1. Send a `POST` request to the following endpoint in the Privileged Console Controller: `/mgmtconfig/v1/admin/customers/{customerId}/praConsole/bulk`.
+1. Send a `POST` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/praConsole/bulk`.
 2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint.
 
 For example: `/mgmtconfig/v1/admin/customers/217246660302995456/praConsole/bulk`.
@@ -25937,7 +25938,7 @@ For example: `/mgmtconfig/v1/admin/customers/217246660302995456/praConsole/bulk`
 - The name of the privileged console.
 - The ID of the application that has PRA enabled.
 
-- View the JSON payload
+- View the JSON payload.
 
 ```
 [
@@ -25970,7 +25971,7 @@ For example: `/mgmtconfig/v1/admin/customers/217246660302995456/praConsole/bulk`
 ]
 ```
 
-- View an example JSON payload
+- View an example JSON payload.
 
 ```
 [
@@ -25999,7 +26000,7 @@ For example: `/mgmtconfig/v1/admin/customers/217246660302995456/praConsole/bulk`
 ]
 ```
 
-- View an example response
+- View an example response.
 
 ```
 [
@@ -26043,7 +26044,7 @@ A successful response returns code 201. To learn more, see [API Response Codes a
 
 To create a list of PRA consoles within a Microtenant:
 
-1. Send a `POST` request to the following endpoint in the Privileged Console Controller: `/mgmtconfig/v1/admin/customers/{customerId}/praConsole/bulk?microtenantId={microtenantId}`.
+1. Send a `POST` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/praConsole/bulk?microtenantId={microtenantId}`.
 2. Provide the following in the request endpoint:
 
 - `customerId`: The ZPA tenant ID of the customer.
@@ -26062,7 +26063,7 @@ For example: `/mgmtconfig/v1/admin/customers/{customerId}/praConsole/bulk?microt
 - The ID of the application that has PRA enabled.
 - The ID of the privileged portal.
 
-- View the minimum criteria JSON payload
+- View the minimum criteria JSON payload.
 
 ```
 [
@@ -26082,7 +26083,7 @@ For example: `/mgmtconfig/v1/admin/customers/{customerId}/praConsole/bulk?microt
 ]
 ```
 
-- View the sample JSON payload
+- View the sample JSON payload.
 
 ```
 [
@@ -26102,7 +26103,7 @@ For example: `/mgmtconfig/v1/admin/customers/{customerId}/praConsole/bulk?microt
 ]
 ```
 
-- View an example response
+- View an example response.
 
 ```
 [
@@ -26144,12 +26145,12 @@ A successful response returns code 201. To learn more, see [API Response Codes a
 
 To get details of all PRA consoles for a given customer:
 
-1. Send a `GET` request to the following endpoint in the Privileged Console Controller: `/mgmtconfig/v1/customers/{customerId}/praConsole`.
+1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/customers/{customerId}/praConsole`.
 2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint.
 
 For example: `/mgmtconfig/v1/customers/145256180497776640/praConsole`.
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -26194,7 +26195,7 @@ A successful response returns code 200. To learn more, see [API Response Codes a
 
 This API supports pagination. To get a paginated response:
 
-1. Send a `GET` request to the following endpoint in the Privileged Console Controller: `/mgmtconfig/v1/admin/customers/{customerId}/praConsole?page=1&pagesize=20`.
+1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/praConsole?page=1&pagesize=20`.
 2. Provide the following in the request endpoint:
 
 - `customerId:` The ZPA tenant ID of the customer.
@@ -26202,7 +26203,7 @@ This API supports pagination. To get a paginated response:
 
 For example: `/mgmtconfig/v1/customers/145256180497776640/praConsole?page=1&pagesize=20`.
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -26253,14 +26254,14 @@ A successful response returns code 200. To learn more, see [API Response Codes a
 
 This API supports Microtenants. To get details of all PRA consoles for a Microtenants:
 
-1. Send a `GET` request to the following endpoint in the Privileged Console Controller: `/mgmtconfig/v1/admin/customers/{customerId}/praConsole?microtenantId={microtenantId}`.
+1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/praConsole?microtenantId={microtenantId}`.
 2. Provide the following in the request endpoint:
 
 - `customerId:` The ZPA tenant ID of the customer.
 - `microtenantId`: The unique identifier of the Microtenant for the ZPA tenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
 - Valid page and page size values.
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -26314,12 +26315,12 @@ A successful response returns code 200. To learn more, see [API Response Codes a
 
 To get a particular PRA console configured for a given customer:
 
-1. Send a `GET` request to the following endpoint in the Privileged Console Controller: `/mgmtconfig/v1/admin/customers/{customerId}/praConsole/{id}`.
+1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/praConsole/{id}`.
 2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint.
 
 For example: `mgmtconfig/v1/admin/customers/289370814522851328/praConsole/289370814522851460`.
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -26362,7 +26363,7 @@ A successful response returns code 200. To learn more, see [API Response Codes a
 
 This API supports getting details for a PRA console within a Microtenant. To get details for a PRA console within a Microtenant:
 
-1. Send a GET request to the following endpoint in the Privileged Console Controller: `/mgmtconfig/v1/admin/customers/{customerId}/praConsole/{id}?microtenantId={microtenantId}`
+1. Send a GET request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/praConsole/{id}?microtenantId={microtenantId}`
 2. Provide the following in the request endpoint:
 
 - `customerId:` The ZPA tenant ID of the customer.
@@ -26370,7 +26371,7 @@ This API supports getting details for a PRA console within a Microtenant. To get
 
 For example: `/mgmtconfig/v1/admin/customers/{customerId}/praConsole/{id}?microtenantId=145260601092866314`.
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -26417,7 +26418,7 @@ A successful response returns code 200. To learn more, see [API Response Codes a
 
 To get privileged consoles for the given privileged portal:
 
-1. Send a `GET` request to the following endpoint in the Privileged Console Controller: `/mgmtconfig/v1/admin/customers/{customerId}/praConsole/praPortal/{portalId}`.
+1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/praConsole/praPortal/{portalId}`.
 2. Provide the following in the request endpoint:
 
 - `customerId:` The ZPA tenant ID of the customer.
@@ -26426,7 +26427,7 @@ To get privileged consoles for the given privileged portal:
 
 For example: `mgmtconfig/v1/admin/customers/145256180497776640/praConsole/praPortal/145256180497776653?page=1&pagesize=20`.
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -26719,7 +26720,7 @@ A successful response returns code 200. To learn more, see [API Response Codes a
 
 To update a privileged console:
 
-1. Send a `PUT` request to the following endpoint in the Privileged Console Controller: `/mgmtconfig/v1/admin/customers/{customerId}/praConsole/{id}`.
+1. Send a `PUT` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/praConsole/{id}`.
 2. Provide the following in the request endpoint:
 
 - `customerId:` The ZPA tenant ID of the customer.
@@ -26738,7 +26739,7 @@ For example: `/mgmtconfig/v1/admin/customers/289370814522851328/praConsole/28937
 - The ID of the application that has PRA enabled.
 - The ID of the privileged portal.
 
-- View the JSON payload
+- View the JSON payload.
 
 ```
 {
@@ -26768,7 +26769,7 @@ For example: `/mgmtconfig/v1/admin/customers/289370814522851328/praConsole/28937
 }
 ```
 
-- View the sample JSON payload
+- View the sample JSON payload.
 
 ```
 {
@@ -26808,7 +26809,7 @@ A successful response returns code 204, meaning the update was successful. To le
 
 This API supports updating a privileged console within a Microtenant. To update a privileged console within a Microtenant:
 
-1. Send a `PUT` request to the following endpoint in the Privileged Console Controller: `/mgmtconfig/v1/admin/customers/{customerId}/praConsole/{id}?microtenantId={microtenantId}`.
+1. Send a `PUT` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/praConsole/{id}?microtenantId={microtenantId}`.
 2. Provide the following in the request endpoint:
 
 - `customerId:` The ZPA tenant ID of the customer.
@@ -26828,7 +26829,7 @@ For example: `/mgmtconfig/v1/admin/customers/145260601092866048/praConsole/14526
 - The details of the application that has PRA enabled.
 - The unique identifier of the privileged portal.
 
-- View the minimum criteria JSON payload
+- View the minimum criteria JSON payload.
 
 ```
 {
@@ -26846,7 +26847,7 @@ For example: `/mgmtconfig/v1/admin/customers/145260601092866048/praConsole/14526
 }
 ```
 
-- View the sample JSON payload
+- View the sample JSON payload.
 
 ```
 {
@@ -26894,7 +26895,7 @@ A successful response returns code 204, meaning the update was successful. To le
 
 To delete a privileged console:
 
-1. Send a `DELETE` request to the following endpoint in the Privileged Console Controller: `/mgmtconfig/v1/admin/customers/{customerId}/praConsole/{id}`.
+1. Send a `DELETE` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/praConsole/{id}`.
 2. Provide the following in the request endpoint:
 
 - `customerId:` The ZPA tenant ID of the customer.
@@ -26906,7 +26907,7 @@ A successful response returns code 204 `No Content`, meaning the delete was succ
 
 This API provides support to delete a privileged console within a Microtenant. To delete a privileged console within a Microtenant:
 
-1. Send a `DELETE` request to the following endpoint in the Privileged Console Controller: `/mgmtconfig/v1/admin/customers/{customerId}/praConsole/{id}?microtenantId={microtenantId}`.
+1. Send a `DELETE` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/praConsole/{id}?microtenantId={microtenantId}`.
 2. Provide the following in the request endpoint:
 
 - `customerId:` The ZPA tenant ID of the customer.
@@ -26932,14 +26933,14 @@ The following table includes descriptions of available fields you can use for th
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-privileged-credentials-using-api","lastmod":"2026-01-06T23:49Z","nid":"1485931"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-privileged-credentials-using-api","lastmod":"2026-12-07T11:33Z","nid":"1485931"} -->
 ## Configuring Privileged Credentials Using API
 
 - Source: https://help.zscaler.com/legacy-apis/configuring-privileged-credentials-using-api
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Configuring Privileged Credentials Using API
-- Last modified: 2026-01-06T23:49Z
-- Summary: Information on configuring privileged credentials using Zscaler Private Access (ZPA) cloud service API.
+- Last modified: 2026-12-07T11:33Z
+- Summary: Information on configuring privileged credentials using Zscaler Private Access (ZPA) API.
 
 This article provides information on managing Zscaler Private Access (ZPA) privileged credentials using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).
 
@@ -26947,7 +26948,7 @@ This article provides information on managing Zscaler Private Access (ZPA) privi
 
 To create a new privileged credential:
 
-1. Send a `POST` request to the following endpoint in the Privileged Credential Controller: `/mgmtconfig/v1/admin/customers/{customerId}/credential`.
+1. Send a `POST` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/credential`.
 2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint.
 
 For example: `mgmtconfig/v1/admin/customers/145256180497776640/credential`.
@@ -26969,7 +26970,7 @@ For example: `mgmtconfig/v1/admin/customers/145256180497776640/credential`.
 
 If you are using `USERNAME_PASSWORD` as the `credentialType`, refer to the following JSON payloads and example response:
 
-- View the JSON payload
+- View the JSON payload.
 
 ```
 {
@@ -26980,7 +26981,7 @@ If you are using `USERNAME_PASSWORD` as the `credentialType`, refer to the follo
 }
 ```
 
-- View an example JSON payload
+- View an example JSON payload.
 
 ```
 {
@@ -26991,7 +26992,7 @@ If you are using `USERNAME_PASSWORD` as the `credentialType`, refer to the follo
 }
 ```
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -27008,7 +27009,7 @@ If you are using `USERNAME_PASSWORD` as the `credentialType`, refer to the follo
 
 If you are using `SSH_KEY` as the `credentialType`, refer to the following JSON payloads and example response:
 
-- View the JSON payload
+- View the JSON payload.
 
 ```
 {
@@ -27019,7 +27020,7 @@ If you are using `SSH_KEY` as the `credentialType`, refer to the following JSON 
 }
 ```
 
-- View an example JSON payload
+- View an example JSON payload.
 
 ```
 {
@@ -27029,7 +27030,7 @@ If you are using `SSH_KEY` as the `credentialType`, refer to the following JSON 
   "privateKey": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCiwdgEapnnlNMA\n0gDC3DGNljrp58H7G/pPkZDnQ0NawfuwNN2VuIRnn/MIQuKnKgt36eOIV0aC6V9a\nA1cVr7W9Jy/vU73b6NoQXH/dpxQBzHp3d/qyx1k619wJcacP/cx4gUCN3mrnoFaz\nvj0y21pPP+/54dEJw1JXsEcE/aNJJ2KmQsxQac8ckN0vYKQBAAlZPd7l99VC9nW2\niece8yPHT5UiingDtOW+WOyD7gUE/QZSiKzAcRTVYq9x8CJPo/Q/EvvbWJp0zt0X\nMBjzJ2u4Rz+aaI5LVo+ERbeoS8jiodQh+OK5tFnozl21PuVQpr6BcbTId9KNhK4D\nlpJN8R1HAgMBAAECggEAGRws9ql3qynjz+mWYnnUT1LRLgsqe1JasPH1WCiheJwa\n95mAYjwAeXhM54ZiL4YmFM8J4pwMbeARbPK8+cSNFmy4UYUq8oWfNwz+UTUYuhpQ\n/qONEw38bz6kXPSi4K24YRMX4YtiFPBA0CRWjsUWzsk/fd7gAFCZIJw6qMN08LEa\nknKCN993KbQWb0q7QPMmn9dUpPVD4qy7BcnC3l6GLEW153VCDaZD4ghIFx34OCYN\n6L4sePmU7Io+brzIR5iVmkfwyFuvnMgUBSPRnHTPwxVW9+ZwwgGK417WR4gWq3hp\nh4XTaB9cbUINsTGETk8LDIN4PBhMxb+GnD2tLYhvEQKBgQDhuc57NQZ7H8/6K4wz\nv/ZOxGjeX2J1Pu3kH4iXZYJuj8IYLmk7VF9I6TNLU7eZKtVWxyipjPQu9kVvqpi+\nmErbghz4bB74fGHKaen+qKCgsuvefvp+HyrjJyenFQQwO9y2QEJHHf8fF8jFhtv1\nYEPVb4qj0yPHJlpj8OdDH0FAjwKBgQC4lgno4m2oRRVY6m5DPrlGpWRLidoYPO9V\nV8oGBIBD63jfvnMUjoNTP4h4xOjI6/KDsncmCUehIKKuRWYmaM/jXoHso8z9YqWd\nfsRZbfzZjoHWZ2Bf0I8agN/w3dwpsIqA2us48QnoYzoIAkAPdyz41F1Jbjz0/pcg\nYOnCmzBDyQKBgQDBuMpJmS9vudSvOnJ/8057OTtbJXeFcjWOI7YBYN/47S3BvQsZ\nHQcNtv4LttSKAmXHrPLr2Im0SC09cabXZDJSgy9D0N8fmPgAVLe6k5QPdp7RfB6U\n4UDYZEE2tuW6U5XPYATBri/Gyo3HYD8kLrLo2WqdwNYi03qd7SE8zPUeZwKBgE0Z\nbn41xbPZVzdShEfWNTFK9/+NTul82kL9bkbhLmowOsbKF+toM3ZcPTakmM8DrsJP\nkvDyQ1cL+KduGWLFuL+xw/cB3CeiQqbsQjtQc6KzoYvaliivRna9icxj/wfy04dK\n6aFZHNhSSfT6a6OKFeDBY02+m/uBM8K0eC9u/tPxAoGAQ6Gx0fgst71dyYd9P5aK\nuTDIr36TpKdAVHdIj/7BnE5ZHf8g0vbhuSOs+mudQADd1Rypc/9n+o3+uUL/P93x\nRLCfjisejv/EgRhGTjmG+LdlaV6zyCa4fqDbzNT3fkvOiJFmbu4JbutMaaPie50O\nmwV0h3cHDxx/LL8LPLvSY4s=\n-----END PRIVATE KEY-----"
 ```
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -27046,7 +27047,7 @@ If you are using `SSH_KEY` as the `credentialType`, refer to the following JSON 
 
 If you are using `PASSWORD` as the `credentialType`, refer to the following JSON payloads and example response:
 
-- View the JSON payload
+- View the JSON payload.
 
 ```
 {
@@ -27056,7 +27057,7 @@ If you are using `PASSWORD` as the `credentialType`, refer to the following JSON
 }
 ```
 
-- View an example JSON payload
+- View an example JSON payload.
 
 ```
 {
@@ -27066,7 +27067,7 @@ If you are using `PASSWORD` as the `credentialType`, refer to the following JSON
 }
 ```
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -27085,7 +27086,7 @@ A successful response returns code 201. To learn more, see [API Response Codes a
 
 To create a new privileged console within a Microtenant:
 
-1. Send a `POST` request to the endpoint `/mgmtconfig/v1/admin/customers/{customerId}/credential?microtenantId={microtenantId}` in the Privileged Credential Controller.
+1. Send a `POST` request to the following endpoint `/mgmtconfig/v1/admin/customers/{customerId}/credential?microtenantId={microtenantId}`.
 2. Provide the following in the request endpoint:
 
 - `customerId`: The ZPA tenant ID of the customer.
@@ -27110,7 +27111,7 @@ For example: `/mgmtconfig/v1/admin/customers/145256180497776640/credential?micro
 
 If you are using `USERNAME_PASSWORD` as the `credentialType`, refer to the following JSON payloads and example response:
 
-- View the JSON payload
+- View the JSON payload.
 
 ```
 {
@@ -27121,7 +27122,7 @@ If you are using `USERNAME_PASSWORD` as the `credentialType`, refer to the follo
 }
 ```
 
-- View an example JSON payload
+- View an example JSON payload.
 
 ```
 {
@@ -27132,7 +27133,7 @@ If you are using `USERNAME_PASSWORD` as the `credentialType`, refer to the follo
 }
 ```
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -27151,7 +27152,7 @@ If you are using `USERNAME_PASSWORD` as the `credentialType`, refer to the follo
 
 If you are using `SSH_KEY` as the `credentialType`, refer to the following JSON payloads and example response:
 
-- View the JSON payload
+- View the JSON payload.
 
 ```
 {
@@ -27162,7 +27163,7 @@ If you are using `SSH_KEY` as the `credentialType`, refer to the following JSON 
 }
 ```
 
-- View an example JSON payload
+- View an example JSON payload.
 
 ```
 {
@@ -27172,7 +27173,7 @@ If you are using `SSH_KEY` as the `credentialType`, refer to the following JSON 
   "privateKey": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCiwdgEapnnlNMA\n0gDC3DGNljrp58H7G/pPkZDnQ0NawfuwNN2VuIRnn/MIQuKnKgt36eOIV0aC6V9a\nA1cVr7W9Jy/vU73b6NoQXH/dpxQBzHp3d/qyx1k619wJcacP/cx4gUCN3mrnoFaz\nvj0y21pPP+/54dEJw1JXsEcE/aNJJ2KmQsxQac8ckN0vYKQBAAlZPd7l99VC9nW2\niece8yPHT5UiingDtOW+WOyD7gUE/QZSiKzAcRTVYq9x8CJPo/Q/EvvbWJp0zt0X\nMBjzJ2u4Rz+aaI5LVo+ERbeoS8jiodQh+OK5tFnozl21PuVQpr6BcbTId9KNhK4D\nlpJN8R1HAgMBAAECggEAGRws9ql3qynjz+mWYnnUT1LRLgsqe1JasPH1WCiheJwa\n95mAYjwAeXhM54ZiL4YmFM8J4pwMbeARbPK8+cSNFmy4UYUq8oWfNwz+UTUYuhpQ\n/qONEw38bz6kXPSi4K24YRMX4YtiFPBA0CRWjsUWzsk/fd7gAFCZIJw6qMN08LEa\nknKCN993KbQWb0q7QPMmn9dUpPVD4qy7BcnC3l6GLEW153VCDaZD4ghIFx34OCYN\n6L4sePmU7Io+brzIR5iVmkfwyFuvnMgUBSPRnHTPwxVW9+ZwwgGK417WR4gWq3hp\nh4XTaB9cbUINsTGETk8LDIN4PBhMxb+GnD2tLYhvEQKBgQDhuc57NQZ7H8/6K4wz\nv/ZOxGjeX2J1Pu3kH4iXZYJuj8IYLmk7VF9I6TNLU7eZKtVWxyipjPQu9kVvqpi+\nmErbghz4bB74fGHKaen+qKCgsuvefvp+HyrjJyenFQQwO9y2QEJHHf8fF8jFhtv1\nYEPVb4qj0yPHJlpj8OdDH0FAjwKBgQC4lgno4m2oRRVY6m5DPrlGpWRLidoYPO9V\nV8oGBIBD63jfvnMUjoNTP4h4xOjI6/KDsncmCUehIKKuRWYmaM/jXoHso8z9YqWd\nfsRZbfzZjoHWZ2Bf0I8agN/w3dwpsIqA2us48QnoYzoIAkAPdyz41F1Jbjz0/pcg\nYOnCmzBDyQKBgQDBuMpJmS9vudSvOnJ/8057OTtbJXeFcjWOI7YBYN/47S3BvQsZ\nHQcNtv4LttSKAmXHrPLr2Im0SC09cabXZDJSgy9D0N8fmPgAVLe6k5QPdp7RfB6U\n4UDYZEE2tuW6U5XPYATBri/Gyo3HYD8kLrLo2WqdwNYi03qd7SE8zPUeZwKBgE0Z\nbn41xbPZVzdShEfWNTFK9/+NTul82kL9bkbhLmowOsbKF+toM3ZcPTakmM8DrsJP\nkvDyQ1cL+KduGWLFuL+xw/cB3CeiQqbsQjtQc6KzoYvaliivRna9icxj/wfy04dK\n6aFZHNhSSfT6a6OKFeDBY02+m/uBM8K0eC9u/tPxAoGAQ6Gx0fgst71dyYd9P5aK\nuTDIr36TpKdAVHdIj/7BnE5ZHf8g0vbhuSOs+mudQADd1Rypc/9n+o3+uUL/P93x\nRLCfjisejv/EgRhGTjmG+LdlaV6zyCa4fqDbzNT3fkvOiJFmbu4JbutMaaPie50O\nmwV0h3cHDxx/LL8LPLvSY4s=\n-----END PRIVATE KEY-----"
 ```
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -27191,7 +27192,7 @@ If you are using `SSH_KEY` as the `credentialType`, refer to the following JSON 
 
 If you are using `PASSWORD` as the `credentialType`, refer to the following JSON payloads and example response:
 
-- View the JSON payload
+- View the JSON payload.
 
 ```
 {
@@ -27201,7 +27202,7 @@ If you are using `PASSWORD` as the `credentialType`, refer to the following JSON
 }
 ```
 
-- View an example JSON payload
+- View an example JSON payload.
 
 ```
 {
@@ -27211,7 +27212,7 @@ If you are using `PASSWORD` as the `credentialType`, refer to the following JSON
 }
 ```
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -27232,12 +27233,12 @@ A successful response returns code 201. To learn more, see [API Response Codes a
 
 To get all privileged credentials:
 
-1. Send a `GET` request to the following endpoint in the Privileged Credential Controller: `/mgmtconfig/v1/admin/customers/{customerId}/credential`.
+1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/credential`.
 2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint.
 
 For example: `mgmtconfig/v1/admin/customers/72057594037927936/credential`.
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -27311,7 +27312,7 @@ A successful response returns code 200. To learn more, see [API Response Codes a
 
 This API supports pagination and Microtenants. To get a paginated response and search by Microtenant:
 
-1. Send a `GET` request to the endpoint `/mgmtconfig/v1/admin/customers/{customerId}/credential?page=1&pagesize=20&sortBy=status&sortdir=ASC&microtenantId={microtenantId}&search={searchString}` in the Privileged Credential Controller.
+1. Send a `GET` request to the following endpoint `/mgmtconfig/v1/admin/customers/{customerId}/credential?page=1&pagesize=20&sortBy=status&sortdir=ASC&microtenantId={microtenantId}&search={searchString}`.
 2. Provide the following in the request endpoint:
 
 - `customerId`: The ZPA tenant ID of the customer.
@@ -27323,7 +27324,7 @@ This API supports pagination and Microtenants. To get a paginated response and s
 
 For example: `/mgmtconfig/v1/admin/customers/{customerId}/credential?page=1&pagesize=20&sortBy=status&sortdir=ASCµtenantId=145260601092866314&search=ownershipType%20EQ%20MICROTENANT_SPECIFIC'`.
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -27389,7 +27390,7 @@ A successful response returns code 200. To learn more, see [API Response Codes a
 
 To get details of a particular privileged credential:
 
-1. Send a `GET` request to the following endpoint in the Privileged Credential Controller: `/mgmtconfig/v1/admin/customers/{customerId}/credential/{id}`.
+1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/credential/{id}`.
 2. Provide the following in the request endpoint:
 
 - `customerId`: The ZPA tenant ID of the customer.
@@ -27397,7 +27398,7 @@ To get details of a particular privileged credential:
 
 For example: `/mgmtconfig/v1/admin/customers/customers/145256180497776640/credential/11262`.
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -27417,7 +27418,7 @@ A successful response returns code 200. To learn more, see [API Response Codes a
 
 To get details of a particular privileged credential within a Microtenant:
 
-1. Send a `GET` request to the following endpoint in the Privileged Credential Controller: `/mgmtconfig/v1/admin/customers/customers/145256180497776640/credential/{id}?microtenantId={microtenantId}`.
+1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/customers/145256180497776640/credential/{id}?microtenantId={microtenantId}`.
 2. Provide the following in the request endpoint:
 
 - `customerId`: The ZPA tenant ID of the customer.
@@ -27426,7 +27427,7 @@ To get details of a particular privileged credential within a Microtenant:
 
 For example: `/mgmtconfig/v1/admin/customers/customers/145256180497776640/credential/11262?microtenantId=145260601092866314`.
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -27450,7 +27451,7 @@ A successful response returns code 200. To learn more, see [API Response Codes a
 
 To update a privileged credential:
 
-1. Send a `PUT` request to the following endpoint in the Privileged Credential Controller: `/mgmtconfig/v1/admin/customers/{customerId}/credential/{id}`.
+1. Send a `PUT` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/credential/{id}`.
 2. Provide the following in the request endpoint:
 
 - `customerId`: The ZPA tenant ID of the customer.
@@ -27473,7 +27474,7 @@ For example: `mgmtconfig/v1/admin/customers/145256180497776640/credential/11262`
 - `password`: The password of the privileged credential.
 - `userName`: The user name of the privileged credential.
 
-- View the JSON payload
+- View the JSON payload.
 
 ```
 {
@@ -27484,7 +27485,7 @@ For example: `mgmtconfig/v1/admin/customers/145256180497776640/credential/11262`
 }
 ```
 
-- View an example JSON payload
+- View an example JSON payload.
 
 ```
 {
@@ -27498,7 +27499,7 @@ A successful response returns code 204, meaning the privileged credential was up
 
 This API supports Microtenants. To update a privileged credential within a Microtenant:
 
-1. Send a `PUT` request to the following endpoint in the Privileged Credential Controller: `/mgmtconfig/v1/admin/customers/{customerId}/credential/{id}?microtenantId={microtenantId}`.
+1. Send a `PUT` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/credential/{id}?microtenantId={microtenantId}`.
 2. Provide the following in the request endpoint:
 
 - `customerId`: The ZPA tenant ID of the customer.
@@ -27522,7 +27523,7 @@ For example: `mgmtconfig/v1/admin/customers/145256180497776640/credential/11262?
 - `password`: The password of the privileged credential.
 - `userName`: The user name of the privileged credential.
 
-- View the JSON payload
+- View the JSON payload.
 
 ```
 {
@@ -27533,7 +27534,7 @@ For example: `mgmtconfig/v1/admin/customers/145256180497776640/credential/11262?
 }
 ```
 
-- View an example JSON payload
+- View an example JSON payload.
 
 ```
 {
@@ -27549,7 +27550,7 @@ A successful response returns code 204, meaning the privileged credential was up
 
 To delete a privileged credential:
 
-1. Send a `DELETE` request to the following endpoint in the Privileged Credential Controller: `/mgmtconfig/v1/admin/customers/{customerId}/credential/{id}`.
+1. Send a `DELETE` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/credential/{id}`.
 2. Provide the following in the request endpoint:
 
 - `customerId`: The ZPA tenant ID of the customer.
@@ -27561,7 +27562,7 @@ A successful response returns code 204, meaning the privileged credential was de
 
 This API supports Microtenants. The delete a privileged credential within a Microtenant:
 
-1. Send a `DELETE` request to the following endpoint in the Privileged Credential Controller: `/mgmtconfig/v1/admin/customers/{customerId}/credential/{id}?microtenantId={microtenantId}`.
+1. Send a `DELETE` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/credential/{id}?microtenantId={microtenantId}`.
 2. Provide the following in the request endpoint:
 
 - `customerId`: The ZPA tenant ID of the customer.
@@ -27576,7 +27577,7 @@ A successful response returns code 204, meaning the privileged credential was de
 
 To move a privileged credential from one Microtenant to the Default Microtenant and vice-versa:
 
-1. Send a `POST` request to the following endpoint in the Privileged Credential Controller: `/mgmtconfig/v1/admin/customers/{customerId}/credential/{id}/move?microtenantId={microtenantId}&targetMicrotenantId={targetMicrotenantId}`.
+1. Send a `POST` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/credential/{id}/move?microtenantId={microtenantId}&targetMicrotenantId={targetMicrotenantId}`.
 2. Provide the following in the request endpoint:
 
 - `customerId`: The ZPA tenant ID of the customer.
@@ -27607,13 +27608,13 @@ The following table includes descriptions of available fields you can use for th
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-privileged-policies-using-api","lastmod":"2026-01-06T23:49Z","nid":"1485911"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-privileged-policies-using-api","lastmod":"2026-12-07T14:41Z","nid":"1485911"} -->
 ## Configuring Privileged Policies Using API
 
 - Source: https://help.zscaler.com/legacy-apis/configuring-privileged-policies-using-api
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Configuring Privileged Policies Using API
-- Last modified: 2026-01-06T23:49Z
+- Last modified: 2026-12-07T14:41Z
 - Summary: Information on Privilege Remote Access policy use cases applicable to the Zscaler Private Access (ZPA) cloud service API.
 
 This article provides information on managing Zscaler Private Access (ZPA) Privileged Remote Access (PRA) policies using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).
@@ -28744,13 +28745,13 @@ For a comprehensive table of LHS and RHS values, see [Configuring Access Policie
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-privileged-portals-using-api","lastmod":"2026-01-06T23:49Z","nid":"1485921"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-privileged-portals-using-api","lastmod":"2026-12-07T11:23Z","nid":"1485921"} -->
 ## Configuring Privileged Portals Using API
 
 - Source: https://help.zscaler.com/legacy-apis/configuring-privileged-portals-using-api
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Configuring Privileged Portals Using API
-- Last modified: 2026-01-06T23:49Z
+- Last modified: 2026-12-07T11:23Z
 - Summary: Information on privileged portal use cases applicable to the Zscaler Private Access (ZPA) cloud service API.
 
 This article provides information on managing Zscaler Private Access (ZPA) privileged portals using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting) and [About Privileged Portals](https://help.zscaler.com/zpa/about-privileged-portals).
@@ -28759,7 +28760,7 @@ This article provides information on managing Zscaler Private Access (ZPA) privi
 
 To create a new privileged portal for a given customer using an existing certificate:
 
-1. Send a POST request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/praPortal`.
+1. Send a `POST` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/praPortal`.
 2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint.
 
 For example: `mgmtconfig/v1/admin/customers/289370814522851328/praPortal`
@@ -28775,7 +28776,7 @@ For example: `mgmtconfig/v1/admin/customers/289370814522851328/praPortal`
 - The unique identifier of the certificate
 - The domain of the privileged portal
 
-- View the JSON payload
+- View the JSON payload.
 
 ```
 {
@@ -28787,7 +28788,7 @@ For example: `mgmtconfig/v1/admin/customers/289370814522851328/praPortal`
 }
 ```
 
-- View an example JSON payload
+- View an example JSON payload.
 
 ```
 {
@@ -28799,7 +28800,7 @@ For example: `mgmtconfig/v1/admin/customers/289370814522851328/praPortal`
 }
 ```
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -28819,7 +28820,7 @@ A successful response returns code 201. To learn more, see [API Response Codes a
 
 To create a new privileged portal for a given customer using a portal certificate that is managed by Zscaler:
 
-1. Send a POST request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/praPortal`.
+1. Send a `POST` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/praPortal`.
 2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint. For example: `mgmtconfig/v1/admin/customers/289370814522851328/praPortal`
 3. Include the request headers to specify the following parameters about the request context:
   - Content-Type: `application/json`
@@ -28831,7 +28832,7 @@ To create a new privileged portal for a given customer using a portal certificat
   - `extLabel`: The authentication domain name prefix used for the portal URL. The supported string can include integers, lowercase characters, and hyphens (-). This field supports integers between 3 and 31 (e.g., `server-2`). This field is only required when configuring a portal that uses a certificate managed by Zscaler.
   - `extDomain`: The authentication domain name prefix used for Zscaler-managed certificates when creating a privileged portal. This field is returned when making `GET` requests to retrieve application segment details. If you are using Zscaler-managed certificates and pass the external domain name prefix, the `certificateId` field becomes null. Periods (.) are not supported since the FQDN includes a period as part of the suffix or top-level domain.
 
-- View the JSON payload
+- View the JSON payload.
 
 ```
 {
@@ -28848,7 +28849,7 @@ To create a new privileged portal for a given customer using a portal certificat
 }
 ```
 
-- View an example JSON payload
+- View an example JSON payload.
 
 ```
 {
@@ -28866,7 +28867,7 @@ To create a new privileged portal for a given customer using a portal certificat
 }
 ```
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -28911,7 +28912,7 @@ For example: `/mgmtconfig/v1/admin/customers/289370814522851328/praPortal?microt
 - The unique identifier of the certificate
 - The domain of the privileged portal
 
-- View the JSON payload
+- View the JSON payload.
 
 ```
 {
@@ -28923,7 +28924,7 @@ For example: `/mgmtconfig/v1/admin/customers/289370814522851328/praPortal?microt
 }
 ```
 
-- View an example JSON payload
+- View an example JSON payload.
 
 ```
 {
@@ -28935,7 +28936,7 @@ For example: `/mgmtconfig/v1/admin/customers/289370814522851328/praPortal?microt
 }
 ```
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -28963,7 +28964,7 @@ To get all privileged portals that are configured for a customer:
 
 For example: `mgmtconfig/v1/admin/customers/217246660302995456/praPortal`
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -29022,7 +29023,7 @@ This API supports pagination. To get a paginated response:
 
 For example: `/mgmtconfig/v1/admin/customers/217246660302995456/praPortal?page=1&pagesize=2`
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -29072,7 +29073,7 @@ This API supports Microtenants. To get details of all privileged portals within 
 
 For example: `mgmtconfig/v1/admin/customers/145260601092866048/praPortal?microtenantId=145260601092866314`
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -29128,7 +29129,7 @@ To get the details of a particular privileged portal for a given customer:
 
 For example: `/mgmtconfig/v1/admin/customers/289370814522851328/praPortal/289370814522851328`
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -29157,7 +29158,7 @@ This API supports Microtenants. To get details of a particular privileged portal
 
 For example: `mgmtconfig/v1/admin/customers/145260601092866048/praPortal/145260601092866514?microtenantId=145260601092866314`
 
-- View an example response
+- View an example response.
 
 ```
 {
@@ -29202,7 +29203,7 @@ For example: `/mgmtconfig/v1/admin/customers/289370814522851328/praPortal/289370
 - The unique identifier of the certificate
 - The domain of the privileged portal
 
-- View the JSON payload
+- View the JSON payload.
 
 ```
 {
@@ -29214,7 +29215,7 @@ For example: `/mgmtconfig/v1/admin/customers/289370814522851328/praPortal/289370
 }
 ```
 
-- View an example JSON payload
+- View an example JSON payload.
 
 ```
 {
@@ -29249,7 +29250,7 @@ For example: `/mgmtconfig/v1/admin/customers/289370814522851328/praPortal/289370
 - The unique identifier of the certificate
 - The domain of the privileged portal
 
-- View the minimum criteria JSON payload
+- View the minimum criteria JSON payload.
 
 ```
 {
@@ -29261,7 +29262,7 @@ For example: `/mgmtconfig/v1/admin/customers/289370814522851328/praPortal/289370
 }
 ```
 
-- View the sample payload
+- View the sample payload.
 
 ```
 {

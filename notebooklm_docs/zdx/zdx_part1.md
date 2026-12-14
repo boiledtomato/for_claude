@@ -1,7 +1,7 @@
 # Zscaler Help — ZDX — Digital Experience Monitoring (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-07 12:05 UTC
+Generated: 2026-12-14 18:01 UTC
 Articles in this file: 125
 
 ---
@@ -1922,14 +1922,16 @@ To learn more about managing your collections, see [Managing Collections](https:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/configuring-predefined-application","lastmod":"2026-11-17T20:06Z","nid":"1355646"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/configuring-predefined-application","lastmod":"2026-12-09T16:08Z","nid":"1355646"} -->
 ## Configuring a Predefined Application
 
 - Source: https://help.zscaler.com/zdx/configuring-predefined-application
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Configuration > Applications > Configuring a Predefined Application
-- Last modified: 2026-11-17T20:06Z
+- Last modified: 2026-12-09T16:08Z
 - Summary: Information about how to configure a predefined application for ZDX.
+
+[Watch a video about Predefined Applications for Digital Experience.](https://fast.wistia.net/embed/iframe/nomenzv7yc)
 
 Predefined applications are made with readily available data for ZDX to allow fast and seamless configuration. To learn more, see [About Applications](https://help.zscaler.com/zdx/about-applications).
 
@@ -5942,13 +5944,13 @@ To learn more about user and device details, see [Evaluating User Details](https
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/monitoring-wi-fi-dashboard","lastmod":"2026-11-24T15:02Z","nid":"1503411"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/monitoring-wi-fi-dashboard","lastmod":"2026-12-08T20:06Z","nid":"1503411"} -->
 ## Monitoring the Wi-Fi Dashboard
 
 - Source: https://help.zscaler.com/zdx/monitoring-wi-fi-dashboard
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Monitoring the Wi-Fi Dashboard
-- Last modified: 2026-11-24T15:02Z
+- Last modified: 2026-12-08T20:06Z
 - Summary: Information about Wi-Fi access point status on user devices.
 
 The Wi-Fi Dashboard utilizes existing user and device Wi-Fi data in your organization to monitor device performance. This data can help identify specific locations in which users might have issues with their Wi-Fi access points.
@@ -6370,14 +6372,16 @@ export function transform(PD) {
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/predefined-applications-zdx","lastmod":"2026-11-18T14:36Z","nid":"1355886"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/predefined-applications-zdx","lastmod":"2026-12-09T16:14Z","nid":"1355886"} -->
 ## Predefined Applications for ZDX
 
 - Source: https://help.zscaler.com/zdx/predefined-applications-zdx
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Configuration > Applications > Predefined Applications for ZDX
-- Last modified: 2026-11-18T14:36Z
+- Last modified: 2026-12-09T16:14Z
 - Summary: Information about predefined applications and how to configure them for ZDX.
+
+[Watch a video about Predefined Applications for Digital Experience.](https://fast.wistia.net/embed/iframe/nomenzv7yc)
 
 Predefined applications are available for ZDX when you log in. The predefined applications provide quick and seamless application onboarding for admins.
 
@@ -6421,6 +6425,7 @@ The Microsoft 365 subscription provides the following applications:
 - Unified Communication
   - Microsoft Teams Call Quality
 - Web Applications
+  - Microsoft Copilot
   - Microsoft Login
   - Microsoft Teams Web App
   - OneDrive for Business
@@ -10277,13 +10282,13 @@ Refer to the following to understand:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/viewing-and-managing-jobs","lastmod":"2026-11-19T16:30Z","nid":"1528756"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/viewing-and-managing-jobs","lastmod":"2026-12-11T16:31Z","nid":"1528756"} -->
 ## Viewing and Managing Jobs
 
 - Source: https://help.zscaler.com/zdx/viewing-and-managing-jobs
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Troubleshoot > Remediation > Viewing and Managing Jobs
-- Last modified: 2026-11-19T16:30Z
+- Last modified: 2026-12-11T16:31Z
 - Summary: Information about viewing and managing Remediation jobs.
 
 Remediation Jobs runs a script on selected devices as a job, and you can schedule the job as needed. Scripts are useful for remediating software issues by running PowerShell scripts on the selected devices. The Jobs page gathers parameter support and script output to categorize each job into the In Progress, Completed, or Scheduled tables for easy visibility and management. If a script fails, you can re-run the job or edit the script as required to run the job again.
@@ -10363,9 +10368,9 @@ The Completed table provides the following:
   - **Started On**: The timestamp of when the job started.
   - **Ended On**: The timestamp of when the job ended.
   - **Actions**: The available actions for the job.
-2. View the job details where you can view the impacted devices, select and export a list of the impacted devices, or view the script output.
-3. Rerun the job.
-4. Delete the job.
+2. Delete the job. You can select multiple jobs for deletion.
+3. View the job details where you can view the impacted devices, select and export a list of the impacted devices, or view the script output.
+4. Rerun the job.
 
 [Image: View a list of completed jobs]
 
@@ -10381,8 +10386,8 @@ The Scheduled table provides the following:
   - **Created By**: The user that started the job.
   - **Scheduled for**: The timestamp of when the job is scheduled to start.
   - **Actions**: The available actions for the job.
-2. Edit the job.
-3. Delete the job.
+2. Delete the job. You can select multiple jobs for deletion.
+3. Edit the job.
 
 [Image: View the scheduled jobs]
 
@@ -10427,7 +10432,7 @@ Consider the following when configuring scripts:
 3. Under **Select Script**:
   1. **Script**: Search and select which script you want to run for the job. You can also [create a script](https://help.zscaler.com/zdx/managing-remote-scripts#add).
   2. **Script Details**: If you configured [script parameters or an end user notification](https://help.zscaler.com/zdx/managing-remote-scripts#fields), then you can modify the script parameters and preview the end user notification.
-  3. **Script Run Settings**: Enter the number of seconds the script runs for the job.
+  3. **Script Timeout**: Enter the number of seconds the script runs for the job.
 4. Under **Select Devices**, click **Add** to open the **Select Devices** drawer. You cannot select a device if it does not meet the version compatibility or OS. To learn more, see [Supported Versions & Feature Compatibility](https://help.zscaler.com/zdx/supported-versions-feature-compatibility). See image.
   1. **Criteria**: Select **Devices**, **Users**, **User Groups**, **Locations**, **Location Groups**, or **Departments**.
   2. **Display selected only**: Enable to display only the selected items.
@@ -10436,7 +10441,7 @@ Consider the following when configuring scripts:
 5. Under **Job Details**:
   1. **Wait for devices to be online for a maximum of**: Enter the number of minutes, hours, or days a script must wait to run on a device.
   2. **Schedule Job for later**: Enable to select a date on which to run the script.
-6. Click **Save**. If you enable **Schedule Job for later**, click **Schedule**.
+6. Click **Start**. If you enable **Schedule Job for later**, click **Schedule**.
 
 You can edit a job on the page if it's **Scheduled**.
 
@@ -10444,18 +10449,31 @@ You can edit a job on the page if it's **Scheduled**.
 2. In the **Edit Remediation Job** window, modify the fields as needed. See image.
 3. Click **Schedule**.
 
-[Image: Modify the fields for the remote script run]
+[Image: Edit the fields for the Remediation Job]
 
 You can delete to cancel or abort a job on any table.
 
+You can:
+
+- Delete a single job.
+- Delete multiple jobs.
+
 1. Click the **Delete** icon.
-2. In the **Delete Remediation Job** window, click **Delete**. [Image: Confirm the remote script run deletion]
+2. In the **Delete Remediation Job** window, click **Delete**. [Image: Confirm the Remediation job for deletion]
+
+1. Select multiple jobs for deletion. See image.
+2. Click **Delete Selected**.
+3. In the **Delete Remediation Jobs** window, click **Delete** to confirm the number of jobs selected for deletion. See image.
 
 [Image: Select which devices to run the script on]
 
-[Image: Start a remote script run]
+[Image: Start Remediation Job]
 
 [Image: View the Job Details]
+
+[Image: Select multiple jobs for deletion]
+
+[Image: Delete Remediation Jobs Confirmation]
 <!-- /ZS-ARTICLE -->
 
 ---

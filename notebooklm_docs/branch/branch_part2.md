@@ -1,18 +1,18 @@
 # Zscaler Help — Branch / Cellular / Cloud Connector (part 2)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-07 12:05 UTC
+Generated: 2026-12-14 18:01 UTC
 Articles in this file: 97
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/deployment-templates-zscaler-cloud-connector","lastmod":"2026-11-24T14:15Z","nid":"1443361"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/deployment-templates-zscaler-cloud-connector","lastmod":"2026-12-08T20:06Z","nid":"1443361"} -->
 ## Deployment Templates for Zscaler Cloud Connector
 
 - Source: https://help.zscaler.com/zero-trust-cloud/deployment-templates-zscaler-cloud-connector
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Deployment Management for Virtual Devices > Deployment Templates for Zscaler Cloud Connector
-- Last modified: 2026-11-24T14:15Z
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Deployment Management for Virtual Devices > Deployment Templates for Zscaler Cloud Connector
+- Last modified: 2026-12-08T20:06Z
 - Summary: Information about the Zscaler Cloud Connector deployment templates on GitHub.
 
 Infrastructure as Code (IaC) deployment templates are available in [GitHub](https://github.com/zscaler) to assist in the deployment of Zscaler Cloud Connector in Amazon Web Services (AWS), Microsoft Azure, and Google Cloud Platform (GCP). AWS deployment templates are available in CloudFormation and Terraform repositories. Azure and GCP deployment templates are available in Terraform repositories. Links to the repositories are included in this article and in the Zscaler Admin Console (**Zero Trust Cloud** > **Cloud Connector** > **Deployment Templates**).
@@ -3062,7 +3062,7 @@ module.network.google_compute_subnetwork.service_subnet[0]
 
 - Source: https://help.zscaler.com/zero-trust-cloud/dns-insights-logs-columns
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Analytics & Monitoring > Insights > Logs > DNS Insights Logs: Columns
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Analytics & Monitoring > Insights > Logs > DNS Insights Logs: Columns
 - Last modified: 2026-11-01T23:52Z
 - Summary: Information on the different columns in the DNS Insights Logs page in the Zscaler Zscaler Admin Console.
 
@@ -3107,7 +3107,7 @@ From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admi
 
 - Source: https://help.zscaler.com/zero-trust-cloud/dns-insights-logs-filters
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Analytics & Monitoring > Insights > Logs > DNS Insights Logs: Filters
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Analytics & Monitoring > Insights > Logs > DNS Insights Logs: Filters
 - Last modified: 2026-11-01T23:52Z
 - Summary: Information on the different filters in the DNS Insights Logs page in the Zscaler Cloud & Branch Connector Admin Portal.
 
@@ -3184,13 +3184,13 @@ To download Zscaler Client Connector for VDI:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/editing-cloud-connectors","lastmod":"2026-11-05T09:51Z","nid":"1420856"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/editing-cloud-connectors","lastmod":"2026-12-09T15:34Z","nid":"1420856"} -->
 ## Editing Cloud Connectors
 
 - Source: https://help.zscaler.com/zero-trust-cloud/editing-cloud-connectors
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Administration > Cloud Connector Group Management > Editing Cloud Connectors
-- Last modified: 2026-11-05T09:51Z
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Administration > Cloud Connector Group Management > Editing Cloud Connectors
+- Last modified: 2026-12-09T15:34Z
 - Summary: How to edit Cloud Connectors from the Cloud Connector Groups page in the Zscaler Admin Console.
 
 Modifying Zscaler Cloud Connectors and Cloud Connector groups is one of the tasks you can complete after deployment.
@@ -3448,13 +3448,13 @@ To edit a Zero Trust Branch Device:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/editing-zero-trust-gateways","lastmod":"2026-11-01T23:53Z","nid":"1529794"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/editing-zero-trust-gateways","lastmod":"2026-12-10T14:26Z","nid":"1529794"} -->
 ## Editing Zero Trust Gateways
 
 - Source: https://help.zscaler.com/zero-trust-cloud/editing-zero-trust-gateways
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zero Trust Gateway Management > Editing Zero Trust Gateways
-- Last modified: 2026-11-01T23:53Z
+- Last modified: 2026-12-10T14:26Z
 - Summary: How to modify the Zero Trust Gateway details from the Cloud Connector Groups page in the Zscaler Admin Console.
 
 Modifying Zscaler Zero Trust Gateway groups or viewing individual Zero Trust Gateways are some of the tasks you can complete after deployment.
@@ -3462,7 +3462,7 @@ Modifying Zscaler Zero Trust Gateway groups or viewing individual Zero Trust Gat
 To edit or view a Zero Trust Gateway:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Cloud** > **Cloud Connector** > **Cloud Connector Groups**.
-2. On the [Cloud Connector Groups](https://help.zscaler.com/cloud-branch-connector/about-cloud-connector-groups) page, locate the Zero Trust Gateway group or individual Zero Trust Gateway you want to modify or view and click the **Edit** or **View** icon. See image.
+2. On the [Cloud Connector Groups](https://help.zscaler.com/cloud-branch-connector/about-cloud-connector-groups) page, on the **Overview** tab, locate the Zero Trust Gateway group or individual Zero Trust Gateway you want to modify or view and click the **Edit** or **View** icon. See image.
 
 - Zero Trust Gateway group
 - Individual Zero Trust Gateway
@@ -3522,7 +3522,7 @@ To enable remote assistance:
 
 - Source: https://help.zscaler.com/zero-trust-cloud/general-guidelines-nss-feeds-and-feed-formats
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Nanolog Streaming Service > NSS Feeds > Formatting NSS Feeds > General Guidelines for NSS Feeds and Feed Formats
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Nanolog Streaming Service > NSS Feeds > Formatting NSS Feeds > General Guidelines for NSS Feeds and Feed Formats
 - Last modified: 2026-11-16T20:06Z
 - Summary: Guidelines on how to format NSS field outputs in the Zscaler Admin Console.
 
@@ -3629,7 +3629,7 @@ The following table provides information on how Zscaler Cloud Connector handles 
 
 - Source: https://help.zscaler.com/zero-trust-cloud/identifying-zscaler-cloud-connector-version
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Deployment Management for Virtual Devices > Identifying the Zscaler Cloud Connector Version
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Deployment Management for Virtual Devices > Identifying the Zscaler Cloud Connector Version
 - Last modified: 2026-11-01T23:53Z
 - Summary: How to find your Zscaler Cloud Connector version in Amazon Web Services, Microsoft Azure, and Google Cloud Platform.
 
@@ -3759,13 +3759,13 @@ The following table displays information on GCP image releases.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/installing-zero-trust-sd-wan-devices","lastmod":"2026-11-01T23:53Z","nid":"1468541"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/installing-zero-trust-sd-wan-devices","lastmod":"2026-12-11T13:33Z","nid":"1468541"} -->
 ## Installing Zero Trust SD-WAN Devices
 
 - Source: https://help.zscaler.com/zero-trust-cloud/installing-zero-trust-sd-wan-devices
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Branch Connector Management > Deployment Management for Physical Devices > Installing Zero Trust SD-WAN Devices
-- Last modified: 2026-11-01T23:53Z
+- Last modified: 2026-12-11T13:33Z
 - Summary: Information on installing Zero Trust SD-WAN Devices.
 
 Upon receipt of the Zscaler Branch Connector hardware, install your Zero Trust Software-Defined Wide Area Network (SD-WAN) Device according to the instructions provided for gateway and non-gateway (one-arm) mode.
@@ -4166,7 +4166,7 @@ See image.
 
 - Source: https://help.zscaler.com/zero-trust-cloud/nss-feed-output-format-dns-logs
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Nanolog Streaming Service > NSS Feeds > Formatting NSS Feeds > NSS Feed Output Format: DNS Logs
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Nanolog Streaming Service > NSS Feeds > Formatting NSS Feeds > NSS Feed Output Format: DNS Logs
 - Last modified: 2026-11-01T23:53Z
 - Summary: Information about DNS log fields that the Nanolog Streaming Service (NSS) sends to security information and event management (SIEM) systems.
 
@@ -4560,22 +4560,22 @@ The following tables display information about the Event fields and possible val
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/nss-feed-output-format-metrics-logs","lastmod":"2026-11-01T23:53Z","nid":"1459136"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/nss-feed-output-format-metrics-logs","lastmod":"2026-12-11T15:45Z","nid":"1459136"} -->
 ## NSS Feed Output Format: Metrics Logs
 
 - Source: https://help.zscaler.com/zero-trust-cloud/nss-feed-output-format-metrics-logs
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Nanolog Streaming Service > NSS Feeds > Formatting NSS Feeds > NSS Feed Output Format: Metrics Logs
-- Last modified: 2026-11-01T23:53Z
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Nanolog Streaming Service > NSS Feeds > Formatting NSS Feeds > NSS Feed Output Format: Metrics Logs
+- Last modified: 2026-12-11T15:45Z
 - Summary: Information about Metrics log fields that the Nanolog Streaming Service (NSS) sends to security information and event management (SIEM) systems.
 
 The Metrics Nanolog Streaming Service (NSS) feed specifies the data from the Metrics logs that the NSS sends to the security information and event management (SIEM) system. You can configure an NSS feed by including one or more fields. The fields and their values display in the NSS feed output.
 
 There are three types of Metrics logs that each Zscaler Cloud Connector or Branch Connector generates:
 
-- VM: Metrics that are applicable at the virtual machine (VM) level.
-- Instance: Metrics that are applicable at the level of an individual data-processing instance. There are multiple data-processing instances in a single Cloud Connector or Branch Connector.
-- Resource: Metrics that are applicable at an individual resource level. There are physical and logical resources in a Cloud Connector or Branch Connector that all data-processing instances use.
+- **VM**: Metrics that are applicable at the virtual machine (VM) level.
+- **Instance**: Metrics that are applicable at the level of an individual data-processing instance. There are multiple data-processing instances in a single Cloud Connector or Branch Connector.
+- **Resource**: Metrics that are applicable at an individual resource level. There are physical and logical resources in a Cloud Connector or Branch Connector that all data-processing instances use.
 
 The following tables display information about the Metrics fields and possible values for those fields.
 
@@ -4884,13 +4884,13 @@ When the Zscaler service sends logs to the NSS, it hex encodes all nonprintable 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/registering-endpoint-amazon-web-services","lastmod":"2026-11-01T23:53Z","nid":"1519146"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/registering-endpoint-amazon-web-services","lastmod":"2026-12-09T14:55Z","nid":"1519146"} -->
 ## Registering an Endpoint in Amazon Web Services
 
 - Source: https://help.zscaler.com/zero-trust-cloud/registering-endpoint-amazon-web-services
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zero Trust Gateway Management > AWS Zero Trust Gateway Management > Registering an Endpoint in Amazon Web Services
-- Last modified: 2026-11-01T23:53Z
+- Last modified: 2026-12-09T14:55Z
 - Summary: Information on how to register an endpoint in Amazon Web Services (AWS).
 
 Zero Trust Gateways allow you to register an endpoint in Amazon Web Services (AWS). Registering your endpoint with the Zscaler service allows you to route and secure your traffic to the Zero Trust Exchange (ZTE).
@@ -4905,7 +4905,7 @@ To copy the endpoint service name:
 
 1. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Cloud** > **Zero Trust Gateway** > **AWS**.
 2. On the **AWS** Zero Trust Gateway page, select your gateway by clicking its name. See image.
-3. On the **Dashboard** tab, copy and save the **Endpoint Service Name**. You use it when creating an endpoint in AWS. See image.
+3. On the **Overview** tab, copy and save the **Endpoint Service Name**. You use it when creating an endpoint in AWS. See image.
 
 To register an endpoint:
 
@@ -4950,9 +4950,9 @@ See image.
 
 [Image: The Edit routes page with columns labeled Destination, Target, Status, and Propagated in the AWS Management Console.]
 
-[Image: Selecting your Zero Trust Gateway from the Zero Trust Gateway page in the Zscaler Admin Console]
+[Image: Selecting your AWS Zero Trust Gateway name from the AWS page in the Zscaler Admin Console]
 
-[Image: Copying and saving the Endpoint Service Name on the Dashboard tab of your gateway in the Zscaler Admin Console]
+[Image: Copying and saving the Endpoint Service Name on the Overview tab of your gateway in the Zscaler Admin Console]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -5216,13 +5216,13 @@ This article provides a summary of all new features and enhancements for Zscaler
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/release-upgrade-summary-2026","lastmod":"2026-12-02T07:13Z","nid":"1534301"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/release-upgrade-summary-2026","lastmod":"2026-12-08T09:53Z","nid":"1534301"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/zero-trust-cloud/release-upgrade-summary-2026
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Release Notes > Zero Trust Cloud Service Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-12-02T07:13Z
+- Last modified: 2026-12-08T09:53Z
 - Summary: Zero Trust Cloud (formerly Cloud & Branch Connector) Release Upgrade Summary for service updates deployed in 2026.
 
 This article provides a summary of all new features and enhancements for Zero Trust Cloud (formerly Cloud & Branch Connector). To see scheduled maintenance updates for your cloud, visit the [Trust Portal](https://trust.zscaler.com).
@@ -5274,13 +5274,13 @@ passwd zsroot
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/session-data-types-filters","lastmod":"2026-11-01T23:52Z","nid":"1420701"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/session-data-types-filters","lastmod":"2026-12-10T08:29Z","nid":"1420701"} -->
 ## Session Data Types and Filters
 
 - Source: https://help.zscaler.com/zero-trust-cloud/session-data-types-filters
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Analytics & Monitoring > Insights > Session Data Types and Filters
-- Last modified: 2026-11-01T23:52Z
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Analytics & Monitoring > Insights > Session Data Types and Filters
+- Last modified: 2026-12-10T08:29Z
 - Summary: Information on Session data types to define Session traffic information in a dashboard and charts in Session Insights.
 
 There are two ways to view Session data types and filters to define Session traffic information. You can view them on a dashboard or when analyzing charts on an Insights page. To learn more about how to analyze your Insights traffic, see [Analyzing Traffic Using Insights](https://help.zscaler.com/cloud-branch-connector/analyzing-traffic-using-insights).
@@ -5292,12 +5292,13 @@ From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admi
 You can view the Session Insights based on the following data types:
 
 - Overall Traffic
-- Traffic Direction
 - TS Direction (traffic stream direction)
 - Traffic Type
 - Connector Instance
 - Connector Group
 - Azure Subscription ID
+- AWS Account ID
+- GCP Project ID
 - Platform
 - Forwarding Rule
 - Forwarding Type
@@ -5305,34 +5306,35 @@ You can view the Session Insights based on the following data types:
 
 Using the following filters, you can further drill down into the Session Insights data that you want to view for any selected data type:
 
+- **AWS Account ID**: Limits the data to traffic associated with the AWS Account ID.
 - **AWS Region**: Limits the data to traffic associated with the location of your AWS cloud account.
 - **AWS Availability Zone**:Limits the data to traffic associated with the availability zone where Cloud Connector for AWS is deployed.
 - **Azure Region**: Limits the data to traffic associated with the location of your Azure cloud account.
 - **Azure Availability Zone**:Limits the data to traffic associated with the availability zone where Cloud Connector for Azure is deployed.
 - **Azure Subscription ID**: Limits the data to traffic associated with the Azure Subscription ID.
-- **CC VM**: Limits the data to traffic associated with the Cloud Connector virtual machine (VM) from which you want to view the session insights.
-- **Cloud Connector Group**: Limits the data to traffic associated with the Cloud or Branch Connector group.
-- **Cloud Connector Instance**: Limits the data to traffic associated with the specific Zscaler software instance.
+- **Connector VM**: Limits the data to traffic associated with the Cloud Connector virtual machine (VM) from which you want to view the session insights.
+- **Connector Group**: Limits the data to traffic associated with the Cloud or Branch Connector group.
+- **Connector Instance**: Limits the data to traffic associated with the specific Zscaler software instance.
 - **Forwarding Rule**: Limits the data to traffic associated with the type of forwarding rule used.
 - **Forwarding Type**: Limits the data to traffic associated with the type of forwarding method used.
+- **GCP Project ID**: Limits the data to traffic associated with the GCP Project ID.
 - **GCP Availability Zone**: Limits the data to traffic associated with the availability zone where Cloud Connector for GCP is deployed.
 - **GCP Region**: Limits the data to traffic associated with the location of your GCP cloud account.
 - **Location**: Limits the data to a location's traffic.
 - **Platform:**Limits the data to traffic associated with the hypervisor or the cloud platform from which you want to see the session insights.
 - **TS Direction**: Limits the data to either transmitted (TX) or received (RX) traffic.
-- **Traffic Direction**: Limits the data to traffic associated with
 - **Traffic Type**: Limits the data to traffic associated with the type of traffic: ZIA, ZPA, or direct.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/session-insights-logs-columns","lastmod":"2026-11-01T23:52Z","nid":"1420691"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/session-insights-logs-columns","lastmod":"2026-12-10T22:36Z","nid":"1420691"} -->
 ## Session Insights Logs: Columns
 
 - Source: https://help.zscaler.com/zero-trust-cloud/session-insights-logs-columns
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Analytics & Monitoring > Insights > Logs > Session Insights Logs: Columns
-- Last modified: 2026-11-01T23:52Z
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Analytics & Monitoring > Insights > Logs > Session Insights Logs: Columns
+- Last modified: 2026-12-10T22:36Z
 - Summary: Information on the different columns in the Session Insights Logs page in the Zscaler Admin Console.
 
 You can customize your Session logs by using column fields. To learn more about logs, see [About Insights Logs](https://help.zscaler.com/cloud-branch-connector/about-insights-logs).
@@ -5340,13 +5342,17 @@ You can customize your Session logs by using column fields. To learn more about 
 From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer** > **Zero Trust Cloud** > **Session Insights**. Choose the **Logs** tab, located in the top left corner of the page. You can view the following columns:
 
 - **Application Segment**: The transactions associated with a specific application segment.
+- AWS Account ID:
 - **AWS Availability Zone**: The availability zone where Cloud Connector for Amazon Web Services (AWS) is deployed.
 - **AWS Region**: The location of your AWS cloud account.
 - **Azure Availability Zone**: The availability zone where Cloud Connector for Azure is deployed.
 - **Azure Region**: The location of your Azure cloud account.
 - **Azure Subscription ID**: The Azure subscription ID associated with your Cloud Connector.
-- **CC Instance**: The specific Zscaler software instance from which you want to view the session logs.
-- **CC VM**: The Cloud Connector virtual machine.
+- **Connector VM**: The Cloud Connector virtual machine.
+- **Connector Source IP**: The Cloud Connector source IP address.
+- **Connector Source Port**: The source port of the Cloud Connector that is used to connect to the forwarding gateway.
+- **Cloud Connector Name**: The name of the Cloud Connector.
+- **Connector Group**: The name of the Cloud Connector group.
 - **Client Destination IP**: The client destination IP address. For aggregated sessions, this is the client destination IP address of the last session in the aggregate.
 - **Client Destination Name**: The client destination FQDN for advanced firewall. For aggregated sessions, this is the client destination FQDN of the last session in the aggregate.
 - **Client Destination Port**: The client-side destination IP address. For aggregated sessions, this is the client's destination port of the last session in the aggregate.
@@ -5354,9 +5360,6 @@ From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admi
 - **Client Sent Bytes**: The number of bytes sent from the client to the server.
 - **Client Source IP**: The client source IP address. For aggregated sessions, this is the client source IP address of the last session in the aggregate.
 - **Client Source Port**: The client-side source port. For aggregated sessions, this is the client source port of the last session in the aggregate.
-- **Cloud Connector Group**: The name of the Cloud Connector group.
-- **Cloud Connector Source IP**: The Cloud Connector source IP address.
-- **Cloud Connector Source Port**: The source port of the Cloud Connector that is used to connect to the forwarding gateway.
 - **Country**: The country that corresponds to the server IP address.
 - **Endpoint / Interface**: The virtual private cloud (VPC) endpoint ID for AWS that connects to the Gateway Load Balancer.
 - **Event Time**: The date and time of the transaction.
@@ -5371,48 +5374,59 @@ From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admi
 - **Location**: The name of the location from which the session was initiated.
 - **Network Service**: The network service associated with the session or aggregated sessions.
 - **Platform**: The hypervisor or the cloud platform associated with the session insights.
+- **Server IP**: The server side IP address.
+- **Server Port**: The server side port.
 - **Server Destination IP**: The server destination IP address. For aggregated sessions, this is the server destination IP address of the last session in the aggregate.
 - **Server Destination Port**: The server-side destination port. For aggregated sessions, this is the server destination port of the last session in the aggregate.
 - **Server Received Bytes**: The number of bytes received by the server.
 - **Server Sent Bytes**: The number of bytes sent by the server.
 - **Server Source IP**: The server source IP address. For aggregated sessions, this is the server source IP address of the last session in the aggregate.
 - **Server Source Port**: The server-side source port. For aggregated sessions, this is the server source port of the last session in the aggregate.
+- **Server NW Protocol**: The server side network protocol.
 - **Session Duration**: The duration of the session in milliseconds. For aggregated sessions, this indicates the sum of individual session durations.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/session-insights-logs-filters","lastmod":"2026-11-01T23:52Z","nid":"1420696"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/session-insights-logs-filters","lastmod":"2026-12-10T22:59Z","nid":"1420696"} -->
 ## Session Insights Logs: Filters
 
 - Source: https://help.zscaler.com/zero-trust-cloud/session-insights-logs-filters
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Analytics & Monitoring > Insights > Logs > Session Insights Logs: Filters
-- Last modified: 2026-11-01T23:52Z
-- Summary: Information on the different filters in the Session Insights Logs page in the Zscaler Cloud & Branch Connector Admin Portal.
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Analytics & Monitoring > Insights > Logs > Session Insights Logs: Filters
+- Last modified: 2026-12-10T22:59Z
+- Summary: Information on the different filters in the Session Insights Logs page in the Zscaler Admin Console.
 
 Filters define the traffic information that you view in your Session Insight logs. To learn more about logs, see [About Insights Logs](https://help.zscaler.com/cloud-branch-connector/about-insights-logs).
 
 From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer** > **Zero Trust Cloud** > **Session Insights**. Choose the **Logs** tab, located in the top left corner of the page. You can select the following Session Insights Logs filters:
 
 - **Application Segment**: Use this filter to view transactions associated with a specific application segment.
+- **AWS Account ID**: Use this filter to limit the data associated with your AWS Account ID.
 - **AWS Availability Zone**: Use this filter to limit the data to traffic associated with the availability zone where Cloud Connector for Amazon Web Services (AWS) is deployed.
 - **AWS Region**: Use this filter to limit the data to traffic associated with the location of your AWS cloud account.
 - **Azure Availability Zone**: Use this filter to limit the data to traffic associated with the availability zone where Cloud Connector for Azure is deployed.
 - **Azure Region**: Use this filter to limit the data to traffic associated with the location of your Azure cloud account.
 - **Azure Subscription ID**: Use this filter to limit the data associated with your Azure subscription ID.
-- **CC VM**: Use this filter to limit the data to traffic associated with the Cloud Connector virtual machine (VM) from which you want to view the session insights.
+- **Connector VM**: Use this filter to limit the data to traffic associated with the Cloud Connector virtual machine (VM) from which you want to view the session insights.
 - **Client Destination IP**: Use this filter to limit the data about traffic associated with a specific client destination IP address.
 - **Client Destination Name**: For Advanced Firewall, use this filter to limit the data to traffic associated with a specific destination FQDN.
+- **Client NW Protocol**: Use this filter to limit the data to traffic associated with a specific client network protocol.
 - **Client Destination Port**: Use this filter to limit the data to traffic associated with a specific client destination port.
 - **Client Source IP**: Use this filter to limit the data about traffic associated with a specific client source IP address.
 - **Client Source Port**: Use this filter to limit the data to traffic associated with a specific client source port.
-- **Cloud Connector Group**: Use this filter to limit the data to traffic associated with the Cloud Connector group.
-- **Cloud Connector Instance**: Use this filter to limit the data to traffic associated with the specific Cloud Connector instance.
+- **Connector Group**: Use this filter to limit the data to traffic associated with the Cloud Connector group.
+- **Connector Instance**: Use this filter to limit the data to traffic associated with the specific Cloud Connector instance.
+- **Connector VM**: Use this filter to limit the data to traffic associated with the specific Cloud Connector VM.
 - **Cloud Connector Name**: Use this filter to limit the data to traffic associated with a specific Cloud Connector name.
 - **Cloud Connector Source IP**: Use this filter to limit the data to traffic associated with the Cloud Connector source IP.
 - **Cloud Connector Source Port**: Use this filter to limit the data to traffic associated with the source port of the Cloud Connector that is used to connect to the forwarding gateway.
 - **Country**: Use this filter to limit the data to traffic associated with a specific country.
+- **Device App Version**: Use this filter to limit the data to traffic associated with a specific device application version.
+- **Device Hostname**: Use this filter to limit the data to traffic associated with a specific device hostname.
+- **Device Name**: Use this filter to limit the data to traffic associated with a specific device name.
+- **Device OS Type**: Use this filter to limit the data to traffic associated with a specific device OS type.
+- **Device Type**: Use this filter to limit the data to traffic associated with a specific device type.
 - **Endpoint / Interface**: Use this filter to limit the data to traffic associated with an endpoint.
 - **Forwarding Rule**: Use this filter to limit the data to traffic associated with the type of forwarding rule used.
 - **Forwarding Type**: Use this filter to limit the data to traffic associated with the type of forwarding method used.
@@ -5420,12 +5434,14 @@ From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admi
 - **Gateway Destination Port**: Use this filter to limit the data to traffic associated with the gateway destination port used.
 - **Gateway Name**: Use this filter to limit the data to traffic associated with the gateway name used.
 - **GCP Availability Zone**: Use this filter to limit the data to traffic associated with the availability zone where Cloud Connector for Google Cloud Platform (GCP) is deployed.
+- **GCP Project ID**: Use this filter to limit the data associated with your GCP project ID.
 - **GCP Region**: Use this filter to limit the data to traffic associated with the location of your GCP cloud account.
 - **Location**: Use this filter to limit the data to a location's traffic.
 - **Network Service**: The network service associated with the session or aggregated sessions.
 - **Platform**: Use this filter to limit the data to traffic associated with the hypervisor or the cloud platform from which you want to see the session insights.
 - **Server Destination IP**: Use this filter to limit the data to traffic associated with a specific server destination IP address.
 - **Server Destination Port**: Use this filter to limit the data to traffic associated with a specific server destination IP port.
+- **Server NW Protocol**: Use this filter to limit the data to traffic associated with a specific network protocol.
 - **Server Source IP**: Use this filter to limit the data to traffic associated with a specific server source IP address.
 - **Server Source Port**: Use this filter to limit the data to traffic associated with a specific server source port.
 - **Traffic Type**: The type of traffic mechanism for this session.
@@ -5538,13 +5554,13 @@ The Zscaler service provides real-time log consolidation across the globe, so yo
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/step-step-configuration-guide-zscaler-client-connector-vdi","lastmod":"2026-12-01T22:14Z","nid":"1472246"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/step-step-configuration-guide-zscaler-client-connector-vdi","lastmod":"2026-12-07T05:18Z","nid":"1472246"} -->
 ## Step-by-Step Configuration Guide for Zscaler Client Connector for VDI
 
 - Source: https://help.zscaler.com/zero-trust-cloud/step-step-configuration-guide-zscaler-client-connector-vdi
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Client Connector for VDI Management > Step-by-Step Configuration Guide for Zscaler Client Connector for VDI
-- Last modified: 2026-12-01T22:14Z
+- Last modified: 2026-12-07T05:18Z
 - Summary: Information on the configuration tasks an organization must complete to begin using Zscaler Client Connector for VDI.
 
 This guide takes you step-by-step through the configuration tasks you must complete to begin using Zscaler Client Connector for Virtual Desktop Infrastructure (VDI) for your organization.
@@ -5584,8 +5600,6 @@ For Cloud Connector deployment, see the following articles:
 - [Deploying Zscaler Cloud Connector with Amazon Web Services](https://help.zscaler.com/cloud-branch-connector/deploying-zscaler-cloud-connector-amazon-web-services)
 - [Deploying Zscaler Cloud Connector with Microsoft Azure](https://help.zscaler.com/cloud-branch-connector/deploying-zscaler-cloud-connector-microsoft-azure)
 - [Deploying Zscaler Cloud Connector on the Google Cloud Platform](https://help.zscaler.com/cloud-branch-connector/deploying-zscaler-cloud-connector-google-cloud-platform)
-
-Amazon Web Services (AWS) and Google Cloud Platform (GCP) are not supported by Zscaler Client Connector for VDI.
 
 For Branch Connector deployment, see the following articles:
 
@@ -5919,13 +5933,13 @@ Gather the following information to respond to Terraform deployment wizard promp
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/supported-regions-zero-trust-gateways","lastmod":"2026-12-02T06:06Z","nid":"1538721"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/supported-regions-zero-trust-gateways","lastmod":"2026-12-08T09:48Z","nid":"1538721"} -->
 ## Supported Regions for Zero Trust Gateways
 
 - Source: https://help.zscaler.com/zero-trust-cloud/supported-regions-zero-trust-gateways
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zero Trust Gateway Management > Supported Regions for Zero Trust Gateways
-- Last modified: 2026-12-02T06:06Z
+- Last modified: 2026-12-08T09:48Z
 - Summary: Information about the supported regions for Zscaler Zero Trust Gateways in the Zscaler Admin Console.
 
 Zscaler Zero Trust Gateways are supported in the following regions:
@@ -5944,14 +5958,18 @@ Zscaler Zero Trust Gateways are supported in the following regions:
 | eu-west-1 | Europe (Ireland) | Dublin, Ireland |
 | eu-west-2 | Europe (London) | London, UK |
 | eu-west-3 | Europe (Paris) | Paris, France |
-| ap-southeast-1 | Asia Pacific (Singapore) | Singapore |
 | ap-south-1 | Asia Pacific (Mumbai) | Mumbai, India |
 | ap-south-2 | Asia Pacific (Hyderabad) | Hyderabad, India |
+| ap-southeast-1 | Asia Pacific (Singapore) | Singapore |
 | ap-southeast-2 | Asia Pacific (Sydney) | Sydney, Australia |
 | ap-southeast-4 | Asia Pacific (Melbourne) | Melbourne, Australia |
+| ap-southeast-5 | Asia Pacific (Malaysia) | Malaysia |
+| ap-northeast-1 | Asia Pacific (Tokyo) | Tokyo, Japan |
+| ap-northeast-2 | Asia Pacific (Seoul) | Seoul, South Korea |
+| ap-northeast-3 | Asia Pacific (Osaka) | Osaka, Japan |
 | ca-central-1 | Canada (Central) | Montreal, Canada |
 | sa-east-1 | South America (São Paulo) | São Paulo, Brazil |
-| me-south-1 | Middle East (Bahrain) | Bahrain |
+| il-central-1 | Israel (Tel Aviv) | Tel Aviv, Israel |
 
 ## Google Cloud Platform
 
@@ -5979,13 +5997,13 @@ If you are interested in support for a region that is currently unavailable, con
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/troubleshooting-cloud-connector-amazon-web-services","lastmod":"2026-12-02T07:12Z","nid":"1420646"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/troubleshooting-cloud-connector-amazon-web-services","lastmod":"2026-12-09T17:22Z","nid":"1420646"} -->
 ## Troubleshooting Cloud Connector with Amazon Web Services
 
 - Source: https://help.zscaler.com/zero-trust-cloud/troubleshooting-cloud-connector-amazon-web-services
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Troubleshooting > Troubleshooting Cloud Connector with Amazon Web Services
-- Last modified: 2026-12-02T07:12Z
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Troubleshooting > Cloud Connector Troubleshooting > Troubleshooting Cloud Connector with Amazon Web Services
+- Last modified: 2026-12-09T17:22Z
 - Summary: Information on various issue that may occur in the Zscaler Cloud Connector and their solutions.
 
 This article provides troubleshooting information and guidelines for [Cloud Connector deployment in Amazon Web Services (AWS)](https://help.zscaler.com/cloud-branch-connector/deploying-cloud-connector-amazon-web-services). You can review issues and corresponding solutions for Zscaler Cloud Connector.
@@ -6201,13 +6219,13 @@ To access the appliance management interface remotely:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/troubleshooting-cloud-connector-google-cloud-platform","lastmod":"2026-11-23T15:23Z","nid":"1462141"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/troubleshooting-cloud-connector-google-cloud-platform","lastmod":"2026-12-09T17:25Z","nid":"1462141"} -->
 ## Troubleshooting Cloud Connector with Google Cloud Platform
 
 - Source: https://help.zscaler.com/zero-trust-cloud/troubleshooting-cloud-connector-google-cloud-platform
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Troubleshooting > Troubleshooting Cloud Connector with Google Cloud Platform
-- Last modified: 2026-11-23T15:23Z
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Troubleshooting > Cloud Connector Troubleshooting > Troubleshooting Cloud Connector with Google Cloud Platform
+- Last modified: 2026-12-09T17:25Z
 - Summary: Troubleshooting information and guidelines for deploying Zscaler Cloud Connector with Google Cloud Platform.
 
 This article provides troubleshooting information and guidelines about [Cloud Connector deployment in Google Cloud Platform (GCP)](https://help.zscaler.com/cloud-branch-connector/deploying-zscaler-cloud-connector-google-cloud-platform). You can learn about different issues, potential causes, and corresponding solutions for the deployed Zscaler Cloud Connector.
@@ -6298,13 +6316,13 @@ If GCP reports high CPU usage, check the SMEDGE utilization metric to assess the
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/troubleshooting-cloud-connector-hashicorp-vault-google-cloud-platform","lastmod":"2026-11-23T15:23Z","nid":"1515891"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/troubleshooting-cloud-connector-hashicorp-vault-google-cloud-platform","lastmod":"2026-12-09T17:26Z","nid":"1515891"} -->
 ## Troubleshooting Cloud Connector with HashiCorp Vault for Google Cloud Platform
 
 - Source: https://help.zscaler.com/zero-trust-cloud/troubleshooting-cloud-connector-hashicorp-vault-google-cloud-platform
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Troubleshooting > Troubleshooting Cloud Connector with HashiCorp Vault for Google Cloud Platform
-- Last modified: 2026-11-23T15:23Z
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Troubleshooting > Cloud Connector Troubleshooting > Troubleshooting Cloud Connector with HashiCorp Vault for Google Cloud Platform
+- Last modified: 2026-12-09T17:26Z
 - Summary: Troubleshooting Cloud Connector with HashiCorp Vault for Google Cloud Platform.
 
 This article provides troubleshooting information and guidelines about Cloud Connector deployment in Google Cloud Platform (GCP) with HashiCorp Vault, described in [Storing Your Secret Credentials in HashiCorp Vault for Google Cloud Platform-Based Cloud Connectors](https://help.zscaler.com/cloud-branch-connector/storing-your-secret-credentials-hashicorp-vault) and [Deploying Zscaler Cloud Connector on the Google Cloud Platform](https://help.zscaler.com/cloud-branch-connector/deploying-zscaler-cloud-connector-google-cloud-platform). You can learn about different issues, potential causes, and corresponding solutions for the deployed Zscaler Cloud Connectors.
@@ -6400,13 +6418,13 @@ To test your network connectivity:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/troubleshooting-cloud-connector-microsoft-azure","lastmod":"2026-11-23T15:22Z","nid":"1420786"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/troubleshooting-cloud-connector-microsoft-azure","lastmod":"2026-12-09T17:24Z","nid":"1420786"} -->
 ## Troubleshooting Cloud Connector with Microsoft Azure
 
 - Source: https://help.zscaler.com/zero-trust-cloud/troubleshooting-cloud-connector-microsoft-azure
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Troubleshooting > Troubleshooting Cloud Connector with Microsoft Azure
-- Last modified: 2026-11-23T15:22Z
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Troubleshooting > Cloud Connector Troubleshooting > Troubleshooting Cloud Connector with Microsoft Azure
+- Last modified: 2026-12-09T17:24Z
 - Summary: Troubleshooting information and guidelines for deploying Cloud Connector with Microsoft Azure.
 
 This article provides troubleshooting information and guidelines about Cloud Connector deployment in Microsoft Azure. You can learn about different issues, potential causes, and corresponding solutions for the deployed Cloud Connector.
@@ -6720,33 +6738,50 @@ To access the CLI via the bastion subnet:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/troubleshooting-zscaler-client-connector-vdi","lastmod":"2026-11-01T23:53Z","nid":"1494866"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/troubleshooting-zscaler-client-connector-vdi","lastmod":"2026-12-09T00:49Z","nid":"1494866"} -->
 ## Troubleshooting Zscaler Client Connector for VDI
 
 - Source: https://help.zscaler.com/zero-trust-cloud/troubleshooting-zscaler-client-connector-vdi
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Client Connector for VDI Management > Troubleshooting Zscaler Client Connector for VDI
-- Last modified: 2026-11-01T23:53Z
+- Last modified: 2026-12-09T00:49Z
 - Summary: Information on various issue that may occur in Zscaler Client Connector for VDI and their solutions.
 
-This article provides troubleshooting information and guidelines for Zscaler Client Connector for Virtual Desktop Infrastructure (VDI) deployment. You can review issues and corresponding solutions for Zscaler Client Connector for VDI. If you cannot reach a solution, contact Zscaler Support. Additionally, ensure that you bypass services you want to keep local to Microsoft Azure or Citrix. To learn more about bypasses, see [Configuring VDI Forwarding Profiles](https://help.zscaler.com/cloud-branch-connector/configuring-vdi-forwarding-profiles).
+This article provides troubleshooting information and guidelines for Zscaler Client Connector for Virtual Desktop Infrastructure (VDI) deployment. You can review issues and corresponding solutions for Zscaler Client Connector for VDI. You can export logs by launching Zscaler Client Connector for VDI in Admin mode by clicking on the system tray icon in the bottom right of the screen. The logs are exported and stored in the ZCCVDI logs directory (`%ProgramData%/ZCCVDI`). If you cannot reach a solution, contact Zscaler Support. Additionally, ensure that you bypass services you want to keep local to Microsoft Azure or Citrix. To learn more about bypasses, see [Configuring VDI Forwarding Profiles](https://help.zscaler.com/cloud-branch-connector/configuring-vdi-forwarding-profiles).
 
 - Registration
 - Authentication
 - Data Path
 
+## Collecting Data for Troubleshooting
+
+The following table shows the data required for troubleshooting Zscaler Client Connector VDI issues:
+
+| Issue | ZCCVDI Logs | Server Side Logs | Client Side Pcaps | Server Side Pcaps | Client-Side Process Monitor Logs |
+| --- | --- | --- | --- | --- | --- |
+| Zscaler Client Connector for VDI Connection Error | Required | Not Required | Required | Good to Collect | Good to Collect |
+| Zscaler Client Connector for VDI Authentication issues | Required | Not Required | Required | Not Required | Good to Collect |
+| Zscaler Client Connector for VDI traffic-related issues | Required | Required | Required | Required | Good to Collect |
+| Private Access related issues | Required | Required | Required | Required | Not Required |
+| Azure Virtual Desktop related issues | Required | Good to Collect | Required | Required | Not Required |
+| Zscaler Client Connector for VDI Browser Pop-up issue | Required | Not Required | Required | Not Required | Required |
+| Zscaler Client Connector for VDI driver issues | Required | Not Required | Good to Collect | Not Required | Required |
+
 The following registration troubleshooting flow chart leads you through various Zscaler Client Connector for VDI situations and potential solutions.
 
 See image.
 
-The following table lists Zscaler Client Connector for VDI registration issues and their corresponding troubleshooting actions.
+The following table lists Zscaler Client Connector for VDI registration issues and their corresponding troubleshooting actions:
 
-| **Potential Causes** | **Troubleshooting Action** |
+| Potential Causes | Troubleshooting Action |
 | --- | --- |
-| Zscaler Client Connector for VDI is experiencing location fetch errors. | Location fetch errors can occur for multiple reasons. Collect Zscaler Client Connector for VDI's logs and contact Zscaler Support. |
-| The Zscaler Cloud & Branch Connector service interface is unreachable or Cloud & Branch Connector is displayed inactive. | Test whether the Cloud & Branch Connector service interface is reachable with and without Zscaler Client Connector for VDI. To learn more, see the [Cloud Connector troubleshooting documentation](https://help.zscaler.com/cloud-branch-connector/troubleshooting). |
-| The Zscaler Client Connector for VDI onboard parameter is not set. | Ensure that the onboarding behavior is set to either `1` or `0`. The default is `1`, which allows Zscaler Client Connector for VDI to onboard itself to the Workload Communications (WLC) tenant. Setting the behavior to `0` disables this automatic behavior. To learn more, see [Customizing Zscaler Client Connector for VDI with Install Options for MSI](https://help.zscaler.com/cloud-branch-connector/customizing-zscaler-client-connector-vdi-install-options-msi). |
-| Routing is not configured for `185.46.212.80`. | By default, Zscaler Client Connector for VDI connects to `185.46.212.80`. Ensure that a route is configured for this destination pointing toward the Cloud Connector, Branch Connector, or a load balancer. |
+| Zscaler Client Connector for VDI is experiencing location fetch errors | Location fetch errors can occur for multiple reasons, including location API failing, invalid certificate, etc. Collect Zscaler Client Connector for VDI's logs and contact Zscaler Support. |
+| Timeout exception | Check the connectivity to any Zscaler API endpoint URL or the Cloud Connector IP connectivity from the client machine. |
+| The Zscaler Cloud & Branch Connector service interface is unreachable or Cloud & Branch Connector is displayed inactive | Test whether the Cloud & Branch Connector service interface is reachable with and without Zscaler Client Connector for VDI. To learn more, see the [Cloud Connector troubleshooting documentation](https://help.zscaler.com/cloud-branch-connector/troubleshooting). |
+| The Zscaler Client Connector for VDI onboard parameter is not set | Ensure that the onboarding behavior is set to either `1` or `0`. The default is `1`, which allows Zscaler Client Connector for VDI to onboard itself to the Workload Communications (WLC) tenant. Setting the behavior to `0` disables this automatic behavior. To learn more, see [Customizing Zscaler Client Connector for VDI with Install Options for MSI](https://help.zscaler.com/cloud-branch-connector/customizing-zscaler-client-connector-vdi-install-options-msi). |
+| Routing is not configured for `185.46.212.80` | By default, Zscaler Client Connector for VDI connects to `185.46.212.80`. Ensure that a route is configured for this destination pointing toward the Cloud Connector, Branch Connector, or a load balancer. |
+| Invalid token or provisioning URL issue or 401 API response | Ensure that you use the correct and valid token from the Zscaler Admin Console. |
+| Zscaler Client Connector for VDI Agent goes to connection error after authentication | Ensure that the driver is running properly by running the following command: `sc query zsawdrv` |
 
 The following authentication troubleshooting flow chart guides you through various Zscaler Client Connector for VDI situations and potential solutions.
 
@@ -6754,7 +6789,7 @@ See image.
 
 The following table lists Zscaler Client Connector for VDI authentication issues and their corresponding troubleshooting actions.
 
-| **Potential Causes** | **Troubleshooting Action** |
+| Potential Causes | Troubleshooting Action |
 | --- | --- |
 | User authentication is failing. | User authentication can fail for multiple reasons: When the VDI environment completes a backup and restoration of the roaming profile, Zscaler Client Connector for VDI stores and reads the user configuraton file in the roaming profile. This restoration process can take time. Configure the `CONFIGREADTIMEOUT` parameter so that Zscaler Client Connector for VDI waits a minimum of 0 and a maximum of 300 seconds for profiles to restore.; If the virtual machine (VM) loads more slowly than Zscaler Client Connector for VDI, a timeout issue might occur. Configure the timeout parameter to wait for the window to load completely before showing the authentication page. To learn more, see [Customizing Zscaler Client Connector for VDI with Install Options for MSI](https://help.zscaler.com/cloud-branch-connector/customizing-zscaler-client-connector-vdi-install-options-msi). |
 | Integrated Windows Authentication (IWA) is failing. | IWA relies on browser and/or Internet settings, so review your configured settings and refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-sso-quick-start). |
@@ -6776,7 +6811,7 @@ To learn more about routing traffic through `185.46.212.80`, see [What Is Zscale
 
 The following table lists Zscaler Client Connector for VDI Internet & SaaS data path issues and their corresponding troubleshooting actions.
 
-| **Potential Causes** | **Troubleshooting Action** |
+| Potential Causes | Troubleshooting Action |
 | --- | --- |
 | The incorrect tunnel mode is configured for Zscaler Client Connector for VDI. | You can configure Point-to-Point (P2P) or Any-to-Any (A2A) tunneling mode for Zscaler Client Connector for VDI. To determine which tunneling mode is appropriate, see [What Is Zscaler Client Connector for VDI?](https://help.zscaler.com/cloud-branch-connector/what-zscaler-client-connector-vdi) A2A tunneling mode is not recommended and is being deprecated. |
 | Traffic is not reaching Internet & SaaS. | Review the Cloud Connector session insights to verify whether the traffic is forwarded to Internet & SaaS. To learn more, see the [Cloud Connector troubleshooting documentation](https://help.zscaler.com/cloud-branch-connector/troubleshooting). |
@@ -6791,7 +6826,7 @@ To learn more about P2P and A2A tunneling modes, see [What Is Zscaler Client Con
 
 The following table lists Zscaler Client Connector for VDI Private Access data path issues and their corresponding troubleshooting actions.
 
-| **Potential Causes** | **Troubleshooting Action** |
+| Potential Causes | Troubleshooting Action |
 | --- | --- |
 | Server Message Block (SMB), Kerberos, Windows network, DNS, ICMP, or network file system (NFS) traffic are not able to reach the destination application. | SMB, Kerberos, Windows network, DNS, ICMP, and NFS traffic are treated as system user traffic by Zscaler Client Connector for VDI. Ensure that Private Access has a correct access policy configured for the system user. This is a Windows limitation, not a Zscaler limitation. |
 | Traffic is not reaching Cloud Connector or Branch Connector. | Ensure that workload routes are properly configured to send the traffic to Cloud Connector and the traffic forwarding rule is configured to send traffic to Private Access. |
@@ -6803,13 +6838,13 @@ The following table lists Zscaler Client Connector for VDI Private Access data p
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/tunnel-data-types-filters","lastmod":"2026-11-01T23:52Z","nid":"1420661"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/tunnel-data-types-filters","lastmod":"2026-12-10T08:20Z","nid":"1420661"} -->
 ## Tunnel Data Types and Filters
 
 - Source: https://help.zscaler.com/zero-trust-cloud/tunnel-data-types-filters
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Analytics & Monitoring > Insights > Tunnel Data Types and Filters
-- Last modified: 2026-11-01T23:52Z
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Analytics & Monitoring > Insights > Tunnel Data Types and Filters
+- Last modified: 2026-12-10T08:20Z
 - Summary: Information on tunnel, location, and VPN credential data types to define traffic information in a dashboard or when analyzing charts in Tunnel Insights.
 
 You can use tunnel data types and filters to define the tunnel traffic information that you want to view when analyzing charts on an Insights page. To learn more about how to analyze your traffic insights, see [Analyzing Traffic Using Insights](https://help.zscaler.com/cloud-branch-connector/analyzing-traffic-using-insights).
@@ -6825,34 +6860,33 @@ The **Location** filter lists 200 results at a time. It provides search fields w
 
 The following are the tunnel data types and their filters:
 
-- **Location**: Use this filter to view metrics associated with a specific location. The default option for this filter is **All**. You can search for specific locations.
+- **Location**: Use this filter to view metrics associated with a specific location. The default option for this filter is **All Zscaler Locations**. You can search for specific locations.
 - **Tunnel Destination IP**: Use this filter to view metrics associated with a destination IP address. If you want to filter by multiple IP addresses, you can enter them individually, separated by commas (e.g., 192.0.2.0, 192.0.2.1).
 - **Tunnel Source IP**: Use this filter to view metrics associated with a source IP address. If you want to filter by multiple IP addresses, you can enter them individually, separated by commas (e.g., 192.0.2.0, 192.0.2.1).
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/tunnel-insights-logs-columns","lastmod":"2026-12-02T07:12Z","nid":"1420681"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/tunnel-insights-logs-columns","lastmod":"2026-12-10T23:12Z","nid":"1420681"} -->
 ## Tunnel Insights Logs: Columns
 
 - Source: https://help.zscaler.com/zero-trust-cloud/tunnel-insights-logs-columns
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Analytics & Monitoring > Insights > Logs > Tunnel Insights Logs: Columns
-- Last modified: 2026-12-02T07:12Z
-- Summary: Information on the different columns in the Tunnel Insights Logs page in the Zscaler Zscaler Admin Console.
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Analytics & Monitoring > Insights > Logs > Tunnel Insights Logs: Columns
+- Last modified: 2026-12-10T23:12Z
+- Summary: Information on the different columns in the Tunnel Insights Logs page in the Zscaler Admin Console.
 
 You can customize your tunnel logs using the columns. To learn more about logs, see [About Insights Logs](https://help.zscaler.com/cloud-branch-connector/about-insights-logs).
 
 From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer** > **Zero Trust Cloud** > **Tunnel Insights**. Choose the **Logs**tab, located in the top left corner of the page. You can view the following Tunnel Logs columns:
 
 - **Authentication Algorithm**: The authentication algorithm used for IPSec Phase 1 and Phase 2.
-- **Authentication Type**: The method IPSec peers use to authenticate each other.
+- **Authentication Type**: The method IPSec peers used to authenticate each other.
 - **Bytes Received**: The total bytes of data Zscaler received through the tunnel from the organization in the one-minute sample interval.
 - **Bytes Sent**: The total bytes of data Zscaler sent through the tunnel to the organization in the one-minute sample interval.
 - **Cipher**: The ciphers used for the control and data channel of the tunnel.
 - **Cipher Protocol**:The protocol that is used by the tunnel (i.e., TLS or DTLS).
-- **Cloud Connector Instance**: The specific Zscaler software instance from which you want to view the DNS logs.
-- **Service Location**: The service location associated with the tunnel.
+- **Cloud Connector Name**: The Cloud Connector name.
 - **Encryption Algorithm**: The encryption algorithm used to encrypt handshakes (IPSec Phase 1) and data (IPSec Phase 2).
 - **Event Reason**: The reason that the status change occurred for a tunnel.
 - **Event Time**: The date and time the event occurred.
@@ -6950,13 +6984,13 @@ Service level agreement commitments for critical OS security patches are governe
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/understanding-cloud-connector-deployments-amazon-web-services-auto-scaling-groups","lastmod":"2026-11-24T14:22Z","nid":"1529197"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/understanding-cloud-connector-deployments-amazon-web-services-auto-scaling-groups","lastmod":"2026-12-08T20:06Z","nid":"1529197"} -->
 ## Understanding Cloud Connector Deployments with Amazon Web Services Autoscaling Groups
 
 - Source: https://help.zscaler.com/zero-trust-cloud/understanding-cloud-connector-deployments-amazon-web-services-auto-scaling-groups
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Deployment Management for Virtual Devices > Cloud Connector Deployment Management > Cloud Connector Deployment Management for AWS > Understanding Cloud Connector Deployments with Amazon Web Services Autoscaling Groups
-- Last modified: 2026-11-24T14:22Z
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Deployment Management for Virtual Devices > Cloud Connector Deployment Management > Cloud Connector Deployment Management for AWS > Understanding Cloud Connector Deployments with Amazon Web Services Autoscaling Groups
+- Last modified: 2026-12-08T20:06Z
 - Summary: Information about Autoscaling Groups with Zscaler Cloud Connector.
 
 An AWS Elastic Compute Cloud (EC2) Autoscaling deployment dynamically adds Cloud Connector virtual machines (VMs), which are EC2 instances, to an Autoscaling group to meet the current load, and removes Cloud Connector VMs from the group when the load decreases. You define the desired capacity and the minimum and maximum number of VMs in the group.
@@ -7459,7 +7493,7 @@ For information about creating managed identities and assigning roles, see [Depl
 
 - Source: https://help.zscaler.com/zero-trust-cloud/understanding-cloud-connector-deployments-google-cloud-platform-managed-instance-groups-autoscaling
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Deployment Management for Virtual Devices > Cloud Connector Deployment Management > Cloud Connector Deployment Management for GCP > Understanding Cloud Connector Deployments with Google Cloud Platform Managed Instance Groups with Autoscaling
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Deployment Management for Virtual Devices > Cloud Connector Deployment Management > Cloud Connector Deployment Management for GCP > Understanding Cloud Connector Deployments with Google Cloud Platform Managed Instance Groups with Autoscaling
 - Last modified: 2026-11-20T12:54Z
 - Summary: Information about Google Cloud Platform autoscaling managed instance group (MIG) deployment with Zscaler Cloud Connector
 
@@ -7748,13 +7782,13 @@ To view the status:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/understanding-cloud-connector-repository-certificate-expiry-and-renewal","lastmod":"2026-12-02T06:06Z","nid":"1546120"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/understanding-cloud-connector-repository-certificate-expiry-and-renewal","lastmod":"2026-12-09T17:16Z","nid":"1546120"} -->
 ## Understanding Cloud Connector Repository Certificate Expiry and Renewal
 
 - Source: https://help.zscaler.com/zero-trust-cloud/understanding-cloud-connector-repository-certificate-expiry-and-renewal
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Troubleshooting > Understanding Cloud Connector Repository Certificate Expiry and Renewal
-- Last modified: 2026-12-02T06:06Z
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Troubleshooting > Cloud Connector Troubleshooting > Understanding Cloud Connector Repository Certificate Expiry and Renewal
+- Last modified: 2026-12-09T17:16Z
 - Summary: Information on Cloud Connector repository certificate expiry and renewal.
 
 This article provides troubleshooting information and guidelines about the TLS server certificate for Cloud Connector expiration of the software update repository (`pkg-repo.zscaler.com`). When this certificate is renewed, the repository uses a new DigiCert G2 certificate chain. To learn more, see [End-of-Support for Cloud Connector Repository Certificate](https://help.zscaler.com/product-usage-terms/end-support-cloud-connector-repository-certificate).
@@ -7974,7 +8008,7 @@ The following list describes the approach for recovering from control plane and 
 
 - Source: https://help.zscaler.com/zero-trust-cloud/understanding-high-availability-and-failover
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Deployment Management for Virtual Devices > Understanding High Availability and Failover
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Deployment Management for Virtual Devices > Understanding High Availability and Failover
 - Last modified: 2026-12-02T07:11Z
 - Summary: Information on High Availability and Failover for Zscaler Cloud Connector.
 
@@ -8120,13 +8154,13 @@ When deploying applications in Azure, you can reuse the same CIDR block in a dep
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/understanding-zero-trust-sd-wan-devices","lastmod":"2026-12-02T07:11Z","nid":"1468276"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/understanding-zero-trust-sd-wan-devices","lastmod":"2026-12-11T13:28Z","nid":"1468276"} -->
 ## Understanding Zero Trust SD-WAN Devices
 
 - Source: https://help.zscaler.com/zero-trust-cloud/understanding-zero-trust-sd-wan-devices
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Branch Connector Management > Deployment Management for Physical Devices > Understanding Zero Trust SD-WAN Devices
-- Last modified: 2026-12-02T07:11Z
+- Last modified: 2026-12-11T13:28Z
 - Summary: Information on Zero Trust SD-WAN Devices for Zscaler Branch Connector.
 
 Enabled by the Zscaler Zero Trust Exchange (ZTE), Zero Trust Software-Defined Wide Area Network (SD-WAN) Devices are hardware devices that use Zero Trust Branch Connectivity to simplify traffic forwarding to Zscaler services. The Zero Trust SD-WAN Device is deployed as a [Zscaler Branch Connector](https://help.zscaler.com/cloud-branch-connector/what-zscaler-branch-connector) virtual machine (VM). It supplies branches and service locations with fast and reliable access to the internet and private applications with a direct-to-cloud architecture.
@@ -8145,7 +8179,7 @@ In non-gateway (one-arm) mode, the Zero Trust SD-WAN Device does not connect dir
 
 Zero Trust SD-WAN Devices are installed in your organization's on-premises locations and are loaded with the required deployment configurations using [Branch Configuration Templates](https://help.zscaler.com/cloud-branch-connector/about-branch-provisioning-template). You can stage the device configuration in the Zscaler Admin Console before a device is powered on and connected to the on-premises location. When your organization is ready for the ZTE to adopt the device, you’ll change the template status from Staged to Ready to Deploy. After an on-site technician powers up the device and provides it with network connectivity, the device software connects to the Zscaler cloud and authenticates itself. After the authentication is successful, the device is provided with its deployment configuration. This simplified method for loading the deployment configuration on on-premises devices is referred to as Zero Touch Provisioning.
 
-To learn more, see[Deploying Zero Trust SD-WAN Devices](https://help.zscaler.com/cloud-branch-connector/deploying-zero-trust-sd-wan-devices)and [Installing Zero Trust SD-WAN Devices](https://help.zscaler.com/cloud-branch-connector/installing-zero-trust-sd-wan-devices).
+To learn more, see[Deploying Zero Trust SD-WAN Devices](https://help.zscaler.com/cloud-branch-connector/deploying-zero-trust-sd-wan-devices) and [Installing Zero Trust SD-WAN Devices](https://help.zscaler.com/cloud-branch-connector/installing-zero-trust-sd-wan-devices).
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -8155,7 +8189,7 @@ To learn more, see[Deploying Zero Trust SD-WAN Devices](https://help.zscaler.com
 
 - Source: https://help.zscaler.com/zero-trust-cloud/using-sublocation-scopes-group-cloud-connector-workloads-amazon-web
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Deployment Management for Virtual Devices > Cloud Connector Deployment Management > Cloud Connector Deployment Management for AWS > Using Sublocation Scopes to Group Cloud Connector Workloads in Amazon Web Services
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Deployment Management for Virtual Devices > Cloud Connector Deployment Management > Cloud Connector Deployment Management for AWS > Using Sublocation Scopes to Group Cloud Connector Workloads in Amazon Web Services
 - Last modified: 2026-11-01T23:53Z
 - Summary: Information about how sublocation scopes can group workload traffic in Amazon Web Services (AWS).
 
@@ -8502,13 +8536,13 @@ Zscaler Branch Connector takes a different approach to the SD-WAN model. It star
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/zero-trust-sd-wan-devices-wall-and-rack-mount-instruction-manual","lastmod":"2026-11-01T23:53Z","nid":"1478656"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/zero-trust-sd-wan-devices-wall-and-rack-mount-instruction-manual","lastmod":"2026-12-11T13:29Z","nid":"1478656"} -->
 ## Zero Trust SD-WAN Devices Wall and Rack Mount Instruction Manual
 
 - Source: https://help.zscaler.com/zero-trust-cloud/zero-trust-sd-wan-devices-wall-and-rack-mount-instruction-manual
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Branch Connector Management > Deployment Management for Physical Devices > Zero Trust SD-WAN Devices Wall and Rack Mount Instruction Manual
-- Last modified: 2026-11-01T23:53Z
+- Last modified: 2026-12-11T13:29Z
 - Summary: Instructions for wall and rack mounting the Zero Trust SD-WAN Devices.
 
 After you receive the Zscaler Branch Connector hardware, you can mount the [Zero Trust SD-WAN Device](https://help.zscaler.com/cloud-branch-connector/understanding-zero-trust-sd-wan-devices) in the following locations:
@@ -8519,7 +8553,7 @@ After you receive the Zscaler Branch Connector hardware, you can mount the [Zero
   - Rack posts using the rack mount kit.
   - The wall, using the wall mount kit. Only available upon request.
 
-Mounting on a rack or wall optimizes your workspace and makes your Zero Trust SD-WAN Device more accessible for[installation](https://help.zscaler.com/cloud-branch-connector/installing-zero-trust-sd-wan-devices)and[deployment](https://help.zscaler.com/cloud-branch-connector/deploying-zero-trust-sd-wan-devices). It protects your device from any external damage and helps streamline the organization of your cables and power adapters. Additionally, rack or wall mounting helps ensure proper airflow, preventing overheating and dust accumulation caused by restricted ventilation. Proper airflow also maintains a cleaner environment, prolonging the lifespan of the device.
+Mounting on a rack or wall optimizes your workspace and makes your Zero Trust SD-WAN Device more accessible for [installation](https://help.zscaler.com/cloud-branch-connector/installing-zero-trust-sd-wan-devices) and[deployment](https://help.zscaler.com/cloud-branch-connector/deploying-zero-trust-sd-wan-devices). It protects your device from any external damage and helps streamline the organization of your cables and power adapters. Additionally, rack or wall mounting helps ensure proper airflow, preventing overheating and dust accumulation caused by restricted ventilation. Proper airflow also maintains a cleaner environment, prolonging the lifespan of the device.
 
 ## Instruction Manuals
 
@@ -8691,7 +8725,7 @@ Zscaler Cloud Connector ensures that cloud workloads adhere to organizational se
 
 - Source: https://help.zscaler.com/zero-trust-cloud/zero-trust-security-azure-workloads-zscaler-cloud-connector
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Reference Architecture > Zero Trust Security for Azure Workloads with Zscaler Cloud Connector
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Reference Architecture > Zero Trust Security for Azure Workloads with Zscaler Cloud Connector
 - Last modified: 2026-11-01T23:53Z
 - Summary: The Zero Trust Security for Azure Workloads with Zscaler Cloud Connector reference architecture guide that steers you through the architecture process, and provides technical deep dives into specific platform functionality and integrations.
 
@@ -8792,13 +8826,13 @@ This article provides a summary of all new features and enhancements released pe
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/zscaler-client-connector-vdi-release-summary-2026","lastmod":"2026-12-01T11:50Z","nid":"1534300"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/zscaler-client-connector-vdi-release-summary-2026","lastmod":"2026-12-09T10:19Z","nid":"1534300"} -->
 ## Zscaler Client Connector for VDI Release Summary (2026)
 
 - Source: https://help.zscaler.com/zero-trust-cloud/zscaler-client-connector-vdi-release-summary-2026
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Release Notes > Zscaler Client Connector for VDI Release Notes > Zscaler Client Connector for VDI Release Summary (2026)
-- Last modified: 2026-12-01T11:50Z
+- Last modified: 2026-12-09T10:19Z
 - Summary: Zscaler Client Connector for VDI release summary for updates deployed, per OS and version, in 2026 on Zscaler Cloud & Branch Connector.
 
 This article provides a summary of all new features and enhancements released per operating system (OS) for the Zscaler Client Connector for VDI on Zscaler Cloud & Branch Connector.
