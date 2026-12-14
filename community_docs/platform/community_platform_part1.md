@@ -1,8 +1,8 @@
 # Zscaler Zenith Community — Platform / 認証 / 管理 / ログ (part 1)
 
 Source: https://community.zscaler.com
-Generated: 2026-12-07 14:05 UTC
-Posts in this file: 395
+Generated: 2026-12-14 19:56 UTC
+Posts in this file: 394
 
 > これはユーザー投稿のコミュニティフォーラムの内容であり、Zscaler の公式ドキュメントではない。
 
@@ -5535,6 +5535,103 @@ Edited 20h ago
 Zero Trust in Practice: Defending Against AI-Powered Cyber Threats
 
 In this episode of Zscaler Pulse, hosts Ben Garrison and Huxley Dunsany delve into "Zero Trust in Practice" and explore how AI is shifting the cybersecurity landscape. Joined by industry experts Larry Biagini and Kevin Schwartz, the team discusses:
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Article Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Articles/aSmPJ00000GfZbh0AF/ai-data-security-agentic-governance-strategy-ep-16","lastmod":"2026-12-09T16:42:13.000Z","id":"aSmPJ00000GfZbh0AF"} -->
+## AI Data Security & Agentic Governance Strategy | Ep. 16
+
+- Source: https://community.zscaler.com/s/Articles/aSmPJ00000GfZbh0AF/ai-data-security-agentic-governance-strategy-ep-16
+- Type: Article
+- Last activity: 2026-12-09T16:42:13.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Article Details
+
+Zscaler Pulse Podcast
+
+Ben_Garrison
+
+(Employee) posted an Article
+
+December 9, 2026 at 4:42 PM
+
+AI Data Security & Agentic Governance Strategy | Ep. 16
+
+Discover how to manage overprivileged AI agents, establish runtime boundary controls, and leverage DSPM to govern AI usage and protect enterprise data
+
+Anand Singh - Global CISO -
+
+https://www.linkedin.com/in/anandsinghciso/
+
+Book:
+
+Data Security in the Age of AI: A Guide to Protecting Data and Reducing Risk in an AI-Driven World
 
 Associated Tags
 
@@ -15604,6 +15701,203 @@ Searching in the Zscaler Admin Console
 Supported Browsers
 
 This version adds practical admin workflows and access troubleshooting. It deliberately leaves out internal service architecture, token and session implementation details, engineering escalation steps, and support-team diagnostics.
+
+Please reach out to us in the comments if you have any questions.
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Guide Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Guides/aSoPJ0000006zK90AI/copying-the-azure-nss-vhd-file-using-azure-storage-explorer","lastmod":"2026-12-07T16:11:27.000Z","id":"aSoPJ0000006zK90AI"} -->
+## Copying the Azure NSS VHD File Using Azure Storage Explorer
+
+- Source: https://community.zscaler.com/s/Guides/aSoPJ0000006zK90AI/copying-the-azure-nss-vhd-file-using-azure-storage-explorer
+- Type: Guide
+- Last activity: 2026-12-07T16:11:27.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Guide Details
+
+Technical Guides
+
+Yashraj Singha
+
+(Employee) posted a Guide
+
+Edited 11h ago
+
+Copying the Azure NSS VHD File Using Azure Storage Explorer
+
+Note:
+
+Special thanks to
+
+Akshat Sinha
+
+for their contributions to this guide. If you require help with the implementation of your specific configuration, please contact our
+
+Zscaler Deployment Services team for assistance.
+
+_______________________________________________________________________________________
+
+Introduction
+
+This article explains how to copy the Nanolog Streaming Service (NSS) virtual hard disk (VHD) file from a Zscaler-hosted Azure storage account to your Azure storage account using Azure Storage Explorer. The copied VHD file is required to deploy an NSS virtual machine (VM) in Microsoft Azure.
+
+Prerequisites
+
+Before you begin, ensure the following are in place:
+
+Two Azure storage accounts, each with an NSS blob container already created in the Azure Portal:
+
+A template storage account
+
+— retained for deploying additional NSS instances in the future.
+
+A final destination storage account
+
+— the account associated with the VM where NSS will be deployed.
+
+Recommendation
+
+: Zscaler recommends cloning the VHD file directly to your final destination storage account (the one tied to the VM). Retain the template storage account separately in case you need to deploy another NSS later.
+
+Azure Storage Explorer application downloaded and installed on your machine. Use following link to download Azure Storage Explorer:
+
+https://azure.microsoft.com/en-us/features/storage-explorer/
+
+A Service URL and SAS token, provided by the Zscaler Support team, for accessing the Zscaler-hosted storage account containing the VHD file.
+
+Solution
+
+Launch Azure Storage Explorer
+
+Download and launch Azure Storage Explorer on your local machine.
+
+Add a New Account Connection
+
+Click the Add Account icon (plug icon) in the toolbar.
+
+The Select Resource window appears. Select Storage account or service.
+
+Click Next.
+
+Select the Connection Method
+
+In the next window, select Shared access signature URL (SAS).
+
+Click Next.
+
+Enter Connection Information
+
+On the Enter Connection Info page, enter the Service URL and SAS token received from the Zscaler Support team.
+
+The remaining fields on this page automatically populate once the Service URL and SAS token are entered.
+
+Click Next.
+
+Confirm the Connection
+
+A connection summary page appears. Review the details.
+
+Click Connect.
+
+Locate the VHD File
+
+Once the connection is established, in the left-side navigation pane, go to:
+
+Storage Accounts > Zscaler Storage (SAS) > Blob Containers > nss
+
+The VHD file is located in this blob container.
+
+Copy the VHD File
+
+Highlight the VHD file.
+
+Click Copy.
+
+Paste the VHD File into Your Storage Account(s)
+
+In the left-side navigation pane, navigate to each of your personal storage accounts (template and/or final destination). Connect the personal storage account using Subscriptions option to populate all the containers using the Plug icon:
+
+Click Paste to add the VHD file to the corresponding blob container.
+
+Note
+
+: The transfer may take some time depending on file size and network speed. Check the Activities tab at the bottom of the Azure Storage Explorer window to monitor transfer progress and confirm completion.
+
+Verify the Transfer in the Azure Portal
+
+Log in to the Azure Portal.
+
+Navigate to your destination blob container.
+
+Confirm that the VHD file now appears in the blob container
+
+Upon completion, the VHD file is available in your final destination (and optionally template) storage account, ready for use in NSS VM deployment.
 
 Please reach out to us in the comments if you have any questions.
 
@@ -70844,301 +71138,4 @@ FAQ
 Copyright 2008-2026 Zscaler
 
 Zscaler Academy is coming to New York and Chicago on April 16!
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000APdAaJCQV/we-are-coming-to-bangalore-on-april-18-join-us","lastmod":"2024-04-03T18:23:25.000Z","id":"0D54u0000APdAaJCQV"} -->
-## We are coming to Bangalore on April 18. Join us!
-
-- Source: https://community.zscaler.com/s/question/0D54u0000APdAaJCQV/we-are-coming-to-bangalore-on-april-18-join-us
-- Type: Q&A
-- Last activity: 2024-04-03T18:23:25.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-Training Events
-
-Deepti Gupta
-
-(Employee) asked a question.
-
-April 3, 2024 at 6:23 PM
-
-We are coming to Bangalore on April 18. Join us!
-
-Are you all set to attend the in-person training happening in Bangalore on April 18? It is a great opportunity to get trained in the Zscaler for Users- Essentials by our expert instructors and boost your expertise to leverage Zscaler's capabilities. Hurry up and register now! Only a few seats left.
-
-https://lnkd.in/gUVnApe5
-
-Training Events
-
-243 views
-
-Log In to Answer
-
-Associated Tags
-
-No tags associated with this post!!
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-No posts to show.
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-We are coming to Bangalore on April 18. Join us!
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000APdAkACQV/zscaler-for-usersessentials-inperson-training-happening-in-chicago-april-16","lastmod":"2024-04-03T18:24:59.000Z","id":"0D54u0000APdAkACQV"} -->
-## Zscaler for Users-Essentials in-person training happening in Chicago- April 16!
-
-- Source: https://community.zscaler.com/s/question/0D54u0000APdAkACQV/zscaler-for-usersessentials-inperson-training-happening-in-chicago-april-16
-- Type: Q&A
-- Last activity: 2024-04-03T18:24:59.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-Training Events
-
-Deepti Gupta
-
-(Employee) asked a question.
-
-April 3, 2024 at 6:24 PM
-
-Zscaler for Users-Essentials in-person training happening in Chicago- April 16!
-
-We are coming to Chicago very soon. Don't forget to book your seat for the in-person hands-on lab on Zscaler for Users-Essentials led by our experts. Register now!
-
-https://lnkd.in/gUVnApe5
-
-Training Events
-
-246 views
-
-Log In to Answer
-
-Associated Tags
-
-No tags associated with this post!!
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-No posts to show.
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-Zscaler for Users-Essentials in-person training happening in Chicago- April 16!
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000AQReJHCQ1/not-sure-about-taking-the-zdta-certification-yet","lastmod":"2024-04-12T14:09:55.000Z","id":"0D54u0000AQReJHCQ1"} -->
-## Not sure about taking the ZDTA certification yet?
-
-- Source: https://community.zscaler.com/s/question/0D54u0000AQReJHCQ1/not-sure-about-taking-the-zdta-certification-yet
-- Type: Q&A
-- Last activity: 2024-04-12T14:09:55.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-Training Portfolio
-
-Deepti Gupta
-
-(Employee) asked a question.
-
-April 12, 2024 at 2:09 PM
-
-Not sure about taking the ZDTA certification yet?
-
-The Zscaler Digital Transformation Administrator Certification exam helps you focus on practical skills. The exam emphasises real-world scenarios, ensuring you have the practical knowledge to implement Zscaler solutions effectively. This is just one more reason to get certified now.
-
-Know more
-
-Training Portfolio
-
-277 views
-
-Log In to Answer
-
-Associated Tags
-
-No tags associated with this post!!
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-No posts to show.
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-Not sure about taking the ZDTA certification yet?
 <!-- /ZS-POST -->

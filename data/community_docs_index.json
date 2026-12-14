@@ -1,6 +1,6 @@
 {
  "fetch_mode": "prerender",
- "generated_at": "2026-12-07T14:05:27Z",
+ "generated_at": "2026-12-14T19:56:26Z",
  "posts": {
   "https://community.zscaler.com/s/Articles/aSmPJ000009yj3V0AQ/exciting-news-new-content-types-now-available-on-zenith-community": {
    "category": "platform",
@@ -133,6 +133,13 @@
    "hash": "16e3ce88bae5d5e0",
    "lastmod": "2025-08-30T09:34:25.000Z",
    "title": "This Labor Day, invest in yourself. 🚀",
+   "type": "zenith_article__c"
+  },
+  "https://community.zscaler.com/s/Articles/aSmPJ00000FP1gD0AT/50-off-edu200-edu202-learning-paths-this-labor-day": {
+   "category": "zdx",
+   "hash": "a4e67eed132434cd",
+   "lastmod": "2025-08-31T14:05:59.000Z",
+   "title": "Last Edited: 08/31/2025",
    "type": "zenith_article__c"
   },
   "https://community.zscaler.com/s/Articles/aSmPJ00000FSLVV0A5/zscaler-pulse-apple-zero-day-support": {
@@ -2851,6 +2858,20 @@
    "title": "Fear No Block: The Zero-Downtime Guide to Enforcing Microsegmentation",
    "type": "zenith_article__c"
   },
+  "https://community.zscaler.com/s/Articles/aSmPJ00000GfY7l0AF/zero-trust-branch": {
+   "category": "zpa",
+   "hash": "93f5690149602fa6",
+   "lastmod": "2026-12-07T16:11:55.000Z",
+   "title": "Zero Trust Branch",
+   "type": "zenith_article__c"
+  },
+  "https://community.zscaler.com/s/Articles/aSmPJ00000GfZbh0AF/ai-data-security-agentic-governance-strategy-ep-16": {
+   "category": "platform",
+   "hash": "a3e5dc75ffae8ff2",
+   "lastmod": "2026-12-09T16:42:13.000Z",
+   "title": "AI Data Security & Agentic Governance Strategy | Ep. 16",
+   "type": "zenith_article__c"
+  },
   "https://community.zscaler.com/s/Blogs/aSnPJ00000000b70AA/zscaler-certification-at-pub-sec-in-march": {
    "category": "platform",
    "hash": "8633d81ea7f79560",
@@ -5488,6 +5509,13 @@
    "hash": "8fc721200b2ce826",
    "lastmod": "2026-11-30T21:24:19.000Z",
    "title": "Evolving with Zero Trust: Meet Certified Champion Raj Khatri",
+   "type": "zenith_blog__c"
+  },
+  "https://community.zscaler.com/s/Blogs/aSnPJ0000000kAv0AI/zscaler-certification-faq-policy-exam-guide": {
+   "category": "zdx",
+   "hash": "cc312c0b24c7a063",
+   "lastmod": "2026-12-10T17:06:44.000Z",
+   "title": "Last Edited: 9h ago",
    "type": "zenith_blog__c"
   },
   "https://community.zscaler.com/s/Guides/aSoPJ0000000E6D0AU/welcome-to-zscaler-cellular": {
@@ -8421,6 +8449,20 @@
    "hash": "c1f3418252ec4c1f",
    "lastmod": "2026-12-04T10:16:38.000Z",
    "title": "Performing a Penetration Test/assessment for ZPA or Zscaler Products",
+   "type": "zenith_guide__c"
+  },
+  "https://community.zscaler.com/s/Guides/aSoPJ0000006zGv0AI/copying-the-azure-nss-vhd-file-using-powershell-scripts": {
+   "category": "api",
+   "hash": "37618d6c7e4aa53e",
+   "lastmod": "2026-12-07T16:11:31.000Z",
+   "title": "Copying the Azure NSS VHD File Using Powershell Scripts",
+   "type": "zenith_guide__c"
+  },
+  "https://community.zscaler.com/s/Guides/aSoPJ0000006zK90AI/copying-the-azure-nss-vhd-file-using-azure-storage-explorer": {
+   "category": "platform",
+   "hash": "2e6e125e35470d9a",
+   "lastmod": "2026-12-07T16:11:27.000Z",
+   "title": "Copying the Azure NSS VHD File Using Azure Storage Explorer",
    "type": "zenith_guide__c"
   },
   "https://community.zscaler.com/s/Guides/aSoPJ0000006zLl0AI/how-to-configure-an-idm-dictionary-and-engine-for-endpoint-dlp": {
@@ -22600,8 +22642,8 @@
   },
   "https://community.zscaler.com/s/question/0D54u0000ARS9KzCQL/fundamentals-of-cybersecurity-edu102": {
    "category": "platform",
-   "hash": "d870749879682ddc",
-   "lastmod": "2024-07-17T12:11:17.000Z",
+   "hash": "9690df4e8721f9c9",
+   "lastmod": "2026-12-07T17:00:23.000Z",
    "title": "Fundamentals of Cybersecurity (EDU-102)",
    "type": "question"
   },
@@ -25743,8 +25785,8 @@
   },
   "https://community.zscaler.com/s/question/0D5PJ00000e4WrF0AU/dlp-in-zscaler": {
    "category": "zia",
-   "hash": "9421c6e2aa777dc7",
-   "lastmod": "2025-09-04T12:02:28.000Z",
+   "hash": "2292e747eda9ca01",
+   "lastmod": "2026-12-09T11:44:17.000Z",
    "title": "DLP in ZScaler",
    "type": "question"
   },
@@ -27038,8 +27080,8 @@
   },
   "https://community.zscaler.com/s/question/0D5PJ00000zAVVt0AO/zcc-v-48-macos-golden-gate-testing": {
    "category": "zcc",
-   "hash": "0f1064d14cc7dbf9",
-   "lastmod": "2026-12-07T00:21:57.000Z",
+   "hash": "cf5d7220d5e6c9d5",
+   "lastmod": "2026-12-07T16:12:35.000Z",
    "title": "ZCC v 4.8 + MacOS Golden Gate testing",
    "type": "question"
   },
@@ -27220,8 +27262,8 @@
   },
   "https://community.zscaler.com/s/question/0D5PJ0000143lUL0AY/disable-authenticate-early-option-in-zcc": {
    "category": "zcc",
-   "hash": "b13bf2aa0a9d78db",
-   "lastmod": "2026-12-07T00:25:54.000Z",
+   "hash": "e5aeac4674bd7527",
+   "lastmod": "2026-12-07T16:12:27.000Z",
    "title": "Disable \"Authenticate Early\" option in ZCC",
    "type": "question"
   },
@@ -27269,15 +27311,15 @@
   },
   "https://community.zscaler.com/s/question/0D5PJ000014nqXU0AY/oneapi-credentials-for-the-zscaler-mcp-server": {
    "category": "api",
-   "hash": "c8a8eaa1e4faf54e",
-   "lastmod": "2026-10-28T05:01:09.000Z",
+   "hash": "27f19db84e9c1a1b",
+   "lastmod": "2026-12-09T21:06:49.000Z",
    "title": "OneAPI credentials for the Zscaler MCP Server",
    "type": "question"
   },
   "https://community.zscaler.com/s/question/0D5PJ000014tAlW0AU/client-connector-posture-type-using-process-check": {
    "category": "zcc",
-   "hash": "0066e4488726cb8f",
-   "lastmod": "2026-10-22T17:05:11.000Z",
+   "hash": "c8314f1aff1b91eb",
+   "lastmod": "2026-12-08T00:34:05.000Z",
    "title": "Client Connector: Posture Type using Process Check",
    "type": "question"
   },
@@ -27353,9 +27395,44 @@
   },
   "https://community.zscaler.com/s/question/0D5PJ000017QoFs0AK/zpa-browser-access-unable-to-view-and-open-files-on-sharepoint": {
    "category": "zpa",
-   "hash": "e765153816f48a0f",
-   "lastmod": "2026-12-07T00:59:12.000Z",
+   "hash": "99403a7e8ba2c491",
+   "lastmod": "2026-12-07T13:04:30.000Z",
    "title": "ZPA Browser Access - unable to view and open files on Sharepoint",
+   "type": "question"
+  },
+  "https://community.zscaler.com/s/question/0D5PJ000017hh2X0AQ/zcc-for-mobile-devices-best-practices-and-recommendations": {
+   "category": "zcc",
+   "hash": "2eb85a34d943d2b2",
+   "lastmod": "2026-12-10T04:00:31.000Z",
+   "title": "ZCC for Mobile Devices - best practices and recommendations",
+   "type": "question"
+  },
+  "https://community.zscaler.com/s/question/0D5PJ000017jp6q0AA/ssm-agent-in-aws": {
+   "category": "zia",
+   "hash": "cc7eb5a3d705681e",
+   "lastmod": "2026-12-08T00:44:57.000Z",
+   "title": "SSM Agent in AWS",
+   "type": "question"
+  },
+  "https://community.zscaler.com/s/question/0D5PJ000017nbyC0AQ/idea-for-support-portal": {
+   "category": "zcc",
+   "hash": "65209b24a840535e",
+   "lastmod": "2026-12-11T14:53:32.000Z",
+   "title": "Idea for support portal",
+   "type": "question"
+  },
+  "https://community.zscaler.com/s/question/0D5PJ000017pkme0AA/zcc-v5001320": {
+   "category": "zcc",
+   "hash": "f08b3987ed300871",
+   "lastmod": "2026-12-09T15:02:51.000Z",
+   "title": "ZCC V5.0.0.1320",
+   "type": "question"
+  },
+  "https://community.zscaler.com/s/question/0D5PJ000017y4Na0AI/zero-trust-branch-licensing": {
+   "category": "platform",
+   "hash": "f30da96c6352bc0d",
+   "lastmod": "2026-12-11T16:10:30.000Z",
+   "title": "Zero Trust branch licensing",
    "type": "question"
   }
  },

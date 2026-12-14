@@ -1,8 +1,8 @@
 # Zscaler Zenith Community — ZCC — Zscaler Client Connector (part 4)
 
 Source: https://community.zscaler.com
-Generated: 2026-12-07 14:05 UTC
-Posts in this file: 61
+Generated: 2026-12-14 19:56 UTC
+Posts in this file: 64
 
 > これはユーザー投稿のコミュニティフォーラムの内容であり、Zscaler の公式ドキュメントではない。
 
@@ -14186,12 +14186,12 @@ On-demand ZCC/ZPA for 3rd Party Vendors
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000zAVVt0AO/zcc-v-48-macos-golden-gate-testing","lastmod":"2026-12-07T00:21:57.000Z","id":"0D5PJ00000zAVVt0AO"} -->
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000zAVVt0AO/zcc-v-48-macos-golden-gate-testing","lastmod":"2026-12-07T16:12:35.000Z","id":"0D5PJ00000zAVVt0AO"} -->
 ## ZCC v 4.8 + MacOS Golden Gate testing
 
 - Source: https://community.zscaler.com/s/question/0D5PJ00000zAVVt0AO/zcc-v-48-macos-golden-gate-testing
 - Type: Q&A
-- Last activity: 2026-12-07T00:21:57.000Z
+- Last activity: 2026-12-07T16:12:35.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 Client Connector
@@ -14875,12 +14875,12 @@ ZCC vs GRE performance for ZIA
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ0000143lUL0AY/disable-authenticate-early-option-in-zcc","lastmod":"2026-12-07T00:25:54.000Z","id":"0D5PJ0000143lUL0AY"} -->
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ0000143lUL0AY/disable-authenticate-early-option-in-zcc","lastmod":"2026-12-07T16:12:27.000Z","id":"0D5PJ0000143lUL0AY"} -->
 ## Disable "Authenticate Early" option in ZCC
 
 - Source: https://community.zscaler.com/s/question/0D5PJ0000143lUL0AY/disable-authenticate-early-option-in-zcc
 - Type: Q&A
-- Last activity: 2026-12-07T00:25:54.000Z
+- Last activity: 2026-12-07T16:12:27.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 Client Connector
@@ -14889,7 +14889,7 @@ to-ol-r
 
 (Prospect) asked a question
 
-Edited October 10, 2026 at 1:49 AM
+October 8, 2026 at 10:20 AM
 
 Disable "Authenticate Early" option in ZCC
 
@@ -14905,9 +14905,17 @@ Andres Garcia
 
 (Employee)
 
-1 month ago
+2 months ago
 
 No. The “Authenticate Early” control can’t be hidden or disabled through a supported ZCC setting.
+
+Arun Goyal
+
+(Employee)
+
+4 days ago
+
+As of today, No, The "Authenticate Early" option in Zscaler Client Connectoris a built-in UI element in both the Private Access tab and the system tray Quick Actions menu that cannot be hidden, disabled, or removed via App Profiles or installation parameters; however, you can control and suppress the associated ZPA pre-expiration pop-up notifications and enable silent background ZPA reauthentication so users never need to interact with it.
 
 Associated Tags
 
@@ -14935,9 +14943,9 @@ Client Connector
 
 cburge97
 
-3,117
+3,147
 
-3117 Views
+3147 Views
 
 0 Likes
 
@@ -14957,9 +14965,9 @@ Client Connector
 
 Mk001
 
-1,544
+1,571
 
-1544 Views
+1571 Views
 
 0 Likes
 
@@ -14977,9 +14985,9 @@ Client Connector
 
 hukel
 
-854
+878
 
-854 Views
+878 Views
 
 0 Likes
 
@@ -14997,9 +15005,9 @@ Client Connector
 
 brad
 
-4,046
+4,093
 
-4046 Views
+4093 Views
 
 0 Likes
 
@@ -15082,12 +15090,12 @@ Disable "Authenticate Early" option in ZCC
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000014tAlW0AU/client-connector-posture-type-using-process-check","lastmod":"2026-10-22T17:05:11.000Z","id":"0D5PJ000014tAlW0AU"} -->
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000014tAlW0AU/client-connector-posture-type-using-process-check","lastmod":"2026-12-08T00:34:05.000Z","id":"0D5PJ000014tAlW0AU"} -->
 ## Client Connector: Posture Type using Process Check
 
 - Source: https://community.zscaler.com/s/question/0D5PJ000014tAlW0AU/client-connector-posture-type-using-process-check
 - Type: Q&A
-- Last activity: 2026-10-22T17:05:11.000Z
+- Last activity: 2026-12-08T00:34:05.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 ZPA - Posture
@@ -15096,7 +15104,7 @@ sam.mohan
 
 (Prospect) asked a question
 
-Edited 12h ago
+October 21, 2026 at 9:03 AM
 
 Client Connector: Posture Type using Process Check
 
@@ -15119,6 +15127,32 @@ binaries appear to receive new certificates almost daily, causing the certificat
 Appreciate if someone could clarify them.
 
 ZPA - Posture
+
+Arun Goyal
+
+(Employee)
+
+3 days ago
+
+Hi Sam,
+
+For binaries with multiple issuers, ideally you should enter the multiple thumbprints.
+
+*Configuring Comma-Separated Thumbprints in a Single Process Check Profile:*
+
+•Navigate to *Zscaler Admin Console (Experience Center) > Infrastructure > Client Connector > Device Posture > Add Device Posture* (or Legacy ZCC Portal: *Administration > Device Posture > Add Device Posture*).
+
+•Select *Platform: Windows* (or macOS/Linux) and *Posture Type: Process Check*.
+
+•In *Process Path*, enter the full path without quotes (e.g., C:\Program Files\Vendor\App\agent.exe).
+
+•In *Signer Certificate Thumbprint*, enter each 40-character hexadecimal SHA-1 thumbprint separated by a comma with no spaces or colons (e.g., 226facbdc52c7a6f7e4e140cba0e2ef4ac5e60dc,678abc123def456789012345678901234567890a).
+
+For the 2nd case, since its a short-lived certificate, you cant match against the thumprint. You can look at other alternatives for posture check such as:
+
+•*Use Registry Key or File Path Posture Check Instead of Process Check:* Navigate to *Infrastructure > Client Connector > Device Posture > Add Device Posture* and configure a *Registry Key* check (validating the application's service state or installation keys under HKLM\SYSTEM\CurrentControlSet\Services\...) or a *File Path* check. Unlike Process Check, File Path and Registry Key checks do not require a static leaf certificate thumbprint.
+
+•*Use CrowdStrike / SentinelOne / Carbon Black / Microsoft Defender Native Posture Types (If Applicable):* If the binary is a supported EDR agent, use the dedicated vendor posture type in *Device Posture* rather than a generic Process Check.
 
 Associated Tags
 
@@ -15205,4 +15239,677 @@ FAQ
 Copyright 2008-2026 Zscaler
 
 Client Connector: Posture Type using Process Check
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000017hh2X0AQ/zcc-for-mobile-devices-best-practices-and-recommendations","lastmod":"2026-12-10T04:00:31.000Z","id":"0D5PJ000017hh2X0AQ"} -->
+## ZCC for Mobile Devices - best practices and recommendations
+
+- Source: https://community.zscaler.com/s/question/0D5PJ000017hh2X0AQ/zcc-for-mobile-devices-best-practices-and-recommendations
+- Type: Q&A
+- Last activity: 2026-12-10T04:00:31.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Client Connector
+
+Raj909
+
+(Customer) asked a question
+
+December 7, 2026 at 2:21 PM
+
+ZCC for Mobile Devices - best practices and recommendations
+
+We are looking to expand ZCC to mobile devices (iOS & Android) and would like to know how you've tailored policies, especially with respect to SSL inspection and blocking of threats.   Certificate pinning is a big issue which bypasses required.
+
+Any recommendations, gotchas, etc..  would love to hear.
+
+Thanks
+
+Client Connector
+
+Arun Goyal
+
+(Employee)
+
+4h ago
+
+When expanding Zscaler Client Connector (ZCC) to iOS and Android devices, Zscaler's recommended best practice is to deploy ZCC and the Zscaler Root CA via MDM/UEM,
+
+initially disable SSL Inspection for mobile traffic (or scope it strictly to a pilot group)*
+
+, rely on ZIA Threat Protection, DNS Control, and Firewall policies for baseline mobile protection, and selectively enable mobile SSL Inspection alongside dedicated Certificate Pinning bypasses once application behavior is baselined.
+
+You could look into following the below steps:
+
+•*Step 1 — Deploy Root CA & ZCC via MDM (Intune / Jamf / Workspace ONE):*
+
+•Download your Zscaler Root CA (or custom intermediate CA root) from *Zscaler Admin Console (Experience Center) > Internet Access > Resources > SSL Intermediate Certificate* (or Legacy ZIA Portal: *Administration > SSL Certificate*) and push it as a *Trusted Certificate* profile via MDM.
+
+•Push ZCC with managed app config parameters (cloudName, userDomain, strictEnforcement) and configure *Excluded URLs* in the MDM VPN payload for your IdP login domains, MDM servers, and
+
+authsp.prod.zpath.net
+
+(if using ZPA) so enrollment and reauthentication never deadlock under Strict Enforcement.
+
+•*Step 2 — Configure Mobile App Profiles (iOS & Android):*
+
+•Navigate to *Infrastructure > Client Connector > iOS > App Profiles* and *Infrastructure > Client Connector > Android > App Profiles* (or Legacy ZCC Portal: *App Profiles > iOS / Android*).
+
+•For Android, enable *Bypass Traffic for MMS Applications* (and configure any required package-level *Custom Application Bypass* entries for internal/pinned Android apps so they bypass the local ZCC VPN tunnel if necessary).
+
+•Enable *Captive Portal Detection* so mobile users on hotel/airport Wi-Fi can complete splash-page authentication before ZCC enforces tunneling.
+
+•*Step 3 — Tailor ZIA SSL Inspection Policies Using Device Groups:*
+
+•Navigate to *Internet Access > Policy > SSL/TLS Inspection* (or Legacy ZIA Portal: *Policy > SSL Inspection*).
+
+•Ensure the *Policy for Zscaler Client Connector* toggle is enabled for mobile platforms only when you are ready to inspect.
+
+•Create a high-priority SSL Inspection rule scoped to *Device Groups: iOS, Android* paired with a Custom URL Category containing known certificate-pinned mobile domains (Apple iOS system endpoints, mobile app APIs, UCaaS) and Cloud Applications, with Action set to *Do Not Inspect* and *Evaluate Other Policies*.
+
+•Verify the predefined *Zscaler Recommended Exemptions* rule is enabled (logs will show _"Not inspected because of Zscaler best practices"_).
+
+•_Gotcha to Watch Out For:_ In your general ZIA SSL Inspection rule, avoid enabling *Block Undecryptable Traffic* for mobile Device Groups, as pinned or non-standard TLS mobile app flows will be hard-blocked rather than gracefully bypassed.
+
+•*Step 4 — Inspect Web Insights Logs During Pilot Rollout:*
+
+•During Phase 1 pilot testing, filter *Analytics > Internet & SaaS > Web Insights Logs* by *Device Group (iOS / Android)* and check the *Client SSL Handshake Failure Reason* and *SSL Policy Reason* columns to proactively spot and exempt newly discovered pinned mobile app FQDNs before broad deployment.
+
+Have a go through this article (https://help.zscaler.com/zia/certificate-pinning-and-ssltls-inspection) which has a comprehensive list of most used certificate-pinned applications that you could look into creating a custom URL category and bypassing SSL Inspection for.
+
+Associated Tags
+
+ios
+
+android
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+7/7/2020
+
+at
+
+04:05 AM
+
+Z-App -8 Network Error when users log in on Windows 10
+
+Client Connector
+
+cburge97
+
+3,139
+
+3139 Views
+
+0 Likes
+
+11
+
+11 Comments
+
+7/3/2020
+
+at
+
+11:55 AM
+
+ZAPP intune deployment
+
+Client Connector
+
+Mk001
+
+1,562
+
+1562 Views
+
+0 Likes
+
+4 Comments
+
+1/28/2021
+
+at
+
+03:42 PM
+
+Compare ezAgent and ZCC - when to use which?
+
+Client Connector
+
+hukel
+
+869
+
+869 Views
+
+0 Likes
+
+2 Comments
+
+8/18/2020
+
+at
+
+12:15 PM
+
+MacOS Zscaler App Log Location
+
+Client Connector
+
+brad
+
+4,083
+
+4083 Views
+
+0 Likes
+
+2 Comments
+
+3/7/2022
+
+at
+
+03:41 PM
+
+Can a User with multiple devices use them simultaneously whilst logged in using that same single account
+
+Client Connector
+
+michael.makombe
+
+4 Views
+
+0 Likes
+
+12
+
+12 Comments
+
+See More >>
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+ZCC for Mobile Devices - best practices and recommendations
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000017nbyC0AQ/idea-for-support-portal","lastmod":"2026-12-11T14:53:32.000Z","id":"0D5PJ000017nbyC0AQ"} -->
+## Idea for support portal
+
+- Source: https://community.zscaler.com/s/question/0D5PJ000017nbyC0AQ/idea-for-support-portal
+- Type: Q&A
+- Last activity: 2026-12-11T14:53:32.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Client Connector
+
+kerry_knight_wwg
+
+(Customer) asked a question
+
+December 9, 2026 at 1:42 AM
+
+Idea for support portal
+
+Users have the ability to automatically upload log files, and admins can also request them through the portal.
+
+But, they are encrypted and as admins we can't do anything directly with them, without assistance from support.
+
+Would it be possible to add an AI feature to these uploaded logs? Let us do a chat like session against the encrypted log files.
+
+Like "User is having issues with the site
+
+chatgpt.com
+
+in last two hours, do the logs identify any issues?"
+
+"User is seeing disconnections in last 24 hours, any indicators of a cause?"
+
+Client Connector
+
+Ben_Garrison
+
+(Employee)
+
+21h ago
+
+If I am not mistaken I think ZDX can already do this before uploading the logs to support.
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+7/7/2020
+
+at
+
+04:05 AM
+
+Z-App -8 Network Error when users log in on Windows 10
+
+Client Connector
+
+cburge97
+
+3,143
+
+3143 Views
+
+0 Likes
+
+11
+
+11 Comments
+
+7/3/2020
+
+at
+
+11:55 AM
+
+ZAPP intune deployment
+
+Client Connector
+
+Mk001
+
+1,565
+
+1565 Views
+
+0 Likes
+
+4 Comments
+
+1/28/2021
+
+at
+
+03:42 PM
+
+Compare ezAgent and ZCC - when to use which?
+
+Client Connector
+
+hukel
+
+870
+
+870 Views
+
+0 Likes
+
+2 Comments
+
+8/18/2020
+
+at
+
+12:15 PM
+
+MacOS Zscaler App Log Location
+
+Client Connector
+
+brad
+
+4,085
+
+4085 Views
+
+0 Likes
+
+2 Comments
+
+3/7/2022
+
+at
+
+03:41 PM
+
+Can a User with multiple devices use them simultaneously whilst logged in using that same single account
+
+Client Connector
+
+michael.makombe
+
+4 Views
+
+0 Likes
+
+12
+
+12 Comments
+
+See More >>
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Idea for support portal
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000017pkme0AA/zcc-v5001320","lastmod":"2026-12-09T15:02:51.000Z","id":"0D5PJ000017pkme0AA"} -->
+## ZCC V5.0.0.1320
+
+- Source: https://community.zscaler.com/s/question/0D5PJ000017pkme0AA/zcc-v5001320
+- Type: Q&A
+- Last activity: 2026-12-09T15:02:51.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Client Connector
+
+Middle_Dependent7134
+
+(Customer) asked a question
+
+December 9, 2026 at 2:29 PM
+
+ZCC V5.0.0.1320
+
+So we recently, inadvertently, deployed this major update to around 250 Win11Ent laptops, mostly with ill-effect. Fast forward a few hours and we start getting noise from the shop floor file transfers are failing.
+
+Narrowed the issue down to files <4MiB would copy fine from laptop to an Azure VM file share (not storage account) via our Sonicwalls. Any, literally *any* file above 4MiB would result in peculiar Windows errors suggesting the network resource was not available. Yet, two mins before, a 3.5MiB file copied fine, as did countless others. Above 4...forget it.
+
+Prior to the major ZCC update, the fleet of laptops were all on V4.10.0.496 with no ill-effects copying any size file over the same network path - Windows11Ent -> Aruba APs (with Clearpass auth) -> Sonicwalls -> vpn -> Azure -> VM.
+
+Anyone clueful enough behind the scenes to have a deeper understanding of what could've been changed in the connector client? I did try a test traffic forwarding policy to use the 'new' Z-Tunnel 2.0 config, since the advanced config of 2.0 allows you to specify DTLS timeouts and MTU values.
+
+Tried a combination of settings, to no avail. Each file copy process goes into error approximately 9 seconds each time, irrespective of how large the file is above 4MiB.
+
+Ideas what to try next, gratefully received.
+
+TIA.
+
+Client Connector
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+7/7/2020
+
+at
+
+04:05 AM
+
+Z-App -8 Network Error when users log in on Windows 10
+
+Client Connector
+
+cburge97
+
+3,143
+
+3143 Views
+
+0 Likes
+
+11
+
+11 Comments
+
+7/3/2020
+
+at
+
+11:55 AM
+
+ZAPP intune deployment
+
+Client Connector
+
+Mk001
+
+1,565
+
+1565 Views
+
+0 Likes
+
+4 Comments
+
+1/28/2021
+
+at
+
+03:42 PM
+
+Compare ezAgent and ZCC - when to use which?
+
+Client Connector
+
+hukel
+
+870
+
+870 Views
+
+0 Likes
+
+2 Comments
+
+8/18/2020
+
+at
+
+12:15 PM
+
+MacOS Zscaler App Log Location
+
+Client Connector
+
+brad
+
+4,085
+
+4085 Views
+
+0 Likes
+
+2 Comments
+
+3/7/2022
+
+at
+
+03:41 PM
+
+Can a User with multiple devices use them simultaneously whilst logged in using that same single account
+
+Client Connector
+
+michael.makombe
+
+4 Views
+
+0 Likes
+
+12
+
+12 Comments
+
+See More >>
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+ZCC V5.0.0.1320
 <!-- /ZS-POST -->

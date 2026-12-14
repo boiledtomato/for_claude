@@ -1,10 +1,307 @@
 # Zscaler Zenith Community — Platform / 認証 / 管理 / ログ (part 2)
 
 Source: https://community.zscaler.com
-Generated: 2026-12-07 14:05 UTC
-Posts in this file: 139
+Generated: 2026-12-14 19:56 UTC
+Posts in this file: 143
 
 > これはユーザー投稿のコミュニティフォーラムの内容であり、Zscaler の公式ドキュメントではない。
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000APdAaJCQV/we-are-coming-to-bangalore-on-april-18-join-us","lastmod":"2024-04-03T18:23:25.000Z","id":"0D54u0000APdAaJCQV"} -->
+## We are coming to Bangalore on April 18. Join us!
+
+- Source: https://community.zscaler.com/s/question/0D54u0000APdAaJCQV/we-are-coming-to-bangalore-on-april-18-join-us
+- Type: Q&A
+- Last activity: 2024-04-03T18:23:25.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Training Events
+
+Deepti Gupta
+
+(Employee) asked a question.
+
+April 3, 2024 at 6:23 PM
+
+We are coming to Bangalore on April 18. Join us!
+
+Are you all set to attend the in-person training happening in Bangalore on April 18? It is a great opportunity to get trained in the Zscaler for Users- Essentials by our expert instructors and boost your expertise to leverage Zscaler's capabilities. Hurry up and register now! Only a few seats left.
+
+https://lnkd.in/gUVnApe5
+
+Training Events
+
+243 views
+
+Log In to Answer
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+No posts to show.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+We are coming to Bangalore on April 18. Join us!
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000APdAkACQV/zscaler-for-usersessentials-inperson-training-happening-in-chicago-april-16","lastmod":"2024-04-03T18:24:59.000Z","id":"0D54u0000APdAkACQV"} -->
+## Zscaler for Users-Essentials in-person training happening in Chicago- April 16!
+
+- Source: https://community.zscaler.com/s/question/0D54u0000APdAkACQV/zscaler-for-usersessentials-inperson-training-happening-in-chicago-april-16
+- Type: Q&A
+- Last activity: 2024-04-03T18:24:59.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Training Events
+
+Deepti Gupta
+
+(Employee) asked a question.
+
+April 3, 2024 at 6:24 PM
+
+Zscaler for Users-Essentials in-person training happening in Chicago- April 16!
+
+We are coming to Chicago very soon. Don't forget to book your seat for the in-person hands-on lab on Zscaler for Users-Essentials led by our experts. Register now!
+
+https://lnkd.in/gUVnApe5
+
+Training Events
+
+246 views
+
+Log In to Answer
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+No posts to show.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Zscaler for Users-Essentials in-person training happening in Chicago- April 16!
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000AQReJHCQ1/not-sure-about-taking-the-zdta-certification-yet","lastmod":"2024-04-12T14:09:55.000Z","id":"0D54u0000AQReJHCQ1"} -->
+## Not sure about taking the ZDTA certification yet?
+
+- Source: https://community.zscaler.com/s/question/0D54u0000AQReJHCQ1/not-sure-about-taking-the-zdta-certification-yet
+- Type: Q&A
+- Last activity: 2024-04-12T14:09:55.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Training Portfolio
+
+Deepti Gupta
+
+(Employee) asked a question.
+
+April 12, 2024 at 2:09 PM
+
+Not sure about taking the ZDTA certification yet?
+
+The Zscaler Digital Transformation Administrator Certification exam helps you focus on practical skills. The exam emphasises real-world scenarios, ensuring you have the practical knowledge to implement Zscaler solutions effectively. This is just one more reason to get certified now.
+
+Know more
+
+Training Portfolio
+
+277 views
+
+Log In to Answer
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+No posts to show.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Not sure about taking the ZDTA certification yet?
+<!-- /ZS-POST -->
 
 ---
 
@@ -1147,19 +1444,19 @@ Certification
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000ARS9KzCQL/fundamentals-of-cybersecurity-edu102","lastmod":"2024-07-17T12:11:17.000Z","id":"0D54u0000ARS9KzCQL"} -->
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000ARS9KzCQL/fundamentals-of-cybersecurity-edu102","lastmod":"2026-12-07T17:00:23.000Z","id":"0D54u0000ARS9KzCQL"} -->
 ## Fundamentals of Cybersecurity (EDU-102)
 
 - Source: https://community.zscaler.com/s/question/0D54u0000ARS9KzCQL/fundamentals-of-cybersecurity-edu102
 - Type: Q&A
-- Last activity: 2024-07-17T12:11:17.000Z
+- Last activity: 2026-12-07T17:00:23.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 Training Portfolio
 
 radhakishan
 
-(Customer) asked a question.
+(Prospect) asked a question
 
 April 29, 2024 at 6:42 AM
 
@@ -1169,31 +1466,23 @@ is this course free ?
 
 Training Portfolio
 
-2 answers
-
-457 views
-
 Omar
 
-(Customer)
+()
 
-2 years ago
+2y ago
 
 The course is free but the Exam is 1 Credit or 300$.
 
 If you are a Zscaler Partner then most likely you have free credits to use them on the Exam.
 
-3 likes
-
 sanjaey2842
 
-(Customer)
+(Prospect)
 
-2 years ago
+2y ago
 
 how to be zscaler partnet?
-
-Log In to Answer
 
 Associated Tags
 
@@ -24579,4 +24868,199 @@ FAQ
 Copyright 2008-2026 Zscaler
 
 Not able to login for the certification program
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000017y4Na0AI/zero-trust-branch-licensing","lastmod":"2026-12-11T16:10:30.000Z","id":"0D5PJ000017y4Na0AI"} -->
+## Zero Trust branch licensing
+
+- Source: https://community.zscaler.com/s/question/0D5PJ000017y4Na0AI/zero-trust-branch-licensing
+- Type: Q&A
+- Last activity: 2026-12-11T16:10:30.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+ZPA - Authentication
+
+gnanagaya
+
+(Partner) asked a question
+
+December 11, 2026 at 10:26 AM
+
+Zero Trust branch licensing
+
+Hi all,
+
+Is there any documentation link for Zero trust branch licensing? We are migrating an OT application (which requires outbound and Inbound connectivity) currently using VPN to connect to Azure. ZT400 appliance will be used. It is a ZPA application and will require App connector (inside the ZT400). What other licenses are required? We already have a cloud connector operational in Azure.
+
+Thanks for your time.
+
+Gnana.
+
+ZPA - Authentication
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+5/27/2022
+
+at
+
+03:55 PM
+
+ZPA Authentication Timeout
+
+ZPA - Authentication
+
+katlyn.gallo
+
+8 Views
+
+0 Likes
+
+4 Comments
+
+12/18/2021
+
+at
+
+04:06 AM
+
+ZPA Authentication timers
+
+ZPA - Authentication
+
+xavi1
+
+3 Views
+
+0 Likes
+
+4 Comments
+
+10/1/2020
+
+at
+
+02:18 PM
+
+Accessing AWS Workspaces
+
+ZPA - Authentication
+
+Gordon Wright
+
+4,667
+
+4667 Views
+
+0 Likes
+
+5 Comments
+
+8/22/2024
+
+at
+
+08:03 PM
+
+ZPA device authentication
+
+ZPA - Authentication
+
+avshch
+
+852
+
+852 Views
+
+0 Likes
+
+3 Comments
+
+1/28/2025
+
+at
+
+07:02 AM
+
+PSE can't connect to APC
+
+ZPA - Authentication
+
+Vinod Ola
+
+398
+
+398 Views
+
+0 Likes
+
+2 Comments
+
+See More >>
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Zero Trust branch licensing
 <!-- /ZS-POST -->

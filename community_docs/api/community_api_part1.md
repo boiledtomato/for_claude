@@ -1,8 +1,8 @@
 # Zscaler Zenith Community — API / 自動化 (part 1)
 
 Source: https://community.zscaler.com
-Generated: 2026-11-09 12:00 UTC
-Posts in this file: 76
+Generated: 2026-12-14 19:56 UTC
+Posts in this file: 77
 
 > これはユーザー投稿のコミュニティフォーラムの内容であり、Zscaler の公式ドキュメントではない。
 
@@ -3605,6 +3605,363 @@ If the steps are completed successfully, Claude Desktop can start the Zscaler MC
 Read more in the
 
 Zscaler MCP server GitHub repository
+
+Please reach out to us in the comments if you have any questions.
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Guide Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Guides/aSoPJ0000006zGv0AI/copying-the-azure-nss-vhd-file-using-powershell-scripts","lastmod":"2026-12-07T16:11:31.000Z","id":"aSoPJ0000006zGv0AI"} -->
+## Copying the Azure NSS VHD File Using Powershell Scripts
+
+- Source: https://community.zscaler.com/s/Guides/aSoPJ0000006zGv0AI/copying-the-azure-nss-vhd-file-using-powershell-scripts
+- Type: Guide
+- Last activity: 2026-12-07T16:11:31.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Guide Details
+
+Technical Guides
+
+Yashraj Singha
+
+(Employee) posted a Guide
+
+Edited 11h ago
+
+Copying the Azure NSS VHD File Using Powershell Scripts
+
+Note:
+
+Special thanks to
+
+Akshat Sinha
+
+for their contributions to this guide. If you require help with the implementation of your specific configuration, please contact our
+
+Zscaler Deployment Services team for assistance.
+
+_______________________________________________________________________________________
+
+Introduction
+
+This article explains how to copy the Zscaler Nanolog Streaming Service (NSS) virtual hard disk (VHD) file from the Zscaler Azure storage account to your Microsoft Azure storage account by using a PowerShell script. After the copy completes, the script creates an Azure Managed Image from the copied operating system disk.
+
+The blob_copy.ps1 script copies the VHD file (approximately 500 GB) from Zscaler's Azure storage account to a general-purpose storage account that you specify in copyconfig.txt. Once the copy completes, the script creates an Azure Managed Image based on the OS disk.
+
+Storage account requirements
+
+Before you start, create two storage accounts with NSS blob containers in the Azure Portal:
+
+Storage account
+
+Purpose
+
+Template storage account
+
+Keep this on hand if you want to deploy another NSS in the future.
+
+Final destination storage account
+
+Zscaler recommends cloning the VHD file here, since this is the account associated with the VM.
+
+Before you begin
+
+Install the Azure PowerShell modules.
+
+Install-Module -Name Az -Repository PSGallery -Force
+
+Launch PowerShell with administrator privileges. (Run as Administrator)
+
+Allow PowerShell to run unsigned scripts for the current session using below command:
+
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+
+Download the VHD copy package files:
+
+blob_copy.ps1 (
+
+https://help.zscaler.com/downloads/zia/documentation-knowledgebase/analytics/nss/nss-deployment-guides/nss-deployment-guide-microsoft-azure/blob_copy.ps1)
+
+copyconfig.txt (
+
+https://help.zscaler.com/downloads/zia/documentation-knowledgebase/analytics/nss/nss-deployment-guides/nss-deployment-guide-microsoft-azure/copyconfig.txt)
+
+Solution
+
+Prepare the Destination Storage Account
+
+Pre-create (or select) the following in the Azure Portal:
+
+A storage account
+
+A blob container
+
+A location/region
+
+This is where the OS disk VHD file will be copied to.
+
+Populate copyconfig.txt
+
+Open copyconfig.txt and populate the following values:
+
+Value
+
+Description
+
+sastok
+
+Contact Zscaler Support or your account team to receive the SAS token.
+
+store
+
+Destination Azure general-purpose storage account.
+
+name
+
+Prefix for the destination VHD file name.
+
+dest
+
+Destination blob container name in the destination storage account.
+
+rgname
+
+Creates or selects a resource group with this name.
+
+location
+
+The Azure location for the destination container (see table below).
+
+For example (For East US):
+
+osdisk=https://znssprod.blob.core.windows.net/nss/znss_5_2_osdisk.vhd
+
+sastok=?sv=2026-02-06&ss=b&srt=sco&sp=rltf&se=2027-10-31T02:03:47Z&st=2026-10-29T17:48:47Z&spr=https&sig=%2Fubj5WD1WsbV02i2JL%2FdRTpYgHEwcYSqiMzgbtCK3bw%3D
+
+store=
+
+name=
+
+dest=
+
+rgname=
+
+location=centralus
+
+Valid location values:
+
+To get the most current list of supported Azure locations, run:
+
+Get-AzureRmLocation | Format-Table
+
+Location
+
+Display Name
+
+australiacentral
+
+Australia Central
+
+australiacentral2
+
+Australia Central 2
+
+australiaeast
+
+Australia East
+
+australiasoutheast
+
+Australia Southeast
+
+brazilsouth
+
+Brazil South
+
+canadacentral
+
+Canada Central
+
+canadaeast
+
+Canada East
+
+centralindia
+
+Central India
+
+centralus
+
+Central US
+
+eastasia
+
+East Asia
+
+eastus
+
+East US
+
+eastus2
+
+East US 2
+
+francecentral
+
+France Central
+
+francesouth
+
+France South
+
+japaneast
+
+Japan East
+
+japanwest
+
+Japan West
+
+koreacentral
+
+Korea Central
+
+koreasouth
+
+Korea South
+
+northcentralus
+
+North Central US
+
+northeurope
+
+North Europe
+
+southcentralus
+
+South Central US
+
+southeastasia
+
+Southeast Asia
+
+southindia
+
+South India
+
+westus2
+
+West Central US 2
+
+uksouth
+
+UK South
+
+ukwest
+
+UK West
+
+westcentralus
+
+West Central US
+
+westeurope
+
+West Europe
+
+westindia
+
+West India
+
+westus
+
+West US
+
+westus2
+
+West US 2
+
+Run the Script
+
+From the directory containing the downloaded files, run:
+
+powershell.exe .\blob_copy.ps1 '.\copyconfig.txt'
+
+When the Microsoft Azure sign-in window appears, enter your Azure credentials to start the script.
+
+Wait a few minutes for the VHD file to finish copying (the file is approximately 500 GB, so copy time will vary based on your connection and Azure region).
+
+Verify the Copy
+
+Once the script completes successfully, check the destination blob container in the Azure Portal — the copied VHD file should appear there.
+
+At this point, the script has also created an Azure Managed Image based on the copied OS disk, ready for use in deploying your NSS VM.
 
 Please reach out to us in the comments if you have any questions.
 
@@ -12554,19 +12911,19 @@ Planning Ahead: Managing Ubuntu Laptops & Ansible Push Behind Zscaler
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000014nqXU0AY/oneapi-credentials-for-the-zscaler-mcp-server","lastmod":"2026-10-28T05:01:09.000Z","id":"0D5PJ000014nqXU0AY"} -->
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000014nqXU0AY/oneapi-credentials-for-the-zscaler-mcp-server","lastmod":"2026-12-09T21:06:49.000Z","id":"0D5PJ000014nqXU0AY"} -->
 ## OneAPI credentials for the Zscaler MCP Server
 
 - Source: https://community.zscaler.com/s/question/0D5PJ000014nqXU0AY/oneapi-credentials-for-the-zscaler-mcp-server
 - Type: Q&A
-- Last activity: 2026-10-28T05:01:09.000Z
+- Last activity: 2026-12-09T21:06:49.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 skywalker
 
 (Partner) asked a question
 
-Edited 14h ago
+October 20, 2026 at 7:51 AM
 
 OneAPI credentials for the Zscaler MCP Server
 
@@ -12708,9 +13065,9 @@ Misspelled  "Zscaler" Footer in Communication Emails
 
 ozanogur
 
-287
+351
 
-287 Views
+351 Views
 
 3 Likes
 
@@ -12726,9 +13083,9 @@ Direct certain countries to different SE for a URL
 
 danbro185
 
-577
+666
 
-577 Views
+666 Views
 
 1 Like
 

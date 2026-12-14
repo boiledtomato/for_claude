@@ -1,8 +1,8 @@
 # Zscaler Zenith Community — ZDX — Digital Experience Monitoring (part 1)
 
 Source: https://community.zscaler.com
-Generated: 2026-10-12 11:16 UTC
-Posts in this file: 38
+Generated: 2026-12-14 19:56 UTC
+Posts in this file: 40
 
 > これはユーザー投稿のコミュニティフォーラムの内容であり、Zscaler の公式ドキュメントではない。
 
@@ -41,6 +41,109 @@ Hands-on labs + certification = the skills you need to stay ahead.
 👉 Offer valid till September 2. Don’t miss it!
 
 #LaborDayOffer
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Article Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Articles/aSmPJ00000FP1gD0AT/50-off-edu200-edu202-learning-paths-this-labor-day","lastmod":"2025-08-31T14:05:59.000Z","id":"aSmPJ00000FP1gD0AT"} -->
+## Last Edited: 08/31/2025
+
+- Source: https://community.zscaler.com/s/Articles/aSmPJ00000FP1gD0AT/50-off-edu200-edu202-learning-paths-this-labor-day
+- Type: Article
+- Last activity: 2025-08-31T14:05:59.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Article Details
+
+LaborDay
+
+Deepti Gupta
+
+(Employee) posted an Article
+
+Created: 08/31/2025
+
+Last Edited: 08/31/2025
+
+50% off EDU-200 & EDU-202 learning paths, this Labor Day!
+
+Labour Day is about celebrating hard work—and building skills for tomorrow.
+
+We’re giving you 50% off EDU-200 & EDU-202 learning paths (hands-on labs + certification).
+
+Zscaler for Users – Administrator (EDU-200) hands-on labs + ZDTA
+
+Zscaler for Users – Engineer (EDU-202) hands-on labs + ZDTE
+
+Zscaler Digital Experience (EDU-310) hands-on labs + ZDXA
+
+🕒 Limited time only → Secure your spot before Sept 2!
+
+#LaborDay
 
 Associated Tags
 
@@ -1245,6 +1348,139 @@ Join the Next 10K Zero Trust Leaders
 Thank you to every earner, SME, instructor, and community partner who made this landmark possible.
 
 Ready to advance your cloud security career? Explore our study guides, attend a CertJamZ session, and schedule your exam today at the
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Blog Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Blogs/aSnPJ0000000kAv0AI/zscaler-certification-faq-policy-exam-guide","lastmod":"2026-12-10T17:06:44.000Z","id":"aSnPJ0000000kAv0AI"} -->
+## Last Edited: 9h ago
+
+- Source: https://community.zscaler.com/s/Blogs/aSnPJ0000000kAv0AI/zscaler-certification-faq-policy-exam-guide
+- Type: Blog
+- Last activity: 2026-12-10T17:06:44.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Blog Details
+
+Certification
+
+Alejandro Knudsen
+
+(Employee) posted a Blog
+
+Created: 12/10/2026
+
+Last Edited: 9h ago
+
+Zscaler Certification FAQ: Policy & Exam Guide
+
+Preparing for your certification exam? We have compiled quick answers to the most common questions about the
+
+Zscaler Certification Program
+
+so you can focus on studying with clarity.
+
+📌 Quick Answers to Top Exam Questions
+
+What exams are available?
+
+We offer three proctored professional certifications:
+
+Zscaler Digital Transformation Administrator (ZDTA), Zscaler Digital Transformation Engineer (ZDTE), and Zscaler Digital Experience Administrator (ZDXA)
+
+How much do exams cost?
+
+$300 USD per attempt. Registration fees are non-refundable and non-transferable.
+
+Where can I test?
+
+Take your exam in person at a Pearson VUE center or online from home/office using OnVUE proctoring.
+
+How does scoring work?
+
+You’ll receive immediate pass/fail results on screen. If you don't pass, you'll get a section-by-section breakdown showing where to focus before your next attempt.
+
+How long is my certification valid?
+
+All certifications are valid for 2 years. You can recertify starting 90 days before expiration by taking the current exam version.
+
+🚀 3 Quick Steps to Register:
+
+Set up your Zscaler Cyber Academy profile.
+
+Locate your candidate ID (ZCID) sent via email.
+
+Create your Pearson VUE profile using your ZCID and pick your test date.
+
+Download official study guides and blueprints
+
+💬 Join the Conversation:
+
+What was the most surprising or helpful detail you learned when preparing for exam logistics? Drop your questions and tips below!
 
 Associated Tags
 

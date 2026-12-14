@@ -1,8 +1,8 @@
 # Zscaler Zenith Community — ZIA — Internet & SaaS (part 4)
 
 Source: https://community.zscaler.com
-Generated: 2026-12-07 14:05 UTC
-Posts in this file: 182
+Generated: 2026-12-14 19:56 UTC
+Posts in this file: 183
 
 > これはユーザー投稿のコミュニティフォーラムの内容であり、Zscaler の公式ドキュメントではない。
 
@@ -27870,45 +27870,41 @@ WeTransfer not blocked with the cloud app
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000e4WrF0AU/dlp-in-zscaler","lastmod":"2025-09-04T12:02:28.000Z","id":"0D5PJ00000e4WrF0AU"} -->
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000e4WrF0AU/dlp-in-zscaler","lastmod":"2026-12-09T11:44:17.000Z","id":"0D5PJ00000e4WrF0AU"} -->
 ## DLP in ZScaler
 
 - Source: https://community.zscaler.com/s/question/0D5PJ00000e4WrF0AU/dlp-in-zscaler
 - Type: Q&A
-- Last activity: 2025-09-04T12:02:28.000Z
+- Last activity: 2026-12-09T11:44:17.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 Data Classification
 
 TheEnd
 
-(Customer) asked a question.
+(Customer) asked a question
 
-September 2, 2025 at 10:34 PM
+Edited September 4, 2025 at 12:02 PM
 
 DLP in ZScaler
 
-In working with ZScaler, when we set a DLP policy we get the words for that DLP policy but not the tags, etc we're looking for. Has anyone else had this issue, and if so, how did you fix it?
+In working with ZScaler, when we set a DLP policy we get the words for that DLP policy but not the tags, etc we're looking for.  Has anyone else had this issue, and if so, how did you fix it?
 
 Data Classification
-
-3 answers
-
-404 views
 
 Maarten van den Bogaard
 
 (Partner)
 
-10 months ago
+1y ago
 
 Hi there! Zscaler DLP may detect content but not metadata like tags or labels unless properly integrated. If for example you're referring to Microsoft Information Protection labels, could you clarify whether those are the "tags" you're expecting? That may help narrow down the fix.
 
 TheEnd
 
-(Customer)
+(Partner)
 
-10 months ago
+1y ago
 
 Hi Maarten, to begin, we in IT will have to add these labels to any Controlled Information we're looking to have a DLP policy on. Is there a best policy for this? Meaning, does ZScaler perform with one label better over another? I remember with working from Sophos this was the case.
 
@@ -27918,7 +27914,7 @@ Maarten van den Bogaard
 
 (Partner)
 
-10 months ago
+1y ago
 
 In my experience Zscaler works flawlessly with MIP labels if your integration and DLP policy is setup correctly. Once you have MIP integrated with Zscaler you can import labels used on your sensitive data and create DLP Dictionaries with them to use in your DLP Engines, which you can then create a policy with. Keep in mind that SSL inspection must be performed on your traffic for this to work.
 
@@ -27931,8 +27927,6 @@ With Zscaler Client Connector you can also extend DLP to the endpoint, more info
 About Endpoint Data Loss Prevention | Zscaler
 
 I hope this answers your question. If so please mark the answer as best, thank you.
-
-Log In to Answer
 
 Associated Tags
 
@@ -42180,4 +42174,195 @@ FAQ
 Copyright 2008-2026 Zscaler
 
 MS Copilot - Implementing Tenant Restriction
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000017jp6q0AA/ssm-agent-in-aws","lastmod":"2026-12-08T00:44:57.000Z","id":"0D5PJ000017jp6q0AA"} -->
+## SSM Agent in AWS
+
+- Source: https://community.zscaler.com/s/question/0D5PJ000017jp6q0AA/ssm-agent-in-aws
+- Type: Q&A
+- Last activity: 2026-12-08T00:44:57.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+ZIA - Forwarding
+
+zerotrustwarrior
+
+(Customer) asked a question
+
+December 8, 2026 at 12:44 AM
+
+SSM Agent in AWS
+
+Hi,
+
+There are various ssm, ec2messages, ssmmessages endpoints in AWS which are used by the ssm agents on the ec2 of it to be registered with the service.
+
+While I cannot find any evidence from Zscaler or AWS that these endpoints require some sort of bypass from Zscaler, how would i verify such endpoints can still be ssl inspected by ZIA?
+
+ZIA - Forwarding
+
+Associated Tags
+
+aws
+
+ssl
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+2/15/2023
+
+at
+
+10:07 PM
+
+Initial login to Azure VDI gets struck for few minutes with ZCC (Tunnel 2.0)
+
+ZIA - Forwarding
+
+rajk5
+
+3 Views
+
+0 Likes
+
+6 Comments
+
+2/14/2023
+
+at
+
+04:13 PM
+
+Forwarding Port 8443 through GRE Tunnel
+
+ZIA - Forwarding
+
+Omar
+
+9 Views
+
+0 Likes
+
+2 Comments
+
+10/23/2022
+
+at
+
+02:29 PM
+
+PZEN localized content
+
+ZIA - Forwarding
+
+mohammad.rummaneh
+
+3 Views
+
+0 Likes
+
+2 Comments
+
+2/18/2022
+
+at
+
+08:24 AM
+
+Premium DC in China
+
+ZIA - Forwarding
+
+Ezzzzh
+
+6 Views
+
+0 Likes
+
+6 Comments
+
+2/15/2021
+
+at
+
+11:58 PM
+
+Disney Circle + Zscaler blocking internet access
+
+ZIA - Forwarding
+
+JamesK
+
+658
+
+658 Views
+
+0 Likes
+
+5 Comments
+
+See More >>
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+SSM Agent in AWS
 <!-- /ZS-POST -->
