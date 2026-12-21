@@ -120,9 +120,9 @@
   "/aem/release-upgrade-summary-2025": {
    "canonical": "/aem/release-upgrade-summary-2025",
    "category": "exposure_mgmt",
-   "hash": "9e7632338cbcf565",
+   "hash": "e2035aa90e117224",
    "in_bulletins": false,
-   "lastmod": "2026-11-25T06:27Z",
+   "lastmod": "2026-12-19T07:45Z",
    "nid": "1532347",
    "title": "Release Upgrade Summary (2025)"
   },
@@ -354,9 +354,9 @@
   "/agentic-soc/customizing-alert-and-incident-detail-pages": {
    "canonical": "/agentic-soc/customizing-alert-and-incident-detail-pages",
    "category": "other",
-   "hash": "1a718df5f7c53f2c",
+   "hash": "1197beb3f57cbe78",
    "in_bulletins": false,
-   "lastmod": "2026-12-04T13:12Z",
+   "lastmod": "2026-12-16T15:56Z",
    "nid": "1534217",
    "title": "Customizing Incident and Alert Detail Pages"
   },
@@ -372,9 +372,9 @@
   "/agentic-soc/release-upgrade-summary-2026": {
    "canonical": "/agentic-soc/release-upgrade-summary-2026",
    "category": "other",
-   "hash": "044fab2447d7a037",
+   "hash": "eaae42a8901c3f7b",
    "in_bulletins": false,
-   "lastmod": "2026-12-09T06:37Z",
+   "lastmod": "2026-12-19T10:35Z",
    "nid": "1534331",
    "title": "Release Upgrade Summary (2026)"
   },
@@ -390,9 +390,9 @@
   "/agentic-soc/taking-action-incidents": {
    "canonical": "/agentic-soc/taking-action-incidents",
    "category": "other",
-   "hash": "a960b5e76cd11ce0",
+   "hash": "4dcad66fa5eac936",
    "in_bulletins": false,
-   "lastmod": "2026-11-11T08:55Z",
+   "lastmod": "2026-12-16T15:44Z",
    "nid": "1546684",
    "title": "Taking Action on Incidents"
   },
@@ -1695,9 +1695,9 @@
   "/authentication-service/about-attributes": {
    "canonical": "/authentication-service/about-attributes",
    "category": "platform",
-   "hash": "cb435cfc32155bf6",
+   "hash": "cef330ea90f18ea7",
    "in_bulletins": false,
-   "lastmod": "2026-12-01T20:06Z",
+   "lastmod": "2026-12-16T04:38Z",
    "nid": "1499296",
    "title": "About Attributes"
   },
@@ -1731,9 +1731,9 @@
   "/authentication-service/about-authorization-grants": {
    "canonical": "/authentication-service/about-authorization-grants",
    "category": "platform",
-   "hash": "ee40e7517a379d66",
+   "hash": "1a6001d87f18a123",
    "in_bulletins": false,
-   "lastmod": "2026-11-05T20:20Z",
+   "lastmod": "2026-12-16T06:06Z",
    "nid": "1547215",
    "title": "About Authorization Grants"
   },
@@ -1803,9 +1803,9 @@
   "/authentication-service/about-service-entitlements": {
    "canonical": "/authentication-service/about-service-entitlements",
    "category": "platform",
-   "hash": "f5053420ac74f8e4",
+   "hash": "c0d09ddce2d4b9c0",
    "in_bulletins": false,
-   "lastmod": "2026-12-01T20:06Z",
+   "lastmod": "2026-12-16T21:05Z",
    "nid": "1499241",
    "title": "About Service Entitlements"
   },
@@ -1830,18 +1830,18 @@
   "/authentication-service/about-user-groups": {
    "canonical": "/authentication-service/about-user-groups",
    "category": "platform",
-   "hash": "0ae8c78066a6efbf",
+   "hash": "e9fe148dcfb18b27",
    "in_bulletins": false,
-   "lastmod": "2026-10-07T21:06Z",
+   "lastmod": "2026-12-16T19:36Z",
    "nid": "1499111",
    "title": "About User Groups"
   },
   "/authentication-service/about-users": {
    "canonical": "/authentication-service/about-users",
    "category": "platform",
-   "hash": "d9b712568786ace5",
+   "hash": "b813120a2fdd562b",
    "in_bulletins": false,
-   "lastmod": "2026-11-18T19:47Z",
+   "lastmod": "2026-12-16T20:18Z",
    "nid": "1499096",
    "title": "About Users"
   },
@@ -2262,9 +2262,9 @@
   "/authentication-service/release-upgrade-summary-2026": {
    "canonical": "/authentication-service/release-upgrade-summary-2026",
    "category": "platform",
-   "hash": "1f80fd288806fed2",
+   "hash": "0facf5acf630c485",
    "in_bulletins": false,
-   "lastmod": "2026-12-04T07:25Z",
+   "lastmod": "2026-12-15T15:20Z",
    "nid": "1534313",
    "title": "Release Upgrade Summary (2026)"
   },
@@ -3225,9 +3225,9 @@
   "/deception/about-decoy-connectors": {
    "canonical": "/deception/about-decoy-connectors",
    "category": "deception",
-   "hash": "94c1727ceff76e0d",
+   "hash": "b12f322b1648d64d",
    "in_bulletins": false,
-   "lastmod": "2026-12-08T02:09Z",
+   "lastmod": "2026-12-18T06:09Z",
    "nid": "1545665",
    "title": "About Decoy Connectors "
   },
@@ -3369,9 +3369,9 @@
   "/deception/about-orchestration-rules": {
    "canonical": "/deception/about-orchestration-rules",
    "category": "deception",
-   "hash": "61e52515c9d40f38",
+   "hash": "2de74de8feb031e2",
    "in_bulletins": false,
-   "lastmod": "2026-11-17T20:49Z",
+   "lastmod": "2026-12-18T05:27Z",
    "nid": "1545810",
    "title": "About Orchestration Rules"
   },
@@ -3720,9 +3720,9 @@
   "/deception/configuring-browser-lures": {
    "canonical": "/deception/configuring-browser-lures",
    "category": "deception",
-   "hash": "f86f944d90e5acc9",
+   "hash": "98bd62e1ca932012",
    "in_bulletins": false,
-   "lastmod": "2026-12-07T05:09Z",
+   "lastmod": "2026-12-14T07:22Z",
    "nid": "1545697",
    "title": "Configuring Browser Lures"
   },
@@ -4620,9 +4620,9 @@
   "/deception/deploying-endpoint-deception-zscaler-client-connector-windows": {
    "canonical": "/deception/deploying-endpoint-deception-zscaler-client-connector-windows",
    "category": "deception",
-   "hash": "40f6428db0241877",
+   "hash": "3cebaf9f50804279",
    "in_bulletins": false,
-   "lastmod": "2026-12-10T20:45Z",
+   "lastmod": "2026-12-15T06:25Z",
    "nid": "1545800",
    "title": "Deploying Endpoint Deception with Zscaler Client Connector for Windows"
   },
@@ -5502,9 +5502,9 @@
   "/deception/release-upgrade-summary-2026": {
    "canonical": "/deception/release-upgrade-summary-2026",
    "category": "deception",
-   "hash": "bd25cffc3ba45d92",
+   "hash": "c655e9bc13ff6136",
    "in_bulletins": false,
-   "lastmod": "2026-12-07T07:03Z",
+   "lastmod": "2026-12-14T21:00Z",
    "nid": "1545992",
    "title": "Release Upgrade Summary (2026)"
   },
@@ -5637,9 +5637,9 @@
   "/deception/siem-configuration-guide-splunk": {
    "canonical": "/deception/siem-configuration-guide-splunk",
    "category": "deception",
-   "hash": "e4146307a658a51f",
+   "hash": "6b004b4c3bcd99b3",
    "in_bulletins": false,
-   "lastmod": "2026-12-11T04:09Z",
+   "lastmod": "2026-12-13T18:27Z",
    "nid": "1545782",
    "title": "SIEM Configuration Guide for Splunk Enterprise and Cloud Platform"
   },
@@ -5871,9 +5871,9 @@
   "/deception/understanding-zscaler-deception-architecture": {
    "canonical": "/deception/understanding-zscaler-deception-architecture",
    "category": "deception",
-   "hash": "a428c4053a5c9cf4",
+   "hash": "d601d6a91e5c69eb",
    "in_bulletins": false,
-   "lastmod": "2026-09-18T03:01Z",
+   "lastmod": "2026-12-18T06:20Z",
    "nid": "1545655",
    "title": "Understanding the Zscaler Deception Architecture"
   },
@@ -6165,6 +6165,15 @@
    "nid": "1532039",
    "title": "About On-Premises Scanner Integrations"
   },
+  "/dspm/about-premises-service-locations": {
+   "canonical": "/dspm/about-premises-service-locations",
+   "category": "data_security",
+   "hash": "4804653a50d58522",
+   "in_bulletins": false,
+   "lastmod": "2026-12-10T22:59Z",
+   "nid": "1526556",
+   "title": "About On-Premises Service Locations"
+  },
   "/dspm/about-resource-inventory": {
    "canonical": "/dspm/about-resource-inventory",
    "category": "data_security",
@@ -6321,7 +6330,7 @@
   "/dspm/adding-or-deleting-scanner-integration": {
    "canonical": "/dspm/adding-or-deleting-scanner-integration",
    "category": "data_security",
-   "hash": "ebe7d95cb894f940",
+   "hash": "50658c5120a8ad91",
    "in_bulletins": false,
    "lastmod": "2026-09-17T21:14Z",
    "nid": "1532040",
@@ -7136,6 +7145,15 @@
    "lastmod": "2026-10-04T21:59Z",
    "nid": "1477761",
    "title": "Managing Policies"
+  },
+  "/dspm/managing-premises-service-location": {
+   "canonical": "/dspm/managing-premises-service-location",
+   "category": "data_security",
+   "hash": "801bd7db1d809b84",
+   "in_bulletins": false,
+   "lastmod": "2026-12-10T22:53Z",
+   "nid": "1526566",
+   "title": "Managing an On-Premises Service Location"
   },
   "/dspm/managing-regions": {
    "canonical": "/dspm/managing-regions",
@@ -8148,9 +8166,9 @@
   "/identity-protection/release-upgrade-summary-2026": {
    "canonical": "/identity-protection/release-upgrade-summary-2026",
    "category": "exposure_mgmt",
-   "hash": "58a536c6e2bb792a",
+   "hash": "43811beaa885cc82",
    "in_bulletins": false,
-   "lastmod": "2026-11-10T09:55Z",
+   "lastmod": "2026-12-15T03:20Z",
    "nid": "1539537",
    "title": "Release Upgrade Summary (2026)"
   },
@@ -8598,9 +8616,9 @@
   "/legacy-apis/browser-control-policy": {
    "canonical": "/legacy-apis/browser-control-policy",
    "category": "api",
-   "hash": "a3d8a128558d1988",
+   "hash": "c3378cecebd3918c",
    "in_bulletins": false,
-   "lastmod": "2026-07-17T07:06Z",
+   "lastmod": "2026-12-15T22:23Z",
    "nid": "1529818",
    "title": "Secure Browsing"
   },
@@ -8688,9 +8706,9 @@
   "/legacy-apis/cloud-nanolog-streaming-service-nss": {
    "canonical": "/legacy-apis/cloud-nanolog-streaming-service-nss",
    "category": "api",
-   "hash": "c5df16f52c600443",
+   "hash": "9cc4dfe673a48a26",
    "in_bulletins": false,
-   "lastmod": "2026-12-13T06:06Z",
+   "lastmod": "2026-12-20T06:06Z",
    "nid": "1510451",
    "title": "Cloud Nanolog Streaming Service (NSS)"
   },
@@ -9210,9 +9228,9 @@
   "/legacy-apis/data-loss-prevention": {
    "canonical": "/legacy-apis/data-loss-prevention",
    "category": "api",
-   "hash": "ed2bbb3f8aba2611",
+   "hash": "ba61a977b4310b36",
    "in_bulletins": false,
-   "lastmod": "2026-10-16T07:06Z",
+   "lastmod": "2026-12-17T09:00Z",
    "nid": "1402466",
    "title": "Data Loss Prevention"
   },
@@ -9327,9 +9345,9 @@
   "/legacy-apis/endpoint-data-loss-prevention-dlp-policy": {
    "canonical": "/legacy-apis/endpoint-data-loss-prevention-dlp-policy",
    "category": "api",
-   "hash": "93981813ad7e157c",
+   "hash": "a911234dc10f4ee8",
    "in_bulletins": false,
-   "lastmod": "2026-08-23T07:06Z",
+   "lastmod": "2026-12-17T08:08Z",
    "nid": "1541608",
    "title": "Endpoint Data Loss Prevention (DLP) Policy"
   },
@@ -9912,9 +9930,9 @@
   "/legacy-apis/microsegmentation-api-graphql-schema-reference": {
    "canonical": "/legacy-apis/microsegmentation-api-graphql-schema-reference",
    "category": "api",
-   "hash": "d0fd39ef78d74301",
+   "hash": "21a179aa3bbdf653",
    "in_bulletins": false,
-   "lastmod": "2026-02-17T06:06Z",
+   "lastmod": "2026-12-13T20:05Z",
    "nid": "1532673",
    "title": "Microsegmentation API GraphQL Schema Reference"
   },
@@ -10155,9 +10173,9 @@
   "/legacy-apis/outbound-email-dlp-policy": {
    "canonical": "/legacy-apis/outbound-email-dlp-policy",
    "category": "api",
-   "hash": "5f317a5b1b88129b",
+   "hash": "d3664796c6e21e52",
    "in_bulletins": false,
-   "lastmod": "2026-12-06T20:57Z",
+   "lastmod": "2026-12-17T08:36Z",
    "nid": "1541555",
    "title": "Outbound Email DLP Policy"
   },
@@ -10506,9 +10524,9 @@
   "/legacy-apis/saas-security-api": {
    "canonical": "/legacy-apis/saas-security-api",
    "category": "api",
-   "hash": "72bdd20752765108",
+   "hash": "0eeea14683b58fdf",
    "in_bulletins": false,
-   "lastmod": "2026-10-16T07:06Z",
+   "lastmod": "2026-12-17T08:24Z",
    "nid": "1529817",
    "title": "SaaS Security API"
   },
@@ -10965,9 +10983,9 @@
   "/legacy-apis/using-zscaler-microsegmentation-api": {
    "canonical": "/legacy-apis/using-zscaler-microsegmentation-api",
    "category": "api",
-   "hash": "44bb1c0b7db6d125",
+   "hash": "300ba957386bf872",
    "in_bulletins": false,
-   "lastmod": "2026-04-28T07:06Z",
+   "lastmod": "2026-12-13T20:02Z",
    "nid": "1532646",
    "title": "Using Zscaler Microsegmentation API"
   },
@@ -11172,9 +11190,9 @@
   "/logs-fair-use/zdx-logs": {
    "canonical": "/logs-fair-use/zdx-logs",
    "category": "platform",
-   "hash": "22ca47139069d13f",
+   "hash": "786743e0503c151b",
    "in_bulletins": false,
-   "lastmod": "2026-11-19T10:05Z",
+   "lastmod": "2026-12-14T11:51Z",
    "nid": "1390936",
    "title": "ZDX Logs"
   },
@@ -11217,9 +11235,9 @@
   "/logs-fair-use/zia-logs": {
    "canonical": "/logs-fair-use/zia-logs",
    "category": "platform",
-   "hash": "e07dbcf5f24ae3d5",
+   "hash": "689108f40ee99788",
    "in_bulletins": false,
-   "lastmod": "2026-11-19T09:57Z",
+   "lastmod": "2026-12-14T11:56Z",
    "nid": "1391021",
    "title": "ZIA Logs"
   },
@@ -11244,9 +11262,9 @@
   "/logs-fair-use/zpa-logs": {
    "canonical": "/logs-fair-use/zpa-logs",
    "category": "platform",
-   "hash": "c50ed122177b0d19",
+   "hash": "d154a2b96ab6918f",
    "in_bulletins": false,
-   "lastmod": "2026-11-19T10:03Z",
+   "lastmod": "2026-12-15T09:35Z",
    "nid": "1390951",
    "title": "ZPA Logs"
   },
@@ -11775,9 +11793,9 @@
   "/microsegmentation/about-agents": {
    "canonical": "/microsegmentation/about-agents",
    "category": "other",
-   "hash": "86849c040f5d704d",
+   "hash": "c128be18908daf0d",
    "in_bulletins": false,
-   "lastmod": "2026-11-01T23:33Z",
+   "lastmod": "2026-12-18T13:03Z",
    "nid": "1531950",
    "title": "About Agents"
   },
@@ -11811,9 +11829,9 @@
   "/microsegmentation/about-flow-log-aggregations": {
    "canonical": "/microsegmentation/about-flow-log-aggregations",
    "category": "other",
-   "hash": "d3146ac9fa3c9889",
+   "hash": "88b6f24a49ecac75",
    "in_bulletins": false,
-   "lastmod": "2026-11-16T13:24Z",
+   "lastmod": "2026-12-20T06:06Z",
    "nid": "1545453",
    "title": "About Flow Log Aggregations"
   },
@@ -11847,27 +11865,27 @@
   "/microsegmentation/about-ml-recommendations-resource-groups": {
    "canonical": "/microsegmentation/about-ml-recommendations-resource-groups",
    "category": "other",
-   "hash": "0495c68b5b5c07f2",
+   "hash": "ed2946d44abfc918",
    "in_bulletins": false,
-   "lastmod": "2026-11-16T11:52Z",
+   "lastmod": "2026-12-20T06:06Z",
    "nid": "1531949",
    "title": "About ML Recommendations for Resource Groups"
   },
   "/microsegmentation/about-ml-tag-recommendations": {
    "canonical": "/microsegmentation/about-ml-tag-recommendations",
    "category": "other",
-   "hash": "fbfd4279a0c2220a",
+   "hash": "1297170be8154ac5",
    "in_bulletins": false,
-   "lastmod": "2026-11-23T11:37Z",
+   "lastmod": "2026-12-18T12:37Z",
    "nid": "1533997",
    "title": "About ML Tag Recommendations"
   },
   "/microsegmentation/about-perimeter-policies": {
    "canonical": "/microsegmentation/about-perimeter-policies",
    "category": "other",
-   "hash": "3c975569d0cf0cca",
+   "hash": "e1749013a8b672af",
    "in_bulletins": false,
-   "lastmod": "2026-11-11T13:12Z",
+   "lastmod": "2026-12-15T06:06Z",
    "nid": "1543027",
    "title": "About Perimeter Policies"
   },
@@ -11892,18 +11910,18 @@
   "/microsegmentation/about-resources": {
    "canonical": "/microsegmentation/about-resources",
    "category": "other",
-   "hash": "6e62f5ea03dbd0c6",
+   "hash": "a3b22c69d842bd5e",
    "in_bulletins": false,
-   "lastmod": "2026-11-01T23:33Z",
+   "lastmod": "2026-12-18T12:44Z",
    "nid": "1498241",
    "title": "About Resources"
   },
   "/microsegmentation/about-system-resource-groups": {
    "canonical": "/microsegmentation/about-system-resource-groups",
    "category": "other",
-   "hash": "c1ac0c86bee41ece",
+   "hash": "ca1fc61020366340",
    "in_bulletins": false,
-   "lastmod": "2026-11-11T13:24Z",
+   "lastmod": "2026-12-18T12:54Z",
    "nid": "1545488",
    "title": "About System Resource Groups"
   },
@@ -12180,9 +12198,9 @@
   "/microsegmentation/installing-upgrading-agent-manager": {
    "canonical": "/microsegmentation/installing-upgrading-agent-manager",
    "category": "other",
-   "hash": "a6d5d4d5c7b81aa1",
+   "hash": "d228422b6c7eda5a",
    "in_bulletins": false,
-   "lastmod": "2026-11-01T23:33Z",
+   "lastmod": "2026-12-15T09:52Z",
    "nid": "1531951",
    "title": "Installing & Upgrading the Agent Manager"
   },
@@ -12198,11 +12216,20 @@
   "/microsegmentation/release-upgrade-summary-2026": {
    "canonical": "/microsegmentation/release-upgrade-summary-2026",
    "category": "other",
-   "hash": "0176b63402322ed0",
+   "hash": "13f186efa2dddde6",
    "in_bulletins": false,
-   "lastmod": "2026-12-05T16:30Z",
+   "lastmod": "2026-12-18T12:58Z",
    "nid": "1547080",
    "title": "Release Upgrade Summary (2026)"
+  },
+  "/microsegmentation/reviewing-ml-tag-recommendations": {
+   "canonical": "/microsegmentation/reviewing-ml-tag-recommendations",
+   "category": "other",
+   "hash": "4e8aca386406f4ed",
+   "in_bulletins": false,
+   "lastmod": "2026-12-18T12:40Z",
+   "nid": "1547871",
+   "title": "Reviewing ML Tag Recommendations"
   },
   "/microsegmentation/reviewing-policy-recommendations-resource-groups": {
    "canonical": "/microsegmentation/reviewing-policy-recommendations-resource-groups",
@@ -12234,9 +12261,9 @@
   "/microsegmentation/understanding-implicit-policies": {
    "canonical": "/microsegmentation/understanding-implicit-policies",
    "category": "other",
-   "hash": "5d3f8b21b410a6e4",
+   "hash": "d15ec9b2e434bf6b",
    "in_bulletins": false,
-   "lastmod": "2026-11-18T12:05Z",
+   "lastmod": "2026-12-18T12:53Z",
    "nid": "1547278",
    "title": "Understanding Implicit Policies"
   },
@@ -12599,6 +12626,15 @@
    "lastmod": "2026-07-31T07:06Z",
    "nid": "1541189",
    "title": "End-of-Support for the Client Certificate Posture Type for All Android Devices"
+  },
+  "/product-usage-terms/end-support-client-certificate-posture-type-all-android-devices-end-february-2027": {
+   "canonical": "/product-usage-terms/end-support-client-certificate-posture-type-all-android-devices-end-february-2027",
+   "category": "operations",
+   "hash": "e63c25bd79c56522",
+   "in_bulletins": false,
+   "lastmod": "2026-12-15T08:57Z",
+   "nid": "1548150",
+   "title": "End-of-Support for the Client Certificate Posture Type for All Android Devices by the end of February 2027"
   },
   "/product-usage-terms/end-support-cloud-connector-repository-certificate": {
    "canonical": "/product-usage-terms/end-support-cloud-connector-repository-certificate",
@@ -13125,7 +13161,7 @@
   "/risk360/saml-configuration-guide-okta": {
    "canonical": "/risk360/saml-configuration-guide-okta",
    "category": "exposure_mgmt",
-   "hash": "f7b1fa5228246cf1",
+   "hash": "8b763c3f1d18bfb9",
    "in_bulletins": false,
    "lastmod": "2024-07-02T20:03Z",
    "nid": "1463891",
@@ -13458,7 +13494,7 @@
   "/secure-ai-apps-infra/amazon-bedrock-agentcore": {
    "canonical": "/secure-ai-apps-infra/amazon-bedrock-agentcore",
    "category": "ai_security",
-   "hash": "6a77388360818bd9",
+   "hash": "747496f1d4c6bbb7",
    "in_bulletins": false,
    "lastmod": "2026-08-16T19:33Z",
    "nid": "1542865",
@@ -13629,9 +13665,9 @@
   "/secure-ai-apps-infra/managing-inbound-integrations": {
    "canonical": "/secure-ai-apps-infra/managing-inbound-integrations",
    "category": "ai_security",
-   "hash": "80881fff2e3632ce",
+   "hash": "31626f29c5646d4f",
    "in_bulletins": false,
-   "lastmod": "2026-11-25T08:39Z",
+   "lastmod": "2026-12-18T14:30Z",
    "nid": "1547229",
    "title": "Managing Inbound Integrations"
   },
@@ -13665,16 +13701,16 @@
   "/secure-ai-apps-infra/managing-tenant-settings": {
    "canonical": "/secure-ai-apps-infra/managing-tenant-settings",
    "category": "ai_security",
-   "hash": "2f981dfc71de6904",
+   "hash": "b0a88b1827b0426b",
    "in_bulletins": false,
-   "lastmod": "2026-12-10T14:27Z",
+   "lastmod": "2026-12-18T14:36Z",
    "nid": "1541820",
    "title": "Managing Tenant Settings"
   },
   "/secure-ai-apps-infra/microsoft-teams": {
    "canonical": "/secure-ai-apps-infra/microsoft-teams",
    "category": "ai_security",
-   "hash": "7318025e3afbb8fc",
+   "hash": "c5331b3285dfd2d5",
    "in_bulletins": false,
    "lastmod": "2026-08-16T00:13Z",
    "nid": "1542864",
@@ -13737,9 +13773,9 @@
   "/secure-ai-apps-infra/release-upgrade-summary-2026": {
    "canonical": "/secure-ai-apps-infra/release-upgrade-summary-2026",
    "category": "ai_security",
-   "hash": "0a5fb9ab190a3aa8",
+   "hash": "3627bff92b3b4f27",
    "in_bulletins": false,
-   "lastmod": "2026-12-08T04:21Z",
+   "lastmod": "2026-12-18T14:50Z",
    "nid": "1539124",
    "title": "Release Upgrade Summary (2026)"
   },
@@ -14016,9 +14052,9 @@
   "/secure-ai-users/managing-inbound-integrations": {
    "canonical": "/secure-ai-users/managing-inbound-integrations",
    "category": "ai_security",
-   "hash": "55bbc0b0e9d279b8",
+   "hash": "8bad7165b9c94f72",
    "in_bulletins": false,
-   "lastmod": "2026-11-25T08:57Z",
+   "lastmod": "2026-12-18T14:31Z",
    "nid": "1546920",
    "title": "Managing Inbound Integrations"
   },
@@ -14043,9 +14079,9 @@
   "/secure-ai-users/managing-tenant-settings": {
    "canonical": "/secure-ai-users/managing-tenant-settings",
    "category": "ai_security",
-   "hash": "0f9e54a9a06b671b",
+   "hash": "0f95dd2f4949b82b",
    "in_bulletins": false,
-   "lastmod": "2026-12-10T14:26Z",
+   "lastmod": "2026-12-18T14:36Z",
    "nid": "1540885",
    "title": "Managing Tenant Settings"
   },
@@ -14070,9 +14106,9 @@
   "/secure-ai-users/release-upgrade-summary-2026": {
    "canonical": "/secure-ai-users/release-upgrade-summary-2026",
    "category": "ai_security",
-   "hash": "51171536359e5a07",
+   "hash": "c5c445a7cd042a1f",
    "in_bulletins": false,
-   "lastmod": "2026-11-30T07:26Z",
+   "lastmod": "2026-12-18T14:49Z",
    "nid": "1539123",
    "title": "Release Upgrade Summary (2026)"
   },
@@ -14642,6 +14678,15 @@
    "lastmod": "2026-10-27T12:15Z",
    "nid": "1545204",
    "title": "Attribute Reconciliation Default Functions"
+  },
+  "/unified/bookmarking-page": {
+   "canonical": "/unified/bookmarking-page",
+   "category": "platform",
+   "hash": "891bfe2833a479e3",
+   "in_bulletins": false,
+   "lastmod": "2026-12-17T13:58Z",
+   "nid": "1548199",
+   "title": "Bookmarking a Page"
   },
   "/unified/building-queries-and-searching-logs": {
    "canonical": "/unified/building-queries-and-searching-logs",
@@ -15798,9 +15843,9 @@
   "/unified/deploying-outegration-configurations": {
    "canonical": "/unified/deploying-outegration-configurations",
    "category": "platform",
-   "hash": "a2938649d377b74d",
+   "hash": "a9635624646d639d",
    "in_bulletins": false,
-   "lastmod": "2026-12-13T06:06Z",
+   "lastmod": "2026-12-20T06:06Z",
    "nid": "1545218",
    "title": "Deploying Outegration Configurations"
   },
@@ -16041,9 +16086,9 @@
   "/unified/managing-user-roles": {
    "canonical": "/unified/managing-user-roles",
    "category": "platform",
-   "hash": "79db6c5a4fbac585",
+   "hash": "39950f3f3731a378",
    "in_bulletins": false,
-   "lastmod": "2026-11-04T13:22Z",
+   "lastmod": "2026-12-15T14:14Z",
    "nid": "1545214",
    "title": "Managing User Roles"
   },
@@ -16104,9 +16149,9 @@
   "/unified/ranges-limitations": {
    "canonical": "/unified/ranges-limitations",
    "category": "platform",
-   "hash": "59e17b145d716c55",
+   "hash": "7b97e82275c65ff8",
    "in_bulletins": false,
-   "lastmod": "2026-12-09T14:30Z",
+   "lastmod": "2026-12-16T13:06Z",
    "nid": "1543658",
    "title": "Ranges & Limitations"
   },
@@ -16167,9 +16212,9 @@
   "/unified/searching-viewing-recently-accessed-admin-console": {
    "canonical": "/unified/searching-viewing-recently-accessed-admin-console",
    "category": "platform",
-   "hash": "b4d2a103795d4fa1",
+   "hash": "4c680c2dd59068b3",
    "in_bulletins": false,
-   "lastmod": "2026-12-10T09:06Z",
+   "lastmod": "2026-12-17T11:32Z",
    "nid": "1544586",
    "title": "Searching and Viewing Recently Accessed Pages in the Zscaler Admin Console"
   },
@@ -16203,9 +16248,9 @@
   "/unified/signing-zscaler-admin-console": {
    "canonical": "/unified/signing-zscaler-admin-console",
    "category": "platform",
-   "hash": "424f0cd25dfda5b4",
+   "hash": "2169d4c16e6cdc52",
    "in_bulletins": false,
-   "lastmod": "2026-12-10T12:24Z",
+   "lastmod": "2026-12-17T12:17Z",
    "nid": "1543573",
    "title": "Signing in to the Zscaler Admin Console"
   },
@@ -16266,9 +16311,9 @@
   "/unified/understanding-automations": {
    "canonical": "/unified/understanding-automations",
    "category": "platform",
-   "hash": "90772a5c961528e8",
+   "hash": "1b808b50949047a7",
    "in_bulletins": false,
-   "lastmod": "2026-12-10T06:06Z",
+   "lastmod": "2026-12-15T02:01Z",
    "nid": "1545372",
    "title": "Understanding Automations"
   },
@@ -16482,9 +16527,9 @@
   "/unified/viewing-connector-activity-dashboard": {
    "canonical": "/unified/viewing-connector-activity-dashboard",
    "category": "platform",
-   "hash": "a8bce7e156523c50",
+   "hash": "cd0a2d1583ef1e1d",
    "in_bulletins": false,
-   "lastmod": "2026-02-11T06:04Z",
+   "lastmod": "2026-12-15T14:56Z",
    "nid": "1544774",
    "title": "Viewing the Connector Activity Dashboard"
   },
@@ -16608,9 +16653,9 @@
   "/unified/viewing-pipeline-monitoring-dashboards": {
    "canonical": "/unified/viewing-pipeline-monitoring-dashboards",
    "category": "platform",
-   "hash": "e98129ca36904967",
+   "hash": "006864cc2f1f3e9f",
    "in_bulletins": false,
-   "lastmod": "2026-11-10T00:29Z",
+   "lastmod": "2026-12-18T06:06Z",
    "nid": "1547269",
    "title": "Viewing the Pipeline Monitoring Dashboards"
   },
@@ -16887,9 +16932,9 @@
   "/uvm/release-upgrade-summary-2025": {
    "canonical": "/uvm/release-upgrade-summary-2025",
    "category": "exposure_mgmt",
-   "hash": "e3504ea236f4638c",
+   "hash": "1245cc44bfbd87d9",
    "in_bulletins": false,
-   "lastmod": "2026-11-25T06:26Z",
+   "lastmod": "2026-12-19T07:45Z",
    "nid": "1532348",
    "title": "Release Upgrade Summary (2025)"
   },
@@ -17256,9 +17301,9 @@
   "/workflow-automation/managing-incident-group-mappings": {
    "canonical": "/workflow-automation/managing-incident-group-mappings",
    "category": "operations",
-   "hash": "321b8c830a84997c",
+   "hash": "5495fbde5d3a550e",
    "in_bulletins": false,
-   "lastmod": "2026-12-13T06:06Z",
+   "lastmod": "2026-12-20T06:06Z",
    "nid": "1418161",
    "title": "Managing Incident Group Mappings"
   },
@@ -17283,9 +17328,9 @@
   "/workflow-automation/managing-incidents": {
    "canonical": "/workflow-automation/managing-incidents",
    "category": "operations",
-   "hash": "6b46ca22ad8d98f7",
+   "hash": "c127cd81d3399b0b",
    "in_bulletins": false,
-   "lastmod": "2026-12-13T06:06Z",
+   "lastmod": "2026-12-20T06:06Z",
    "nid": "1420341",
    "title": "Managing Incidents"
   },
@@ -17463,9 +17508,9 @@
   "/workflow-automation/release-upgrade-summary-2026": {
    "canonical": "/workflow-automation/release-upgrade-summary-2026",
    "category": "operations",
-   "hash": "631e95d592f718df",
+   "hash": "faeafbb5b5a35262",
    "in_bulletins": false,
-   "lastmod": "2026-12-11T08:15Z",
+   "lastmod": "2026-12-17T20:02Z",
    "nid": "1534330",
    "title": "Release Upgrade Summary (2026)"
   },
@@ -17481,9 +17526,9 @@
   "/workflow-automation/responding-end-user-notification": {
    "canonical": "/workflow-automation/responding-end-user-notification",
    "category": "operations",
-   "hash": "73f677243ad1d5cc",
+   "hash": "b3cbb61238c3b211",
    "in_bulletins": false,
-   "lastmod": "2026-12-13T06:06Z",
+   "lastmod": "2026-12-20T06:06Z",
    "nid": "1421056",
    "title": "Responding to an End User Notification"
   },
@@ -17571,9 +17616,9 @@
   "/workflow-automation/viewing-managing-incident-details": {
    "canonical": "/workflow-automation/viewing-managing-incident-details",
    "category": "operations",
-   "hash": "0ee0bf535a22bf16",
+   "hash": "200d066f7eb9a2e5",
    "in_bulletins": false,
-   "lastmod": "2026-12-13T06:06Z",
+   "lastmod": "2026-12-20T06:06Z",
    "nid": "1420336",
    "title": "Viewing & Managing Incident Details"
   },
@@ -17855,15 +17900,6 @@
    "lastmod": "2026-12-02T06:02Z",
    "nid": "1505996",
    "title": "Configuring Zscaler Managed Probes"
-  },
-  "/zdx/downloading-quarterly-business-review-reports": {
-   "canonical": "/zdx/downloading-quarterly-business-review-reports",
-   "category": "zdx",
-   "hash": "08437d32844c55ed",
-   "in_bulletins": false,
-   "lastmod": "2026-11-25T20:06Z",
-   "nid": "1456811",
-   "title": "Downloading Quarterly Business Review Reports"
   },
   "/zdx/editing-alert-rule": {
    "canonical": "/zdx/editing-alert-rule",
@@ -18219,9 +18255,9 @@
   "/zdx/release-upgrade-summary-2026": {
    "canonical": "/zdx/release-upgrade-summary-2026",
    "category": "zdx",
-   "hash": "4c6511eeaa5e4055",
+   "hash": "a3216b09e86acc94",
    "in_bulletins": false,
-   "lastmod": "2026-12-03T22:20Z",
+   "lastmod": "2026-12-15T12:37Z",
    "nid": "1534310",
    "title": "Release Upgrade Summary (2026)"
   },
@@ -18516,9 +18552,9 @@
   "/zdx/using-auto-deploy-zdx-wizard": {
    "canonical": "/zdx/using-auto-deploy-zdx-wizard",
    "category": "zdx",
-   "hash": "c003d510c670b4d7",
+   "hash": "c7b95e60c0c613cc",
    "in_bulletins": false,
-   "lastmod": "2026-12-01T10:05Z",
+   "lastmod": "2026-12-15T12:40Z",
    "nid": "1386536",
    "title": "Using the Auto-Deploy ZDX Wizard"
   },
@@ -18606,9 +18642,9 @@
   "/zdx/viewing-quarterly-business-review-reports": {
    "canonical": "/zdx/viewing-quarterly-business-review-reports",
    "category": "zdx",
-   "hash": "4bb01e362c0bf665",
+   "hash": "167f70406b9cd77f",
    "in_bulletins": false,
-   "lastmod": "2026-11-03T20:06Z",
+   "lastmod": "2026-12-18T13:59Z",
    "nid": "1458626",
    "title": "Viewing Quarterly Business Review Reports"
   },
@@ -18720,6 +18756,15 @@
    "nid": "1543092",
    "title": "/32 IP Device Compatibility Limitations and Workarounds"
   },
+  "/zero-trust-branch/about-appliance-inventory": {
+   "canonical": "/zero-trust-branch/about-appliance-inventory",
+   "category": "branch",
+   "hash": "021f15b7d0bcf91c",
+   "in_bulletins": false,
+   "lastmod": "2026-12-18T05:44Z",
+   "nid": "1546967",
+   "title": "About Appliance Inventory"
+  },
   "/zero-trust-branch/about-integrations": {
    "canonical": "/zero-trust-branch/about-integrations",
    "category": "branch",
@@ -18729,12 +18774,30 @@
    "nid": "1532892",
    "title": "About Integrations"
   },
+  "/zero-trust-branch/about-interfaces": {
+   "canonical": "/zero-trust-branch/about-interfaces",
+   "category": "branch",
+   "hash": "b6936159a90176c8",
+   "in_bulletins": false,
+   "lastmod": "2026-12-15T18:53Z",
+   "nid": "1548174",
+   "title": "About Interfaces"
+  },
+  "/zero-trust-branch/about-lldp": {
+   "canonical": "/zero-trust-branch/about-lldp",
+   "category": "branch",
+   "hash": "e3ea7901f90e7847",
+   "in_bulletins": false,
+   "lastmod": "2026-12-15T18:33Z",
+   "nid": "1548173",
+   "title": "About LLDP"
+  },
   "/zero-trust-branch/about-objects": {
    "canonical": "/zero-trust-branch/about-objects",
    "category": "branch",
-   "hash": "5774367d6f46e1a8",
+   "hash": "7d550eff07499a81",
    "in_bulletins": false,
-   "lastmod": "2026-11-12T04:59Z",
+   "lastmod": "2026-12-18T05:46Z",
    "nid": "1533894",
    "title": "About Objects"
   },
@@ -18759,9 +18822,9 @@
   "/zero-trust-branch/adding-bgp-site": {
    "canonical": "/zero-trust-branch/adding-bgp-site",
    "category": "branch",
-   "hash": "4c98e5710fceeb25",
+   "hash": "343651dddab7348a",
    "in_bulletins": false,
-   "lastmod": "2026-11-12T05:01Z",
+   "lastmod": "2026-12-18T05:46Z",
    "nid": "1525631",
    "title": "Adding a Border Gateway Protocol to a Site"
   },
@@ -18777,9 +18840,9 @@
   "/zero-trust-branch/adding-objects": {
    "canonical": "/zero-trust-branch/adding-objects",
    "category": "branch",
-   "hash": "cb6e5960a648d004",
+   "hash": "96756b76d7dfb2da",
    "in_bulletins": false,
-   "lastmod": "2026-12-02T06:57Z",
+   "lastmod": "2026-12-15T20:36Z",
    "nid": "1533897",
    "title": "Adding Objects"
   },
@@ -18791,6 +18854,15 @@
    "lastmod": "2026-12-02T06:57Z",
    "nid": "1543238",
    "title": "Configuring a Custom Internet & SaaS Gateway in Zero Trust Branch"
+  },
+  "/zero-trust-branch/configuring-debug-options": {
+   "canonical": "/zero-trust-branch/configuring-debug-options",
+   "category": "branch",
+   "hash": "783a53149daffab5",
+   "in_bulletins": false,
+   "lastmod": "2026-12-15T18:08Z",
+   "nid": "1542945",
+   "title": "Configuring Debug Options"
   },
   "/zero-trust-branch/configuring-dhcp-options-site": {
    "canonical": "/zero-trust-branch/configuring-dhcp-options-site",
@@ -18873,12 +18945,30 @@
    "nid": "1531196",
    "title": "Configuring Site DNS Policies"
   },
+  "/zero-trust-branch/configuring-site-settings": {
+   "canonical": "/zero-trust-branch/configuring-site-settings",
+   "category": "branch",
+   "hash": "e28545885ee54717",
+   "in_bulletins": false,
+   "lastmod": "2026-12-18T05:46Z",
+   "nid": "1542921",
+   "title": "Configuring Site Settings"
+  },
+  "/zero-trust-branch/configuring-static-routes-site": {
+   "canonical": "/zero-trust-branch/configuring-static-routes-site",
+   "category": "branch",
+   "hash": "7d27b7032800b327",
+   "in_bulletins": false,
+   "lastmod": "2026-12-18T05:46Z",
+   "nid": "1548172",
+   "title": "Configuring Static Routes for a Site"
+  },
   "/zero-trust-branch/configuring-vlan": {
    "canonical": "/zero-trust-branch/configuring-vlan",
    "category": "branch",
-   "hash": "92fae3bc679a3d4b",
+   "hash": "7cc392dced7f30ee",
    "in_bulletins": false,
-   "lastmod": "2026-11-12T05:00Z",
+   "lastmod": "2026-12-18T05:46Z",
    "nid": "1533839",
    "title": "Configuring a VLAN"
   },
@@ -19017,12 +19107,21 @@
    "nid": "1539497",
    "title": "Managing App Segment IP Mappings"
   },
+  "/zero-trust-branch/managing-appliance-inventory": {
+   "canonical": "/zero-trust-branch/managing-appliance-inventory",
+   "category": "branch",
+   "hash": "e13843f4a3b07b32",
+   "in_bulletins": false,
+   "lastmod": "2026-12-18T05:44Z",
+   "nid": "1546968",
+   "title": "Managing Appliance Inventory"
+  },
   "/zero-trust-branch/managing-forwarding-policies": {
    "canonical": "/zero-trust-branch/managing-forwarding-policies",
    "category": "branch",
-   "hash": "732ec55133ef777c",
+   "hash": "a89c0c641759158d",
    "in_bulletins": false,
-   "lastmod": "2026-11-12T04:52Z",
+   "lastmod": "2026-12-18T05:45Z",
    "nid": "1532642",
    "title": "Managing Forwarding Policies"
   },
@@ -19038,7 +19137,7 @@
   "/zero-trust-branch/managing-security-policies": {
    "canonical": "/zero-trust-branch/managing-security-policies",
    "category": "branch",
-   "hash": "56fb33da7fc7a7e1",
+   "hash": "20f01ca401c07955",
    "in_bulletins": false,
    "lastmod": "2026-11-12T03:58Z",
    "nid": "1509381",
@@ -19047,9 +19146,9 @@
   "/zero-trust-branch/managing-sites": {
    "canonical": "/zero-trust-branch/managing-sites",
    "category": "branch",
-   "hash": "6947d650dc2b8daa",
+   "hash": "7abd030b265fc774",
    "in_bulletins": false,
-   "lastmod": "2026-11-12T05:01Z",
+   "lastmod": "2026-12-17T06:06Z",
    "nid": "1525146",
    "title": "Managing Sites"
   },
@@ -19080,6 +19179,15 @@
    "nid": "1509846",
    "title": "Managing Your Assets"
   },
+  "/zero-trust-branch/monitoring-site-health": {
+   "canonical": "/zero-trust-branch/monitoring-site-health",
+   "category": "branch",
+   "hash": "7791b4cd9ba0ca19",
+   "in_bulletins": false,
+   "lastmod": "2026-12-15T19:55Z",
+   "nid": "1542920",
+   "title": "Monitoring Site Health"
+  },
   "/zero-trust-branch/obtaining-zero-trust-branch-images": {
    "canonical": "/zero-trust-branch/obtaining-zero-trust-branch-images",
    "category": "branch",
@@ -19101,9 +19209,9 @@
   "/zero-trust-branch/release-upgrade-summary-2026": {
    "canonical": "/zero-trust-branch/release-upgrade-summary-2026",
    "category": "branch",
-   "hash": "3d10635da7d5e42d",
+   "hash": "912802f6a8f41e15",
    "in_bulletins": false,
-   "lastmod": "2026-12-08T17:20Z",
+   "lastmod": "2026-12-20T04:30Z",
    "nid": "1534294",
    "title": "Release Upgrade Summary (2026)"
   },
@@ -19137,7 +19245,7 @@
   "/zero-trust-branch/testing-routing-policies": {
    "canonical": "/zero-trust-branch/testing-routing-policies",
    "category": "branch",
-   "hash": "ed6613d0e9a7cc9f",
+   "hash": "58fa653400859168",
    "in_bulletins": false,
    "lastmod": "2026-11-12T04:51Z",
    "nid": "1532643",
@@ -19164,7 +19272,7 @@
   "/zero-trust-branch/understanding-forwarding-policies": {
    "canonical": "/zero-trust-branch/understanding-forwarding-policies",
    "category": "branch",
-   "hash": "dec7b61b59aacf7b",
+   "hash": "ce75330aa787e671",
    "in_bulletins": false,
    "lastmod": "2026-12-02T06:56Z",
    "nid": "1532641",
@@ -19560,18 +19668,18 @@
   "/zero-trust-browser/creating-isolation-profiles-for-internet-and-saas": {
    "canonical": "/zero-trust-browser/creating-isolation-profiles-for-internet-and-saas",
    "category": "browser",
-   "hash": "c506a9b5102dc886",
+   "hash": "614a929540bc846e",
    "in_bulletins": false,
-   "lastmod": "2026-12-01T14:21Z",
+   "lastmod": "2026-12-17T06:55Z",
    "nid": "1447211",
    "title": "Creating Isolation Profiles for Internet & SaaS"
   },
   "/zero-trust-browser/creating-isolation-profiles-for-private-access": {
    "canonical": "/zero-trust-browser/creating-isolation-profiles-for-private-access",
    "category": "browser",
-   "hash": "76d360e75154cf45",
+   "hash": "55fd0f825a0ff406",
    "in_bulletins": false,
-   "lastmod": "2026-12-07T20:06Z",
+   "lastmod": "2026-12-17T08:38Z",
    "nid": "1447731",
    "title": "Creating Isolation Profiles for Private Access"
   },
@@ -19773,6 +19881,15 @@
    "nid": "1373986",
    "title": "Transferring and Viewing Files in Isolation"
   },
+  "/zero-trust-browser/understanding-authentication-bridge-smart-card-authentication-isolation": {
+   "canonical": "/zero-trust-browser/understanding-authentication-bridge-smart-card-authentication-isolation",
+   "category": "browser",
+   "hash": "be87d54d346049cf",
+   "in_bulletins": false,
+   "lastmod": "2026-12-17T08:24Z",
+   "nid": "1546626",
+   "title": "Understanding Authentication Bridge for Smart Card Authentication in Isolation"
+  },
   "/zero-trust-browser/understanding-browser-control-policy": {
    "canonical": "/zero-trust-browser/understanding-browser-control-policy",
    "category": "browser",
@@ -19866,18 +19983,18 @@
   "/zero-trust-browser/using-browser-extensions-isolation": {
    "canonical": "/zero-trust-browser/using-browser-extensions-isolation",
    "category": "browser",
-   "hash": "d93c3b3263205b76",
+   "hash": "842b507795d94322",
    "in_bulletins": false,
-   "lastmod": "2026-12-11T06:06Z",
+   "lastmod": "2026-12-17T06:45Z",
    "nid": "1542899",
    "title": "Using Browser Extensions in Isolation"
   },
   "/zero-trust-browser/using-clipboard-isolation": {
    "canonical": "/zero-trust-browser/using-clipboard-isolation",
    "category": "browser",
-   "hash": "830f83e84929f438",
+   "hash": "304459d6525b7d3a",
    "in_bulletins": false,
-   "lastmod": "2026-11-06T06:26Z",
+   "lastmod": "2026-12-18T06:06Z",
    "nid": "1545419",
    "title": "Using Clipboard in Isolation"
   },
@@ -19929,9 +20046,9 @@
   "/zero-trust-browser/using-zero-trust-mode-menu-native-browser-experience": {
    "canonical": "/zero-trust-browser/using-zero-trust-mode-menu-native-browser-experience",
    "category": "browser",
-   "hash": "4a9b02d04d8fdd0a",
+   "hash": "bb2dde79dc373ca7",
    "in_bulletins": false,
-   "lastmod": "2026-12-11T06:06Z",
+   "lastmod": "2026-12-17T06:59Z",
    "nid": "1386451",
    "title": "Using the Zero Trust Mode Menu in Native Browser Experience"
   },
@@ -19965,27 +20082,27 @@
   "/zero-trust-cloud/about-amazon-web-services-account-groups": {
    "canonical": "/zero-trust-cloud/about-amazon-web-services-account-groups",
    "category": "branch",
-   "hash": "593bbc60a22a1ed0",
+   "hash": "1219f6872de73e9d",
    "in_bulletins": false,
-   "lastmod": "2026-12-02T06:06Z",
+   "lastmod": "2026-12-15T14:41Z",
    "nid": "1479491",
    "title": "About Amazon Web Services Account Groups"
   },
   "/zero-trust-cloud/about-amazon-web-services-accounts": {
    "canonical": "/zero-trust-cloud/about-amazon-web-services-accounts",
    "category": "branch",
-   "hash": "855d62abfab5f450",
+   "hash": "4c07a176ec6d50a1",
    "in_bulletins": false,
-   "lastmod": "2026-12-02T06:06Z",
+   "lastmod": "2026-12-15T11:59Z",
    "nid": "1463456",
    "title": "About Amazon Web Services Accounts"
   },
   "/zero-trust-cloud/about-amazon-web-services-zero-trust-gateways": {
    "canonical": "/zero-trust-cloud/about-amazon-web-services-zero-trust-gateways",
    "category": "branch",
-   "hash": "3f71c4365b0090bd",
+   "hash": "c3f32aeeb89101cb",
    "in_bulletins": false,
-   "lastmod": "2026-12-10T14:38Z",
+   "lastmod": "2026-12-16T13:26Z",
    "nid": "1516706",
    "title": "About Amazon Web Services Zero Trust Gateways"
   },
@@ -19998,30 +20115,30 @@
    "nid": "1420581",
    "title": "About Audit Logs"
   },
-  "/zero-trust-cloud/about-branch-configuration-templates": {
-   "canonical": "/zero-trust-cloud/about-branch-configuration-templates",
+  "/zero-trust-cloud/about-branch-configuration-templates-physical-devices": {
+   "canonical": "/zero-trust-cloud/about-branch-configuration-templates-physical-devices",
    "category": "branch",
-   "hash": "6d4bbd1a82efea1f",
+   "hash": "18edb56a3fcccc57",
    "in_bulletins": false,
-   "lastmod": "2026-12-02T07:10Z",
-   "nid": "1420651",
-   "title": "About Branch Configuration Templates"
+   "lastmod": "2026-12-14T14:53Z",
+   "nid": "1548127",
+   "title": "About Branch Configuration Templates for Physical Devices"
   },
   "/zero-trust-cloud/about-cloud-branch-connector-api-management": {
    "canonical": "/zero-trust-cloud/about-cloud-branch-connector-api-management",
    "category": "branch",
-   "hash": "53c3723a2d418c9e",
+   "hash": "210cffa92ab3ff01",
    "in_bulletins": false,
-   "lastmod": "2026-11-03T12:56Z",
+   "lastmod": "2026-12-14T12:56Z",
    "nid": "1420801",
    "title": "About Cloud & Branch Connector API Management"
   },
   "/zero-trust-cloud/about-cloud-connector-groups": {
    "canonical": "/zero-trust-cloud/about-cloud-connector-groups",
    "category": "branch",
-   "hash": "a2a15b2038dd2f00",
+   "hash": "a9444c18009c1e69",
    "in_bulletins": false,
-   "lastmod": "2026-12-11T06:06Z",
+   "lastmod": "2026-12-15T14:33Z",
    "nid": "1420476",
    "title": "About Cloud Connector Groups"
   },
@@ -20037,18 +20154,18 @@
   "/zero-trust-cloud/about-cloud-provisioning-templates": {
    "canonical": "/zero-trust-cloud/about-cloud-provisioning-templates",
    "category": "branch",
-   "hash": "20a9e1d878e9147f",
+   "hash": "56a85756c2a5ae09",
    "in_bulletins": false,
-   "lastmod": "2026-11-20T12:42Z",
+   "lastmod": "2026-12-14T13:25Z",
    "nid": "1420426",
    "title": "About Cloud Provisioning Templates"
   },
   "/zero-trust-cloud/about-destination-ip-groups": {
    "canonical": "/zero-trust-cloud/about-destination-ip-groups",
    "category": "branch",
-   "hash": "0a3183e71d873a78",
+   "hash": "8be317e9844b8c8c",
    "in_bulletins": false,
-   "lastmod": "2026-11-09T13:48Z",
+   "lastmod": "2026-12-16T14:57Z",
    "nid": "1420381",
    "title": "About Destination IP Groups"
   },
@@ -20064,9 +20181,9 @@
   "/zero-trust-cloud/about-dns-gateways": {
    "canonical": "/zero-trust-cloud/about-dns-gateways",
    "category": "branch",
-   "hash": "367efe18eb649868",
+   "hash": "408a624456736d04",
    "in_bulletins": false,
-   "lastmod": "2026-11-01T23:53Z",
+   "lastmod": "2026-12-18T04:39Z",
    "nid": "1471251",
    "title": "About DNS Gateways"
   },
@@ -20091,27 +20208,27 @@
   "/zero-trust-cloud/about-google-cloud-platform-accounts": {
    "canonical": "/zero-trust-cloud/about-google-cloud-platform-accounts",
    "category": "branch",
-   "hash": "5a8bbc0ea1e533a9",
+   "hash": "84547e49bf713651",
    "in_bulletins": false,
-   "lastmod": "2026-11-01T23:53Z",
+   "lastmod": "2026-12-15T13:47Z",
    "nid": "1528867",
    "title": "About Google Cloud Platform Accounts"
   },
   "/zero-trust-cloud/about-google-cloud-platform-zero-trust-gateways": {
    "canonical": "/zero-trust-cloud/about-google-cloud-platform-zero-trust-gateways",
    "category": "branch",
-   "hash": "f409cf949b4bf78a",
+   "hash": "31a753b880934136",
    "in_bulletins": false,
-   "lastmod": "2026-12-10T15:08Z",
+   "lastmod": "2026-12-16T10:12Z",
    "nid": "1540272",
    "title": "About Google Cloud Platform Zero Trust Gateways"
   },
   "/zero-trust-cloud/about-insights": {
    "canonical": "/zero-trust-cloud/about-insights",
    "category": "branch",
-   "hash": "21e7274088f3d13f",
+   "hash": "bf6ae6a088295daf",
    "in_bulletins": false,
-   "lastmod": "2026-12-10T06:59Z",
+   "lastmod": "2026-12-17T23:35Z",
    "nid": "1420536",
    "title": "About Insights"
   },
@@ -20127,9 +20244,9 @@
   "/zero-trust-cloud/about-internet-access-gateways": {
    "canonical": "/zero-trust-cloud/about-internet-access-gateways",
    "category": "branch",
-   "hash": "67dff07770c27e3c",
+   "hash": "48beb462b54e1fc1",
    "in_bulletins": false,
-   "lastmod": "2026-12-02T07:11Z",
+   "lastmod": "2026-12-18T03:52Z",
    "nid": "1420556",
    "title": "About Internet Access Gateways"
   },
@@ -20145,18 +20262,18 @@
   "/zero-trust-cloud/about-location-templates": {
    "canonical": "/zero-trust-cloud/about-location-templates",
    "category": "branch",
-   "hash": "d28881788716c770",
+   "hash": "07c48bbc309487dd",
    "in_bulletins": false,
-   "lastmod": "2026-11-01T23:52Z",
+   "lastmod": "2026-12-16T11:32Z",
    "nid": "1420601",
    "title": "About Location Templates"
   },
   "/zero-trust-cloud/about-locations": {
    "canonical": "/zero-trust-cloud/about-locations",
    "category": "branch",
-   "hash": "c69068ddf47c19a4",
+   "hash": "900bdb4be67abc24",
    "in_bulletins": false,
-   "lastmod": "2026-11-06T14:20Z",
+   "lastmod": "2026-12-16T11:26Z",
    "nid": "1420551",
    "title": "About Locations"
   },
@@ -20172,16 +20289,16 @@
   "/zero-trust-cloud/about-log-and-control-gateways": {
    "canonical": "/zero-trust-cloud/about-log-and-control-gateways",
    "category": "branch",
-   "hash": "3beebd801acfbef1",
+   "hash": "e44bc916c570637f",
    "in_bulletins": false,
-   "lastmod": "2026-12-02T07:11Z",
+   "lastmod": "2026-12-18T04:07Z",
    "nid": "1420566",
    "title": "About Log and Control Gateways"
   },
   "/zero-trust-cloud/about-microsoft-azure-accounts": {
    "canonical": "/zero-trust-cloud/about-microsoft-azure-accounts",
    "category": "branch",
-   "hash": "6fa24b60a68853ab",
+   "hash": "c3069823ab453599",
    "in_bulletins": false,
    "lastmod": "2026-11-17T12:53Z",
    "nid": "1507556",
@@ -20190,18 +20307,18 @@
   "/zero-trust-cloud/about-network-service-groups": {
    "canonical": "/zero-trust-cloud/about-network-service-groups",
    "category": "branch",
-   "hash": "17f3d86663d4c3bd",
+   "hash": "8e8eaf3a19e67247",
    "in_bulletins": false,
-   "lastmod": "2026-11-09T14:08Z",
+   "lastmod": "2026-12-18T02:19Z",
    "nid": "1420401",
    "title": "About Network Service Groups"
   },
   "/zero-trust-cloud/about-network-services": {
    "canonical": "/zero-trust-cloud/about-network-services",
    "category": "branch",
-   "hash": "f1e1a1124d61605f",
+   "hash": "8104507a1e575faf",
    "in_bulletins": false,
-   "lastmod": "2026-11-01T23:52Z",
+   "lastmod": "2026-12-16T15:48Z",
    "nid": "1420396",
    "title": "About Network Services"
   },
@@ -20226,9 +20343,9 @@
   "/zero-trust-cloud/about-physical-branch-devices": {
    "canonical": "/zero-trust-cloud/about-physical-branch-devices",
    "category": "branch",
-   "hash": "3247343b235047f8",
+   "hash": "80a1fb3469a9d613",
    "in_bulletins": false,
-   "lastmod": "2026-12-02T07:11Z",
+   "lastmod": "2026-12-15T15:35Z",
    "nid": "1467026",
    "title": "About Physical Branch Devices"
   },
@@ -20253,9 +20370,9 @@
   "/zero-trust-cloud/about-traffic-forwarding": {
    "canonical": "/zero-trust-cloud/about-traffic-forwarding",
    "category": "branch",
-   "hash": "0fcc006d9461e17d",
+   "hash": "e3d17f32f5446991",
    "in_bulletins": false,
-   "lastmod": "2026-12-03T15:08Z",
+   "lastmod": "2026-12-15T15:53Z",
    "nid": "1420486",
    "title": "About Traffic Forwarding"
   },
@@ -20271,9 +20388,9 @@
   "/zero-trust-cloud/about-vdi-devices": {
    "canonical": "/zero-trust-cloud/about-vdi-devices",
    "category": "branch",
-   "hash": "b7ee01bda1d82e4c",
+   "hash": "9cb2eb5053602f17",
    "in_bulletins": false,
-   "lastmod": "2026-12-03T13:19Z",
+   "lastmod": "2026-12-16T08:29Z",
    "nid": "1471691",
    "title": "About VDI Devices"
   },
@@ -20289,27 +20406,27 @@
   "/zero-trust-cloud/about-vdi-groups": {
    "canonical": "/zero-trust-cloud/about-vdi-groups",
    "category": "branch",
-   "hash": "454535c2080cac3a",
+   "hash": "667015ea6015f5b7",
    "in_bulletins": false,
-   "lastmod": "2026-11-01T23:53Z",
+   "lastmod": "2026-12-16T08:30Z",
    "nid": "1471696",
    "title": "About VDI Groups"
   },
   "/zero-trust-cloud/about-vdi-templates": {
    "canonical": "/zero-trust-cloud/about-vdi-templates",
    "category": "branch",
-   "hash": "078fae13e2d7e070",
+   "hash": "ad08a72e8c804bfd",
    "in_bulletins": false,
-   "lastmod": "2026-12-03T14:33Z",
+   "lastmod": "2026-12-16T08:34Z",
    "nid": "1471706",
    "title": "About VDI Templates"
   },
   "/zero-trust-cloud/about-virtual-branch-devices": {
    "canonical": "/zero-trust-cloud/about-virtual-branch-devices",
    "category": "branch",
-   "hash": "c4ebc17a87a970c5",
+   "hash": "951cb8c9af615361",
    "in_bulletins": false,
-   "lastmod": "2026-12-02T07:11Z",
+   "lastmod": "2026-12-16T10:47Z",
    "nid": "1467036",
    "title": "About Virtual Branch Devices"
   },
@@ -20325,9 +20442,9 @@
   "/zero-trust-cloud/accessing-cloud-branch-connector-monitoring": {
    "canonical": "/zero-trust-cloud/accessing-cloud-branch-connector-monitoring",
    "category": "branch",
-   "hash": "c048efe9687641a8",
+   "hash": "126cd837355c93ed",
    "in_bulletins": false,
-   "lastmod": "2026-12-10T02:42Z",
+   "lastmod": "2026-12-17T03:39Z",
    "nid": "1420526",
    "title": "Accessing Cloud & Branch Connector Monitoring"
   },
@@ -20343,18 +20460,18 @@
   "/zero-trust-cloud/adding-amazon-web-services-account": {
    "canonical": "/zero-trust-cloud/adding-amazon-web-services-account",
    "category": "branch",
-   "hash": "04d9bc7c5afd92bd",
+   "hash": "bf8511cedec76aed",
    "in_bulletins": false,
-   "lastmod": "2026-12-02T06:06Z",
+   "lastmod": "2026-12-15T12:17Z",
    "nid": "1464091",
    "title": "Adding an Amazon Web Services Account"
   },
   "/zero-trust-cloud/adding-amazon-web-services-account-group": {
    "canonical": "/zero-trust-cloud/adding-amazon-web-services-account-group",
    "category": "branch",
-   "hash": "e2db393f7d8ad447",
+   "hash": "1a6787c2bcd840cd",
    "in_bulletins": false,
-   "lastmod": "2026-12-02T06:06Z",
+   "lastmod": "2026-12-15T14:48Z",
    "nid": "1479496",
    "title": "Adding an Amazon Web Services Account Group"
   },
@@ -20379,9 +20496,9 @@
   "/zero-trust-cloud/adding-cloud-nss-feeds-dns-logs": {
    "canonical": "/zero-trust-cloud/adding-cloud-nss-feeds-dns-logs",
    "category": "branch",
-   "hash": "0c643d0d047a2121",
+   "hash": "d9986e22239c0906",
    "in_bulletins": false,
-   "lastmod": "2026-12-07T13:50Z",
+   "lastmod": "2026-12-14T16:32Z",
    "nid": "1452746",
    "title": "Adding Cloud NSS Feeds for DNS Logs"
   },
@@ -20397,34 +20514,34 @@
   "/zero-trust-cloud/adding-cloud-nss-feeds-metrics-logs": {
    "canonical": "/zero-trust-cloud/adding-cloud-nss-feeds-metrics-logs",
    "category": "branch",
-   "hash": "39eab38834c09751",
+   "hash": "bebc6b83213fa3ff",
    "in_bulletins": false,
-   "lastmod": "2026-12-07T14:13Z",
+   "lastmod": "2026-12-14T16:32Z",
    "nid": "1458981",
    "title": "Adding Cloud NSS Feeds for Metrics Logs"
   },
   "/zero-trust-cloud/adding-cloud-nss-feeds-session-logs": {
    "canonical": "/zero-trust-cloud/adding-cloud-nss-feeds-session-logs",
    "category": "branch",
-   "hash": "b3c572f28fedbb2d",
+   "hash": "14cd487af2560606",
    "in_bulletins": false,
-   "lastmod": "2026-12-07T14:03Z",
+   "lastmod": "2026-12-14T16:33Z",
    "nid": "1452741",
    "title": "Adding Cloud NSS Feeds for Session Logs"
   },
   "/zero-trust-cloud/adding-disaster-recovery-gateway": {
    "canonical": "/zero-trust-cloud/adding-disaster-recovery-gateway",
    "category": "branch",
-   "hash": "db22acf23e3b08c9",
+   "hash": "e5ffe0f51884ea1c",
    "in_bulletins": false,
-   "lastmod": "2026-11-05T08:06Z",
+   "lastmod": "2026-12-18T04:32Z",
    "nid": "1539657",
    "title": "Adding a Disaster Recovery Gateway"
   },
   "/zero-trust-cloud/adding-global-profile": {
    "canonical": "/zero-trust-cloud/adding-global-profile",
    "category": "branch",
-   "hash": "d09010dea1cb9fef",
+   "hash": "aab7d137d18cb116",
    "in_bulletins": false,
    "lastmod": "2026-11-05T11:56Z",
    "nid": "1539696",
@@ -20433,18 +20550,18 @@
   "/zero-trust-cloud/adding-google-cloud-platform-account": {
    "canonical": "/zero-trust-cloud/adding-google-cloud-platform-account",
    "category": "branch",
-   "hash": "ea58141454ec85da",
+   "hash": "6e88dd99dae7fb1b",
    "in_bulletins": false,
-   "lastmod": "2026-11-01T23:53Z",
+   "lastmod": "2026-12-15T13:58Z",
    "nid": "1528924",
    "title": "Adding a Google Cloud Platform Account"
   },
   "/zero-trust-cloud/adding-google-cloud-platform-zero-trust-gateway": {
    "canonical": "/zero-trust-cloud/adding-google-cloud-platform-zero-trust-gateway",
    "category": "branch",
-   "hash": "164af259bbb4471e",
+   "hash": "5d626ac41c744187",
    "in_bulletins": false,
-   "lastmod": "2026-12-11T12:35Z",
+   "lastmod": "2026-12-16T10:21Z",
    "nid": "1540310",
    "title": "Adding a Google Cloud Platform Zero Trust Gateway"
   },
@@ -20496,16 +20613,16 @@
   "/zero-trust-cloud/adding-nss-servers": {
    "canonical": "/zero-trust-cloud/adding-nss-servers",
    "category": "branch",
-   "hash": "a417ccd8df497bab",
+   "hash": "e1ed32114c085138",
    "in_bulletins": false,
-   "lastmod": "2026-12-07T15:22Z",
+   "lastmod": "2026-12-14T16:33Z",
    "nid": "1420616",
    "title": "Adding NSS Servers"
   },
   "/zero-trust-cloud/admin-saml-configuration-guide-ad-fs-3.0": {
    "canonical": "/zero-trust-cloud/admin-saml-configuration-guide-ad-fs-3.0",
    "category": "branch",
-   "hash": "d0ed6a5f0b3cb77e",
+   "hash": "9e1350fc4a1eeecd",
    "in_bulletins": false,
    "lastmod": "2026-11-01T23:53Z",
    "nid": "1420896",
@@ -20514,7 +20631,7 @@
   "/zero-trust-cloud/admin-saml-configuration-guide-azure-active-directory": {
    "canonical": "/zero-trust-cloud/admin-saml-configuration-guide-azure-active-directory",
    "category": "branch",
-   "hash": "1d68b7db08848f1f",
+   "hash": "74571b9fba303aad",
    "in_bulletins": false,
    "lastmod": "2026-11-01T23:53Z",
    "nid": "1420901",
@@ -20532,9 +20649,9 @@
   "/zero-trust-cloud/analyzing-amazon-web-services-account-details": {
    "canonical": "/zero-trust-cloud/analyzing-amazon-web-services-account-details",
    "category": "branch",
-   "hash": "bc0a366bf09af057",
+   "hash": "79320a7c4249493b",
    "in_bulletins": false,
-   "lastmod": "2026-12-02T06:06Z",
+   "lastmod": "2026-12-15T13:01Z",
    "nid": "1529425",
    "title": "Analyzing Amazon Web Services Account Details"
   },
@@ -20550,36 +20667,36 @@
   "/zero-trust-cloud/analyzing-amazon-web-services-zero-trust-gateway-details": {
    "canonical": "/zero-trust-cloud/analyzing-amazon-web-services-zero-trust-gateway-details",
    "category": "branch",
-   "hash": "17276f2b253ea0dc",
+   "hash": "fef995471a63b3de",
    "in_bulletins": false,
-   "lastmod": "2026-12-11T12:09Z",
+   "lastmod": "2026-12-16T10:04Z",
    "nid": "1516716",
    "title": "Analyzing Amazon Web Services Zero Trust Gateway Details"
   },
   "/zero-trust-cloud/analyzing-branch-connector-details": {
    "canonical": "/zero-trust-cloud/analyzing-branch-connector-details",
    "category": "branch",
-   "hash": "b52c84854271af47",
+   "hash": "4405ecb327c8a0b6",
    "in_bulletins": false,
-   "lastmod": "2026-11-01T23:53Z",
+   "lastmod": "2026-12-18T05:45Z",
    "nid": "1447011",
    "title": "Analyzing Branch Connector Details"
   },
   "/zero-trust-cloud/analyzing-cloud-connector-details": {
    "canonical": "/zero-trust-cloud/analyzing-cloud-connector-details",
    "category": "branch",
-   "hash": "762b9e1f6cbad52d",
+   "hash": "8a00a6747993567b",
    "in_bulletins": false,
-   "lastmod": "2026-12-08T23:35Z",
+   "lastmod": "2026-12-17T22:25Z",
    "nid": "1420706",
    "title": "Analyzing Cloud Connector Details"
   },
   "/zero-trust-cloud/analyzing-google-cloud-platform-account-details": {
    "canonical": "/zero-trust-cloud/analyzing-google-cloud-platform-account-details",
    "category": "branch",
-   "hash": "ca83ab8186e97e0d",
+   "hash": "f014a32a4811b0d2",
    "in_bulletins": false,
-   "lastmod": "2026-11-01T23:53Z",
+   "lastmod": "2026-12-15T14:18Z",
    "nid": "1528942",
    "title": "Analyzing Google Cloud Platform Account Details"
   },
@@ -20595,45 +20712,27 @@
   "/zero-trust-cloud/analyzing-microsoft-azure-account-details": {
    "canonical": "/zero-trust-cloud/analyzing-microsoft-azure-account-details",
    "category": "branch",
-   "hash": "1b514b541238370c",
+   "hash": "64932c3b741c7df3",
    "in_bulletins": false,
-   "lastmod": "2026-11-17T13:27Z",
+   "lastmod": "2026-12-15T13:41Z",
    "nid": "1507806",
    "title": "Analyzing Microsoft Azure Account Details"
-  },
-  "/zero-trust-cloud/analyzing-traffic-flow": {
-   "canonical": "/zero-trust-cloud/analyzing-traffic-flow",
-   "category": "branch",
-   "hash": "68a5b6121c1dd3d7",
-   "in_bulletins": false,
-   "lastmod": "2026-11-01T23:52Z",
-   "nid": "1420711",
-   "title": "Analyzing Traffic Flow"
-  },
-  "/zero-trust-cloud/analyzing-traffic-monitoring": {
-   "canonical": "/zero-trust-cloud/analyzing-traffic-monitoring",
-   "category": "branch",
-   "hash": "3301d05aa07e8f67",
-   "in_bulletins": false,
-   "lastmod": "2026-11-01T23:52Z",
-   "nid": "1420531",
-   "title": "Analyzing Traffic Monitoring"
   },
   "/zero-trust-cloud/analyzing-traffic-using-insights": {
    "canonical": "/zero-trust-cloud/analyzing-traffic-using-insights",
    "category": "branch",
-   "hash": "029c7f6b62693e66",
+   "hash": "cd60a762086a9432",
    "in_bulletins": false,
-   "lastmod": "2026-12-10T07:30Z",
+   "lastmod": "2026-12-18T00:33Z",
    "nid": "1420666",
    "title": "Analyzing Traffic Using Insights"
   },
   "/zero-trust-cloud/analyzing-zero-trust-gateways": {
    "canonical": "/zero-trust-cloud/analyzing-zero-trust-gateways",
    "category": "branch",
-   "hash": "233fa91fcf8c9733",
+   "hash": "eeb23088a90fa270",
    "in_bulletins": false,
-   "lastmod": "2026-12-04T10:56Z",
+   "lastmod": "2026-12-16T09:22Z",
    "nid": "1516906",
    "title": "Analyzing Zero Trust Gateways"
   },
@@ -20649,25 +20748,25 @@
   "/zero-trust-cloud/configuring-branch-connector-configuration-template": {
    "canonical": "/zero-trust-cloud/configuring-branch-connector-configuration-template",
    "category": "branch",
-   "hash": "656dc40d1876409c",
+   "hash": "5edf7f7bd509369f",
    "in_bulletins": false,
-   "lastmod": "2026-12-02T07:10Z",
+   "lastmod": "2026-12-15T11:36Z",
    "nid": "1420656",
    "title": "Configuring a Branch Connector Configuration Template"
   },
   "/zero-trust-cloud/configuring-cloud-provisioning-template": {
    "canonical": "/zero-trust-cloud/configuring-cloud-provisioning-template",
    "category": "branch",
-   "hash": "a1fa6065a9b80995",
+   "hash": "43cc04d2c7b7dcb8",
    "in_bulletins": false,
-   "lastmod": "2026-12-02T06:06Z",
+   "lastmod": "2026-12-14T14:08Z",
    "nid": "1420466",
    "title": "Configuring a Cloud Provisioning Template"
   },
   "/zero-trust-cloud/configuring-destination-ip-groups": {
    "canonical": "/zero-trust-cloud/configuring-destination-ip-groups",
    "category": "branch",
-   "hash": "1e72a20e91e3dc90",
+   "hash": "089ed84adb750b3b",
    "in_bulletins": false,
    "lastmod": "2026-11-09T13:57Z",
    "nid": "1420461",
@@ -20685,16 +20784,25 @@
   "/zero-trust-cloud/configuring-dns-gateway": {
    "canonical": "/zero-trust-cloud/configuring-dns-gateway",
    "category": "branch",
-   "hash": "a9426803032a798d",
+   "hash": "8d7d8f5aafcd5f92",
    "in_bulletins": false,
-   "lastmod": "2026-11-09T14:18Z",
+   "lastmod": "2026-12-18T04:38Z",
    "nid": "1471256",
    "title": "Configuring a DNS Gateway"
+  },
+  "/zero-trust-cloud/configuring-endpoint-dlp-zscaler-client-connector-vdi": {
+   "canonical": "/zero-trust-cloud/configuring-endpoint-dlp-zscaler-client-connector-vdi",
+   "category": "branch",
+   "hash": "5283bb243a1466f2",
+   "in_bulletins": false,
+   "lastmod": "2026-12-16T11:25Z",
+   "nid": "1547337",
+   "title": "Configuring Endpoint DLP with Zscaler Client Connector for VDI"
   },
   "/zero-trust-cloud/configuring-iam-roles-and-permissions-microsoft-azure": {
    "canonical": "/zero-trust-cloud/configuring-iam-roles-and-permissions-microsoft-azure",
    "category": "branch",
-   "hash": "239a5c3b068cabb5",
+   "hash": "006ffb0bc3c4c79f",
    "in_bulletins": false,
    "lastmod": "2026-11-01T23:53Z",
    "nid": "1507516",
@@ -20703,9 +20811,9 @@
   "/zero-trust-cloud/configuring-internet-access-gateway": {
    "canonical": "/zero-trust-cloud/configuring-internet-access-gateway",
    "category": "branch",
-   "hash": "e52606b7723d8e0f",
+   "hash": "4a58afa1f9a33448",
    "in_bulletins": false,
-   "lastmod": "2026-12-02T07:11Z",
+   "lastmod": "2026-12-18T04:36Z",
    "nid": "1420561",
    "title": "Configuring an Internet Access Gateway"
   },
@@ -20721,45 +20829,45 @@
   "/zero-trust-cloud/configuring-location-template": {
    "canonical": "/zero-trust-cloud/configuring-location-template",
    "category": "branch",
-   "hash": "88e6752934cd56ba",
+   "hash": "c40d2dd1ba448bf1",
    "in_bulletins": false,
-   "lastmod": "2026-11-09T13:46Z",
+   "lastmod": "2026-12-16T11:48Z",
    "nid": "1420606",
    "title": "Configuring a Location Template"
   },
   "/zero-trust-cloud/configuring-log-and-control-forwarding-rule": {
    "canonical": "/zero-trust-cloud/configuring-log-and-control-forwarding-rule",
    "category": "branch",
-   "hash": "3a76641a78d57b55",
+   "hash": "3f3c34622737dba1",
    "in_bulletins": false,
-   "lastmod": "2026-11-30T14:43Z",
+   "lastmod": "2026-12-14T20:06Z",
    "nid": "1420506",
    "title": "Configuring a Log and Control Forwarding Rule"
   },
   "/zero-trust-cloud/configuring-log-and-control-gateway": {
    "canonical": "/zero-trust-cloud/configuring-log-and-control-gateway",
    "category": "branch",
-   "hash": "d437023c7383902a",
+   "hash": "770085876717cf4d",
    "in_bulletins": false,
-   "lastmod": "2026-12-02T07:11Z",
+   "lastmod": "2026-12-18T04:13Z",
    "nid": "1420571",
    "title": "Configuring a Log and Control Gateway"
   },
   "/zero-trust-cloud/configuring-network-service-groups": {
    "canonical": "/zero-trust-cloud/configuring-network-service-groups",
    "category": "branch",
-   "hash": "b1ff803829fe9b7c",
+   "hash": "20d14a4c3acd1e8c",
    "in_bulletins": false,
-   "lastmod": "2026-11-09T14:17Z",
+   "lastmod": "2026-12-18T05:09Z",
    "nid": "1420446",
    "title": "Configuring Network Service Groups"
   },
   "/zero-trust-cloud/configuring-network-services": {
    "canonical": "/zero-trust-cloud/configuring-network-services",
    "category": "branch",
-   "hash": "b350aefed57881ae",
+   "hash": "1595757d3e0bec81",
    "in_bulletins": false,
-   "lastmod": "2026-11-09T14:06Z",
+   "lastmod": "2026-12-18T01:28Z",
    "nid": "1420441",
    "title": "Configuring Network Services"
   },
@@ -20775,7 +20883,7 @@
   "/zero-trust-cloud/configuring-saml-admins": {
    "canonical": "/zero-trust-cloud/configuring-saml-admins",
    "category": "branch",
-   "hash": "39132f304c1aeffe",
+   "hash": "474e0cb870026334",
    "in_bulletins": false,
    "lastmod": "2026-11-01T23:53Z",
    "nid": "1420806",
@@ -20784,54 +20892,54 @@
   "/zero-trust-cloud/configuring-source-ip-groups": {
    "canonical": "/zero-trust-cloud/configuring-source-ip-groups",
    "category": "branch",
-   "hash": "7515a90beba992a5",
+   "hash": "46c06e05a2f63be7",
    "in_bulletins": false,
-   "lastmod": "2026-11-01T23:52Z",
+   "lastmod": "2026-12-16T15:31Z",
    "nid": "1420456",
    "title": "Configuring Source IP Groups"
   },
   "/zero-trust-cloud/configuring-traffic-forwarding-rule": {
    "canonical": "/zero-trust-cloud/configuring-traffic-forwarding-rule",
    "category": "branch",
-   "hash": "49029adbf6442d7b",
+   "hash": "973656a27a5e8a28",
    "in_bulletins": false,
-   "lastmod": "2026-12-09T11:59Z",
+   "lastmod": "2026-12-15T15:55Z",
    "nid": "1420496",
    "title": "Configuring Traffic Forwarding Rules"
   },
   "/zero-trust-cloud/configuring-vdi-forwarding-profiles": {
    "canonical": "/zero-trust-cloud/configuring-vdi-forwarding-profiles",
    "category": "branch",
-   "hash": "9f088fed8fb640a6",
+   "hash": "4ae2899ecc10fce5",
    "in_bulletins": false,
-   "lastmod": "2026-12-03T14:53Z",
+   "lastmod": "2026-12-17T20:06Z",
    "nid": "1471726",
    "title": "Configuring VDI Forwarding Profiles"
   },
   "/zero-trust-cloud/configuring-vdi-groups": {
    "canonical": "/zero-trust-cloud/configuring-vdi-groups",
    "category": "branch",
-   "hash": "a504ceb5af52ffaf",
+   "hash": "502304e6760518e1",
    "in_bulletins": false,
-   "lastmod": "2026-12-03T14:30Z",
+   "lastmod": "2026-12-17T20:06Z",
    "nid": "1471701",
    "title": "Configuring VDI Groups"
   },
   "/zero-trust-cloud/configuring-vdi-templates": {
    "canonical": "/zero-trust-cloud/configuring-vdi-templates",
    "category": "branch",
-   "hash": "ffd7cfd8107cf84a",
+   "hash": "70ab343d211980a8",
    "in_bulletins": false,
-   "lastmod": "2026-12-03T14:36Z",
+   "lastmod": "2026-12-16T08:35Z",
    "nid": "1471711",
    "title": "Configuring VDI Templates"
   },
   "/zero-trust-cloud/configuring-workload-discovery-service-microsoft-azure-accounts": {
    "canonical": "/zero-trust-cloud/configuring-workload-discovery-service-microsoft-azure-accounts",
    "category": "branch",
-   "hash": "8473d8ec7979ef22",
+   "hash": "8f200b1046d9d1a6",
    "in_bulletins": false,
-   "lastmod": "2026-11-17T12:56Z",
+   "lastmod": "2026-12-15T13:30Z",
    "nid": "1507561",
    "title": "Configuring the Workload Discovery Service for Microsoft Azure Accounts"
   },
@@ -20856,9 +20964,9 @@
   "/zero-trust-cloud/customizing-zscaler-client-connector-vdi-install-options-msi": {
    "canonical": "/zero-trust-cloud/customizing-zscaler-client-connector-vdi-install-options-msi",
    "category": "branch",
-   "hash": "c0e53c75ecfd4792",
+   "hash": "c35bfb8a24a20686",
    "in_bulletins": false,
-   "lastmod": "2026-11-01T23:53Z",
+   "lastmod": "2026-12-16T08:27Z",
    "nid": "1472251",
    "title": "Customizing Zscaler Client Connector for VDI with Install Options for MSI"
   },
@@ -20928,36 +21036,36 @@
   "/zero-trust-cloud/deploying-zero-trust-sd-wan-devices": {
    "canonical": "/zero-trust-cloud/deploying-zero-trust-sd-wan-devices",
    "category": "branch",
-   "hash": "7b63ee7b105bb9c5",
+   "hash": "0f6a2c1f2660f15f",
    "in_bulletins": false,
-   "lastmod": "2026-12-11T13:39Z",
+   "lastmod": "2026-12-15T11:46Z",
    "nid": "1468301",
    "title": "Deploying Zero Trust SD-WAN Devices"
   },
   "/zero-trust-cloud/deploying-zscaler-cloud-connector-amazon-web-services": {
    "canonical": "/zero-trust-cloud/deploying-zscaler-cloud-connector-amazon-web-services",
    "category": "branch",
-   "hash": "e5a343f0dae1074e",
+   "hash": "3673f6640671bbfd",
    "in_bulletins": false,
-   "lastmod": "2026-11-20T13:30Z",
+   "lastmod": "2026-12-16T15:54Z",
    "nid": "1420746",
    "title": "Deploying Zscaler Cloud Connector with Amazon Web Services"
   },
   "/zero-trust-cloud/deploying-zscaler-cloud-connector-google-cloud-platform": {
    "canonical": "/zero-trust-cloud/deploying-zscaler-cloud-connector-google-cloud-platform",
    "category": "branch",
-   "hash": "27d434e602878918",
+   "hash": "4e136cd9a40cc6c7",
    "in_bulletins": false,
-   "lastmod": "2026-11-20T12:57Z",
+   "lastmod": "2026-12-16T15:57Z",
    "nid": "1461611",
    "title": "Deploying Zscaler Cloud Connector on the Google Cloud Platform"
   },
   "/zero-trust-cloud/deploying-zscaler-cloud-connector-microsoft-azure": {
    "canonical": "/zero-trust-cloud/deploying-zscaler-cloud-connector-microsoft-azure",
    "category": "branch",
-   "hash": "d9311f7ea88d0c4a",
+   "hash": "5639213c0e5624cb",
    "in_bulletins": false,
-   "lastmod": "2026-12-02T07:11Z",
+   "lastmod": "2026-12-15T15:39Z",
    "nid": "1420751",
    "title": "Deploying Zscaler Cloud Connector with Microsoft Azure"
   },
@@ -20982,18 +21090,18 @@
   "/zero-trust-cloud/dns-insights-logs-columns": {
    "canonical": "/zero-trust-cloud/dns-insights-logs-columns",
    "category": "branch",
-   "hash": "67bb993a8898306b",
+   "hash": "f1bc2610127a54c2",
    "in_bulletins": false,
-   "lastmod": "2026-11-01T23:52Z",
+   "lastmod": "2026-12-15T23:16Z",
    "nid": "1420671",
    "title": "DNS Insights Logs: Columns"
   },
   "/zero-trust-cloud/dns-insights-logs-filters": {
    "canonical": "/zero-trust-cloud/dns-insights-logs-filters",
    "category": "branch",
-   "hash": "02bcce30b71a3db9",
+   "hash": "a0be9848666f9d1c",
    "in_bulletins": false,
-   "lastmod": "2026-11-01T23:52Z",
+   "lastmod": "2026-12-15T22:28Z",
    "nid": "1420676",
    "title": "DNS Insights Logs: Filters"
   },
@@ -21027,36 +21135,36 @@
   "/zero-trust-cloud/editing-physical-branch-devices": {
    "canonical": "/zero-trust-cloud/editing-physical-branch-devices",
    "category": "branch",
-   "hash": "5c7bf022a49de864",
+   "hash": "1686c93e6534a907",
    "in_bulletins": false,
-   "lastmod": "2026-11-01T23:53Z",
+   "lastmod": "2026-12-16T10:22Z",
    "nid": "1467031",
    "title": "Editing Physical Branch Devices"
   },
   "/zero-trust-cloud/editing-virtual-branch-devices": {
    "canonical": "/zero-trust-cloud/editing-virtual-branch-devices",
    "category": "branch",
-   "hash": "a32de30ec688e1ab",
+   "hash": "b8f95321eea3115c",
    "in_bulletins": false,
-   "lastmod": "2026-11-06T14:18Z",
+   "lastmod": "2026-12-16T11:13Z",
    "nid": "1467041",
    "title": "Editing Virtual Branch Devices"
   },
   "/zero-trust-cloud/editing-zero-trust-branch-devices": {
    "canonical": "/zero-trust-cloud/editing-zero-trust-branch-devices",
    "category": "branch",
-   "hash": "4b3a7ecd9ed4fcea",
+   "hash": "c6fcfa76137aabac",
    "in_bulletins": false,
-   "lastmod": "2026-11-01T23:53Z",
+   "lastmod": "2026-12-15T15:19Z",
    "nid": "1483146",
    "title": "Editing Zero Trust Branch Devices"
   },
   "/zero-trust-cloud/editing-zero-trust-gateways": {
    "canonical": "/zero-trust-cloud/editing-zero-trust-gateways",
    "category": "branch",
-   "hash": "7560c06d30a1df43",
+   "hash": "de94923653303597",
    "in_bulletins": false,
-   "lastmod": "2026-12-10T14:26Z",
+   "lastmod": "2026-12-16T09:29Z",
    "nid": "1529794",
    "title": "Editing Zero Trust Gateways"
   },
@@ -21108,9 +21216,9 @@
   "/zero-trust-cloud/installing-zero-trust-sd-wan-devices": {
    "canonical": "/zero-trust-cloud/installing-zero-trust-sd-wan-devices",
    "category": "branch",
-   "hash": "87d9cb515dc4410e",
+   "hash": "02c77bb08e3c349d",
    "in_bulletins": false,
-   "lastmod": "2026-12-11T13:33Z",
+   "lastmod": "2026-12-15T11:48Z",
    "nid": "1468541",
    "title": "Installing Zero Trust SD-WAN Devices"
   },
@@ -21126,18 +21234,18 @@
   "/zero-trust-cloud/managing-organization-api-keys": {
    "canonical": "/zero-trust-cloud/managing-organization-api-keys",
    "category": "branch",
-   "hash": "3429c5f804708afe",
+   "hash": "b4d59d2c97e00100",
    "in_bulletins": false,
-   "lastmod": "2026-11-03T12:44Z",
+   "lastmod": "2026-12-14T13:01Z",
    "nid": "1420826",
    "title": "Managing Organization API Keys"
   },
   "/zero-trust-cloud/modifying-default-dns-control-rule": {
    "canonical": "/zero-trust-cloud/modifying-default-dns-control-rule",
    "category": "branch",
-   "hash": "54861d911ac69bf4",
+   "hash": "6e79fb60e63ae170",
    "in_bulletins": false,
-   "lastmod": "2026-11-30T14:40Z",
+   "lastmod": "2026-12-14T20:06Z",
    "nid": "1420546",
    "title": "Modifying the Default DNS Control Rule"
   },
@@ -21162,7 +21270,7 @@
   "/zero-trust-cloud/nss-feed-output-format-event-logs": {
    "canonical": "/zero-trust-cloud/nss-feed-output-format-event-logs",
    "category": "branch",
-   "hash": "962526cfc866e74a",
+   "hash": "413c6330ffdc0d47",
    "in_bulletins": false,
    "lastmod": "2026-12-02T07:11Z",
    "nid": "1459131",
@@ -21180,7 +21288,7 @@
   "/zero-trust-cloud/nss-feed-output-format-session-logs": {
    "canonical": "/zero-trust-cloud/nss-feed-output-format-session-logs",
    "category": "branch",
-   "hash": "b7ce07d860e6c1c2",
+   "hash": "4c2f74dcf961360c",
    "in_bulletins": false,
    "lastmod": "2026-11-01T23:53Z",
    "nid": "1420836",
@@ -21189,9 +21297,9 @@
   "/zero-trust-cloud/registering-endpoint-amazon-web-services": {
    "canonical": "/zero-trust-cloud/registering-endpoint-amazon-web-services",
    "category": "branch",
-   "hash": "92d5ce08f18524ee",
+   "hash": "4688fb311b8da696",
    "in_bulletins": false,
-   "lastmod": "2026-12-09T14:55Z",
+   "lastmod": "2026-12-16T10:09Z",
    "nid": "1519146",
    "title": "Registering an Endpoint in Amazon Web Services"
   },
@@ -21270,9 +21378,9 @@
   "/zero-trust-cloud/session-data-types-filters": {
    "canonical": "/zero-trust-cloud/session-data-types-filters",
    "category": "branch",
-   "hash": "578eb8508d96ca5c",
+   "hash": "196d9b35b0e91886",
    "in_bulletins": false,
-   "lastmod": "2026-12-10T08:29Z",
+   "lastmod": "2026-12-18T04:46Z",
    "nid": "1420701",
    "title": "Session Data Types and Filters"
   },
@@ -21288,7 +21396,7 @@
   "/zero-trust-cloud/session-insights-logs-filters": {
    "canonical": "/zero-trust-cloud/session-insights-logs-filters",
    "category": "branch",
-   "hash": "5c23e71a973e3dea",
+   "hash": "ab829f301129847f",
    "in_bulletins": false,
    "lastmod": "2026-12-10T22:59Z",
    "nid": "1420696",
@@ -21297,9 +21405,9 @@
   "/zero-trust-cloud/siem-integration-nss": {
    "canonical": "/zero-trust-cloud/siem-integration-nss",
    "category": "branch",
-   "hash": "af18783a11031bc1",
+   "hash": "d2e7605e0d20500e",
    "in_bulletins": false,
-   "lastmod": "2026-12-02T14:45Z",
+   "lastmod": "2026-12-16T20:06Z",
    "nid": "1455426",
    "title": "SIEM Integration for NSS"
   },
@@ -21315,9 +21423,9 @@
   "/zero-trust-cloud/step-step-configuration-guide-zscaler-client-connector-vdi": {
    "canonical": "/zero-trust-cloud/step-step-configuration-guide-zscaler-client-connector-vdi",
    "category": "branch",
-   "hash": "bd6943af8f2de82f",
+   "hash": "d80c9dd448ed89f2",
    "in_bulletins": false,
-   "lastmod": "2026-12-07T05:18Z",
+   "lastmod": "2026-12-16T11:42Z",
    "nid": "1472246",
    "title": "Step-by-Step Configuration Guide for Zscaler Client Connector for VDI"
   },
@@ -21387,9 +21495,9 @@
   "/zero-trust-cloud/troubleshooting-zscaler-client-connector-vdi": {
    "canonical": "/zero-trust-cloud/troubleshooting-zscaler-client-connector-vdi",
    "category": "branch",
-   "hash": "aa8b5bdce7a1843c",
+   "hash": "bce96523170bb98e",
    "in_bulletins": false,
-   "lastmod": "2026-12-09T00:49Z",
+   "lastmod": "2026-12-16T08:57Z",
    "nid": "1494866",
    "title": "Troubleshooting Zscaler Client Connector for VDI"
   },
@@ -21414,7 +21522,7 @@
   "/zero-trust-cloud/tunnel-insights-logs-filters": {
    "canonical": "/zero-trust-cloud/tunnel-insights-logs-filters",
    "category": "branch",
-   "hash": "32f5fd1d591853ae",
+   "hash": "5bbe9838bdf53587",
    "in_bulletins": false,
    "lastmod": "2026-12-02T07:12Z",
    "nid": "1420686",
@@ -21423,7 +21531,7 @@
   "/zero-trust-cloud/understanding-cloud-branch-connector-software-updates": {
    "canonical": "/zero-trust-cloud/understanding-cloud-branch-connector-software-updates",
    "category": "branch",
-   "hash": "55f61ffbd6150b77",
+   "hash": "d5457e72d208f9c7",
    "in_bulletins": false,
    "lastmod": "2026-11-25T00:58Z",
    "nid": "1547178",
@@ -21441,7 +21549,7 @@
   "/zero-trust-cloud/understanding-cloud-connector-deployments-azure-virtual-machine-scale-sets": {
    "canonical": "/zero-trust-cloud/understanding-cloud-connector-deployments-azure-virtual-machine-scale-sets",
    "category": "branch",
-   "hash": "2bb7ec307afc73b2",
+   "hash": "c6efd030d7bad3a7",
    "in_bulletins": false,
    "lastmod": "2026-11-01T23:53Z",
    "nid": "1528441",
@@ -21468,7 +21576,7 @@
   "/zero-trust-cloud/understanding-disaster-recovery": {
    "canonical": "/zero-trust-cloud/understanding-disaster-recovery",
    "category": "branch",
-   "hash": "5fd585565abcd983",
+   "hash": "00d830e956ea32eb",
    "in_bulletins": false,
    "lastmod": "2026-11-17T14:44Z",
    "nid": "1539697",
@@ -21486,7 +21594,7 @@
   "/zero-trust-cloud/understanding-namespaces": {
    "canonical": "/zero-trust-cloud/understanding-namespaces",
    "category": "branch",
-   "hash": "1771beba1097aed5",
+   "hash": "8a03d0c83a41846a",
    "in_bulletins": false,
    "lastmod": "2026-12-02T06:06Z",
    "nid": "1508906",
@@ -21495,9 +21603,9 @@
   "/zero-trust-cloud/understanding-zero-trust-sd-wan-devices": {
    "canonical": "/zero-trust-cloud/understanding-zero-trust-sd-wan-devices",
    "category": "branch",
-   "hash": "c02dffb048043f15",
+   "hash": "88e3aab21a367e29",
    "in_bulletins": false,
-   "lastmod": "2026-12-11T13:28Z",
+   "lastmod": "2026-12-15T11:46Z",
    "nid": "1468276",
    "title": "Understanding Zero Trust SD-WAN Devices"
   },
@@ -21531,9 +21639,9 @@
   "/zero-trust-cloud/what-zscaler-client-connector-vdi": {
    "canonical": "/zero-trust-cloud/what-zscaler-client-connector-vdi",
    "category": "branch",
-   "hash": "933726d2a968d882",
+   "hash": "7fd29136ec17a7ad",
    "in_bulletins": false,
-   "lastmod": "2026-12-02T07:11Z",
+   "lastmod": "2026-12-16T11:30Z",
    "nid": "1472116",
    "title": "What Is Zscaler Client Connector for VDI?"
   },
@@ -21576,7 +21684,7 @@
   "/zero-trust-cloud/zero-trust-security-aws-workloads-zscaler-cloud-connector": {
    "canonical": "/zero-trust-cloud/zero-trust-security-aws-workloads-zscaler-cloud-connector",
    "category": "branch",
-   "hash": "74ec7d041db5b7df",
+   "hash": "1cc2041b641b10ba",
    "in_bulletins": false,
    "lastmod": "2026-11-01T23:53Z",
    "nid": "1420871",
@@ -21657,18 +21765,18 @@
   "/zia/about-activities-report": {
    "canonical": "/zia/about-activities-report",
    "category": "zia",
-   "hash": "ea4b700d2d372891",
+   "hash": "3c61de2effbaa1fb",
    "in_bulletins": false,
-   "lastmod": "2026-12-08T23:50Z",
+   "lastmod": "2026-12-13T22:37Z",
    "nid": "1402126",
    "title": "About the SaaS Activities Report"
   },
   "/zia/about-administrators-internet-saas": {
    "canonical": "/zia/about-administrators-internet-saas",
    "category": "zia",
-   "hash": "3d6da416be0ee9fb",
+   "hash": "677e4ea35cf04d10",
    "in_bulletins": false,
-   "lastmod": "2026-10-13T21:06Z",
+   "lastmod": "2026-12-16T18:56Z",
    "nid": "1399846",
    "title": "About Administrators for Internet & SaaS"
   },
@@ -21684,9 +21792,9 @@
   "/zia/about-alert-history": {
    "canonical": "/zia/about-alert-history",
    "category": "zia",
-   "hash": "6ec6d2aff9d98f4f",
+   "hash": "ac94f53bb30aad79",
    "in_bulletins": false,
-   "lastmod": "2026-11-12T20:06Z",
+   "lastmod": "2026-12-15T19:47Z",
    "nid": "1415171",
    "title": "About Alert History"
   },
@@ -21801,9 +21909,9 @@
   "/zia/about-auditors": {
    "canonical": "/zia/about-auditors",
    "category": "zia",
-   "hash": "42422eda3c3e663a",
+   "hash": "ff93c4c0d5c1bb64",
    "in_bulletins": false,
-   "lastmod": "2026-10-23T11:44Z",
+   "lastmod": "2026-12-16T18:55Z",
    "nid": "1399001",
    "title": "About Auditors"
   },
@@ -21828,9 +21936,9 @@
   "/zia/about-backup-and-restore": {
    "canonical": "/zia/about-backup-and-restore",
    "category": "zia",
-   "hash": "e641270e8d52f6a4",
+   "hash": "1b59e4c59b5dcc1d",
    "in_bulletins": false,
-   "lastmod": "2026-12-13T06:06Z",
+   "lastmod": "2026-12-20T06:06Z",
    "nid": "1398956",
    "title": "About Backup and Restore"
   },
@@ -21923,15 +22031,6 @@
    "lastmod": "2026-10-21T13:37Z",
    "nid": "1531106",
    "title": "About Cloud-to-Cloud Incident Forwarding"
-  },
-  "/zia/about-cloud-nss-feeds": {
-   "canonical": "/zia/about-cloud-nss-feeds",
-   "category": "zia",
-   "hash": "d686bf13e0cb9877",
-   "in_bulletins": false,
-   "lastmod": "2026-10-21T10:02Z",
-   "nid": "1401836",
-   "title": "About Cloud NSS Feeds"
   },
   "/zia/about-cloud-service-api-key": {
    "canonical": "/zia/about-cloud-service-api-key",
@@ -22098,9 +22197,9 @@
   "/zia/about-device-control": {
    "canonical": "/zia/about-device-control",
    "category": "zia",
-   "hash": "8a3b3a8469262cd9",
+   "hash": "547103d3ef450e1e",
    "in_bulletins": false,
-   "lastmod": "2026-11-04T07:41Z",
+   "lastmod": "2026-12-14T00:39Z",
    "nid": "1515211",
    "title": "About Device Control"
   },
@@ -22116,9 +22215,9 @@
   "/zia/about-device-investigation": {
    "canonical": "/zia/about-device-investigation",
    "category": "zia",
-   "hash": "e4a481d4547733d2",
+   "hash": "6793118e47ca8a98",
    "in_bulletins": false,
-   "lastmod": "2026-11-04T07:28Z",
+   "lastmod": "2026-12-14T00:51Z",
    "nid": "1529444",
    "title": "About Device Investigation"
   },
@@ -22188,9 +22287,9 @@
   "/zia/about-dlp-operational": {
    "canonical": "/zia/about-dlp-operational",
    "category": "zia",
-   "hash": "1c5f73f76bd58193",
+   "hash": "6f4c525db2083ba0",
    "in_bulletins": false,
-   "lastmod": "2026-11-02T20:56Z",
+   "lastmod": "2026-12-14T00:45Z",
    "nid": "1547058",
    "title": "About DLP Operational"
   },
@@ -22260,9 +22359,9 @@
   "/zia/about-email-labels": {
    "canonical": "/zia/about-email-labels",
    "category": "zia",
-   "hash": "4c4ac1e6ff910a5d",
+   "hash": "a052ae48fbb833b6",
    "in_bulletins": false,
-   "lastmod": "2026-12-13T06:06Z",
+   "lastmod": "2026-12-20T06:06Z",
    "nid": "1444161",
    "title": "About Email Labels"
   },
@@ -22503,9 +22602,9 @@
   "/zia/about-index-tool": {
    "canonical": "/zia/about-index-tool",
    "category": "zia",
-   "hash": "684a6c890395b71d",
+   "hash": "89148c12cd7f9926",
    "in_bulletins": false,
-   "lastmod": "2026-12-13T06:06Z",
+   "lastmod": "2026-12-20T06:06Z",
    "nid": "1400641",
    "title": "About the Index Tool"
   },
@@ -22521,20 +22620,20 @@
   "/zia/about-insights": {
    "canonical": "/zia/about-insights",
    "category": "zia",
-   "hash": "aff0755844307f2e",
+   "hash": "8064e177ab116a26",
    "in_bulletins": false,
-   "lastmod": "2026-11-01T23:55Z",
+   "lastmod": "2026-12-14T21:29Z",
    "nid": "1401021",
    "title": "About Insights"
   },
-  "/zia/about-insights-logs": {
-   "canonical": "/zia/about-insights-logs",
+  "/zia/about-instance-discovery-view": {
+   "canonical": "/zia/about-instance-discovery-view",
    "category": "zia",
-   "hash": "511644ed1f1b2a16",
+   "hash": "7f2b1502b61a61e1",
    "in_bulletins": false,
-   "lastmod": "2026-10-29T22:20Z",
-   "nid": "1400986",
-   "title": "About Insights Logs"
+   "lastmod": "2026-12-13T22:39Z",
+   "nid": "1506326",
+   "title": "About the Instance Discovery View"
   },
   "/zia/about-intent-control": {
    "canonical": "/zia/about-intent-control",
@@ -22755,9 +22854,9 @@
   "/zia/about-ongoing-alerts": {
    "canonical": "/zia/about-ongoing-alerts",
    "category": "zia",
-   "hash": "1acca096925d0ec7",
+   "hash": "bf3632199660e03d",
    "in_bulletins": false,
-   "lastmod": "2026-12-07T02:59Z",
+   "lastmod": "2026-12-15T07:49Z",
    "nid": "1415176",
    "title": "About Ongoing Alerts"
   },
@@ -22818,7 +22917,7 @@
   "/zia/about-redaction": {
    "canonical": "/zia/about-redaction",
    "category": "zia",
-   "hash": "06c49c41fc4e3fad",
+   "hash": "5b76eebc61278543",
    "in_bulletins": false,
    "lastmod": "2026-09-29T11:22Z",
    "nid": "1516486",
@@ -22881,20 +22980,11 @@
   "/zia/about-saas-security-insights": {
    "canonical": "/zia/about-saas-security-insights",
    "category": "zia",
-   "hash": "7d4b9eee27423d1a",
+   "hash": "cb4a1b837809991d",
    "in_bulletins": false,
-   "lastmod": "2026-11-02T00:11Z",
+   "lastmod": "2026-12-14T21:31Z",
    "nid": "1401386",
    "title": "About SaaS Security Insights"
-  },
-  "/zia/about-saas-security-insights-logs": {
-   "canonical": "/zia/about-saas-security-insights-logs",
-   "category": "zia",
-   "hash": "83a5243d4d49dbfa",
-   "in_bulletins": false,
-   "lastmod": "2026-12-04T12:14Z",
-   "nid": "1401431",
-   "title": "About SaaS Security Insights Logs"
   },
   "/zia/about-saas-security-scan-configuration": {
    "canonical": "/zia/about-saas-security-scan-configuration",
@@ -22998,9 +23088,9 @@
   "/zia/about-shadow-it-report": {
    "canonical": "/zia/about-shadow-it-report",
    "category": "zia",
-   "hash": "3717853ecdd5fa7e",
+   "hash": "3c3b4c217a70887e",
    "in_bulletins": false,
-   "lastmod": "2026-11-13T11:07Z",
+   "lastmod": "2026-12-18T09:30Z",
    "nid": "1401911",
    "title": "About the Shadow IT Report"
   },
@@ -23214,9 +23304,9 @@
   "/zia/about-virtual-service-edges-internet-saas": {
    "canonical": "/zia/about-virtual-service-edges-internet-saas",
    "category": "zia",
-   "hash": "be391856bfddd08f",
+   "hash": "15e6f2a872aa9dd6",
    "in_bulletins": false,
-   "lastmod": "2026-12-08T23:35Z",
+   "lastmod": "2026-12-13T23:06Z",
    "nid": "1401226",
    "title": "About Virtual Service Edges for Internet & SaaS"
   },
@@ -23322,9 +23412,9 @@
   "/zia/active-directory-scim-ldap-provisioning-migration-guide": {
    "canonical": "/zia/active-directory-scim-ldap-provisioning-migration-guide",
    "category": "zia",
-   "hash": "2cf154192aed26ec",
+   "hash": "f218badcb7b4c0ef",
    "in_bulletins": false,
-   "lastmod": "2026-11-13T20:06Z",
+   "lastmod": "2026-12-14T14:59Z",
    "nid": "1486446",
    "title": "Active Directory with LDAP to SCIM Provisioning Migration Guide"
   },
@@ -23358,9 +23448,9 @@
   "/zia/adding-auditors": {
    "canonical": "/zia/adding-auditors",
    "category": "zia",
-   "hash": "7e6326a4f33a5222",
+   "hash": "a4c760881e00a367",
    "in_bulletins": false,
-   "lastmod": "2026-10-23T11:51Z",
+   "lastmod": "2026-12-16T18:43Z",
    "nid": "1399011",
    "title": "Adding Auditors"
   },
@@ -23412,9 +23502,9 @@
   "/zia/adding-cloud-nss-feeds-admin-audit-logs": {
    "canonical": "/zia/adding-cloud-nss-feeds-admin-audit-logs",
    "category": "zia",
-   "hash": "76e1a26dccff2540",
+   "hash": "78516079c46d9203",
    "in_bulletins": false,
-   "lastmod": "2026-11-12T20:06Z",
+   "lastmod": "2026-12-17T19:49Z",
    "nid": "1402721",
    "title": "Adding Cloud NSS Feeds for Admin Audit Logs"
   },
@@ -23439,36 +23529,36 @@
   "/zia/adding-cloud-nss-feeds-dns-logs": {
    "canonical": "/zia/adding-cloud-nss-feeds-dns-logs",
    "category": "zia",
-   "hash": "7385de322a9824df",
+   "hash": "429e9a5b2c88f7c1",
    "in_bulletins": false,
-   "lastmod": "2026-11-12T20:06Z",
+   "lastmod": "2026-12-17T19:20Z",
    "nid": "1402056",
    "title": "Adding Cloud NSS Feeds for DNS Logs"
   },
   "/zia/adding-cloud-nss-feeds-email-dlp-logs": {
    "canonical": "/zia/adding-cloud-nss-feeds-email-dlp-logs",
    "category": "zia",
-   "hash": "acd674cad0e8a0f0",
+   "hash": "11f44d9e6d3a395a",
    "in_bulletins": false,
-   "lastmod": "2026-11-12T20:06Z",
+   "lastmod": "2026-12-17T19:57Z",
    "nid": "1483221",
    "title": "Adding Cloud NSS Feeds for Email DLP Logs"
   },
   "/zia/adding-cloud-nss-feeds-endpoint-dlp-logs": {
    "canonical": "/zia/adding-cloud-nss-feeds-endpoint-dlp-logs",
    "category": "zia",
-   "hash": "a25e55cafd856981",
+   "hash": "e41e84162273c02a",
    "in_bulletins": false,
-   "lastmod": "2026-11-12T20:06Z",
+   "lastmod": "2026-12-17T19:52Z",
    "nid": "1461941",
    "title": "Adding Cloud NSS Feeds for Endpoint DLP Logs"
   },
   "/zia/adding-cloud-nss-feeds-for-firewall-logs": {
    "canonical": "/zia/adding-cloud-nss-feeds-for-firewall-logs",
    "category": "zia",
-   "hash": "fa122e20971edec3",
+   "hash": "28ae1ccba4b8c306",
    "in_bulletins": false,
-   "lastmod": "2026-11-12T20:06Z",
+   "lastmod": "2026-12-17T19:10Z",
    "nid": "1401966",
    "title": "Adding Cloud NSS Feeds for Firewall Logs"
   },
@@ -23484,27 +23574,27 @@
   "/zia/adding-cloud-nss-feeds-saas-security-activity-logs": {
    "canonical": "/zia/adding-cloud-nss-feeds-saas-security-activity-logs",
    "category": "zia",
-   "hash": "51641585d09217ed",
+   "hash": "fadac7d274ca42b2",
    "in_bulletins": false,
-   "lastmod": "2026-11-12T20:06Z",
+   "lastmod": "2026-12-17T19:46Z",
    "nid": "1402226",
    "title": "Adding Cloud NSS Feeds for SaaS Security Activity Logs"
   },
   "/zia/adding-cloud-nss-feeds-saas-security-logs": {
    "canonical": "/zia/adding-cloud-nss-feeds-saas-security-logs",
    "category": "zia",
-   "hash": "7cf28a7af4307edd",
+   "hash": "3e8bdd0de58d8395",
    "in_bulletins": false,
-   "lastmod": "2026-11-12T20:06Z",
+   "lastmod": "2026-12-17T19:44Z",
    "nid": "1402066",
    "title": "Adding Cloud NSS Feeds for SaaS Security Logs"
   },
   "/zia/adding-cloud-nss-feeds-sandbox-verdict-logs": {
    "canonical": "/zia/adding-cloud-nss-feeds-sandbox-verdict-logs",
    "category": "zia",
-   "hash": "4b737ce94be08a02",
+   "hash": "834b024548d6f47c",
    "in_bulletins": false,
-   "lastmod": "2026-11-12T20:06Z",
+   "lastmod": "2026-12-17T19:59Z",
    "nid": "1520336",
    "title": "Adding Cloud NSS Feeds for Sandbox Verdict Logs"
   },
@@ -23520,18 +23610,18 @@
   "/zia/adding-cloud-nss-feeds-tunnel-logs": {
    "canonical": "/zia/adding-cloud-nss-feeds-tunnel-logs",
    "category": "zia",
-   "hash": "a5803e5b41e9f5cf",
+   "hash": "5f7813dc850f4f8a",
    "in_bulletins": false,
-   "lastmod": "2026-12-02T06:13Z",
+   "lastmod": "2026-12-17T19:27Z",
    "nid": "1402061",
    "title": "Adding Cloud NSS Feeds for Tunnel Logs"
   },
   "/zia/adding-cloud-nss-feeds-web-logs": {
    "canonical": "/zia/adding-cloud-nss-feeds-web-logs",
    "category": "zia",
-   "hash": "0abc1dea2f1b9409",
+   "hash": "f6960aba3b47aba0",
    "in_bulletins": false,
-   "lastmod": "2026-11-12T20:06Z",
+   "lastmod": "2026-12-17T19:05Z",
    "nid": "1401861",
    "title": "Adding Cloud NSS Feeds for Web Logs"
   },
@@ -23583,18 +23673,18 @@
   "/zia/adding-custom-dlp-dictionary": {
    "canonical": "/zia/adding-custom-dlp-dictionary",
    "category": "zia",
-   "hash": "7854382c089483f6",
+   "hash": "6ff2689a930ee832",
    "in_bulletins": false,
-   "lastmod": "2026-12-13T06:06Z",
+   "lastmod": "2026-12-20T06:06Z",
    "nid": "1400076",
    "title": "Adding Custom DLP Dictionaries"
   },
   "/zia/adding-custom-dlp-engine": {
    "canonical": "/zia/adding-custom-dlp-engine",
    "category": "zia",
-   "hash": "88203e33cc2d84c0",
+   "hash": "4f35db637bd3d8bb",
    "in_bulletins": false,
-   "lastmod": "2026-10-08T21:06Z",
+   "lastmod": "2026-12-16T10:51Z",
    "nid": "1400086",
    "title": "Adding Custom DLP Engines"
   },
@@ -23682,18 +23772,18 @@
   "/zia/adding-email-label": {
    "canonical": "/zia/adding-email-label",
    "category": "zia",
-   "hash": "61ba60cb000acd3e",
+   "hash": "98ede0b66a0a78bb",
    "in_bulletins": false,
-   "lastmod": "2026-12-13T06:06Z",
+   "lastmod": "2026-12-20T06:06Z",
    "nid": "1444181",
    "title": "Adding an Email Label"
   },
   "/zia/adding-email-tenants": {
    "canonical": "/zia/adding-email-tenants",
    "category": "zia",
-   "hash": "7a9269d70f8d7edc",
+   "hash": "997512a5c51b45fc",
    "in_bulletins": false,
-   "lastmod": "2026-11-12T11:22Z",
+   "lastmod": "2026-12-16T15:30Z",
    "nid": "1492711",
    "title": "Adding Email Tenants"
   },
@@ -23790,7 +23880,7 @@
   "/zia/adding-http-nss-feeds-dns-logs": {
    "canonical": "/zia/adding-http-nss-feeds-dns-logs",
    "category": "zia",
-   "hash": "fe7c9c4fb9a36c59",
+   "hash": "02f5b974e8465aad",
    "in_bulletins": false,
    "lastmod": "2026-09-20T07:06Z",
    "nid": "1538554",
@@ -23898,9 +23988,9 @@
   "/zia/adding-identity-providers": {
    "canonical": "/zia/adding-identity-providers",
    "category": "zia",
-   "hash": "60b87062ec49ee7b",
+   "hash": "fe6c626149eeabf2",
    "in_bulletins": false,
-   "lastmod": "2026-11-13T20:06Z",
+   "lastmod": "2026-12-14T14:08Z",
    "nid": "1401371",
    "title": "Adding Identity Providers"
   },
@@ -23952,9 +24042,9 @@
   "/zia/adding-mcas-nss-feeds": {
    "canonical": "/zia/adding-mcas-nss-feeds",
    "category": "zia",
-   "hash": "716d70343e256508",
+   "hash": "912552fc2ede05b2",
    "in_bulletins": false,
-   "lastmod": "2026-12-07T10:54Z",
+   "lastmod": "2026-12-14T16:56Z",
    "nid": "1400706",
    "title": "Adding MCAS NSS Feeds"
   },
@@ -24060,9 +24150,9 @@
   "/zia/adding-restore-points-manually": {
    "canonical": "/zia/adding-restore-points-manually",
    "category": "zia",
-   "hash": "a9528d826f3bbc3f",
+   "hash": "1172fad2fbebaeaf",
    "in_bulletins": false,
-   "lastmod": "2026-11-05T14:31Z",
+   "lastmod": "2026-12-18T01:03Z",
    "nid": "1398976",
    "title": "Adding Restore Points Manually"
   },
@@ -24105,9 +24195,9 @@
   "/zia/adding-saas-application-tenants": {
    "canonical": "/zia/adding-saas-application-tenants",
    "category": "zia",
-   "hash": "921078f7a33e29a4",
+   "hash": "520a4a820cee7cae",
    "in_bulletins": false,
-   "lastmod": "2026-12-10T22:49Z",
+   "lastmod": "2026-12-17T01:00Z",
    "nid": "1401256",
    "title": "Adding SaaS Application Tenants"
   },
@@ -24123,9 +24213,9 @@
   "/zia/adding-sd-wan-partner-api-clients": {
    "canonical": "/zia/adding-sd-wan-partner-api-clients",
    "category": "zia",
-   "hash": "3180adb655ba24e6",
+   "hash": "e8c0fa08d1c47e96",
    "in_bulletins": false,
-   "lastmod": "2026-10-23T12:12Z",
+   "lastmod": "2026-12-16T14:15Z",
    "nid": "1400626",
    "title": "Adding SD-WAN Partner API Clients"
   },
@@ -24195,18 +24285,18 @@
   "/zia/adding-tcp-nss-feeds-admin-audit-logs": {
    "canonical": "/zia/adding-tcp-nss-feeds-admin-audit-logs",
    "category": "zia",
-   "hash": "6fc6068a9d3380cd",
+   "hash": "f7c7637d26db6309",
    "in_bulletins": false,
-   "lastmod": "2026-12-09T14:33Z",
+   "lastmod": "2026-12-14T17:07Z",
    "nid": "1402711",
    "title": "Adding TCP NSS Feeds for Admin Audit Logs"
   },
   "/zia/adding-tcp-nss-feeds-alerts": {
    "canonical": "/zia/adding-tcp-nss-feeds-alerts",
    "category": "zia",
-   "hash": "c2a7341c97517d7e",
+   "hash": "ce91c2d8609d4893",
    "in_bulletins": false,
-   "lastmod": "2026-11-11T20:06Z",
+   "lastmod": "2026-12-14T17:06Z",
    "nid": "1399091",
    "title": "Adding TCP NSS Feeds for Alerts"
   },
@@ -24222,36 +24312,36 @@
   "/zia/adding-tcp-nss-feeds-dns-logs": {
    "canonical": "/zia/adding-tcp-nss-feeds-dns-logs",
    "category": "zia",
-   "hash": "4e38900a031d51f3",
+   "hash": "bdceeb7c60ffc5f8",
    "in_bulletins": false,
-   "lastmod": "2026-12-07T11:40Z",
+   "lastmod": "2026-12-14T16:59Z",
    "nid": "1399086",
    "title": "Adding TCP NSS Feeds for DNS Logs"
   },
   "/zia/adding-tcp-nss-feeds-email-dlp-logs": {
    "canonical": "/zia/adding-tcp-nss-feeds-email-dlp-logs",
    "category": "zia",
-   "hash": "bcc3a54f5355965d",
+   "hash": "a6437630c2d21d2d",
    "in_bulletins": false,
-   "lastmod": "2026-12-10T13:31Z",
+   "lastmod": "2026-12-14T17:10Z",
    "nid": "1483216",
    "title": "Adding TCP NSS Feeds for Email DLP Logs"
   },
   "/zia/adding-tcp-nss-feeds-endpoint-dlp-logs": {
    "canonical": "/zia/adding-tcp-nss-feeds-endpoint-dlp-logs",
    "category": "zia",
-   "hash": "c66022c033d2ee15",
+   "hash": "1d93b7868e17c801",
    "in_bulletins": false,
-   "lastmod": "2026-12-10T13:28Z",
+   "lastmod": "2026-12-14T17:09Z",
    "nid": "1461931",
    "title": "Adding TCP NSS Feeds for Endpoint DLP Logs"
   },
   "/zia/adding-tcp-nss-feeds-firewall-logs": {
    "canonical": "/zia/adding-tcp-nss-feeds-firewall-logs",
    "category": "zia",
-   "hash": "82d157940b88fc0d",
+   "hash": "5adb6ece7f369e25",
    "in_bulletins": false,
-   "lastmod": "2026-12-07T11:06Z",
+   "lastmod": "2026-12-14T16:57Z",
    "nid": "1399076",
    "title": "Adding TCP NSS Feeds for Firewall Logs"
   },
@@ -24267,27 +24357,27 @@
   "/zia/adding-tcp-nss-feeds-saas-security-activity-logs": {
    "canonical": "/zia/adding-tcp-nss-feeds-saas-security-activity-logs",
    "category": "zia",
-   "hash": "b5bcb51b6919dd0e",
+   "hash": "1292c22a4e09beab",
    "in_bulletins": false,
-   "lastmod": "2026-10-28T16:29Z",
+   "lastmod": "2026-12-14T17:05Z",
    "nid": "1402231",
    "title": "Adding TCP NSS Feeds for SaaS Security Activity Logs"
   },
   "/zia/adding-tcp-nss-feeds-saas-security-logs": {
    "canonical": "/zia/adding-tcp-nss-feeds-saas-security-logs",
    "category": "zia",
-   "hash": "5a558fa919d23be5",
+   "hash": "2e2254ac6df7b628",
    "in_bulletins": false,
-   "lastmod": "2026-12-09T13:35Z",
+   "lastmod": "2026-12-14T17:04Z",
    "nid": "1401471",
    "title": "Adding TCP NSS Feeds for SaaS Security Logs"
   },
   "/zia/adding-tcp-nss-feeds-sandbox-verdict-logs": {
    "canonical": "/zia/adding-tcp-nss-feeds-sandbox-verdict-logs",
    "category": "zia",
-   "hash": "0ea909e099d5e785",
+   "hash": "5607dd41c6baaca6",
    "in_bulletins": false,
-   "lastmod": "2026-12-10T13:34Z",
+   "lastmod": "2026-12-14T17:13Z",
    "nid": "1520331",
    "title": "Adding TCP NSS Feeds for Sandbox Verdict Logs"
   },
@@ -24303,18 +24393,18 @@
   "/zia/adding-tcp-nss-feeds-tunnel-logs": {
    "canonical": "/zia/adding-tcp-nss-feeds-tunnel-logs",
    "category": "zia",
-   "hash": "72c6978aa128edc2",
+   "hash": "e183b05e26426a55",
    "in_bulletins": false,
-   "lastmod": "2026-12-07T11:54Z",
+   "lastmod": "2026-12-14T17:03Z",
    "nid": "1400956",
    "title": "Adding TCP NSS Feeds for Tunnel Logs"
   },
   "/zia/adding-tcp-nss-feeds-web-logs": {
    "canonical": "/zia/adding-tcp-nss-feeds-web-logs",
    "category": "zia",
-   "hash": "604bfaba435db77b",
+   "hash": "2b8a047f57177f66",
    "in_bulletins": false,
-   "lastmod": "2026-12-07T09:50Z",
+   "lastmod": "2026-12-14T16:55Z",
    "nid": "1399066",
    "title": "Adding TCP NSS Feeds for Web Logs"
   },
@@ -24537,9 +24627,9 @@
   "/zia/authorizing-custom-zscaler-connector-microsoft-applications": {
    "canonical": "/zia/authorizing-custom-zscaler-connector-microsoft-applications",
    "category": "zia",
-   "hash": "5118e0d936e73362",
+   "hash": "3bbbac83920cdaaf",
    "in_bulletins": false,
-   "lastmod": "2026-12-13T06:06Z",
+   "lastmod": "2026-12-20T06:06Z",
    "nid": "1483116",
    "title": "Authorizing a Custom Zscaler Connector for Microsoft Applications"
   },
@@ -24807,9 +24897,9 @@
   "/zia/configuring-advanced-settings": {
    "canonical": "/zia/configuring-advanced-settings",
    "category": "zia",
-   "hash": "b7461868cfaf5804",
+   "hash": "46625228799c7b42",
    "in_bulletins": false,
-   "lastmod": "2026-12-13T06:06Z",
+   "lastmod": "2026-12-20T06:06Z",
    "nid": "1399146",
    "title": "Configuring Advanced Settings"
   },
@@ -24852,9 +24942,9 @@
   "/zia/configuring-azure-vwan-locations": {
    "canonical": "/zia/configuring-azure-vwan-locations",
    "category": "zia",
-   "hash": "8881964d576568b3",
+   "hash": "45cb92debe133cae",
    "in_bulletins": false,
-   "lastmod": "2026-12-02T06:13Z",
+   "lastmod": "2026-12-15T04:23Z",
    "nid": "1400941",
    "title": "Configuring Azure Virtual WAN Locations"
   },
@@ -24951,9 +25041,9 @@
   "/zia/configuring-data-rest-scanning-dlp-policy": {
    "canonical": "/zia/configuring-data-rest-scanning-dlp-policy",
    "category": "zia",
-   "hash": "89dc4e00f8e47ac7",
+   "hash": "961153735563f749",
    "in_bulletins": false,
-   "lastmod": "2026-12-10T21:43Z",
+   "lastmod": "2026-12-18T07:25Z",
    "nid": "1529452",
    "title": "Configuring the Data at Rest Scanning DLP Policy"
   },
@@ -25095,27 +25185,27 @@
   "/zia/configuring-dlp-policy-rules-content-inspection": {
    "canonical": "/zia/configuring-dlp-policy-rules-content-inspection",
    "category": "zia",
-   "hash": "f7b7656aa2eed2e2",
+   "hash": "a8c887cd483209e3",
    "in_bulletins": false,
-   "lastmod": "2026-12-13T06:06Z",
+   "lastmod": "2026-12-20T06:06Z",
    "nid": "1400121",
    "title": "Configuring DLP Policy Rules with Content Inspection"
   },
   "/zia/configuring-dlp-policy-rules-evaluate-all-rules-mode-enabled": {
    "canonical": "/zia/configuring-dlp-policy-rules-evaluate-all-rules-mode-enabled",
    "category": "zia",
-   "hash": "cdc5a70e3fa1a368",
+   "hash": "8dab329e95da8d91",
    "in_bulletins": false,
-   "lastmod": "2026-12-13T06:06Z",
+   "lastmod": "2026-12-20T06:06Z",
    "nid": "1471836",
    "title": "Configuring DLP Policy Rules with Evaluate All Rules Mode Enabled"
   },
   "/zia/configuring-dlp-policy-rules-without-content-inspection": {
    "canonical": "/zia/configuring-dlp-policy-rules-without-content-inspection",
    "category": "zia",
-   "hash": "bc35943cd3166cfd",
+   "hash": "ea98a1f9a861e41c",
    "in_bulletins": false,
-   "lastmod": "2026-12-13T06:06Z",
+   "lastmod": "2026-12-20T06:06Z",
    "nid": "1400126",
    "title": "Configuring DLP Policy Rules without Content Inspection"
   },
@@ -25158,18 +25248,18 @@
   "/zia/configuring-endpoint-data-scan-endpoint-settings-channels": {
    "canonical": "/zia/configuring-endpoint-data-scan-endpoint-settings-channels",
    "category": "zia",
-   "hash": "22fe40c841600269",
+   "hash": "4c874d2a2cf00df0",
    "in_bulletins": false,
-   "lastmod": "2026-11-27T06:06Z",
+   "lastmod": "2026-12-14T00:43Z",
    "nid": "1515466",
    "title": "Configuring Endpoint Data Scan, Endpoint Settings, and Channels"
   },
   "/zia/configuring-endpoint-dlp-policy-rules": {
    "canonical": "/zia/configuring-endpoint-dlp-policy-rules",
    "category": "zia",
-   "hash": "922050e9d4aa7d33",
+   "hash": "fcc87e3f410e4d1e",
    "in_bulletins": false,
-   "lastmod": "2026-12-11T06:06Z",
+   "lastmod": "2026-12-14T06:31Z",
    "nid": "1463231",
    "title": "Configuring Endpoint DLP Policy Rules"
   },
@@ -25338,27 +25428,27 @@
   "/zia/configuring-index-tool-amazon-web-services": {
    "canonical": "/zia/configuring-index-tool-amazon-web-services",
    "category": "zia",
-   "hash": "bfeee344fc116485",
+   "hash": "efa319a99f403f68",
    "in_bulletins": false,
-   "lastmod": "2026-12-13T06:06Z",
+   "lastmod": "2026-12-20T06:06Z",
    "nid": "1443226",
    "title": "Configuring the Index Tool with Amazon Web Services"
   },
   "/zia/configuring-index-tool-azure-vms": {
    "canonical": "/zia/configuring-index-tool-azure-vms",
    "category": "zia",
-   "hash": "b4d1d088d50f0a99",
+   "hash": "ad4759703ee1554a",
    "in_bulletins": false,
-   "lastmod": "2026-12-13T06:06Z",
+   "lastmod": "2026-12-20T06:06Z",
    "nid": "1467486",
    "title": "Configuring the Index Tool with Azure"
   },
   "/zia/configuring-index-tool-vmware": {
    "canonical": "/zia/configuring-index-tool-vmware",
    "category": "zia",
-   "hash": "17c650d9d4dc1271",
+   "hash": "c5c2120dccc76da1",
    "in_bulletins": false,
-   "lastmod": "2026-12-13T06:06Z",
+   "lastmod": "2026-12-20T06:06Z",
    "nid": "1400651",
    "title": "Configuring the Index Tool with VMware"
   },
@@ -25446,9 +25536,9 @@
   "/zia/configuring-microsoft-exchange-zscaler-outbound-email-dlp": {
    "canonical": "/zia/configuring-microsoft-exchange-zscaler-outbound-email-dlp",
    "category": "zia",
-   "hash": "6623de441cf69953",
+   "hash": "d1b13cac38176485",
    "in_bulletins": false,
-   "lastmod": "2026-12-13T06:06Z",
+   "lastmod": "2026-12-20T06:06Z",
    "nid": "1492736",
    "title": "Configuring Microsoft Exchange for Zscaler Outbound Email DLP"
   },
@@ -25536,9 +25626,9 @@
   "/zia/configuring-outbound-email-policy-rules": {
    "canonical": "/zia/configuring-outbound-email-policy-rules",
    "category": "zia",
-   "hash": "e45906b71d36c119",
+   "hash": "a7df31c7de2282de",
    "in_bulletins": false,
-   "lastmod": "2026-12-08T12:18Z",
+   "lastmod": "2026-12-18T07:19Z",
    "nid": "1492701",
    "title": "Configuring Outbound Email Policy Rules"
   },
@@ -25626,9 +25716,9 @@
   "/zia/configuring-saml": {
    "canonical": "/zia/configuring-saml",
    "category": "zia",
-   "hash": "26046066dfbff819",
+   "hash": "120657aef4871c36",
    "in_bulletins": false,
-   "lastmod": "2026-11-13T20:06Z",
+   "lastmod": "2026-12-14T14:29Z",
    "nid": "1399676",
    "title": "Configuring SAML"
   },
@@ -25884,6 +25974,15 @@
    "nid": "1415181",
    "title": "Configuring Virtual Service Edge for Internet & SaaS: Google Cloud Platform"
   },
+  "/zia/configuring-virtual-service-edge-internet-saas-kvm": {
+   "canonical": "/zia/configuring-virtual-service-edge-internet-saas-kvm",
+   "category": "zia",
+   "hash": "8bee413db067263e",
+   "in_bulletins": false,
+   "lastmod": "2026-12-13T21:58Z",
+   "nid": "1547343",
+   "title": "Configuring Virtual Service Edge for Internet & SaaS: KVM"
+  },
   "/zia/configuring-virtual-service-edge-internet-saas-microsoft-azure": {
    "canonical": "/zia/configuring-virtual-service-edge-internet-saas-microsoft-azure",
    "category": "zia",
@@ -25977,9 +26076,9 @@
   "/zia/configuring-zscaler-incident-receiver": {
    "canonical": "/zia/configuring-zscaler-incident-receiver",
    "category": "zia",
-   "hash": "43fb4463b007f9b8",
+   "hash": "1c67f2576e3c48d8",
    "in_bulletins": false,
-   "lastmod": "2026-11-19T11:47Z",
+   "lastmod": "2026-12-17T19:58Z",
    "nid": "1401726",
    "title": "Configuring the Zscaler Incident Receiver for On-Premises VMs"
   },
@@ -26031,9 +26130,9 @@
   "/zia/creating-exact-data-match-template": {
    "canonical": "/zia/creating-exact-data-match-template",
    "category": "zia",
-   "hash": "c8f8215f43efbcd4",
+   "hash": "f64da50efb2e4530",
    "in_bulletins": false,
-   "lastmod": "2026-12-13T06:06Z",
+   "lastmod": "2026-12-20T06:06Z",
    "nid": "1400656",
    "title": "Creating an Exact Data Match Template"
   },
@@ -26049,9 +26148,9 @@
   "/zia/creating-scheduled-backup-configuration": {
    "canonical": "/zia/creating-scheduled-backup-configuration",
    "category": "zia",
-   "hash": "8a3b464f86d1b5e6",
+   "hash": "0922cb5ba093cfd4",
    "in_bulletins": false,
-   "lastmod": "2026-11-05T14:29Z",
+   "lastmod": "2026-12-18T05:57Z",
    "nid": "1401821",
    "title": "Creating Scheduled Backup Configuration"
   },
@@ -26112,9 +26211,9 @@
   "/zia/defining-microsoft-information-protection-labels-custom-dlp-dictionaries": {
    "canonical": "/zia/defining-microsoft-information-protection-labels-custom-dlp-dictionaries",
    "category": "zia",
-   "hash": "0bdd3656f32848cb",
+   "hash": "320bc1bd7053c339",
    "in_bulletins": false,
-   "lastmod": "2026-11-12T01:21Z",
+   "lastmod": "2026-12-16T10:11Z",
    "nid": "1402401",
    "title": "Defining Microsoft Information Protection Labels for Custom DLP Dictionaries"
   },
@@ -26211,9 +26310,9 @@
   "/zia/deploying-private-service-edge-internet-saas": {
    "canonical": "/zia/deploying-private-service-edge-internet-saas",
    "category": "zia",
-   "hash": "d39ac9cad7062c91",
+   "hash": "ab00cc30dd112d85",
    "in_bulletins": false,
-   "lastmod": "2026-12-02T06:13Z",
+   "lastmod": "2026-12-15T03:38Z",
    "nid": "1401241",
    "title": "Deploying Private Service Edge for Internet & SaaS"
   },
@@ -26307,24 +26406,6 @@
    "nid": "1529651",
    "title": "DNS End User Notifications"
   },
-  "/zia/dns-insights-logs-columns": {
-   "canonical": "/zia/dns-insights-logs-columns",
-   "category": "zia",
-   "hash": "6fdad64130a1ffc7",
-   "in_bulletins": false,
-   "lastmod": "2026-10-06T07:18Z",
-   "nid": "1400996",
-   "title": "DNS Insights Logs: Columns"
-  },
-  "/zia/dns-insights-logs-filters": {
-   "canonical": "/zia/dns-insights-logs-filters",
-   "category": "zia",
-   "hash": "a35e68e46b2a10ca",
-   "in_bulletins": false,
-   "lastmod": "2026-12-02T06:16Z",
-   "nid": "1400991",
-   "title": "DNS Insights Logs: Filters"
-  },
   "/zia/dns-static-web-end-user-notification": {
    "canonical": "/zia/dns-static-web-end-user-notification",
    "category": "zia",
@@ -26346,9 +26427,9 @@
   "/zia/downloading-and-printing-policies": {
    "canonical": "/zia/downloading-and-printing-policies",
    "category": "zia",
-   "hash": "9dec7de41dd8a0d5",
+   "hash": "894f3922a656a822",
    "in_bulletins": false,
-   "lastmod": "2026-12-07T01:54Z",
+   "lastmod": "2026-12-17T21:39Z",
    "nid": "1398761",
    "title": "Downloading and Printing Policies"
   },
@@ -26400,9 +26481,9 @@
   "/zia/downloading-virtual-service-edge-vm-internet-saas": {
    "canonical": "/zia/downloading-virtual-service-edge-vm-internet-saas",
    "category": "zia",
-   "hash": "83c690a16e1f5828",
+   "hash": "3b327e4bfd42e211",
    "in_bulletins": false,
-   "lastmod": "2026-12-09T00:09Z",
+   "lastmod": "2026-12-13T23:27Z",
    "nid": "1398931",
    "title": "Downloading a Virtual Service Edge VM for Internet & SaaS"
   },
@@ -26490,18 +26571,18 @@
   "/zia/editing-email-tenants": {
    "canonical": "/zia/editing-email-tenants",
    "category": "zia",
-   "hash": "d280619cc87cd031",
+   "hash": "80d2db19ed9b9e5c",
    "in_bulletins": false,
-   "lastmod": "2026-11-12T11:24Z",
+   "lastmod": "2026-12-18T11:37Z",
    "nid": "1492716",
    "title": "Editing Email Tenants"
   },
   "/zia/editing-internet-saas-admins": {
    "canonical": "/zia/editing-internet-saas-admins",
    "category": "zia",
-   "hash": "c6dc81914bed6e72",
+   "hash": "ca4b2d4d5b9559da",
    "in_bulletins": false,
-   "lastmod": "2026-12-10T14:36Z",
+   "lastmod": "2026-12-16T18:47Z",
    "nid": "1399716",
    "title": "Editing Internet & SaaS Admins"
   },
@@ -26568,24 +26649,6 @@
    "nid": "1479946",
    "title": "Email DLP Data Types and Filters"
   },
-  "/zia/email-dlp-insights-logs-columns": {
-   "canonical": "/zia/email-dlp-insights-logs-columns",
-   "category": "zia",
-   "hash": "7f4cd8f0db59bee5",
-   "in_bulletins": false,
-   "lastmod": "2026-12-11T08:44Z",
-   "nid": "1479356",
-   "title": "Email DLP Insights Logs: Columns"
-  },
-  "/zia/email-dlp-insights-logs-filters": {
-   "canonical": "/zia/email-dlp-insights-logs-filters",
-   "category": "zia",
-   "hash": "87b502751a06d0d3",
-   "in_bulletins": false,
-   "lastmod": "2026-12-11T08:44Z",
-   "nid": "1479671",
-   "title": "Email DLP Insights Logs: Filters"
-  },
   "/zia/enabling-firewall-locations": {
    "canonical": "/zia/enabling-firewall-locations",
    "category": "zia",
@@ -26630,24 +26693,6 @@
    "lastmod": "2026-12-02T06:16Z",
    "nid": "1452626",
    "title": "Endpoint DLP Data Types and Filters"
-  },
-  "/zia/endpoint-dlp-insights-logs-columns": {
-   "canonical": "/zia/endpoint-dlp-insights-logs-columns",
-   "category": "zia",
-   "hash": "fb9bff5e47949a7a",
-   "in_bulletins": false,
-   "lastmod": "2026-12-03T20:10Z",
-   "nid": "1452616",
-   "title": "Endpoint DLP Insights Logs: Columns"
-  },
-  "/zia/endpoint-dlp-insights-logs-filters": {
-   "canonical": "/zia/endpoint-dlp-insights-logs-filters",
-   "category": "zia",
-   "hash": "41eed9a6fd3577a5",
-   "in_bulletins": false,
-   "lastmod": "2026-12-03T20:21Z",
-   "nid": "1452621",
-   "title": "Endpoint DLP Insights Logs: Filters"
   },
   "/zia/enforcing-user-based-url-policies-https-traffic": {
    "canonical": "/zia/enforcing-user-based-url-policies-https-traffic",
@@ -26757,24 +26802,6 @@
    "nid": "1506916",
    "title": "Extranet Data Types and Filters"
   },
-  "/zia/extranet-insights-logs-columns": {
-   "canonical": "/zia/extranet-insights-logs-columns",
-   "category": "zia",
-   "hash": "7546ee56404b3937",
-   "in_bulletins": false,
-   "lastmod": "2026-12-02T06:16Z",
-   "nid": "1506991",
-   "title": "Extranet Insights Logs: Columns"
-  },
-  "/zia/extranet-insights-logs-filters": {
-   "canonical": "/zia/extranet-insights-logs-filters",
-   "category": "zia",
-   "hash": "d7c3d6efed5d9730",
-   "in_bulletins": false,
-   "lastmod": "2026-12-02T06:16Z",
-   "nid": "1507046",
-   "title": "Extranet Insights Logs: Filters"
-  },
   "/zia/firewall-configuration-requirements-private-service-edge-internet-saas-deployments": {
    "canonical": "/zia/firewall-configuration-requirements-private-service-edge-internet-saas-deployments",
    "category": "zia",
@@ -26801,24 +26828,6 @@
    "lastmod": "2026-09-01T08:32Z",
    "nid": "1401616",
    "title": "Firewall HTTP Tunnel Connectivity"
-  },
-  "/zia/firewall-insights-logs-columns": {
-   "canonical": "/zia/firewall-insights-logs-columns",
-   "category": "zia",
-   "hash": "e198ac4866140ae9",
-   "in_bulletins": false,
-   "lastmod": "2026-12-04T12:36Z",
-   "nid": "1401006",
-   "title": "Firewall Insights Logs: Columns"
-  },
-  "/zia/firewall-insights-logs-filters": {
-   "canonical": "/zia/firewall-insights-logs-filters",
-   "category": "zia",
-   "hash": "caa25d536a5f7c5f",
-   "in_bulletins": false,
-   "lastmod": "2026-12-04T12:45Z",
-   "nid": "1401001",
-   "title": "Firewall Insights Logs: Filters"
   },
   "/zia/forward-traffic-based-on-users-location": {
    "canonical": "/zia/forward-traffic-based-on-users-location",
@@ -27048,9 +27057,9 @@
   "/zia/integrating-crowdstrike": {
    "canonical": "/zia/integrating-crowdstrike",
    "category": "zia",
-   "hash": "fe5b5ff16b7953d9",
+   "hash": "110136eca036c471",
    "in_bulletins": false,
-   "lastmod": "2026-10-30T21:06Z",
+   "lastmod": "2026-12-14T21:49Z",
    "nid": "1401291",
    "title": "Integrating with CrowdStrike"
   },
@@ -27093,27 +27102,27 @@
   "/zia/integrating-microsoft-azure-virtual-wan": {
    "canonical": "/zia/integrating-microsoft-azure-virtual-wan",
    "category": "zia",
-   "hash": "6b025b1c42b7d0ca",
+   "hash": "f35a2dd133b8e1d6",
    "in_bulletins": false,
-   "lastmod": "2026-12-09T12:42Z",
+   "lastmod": "2026-12-14T21:26Z",
    "nid": "1400936",
    "title": "Integrating with Microsoft Azure Virtual WAN"
   },
   "/zia/integrating-microsoft-cloud-app-security": {
    "canonical": "/zia/integrating-microsoft-cloud-app-security",
    "category": "zia",
-   "hash": "054e28bb63044fd9",
+   "hash": "ca2daf298faf63d4",
    "in_bulletins": false,
-   "lastmod": "2026-12-02T18:27Z",
+   "lastmod": "2026-12-14T21:44Z",
    "nid": "1398656",
    "title": "Integrating with Microsoft Cloud App Security"
   },
   "/zia/integrating-microsoft-defender-endpoint": {
    "canonical": "/zia/integrating-microsoft-defender-endpoint",
    "category": "zia",
-   "hash": "4117967cf28fca3d",
+   "hash": "fe3d974f5ae66207",
    "in_bulletins": false,
-   "lastmod": "2026-10-30T21:06Z",
+   "lastmod": "2026-12-18T09:48Z",
    "nid": "1402156",
    "title": "Integrating with Microsoft Defender for Endpoint"
   },
@@ -27435,9 +27444,9 @@
   "/zia/managing-cddvd-rule": {
    "canonical": "/zia/managing-cddvd-rule",
    "category": "zia",
-   "hash": "3113e5fe7ad2ed87",
+   "hash": "b6cc26b8b32401ab",
    "in_bulletins": false,
-   "lastmod": "2026-12-10T06:06Z",
+   "lastmod": "2026-12-14T05:39Z",
    "nid": "1541150",
    "title": "Managing a CD/DVD Rule"
   },
@@ -27453,9 +27462,9 @@
   "/zia/managing-floppy-disk-rule": {
    "canonical": "/zia/managing-floppy-disk-rule",
    "category": "zia",
-   "hash": "ea8141b4386ef942",
+   "hash": "77d2731ddf38ee14",
    "in_bulletins": false,
-   "lastmod": "2026-12-10T06:06Z",
+   "lastmod": "2026-12-14T05:39Z",
    "nid": "1541153",
    "title": "Managing a Floppy Disk Rule"
   },
@@ -27480,18 +27489,18 @@
   "/zia/managing-internet-saas-use-china": {
    "canonical": "/zia/managing-internet-saas-use-china",
    "category": "zia",
-   "hash": "f06e2b0b33273d94",
+   "hash": "7431e1d4875e85e8",
    "in_bulletins": false,
-   "lastmod": "2026-12-02T06:13Z",
+   "lastmod": "2026-12-15T06:41Z",
    "nid": "1402331",
    "title": "Managing Internet & SaaS Use in China"
   },
   "/zia/managing-nearby-share-rule": {
    "canonical": "/zia/managing-nearby-share-rule",
    "category": "zia",
-   "hash": "e29b8bbc2ad922f6",
+   "hash": "43366c1c7dd79ac6",
    "in_bulletins": false,
-   "lastmod": "2026-11-04T07:49Z",
+   "lastmod": "2026-12-14T05:39Z",
    "nid": "1525326",
    "title": "Managing a Nearby Sharing Rule"
   },
@@ -27516,9 +27525,9 @@
   "/zia/managing-portable-device-rule": {
    "canonical": "/zia/managing-portable-device-rule",
    "category": "zia",
-   "hash": "8bd84bb1fb31c930",
+   "hash": "fe6613b2a6fe1d6a",
    "in_bulletins": false,
-   "lastmod": "2026-11-09T06:06Z",
+   "lastmod": "2026-12-14T05:39Z",
    "nid": "1541040",
    "title": "Managing a Portable Device Rule"
   },
@@ -27534,9 +27543,9 @@
   "/zia/managing-printer-rule": {
    "canonical": "/zia/managing-printer-rule",
    "category": "zia",
-   "hash": "b7af594e0800af40",
+   "hash": "c820f79760a9043f",
    "in_bulletins": false,
-   "lastmod": "2026-11-04T07:48Z",
+   "lastmod": "2026-12-14T05:39Z",
    "nid": "1515411",
    "title": "Managing a Printer Rule"
   },
@@ -27561,9 +27570,9 @@
   "/zia/managing-removable-storage-rule": {
    "canonical": "/zia/managing-removable-storage-rule",
    "category": "zia",
-   "hash": "7c148da8bf747952",
+   "hash": "7a18ab32343338ac",
    "in_bulletins": false,
-   "lastmod": "2026-11-04T07:47Z",
+   "lastmod": "2026-12-14T00:41Z",
    "nid": "1515406",
    "title": "Managing a Removable Storage Rule"
   },
@@ -27579,9 +27588,9 @@
   "/zia/managing-sd-wan-partner-keys": {
    "canonical": "/zia/managing-sd-wan-partner-keys",
    "category": "zia",
-   "hash": "36a629c363d8dca6",
+   "hash": "ea54f08bc6e87f04",
    "in_bulletins": false,
-   "lastmod": "2026-12-02T19:14Z",
+   "lastmod": "2026-12-14T21:45Z",
    "nid": "1400586",
    "title": "Managing SD-WAN Partner Keys"
   },
@@ -27620,24 +27629,6 @@
    "lastmod": "2026-12-04T01:51Z",
    "nid": "1399491",
    "title": "Mobile Data Types and Filters"
-  },
-  "/zia/mobile-insights-logs-columns": {
-   "canonical": "/zia/mobile-insights-logs-columns",
-   "category": "zia",
-   "hash": "1b94a2158459745c",
-   "in_bulletins": false,
-   "lastmod": "2026-12-04T12:49Z",
-   "nid": "1401071",
-   "title": "Mobile Insights Logs: Columns"
-  },
-  "/zia/mobile-insights-logs-filters": {
-   "canonical": "/zia/mobile-insights-logs-filters",
-   "category": "zia",
-   "hash": "9b8e8f4ac21635a3",
-   "in_bulletins": false,
-   "lastmod": "2026-12-03T19:46Z",
-   "nid": "1401076",
-   "title": "Mobile Insights Logs: Filters"
   },
   "/zia/modifying-predefined-dns-control-rules": {
    "canonical": "/zia/modifying-predefined-dns-control-rules",
@@ -27705,63 +27696,63 @@
   "/zia/nss-collector-deployment-guide-vmware-vsphere": {
    "canonical": "/zia/nss-collector-deployment-guide-vmware-vsphere",
    "category": "zia",
-   "hash": "b475fd53d9c07dff",
+   "hash": "cb516c6c969090a5",
    "in_bulletins": false,
-   "lastmod": "2026-11-12T20:06Z",
+   "lastmod": "2026-12-17T18:06Z",
    "nid": "1463366",
    "title": "NSS Collector Deployment Guide for VMware vSphere"
   },
   "/zia/nss-deployment-guide-amazon-web-services": {
    "canonical": "/zia/nss-deployment-guide-amazon-web-services",
    "category": "zia",
-   "hash": "36de49a3facc06cb",
+   "hash": "0901697ee597cf26",
    "in_bulletins": false,
-   "lastmod": "2026-11-11T20:06Z",
+   "lastmod": "2026-12-15T14:56Z",
    "nid": "1401561",
    "title": "NSS Deployment Guide for Amazon Web Services"
   },
   "/zia/nss-deployment-guide-google-cloud-platform": {
    "canonical": "/zia/nss-deployment-guide-google-cloud-platform",
    "category": "zia",
-   "hash": "92e2e0d8c5466608",
+   "hash": "3c60bfa472ca4ccf",
    "in_bulletins": false,
-   "lastmod": "2026-11-11T20:06Z",
+   "lastmod": "2026-12-15T15:01Z",
    "nid": "1503901",
    "title": "NSS Deployment Guide for Google Cloud Platform"
   },
   "/zia/nss-deployment-guide-hyper-v": {
    "canonical": "/zia/nss-deployment-guide-hyper-v",
    "category": "zia",
-   "hash": "d3674136bd43fd76",
+   "hash": "a0b13872c901548c",
    "in_bulletins": false,
-   "lastmod": "2026-10-28T19:58Z",
+   "lastmod": "2026-12-17T17:43Z",
    "nid": "1532796",
    "title": "NSS Deployment Guide for Hyper-V"
   },
   "/zia/nss-deployment-guide-microsoft-azure": {
    "canonical": "/zia/nss-deployment-guide-microsoft-azure",
    "category": "zia",
-   "hash": "75e5719314e0c71c",
+   "hash": "a994cae23517efda",
    "in_bulletins": false,
-   "lastmod": "2026-11-12T20:06Z",
+   "lastmod": "2026-12-17T17:48Z",
    "nid": "1401336",
    "title": "NSS Deployment Guide for Microsoft Azure"
   },
   "/zia/nss-deployment-guide-nutanix": {
    "canonical": "/zia/nss-deployment-guide-nutanix",
    "category": "zia",
-   "hash": "0bdd2e7043e76879",
+   "hash": "775ca74b7f0b3672",
    "in_bulletins": false,
-   "lastmod": "2026-11-12T20:06Z",
+   "lastmod": "2026-12-17T17:54Z",
    "nid": "1530967",
    "title": "NSS Deployment Guide for Nutanix"
   },
   "/zia/nss-deployment-guide-vmware-vsphere": {
    "canonical": "/zia/nss-deployment-guide-vmware-vsphere",
    "category": "zia",
-   "hash": "36265a74cbe9af8e",
+   "hash": "c7c96f933a22e11a",
    "in_bulletins": false,
-   "lastmod": "2026-11-12T20:06Z",
+   "lastmod": "2026-12-17T18:00Z",
    "nid": "1401441",
    "title": "NSS Deployment Guide for VMware vSphere"
   },
@@ -27795,18 +27786,18 @@
   "/zia/nss-feed-output-format-dns-logs": {
    "canonical": "/zia/nss-feed-output-format-dns-logs",
    "category": "zia",
-   "hash": "e78387ad2befa355",
+   "hash": "8c6f1b916717e679",
    "in_bulletins": false,
-   "lastmod": "2026-12-11T11:50Z",
+   "lastmod": "2026-12-17T21:04Z",
    "nid": "1400571",
    "title": "NSS Feed Output Format: DNS Logs"
   },
   "/zia/nss-feed-output-format-email-dlp-logs": {
    "canonical": "/zia/nss-feed-output-format-email-dlp-logs",
    "category": "zia",
-   "hash": "3f4f778d44d73cae",
+   "hash": "7459fed25c223dc6",
    "in_bulletins": false,
-   "lastmod": "2026-12-11T12:37Z",
+   "lastmod": "2026-12-18T05:14Z",
    "nid": "1483226",
    "title": "NSS Feed Output Format: Email DLP Logs"
   },
@@ -27822,9 +27813,9 @@
   "/zia/nss-feed-output-format-firewall-logs": {
    "canonical": "/zia/nss-feed-output-format-firewall-logs",
    "category": "zia",
-   "hash": "c24146e1d6f803ca",
+   "hash": "76962f5cbcc063ed",
    "in_bulletins": false,
-   "lastmod": "2026-12-11T11:44Z",
+   "lastmod": "2026-12-17T20:53Z",
    "nid": "1400561",
    "title": "NSS Feed Output Format: Firewall Logs"
   },
@@ -27849,9 +27840,9 @@
   "/zia/nss-feed-output-format-saas-security-logs": {
    "canonical": "/zia/nss-feed-output-format-saas-security-logs",
    "category": "zia",
-   "hash": "e615aa6e6e0d76bd",
+   "hash": "a95693df3fef080d",
    "in_bulletins": false,
-   "lastmod": "2026-12-02T06:13Z",
+   "lastmod": "2026-12-18T05:48Z",
    "nid": "1401651",
    "title": "NSS Feed Output Format: SaaS Security Logs"
   },
@@ -27885,9 +27876,9 @@
   "/zia/nss-feed-output-format-web-logs": {
    "canonical": "/zia/nss-feed-output-format-web-logs",
    "category": "zia",
-   "hash": "c78bcbb1acae18f5",
+   "hash": "b63f820b85dfe3ad",
    "in_bulletins": false,
-   "lastmod": "2026-12-10T16:20Z",
+   "lastmod": "2026-12-17T21:01Z",
    "nid": "1400566",
    "title": "NSS Feed Output Format: Web Logs"
   },
@@ -28137,18 +28128,18 @@
   "/zia/release-upgrade-summary-2025": {
    "canonical": "/zia/release-upgrade-summary-2025",
    "category": "zia",
-   "hash": "8d8a66a09da487a8",
+   "hash": "e1c0fff832caa0c6",
    "in_bulletins": false,
-   "lastmod": "2026-12-02T06:28Z",
+   "lastmod": "2026-12-18T13:18Z",
    "nid": "1515996",
    "title": "Release Upgrade Summary (2025)"
   },
   "/zia/release-upgrade-summary-2026": {
    "canonical": "/zia/release-upgrade-summary-2026",
    "category": "zia",
-   "hash": "400e01f0d4dfb673",
+   "hash": "405d56542d0af9e3",
    "in_bulletins": false,
-   "lastmod": "2026-12-11T08:40Z",
+   "lastmod": "2026-12-18T11:08Z",
    "nid": "1534325",
    "title": "Release Upgrade Summary (2026)"
   },
@@ -28173,9 +28164,9 @@
   "/zia/resending-executive-insights-app-download-instructions": {
    "canonical": "/zia/resending-executive-insights-app-download-instructions",
    "category": "zia",
-   "hash": "87451e5d90444349",
+   "hash": "3e79f42b0389bb87",
    "in_bulletins": false,
-   "lastmod": "2026-12-09T14:10Z",
+   "lastmod": "2026-12-16T18:49Z",
    "nid": "1401196",
    "title": "Resending the Executive Insights App Download Instructions"
   },
@@ -28227,101 +28218,83 @@
   "/zia/saml-configuration-guide-adfs-2.0": {
    "canonical": "/zia/saml-configuration-guide-adfs-2.0",
    "category": "zia",
-   "hash": "c780fd1bd4cdfba0",
+   "hash": "a1c43996e2323f52",
    "in_bulletins": false,
-   "lastmod": "2026-11-13T20:06Z",
+   "lastmod": "2026-12-18T11:10Z",
    "nid": "1399686",
    "title": "SAML Configuration Guide for AD FS 2.0"
   },
   "/zia/saml-configuration-guide-adfs-3.0": {
    "canonical": "/zia/saml-configuration-guide-adfs-3.0",
    "category": "zia",
-   "hash": "d180c9164e68dfa6",
+   "hash": "6d52f7e2707aa51b",
    "in_bulletins": false,
-   "lastmod": "2026-11-13T20:06Z",
+   "lastmod": "2026-12-18T11:08Z",
    "nid": "1402081",
    "title": "SAML Configuration Guide for AD FS 3.0"
   },
   "/zia/saml-configuration-guide-ca-single-sign-on": {
    "canonical": "/zia/saml-configuration-guide-ca-single-sign-on",
    "category": "zia",
-   "hash": "9984d425f2827868",
+   "hash": "14d926359cf4f395",
    "in_bulletins": false,
-   "lastmod": "2026-11-13T20:06Z",
+   "lastmod": "2026-12-14T16:10Z",
    "nid": "1399661",
    "title": "SAML Configuration Guide for CA Single Sign-On"
   },
   "/zia/saml-configuration-guide-onelogin": {
    "canonical": "/zia/saml-configuration-guide-onelogin",
    "category": "zia",
-   "hash": "9ddad083f67f3243",
+   "hash": "0311ee0259df66a3",
    "in_bulletins": false,
-   "lastmod": "2026-11-13T20:06Z",
+   "lastmod": "2026-12-18T11:15Z",
    "nid": "1399666",
    "title": "SAML Configuration Guide for OneLogin"
   },
   "/zia/saml-scim-configuration-guide-google-workspace": {
    "canonical": "/zia/saml-scim-configuration-guide-google-workspace",
    "category": "zia",
-   "hash": "9a796d9eecc1d59e",
+   "hash": "4634c3f9c3e383ee",
    "in_bulletins": false,
-   "lastmod": "2026-11-13T20:06Z",
+   "lastmod": "2026-12-18T11:13Z",
    "nid": "1399656",
    "title": "SAML & SCIM Configuration Guide for Google Workspace"
   },
   "/zia/saml-scim-configuration-guide-microsoft-entra-id": {
    "canonical": "/zia/saml-scim-configuration-guide-microsoft-entra-id",
    "category": "zia",
-   "hash": "d261433c2483e062",
+   "hash": "52e5450d637b96da",
    "in_bulletins": false,
-   "lastmod": "2026-11-13T20:06Z",
+   "lastmod": "2026-12-18T11:04Z",
    "nid": "1400361",
    "title": "SAML & SCIM Configuration Guide for Microsoft Entra ID"
   },
   "/zia/saml-scim-configuration-guide-okta": {
    "canonical": "/zia/saml-scim-configuration-guide-okta",
    "category": "zia",
-   "hash": "b6d04f1f47e2817c",
+   "hash": "ea5e4d9168ba0b96",
    "in_bulletins": false,
-   "lastmod": "2026-11-13T20:06Z",
+   "lastmod": "2026-12-18T11:03Z",
    "nid": "1399671",
    "title": "SAML & SCIM Configuration Guide for Okta"
   },
   "/zia/saml-scim-configuration-guide-pingfederate": {
    "canonical": "/zia/saml-scim-configuration-guide-pingfederate",
    "category": "zia",
-   "hash": "e70dc26b714d616a",
+   "hash": "9be847bae424e4ab",
    "in_bulletins": false,
-   "lastmod": "2026-11-13T20:06Z",
+   "lastmod": "2026-12-14T15:07Z",
    "nid": "1401201",
    "title": "SAML & SCIM Configuration Guide for PingFederate"
   },
   "/zia/saml-scim-configuration-guide-pingone": {
    "canonical": "/zia/saml-scim-configuration-guide-pingone",
    "category": "zia",
-   "hash": "14ed486541e03138",
+   "hash": "6d30a96fb6444cce",
    "in_bulletins": false,
-   "lastmod": "2026-11-13T20:06Z",
+   "lastmod": "2026-12-18T11:07Z",
    "nid": "1524896",
    "title": "SAML & SCIM Configuration Guide for PingOne"
-  },
-  "/zia/sandbox-verdict-insights-logs-columns": {
-   "canonical": "/zia/sandbox-verdict-insights-logs-columns",
-   "category": "zia",
-   "hash": "144af8704a10abdb",
-   "in_bulletins": false,
-   "lastmod": "2026-09-30T08:57Z",
-   "nid": "1529735",
-   "title": "Sandbox Verdict Insights Logs: Columns"
-  },
-  "/zia/sandbox-verdict-insights-logs-filters": {
-   "canonical": "/zia/sandbox-verdict-insights-logs-filters",
-   "category": "zia",
-   "hash": "7bbf73b8648444fb",
-   "in_bulletins": false,
-   "lastmod": "2026-12-06T20:50Z",
-   "nid": "1529521",
-   "title": "Sandbox Verdict Insights Logs: Filters"
   },
   "/zia/scheduling-reports": {
    "canonical": "/zia/scheduling-reports",
@@ -28353,9 +28326,9 @@
   "/zia/scim-api-examples": {
    "canonical": "/zia/scim-api-examples",
    "category": "zia",
-   "hash": "24875c81f5e60737",
+   "hash": "7b18c8b6bb5cf949",
    "in_bulletins": false,
-   "lastmod": "2026-11-13T20:06Z",
+   "lastmod": "2026-12-14T14:53Z",
    "nid": "1400836",
    "title": "SCIM API Examples"
   },
@@ -28434,9 +28407,9 @@
   "/zia/step-by-step-endpoint-dlp": {
    "canonical": "/zia/step-by-step-endpoint-dlp",
    "category": "zia",
-   "hash": "8d37ed2c634b014b",
+   "hash": "89a807454e2982e9",
    "in_bulletins": false,
-   "lastmod": "2026-10-08T10:36Z",
+   "lastmod": "2026-12-18T09:07Z",
    "nid": "1463211",
    "title": "Step-by-Step Configuration Guide for Zscaler Endpoint DLP"
   },
@@ -28569,9 +28542,9 @@
   "/zia/troubleshooting-saml": {
    "canonical": "/zia/troubleshooting-saml",
    "category": "zia",
-   "hash": "2a385d08bd9067ac",
+   "hash": "b3cb06755b2b3c6c",
    "in_bulletins": false,
-   "lastmod": "2026-07-13T21:06Z",
+   "lastmod": "2026-12-14T14:45Z",
    "nid": "1399651",
    "title": "Troubleshooting SAML"
   },
@@ -28601,24 +28574,6 @@
    "lastmod": "2026-05-07T04:08Z",
    "nid": "1401066",
    "title": "Tunnel Data Types and Filters"
-  },
-  "/zia/tunnel-insights-logs-columns": {
-   "canonical": "/zia/tunnel-insights-logs-columns",
-   "category": "zia",
-   "hash": "7b1fabb5a5949f59",
-   "in_bulletins": false,
-   "lastmod": "2026-12-04T14:05Z",
-   "nid": "1401061",
-   "title": "Tunnel Insights Logs: Columns"
-  },
-  "/zia/tunnel-insights-logs-filters": {
-   "canonical": "/zia/tunnel-insights-logs-filters",
-   "category": "zia",
-   "hash": "0aed326c75908ccb",
-   "in_bulletins": false,
-   "lastmod": "2026-12-03T19:51Z",
-   "nid": "1401056",
-   "title": "Tunnel Insights Logs: Filters"
   },
   "/zia/understanding-admin-rank": {
    "canonical": "/zia/understanding-admin-rank",
@@ -28947,18 +28902,18 @@
   "/zia/understanding-partner-integrations": {
    "canonical": "/zia/understanding-partner-integrations",
    "category": "zia",
-   "hash": "56658a15032ce385",
+   "hash": "3f53893e04a44e67",
    "in_bulletins": false,
-   "lastmod": "2026-12-02T14:10Z",
+   "lastmod": "2026-12-17T23:28Z",
    "nid": "1400581",
    "title": "Understanding Partner Integrations"
   },
   "/zia/understanding-policy-enforcement": {
    "canonical": "/zia/understanding-policy-enforcement",
    "category": "zia",
-   "hash": "44e1b417987e7c33",
+   "hash": "d8c2c8f0fe43fa04",
    "in_bulletins": false,
-   "lastmod": "2026-09-16T21:06Z",
+   "lastmod": "2026-12-18T00:33Z",
    "nid": "1399856",
    "title": "Understanding Policy Enforcement"
   },
@@ -28974,9 +28929,9 @@
   "/zia/understanding-predefined-dlp-dictionaries": {
    "canonical": "/zia/understanding-predefined-dlp-dictionaries",
    "category": "zia",
-   "hash": "796c580971be6ef4",
+   "hash": "7b48a8cc4e86b897",
    "in_bulletins": false,
-   "lastmod": "2026-12-13T06:06Z",
+   "lastmod": "2026-12-20T06:06Z",
    "nid": "1447026",
    "title": "Understanding Predefined DLP Dictionaries"
   },
@@ -28992,9 +28947,9 @@
   "/zia/understanding-private-service-edge-internet-saas": {
    "canonical": "/zia/understanding-private-service-edge-internet-saas",
    "category": "zia",
-   "hash": "1cbeb2124826bdcc",
+   "hash": "80de89f557cf7ba1",
    "in_bulletins": false,
-   "lastmod": "2026-12-02T06:13Z",
+   "lastmod": "2026-12-15T04:51Z",
    "nid": "1401236",
    "title": "Understanding Private Service Edge for Internet & SaaS"
   },
@@ -29078,6 +29033,15 @@
    "lastmod": "2026-07-13T21:06Z",
    "nid": "1400826",
    "title": "Understanding SCIM"
+  },
+  "/zia/understanding-security-ueba-alerts": {
+   "canonical": "/zia/understanding-security-ueba-alerts",
+   "category": "zia",
+   "hash": "c0b887001d314ea0",
+   "in_bulletins": false,
+   "lastmod": "2026-12-09T22:05Z",
+   "nid": "1403106",
+   "title": "Understanding Security & UEBA Alerts"
   },
   "/zia/understanding-sharing-files-externally": {
    "canonical": "/zia/understanding-sharing-files-externally",
@@ -29379,9 +29343,9 @@
   "/zia/viewing-crowdstrike-endpoint-hits-report": {
    "canonical": "/zia/viewing-crowdstrike-endpoint-hits-report",
    "category": "zia",
-   "hash": "d113027b24dda463",
+   "hash": "d0d02dd9a44965d5",
    "in_bulletins": false,
-   "lastmod": "2026-09-24T07:06Z",
+   "lastmod": "2026-12-14T22:14Z",
    "nid": "1401301",
    "title": "Viewing the CrowdStrike Endpoint Hits Report"
   },
@@ -29424,9 +29388,9 @@
   "/zia/viewing-microsoft-defender-endpoint-hits-report": {
    "canonical": "/zia/viewing-microsoft-defender-endpoint-hits-report",
    "category": "zia",
-   "hash": "454873c62975a404",
+   "hash": "57f9c8183f499ff3",
    "in_bulletins": false,
-   "lastmod": "2026-04-24T04:59Z",
+   "lastmod": "2026-12-16T17:14Z",
    "nid": "1402161",
    "title": "Viewing the Microsoft Defender Endpoint Hits Report"
   },
@@ -29460,9 +29424,9 @@
   "/zia/viewing-restoring-policies-configurations-from-restore-point": {
    "canonical": "/zia/viewing-restoring-policies-configurations-from-restore-point",
    "category": "zia",
-   "hash": "87734d7e185c0888",
+   "hash": "1f6ba10d1fb65750",
    "in_bulletins": false,
-   "lastmod": "2026-11-05T14:35Z",
+   "lastmod": "2026-12-17T23:31Z",
    "nid": "1398996",
    "title": "Viewing or Restoring Policies and Configurations from a Restore Point"
   },
@@ -29510,24 +29474,6 @@
    "lastmod": "2026-12-04T02:22Z",
    "nid": "1399471",
    "title": "Web Data Types and Filters"
-  },
-  "/zia/web-insights-logs-columns": {
-   "canonical": "/zia/web-insights-logs-columns",
-   "category": "zia",
-   "hash": "499eb41188597c10",
-   "in_bulletins": false,
-   "lastmod": "2026-12-04T14:14Z",
-   "nid": "1401046",
-   "title": "Web Insights Logs: Columns"
-  },
-  "/zia/web-insights-logs-filters": {
-   "canonical": "/zia/web-insights-logs-filters",
-   "category": "zia",
-   "hash": "f815db5591d25e05",
-   "in_bulletins": false,
-   "lastmod": "2026-12-03T20:03Z",
-   "nid": "1401016",
-   "title": "Web Insights Logs: Filters"
   },
   "/zia/what-3rd-party-app-governance": {
    "canonical": "/zia/what-3rd-party-app-governance",
@@ -29613,9 +29559,9 @@
   "/zia/zscaler-endpoint-dlp-release-summary-2026": {
    "canonical": "/zia/zscaler-endpoint-dlp-release-summary-2026",
    "category": "zia",
-   "hash": "3120676692d1962c",
+   "hash": "633c9fd1828e76b0",
    "in_bulletins": false,
-   "lastmod": "2026-10-26T09:35Z",
+   "lastmod": "2026-12-14T11:19Z",
    "nid": "1535357",
    "title": "Zscaler Endpoint DLP Release Summary (2026)"
   },
@@ -29775,9 +29721,9 @@
   "/zpa/about-audit-logs": {
    "canonical": "/zpa/about-audit-logs",
    "category": "zpa",
-   "hash": "e6cb77450e6fff32",
+   "hash": "f3e814464b779d61",
    "in_bulletins": false,
-   "lastmod": "2026-12-02T20:06Z",
+   "lastmod": "2026-12-18T16:35Z",
    "nid": "1484121",
    "title": "About Audit Logs"
   },
@@ -29910,9 +29856,9 @@
   "/zpa/about-consoles-policy": {
    "canonical": "/zpa/about-consoles-policy",
    "category": "zpa",
-   "hash": "d8f6366681479742",
+   "hash": "af9e34532e3c9c7d",
    "in_bulletins": false,
-   "lastmod": "2026-12-01T20:06Z",
+   "lastmod": "2026-12-15T11:38Z",
    "nid": "1524711",
    "title": "About Consoles Policy"
   },
@@ -30078,6 +30024,15 @@
    "nid": "1485596",
    "title": "About IP Bindings"
   },
+  "/zpa/about-ip-ranges": {
+   "canonical": "/zpa/about-ip-ranges",
+   "category": "zpa",
+   "hash": "f660f57e412f4b33",
+   "in_bulletins": false,
+   "lastmod": "2026-12-18T15:17Z",
+   "nid": "1485591",
+   "title": "About IP Ranges"
+  },
   "/zpa/about-log-connector-groups": {
    "canonical": "/zpa/about-log-connector-groups",
    "category": "zpa",
@@ -30117,9 +30072,9 @@
   "/zpa/about-microtenants": {
    "canonical": "/zpa/about-microtenants",
    "category": "zpa",
-   "hash": "20c1acc9744253eb",
+   "hash": "f840d39e871db3ec",
    "in_bulletins": false,
-   "lastmod": "2026-12-02T10:58Z",
+   "lastmod": "2026-12-18T16:42Z",
    "nid": "1485681",
    "title": "About Microtenants"
   },
@@ -30198,9 +30153,9 @@
   "/zpa/about-private-access-roles": {
    "canonical": "/zpa/about-private-access-roles",
    "category": "zpa",
-   "hash": "ae2b99efe4daf474",
+   "hash": "439a9f5d09194d10",
    "in_bulletins": false,
-   "lastmod": "2026-12-10T08:15Z",
+   "lastmod": "2026-12-18T16:23Z",
    "nid": "1483996",
    "title": "About Private Access Roles"
   },
@@ -30243,9 +30198,9 @@
   "/zpa/about-private-service-edge-groups": {
    "canonical": "/zpa/about-private-service-edge-groups",
    "category": "zpa",
-   "hash": "d5b5d99c0de3e98e",
+   "hash": "100d2a6d5b2fca67",
    "in_bulletins": false,
-   "lastmod": "2026-11-11T16:28Z",
+   "lastmod": "2026-12-16T13:36Z",
    "nid": "1484471",
    "title": "About Private Service Edge Groups"
   },
@@ -30333,9 +30288,9 @@
   "/zpa/about-privileged-remote-access-pra-file-transfer-system": {
    "canonical": "/zpa/about-privileged-remote-access-pra-file-transfer-system",
    "category": "zpa",
-   "hash": "e002b63f83cab1e0",
+   "hash": "8ea0c360086b4911",
    "in_bulletins": false,
-   "lastmod": "2026-10-23T09:20Z",
+   "lastmod": "2026-12-15T09:30Z",
    "nid": "1508956",
    "title": "About the Privileged Remote Access (PRA) File Transfer System"
   },
@@ -30351,27 +30306,27 @@
   "/zpa/about-saml-attributes": {
    "canonical": "/zpa/about-saml-attributes",
    "category": "zpa",
-   "hash": "5e6746d2fcdd132b",
+   "hash": "4441c41da2f45c0c",
    "in_bulletins": false,
-   "lastmod": "2026-11-30T15:57Z",
+   "lastmod": "2026-12-14T20:06Z",
    "nid": "1483641",
    "title": "About SAML Attributes"
   },
   "/zpa/about-scim": {
    "canonical": "/zpa/about-scim",
    "category": "zpa",
-   "hash": "faa5cb5a4ce9a952",
+   "hash": "c9b4974d9f020278",
    "in_bulletins": false,
-   "lastmod": "2026-11-30T16:36Z",
+   "lastmod": "2026-12-14T20:06Z",
    "nid": "1484426",
    "title": "About SCIM"
   },
   "/zpa/about-scim-groups": {
    "canonical": "/zpa/about-scim-groups",
    "category": "zpa",
-   "hash": "2c13673635d9ce8c",
+   "hash": "c63d33043df1285c",
    "in_bulletins": false,
-   "lastmod": "2026-11-30T16:48Z",
+   "lastmod": "2026-12-14T20:06Z",
    "nid": "1485781",
    "title": "About SCIM Groups"
   },
@@ -30387,9 +30342,9 @@
   "/zpa/about-scim-users": {
    "canonical": "/zpa/about-scim-users",
    "category": "zpa",
-   "hash": "1af8a4066a6654ae",
+   "hash": "94fa3a4b74dc477a",
    "in_bulletins": false,
-   "lastmod": "2026-12-02T13:32Z",
+   "lastmod": "2026-12-16T20:06Z",
    "nid": "1484436",
    "title": "About SCIM Users"
   },
@@ -30477,9 +30432,9 @@
   "/zpa/about-usage-insights": {
    "canonical": "/zpa/about-usage-insights",
    "category": "zpa",
-   "hash": "c4e8c10cf40d9535",
+   "hash": "7800f0fb86cb5e76",
    "in_bulletins": false,
-   "lastmod": "2026-12-04T08:58Z",
+   "lastmod": "2026-12-18T08:08Z",
    "nid": "1519181",
    "title": "About Usage Insights"
   },
@@ -30630,7 +30585,7 @@
   "/zpa/accessing-app-connector-status-diagnostics": {
    "canonical": "/zpa/accessing-app-connector-status-diagnostics",
    "category": "zpa",
-   "hash": "041a67923597daf9",
+   "hash": "0d490c346029ad0a",
    "in_bulletins": false,
    "lastmod": "2026-12-01T07:35Z",
    "nid": "1483786",
@@ -30657,7 +30612,7 @@
   "/zpa/accessing-clientless-access-diagnostics": {
    "canonical": "/zpa/accessing-clientless-access-diagnostics",
    "category": "zpa",
-   "hash": "fe752b2d712e8fc3",
+   "hash": "21472ae4e0f8a470",
    "in_bulletins": false,
    "lastmod": "2026-10-12T21:06Z",
    "nid": "1485616",
@@ -30738,9 +30693,9 @@
   "/zpa/accessing-user-activity-diagnostics": {
    "canonical": "/zpa/accessing-user-activity-diagnostics",
    "category": "zpa",
-   "hash": "7927bfd127f07ed0",
+   "hash": "81e64f6c5d77f65d",
    "in_bulletins": false,
-   "lastmod": "2026-09-24T06:20Z",
+   "lastmod": "2026-12-17T08:16Z",
    "nid": "1483771",
    "title": "Accessing User Activity Diagnostics"
   },
@@ -30765,7 +30720,7 @@
   "/zpa/accessing-zpa-service-edge-status-diagnostics": {
    "canonical": "/zpa/accessing-zpa-service-edge-status-diagnostics",
    "category": "zpa",
-   "hash": "3e06e1abf545ebc3",
+   "hash": "64a2fa21dadf59a1",
    "in_bulletins": false,
    "lastmod": "2026-10-12T21:06Z",
    "nid": "1484516",
@@ -30810,9 +30765,9 @@
   "/zpa/adding-ip-ranges": {
    "canonical": "/zpa/adding-ip-ranges",
    "category": "zpa",
-   "hash": "c021f8d183f9ecf2",
+   "hash": "16814d8b61647f31",
    "in_bulletins": false,
-   "lastmod": "2026-11-30T14:05Z",
+   "lastmod": "2026-12-14T20:06Z",
    "nid": "1485601",
    "title": "Adding IP Ranges"
   },
@@ -30824,15 +30779,6 @@
    "lastmod": "2026-10-13T11:56Z",
    "nid": "1507166",
    "title": "Adding a Private Cloud Controller to an Existing Private Cloud Controller Group"
-  },
-  "/zpa/adding-service-edges-existing-service-edge-group": {
-   "canonical": "/zpa/adding-service-edges-existing-service-edge-group",
-   "category": "zpa",
-   "hash": "ad23b00ebfe40ea2",
-   "in_bulletins": false,
-   "lastmod": "2026-09-21T14:38Z",
-   "nid": "1484496",
-   "title": "Adding Private Service Edges to an Existing Private Service Edge Group"
   },
   "/zpa/analyzing-risk-mitre-attck-appprotection": {
    "canonical": "/zpa/analyzing-risk-mitre-attck-appprotection",
@@ -30855,7 +30801,7 @@
   "/zpa/app-connector-deployment-guide-google-cloud-platform": {
    "canonical": "/zpa/app-connector-deployment-guide-google-cloud-platform",
    "category": "zpa",
-   "hash": "ccd1db62147c4661",
+   "hash": "1648ef04b7016313",
    "in_bulletins": false,
    "lastmod": "2026-09-30T16:22Z",
    "nid": "1505701",
@@ -30882,9 +30828,9 @@
   "/zpa/app-connector-deployment-guide-microsoft-azure-local": {
    "canonical": "/zpa/app-connector-deployment-guide-microsoft-azure-local",
    "category": "zpa",
-   "hash": "df1988de03d5b581",
+   "hash": "a55230964d6e3d46",
    "in_bulletins": false,
-   "lastmod": "2026-11-06T12:42Z",
+   "lastmod": "2026-12-17T06:06Z",
    "nid": "1547241",
    "title": "App Connector Deployment Guide for Microsoft Azure Local"
   },
@@ -31023,6 +30969,15 @@
    "nid": "1483686",
    "title": "Configuration Guide for Microsoft ADFS 2.0 and 3.0"
   },
+  "/zpa/configuration-guide-microsoft-entra-id": {
+   "canonical": "/zpa/configuration-guide-microsoft-entra-id",
+   "category": "zpa",
+   "hash": "354ba7141f19cf62",
+   "in_bulletins": false,
+   "lastmod": "2026-12-17T10:24Z",
+   "nid": "1483896",
+   "title": "Configuration Guide for Microsoft Entra ID"
+  },
   "/zpa/configuration-guide-okta": {
    "canonical": "/zpa/configuration-guide-okta",
    "category": "zpa",
@@ -31071,9 +31026,9 @@
   "/zpa/configuring-access-policies": {
    "canonical": "/zpa/configuring-access-policies",
    "category": "zpa",
-   "hash": "58eb8b3a1a0acbe1",
+   "hash": "1bbbb2fac1c92aa7",
    "in_bulletins": false,
-   "lastmod": "2026-12-07T07:58Z",
+   "lastmod": "2026-12-16T14:08Z",
    "nid": "1483501",
    "title": "Configuring Access Policies"
   },
@@ -31089,9 +31044,9 @@
   "/zpa/configuring-administrator-roles": {
    "canonical": "/zpa/configuring-administrator-roles",
    "category": "zpa",
-   "hash": "0fd559242a43f4f7",
+   "hash": "cff7f468f5eec53a",
    "in_bulletins": false,
-   "lastmod": "2026-12-02T20:06Z",
+   "lastmod": "2026-12-18T09:46Z",
    "nid": "1484001",
    "title": "Configuring Administrator Roles"
   },
@@ -31296,9 +31251,9 @@
   "/zpa/configuring-company-profile": {
    "canonical": "/zpa/configuring-company-profile",
    "category": "zpa",
-   "hash": "789968163b55a31e",
+   "hash": "d72af396ed8cfdc9",
    "in_bulletins": false,
-   "lastmod": "2026-11-30T14:06Z",
+   "lastmod": "2026-12-14T20:06Z",
    "nid": "1483476",
    "title": "Configuring the Company Profile"
   },
@@ -31350,18 +31305,18 @@
   "/zpa/configuring-defined-application-segments": {
    "canonical": "/zpa/configuring-defined-application-segments",
    "category": "zpa",
-   "hash": "eb1e85c38ad6815b",
+   "hash": "dde9d1c81b13bc67",
    "in_bulletins": false,
-   "lastmod": "2026-12-07T05:51Z",
+   "lastmod": "2026-12-17T06:56Z",
    "nid": "1483606",
    "title": "Configuring Defined Application Segments"
   },
   "/zpa/configuring-diagnostics-settings": {
    "canonical": "/zpa/configuring-diagnostics-settings",
    "category": "zpa",
-   "hash": "db55c2d26b55c4fa",
+   "hash": "2fa68ec2abe76fda",
    "in_bulletins": false,
-   "lastmod": "2026-12-03T08:46Z",
+   "lastmod": "2026-12-17T08:02Z",
    "nid": "1532456",
    "title": "Configuring Diagnostics Settings"
   },
@@ -31458,18 +31413,18 @@
   "/zpa/configuring-microtenants": {
    "canonical": "/zpa/configuring-microtenants",
    "category": "zpa",
-   "hash": "f02dfcbf074e4710",
+   "hash": "513235c8b63f5140",
    "in_bulletins": false,
-   "lastmod": "2026-12-02T20:06Z",
+   "lastmod": "2026-12-18T09:46Z",
    "nid": "1485686",
    "title": "Configuring Microtenants"
   },
   "/zpa/configuring-network-connector-groups": {
    "canonical": "/zpa/configuring-network-connector-groups",
    "category": "zpa",
-   "hash": "e2412fffb568ba9a",
+   "hash": "aef25f8a47db6b05",
    "in_bulletins": false,
-   "lastmod": "2026-11-17T15:33Z",
+   "lastmod": "2026-12-17T12:59Z",
    "nid": "1542667",
    "title": "Configuring Network Connector Groups"
   },
@@ -31548,9 +31503,9 @@
   "/zpa/configuring-private-service-edge-settings": {
    "canonical": "/zpa/configuring-private-service-edge-settings",
    "category": "zpa",
-   "hash": "e59179b2bea3f62e",
+   "hash": "9b3760956e1b93c3",
    "in_bulletins": false,
-   "lastmod": "2026-12-11T14:18Z",
+   "lastmod": "2026-12-15T10:07Z",
    "nid": "1548109",
    "title": "Configuring Private Service Edge Settings"
   },
@@ -31638,9 +31593,9 @@
   "/zpa/configuring-server-client-connectivity": {
    "canonical": "/zpa/configuring-server-client-connectivity",
    "category": "zpa",
-   "hash": "4db626a3305beb18",
+   "hash": "7105decc1efb4db5",
    "in_bulletins": false,
-   "lastmod": "2026-12-10T15:40Z",
+   "lastmod": "2026-12-18T15:36Z",
    "nid": "1485586",
    "title": "Configuring Server-to-Client Connectivity"
   },
@@ -31692,9 +31647,9 @@
   "/zpa/configuring-timeout-policies": {
    "canonical": "/zpa/configuring-timeout-policies",
    "category": "zpa",
-   "hash": "e7b8e35c1babf4f5",
+   "hash": "e24b2227765ee9c7",
    "in_bulletins": false,
-   "lastmod": "2026-11-30T14:42Z",
+   "lastmod": "2026-12-16T14:06Z",
    "nid": "1483801",
    "title": "Configuring Timeout Policies"
   },
@@ -31728,9 +31683,9 @@
   "/zpa/configuring-version-profile": {
    "canonical": "/zpa/configuring-version-profile",
    "category": "zpa",
-   "hash": "55314b55d6a91eb5",
+   "hash": "63c13ae60f86abbc",
    "in_bulletins": false,
-   "lastmod": "2026-11-24T11:07Z",
+   "lastmod": "2026-12-14T13:56Z",
    "nid": "1485026",
    "title": "Configuring a Version Profile"
   },
@@ -31773,9 +31728,9 @@
   "/zpa/configuring-websocket-controls": {
    "canonical": "/zpa/configuring-websocket-controls",
    "category": "zpa",
-   "hash": "d1cc8ea3738a9ea5",
+   "hash": "6926549d1ccbef2c",
    "in_bulletins": false,
-   "lastmod": "2026-12-13T06:06Z",
+   "lastmod": "2026-12-20T06:06Z",
    "nid": "1485211",
    "title": "Configuring WebSocket Controls"
   },
@@ -31854,9 +31809,9 @@
   "/zpa/creating-scheduled-backup-configurations": {
    "canonical": "/zpa/creating-scheduled-backup-configurations",
    "category": "zpa",
-   "hash": "0916a3a827b7243f",
+   "hash": "34c2f1d6cee87b62",
    "in_bulletins": false,
-   "lastmod": "2026-11-30T10:01Z",
+   "lastmod": "2026-12-14T20:06Z",
    "nid": "1485866",
    "title": "Creating Scheduled Backup Configurations"
   },
@@ -31986,6 +31941,15 @@
    "nid": "1538982",
    "title": "Deploying VPN Service Edges in China"
   },
+  "/zpa/detaching-software-component-zscaler-cloud": {
+   "canonical": "/zpa/detaching-software-component-zscaler-cloud",
+   "category": "zpa",
+   "hash": "d7cabeede302386c",
+   "in_bulletins": false,
+   "lastmod": "2026-12-17T15:00Z",
+   "nid": "1547932",
+   "title": "Detaching a Software Component from the Zscaler Cloud"
+  },
   "/zpa/disabling-access-applications": {
    "canonical": "/zpa/disabling-access-applications",
    "category": "zpa",
@@ -32061,9 +32025,9 @@
   "/zpa/editing-backups": {
    "canonical": "/zpa/editing-backups",
    "category": "zpa",
-   "hash": "2f961ff9908ca7a2",
+   "hash": "2cafdcb4a2495049",
    "in_bulletins": false,
-   "lastmod": "2026-11-30T13:44Z",
+   "lastmod": "2026-12-18T15:11Z",
    "nid": "1485856",
    "title": "Editing Backups"
   },
@@ -32115,9 +32079,9 @@
   "/zpa/editing-consoles-policies": {
    "canonical": "/zpa/editing-consoles-policies",
    "category": "zpa",
-   "hash": "96048472a3166352",
+   "hash": "96e4356e375e2e19",
    "in_bulletins": false,
-   "lastmod": "2026-12-01T20:06Z",
+   "lastmod": "2026-12-15T13:00Z",
    "nid": "1485536",
    "title": "Editing Consoles Policies"
   },
@@ -32412,9 +32376,9 @@
   "/zpa/editing-saml-attributes": {
    "canonical": "/zpa/editing-saml-attributes",
    "category": "zpa",
-   "hash": "c31db80d9904bf67",
+   "hash": "ff3751238b48f7b4",
    "in_bulletins": false,
-   "lastmod": "2026-11-30T16:09Z",
+   "lastmod": "2026-12-14T20:06Z",
    "nid": "1483651",
    "title": "Editing SAML Attributes"
   },
@@ -32448,9 +32412,9 @@
   "/zpa/editing-service-edge-groups": {
    "canonical": "/zpa/editing-service-edge-groups",
    "category": "zpa",
-   "hash": "2817bbd2a0aaddb3",
+   "hash": "058618634a7d0e98",
    "in_bulletins": false,
-   "lastmod": "2026-12-10T13:18Z",
+   "lastmod": "2026-12-16T13:32Z",
    "nid": "1484491",
    "title": "Editing Private Service Edge Groups"
   },
@@ -32538,9 +32502,9 @@
   "/zpa/editing-websocket-controls": {
    "canonical": "/zpa/editing-websocket-controls",
    "category": "zpa",
-   "hash": "ba7047fac86fee7b",
+   "hash": "0e212065edb03b38",
    "in_bulletins": false,
-   "lastmod": "2026-12-13T06:06Z",
+   "lastmod": "2026-12-20T06:06Z",
    "nid": "1485206",
    "title": "Editing WebSocket Controls"
   },
@@ -32637,9 +32601,9 @@
   "/zpa/importing-saml-attributes": {
    "canonical": "/zpa/importing-saml-attributes",
    "category": "zpa",
-   "hash": "e61139a8c47ed717",
+   "hash": "f20c1120051e89c6",
    "in_bulletins": false,
-   "lastmod": "2026-11-30T16:03Z",
+   "lastmod": "2026-12-14T20:06Z",
    "nid": "1483826",
    "title": "Importing SAML Attributes"
   },
@@ -32691,18 +32655,18 @@
   "/zpa/managing-zpa-use-china": {
    "canonical": "/zpa/managing-zpa-use-china",
    "category": "zpa",
-   "hash": "cb9efa51f5dd03f1",
+   "hash": "6d388d76e2c481e8",
    "in_bulletins": false,
-   "lastmod": "2026-12-02T08:28Z",
+   "lastmod": "2026-12-16T11:22Z",
    "nid": "1516656",
    "title": "Managing Private Access Use in China"
   },
   "/zpa/manually-adding-saml-attributes": {
    "canonical": "/zpa/manually-adding-saml-attributes",
    "category": "zpa",
-   "hash": "f1711b0a6c91aabc",
+   "hash": "5ea671a60d9f94a3",
    "in_bulletins": false,
-   "lastmod": "2026-11-30T16:07Z",
+   "lastmod": "2026-12-14T20:06Z",
    "nid": "1483646",
    "title": "Manually Adding SAML Attributes"
   },
@@ -32772,9 +32736,9 @@
   "/zpa/moving-resources-microtenant": {
    "canonical": "/zpa/moving-resources-microtenant",
    "category": "zpa",
-   "hash": "80da3caa4ba8951b",
+   "hash": "533ea73ec1c9d1a4",
    "in_bulletins": false,
-   "lastmod": "2026-11-30T14:34Z",
+   "lastmod": "2026-12-14T20:06Z",
    "nid": "1485741",
    "title": "Moving Resources from a Microtenant"
   },
@@ -32790,7 +32754,7 @@
   "/zpa/network-connector-deployment-guide-linux": {
    "canonical": "/zpa/network-connector-deployment-guide-linux",
    "category": "zpa",
-   "hash": "4d6c0bab6c98dc18",
+   "hash": "07a33f2a4dec7632",
    "in_bulletins": false,
    "lastmod": "2026-11-19T10:13Z",
    "nid": "1517176",
@@ -32799,7 +32763,7 @@
   "/zpa/network-connector-deployment-guide-vmware-platforms": {
    "canonical": "/zpa/network-connector-deployment-guide-vmware-platforms",
    "category": "zpa",
-   "hash": "0d4a3d1e4c067be0",
+   "hash": "de9b6fcaa5269865",
    "in_bulletins": false,
    "lastmod": "2026-10-01T07:06Z",
    "nid": "1541935",
@@ -32880,7 +32844,7 @@
   "/zpa/private-cloud-controller-deployment-guide-amazon-web-services": {
    "canonical": "/zpa/private-cloud-controller-deployment-guide-amazon-web-services",
    "category": "zpa",
-   "hash": "4cb1646c68b39bad",
+   "hash": "7b49981acbd408fc",
    "in_bulletins": false,
    "lastmod": "2026-11-07T06:06Z",
    "nid": "1545500",
@@ -32907,7 +32871,7 @@
   "/zpa/private-cloud-controller-deployment-guide-vmware-platforms": {
    "canonical": "/zpa/private-cloud-controller-deployment-guide-vmware-platforms",
    "category": "zpa",
-   "hash": "15852e7031c32450",
+   "hash": "ffea79f5d5243d54",
    "in_bulletins": false,
    "lastmod": "2026-09-20T07:06Z",
    "nid": "1529183",
@@ -32952,7 +32916,7 @@
   "/zpa/private-service-edge-deployment-guide-amazon-web-services": {
    "canonical": "/zpa/private-service-edge-deployment-guide-amazon-web-services",
    "category": "zpa",
-   "hash": "7d6bed9c6e1f2b02",
+   "hash": "7ec14c9367e18f76",
    "in_bulletins": false,
    "lastmod": "2026-10-02T21:06Z",
    "nid": "1484556",
@@ -32997,9 +32961,9 @@
   "/zpa/private-service-edge-deployment-guide-microsoft-azure-local": {
    "canonical": "/zpa/private-service-edge-deployment-guide-microsoft-azure-local",
    "category": "zpa",
-   "hash": "e33fa5aa6badb183",
+   "hash": "e09d16a143fb7c8e",
    "in_bulletins": false,
-   "lastmod": "2026-11-06T14:22Z",
+   "lastmod": "2026-12-18T06:06Z",
    "nid": "1547242",
    "title": "Private Service Edge Deployment Guide for Microsoft Azure Local"
   },
@@ -33042,9 +33006,9 @@
   "/zpa/privileged-remote-access-credential-agent-deployment-guide": {
    "canonical": "/zpa/privileged-remote-access-credential-agent-deployment-guide",
    "category": "zpa",
-   "hash": "db182797d6b5fb76",
+   "hash": "d2aa0ee4c630ce0b",
    "in_bulletins": false,
-   "lastmod": "2026-12-10T14:55Z",
+   "lastmod": "2026-12-16T11:46Z",
    "nid": "1543057",
    "title": "Privileged Remote Access Credential Agent Deployment Guide"
   },
@@ -33123,18 +33087,18 @@
   "/zpa/release-upgrade-summary-2026": {
    "canonical": "/zpa/release-upgrade-summary-2026",
    "category": "zpa",
-   "hash": "a4a6ffa0d97771d3",
+   "hash": "3c4bb5a69f624cf5",
    "in_bulletins": false,
-   "lastmod": "2026-12-11T14:38Z",
+   "lastmod": "2026-12-19T18:10Z",
    "nid": "1534305",
    "title": "Release Upgrade Summary (2026)"
   },
   "/zpa/replacing-or-migrating-network-connectors-support-redundancy": {
    "canonical": "/zpa/replacing-or-migrating-network-connectors-support-redundancy",
    "category": "zpa",
-   "hash": "df1bf0659a92827e",
+   "hash": "2ebde46c5307b82e",
    "in_bulletins": false,
-   "lastmod": "2026-12-02T06:40Z",
+   "lastmod": "2026-12-16T11:14Z",
    "nid": "1538660",
    "title": "Replacing or Migrating Existing Network Connectors with Network Connectors that Support Redundancy"
   },
@@ -33150,9 +33114,9 @@
   "/zpa/restoring-policies-and-configurations-backup": {
    "canonical": "/zpa/restoring-policies-and-configurations-backup",
    "category": "zpa",
-   "hash": "5bcacb64b191c793",
+   "hash": "d1bdb714653c9f48",
    "in_bulletins": false,
-   "lastmod": "2026-12-09T11:42Z",
+   "lastmod": "2026-12-17T14:28Z",
    "nid": "1485786",
    "title": "Restoring Policies and Configurations from a Backup"
   },
@@ -33191,6 +33155,15 @@
    "lastmod": "2026-12-07T21:10Z",
    "nid": "1485146",
    "title": "SCIM API Examples"
+  },
+  "/zpa/scim-configuration-guide-microsoft-entra-id": {
+   "canonical": "/zpa/scim-configuration-guide-microsoft-entra-id",
+   "category": "zpa",
+   "hash": "55c322a7ca16f507",
+   "in_bulletins": false,
+   "lastmod": "2026-12-08T09:46Z",
+   "nid": "1484441",
+   "title": "SCIM Configuration Guide for Microsoft Entra ID"
   },
   "/zpa/scim-configuration-guide-okta": {
    "canonical": "/zpa/scim-configuration-guide-okta",
@@ -33375,9 +33348,9 @@
   "/zpa/understanding-adaptive-traffic-steering": {
    "canonical": "/zpa/understanding-adaptive-traffic-steering",
    "category": "zpa",
-   "hash": "b0f9586fd8e731a4",
+   "hash": "58e7872a32f45e43",
    "in_bulletins": false,
-   "lastmod": "2026-12-05T06:06Z",
+   "lastmod": "2026-12-17T15:34Z",
    "nid": "1546748",
    "title": "Understanding Adaptive Traffic Steering"
   },
@@ -33591,9 +33564,9 @@
   "/zpa/understanding-policies": {
    "canonical": "/zpa/understanding-policies",
    "category": "zpa",
-   "hash": "0489da2fe3823165",
+   "hash": "64b28d0262943227",
    "in_bulletins": false,
-   "lastmod": "2026-12-01T20:06Z",
+   "lastmod": "2026-12-14T13:07Z",
    "nid": "1483496",
    "title": "Understanding Policies"
   },
@@ -33654,9 +33627,9 @@
   "/zpa/understanding-private-service-edge-redirection-criteria": {
    "canonical": "/zpa/understanding-private-service-edge-redirection-criteria",
    "category": "zpa",
-   "hash": "356dc2a08945356e",
+   "hash": "9b7959cd94f543ed",
    "in_bulletins": false,
-   "lastmod": "2026-11-05T08:11Z",
+   "lastmod": "2026-12-18T06:06Z",
    "nid": "1547192",
    "title": "Understanding Private Service Edge Redirection Criteria"
   },
@@ -33687,12 +33660,21 @@
    "nid": "1524436",
    "title": "Understanding Role-Based Access Control for the ZPA API"
   },
+  "/zpa/understanding-scim-apis": {
+   "canonical": "/zpa/understanding-scim-apis",
+   "category": "zpa",
+   "hash": "6c9de68033779a13",
+   "in_bulletins": false,
+   "lastmod": "2026-12-07T21:05Z",
+   "nid": "1485471",
+   "title": "Understanding SCIM APIs"
+  },
   "/zpa/understanding-server-client-connectivity": {
    "canonical": "/zpa/understanding-server-client-connectivity",
    "category": "zpa",
-   "hash": "c53a6de728704577",
+   "hash": "88a26ab15b40fb67",
    "in_bulletins": false,
-   "lastmod": "2026-12-11T14:40Z",
+   "lastmod": "2026-12-18T15:27Z",
    "nid": "1485581",
    "title": "Understanding Server-to-Client Connectivity"
   },
@@ -33987,9 +33969,9 @@
   "/zpa/viewing-attribute-values": {
    "canonical": "/zpa/viewing-attribute-values",
    "category": "zpa",
-   "hash": "03c655360c3a72f8",
+   "hash": "c6fc2e4abd1ba432",
    "in_bulletins": false,
-   "lastmod": "2026-12-02T13:32Z",
+   "lastmod": "2026-12-16T20:06Z",
    "nid": "1547963",
    "title": "Viewing Attribute Values"
   },
@@ -34041,11 +34023,20 @@
   "/zpa/viewing-extranet-dashboard": {
    "canonical": "/zpa/viewing-extranet-dashboard",
    "category": "zpa",
-   "hash": "7cedcdce36dcca56",
+   "hash": "b1a6b6a22f863ec5",
    "in_bulletins": false,
-   "lastmod": "2026-12-02T06:40Z",
+   "lastmod": "2026-12-16T11:21Z",
    "nid": "1510081",
    "title": "Viewing the Extranet Dashboard"
+  },
+  "/zpa/viewing-federation-usage": {
+   "canonical": "/zpa/viewing-federation-usage",
+   "category": "zpa",
+   "hash": "b9dfac7c26fda1c7",
+   "in_bulletins": false,
+   "lastmod": "2026-12-18T08:56Z",
+   "nid": "1548234",
+   "title": "Viewing Federation Usage"
   },
   "/zpa/viewing-health-dashboard": {
    "canonical": "/zpa/viewing-health-dashboard",
@@ -34059,18 +34050,18 @@
   "/zpa/viewing-idp-configuration-details": {
    "canonical": "/zpa/viewing-idp-configuration-details",
    "category": "zpa",
-   "hash": "1f7fec4d6a8ef4c0",
+   "hash": "bf652a0b81f316c0",
    "in_bulletins": false,
-   "lastmod": "2026-11-30T13:19Z",
+   "lastmod": "2026-12-14T20:06Z",
    "nid": "1547817",
    "title": "Viewing IdP Configuration Details"
   },
   "/zpa/viewing-ip-range-details": {
    "canonical": "/zpa/viewing-ip-range-details",
    "category": "zpa",
-   "hash": "0c7967b2647b90ee",
+   "hash": "88c8ab6bb914e810",
    "in_bulletins": false,
-   "lastmod": "2026-12-08T11:25Z",
+   "lastmod": "2026-12-18T15:15Z",
    "nid": "1547936",
    "title": "Viewing IP Range Details"
   },
@@ -34266,7 +34257,7 @@
   "/zpa/zpa-appliance-physical-port-mapping": {
    "canonical": "/zpa/zpa-appliance-physical-port-mapping",
    "category": "zpa",
-   "hash": "d9eee09f4913e286",
+   "hash": "ae7b75927eb68278",
    "in_bulletins": false,
    "lastmod": "2026-12-10T06:06Z",
    "nid": "1540962",
@@ -34284,9 +34275,9 @@
   "/zpa/zpa-private-service-edge-red-hat-enterprise-linux-9-migration": {
    "canonical": "/zpa/zpa-private-service-edge-red-hat-enterprise-linux-9-migration",
    "category": "zpa",
-   "hash": "a43617229f80d0e9",
+   "hash": "52f700ccdf5cf135",
    "in_bulletins": false,
-   "lastmod": "2026-12-10T11:42Z",
+   "lastmod": "2026-12-16T11:39Z",
    "nid": "1487746",
    "title": "Red Hat Enterprise Linux 9 Migration for Private Service Edges"
   },
@@ -34563,9 +34554,9 @@
   "/zscaler-client-connector/about-api-key-management": {
    "canonical": "/zscaler-client-connector/about-api-key-management",
    "category": "zcc",
-   "hash": "2b499d4c6c8cb051",
+   "hash": "4e6b2e68bd26c12b",
    "in_bulletins": false,
-   "lastmod": "2026-12-01T16:58Z",
+   "lastmod": "2026-12-15T20:06Z",
    "nid": "1395516",
    "title": "About API Key Management"
   },
@@ -34596,15 +34587,6 @@
    "nid": "1345601",
    "title": "About Audit Logs"
   },
-  "/zscaler-client-connector/about-backup-and-restore-zscaler-client-connector": {
-   "canonical": "/zscaler-client-connector/about-backup-and-restore-zscaler-client-connector",
-   "category": "zcc",
-   "hash": "2837c914c4421c78",
-   "in_bulletins": false,
-   "lastmod": "2026-11-11T10:45Z",
-   "nid": "1547305",
-   "title": "About Backup and Restore for Zscaler Client Connector"
-  },
   "/zscaler-client-connector/about-business-continuity": {
    "canonical": "/zscaler-client-connector/about-business-continuity",
    "category": "zcc",
@@ -34626,9 +34608,9 @@
   "/zscaler-client-connector/about-device-posture-profiles": {
    "canonical": "/zscaler-client-connector/about-device-posture-profiles",
    "category": "zcc",
-   "hash": "5248c0a4393f5031",
+   "hash": "dba5da8a07043b07",
    "in_bulletins": false,
-   "lastmod": "2026-12-04T15:44Z",
+   "lastmod": "2026-12-15T11:24Z",
    "nid": "1328941",
    "title": "About Device Posture Profiles"
   },
@@ -34662,18 +34644,18 @@
   "/zscaler-client-connector/about-forwarding-profiles": {
    "canonical": "/zscaler-client-connector/about-forwarding-profiles",
    "category": "zcc",
-   "hash": "915dd51f001a84b1",
+   "hash": "8b23ececd605a50e",
    "in_bulletins": false,
-   "lastmod": "2026-12-02T16:19Z",
+   "lastmod": "2026-12-14T13:12Z",
    "nid": "1317646",
    "title": "About Forwarding Profiles"
   },
   "/zscaler-client-connector/about-internet-saas-posture-profiles": {
    "canonical": "/zscaler-client-connector/about-internet-saas-posture-profiles",
    "category": "zcc",
-   "hash": "a4bb53b590a7de56",
+   "hash": "08040f64c99b15cf",
    "in_bulletins": false,
-   "lastmod": "2026-11-18T12:57Z",
+   "lastmod": "2026-12-15T11:17Z",
    "nid": "1385056",
    "title": "About Internet & SaaS Posture Profiles"
   },
@@ -34725,9 +34707,9 @@
   "/zscaler-client-connector/about-platform-settings": {
    "canonical": "/zscaler-client-connector/about-platform-settings",
    "category": "zcc",
-   "hash": "7a794ccbe8385ec0",
+   "hash": "59d85067e865864a",
    "in_bulletins": false,
-   "lastmod": "2026-10-23T11:57Z",
+   "lastmod": "2026-12-18T16:42Z",
    "nid": "1443706",
    "title": "About Platform Settings"
   },
@@ -34743,9 +34725,9 @@
   "/zscaler-client-connector/about-trusted-networks": {
    "canonical": "/zscaler-client-connector/about-trusted-networks",
    "category": "zcc",
-   "hash": "0e4ecfbb630b5f05",
+   "hash": "43b2d3e6cac8b519",
    "in_bulletins": false,
-   "lastmod": "2026-12-09T21:07Z",
+   "lastmod": "2026-12-17T09:52Z",
    "nid": "1345606",
    "title": "About Trusted Networks"
   },
@@ -34761,9 +34743,9 @@
   "/zscaler-client-connector/about-z-tunnel-1.0-z-tunnel-2.0": {
    "canonical": "/zscaler-client-connector/about-z-tunnel-1.0-z-tunnel-2.0",
    "category": "zcc",
-   "hash": "9af810c07e39b687",
+   "hash": "ac58334a9b1c11bc",
    "in_bulletins": false,
-   "lastmod": "2026-11-19T13:43Z",
+   "lastmod": "2026-12-18T11:21Z",
    "nid": "1349781",
    "title": "About Z-Tunnel 1.0 & Z-Tunnel 2.0"
   },
@@ -34824,9 +34806,9 @@
   "/zscaler-client-connector/adding-api-key": {
    "canonical": "/zscaler-client-connector/adding-api-key",
    "category": "zcc",
-   "hash": "f429503b3058aafe",
+   "hash": "95a6173c08ba12c6",
    "in_bulletins": false,
-   "lastmod": "2026-12-01T17:04Z",
+   "lastmod": "2026-12-15T20:06Z",
    "nid": "1395521",
    "title": "Adding an API Key"
   },
@@ -34959,9 +34941,9 @@
   "/zscaler-client-connector/allowing-traffic-id-federation-url-bypassing-zscaler-client-connector": {
    "canonical": "/zscaler-client-connector/allowing-traffic-id-federation-url-bypassing-zscaler-client-connector",
    "category": "zcc",
-   "hash": "d5e1ff75a8748c0c",
+   "hash": "0b638b1c51d9704a",
    "in_bulletins": false,
-   "lastmod": "2026-11-30T15:40Z",
+   "lastmod": "2026-12-14T20:06Z",
    "nid": "1285516",
    "title": "Allowing Traffic to the ID Federation URL by Bypassing Zscaler Client Connector"
   },
@@ -35148,18 +35130,18 @@
   "/zscaler-client-connector/client-connector-app-release-summary-2026": {
    "canonical": "/zscaler-client-connector/client-connector-app-release-summary-2026",
    "category": "zcc",
-   "hash": "6e61ae199d36546f",
+   "hash": "4f3e3c83c2ed590c",
    "in_bulletins": false,
-   "lastmod": "2026-12-11T09:39Z",
+   "lastmod": "2026-12-19T21:00Z",
    "nid": "1535130",
    "title": "Client Connector App Release Summary (2026)"
   },
   "/zscaler-client-connector/configuring-acceptable-use-policy-zscaler-app": {
    "canonical": "/zscaler-client-connector/configuring-acceptable-use-policy-zscaler-app",
    "category": "zcc",
-   "hash": "f8b4555f61a3def3",
+   "hash": "ed8cc2396d481f63",
    "in_bulletins": false,
-   "lastmod": "2026-12-01T14:11Z",
+   "lastmod": "2026-12-15T20:06Z",
    "nid": "1285421",
    "title": "Configuring an Acceptable Use Policy for Zscaler Client Connector"
   },
@@ -35238,18 +35220,18 @@
   "/zscaler-client-connector/configuring-custom-banner": {
    "canonical": "/zscaler-client-connector/configuring-custom-banner",
    "category": "zcc",
-   "hash": "100ef7599437fd26",
+   "hash": "52f612d35177508d",
    "in_bulletins": false,
-   "lastmod": "2026-12-01T16:44Z",
+   "lastmod": "2026-12-15T20:06Z",
    "nid": "1514446",
    "title": "Configuring a Custom Banner"
   },
   "/zscaler-client-connector/configuring-dedicated-proxy-ports": {
    "canonical": "/zscaler-client-connector/configuring-dedicated-proxy-ports",
    "category": "zcc",
-   "hash": "79763a62ccc953a0",
+   "hash": "aaa3e988b038ef28",
    "in_bulletins": false,
-   "lastmod": "2026-10-26T09:45Z",
+   "lastmod": "2026-12-17T15:37Z",
    "nid": "1374356",
    "title": "Configuring Dedicated Proxy Ports"
   },
@@ -35265,9 +35247,9 @@
   "/zscaler-client-connector/configuring-device-posture-profiles": {
    "canonical": "/zscaler-client-connector/configuring-device-posture-profiles",
    "category": "zcc",
-   "hash": "e25d8cde240458e7",
+   "hash": "c50b7698fc273cb8",
    "in_bulletins": false,
-   "lastmod": "2026-12-11T15:41Z",
+   "lastmod": "2026-12-15T12:34Z",
    "nid": "1296826",
    "title": "Configuring Device Posture Profiles"
   },
@@ -35301,9 +35283,9 @@
   "/zscaler-client-connector/configuring-forwarding-profiles-zscaler-client-connector": {
    "canonical": "/zscaler-client-connector/configuring-forwarding-profiles-zscaler-client-connector",
    "category": "zcc",
-   "hash": "b4daaaf233d20312",
+   "hash": "0c06caff10405e92",
    "in_bulletins": false,
-   "lastmod": "2026-12-11T10:25Z",
+   "lastmod": "2026-12-14T12:29Z",
    "nid": "1285416",
    "title": "Configuring Forwarding Profiles for Zscaler Client Connector"
   },
@@ -35400,9 +35382,9 @@
   "/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles": {
    "canonical": "/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles",
    "category": "zcc",
-   "hash": "d2347796816c8335",
+   "hash": "e540d7ee6489c5a3",
    "in_bulletins": false,
-   "lastmod": "2026-12-11T11:32Z",
+   "lastmod": "2026-12-18T17:33Z",
    "nid": "1285411",
    "title": "Configuring Zscaler Client Connector App Profiles"
   },
@@ -35463,9 +35445,9 @@
   "/zscaler-client-connector/copying-forwarding-profile": {
    "canonical": "/zscaler-client-connector/copying-forwarding-profile",
    "category": "zcc",
-   "hash": "90c1b652acd84ab5",
+   "hash": "1e79eb23788f4e1c",
    "in_bulletins": false,
-   "lastmod": "2026-10-26T09:46Z",
+   "lastmod": "2026-12-18T11:17Z",
    "nid": "1470366",
    "title": "Copying a Forwarding Profile"
   },
@@ -35477,15 +35459,6 @@
    "lastmod": "2026-11-09T20:06Z",
    "nid": "1408246",
    "title": "Creating Device Groups"
-  },
-  "/zscaler-client-connector/creating-backup-zscaler-client-connector-settings": {
-   "canonical": "/zscaler-client-connector/creating-backup-zscaler-client-connector-settings",
-   "category": "zcc",
-   "hash": "206222e27da0bc65",
-   "in_bulletins": false,
-   "lastmod": "2026-11-11T10:46Z",
-   "nid": "1547306",
-   "title": "Creating a Backup for Zscaler Client Connector Settings"
   },
   "/zscaler-client-connector/creating-device-token": {
    "canonical": "/zscaler-client-connector/creating-device-token",
@@ -35553,18 +35526,18 @@
   "/zscaler-client-connector/customizing-zscaler-client-connector-theme": {
    "canonical": "/zscaler-client-connector/customizing-zscaler-client-connector-theme",
    "category": "zcc",
-   "hash": "6c5435c4b9ef1f3c",
+   "hash": "7316dcd92e0d60c9",
    "in_bulletins": false,
-   "lastmod": "2026-12-11T10:02Z",
+   "lastmod": "2026-12-20T06:06Z",
    "nid": "1539677",
    "title": "Customizing the Zscaler Client Connector Theme"
   },
   "/zscaler-client-connector/customizing-zscaler-client-connector-user-agent": {
    "canonical": "/zscaler-client-connector/customizing-zscaler-client-connector-user-agent",
    "category": "zcc",
-   "hash": "aeabd08f189d396f",
+   "hash": "da57e6eb94acb6ad",
    "in_bulletins": false,
-   "lastmod": "2026-11-06T20:06Z",
+   "lastmod": "2026-12-17T17:46Z",
    "nid": "1328961",
    "title": "Customizing the Zscaler Client Connector User Agent"
   },
@@ -35814,18 +35787,18 @@
   "/zscaler-client-connector/editing-api-key": {
    "canonical": "/zscaler-client-connector/editing-api-key",
    "category": "zcc",
-   "hash": "cc7c92117fdc3737",
+   "hash": "01d5d3e82ba34d95",
    "in_bulletins": false,
-   "lastmod": "2026-12-01T17:09Z",
+   "lastmod": "2026-12-15T20:06Z",
    "nid": "1395526",
    "title": "Editing an API Key"
   },
   "/zscaler-client-connector/enabling-browser-based-authentication": {
    "canonical": "/zscaler-client-connector/enabling-browser-based-authentication",
    "category": "zcc",
-   "hash": "2e684e210f594bb9",
+   "hash": "df0607211b16010c",
    "in_bulletins": false,
-   "lastmod": "2026-11-06T20:06Z",
+   "lastmod": "2026-12-16T16:25Z",
    "nid": "1382586",
    "title": "Enabling Browser-Based Authentication"
   },
@@ -35877,9 +35850,9 @@
   "/zscaler-client-connector/enabling-ipv6-resolution-zscaler-domains": {
    "canonical": "/zscaler-client-connector/enabling-ipv6-resolution-zscaler-domains",
    "category": "zcc",
-   "hash": "f3d76fbfed2cb33b",
+   "hash": "160eb65d3a59d472",
    "in_bulletins": false,
-   "lastmod": "2026-12-07T16:07Z",
+   "lastmod": "2026-12-16T17:01Z",
    "nid": "1514376",
    "title": "Enabling IPv6 Resolution for Zscaler Domains"
   },
@@ -35904,27 +35877,27 @@
   "/zscaler-client-connector/enabling-private-access-partner-logins": {
    "canonical": "/zscaler-client-connector/enabling-private-access-partner-logins",
    "category": "zcc",
-   "hash": "44fba8ee6e830b95",
+   "hash": "58849307af66ad28",
    "in_bulletins": false,
-   "lastmod": "2026-11-18T10:25Z",
+   "lastmod": "2026-12-18T16:55Z",
    "nid": "1417541",
    "title": "Enabling Private Access Partner Logins"
   },
   "/zscaler-client-connector/enabling-resizing-zscaler-client-connector-authentication-window": {
    "canonical": "/zscaler-client-connector/enabling-resizing-zscaler-client-connector-authentication-window",
    "category": "zcc",
-   "hash": "5024cb541983dd07",
+   "hash": "44c9fdb144d56977",
    "in_bulletins": false,
-   "lastmod": "2026-10-29T21:06Z",
+   "lastmod": "2026-12-16T16:46Z",
    "nid": "1514226",
    "title": "Enabling Resizing of the Zscaler Client Connector Authentication Window"
   },
   "/zscaler-client-connector/enabling-zdx-module-upgrades-cli": {
    "canonical": "/zscaler-client-connector/enabling-zdx-module-upgrades-cli",
    "category": "zcc",
-   "hash": "64318f88abf196b8",
+   "hash": "8651593ffc3ca63c",
    "in_bulletins": false,
-   "lastmod": "2026-10-29T21:06Z",
+   "lastmod": "2026-12-16T17:06Z",
    "nid": "1529418",
    "title": "Enabling ZDX Module Upgrades via the CLI"
   },
@@ -35994,9 +35967,9 @@
   "/zscaler-client-connector/interacting-zscaler-client-connector-remotely": {
    "canonical": "/zscaler-client-connector/interacting-zscaler-client-connector-remotely",
    "category": "zcc",
-   "hash": "b7b8b4ec1078a53a",
+   "hash": "c496bf0d71487b11",
    "in_bulletins": false,
-   "lastmod": "2026-10-27T21:06Z",
+   "lastmod": "2026-12-17T11:28Z",
    "nid": "1474686",
    "title": "Interacting with Zscaler Client Connector Remotely"
   },
@@ -36021,7 +35994,7 @@
   "/zscaler-client-connector/locating-where-zscaler-client-connector-installed": {
    "canonical": "/zscaler-client-connector/locating-where-zscaler-client-connector-installed",
    "category": "zcc",
-   "hash": "1133e941c6e725b4",
+   "hash": "e3e847653f646446",
    "in_bulletins": false,
    "lastmod": "2024-04-16T10:19Z",
    "nid": "1363016",
@@ -36057,9 +36030,9 @@
   "/zscaler-client-connector/migrating-z-tunnel-1.0-z-tunnel-2.0": {
    "canonical": "/zscaler-client-connector/migrating-z-tunnel-1.0-z-tunnel-2.0",
    "category": "zcc",
-   "hash": "de3cdc2466af469d",
+   "hash": "f10b4b118cc0644e",
    "in_bulletins": false,
-   "lastmod": "2026-04-02T17:18Z",
+   "lastmod": "2026-12-18T11:22Z",
    "nid": "1349796",
    "title": "Migrating from Z-Tunnel 1.0 to Z-Tunnel 2.0"
   },
@@ -36165,9 +36138,9 @@
   "/zscaler-client-connector/release-upgrade-summary-2026": {
    "canonical": "/zscaler-client-connector/release-upgrade-summary-2026",
    "category": "zcc",
-   "hash": "90fbf2d204c6787a",
+   "hash": "709412dbc5883571",
    "in_bulletins": false,
-   "lastmod": "2026-12-11T11:43Z",
+   "lastmod": "2026-12-20T05:10Z",
    "nid": "1534303",
    "title": "Release Upgrade Summary (2026)"
   },
@@ -36215,15 +36188,6 @@
    "lastmod": "2026-04-23T12:51Z",
    "nid": "1385861",
    "title": "Resolving Zscaler Client Connector Linux 1.2 DNS Configuration Issues for VPNs"
-  },
-  "/zscaler-client-connector/restoring-backup-zscaler-client-connector-settings": {
-   "canonical": "/zscaler-client-connector/restoring-backup-zscaler-client-connector-settings",
-   "category": "zcc",
-   "hash": "c097806f9a6858cd",
-   "in_bulletins": false,
-   "lastmod": "2026-11-11T10:46Z",
-   "nid": "1547307",
-   "title": "Restoring a Backup for Zscaler Client Connector Settings"
   },
   "/zscaler-client-connector/restricting-remote-packet-capture": {
    "canonical": "/zscaler-client-connector/restricting-remote-packet-capture",
@@ -36273,9 +36237,9 @@
   "/zscaler-client-connector/searching-forwarding-profile": {
    "canonical": "/zscaler-client-connector/searching-forwarding-profile",
    "category": "zcc",
-   "hash": "9f31dc4a0d7b0892",
+   "hash": "8ae90b2c796d352c",
    "in_bulletins": false,
-   "lastmod": "2026-10-26T09:36Z",
+   "lastmod": "2026-12-18T10:49Z",
    "nid": "1443831",
    "title": "Searching for a Forwarding Profile"
   },
@@ -36291,9 +36255,9 @@
   "/zscaler-client-connector/searching-trusted-network": {
    "canonical": "/zscaler-client-connector/searching-trusted-network",
    "category": "zcc",
-   "hash": "ddf0a2040432b388",
+   "hash": "2f26cf01dd082cee",
    "in_bulletins": false,
-   "lastmod": "2026-10-26T09:42Z",
+   "lastmod": "2026-12-17T14:15Z",
    "nid": "1443956",
    "title": "Searching for a Trusted Network"
   },
@@ -36341,6 +36305,15 @@
    "lastmod": "2026-10-21T21:06Z",
    "nid": "1473946",
    "title": "Self Service Notifications in Zscaler Client Connector in the Classic UI"
+  },
+  "/zscaler-client-connector/sharing-system-info-logs": {
+   "canonical": "/zscaler-client-connector/sharing-system-info-logs",
+   "category": "zcc",
+   "hash": "9db0f4c53189aac7",
+   "in_bulletins": false,
+   "lastmod": "2026-12-09T21:03Z",
+   "nid": "1529193",
+   "title": "Sharing System Info and Logs"
   },
   "/zscaler-client-connector/soft-removing-device-zscaler-admin-console": {
    "canonical": "/zscaler-client-connector/soft-removing-device-zscaler-admin-console",
@@ -36534,9 +36507,9 @@
   "/zscaler-client-connector/using-fiddler-zscaler-client-connector": {
    "canonical": "/zscaler-client-connector/using-fiddler-zscaler-client-connector",
    "category": "zcc",
-   "hash": "2b06a9649158b8e5",
+   "hash": "93985f438a381c0e",
    "in_bulletins": false,
-   "lastmod": "2026-11-30T15:40Z",
+   "lastmod": "2026-12-14T20:06Z",
    "nid": "1333356",
    "title": "Using Fiddler with Zscaler Client Connector"
   },
@@ -36552,9 +36525,9 @@
   "/zscaler-client-connector/using-webview2-authentication": {
    "canonical": "/zscaler-client-connector/using-webview2-authentication",
    "category": "zcc",
-   "hash": "f938c75acb1b25df",
+   "hash": "a4eeec272fc37878",
    "in_bulletins": false,
-   "lastmod": "2026-11-06T20:06Z",
+   "lastmod": "2026-12-17T17:40Z",
    "nid": "1477906",
    "title": "Using WebView2 Authentication"
   },
@@ -36606,18 +36579,18 @@
   "/zscaler-client-connector/using-zscaler-notification-framework": {
    "canonical": "/zscaler-client-connector/using-zscaler-notification-framework",
    "category": "zcc",
-   "hash": "4f71fd0863b1984b",
+   "hash": "7dacc61bb5f76cd8",
    "in_bulletins": false,
-   "lastmod": "2026-12-04T13:44Z",
+   "lastmod": "2026-12-18T20:06Z",
    "nid": "1392841",
    "title": "Using the Zscaler Notification Framework"
   },
   "/zscaler-client-connector/verifying-access-applications-classic-ui": {
    "canonical": "/zscaler-client-connector/verifying-access-applications-classic-ui",
    "category": "zcc",
-   "hash": "50a2e54671ffd1cc",
+   "hash": "b2b657f62e7c9c04",
    "in_bulletins": false,
-   "lastmod": "2026-10-21T21:06Z",
+   "lastmod": "2026-12-15T16:11Z",
    "nid": "1514426",
    "title": "Verifying Access to Applications in the Classic UI"
   },
@@ -36849,9 +36822,9 @@
   "/zscaler-client-connector/zscaler-app-update-intervals": {
    "canonical": "/zscaler-client-connector/zscaler-app-update-intervals",
    "category": "zcc",
-   "hash": "9c9f4674277a7d5a",
+   "hash": "ea2328629d68ea23",
    "in_bulletins": false,
-   "lastmod": "2026-03-30T14:32Z",
+   "lastmod": "2026-12-17T15:37Z",
    "nid": "1330276",
    "title": "Zscaler Client Connector Update Intervals"
   },
@@ -36921,9 +36894,9 @@
   "/zscaler-client-connector/zscaler-client-connector-processes-allowlist": {
    "canonical": "/zscaler-client-connector/zscaler-client-connector-processes-allowlist",
    "category": "zcc",
-   "hash": "16ffca4cd4a291aa",
+   "hash": "d7895b1388bec65e",
    "in_bulletins": false,
-   "lastmod": "2026-12-13T06:06Z",
+   "lastmod": "2026-12-20T06:06Z",
    "nid": "1285511",
    "title": "Zscaler Client Connector Processes to Allowlist"
   },
@@ -37398,9 +37371,9 @@
   "/zscaler-technology-partners/zscaler-and-cimcor-deployment-guide": {
    "canonical": "/zscaler-technology-partners/zscaler-and-cimcor-deployment-guide",
    "category": "partners",
-   "hash": "b37f8c685cf2c698",
+   "hash": "6c152a39e588f861",
    "in_bulletins": false,
-   "lastmod": "2026-12-13T06:06Z",
+   "lastmod": "2026-12-20T06:06Z",
    "nid": "1506551",
    "title": "Zscaler and Cimcor Deployment Guide"
   },
@@ -37479,9 +37452,9 @@
   "/zscaler-technology-partners/zscaler-and-crowdstrike-deployment-guide": {
    "canonical": "/zscaler-technology-partners/zscaler-and-crowdstrike-deployment-guide",
    "category": "partners",
-   "hash": "d454f9b771b33f04",
+   "hash": "6fccd7fa048c3f6e",
    "in_bulletins": false,
-   "lastmod": "2026-12-13T06:06Z",
+   "lastmod": "2026-12-20T06:06Z",
    "nid": "1389181",
    "title": "Zscaler and CrowdStrike Deployment Guide"
   },
@@ -37668,9 +37641,9 @@
   "/zscaler-technology-partners/zscaler-and-firewall-technology-partner-deployment-guides": {
    "canonical": "/zscaler-technology-partners/zscaler-and-firewall-technology-partner-deployment-guides",
    "category": "partners",
-   "hash": "0df3bf69c653335e",
+   "hash": "7b646fa74a024455",
    "in_bulletins": false,
-   "lastmod": "2026-12-13T06:06Z",
+   "lastmod": "2026-12-20T06:06Z",
    "nid": "1508636",
    "title": "Zscaler and Firewall Technology Partner Deployment Guides"
   },
@@ -37785,9 +37758,9 @@
   "/zscaler-technology-partners/zscaler-and-igel-deployment-guide": {
    "canonical": "/zscaler-technology-partners/zscaler-and-igel-deployment-guide",
    "category": "partners",
-   "hash": "1d199fc3e63c087e",
+   "hash": "d7655e2fea806809",
    "in_bulletins": false,
-   "lastmod": "2026-12-13T06:06Z",
+   "lastmod": "2026-12-20T06:06Z",
    "nid": "1509981",
    "title": "Zscaler and IGEL Deployment Guide"
   },
@@ -37884,9 +37857,9 @@
   "/zscaler-technology-partners/zscaler-and-microsoft-copilot-deployment-guide": {
    "canonical": "/zscaler-technology-partners/zscaler-and-microsoft-copilot-deployment-guide",
    "category": "partners",
-   "hash": "11eb5ccae35d5282",
+   "hash": "9fda75249589ad91",
    "in_bulletins": false,
-   "lastmod": "2026-11-19T11:48Z",
+   "lastmod": "2026-12-17T06:06Z",
    "nid": "1526451",
    "title": "Zscaler and Microsoft Copilot Deployment Guide"
   },
@@ -37974,9 +37947,9 @@
   "/zscaler-technology-partners/zscaler-and-nile-secure-deployment-guide": {
    "canonical": "/zscaler-technology-partners/zscaler-and-nile-secure-deployment-guide",
    "category": "partners",
-   "hash": "2154184b3ccecddb",
+   "hash": "647ada33deb57ef0",
    "in_bulletins": false,
-   "lastmod": "2026-12-13T06:06Z",
+   "lastmod": "2026-12-20T06:06Z",
    "nid": "1509971",
    "title": "Zscaler and Nile Deployment Guide"
   },
@@ -38019,9 +37992,9 @@
   "/zscaler-technology-partners/zscaler-and-panther-deployment-guide": {
    "canonical": "/zscaler-technology-partners/zscaler-and-panther-deployment-guide",
    "category": "partners",
-   "hash": "b6a7dd64b053d9c3",
+   "hash": "d8e0d40f170c00fe",
    "in_bulletins": false,
-   "lastmod": "2026-12-13T06:06Z",
+   "lastmod": "2026-12-20T06:06Z",
    "nid": "1510336",
    "title": "Zscaler and Panther Deployment Guide"
   },
@@ -38127,9 +38100,9 @@
   "/zscaler-technology-partners/zscaler-and-saas-application-tenant-technology-partner-deployment-guides": {
    "canonical": "/zscaler-technology-partners/zscaler-and-saas-application-tenant-technology-partner-deployment-guides",
    "category": "partners",
-   "hash": "ff40214cc227fd0e",
+   "hash": "74f04016d69ac7cf",
    "in_bulletins": false,
-   "lastmod": "2026-12-13T06:06Z",
+   "lastmod": "2026-12-20T06:06Z",
    "nid": "1508691",
    "title": "Zscaler and SaaS Application Tenant Technology Partner Deployment Guides"
   },
@@ -38181,9 +38154,9 @@
   "/zscaler-technology-partners/zscaler-and-sd-wan-technology-partner-deployment-guides": {
    "canonical": "/zscaler-technology-partners/zscaler-and-sd-wan-technology-partner-deployment-guides",
    "category": "partners",
-   "hash": "99f600418c8966d5",
+   "hash": "53b5635d044c2549",
    "in_bulletins": false,
-   "lastmod": "2026-12-13T06:06Z",
+   "lastmod": "2026-12-20T06:06Z",
    "nid": "1508631",
    "title": "Zscaler and SD-WAN Technology Partner Deployment Guides"
   },
@@ -38226,9 +38199,9 @@
   "/zscaler-technology-partners/zscaler-and-sentinelone-deployment-guide": {
    "canonical": "/zscaler-technology-partners/zscaler-and-sentinelone-deployment-guide",
    "category": "partners",
-   "hash": "97992d85898bbbe8",
+   "hash": "e08adb5c05eaabf4",
    "in_bulletins": false,
-   "lastmod": "2026-12-13T06:06Z",
+   "lastmod": "2026-12-20T06:06Z",
    "nid": "1389191",
    "title": "Zscaler and SentinelOne Deployment Guide"
   },
@@ -38370,9 +38343,9 @@
   "/zscaler-technology-partners/zscaler-and-tines-deployment-guide": {
    "canonical": "/zscaler-technology-partners/zscaler-and-tines-deployment-guide",
    "category": "partners",
-   "hash": "5c46d39a177390e8",
+   "hash": "b54f5792338d0c92",
    "in_bulletins": false,
-   "lastmod": "2026-12-13T06:06Z",
+   "lastmod": "2026-12-20T06:06Z",
    "nid": "1509986",
    "title": "Zscaler and Tines Deployment Guide"
   },
@@ -38539,211 +38512,53 @@
    "title": "Zscaler and Tanium Deployment Guide"
   }
  },
- "generated_at": "2026-12-14T18:01:36Z",
+ "generated_at": "2026-12-21T09:35:38Z",
  "last_run": {
-  "at": "2026-12-14T18:01:36Z",
+  "at": "2026-12-21T09:35:38Z",
   "drifted": [
-   "/dspm/about-premises-scanner-integrations",
-   "/secure-ai-apps-infra/amazon-bedrock-agents",
-   "/zero-trust-cloud/about-traffic-forwarding",
-   "/zero-trust-cloud/adding-amazon-web-services-account-group",
-   "/zero-trust-cloud/adding-nss-feeds-session-logs",
-   "/zero-trust-cloud/analyzing-microsoft-azure-account-details",
-   "/zero-trust-cloud/configuring-cloud-provisioning-template",
-   "/zero-trust-cloud/configuring-internet-access-gateway",
-   "/zero-trust-cloud/configuring-ip-pool",
-   "/zero-trust-cloud/configuring-workload-discovery-workloads-amazon-web-services",
-   "/zero-trust-cloud/configuring-workload-discovery-workloads-google-cloud-platform",
-   "/zero-trust-cloud/dns-insights-logs-columns",
-   "/zero-trust-cloud/dns-insights-logs-filters",
-   "/zero-trust-cloud/general-guidelines-nss-feeds-and-feed-formats",
-   "/zero-trust-cloud/identifying-zscaler-cloud-connector-version",
-   "/zero-trust-cloud/nss-feed-output-format-dns-logs",
-   "/zero-trust-cloud/understanding-cloud-connector-deployments-google-cloud-platform-managed-instance-groups-autoscaling",
-   "/zero-trust-cloud/understanding-high-availability-and-failover",
-   "/zero-trust-cloud/using-sublocation-scopes-group-cloud-connector-workloads-amazon-web",
-   "/zero-trust-cloud/zero-trust-security-azure-workloads-zscaler-cloud-connector",
-   "/zia/3rd-party-app-governance-policies",
-   "/zia/about-auditors",
-   "/zia/about-browser-eun-template",
-   "/zia/about-custom-ips-signature-rules",
-   "/zia/about-dlp-engines",
-   "/zia/about-dns-application-groups",
-   "/zia/about-dns-gateways",
-   "/zia/about-endpoint-data-scan",
-   "/zia/about-file-type-control-policy",
-   "/zia/about-http-header-insertion-profile",
-   "/zia/about-http-header-profile",
-   "/zia/about-icap-receivers-url-filtering",
-   "/zia/about-inventory",
-   "/zia/about-microsoft-information-protection-labels",
-   "/zia/about-mobile-app-store-control",
-   "/zia/about-network-application-groups",
-   "/zia/about-network-applications",
-   "/zia/about-network-service-groups",
-   "/zia/about-oauth-2.0-authorization-servers",
-   "/zia/about-sandbox",
-   "/zia/about-scim-event-logs",
-   "/zia/about-shadow-it-report",
-   "/zia/about-source-ip-groups",
-   "/zia/about-threat-insights",
-   "/zia/about-zscaler-client-connector-based-end-user-notifications",
-   "/zia/active-directory-scim-ldap-provisioning-migration-guide",
-   "/zia/adding-alert-subscriptions",
-   "/zia/adding-api-roles",
-   "/zia/adding-auditors",
-   "/zia/adding-cloud-nss-feeds",
-   "/zia/adding-cloud-nss-feeds-alerts",
-   "/zia/adding-cloud-nss-feeds-email-dlp-logs",
-   "/zia/adding-cloud-nss-feeds-posture-management-logs",
-   "/zia/adding-cloud-nss-feeds-saas-security-activity-logs",
-   "/zia/adding-cloud-nss-feeds-sandbox-verdict-logs",
-   "/zia/adding-collaboration-online-meetings-rule-for-cloud-app-control",
-   "/zia/adding-custom-certificate-application-specific-trust-store",
-   "/zia/adding-dns-over-https-services-rule-cloud-app-control",
-   "/zia/adding-health-care-rule-cloud-app-control",
-   "/zia/adding-http-nss-feeds",
-   "/zia/adding-http-nss-feeds-alerts",
-   "/zia/adding-http-nss-feeds-email-dlp-logs",
-   "/zia/adding-http-nss-feeds-sandbox-verdict-logs",
-   "/zia/adding-icap-receiver",
-   "/zia/adding-icap-receiver-dlp",
-   "/zia/adding-instant-messaging-rule-cloud-app-control",
-   "/zia/adding-restore-points-manually",
-   "/zia/adding-rule-label",
-   "/zia/adding-sales-marketing-rule-cloud-app-control",
-   "/zia/adding-sd-wan-partner-api-clients",
-   "/zia/adding-sd-wan-partner-api-roles",
-   "/zia/adding-social-networking-rule-cloud-app-control",
-   "/zia/adding-tcp-nss-feeds-alerts",
-   "/zia/adding-tcp-nss-feeds-authentication-logs",
-   "/zia/adding-tcp-nss-feeds-scim-logs",
-   "/zia/adding-urls-allowlist",
-   "/zia/adding-vpn-credentials",
-   "/zia/analyzing-traffic-using-insights",
-   "/zia/applying-policies-for-authenticated-guest-users",
-   "/zia/best-practices-writing-pac-files",
-   "/zia/choosing-ca-certificate-ssltls-inspection",
-   "/zia/configuring-bandwidth-control-policy",
-   "/zia/configuring-custom-ports",
-   "/zia/configuring-data-rest-scanning-malware-detection-policy-exceptions",
-   "/zia/configuring-disaster-recovery-internet-saas",
-   "/zia/configuring-dns-application-groups",
-   "/zia/configuring-end-user-review",
-   "/zia/configuring-euns-dns-control",
-   "/zia/configuring-euns-endpoint-dlp",
-   "/zia/configuring-euns-firewall-filtering",
-   "/zia/configuring-manual-location-groups",
-   "/zia/configuring-nat-control-policy",
-   "/zia/configuring-network-services",
-   "/zia/configuring-quarantine-tombstone-templates",
-   "/zia/configuring-safari-use-pac-file",
-   "/zia/configuring-scim",
-   "/zia/configuring-settings-dlp-user-confirmation-templates",
-   "/zia/configuring-settings-zscaler-client-connector-based-euns",
-   "/zia/configuring-software-protection-intermediate-ca-certificate",
-   "/zia/configuring-ssltls-inspection-policy",
-   "/zia/configuring-voip-applications-bandwidth-class",
-   "/zia/configuring-zscaler-data-security-add-outlook",
-   "/zia/configuring-zscaler-incident-receiver-azure-vms",
-   "/zia/connecting-your-platforms-3rd-party-app-governance",
-   "/zia/deploying-kerberos-authentication",
-   "/zia/deploying-managing-zscaler-client-connector-zia",
-   "/zia/deployment-scenarios-ssltls-inspection",
-   "/zia/distributing-pac-file-url-my-users",
-   "/zia/dns-insights-logs-columns",
-   "/zia/downloading-location-info-to-CSV",
-   "/zia/editing-predefined-dlp-dictionaries",
-   "/zia/exporting-your-client-ids-atlassian",
-   "/zia/importing-locations-using-a-csv",
-   "/zia/installing-private-service-edges-internet-saas",
-   "/zia/integrating-adobe-acrobat-sign",
-   "/zia/integrating-bitwarden",
-   "/zia/integrating-crowdstrike",
-   "/zia/integrating-lucid",
-   "/zia/integrating-microsoft-defender-endpoint",
-   "/zia/integrating-okta",
-   "/zia/integrating-openai",
-   "/zia/integrating-sentry",
-   "/zia/integrating-with-atlassian",
-   "/zia/integrating-with-google-workspace",
-   "/zia/integrating-zendesk",
-   "/zia/internet-saas-and-application-layer-gateway-enabled-applications",
-   "/zia/looking-up-urls-zscaler-admin-console",
-   "/zia/modifying-predefined-network-services",
-   "/zia/modifying-zscaler-incident-receiver",
-   "/zia/monitoring-or-blocking-outbound-content-data-size",
-   "/zia/multiple-language-support-for-euns",
-   "/zia/multiple-language-support-zscaler-client-connector-based-euns",
-   "/zia/nss-feed-output-format-authentication-logs",
-   "/zia/nss-feed-output-format-tunnel-logs",
-   "/zia/obfuscating-user-names-admins",
-   "/zia/policy-reasons",
-   "/zia/recommended-firewall-control-policy",
-   "/zia/recommended-ftp-control-policy",
-   "/zia/recommended-security-settings-microsoft-edge-browser",
-   "/zia/revoking-banning-apps",
-   "/zia/saml-configuration-guide-adfs-2.0",
-   "/zia/saml-scim-configuration-guide-okta",
-   "/zia/saml-scim-configuration-guide-pingfederate",
-   "/zia/self-provisioning-static-ip-addresses",
-   "/zia/step-step-configuration-guide-webex-teams-real-time-dlp",
-   "/zia/syslog-overview",
-   "/zia/troubleshooting-ad-ldap-synchronization-errors",
-   "/zia/troubleshooting-saml",
-   "/zia/troubleshooting-virtual-service-edges-internet-saas",
-   "/zia/understanding-data-rest-scanning-policy",
-   "/zia/understanding-endpoint-policy-enforcement",
-   "/zia/understanding-ftp-control",
-   "/zia/understanding-global-public-service-edges-internet-saas",
-   "/zia/understanding-icap-communication-between-zscaler-and-dlp-servers",
-   "/zia/understanding-ipsec-vpns",
-   "/zia/understanding-jwt-authentication",
-   "/zia/understanding-provisioning-authenticating-users",
-   "/zia/understanding-proxy-mode",
-   "/zia/understanding-saas-security-scan-schedules",
-   "/zia/understanding-saml",
-   "/zia/understanding-source-ip-anchoring",
-   "/zia/understanding-sublocations",
-   "/zia/understanding-workload-groups",
-   "/zia/understanding-zscaler-cookies",
-   "/zia/updating-app-risk-score",
-   "/zia/using-custom-pac-file-forward-traffic-internet-saas",
-   "/zia/using-default-pac-files-forward-traffic-internet-saas",
-   "/zia/using-pac-files-private-service-edge-internet-saas-deployments",
-   "/zia/using-sandbox-scanning-portal",
-   "/zia/viewing-crowdstrike-endpoint-hits-report",
-   "/zia/what-3rd-party-app-governance",
-   "/zia/what-zscaler-outbound-email-dlp",
-   "/zia/zscaler-endpoint-dlp-release-summary-2026",
-   "/zpa/accessing-approtection-diagnostics",
-   "/zpa/connector-deployment-guide-amazon-web-services",
-   "/zpa/connector-deployment-guide-vmware-platforms",
-   "/zpa/private-cloud-controller-deployment-guide-google-cloud-platform",
-   "/zpa/private-service-edge-deployment-guide-microsoft-azure-local",
-   "/zscaler-deployments-operations/access-policy-deployment-and-operations-guide",
-   "/zscaler-deployments-operations/application-discovery-deployment-and-operations-guide",
-   "/zscaler-deployments-operations/browser-access-deployment-and-operations-guide",
-   "/zscaler-deployments-operations/saas-security-api-deployment-and-operations-guide"
+   "/dspm/adding-or-deleting-scanner-integration",
+   "/risk360/saml-configuration-guide-okta",
+   "/secure-ai-apps-infra/amazon-bedrock-agentcore",
+   "/secure-ai-apps-infra/microsoft-teams",
+   "/zero-trust-branch/managing-security-policies",
+   "/zero-trust-branch/testing-routing-policies",
+   "/zero-trust-branch/understanding-forwarding-policies",
+   "/zero-trust-cloud/about-microsoft-azure-accounts",
+   "/zero-trust-cloud/adding-global-profile",
+   "/zero-trust-cloud/admin-saml-configuration-guide-ad-fs-3.0",
+   "/zero-trust-cloud/admin-saml-configuration-guide-azure-active-directory",
+   "/zero-trust-cloud/configuring-destination-ip-groups",
+   "/zero-trust-cloud/configuring-iam-roles-and-permissions-microsoft-azure",
+   "/zero-trust-cloud/configuring-saml-admins",
+   "/zero-trust-cloud/nss-feed-output-format-event-logs",
+   "/zero-trust-cloud/nss-feed-output-format-session-logs",
+   "/zero-trust-cloud/session-insights-logs-filters",
+   "/zero-trust-cloud/tunnel-insights-logs-filters",
+   "/zero-trust-cloud/understanding-cloud-branch-connector-software-updates",
+   "/zero-trust-cloud/understanding-cloud-connector-deployments-azure-virtual-machine-scale-sets",
+   "/zero-trust-cloud/understanding-disaster-recovery",
+   "/zero-trust-cloud/understanding-namespaces",
+   "/zero-trust-cloud/zero-trust-security-aws-workloads-zscaler-cloud-connector",
+   "/zia/about-redaction",
+   "/zia/adding-http-nss-feeds-dns-logs",
+   "/zpa/accessing-app-connector-status-diagnostics",
+   "/zpa/accessing-clientless-access-diagnostics",
+   "/zpa/accessing-zpa-service-edge-status-diagnostics",
+   "/zpa/app-connector-deployment-guide-google-cloud-platform",
+   "/zpa/network-connector-deployment-guide-linux",
+   "/zpa/network-connector-deployment-guide-vmware-platforms",
+   "/zpa/private-cloud-controller-deployment-guide-amazon-web-services",
+   "/zpa/private-cloud-controller-deployment-guide-vmware-platforms",
+   "/zpa/private-service-edge-deployment-guide-amazon-web-services",
+   "/zpa/zpa-appliance-physical-port-mapping",
+   "/zscaler-client-connector/locating-where-zscaler-client-connector-installed"
   ],
-  "failed": 2,
-  "fetched": 1439,
-  "new_failures": [
-   "/deception/downloading-file-template",
-   "/deception/enrichment-configuration-guide-greynoise-intelligence"
-  ],
-  "removed": 109,
-  "revalidated": 930
+  "failed": 0,
+  "fetched": 1370,
+  "new_failures": [],
+  "removed": 52,
+  "revalidated": 978
  },
- "revalidate_slot": 3,
- "unavailable": {
-  "/deception/downloading-file-template": {
-   "lastmod": "2026-09-18T03:01Z",
-   "since": "2026-12-14"
-  },
-  "/deception/enrichment-configuration-guide-greynoise-intelligence": {
-   "lastmod": "2026-11-17T20:49Z",
-   "since": "2026-12-14"
-  }
- }
+ "revalidate_slot": 0,
+ "unavailable": {}
 }

@@ -1,8 +1,8 @@
 # Zscaler Help — Zero Trust Browser (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-14 18:01 UTC
-Articles in this file: 66
+Generated: 2026-12-21 09:35 UTC
+Articles in this file: 67
 
 ---
 
@@ -895,13 +895,13 @@ The posture profile is added to the Zero Trust Browser Posture Profiles page.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-browser/creating-isolation-profiles-for-internet-and-saas","lastmod":"2026-12-01T14:21Z","nid":"1447211"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-browser/creating-isolation-profiles-for-internet-and-saas","lastmod":"2026-12-17T06:55Z","nid":"1447211"} -->
 ## Creating Isolation Profiles for Internet & SaaS
 
 - Source: https://help.zscaler.com/zero-trust-browser/creating-isolation-profiles-for-internet-and-saas
 - Product: Zero Trust Browser
 - Path: Zero Trust Browser Help > Cloud Browser > Profiles > Internet & SaaS Profiles > Creating Isolation Profiles for Internet & SaaS
-- Last modified: 2026-12-01T14:21Z
+- Last modified: 2026-12-17T06:55Z
 - Summary: How to create an isolation profile for Internet & SaaS.
 
 Isolation profiles are an important part of using Zero Trust Browser with Internet & SaaS (ZIA). When configuring a Smart Isolation Policy, you must create isolation profiles. To learn more, see [About Isolation Profiles for Internet & SaaS](https://help.zscaler.com/zero-trust-browser/about-isolation-profiles-for-internet-and-saas) and [Configuring Smart Browser Isolation Policy](https://help.zscaler.com/zia/configuring-smart-browser-isolation-policy).
@@ -926,7 +926,7 @@ To create an isolation profile for Internet & SaaS:
     - **Description**: (Optional) Enter a description of the profile.
   2. On the **Company Settings** tab: Click **Next**. See image.
     - **PAC File URL**: Choose to use either therecommended PAC file URL or your own manually configured PAC file URL. If you select **Use recommended PAC file URL**, the**Automatic proxy configuration URL**field is populated by default with the recommended PAC file from your [Hosted PAC Files](https://help.zscaler.com/zia/about-hosted-pac-files) list in Internet & SaaS. The isolation browser configures the PAC file within the endpoint experience containers, and any traffic to the internet from the isolated browser is also forwarded through the Internet & SaaS cloud.
-    - **Override PAC file and return traffic to ZIA Public Service Edge**: Enable or disable this setting. The Public Service Edges for Internet & SaaS use auto-geoproximity, meaning that the traffic is returned to the Service Edge closest to the location of the user, not the location of the isolation browser. To see the full list of Public Service Edges for Internet & SaaS, refer to the [Zscaler Configuration Portal](https://config.zscaler.com/zscaler.net/cenr?_gl=1*1hlfti1*_gcl_au*MTA2ODE5OTQ4NS4xNzIxMDY2MjU5*_ga*MTA0ODcwOTQ4My4xNzA1NDMwMjk4*_ga_10SPJ4YJL9*MTcyNzEyNTIyMC4zMDkuMS4xNzI3MTI5MzYwLjYwLjAuMTc5MDE2OTU4OQ..).
+    - **Override PAC file and return traffic to ZIA Public Service Edge**: Enable or disable this setting. The Public Service Edges for Internet & SaaS use auto-geoproximity, meaning that the traffic is returned to the Service Edge closest to the location of the user, not the location of the isolation browser. To see the full list of Public Service Edges for Internet & SaaS, refer to the [Zscaler Configuration Portal](https://config.zscaler.com/zscaler.net/cenr).
     - **Enable Debug Mode**: Enable or disable Debug Mode. If you enable it, you can set a password for the ZIP file that is created at the end of a debug troubleshoot. Make sure to share the password with the user associated with the isolation profile. To learn more, see [Using Debug Mode for Isolation](https://help.zscaler.com/zero-trust-browser/using-debug-mode-isolation).
     - **File (.pem)**: Select at least one root certificate. The **Zscaler Root Certificate** that Internet & SaaS uses for SSL inspection appears in the drop-down menu by default. If your organization uses custom root certificates for SSL inspection, you can add them before creating isolation profiles. You can [add](https://help.zscaler.com/zero-trust-browser/adding-root-certificates-zero-trust-browser-internet-and-saas) up to 10 root certificates for your organization. To learn more, see [About Root Certificates for Zero Trust Browser in Internet & SaaS](https://help.zscaler.com/zero-trust-browser/about-root-certificates-zero-trust-browser-internet-and-saas).
   3. On the **Security** tab: Click **Next**. See image.
@@ -946,6 +946,7 @@ To create an isolation profile for Internet & SaaS:
       - **Download**: Enable or disable Votiro sanitizing files that you download.
       - **Upload**: Enable or disable Votiro sanitizing files that you upload.
       - **Votiro Policy Name**: Select the Votiro policy to enforce the sanitization. If you do not select a policy, a default Votiro policy is applied. To learn more, see [Understanding Votiro Integration for Zero Trust Browser](https://help.zscaler.com/zero-trust-browser/understanding-votiro-integration-zero-trust-browser) and [Understanding Partner Integrations](https://help.zscaler.com/zia/understanding-partner-integrations).
+    - **Enable Extensions**: (Optional) Enabling this setting allows the user to use select browser extensions while in isolation. If you enable this setting, you are prompted to select browser extensions (e.g., Okta Browser Plugin) from the predefined list. A single isolation profile can support up to five extensions. To learn more, see [Using Browser Extensions in Isolation](https://help.zscaler.com/zero-trust-browser/using-browser-extensions-isolation).
   4. On the **Data Redaction** tab, optionally enable **Redactive Sensitive Text Based on DLP Engines**. To learn more, see [Using Redactive Sensitive Text for Isolation](https://help.zscaler.com/zero-trust-browser/using-redactive-sensitive-text-isolation). If you enable redaction, configure the following settings: Click **Next**. See image.
     - **DLP Engine**: Select the DLP engines containing sensitive text that you want redacted during an isolation session.
     - **Dictionaries to Redact**: For each DLP engine, select the DLP dictionaries that you want redacted.
@@ -993,13 +994,13 @@ You can use this isolation profile to create a policy in Internet & SaaS to allo
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-browser/creating-isolation-profiles-for-private-access","lastmod":"2026-12-07T20:06Z","nid":"1447731"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-browser/creating-isolation-profiles-for-private-access","lastmod":"2026-12-17T08:38Z","nid":"1447731"} -->
 ## Creating Isolation Profiles for Private Access
 
 - Source: https://help.zscaler.com/zero-trust-browser/creating-isolation-profiles-for-private-access
 - Product: Zero Trust Browser
 - Path: Zero Trust Browser Help > Cloud Browser > Profiles > Private Access Profiles > Creating Isolation Profiles for Private Access
-- Last modified: 2026-12-07T20:06Z
+- Last modified: 2026-12-17T08:38Z
 - Summary: How to create an isolation profile for Private Access.
 
 Isolation profiles are an important part of using Zero Trust Browser with Private Access (ZPA). They are part of the steps needed when configuring an Isolation policy. To learn more, see [About Isolation Profiles for Private Access](https://help.zscaler.com/zero-trust-browser/about-isolation-profiles-private-access) and [About Isolation Policy](https://help.zscaler.com/zpa/about-isolation-policy).
@@ -1039,6 +1040,7 @@ To create a Private Access isolation profile:
     - **Enable Mic and Camera**: (Optional) Enable this setting for users to access their device's microphone and camera while in an isolated session. You must also enable Turbo Mode to enable this setting. This setting is not supported on mobile devices.
     - **Enable Application Deep Linking**: Enable or disable this setting to allow the user to open applications from their local machine via the rendered deep link data on an isolated web page. From there, the user can click the rendered link in the isolated browser, and open the application for use on their machine. If you enable this feature, add the specific links for the allowed applications to the list. If you disable this feature for the isolation profile, or an application is not on the list in the isolation profile, the user sees an error message explaining that the application isn't allowed by policy.
     - **Enable Extensions**: (Optional) Enabling this setting allows the user to use select browser extensions while in isolation. If you enable this setting, you are prompted to select browser extensions (e.g., Okta Browser Plugin) from the predefined list. A single isolation profile can support up to five extensions. To learn more, see [Using Browser Extensions in Isolation](https://help.zscaler.com/zero-trust-browser/using-browser-extensions-isolation).
+    - **Enable Smart Card MFA**: (Optional) Enable this setting for users to use their smart card (YubiKey) for multi-factor authentication in isolation. To enable this setting, you must also enable **Turbo Mode**. If you enable **Smart Card MFA**, enter the hostnames of the applicable identity providers (IdPs) (e.g., `zscaler.okta.com`), then click **Add**. You can add multiple hostnames. IdPs that are compatible with SAML 2.0 (Okta, Microsoft Entra, Ping Identity, etc.) are supported. To learn more, see [Understanding Authentication Bridge for Smart Card Authentication in Isolation](https://help.zscaler.com/zero-trust-browser/understanding-authentication-bridge-smart-card-authentication-isolation).
   4. On the **Data Redaction** tab, optionally enable **Redact Sensitive Text Based on DLP Engines**. To learn more, see [Using Redactive Sensitive Text for Isolation](https://help.zscaler.com/zero-trust-browser/using-redactive-sensitive-text-isolation). If you enable redaction, configure the following settings: Click **Next**. See image.
     - **DLP Engines to Match**: Select the DLP engines containing sensitive text that you want redacted during an isolation session.
     - **Dictionaries to Redact**: For each DLP engine, select the DLP dictionaries that you want redacted.
@@ -1827,6 +1829,80 @@ To print from your isolated browser:
 
 ---
 
+<!-- ZS-ARTICLE {"url":"/zero-trust-browser/understanding-authentication-bridge-smart-card-authentication-isolation","lastmod":"2026-12-17T08:24Z","nid":"1546626"} -->
+## Understanding Authentication Bridge for Smart Card Authentication in Isolation
+
+- Source: https://help.zscaler.com/zero-trust-browser/understanding-authentication-bridge-smart-card-authentication-isolation
+- Product: Zero Trust Browser
+- Path: Zero Trust Browser Help > Cloud Browser > End User Isolation Experience > Understanding Authentication Bridge for Smart Card Authentication in Isolation
+- Last modified: 2026-12-17T08:24Z
+- Summary: Information on the Authentication Bridge for smart card authentication in isolation.
+
+Zero Trust Browser provides the Authentication Bridge capability so that users can authenticate via smart card (YubiKey) to securely access web applications from managed or unmanaged devices during an isolation session.
+
+When a user logs in to an application via an allowed identity provider (IdP) during an isolation session, Authentication Bridge proxies the authentication directly between the local browser and the IdP.
+
+## Enabling Authentication Bridge for Smart Card Authentication
+
+Enabling the Authentication Bridge capability for smart card authentication in isolation requires deploying the [Zero Trust Browser Extension](https://help.zscaler.com/zero-trust-browser/understanding-browser-extension) and specifying allowed IdP hostnames in the Zscaler Admin Console. To deploy the browser extension, see [Zero Trust Browser Documentation](https://deployztbrowser.com/docs/). Additionally, refer to the following configuration requirements needed to prevent conflicts with the extension so it functions properly.
+
+### IdP Configuration
+
+Admins must enable the Smart Card MFA (multi-factor authentication) setting for users in their individual isolation profiles in Zscaler Admin Console. When you enable this setting for the isolation profile, you are prompted to provide the hostnames of the allowed IdPs (e.g., zscaler.okta.com). To learn more, see [Creating Isolation Profiles for Private Access](https://help.zscaler.com/zero-trust-browser/creating-isolation-profiles-for-private-access).
+
+Specifying an allowed list of IdP hostnames might require iterative testing because IdPs often use multiple hostnames throughout authentication flows.
+
+IdPs compatible with SAML 2.0 (Okta, Microsoft Entra, Ping Identity, etc.) are supported by Authentication Bridge for smart card authentication. The IdPs must be publicly accessible, so they are reachable directly from the browser extension.
+
+### Network and Firewall Configuration
+
+To ensure proper tunneling and connectivity, you must implement specific network exceptions.
+
+Your organization's firewalls must permit HTTPS CONNECT requests to isolation endpoints. Layer 7 firewall rules must not block the CONNECT method or restrict tunneling to these destinations, even if standard TCP 443 egress is allowed.
+
+Inline transparent proxies must be configured to pass through CONNECT traffic to isolation endpoints without interception. Performing SSL inspection or terminating CONNECT requests at the proxy level breaks the tunnel.
+
+### Proxy and Browser Configuration
+
+The browser extension relies on modifying proxy behaviors during the authentication flow and therefore must be able to securely control the browser's proxy configuration.
+
+For this reason, you must ensure that your organization's MDM policies do not continuously enforce a fixed proxy configuration (e.g., via Group Policy Objects or Chrome cloud policy). Concurrent enterprise policy pushes can revert the extension's modifications in the middle of a request, breaking the authentication flow.
+
+Furthermore, do not allow other extensions to block or compete for these proxy settings. If any other extension or the user device blocks the extension from changing the proxy configuration, users see an error.
+
+## Error Handling
+
+In case of authentication issues, the extension supports the following error messages with recommended actions for your organization's end users:
+
+| Error Code | Error | Error Message | End User Action |
+| --- | --- | --- | --- |
+| ZTB-SC-001 | Extension not installed | "Authentication Bridge requires the Zscaler browser extension. Please contact your IT administrator and reference error code ZTB-SC-001." | Contact your IT administrator and provide error code ZTB-SC-001. |
+| ZTB-SC-002 | Extension communication failure | "Unable to communicate with the Zscaler browser extension. Please close and reopen your browser. If the problem persists, contact your IT administrator and reference error code ZTB-SC-002." | Close and reopen the browser. If the issue persists after restart, contact your IT administrator with error code ZTB-SC-002. |
+| ZTB-SC-003 | IdP URL configuration missing or invalid | "Authentication Bridge is not configured for this application. Please contact your IT administrator and reference error code ZTB-SC-003." | Contact your IT administrator and provide error code ZTB-SC-003 and the name and URL of the application being accessed. |
+| ZTB-SC-004 | Proxy auto-configuration (PAC) configuration conflict (The extension cannot set the proxy because it's blocked by policy or another extension, and the routing probe fails.) | "Authentication Bridge could not be started because browser network settings could not be updated. Please contact your IT administrator and reference error code ZTB-SC-004." | Contact your IT administrator and provide error code ZTB-SC-004. |
+| ZTB-SC-005 | SAML assertion interception failure (e.g., timeout) | "The sign-in process timed out. Please try again. If the problem persists, contact your IT administrator and reference error code ZTB-SC-005." | Click **Retry** if offered by the client. If the issue persists across multiple attempts, contact your IT administrator with error code ZTB-SC-005 and the application name. |
+| ZTB-SC-009 | Proxy controlled by another extension | "A browser extension conflict is preventing Authentication Bridge. Please contact your IT administrator and reference error code ZTB-SC-009." | Contact your IT administrator and provide error code ZTB-SC-009. |
+| ZTB-SC-010 | PAC merge failure | "Authentication Bridge could not be started because your existing browser network configuration could not be applied. Please try again. If the problem persists, contact your IT administrator and reference error code ZTB-SC-010." | Try signing in again. If the problem persists, contact your IT administrator with error code ZTB-SC-010. |
+| ZTB-SC-011 | Restoration failure after flow completion | "Browser network settings may not have been fully restored after the Authentication Bridge flow. If you experience connectivity issues, please restart your browser. If the problem persists, contact your IT administrator and reference error code ZTB-SC-011." | Restart the browser. If connectivity issues persist after restart, contact your IT administrator with error code ZTB-SC-011. |
+| ZTB-SC-012 | Dirty state detected on startup (i.e., crash recovery) | No error displayed—the extension silently restores the proxy configuration. A brief informational notification might be shown. | No action required. If connectivity issues are observed, restart the browser. |
+| ZTB-SC-013 | Concurrent authentication flow already active | "Another sign-in attempt is already in progress. Please finish or cancel it before starting a new one. (Error code: ZTB-SC-013)" | Finish or cancel the active sign-in attempt, then start the new one again. |
+| ZTB-SC-014 | Authentication tab closed | "Your sign-in attempt was cancelled because the authentication tab was closed. Please start the sign-in process again and keep the authentication tab open until it completes. (Error code: ZTB-SC-014)" | Start the sign-in process again and keep the authentication tab open until it completes. |
+| ZTB-SC-015 | IdP proxy session token expired | "Your sign-in attempt has expired. Please start the sign-in process again. (Error code: ZTB-SC-015)" | Start the sign-in process again to obtain a new IdP proxy session token. |
+| ZTB-SC-016 | Invalid or unstartable IdP redirect | "We couldn't start your sign-in process. Please try signing in again. If the problem persists, contact your IT administrator. (Error code: ZTB-SC-016)" | Try signing in again. If the problem persists, contact your IT administrator with error code ZTB-SC-016. |
+| ZTB-SC-017 | Authentication tab creation failure | "We couldn't open the authentication tab. Please try signing in again. If the problem persists, contact your IT administrator. (Error code: ZTB-SC-017)" | Try signing in again. If the problem persists, contact your IT administrator with error code ZTB-SC-017. |
+| ZTB-SC-018 | Authentication page navigation failure | "We couldn't load the sign-in page in the authentication tab. Please try signing in again. If the problem persists, contact your IT administrator. (Error code: ZTB-SC-018)" | Try signing in again. If the problem persists, contact your IT administrator with error code ZTB-SC-018. |
+| ZTB-SC-019 | SAML containment rule installation failure | "We couldn't start your sign-in process safely. Please contact your IT administrator. (Error code: ZTB-SC-019)" | Contact your IT administrator and provide error code ZTB-SC-019. |
+| ZTB-SC-020 | IdP navigation or connectivity failure | "We couldn't connect to the sign-in page. Please try signing in again. If the problem persists, contact your IT administrator. (Error code: ZTB-SC-020)" | Try signing in again. If the problem persists, contact your IT administrator with error code ZTB-SC-020. |
+| ZTB-SC-021 | SAML assertion delivery failure | "We couldn't complete your sign-in process. Please start the sign-in process again. If the problem persists, contact your IT administrator. (Error code: ZTB-SC-021)" | Start the sign-in process again. If the problem persists, contact your IT administrator with error code ZTB-SC-021. |
+| ZTB-SC-022 | Authentication flow state persistence failure | "We couldn't continue your sign-in process. Please start the sign-in process again. If the problem persists, contact your IT administrator. (Error code: ZTB-SC-022)" | Start the sign-in process again. If the problem persists, contact your IT administrator with error code ZTB-SC-022. |
+| ZTB-SC-023 | Authentication flow cleanup failure | "A problem occurred after your sign-in attempt. Please contact your IT administrator. (Error code: ZTB-SC-023)" | Contact your IT administrator and provide error code ZTB-SC-023. |
+| ZTB-SC-024 | Browser proxy control unavailable | "The required browser extension cannot prepare your browser for sign-in. Please contact your IT administrator. (Error code: ZTB-SC-024)" | Contact your IT administrator and provide error code ZTB-SC-024. |
+| ZTB-SC-025 | IdP proxy token acquisition failure | "We couldn't start your sign-in process. Please try signing in again. If the problem persists, contact your IT administrator. (Error code: ZTB-SC-025)" | Try signing in again. If the problem persists, contact your IT administrator with error code ZTB-SC-025. |
+| ZTB-SC-026 | SAML assertion replay failure | "We couldn't complete your sign-in process. Please start the sign-in process again. If the problem persists, contact your IT administrator. (Error code: ZTB-SC-026)" | Start the sign-in process again. If the problem persists, contact your IT administrator with error code ZTB-SC-026. |
+<!-- /ZS-ARTICLE -->
+
+---
+
 <!-- ZS-ARTICLE {"url":"/zero-trust-browser/understanding-browser-control-policy","lastmod":"2026-11-18T06:57Z","nid":"1547239"} -->
 ## Understanding the Browser Control Policy
 
@@ -2169,18 +2245,18 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-browser/using-browser-extensions-isolation","lastmod":"2026-12-11T06:06Z","nid":"1542899"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-browser/using-browser-extensions-isolation","lastmod":"2026-12-17T06:45Z","nid":"1542899"} -->
 ## Using Browser Extensions in Isolation
 
 - Source: https://help.zscaler.com/zero-trust-browser/using-browser-extensions-isolation
 - Product: Zero Trust Browser
 - Path: Zero Trust Browser Help > Cloud Browser > End User Isolation Experience > Using Browser Extensions in Isolation
-- Last modified: 2026-12-11T06:06Z
+- Last modified: 2026-12-17T06:45Z
 - Summary: Information about using browser extensions in an isolation session for Zero Trust Browser.
 
 Zero Trust Browser supports the use of select browser extensions during an isolation session. Browser extensions such as password managers (e.g., 1Password), Grammarly, and the Okta Browser Plugin play a critical role in key use cases like login assistance, customer support, and credential management. For example, browser extensions can securely prepopulate usernames and passwords for contractors accessing sensitive applications, ensuring secure access without exposing credentials. Similarly, tools like Grammarly support effective communication in scenarios such as call center operations.
 
-Enabling the use of browser extensions in isolation ensures seamless integration of productivity and security tools, supporting critical business workflows and enhancing authentication processes. Administrators can enable browser extensions for users when configuring isolation profiles for Private Access (ZPA) in the Zscaler Admin Console. Admins can configure up to five browser extensions for a single isolation profile. To learn more, see [Creating Isolation Profiles for Private Access](https://help.zscaler.com/zero-trust-browser/creating-isolation-profiles-for-private-access).
+Enabling the use of browser extensions in isolation ensures seamless integration of productivity and security tools, supporting critical business workflows and enhancing authentication processes. Administrators can enable browser extensions for users when configuring isolation profiles for Internet & SaaS (ZIA) and Private Access (ZPA) in the Zscaler Admin Console. Admins can configure up to five browser extensions for a single isolation profile. To learn more, see [Creating Isolation Profiles for Internet & SaaS](https://help.zscaler.com/zero-trust-browser/creating-isolation-profiles-for-internet-and-saas) and [Creating Isolation Profiles for Private Access](https://help.zscaler.com/zero-trust-browser/creating-isolation-profiles-for-private-access).
 
 See image.
 
@@ -2195,13 +2271,13 @@ When browser extensions are enabled for isolation profiles, the following functi
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-browser/using-clipboard-isolation","lastmod":"2026-11-06T06:26Z","nid":"1545419"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-browser/using-clipboard-isolation","lastmod":"2026-12-18T06:06Z","nid":"1545419"} -->
 ## Using Clipboard in Isolation
 
 - Source: https://help.zscaler.com/zero-trust-browser/using-clipboard-isolation
 - Product: Zero Trust Browser
 - Path: Zero Trust Browser Help > Cloud Browser > End User Isolation Experience > Using Clipboard in Isolation
-- Last modified: 2026-11-06T06:26Z
+- Last modified: 2026-12-18T06:06Z
 - Summary: Information on using Clipboard in isolation.
 
 Zero Trust Browser allows for clipboard use during an isolation session. Depending on your isolation profile settings set by your administrator, you can do one of the following:
@@ -2471,13 +2547,13 @@ To use Sandbox with Zero Trust Browser:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-browser/using-zero-trust-mode-menu-native-browser-experience","lastmod":"2026-12-11T06:06Z","nid":"1386451"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-browser/using-zero-trust-mode-menu-native-browser-experience","lastmod":"2026-12-17T06:59Z","nid":"1386451"} -->
 ## Using the Zero Trust Mode Menu in Native Browser Experience
 
 - Source: https://help.zscaler.com/zero-trust-browser/using-zero-trust-mode-menu-native-browser-experience
 - Product: Zero Trust Browser
 - Path: Zero Trust Browser Help > Cloud Browser > End User Isolation Experience > Using the Zero Trust Mode Menu in Native Browser Experience
-- Last modified: 2026-12-11T06:06Z
+- Last modified: 2026-12-17T06:59Z
 - Summary: Instructions for using the Zero Trust Mode menu in the native browser experience mode for Zero Trust Browser.
 
 In [Native Browser Experience Mode](https://help.zscaler.com/zero-trust-browser/user-experience-modes-isolation) for Zero Trust Browser, users can opt for a typical browser view while still benefiting from the protection of an isolated session.
@@ -2492,7 +2568,7 @@ To access the Zero Trust Mode menu:
 
 1. Begin an isolated session in Native Browser Experience Mode.
 2. Click the checkmark **Zero Trust** **Mode** icon. See image. The Zero Trust Mode menu appears. From the menu, you can:
-  1. Click the icons of your pinned browser extensions to use them during the isolation session. To use supported browser extensions (e.g., Okta Browser Plugin, 1Password) in isolation, you must have this setting enabled in your isolation profile. To learn more, see [Creating Isolation Profiles for Private Access](https://help.zscaler.com/zero-trust-browser/creating-isolation-profiles-for-private-access).
+  1. Click the icons of your pinned browser extensions to use them during the isolation session. To use supported browser extensions (e.g., Okta Browser Plugin, 1Password) in isolation, you must have this setting enabled in your isolation profile. To learn more, see [Creating Isolation Profiles for Internet & SaaS](https://help.zscaler.com/zero-trust-browser/creating-isolation-profiles-for-internet-and-saas) and [Creating Isolation Profiles for Private Access](https://help.zscaler.com/zero-trust-browser/creating-isolation-profiles-for-private-access).
   2. Click the **Extensions** icon to view and use supported browser extensions enabled for your isolation profile. To learn more, see [Using Browser Extensions in Isolation](https://help.zscaler.com/zero-trust-browser/using-browser-extensions-isolation).
   3. Click the **Protected Storage** icon to view all file transfers for the isolation session. To learn more, see [Transferring and Viewing Files in Isolation](https://help.zscaler.com/zero-trust-browser/transferring-and-viewing-files-isolation).
   4. Click the **Clipboard** icon to use clipboard functions (i.e., copy and paste) and view notifications about restrictions configured for your isolation profile. To learn more, see [Using Clipboard in Isolation](https://help.zscaler.com/zero-trust-browser/using-clipboard-isolation).

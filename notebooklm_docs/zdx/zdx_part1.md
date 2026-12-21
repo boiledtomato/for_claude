@@ -1,8 +1,8 @@
 # Zscaler Help — ZDX — Digital Experience Monitoring (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-14 18:01 UTC
-Articles in this file: 125
+Generated: 2026-12-21 09:35 UTC
+Articles in this file: 124
 
 ---
 
@@ -2702,33 +2702,6 @@ Click **Next**.
 [Image: Configure a Companion probe for the Web probe]
 
 [Image: Configure Cloud Path probe parameters]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zdx/downloading-quarterly-business-review-reports","lastmod":"2026-11-25T20:06Z","nid":"1456811"} -->
-## Downloading Quarterly Business Review Reports
-
-- Source: https://help.zscaler.com/zdx/downloading-quarterly-business-review-reports
-- Product: Digital Experience (ZDX)
-- Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Downloading Quarterly Business Review Reports
-- Last modified: 2026-11-25T20:06Z
-- Summary: How to download QBR reports from the left-side navigation menu of the Zscaler Admin Console.
-
-The Quarterly Business Review (QBR) report provides extensive insight into how Zscaler is helping protect your network, quarter to quarter. The reports can help you observe emerging traffic trends and the types of threats that Zscaler is blocking. To learn more, see [Viewing Quarterly Business Review Reports](https://help.zscaler.com/zdx/viewing-quarterly-business-review-reports).
-
-A new QBR report is generated on the first weekend of every month, and each report is securely stored as a PowerPoint file in the Zscaler cloud. These reports are available to ZDX users of all ZDX subscription levels. If you don't see the reports, contact your support team or open a Zscaler Support ticket to have it enabled.
-
-You must have a minimum of 100 active devices for 30 days to generate and view QBR reports.
-
-You can download and view the reports from the left-side navigation of the Zscaler Admin Console:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience**> **Reports**> **ZDX QBR Reports**.
-2. Click the **Download**icon within the table to download a specific report.
-
-Use the search field if you're unable to find a report. Search for any character string that might be part of the report name or time period.
-
-[Image: Download Quarterly Business Review Reports]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -6901,13 +6874,13 @@ This article provides a summary of all new features and enhancements per Zscaler
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/release-upgrade-summary-2026","lastmod":"2026-12-03T22:20Z","nid":"1534310"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/release-upgrade-summary-2026","lastmod":"2026-12-15T12:37Z","nid":"1534310"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/zdx/release-upgrade-summary-2026
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-12-03T22:20Z
+- Last modified: 2026-12-15T12:37Z
 - Summary: Digital Experience (ZDX) Release Upgrade Summary for service updates deployed per cloud in 2026.
 
 This article provides a summary of all new features and enhancements per Zscaler cloud for Digital Experience (ZDX). Zscaler will email a notification to your organization's registered support contacts approximately one week before your cloud is upgraded. To see scheduled maintenance updates for your cloud, visit the [Trust Portal](https://trust.zscaler.com).
@@ -10197,16 +10170,14 @@ The protocol used is visible in the Cloud Path section on the user details page.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/using-auto-deploy-zdx-wizard","lastmod":"2026-12-01T10:05Z","nid":"1386536"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/using-auto-deploy-zdx-wizard","lastmod":"2026-12-15T12:40Z","nid":"1386536"} -->
 ## Using the Auto-Deploy ZDX Wizard
 
 - Source: https://help.zscaler.com/zdx/using-auto-deploy-zdx-wizard
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Getting Started > Using the Auto-Deploy ZDX Wizard
-- Last modified: 2026-12-01T10:05Z
+- Last modified: 2026-12-15T12:40Z
 - Summary: A first-time Digital Experience (ZDX) admin can use the Auto-Deploy ZDX Wizard to start monitoring applications.
-
-This feature is in Limited Availability and applicable to ZDX Standard subscriptions that have not deployed ZDX.
 
 First-time Digital Experience (ZDX) admins can use the Auto-Deploy ZDX Wizard to quickly deploy ZDX.
 
@@ -11341,35 +11312,49 @@ Click **Device Performance** to view Device Health metrics for the selected devi
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/viewing-quarterly-business-review-reports","lastmod":"2026-11-03T20:06Z","nid":"1458626"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/viewing-quarterly-business-review-reports","lastmod":"2026-12-18T13:59Z","nid":"1458626"} -->
 ## Viewing Quarterly Business Review Reports
 
 - Source: https://help.zscaler.com/zdx/viewing-quarterly-business-review-reports
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Viewing Quarterly Business Review Reports
-- Last modified: 2026-11-03T20:06Z
-- Summary: Descriptions of individual sections within a ZDX Quarterly Business Review report.
+- Last modified: 2026-12-18T13:59Z
+- Summary: Descriptions of individual sections within a ZDX Quarterly Business Review (QBR) report.
 
-Quarterly Business Review (QBR) reports are available for download to ZDX users of all subscription levels. The reports can help provide insight into emerging traffic trends and the types of threats that Zscaler is blocking to protect your network. You can access the reports from the **Digital Experience**icon in the left-side navigation of the ZDX Admin Portal. To learn more, see [Downloading Quarterly Business Review Reports](https://help.zscaler.com/zdx/downloading-quarterly-business-review-reports).
+Quarterly Business Review (QBR) reports provide extensive insight into emerging traffic trends and the types of threats that Zscaler is blocking to protect the network. The QBR reports for Digital Experience (ZDX) are available for download for ZDX admins of all subscription levels and if the admin has the appropriate [role permission to view QBRs](https://help.zscaler.com/zdx/adding-zdx-roles).
+
+A new QBR report is generated on the first weekend of every month, and each report is securely stored as a PowerPoint file in the Zscaler cloud.
 
 You must have a minimum of 100 active devices for 30 days to generate and view QBR reports.
 
-## Viewing the QBR Reports
+To access QBR reports:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Analytics**> **Reports**> **QBR Reports**.
+2. For the **Product** filter, select **Zscaler Digital Experience**.
+
+Use the search field if you're unable to find a report. Search for any character string that might be part of the report name or time period.
+
+[Image: QBR Reports Page]
+
+## Viewing a ZDX QBR Report
+
+Download a QBR report as PowerPoint or Google Slides to save as a local backup and have more control over how you organize and share the QBR report. On the **QBR Reports** page, click the **Download**icon () to download a specific report for a time period.
 
 Each report provides the following information:
 
 - Quarterly Snapshot
 - Where Are Your End Users
 - Incidents Overview
-- Network Incidents Overview
+- Network Incident Overview
 - Top ISPs by Users
-- Application Incident Overview
-- End-to-End ZDX Score
-- Average DNS Resolution Time
-- Average Latency from Source Network
+- Applications Incident Overview
+- End-to-End Application Experience (ZDX Score)
+- Average DNS Resolution Time by Geolocations (ms)
+- Average Latency from Source Network to Zscaler
 - Alerts Overview
 - Wi-Fi Analysis
 - Device Analysis
+- Predefined Application Analytics
 - License Comparison
 
 Shows a quarterly snapshot of your Application ZDX Score, Network Average Latency, and Users Monitored. To determine the score for an application, Zscaler identifies all the users that accessed the application for the calendar quarter, and then finds the lowest value each user experienced for the application. The average value is used to determine the application's ZDX Score for the quarterly snapshot.
@@ -11395,6 +11380,8 @@ Shows a monthly overview and trend of alerts triggered, along with the average r
 Shows device counts for the quarter that reflect Wi-Fi connectivity versus wired connectivity.
 
 Shows monthly device counts per operating systems, event names, and models across the organization.
+
+Shows a predefined application's analytics based on ZDX Scores, active users and devices, egress ISP, triggered alerts, and average DNS latency.
 
 Shows a matrix that delineates ZDX feature support for Standard, M365, Advanced, and Advanced Plus subscriptions.
 <!-- /ZS-ARTICLE -->

@@ -1,7 +1,7 @@
 # Zscaler Help — API / SDK (part 3)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-14 18:01 UTC
+Generated: 2026-12-21 09:35 UTC
 Articles in this file: 98
 
 ---
@@ -4019,29 +4019,75 @@ A successful response returns code 200, meaning the Private Service Edges are de
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/microsegmentation-api-graphql-schema-reference","lastmod":"2026-02-17T06:06Z","nid":"1532673"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/microsegmentation-api-graphql-schema-reference","lastmod":"2026-12-13T20:05Z","nid":"1532673"} -->
 ## Microsegmentation API GraphQL Schema Reference
 
 - Source: https://help.zscaler.com/legacy-apis/microsegmentation-api-graphql-schema-reference
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > Microsegmentation API > Microsegmentation API GraphQL Schema Reference
-- Last modified: 2026-02-17T06:06Z
+- Last modified: 2026-12-13T20:05Z
 - Summary: How to manage the Zscaler Private Access (ZPA) Microsegmentation GraphQL API via OneAPI to query and manage agents, groups, policies, and resource groups.
 
-Microsegmentation APIs enable customers and partners to visualize workload traffic flows, manage segmentation policies, and query agent and resource telemetry through a single GraphQL endpoint on OneAPI.
+Microsegmentation APIs enable customers and partners to visualize workload traffic flows, manage segmentation policies, and query agent and resource telemetry through a single GraphQL supergraph endpoint on OneAPI.
 
 ### Understanding the General Structure
 
-- The API uses two root types for all operations:
-  - **Query**: To retrieve existing information (read-only). This is conceptually similar to a `GET` request in a REST API.
-  - **Mutation**: To create, update, or delete objects in the system. This is conceptually similar to `POST`, `PUT`, `PATCH`, or `DELETE`requests in a REST API.
-- Common input patterns:
-  - **Pagination**: `page` or `pageNum` and `pageSize`.
+The Microsegmentation API uses standard GraphQL conventions:
+
+- **Query Type**: Retrieves existing information (read-only operations), which is equivalent to a `GET` request in a REST API.
+- **Mutation Type**: Modifies data (create, update, or delete operations), which is equivalent to `POST`, `PUT`, `PATCH`, or `DELETE`requests in a REST API.
+- **Common input patterns**:
+  - **Pagination**: Connection models using `page`, `pageSize`, and standard `PageInfo` (`hasNextPage`, `hasPreviousPage`).
   - **Sorting**: `sort` and `sortDir` (`ASC` or `DESC`).
   - **Filtering**: Filter inputs tailored to each resource (e.g., `ResourceGroupsFilter`).
   - **Multiple queries per request**: GraphQL can execute multiple queries in one request. The response is successful only when all queries succeed; otherwise the request returns errors.
-- Handling Errors: Errors are reported within the response body. A request can fail at the service level, while still returning an HTTP `200 OK` response code. Always check the response body for errors.
-  - View a sample error format
+- **Optimistic Concurrency Control**: Governed policy read queries return a `policyVersion` token representing the policy state. Governed mutations require `policyVersion` to prevent overwrite conflicts in multi-admin environments.
+
+### Handling Errors
+
+Errors are returned within the response body. Because GraphQL services can return partial data alongside field errors, requests can return an HTTP `200 OK` status while containing application-level errors in the body. Always check the response body for errors.
+
+- 403 Forbidden Error (Permission or Scope Failure)
+- 409 Conflict Error (Stale Concurrency Token)
+- 400 Bad Request Error (Missing policyVersion)
+
+When optimistic concurrency control is enabled for a customer tenant, mutations submitted with an outdated `policyVersion` fail with a `409 Conflict` error.
+
+```
+{
+  "data": {
+    "policyRuleUpdate": null
+  },
+  "errors": [
+    {
+      "message": "Policy version conflict. The policy has been modified by another user. Please refresh and try again.",
+      "extensions": {
+        "code": "CONFLICT",
+        "currentVersion": "43",
+        "providedVersion": "42"
+      }
+    }
+  ]
+}
+```
+
+When optimistic concurrency control is enabled for a customer tenant, mutations submitted with a missing, blank, or non-numeric `policyVersion` fail with a `400 Bad Request` error.
+
+```
+{
+  "data": {
+    "policyRuleCreate": null
+  },
+  "errors": [
+    {
+      "message": "policyVersion is required for this operation",
+      "extensions": {
+        "code": "BAD_REQUEST"
+      }
+    }
+  ]
+}
+```
 
 ```
 {
@@ -4081,7 +4127,7 @@ The following data domains are available to be queried via the Microsegmentation
 
 #### Query Type
 
-Root query type is available for management and policy APIs. Use it to retrieve agents, groups, statistics, metadata, nonces, and microsegmentation resources.
+Root query type is available for management and policy APIs. Use it to retrieve agents, groups, statistics, metadata, nonces, and Microsegmentation resources.
 
 - Query type operations
 
@@ -4091,46 +4137,64 @@ Root mutation type is available for management and policy operations. Use it to 
 
 - Mutation type operations
 
-- `AgentConnectionStatusStatisticsConnection`: Return aggregated agent connection status statistics for the specified customer.
-- `agentGroups`: Return a paged list of agent groups for the specified customer. Supports search and sorting.
-- `agentVersionStatistics`: Return aggregated agent version statistics for the specified customer.
-- `agents`: Return a paged list of agents for the specified customer. Supports search and sorting.
-- `metadata`: Return event metadata for the specified customer as a JSON object.
-- `nonce`: Return a nonce for the specified eyezId.
-- `nonces`: Return a paged list of nonces for the specified customer. Supports search and sorting.
-- `appZones`: Return app zones for the specified customer. Supports filtering and sorting.
-- `defaultPolicyRules`: Return default policy rules for the specified customer with pagination.
-- `policyRules`: Return policy rules for the specified customer. Supports filtering, pagination, and fetch-all.
-- `recommendedResourceGroups`: : Return ML-based recommended resource groups for the specified customer. Supports filtering and pagination.
-- `resourceGroupMembers`: Return resources that belong to the specified resource group.
-- `resourceGroupProtectionStatus`: Return protection status for resource groups with optional detail per group.
-- `resourceGroups`: Return resource groups for the specified customer. Supports filtering and pagination.
-- `resourceProtectionStatus`: Return protection status for resources with optional detail per resource.
-- `resources`: Return resources that match the specified filters. Supports sorting, pagination, and inclusion of deleted resources.
-- `resourcesByFilters`: Return resources filtered by multiple criteria for resource group recommendations.
+## Optimistic Concurrency Control
 
-- `agentDelete`: Remove an existing agent.
-- `agentGroupCreate`: Create a new agent group.
-- `agentGroupDelete`: Delete an agent group.
-- `agentGroupUpdate`: Update an existing agent group.
-- `agentGroupUpgradeStatusReset`: Reset the upgrade status of an agent group.
-- `agentUpdate`: Update an existing agent.
-- `nonceCreate`: Create a new nonce (provisioning key) for an existing agent group.
-- `nonceDelete`: Delete a nonce.
-- `nonceUpdate`: Update an existing nonce.
-- `nonceWithAgentGroupCreate`: Create a new nonce (provisioning key) and a new agent group.
-- `defaultPolicyRulesCreate`: Create default policy rules in batch.
-- `defaultPolicyRulesDelete`: Delete multiple default policy rules in batch.
-- `defaultPolicyRulesUpdate`: Update multiple default policy rules in batch.
-- `managedRecommendedResourceGroupUpdate`: Update a recommended resource group.
-- `managedResourceGroupCreate`: Create a managed resource group.
-- `managedResourceGroupUpdate`: Update a managed resource group.
-- `policyRuleCreate`: Create a policy rule.
-- `policyRuleDelete`: Delete a policy rule.
-- `policyRuleUpdate`: Update a policy rule.
-- `resourceGroupDelete`: Delete a resource group.
-- `unmanagedResourceGroupCreate`: Create an unmanaged resource group.
-- `unmanagedResourceGroupUpdate`: Update an unmanaged resource group.
+When concurrency control is enabled for a customer, supported policy mutations use `policyVersion` to detect whether the policy state has changed since the client’s last read. Successful mutations return an updated `policyVersion` that API clients must use for subsequent mutations.
+
+### Client Migration Guidance
+
+1. Update read queries to select `policyVersion`, and pass `policyVersion` in all governed mutation calls. When concurrency control is enabled, mutations without `policyVersionfail` with a `400 Bad Request` error.
+2. Include the latest `policyVersion` in each supported mutation.
+3. Store the updated `policyVersion` returned after a successful mutation.
+4. On `409 CONFLICT` error, re-fetch the policy data, re-apply the pending change to the latest state, and retry with the latest `policyVersion`.
+
+- `AgentConnectionStatusStatisticsConnection`: Returns aggregated agent connection status statistics for the specified customer.
+- `agentGroups`: Returns a paged list of agent groups for the specified customer. Supports search and sorting.
+- `agentVersionStatistics`: Returns aggregated agent version statistics for the specified customer.
+- `agents`: Returns a paged list of agents for the specified customer. Supports search and sorting.
+- `metadata`: Returns event metadata for the specified customer as a JSON object.
+- `nonce`: Returns a nonce for the specified `eyezId`.
+- `nonces`: Returns a paged list of nonces for the specified customer. Supports search and sorting.
+- `appZones`: Returns app zones for the specified customer. Supports filtering and sorting.
+- `defaultPolicyRules`: Returns default policy rules for the specified customer with pagination.
+- `perimeterPolicyRules`: Returns perimeter policy rules, including the `policyVersion` token for concurrency tracking.
+- `policyRules`: Returns policy rules for the specified customer, including the `policyVersion` token for concurrency tracking. Supports filtering, pagination, and fetch-all.
+- `recommendedResourceGroups`: : Returns ML-based recommended resource groups for the specified customer. Supports filtering and pagination.
+- `resourceGroupMembers`: Returns resources that belong to the specified resource group.
+- `resourceGroupProtectionStatus`: Returns protection status for resource groups with optional detail per group.
+- `resourceGroupUnprotectedTrafficProfile` (Deprecated): Returns recommended policy rules for unprotected traffic. Deprecated in favor of `resourceGroupUnprotectedTrafficProfileV2`.
+- `resourceGroupUnprotectedTrafficProfileV2`: Returns recommended policy rules for unprotected traffic wrapped in `RecommendedPoliciesResponse`, which includes `nodes` (`[RecommendedPolicy!]!`) and the `policyVersion` token for concurrency control.
+- `resourceGroups`: Returns resource groups (`ResourceGroupsConnection`) for the specified customer, including the `policyVersion` token for concurrency tracking. Supports filtering and pagination.
+- `resourceProtectionStatus`: Returns protection status for resources with optional detail per resource.
+- `resources`: Returns resources that match the specified filters. Supports sorting, pagination, and inclusion of deleted resources.
+- `resourcesByFilters`: Returns resources filtered by multiple criteria for resource group recommendations.
+
+- `agentDelete`: Removes an existing agent.
+- `agentGroupCreate`: Creates a new agent group.
+- `agentGroupDelete`: Deletes an agent group.
+- `agentGroupUpdate`: Updates an existing agent group.
+- `agentGroupUpgradeStatusReset`: Resets the upgrade status of an agent group.
+- `agentUpdate`: Updates an existing agent.
+- `nonceCreate`: Creates a new nonce (provisioning key) for an existing agent group.
+- `nonceDelete`: Deletes a nonce.
+- `nonceUpdate`: Updates an existing nonce.
+- `nonceWithAgentGroupCreate`: Creates a new nonce (provisioning key) and a new agent group.
+- `defaultPolicyRulesCreate`: Creates default policy rules in batch.
+- `defaultPolicyRulesDelete`: Deletes multiple default policy rules in batch.
+- `defaultPolicyRulesUpdate`: Updates multiple default policy rules in batch.
+- `managedRecommendedResourceGroupUpdate`: Updates a recommended resource group.
+- `managedResourceGroupCreate`: Creates a managed resource group. Requires `policyVersion` and returns `ManagedResourceGroupCreateResponse` (including the updated `policyVersion`).
+- `managedResourceGroupUpdate`: Updates a managed resource group. Requires `policyVersion` and returns `ManagedResourceGroupUpdateResponse` (including the updated `policyVersion`).
+- `managePolicies`: Creates and updates multiple policy rules in a single bulk operation. Requires `policyVersion` and returns `PolicyRulesConnection` (including the updated `policyVersion`).
+- `perimeterPolicyRuleCreate`: Creates a perimeter policy rule. Requires `policyVersion` and returns `PerimeterPolicyRulesConnection` (including the updated `policyVersion`).
+- `perimeterPolicyRuleDelete`: Deletes a perimeter policy rule. Requires `policyVersion` and returns `PerimeterPolicyRulesConnection` (including the updated `policyVersion`).
+- `perimeterPolicyRuleUpdate`: Updates a perimeter policy rule. Requires `policyVersion` and returns `PerimeterPolicyRulesConnection` (including the updated `policyVersion`).
+- `policyRuleCreate`: Creates a policy rule. Requires `policyVersion` and returns `PolicyRuleCreateResponse` (including the updated `policyVersion`).
+- `policyRuleDelete`: Deletes a policy rule. Requires `policyVersion` and returns `PolicyRuleDeleteResponse` (including the updated `policyVersion`).
+- `policyRuleUpdate`: Updates a policy rule. Requires `policyVersion` and returns `PolicyRuleUpdateResponse` (including the updated `policyVersion`).
+- `resourceGroupDelete`: Deletes a resource group. Requires `policyVersion` and returns `ResourceGroupDeleteResponse` (including the updated `policyVersion`).
+- `unmanagedResourceGroupCreate`: Creates an unmanaged resource group.
+- `unmanagedResourceGroupUpdate`: Updates an unmanaged resource group.
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -8305,13 +8369,13 @@ Retrieves all organizations configured for a tenant in the EASM Admin Portal
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/outbound-email-dlp-policy","lastmod":"2026-12-06T20:57Z","nid":"1541555"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/outbound-email-dlp-policy","lastmod":"2026-12-17T08:36Z","nid":"1541555"} -->
 ## Outbound Email DLP Policy
 
 - Source: https://help.zscaler.com/legacy-apis/outbound-email-dlp-policy
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZIA API > API Developer & Reference Guide > Reference Guide > Outbound Email DLP Policy
-- Last modified: 2026-12-06T20:57Z
+- Last modified: 2026-12-17T08:36Z
 
 API Reference Guide for the ZIA Cloud Service and Sandbox Submission APIs
 
@@ -24769,13 +24833,13 @@ Deletes the rule label for the specified ID.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/saas-security-api","lastmod":"2026-10-16T07:06Z","nid":"1529817"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/saas-security-api","lastmod":"2026-12-17T08:24Z","nid":"1529817"} -->
 ## SaaS Security API
 
 - Source: https://help.zscaler.com/legacy-apis/saas-security-api
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZIA API > API Developer & Reference Guide > Reference Guide > SaaS Security API
-- Last modified: 2026-10-16T07:06Z
+- Last modified: 2026-12-17T08:24Z
 
 API Reference Guide for the ZIA Cloud Service and Sandbox Submission APIs
 

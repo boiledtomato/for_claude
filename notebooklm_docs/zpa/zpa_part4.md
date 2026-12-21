@@ -1,8 +1,392 @@
 # Zscaler Help — ZPA — Private Access (part 4)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-14 18:01 UTC
-Articles in this file: 67
+Generated: 2026-12-21 09:35 UTC
+Articles in this file: 74
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zpa/understanding-service-edges","lastmod":"2026-12-02T06:41Z","nid":"1485791"} -->
+## Understanding Service Edges
+
+- Source: https://help.zscaler.com/zpa/understanding-service-edges
+- Product: Private Access (ZPA)
+- Path: Private Access (ZPA) Help > Private Service Edge Management > Understanding Service Edges
+- Last modified: 2026-12-02T06:41Z
+- Summary: Information on Service Edges and how they work within the Private Access Architecture.
+
+A key component of the Zscaler cloud, Service Edges are full-featured secure internet gateways that provide integrated internet security.
+
+Service Edges can be public or private. Public Service Edges for Private Access (ZPA), addressed here, are deployed in Zscaler service locations around the world and can handle hundreds of thousands of concurrent users with millions of concurrent sessions. Users can access their internal applications from any device, regardless of where they are physically located. Public Service Edges enforce access and reauthentication policies based on your organization's corporate best practices. For any given Microtunnel (M-Tunnel), the Control Service Edge is the Public Service Edge that handles cloud-level system messages to establish the M-Tunnel. Private Service Edges are fully functional single-tenant brokers that reside within your site or other locations, like cloud services. To learn more, see [About Private Service Edges](https://help.zscaler.com/zpa/about-zpa-service-edges).
+
+Both Internet & SaaS (ZIA) and Private Access have Service Edges. The fundamental difference between a Service Edge used for Internet & SaaS and one used for Private Access is that:
+
+- In Internet & SaaS, the Service Edge inspects the data as traffic flows through it.
+- In Private Access, the Service Edge does not inspect the data as traffic flows through it.
+
+All Service Edges have significant fault tolerance capabilities. They are deployed in active-active mode to ensure availability and redundancy, and Zscaler monitors and maintains its Service Edges to ensure continuous availability.
+
+User traffic is not passed to any other component within the Zscaler infrastructure, and Service Edges never store any data to disk. Packet data is held in memory for inspection, and is either forwarded or dropped based on policy. Log data generated for every transaction is compressed, tokenized, and exported over secure TLS connections to log routers.
+
+For Public Service Edges for Private Access, log routers direct the information to the Log Streaming Service (LSS) hosted in the appropriate geographical region for each organization. To learn more, see [Understanding the Private Access Architecture](https://help.zscaler.com/zpa/understanding-private-access-architecture).
+
+## Public Service Edges and the Central Authority
+
+The Private Access Central Authority (CA) can be thought of as the brain and nervous system of the Private Access cloud. It monitors the cloud and provides a central location for software and database updates, as well as policy and configuration settings. To learn more, see [Understanding the Private Access Architecture](https://help.zscaler.com/zpa/understanding-private-access-architecture).
+
+The Zscaler Admin Console is the central point of control for the entire system. This interface enables organizations to configure system elements, including applications, servers, and policies, and provides analytics dashboards for visibility into the system as a whole. The Zscaler Admin Console is served over HTTPS using public key cryptography from a content delivery network (CDN). To learn more, see [Signing In to the Zscaler Admin Console](https://help.zscaler.com/unified/signing-zscaler-admin-console).
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zpa/understanding-smb-inspection-log-fields","lastmod":"2026-05-20T10:05Z","nid":"1540831"} -->
+## Understanding SMB Inspection Log Fields
+
+- Source: https://help.zscaler.com/zpa/understanding-smb-inspection-log-fields
+- Product: Private Access (ZPA)
+- Path: Private Access (ZPA) Help > Log Streaming Service > Understanding SMB Inspection Log Fields
+- Last modified: 2026-05-20T10:05Z
+- Summary: Information on the various Private Access SMB inspection log fields captured by Log Streaming Service (LSS) log receivers.
+
+The Log Streaming Service (LSS) can send SMB inspection log information to any third-party log analytics tool. By default, the SMB inspection log type includes the fields listed in the table below for each log template (i.e., CSV, JSON, TSV). While [configuring your log receiver](https://help.zscaler.com/zpa/configuring-log-receiver), you can edit the default log stream content to capture only specific fields, and create a custom log template.
+
+- View an example SMB inspection log.
+
+The following table includes descriptions and supported field format specifications for each field within the template. To learn more about the format specifications listed for each field, including examples, see [Understanding the Log Stream Content Format](https://help.zscaler.com/zpa/understanding-log-stream-content-format).
+
+```
+%s{LogTimestamp:time} SMB Inspection Logs zpa-lss: ,%s{Customer},%s{ConnectionID},%s{UserID},%d{AssistantID},%s{Domain},%d{ServerPort},%s{Transport},%s{InspectionProtocolConfig},%s{TrafficClassfication},%s{ProtocolClassification},%s{ProtocolInspectionError},%s{ProtocolVersion},%s{ProtocolActivityType},%d{SMBSessionControlRequests},%d{SMBFileOperationRequests},%d{SMBGeneralMessageRequests},%d{SMBRPC},%d{SMBEnumeration},%d{SMBSessionEnumeration},%d{SMBUserListEnum},%d{Application},%d{ApplicationGroup},%d{InspectionPolicy},%d{InspectionProfile},%d{ParanoiaLevel},%d{InspectionControlsHitCount},%d{ProcessingTime},%d{RequestProcessingTime},%d{ResponseProcessingTime},%d{TotalBytesProcessed},%d{RequestBytes},%d{ResponseBytes},%d{DoubleEncryption},%s(,){InspectionControlArray},%s(,){ControlTypeArray},%s(,){InspectionControlCategories},%s(,){Actions},%s(,){SeveritiesArray},%s(,){DescriptiveExplanationsArray}\n
+```
+
+| Field | Description | Supported Field Format Specifications |
+| --- | --- | --- |
+| LogTimestamp | The timestamp when the log was generated | %[OPT]s; %[OPT]j |
+| Customer | The customer name | %[OPT]s; %[OPT]j |
+| ConnectionID | The application connection ID | %[OPT]s; %[OPT]j |
+| UserID | The user ID | %[OPT]s; %[OPT]j |
+| AssistantID | The App Connector ID | %[OPT]s; %[OPT]j |
+| ExchangeSequenceIndex | The HTTP exchange sequence index within the TCP connection | %[OPT]d |
+| TimestampRequestReceiveStart | The timestamp in microseconds when the received request was started | %[OPT]d |
+| TimestampRequestReceiveHeaderFinish | The timestamp in microseconds when the received request header was finished | %[OPT]d |
+| TimestampRequestReceiveFinish | The timestamp in microseconds when the received request was finished | %[OPT]d |
+| TimestampRequestTransmitStart | The timestamp in microseconds when the transmitted request was started | %[OPT]d |
+| TimestampRequestTransmitFinish | The timestamp in microseconds when the transmitted request was finished | %[OPT]d |
+| TimestampResponseReceiveStart | The timestamp in microseconds when the received response was started | %[OPT]d |
+| TimestampResponseReceiveFinish | The timestamp in microseconds when the received response was finished | %[OPT]d |
+| TimestampResponseTransmitStart | The timestamp in microseconds when the transmitted response was started | %[OPT]d |
+| TimestampResponseTransmitFinish | The timestamp in microseconds when the transmitted response was finished | %[OPT]d |
+| TotalTimeRequestReceive | The total time taken in microseconds for the request to be received | %[OPT]d |
+| TotalTimeRequestTransmit | The total time taken in microseconds for the request to be transmitted | %[OPT]d |
+| TotalTimeResponseReceive | The total time taken in microseconds for the response to be received | %[OPT]d |
+| TotalTimeResponseTransmit | The total time taken in microseconds for the response to be transmitted | %[OPT]d |
+| Domain | The domain or IP address | %[OPT]s; %[OPT]j |
+| Method | The HTTP request method | %[OPT]s; %[OPT]j |
+| Protocol | The protocol (i.e., 1.0 or 1.1) | %[OPT]s; %[OPT]j |
+| ProtocolVersion | The protocol version | %[OPT]s; %[OPT]j |
+| ContentType | The content type | %[OPT]s; %[OPT]j |
+| ContentEncoding | The value of the content encoding within the HTTP header | %[OPT]s; %[OPT]j |
+| TransferEncoding | The value of the transfer encoding within the HTTP header | %[OPT]s; %[OPT]j |
+| Host | The host domain or IP address | %[OPT]s; %[OPT]j |
+| OriginDomain | The value of the origin header in the cross-origin HTTP header | %[OPT]s; %[OPT]j |
+| URL | The URL field within the HTTP header | %[OPT]s; %[OPT]j |
+| UserAgent | The user agent string as specified in the HTTP host request header | %[OPT]s; %[OPT]j |
+| HTTPError | The HTTP error | %[OPT]s; %[OPT]j |
+| ClientPublicIp | The public IP of the client | %[OPT]s; %[OPT]j |
+| ClientPort | The port of the client | %[OPT]d |
+| UpgradeHeaderPresent | If the upgrade header is present or not | %[OPT]d |
+| StatusCode | HTTP status code of the response | %[OPT]d |
+| RequestHdrSize | The size of the request header | %[OPT]d |
+| ResponseHdrSize | The size of the response header | %[OPT]d |
+| RequestBodySize | The size of the request body | %[OPT]d |
+| ResponseBodySize | The size of the response body | %[OPT]d |
+| Application | The application name | %[OPT]d |
+| ApplicationGroup | The application group name | %[OPT]d |
+| InspectionPolicy | The AppProtection policy | %[OPT]d |
+| InspectionProfile | The AppProtection profile | %[OPT]d |
+| ParanoiaLevel | The OWASP predefined paranoia level | %[OPT]d |
+| InspectionControlsHitCount | The number of AppProtection control hits | %[OPT]d |
+| InspectionRuleProcessingTime | The time in microseconds taken for processing the AppProtection rule | %[OPT]d |
+| InspectionReqHeadersProcessingTime | The time in microseconds taken for processing the AppProtection request headers | %[OPT]d |
+| InspectionReqBodyProcessingTime | The time in microseconds taken for processing the AppProtection request body | %[OPT]d |
+| InspectionRespHeadersProcessingTime | The time in microseconds taken for processing the AppProtection response headers | %[OPT]d |
+| InspectionRespBodyProcessingTime | The time in microseconds taken for processing the AppProtection response body | %[OPT]d |
+| CertificateId | The certificate ID | %[OPT]d |
+| DoubleEncryption | The double encryption status. The expected values for this field are: On; Off | %[OPT]d |
+| SSLInspection | If the HTTPS traffic inspected was terminated | %[OPT]d |
+| TotalBytesProcessed | The total bytes processed | %[OPT]d |
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zpa/understanding-software-updates-private-access","lastmod":"2026-10-29T15:29Z","nid":"1540994"} -->
+## Understanding Software Updates in Private Access
+
+- Source: https://help.zscaler.com/zpa/understanding-software-updates-private-access
+- Product: Private Access (ZPA)
+- Path: Private Access (ZPA) Help > Private Access Software Components > Private Access Software Component Updates > Understanding Software Updates in Private Access
+- Last modified: 2026-10-29T15:29Z
+- Summary: Information on periodic software updates in the Zscaler Admin Console.
+
+When creating an [App Connector](https://help.zscaler.com/zpa/about-connector-groups), [Private Service Edge](https://help.zscaler.com/zpa/about-private-service-edge-groups), [Private Cloud Controller](https://help.zscaler.com/zpa/about-private-cloud-controller-groups), or [Network Connector](https://help.zscaler.com/zpa/about-network-connector-groups) group, you can specify a day and time when the software is updated to the latest version. When a new software version is available, a software component in the group is randomly chosen to update. While updating, the software component restarts and becomes temporarily unavailable. Any new application access is redirected to the other software components in the group. Software components refer to App Connectors, Private Service Edges for Private Access (ZPA), and Private Cloud Controllers.
+
+The update occurs within a 4-hour window and starts at the specified time for the software component group. After a software component has successfully updated, another eligible software component in the group is chosen and updated. This continues until the 4-hour window expires or all the software components in the group have updated successfully. If a software update is unsuccessful, the update process is retried in every periodic software update until all software components are upgraded.
+
+Starting with App Connector and Private Service Edge version 24.650.4 and later, a version check and automated upgrade is performed during an initial connection. To learn more, see [Zscaler Trust](https://trust.zscaler.com/private.zscaler.com/security-advisories).
+
+If the software components for your internal applications are using software that is not functioning as expected, Zscaler Support might update software for these software components prior to the next periodic software update. Zscaler Support informs your organization's Private Access administrators in advance if there is a need for an immediate software update.
+
+To learn more, see [Scheduling Periodic Software Updates in Private Access](https://help.zscaler.com/zpa/scheduling-periodic-software-updates-private-access) and [Manually Updating Software Components](https://help.zscaler.com/zpa/manually-updating-software-components). For information on locally updating OS software or software packages via a deployed App Connector console, see [Managing Deployed Software Components](https://help.zscaler.com/zpa/managing-deployed-software-components#updating).
+
+## About Software Update Statuses
+
+On each software component page, you can see the software update status in the Software Update column. The following types of statuses are available:
+
+- Scheduled (all software components)
+- Success (all software components)
+- Failure (all software components)
+- Not Scheduled (App Connector and Private Service Edges)
+- Partial Failure (Private Service Edges)
+- Restarting (Private Service Edges)
+
+If a software component successfully updates to the latest version, its Update Status displays Success.
+
+When you hover over the Success status, it displays the Scheduled Version, which is the scheduled software version that the software component updated to.
+
+[Image: Success status with Scheduled Version displayed]
+
+If a software component is scheduled to update to the latest version, its Update Status displays Scheduled.
+
+When you hover over the Scheduled status, it displays the following information:
+
+- **Scheduled Version**: Displays the scheduled software version that is applied when the software component updates.
+- **Upgrade Window**: Displays the 4-hour window during which the software component updates.
+
+[Image: Scheduled status with Scheduled Version and Upgrade Window displayed]
+
+When the software component is scheduled for an update, you can't change the periodic software update time for that particular software component.
+
+If a software component is scheduled for an update, you can also manually update the software component before the scheduled time. To learn more, see [Manually Updating Software Components](https://help.zscaler.com/zpa/manually-updating-software-components).
+
+If a software component fails to update to the latest version, its Update Status displays Failure.
+
+When you hover over the Failure status, it displays the Scheduled Version, which is the scheduled software version that the software component failed to update to. If a software update is unsuccessful, the update process is retried in every periodic software update until all software components are upgraded.
+
+[Image: Failure status with Scheduled Version displayed]
+
+Zscaler recommends that you restart the software component's virtual machine (VM) to recover it from the failure state.
+
+After an App Connector or Private Service Edge is created, its initial Upgrade Status displays Not Scheduled.
+
+If a supporting file fails to update, the Private Service Edge's Upgrade Status displays Partial Failure.
+
+When you hover over the Information icon next to the supporting file, it displays the Scheduled Version, which is the scheduled supporting file version that the Private Service Edge failed to update. Zscaler recommends [troubleshooting](https://help.zscaler.com/zpa/troubleshooting-zpa-private-service-edges#partialFailure) to figure out why the supporting file failed to update.
+
+After the Private Service Edge downloads the new software version, it needs to restart to complete the update. Its Upgrade Status is Restarting.
+
+## About App Connector Host OS Management
+
+App Connectors are licensed so that Zscaler can periodically update their software. However, updates to the host OS are the organization's responsibility, not Zscaler's. The component software is designed to be compatible with updates to the host OS. Zscaler recommends updating the host OS whenever you determine it is necessary. To learn more, see [Managing Deployed Software Components](https://help.zscaler.com/zpa/managing-deployed-software-components#updating) and [Operating System Security](https://help.zscaler.com/zpa/connector-deployment-prerequisites#SecurityAndFirewallReqs).
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zpa/understanding-traffic-flow-vpn-legacy-apps-log-fields","lastmod":"2026-10-15T11:52Z","nid":"1538714"} -->
+## Understanding Traffic Flow for VPN (For Legacy Apps) Log Fields
+
+- Source: https://help.zscaler.com/zpa/understanding-traffic-flow-vpn-legacy-apps-log-fields
+- Product: Private Access (ZPA)
+- Path: Private Access (ZPA) Help > Log Streaming Service > Understanding Traffic Flow for VPN (For Legacy Apps) Log Fields
+- Last modified: 2026-10-15T11:52Z
+- Summary: Information on the various Traffic Flow log fields captured by Log Streaming Service (LSS) log receivers.
+
+The Log Streaming Service (LSS) can send Traffic Flow VPN log information to any third-party log analytics tool. By default, the Traffic Flow VPN log type includes the fields listed in the following table for each log template (i.e., CSV, JSON, TSV). While configuring your log receiver, you can edit the default log stream content to capture only specific fields, and create a custom log template.
+
+- View a Traffic Flow log fields example.
+
+The following table includes descriptions and supported field format specifications for each field within the template. To learn more about the format specifications listed for each field, including examples, see [Understanding the Log Stream Content Format](https://help.zscaler.com/zpa/understanding-log-stream-content-format).
+
+| Field | Description | Supported Field Format Specifications |
+| --- | --- | --- |
+| LogTimestamp | The timestamp when the log was generated | %[OPT]s; %[OPT]j; %[OPT]J |
+| Customer | The customer name | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| SessionID | The unique ID assigned to traffic flow | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
+| ConnectionID | The unique identifier for the user connection | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| SessionState | The state of the traffic flow session (e.g., open or closed) | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| Version | The VPN Service Edge version | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| VPNServiceEdge | The VPN Service Edge used for the traffic | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| CertificateCN | The Common Name component of the SSL/TLS certificate for identifying the primary identity | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| Username | The username entered in Zscaler Client Connector | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| Hostname | The name of the device reported by Zscaler Client Connector. This field only provides valid values for Zscaler Client Connector and machine tunnel client types. | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| Protocol | The L4 protocol number per IANA standards | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
+| SourceIP | The source IP address used in the connection | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| SourcePort | The source port used in the connection | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
+| DestinationIP | The destination IP address used in the connection | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| DestinationPort | The destination port used in the connection | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
+| FlowStartTime | The time when the traffic flow started | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
+| FlowEndTime | The time when the traffic flow ended | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
+| BytesReceivedTotal | The total bytes of data received during the session | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
+| BytesSentTotal | The total bytes of data sent during the session | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
+| PacketsReceivedTotal | The number of data packets received during the session | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
+| PacketsSentTotal | The number of data packets sent during the session | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
+
+```
+{"LogTimestamp": "Mon Mar 23 15:31:19 2026","Customer": "VishnuVarshitha Automation1","SessionID": "40","ConnectionID": "acLgpN9es0LZAylRPHWe","SessionState": "close","Version": "26.54.0-PR-13494-6-g484d548ee1","VPNServiceEdge": "varshitha txnVisibilty 1","CertificateCN": "dec1bb9059eb7f3392ad3630820f881939d6b3dd4b77795fddc7@vishnu1.uk","Username": "user1@vishnu1.uk","Hostname": "Disabled","Protocol": 6,"SourceIP": "50.50.50.1","SourcePort": 56673,"DestinationIP": "10.18.9.184","DestinationPort": 3020,"FlowStartTime": "2026-03-23T15:30:03.340Z","FlowEndTime": "2026-03-23T15:31:07.005Z","BytesReceivedTotal": 240,"BytesSentTotal": 240,"PacketsReceivedTotal": 4,"PacketsSentTotal": 4}
+```
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zpa/understanding-user-activity-log-fields","lastmod":"2026-11-12T15:33Z","nid":"1483961"} -->
+## Understanding User Activity Log Fields
+
+- Source: https://help.zscaler.com/zpa/understanding-user-activity-log-fields
+- Product: Private Access (ZPA)
+- Path: Private Access (ZPA) Help > Log Streaming Service > Understanding User Activity Log Fields
+- Last modified: 2026-11-12T15:33Z
+- Summary: Information on the various Private Access User Activity log fields captured by Log Streaming Service (LSS) log receivers.
+
+The Log Streaming Service (LSS) can send User Activity log information to any third-party log analytics tool. By default, the User Activity log type includes the fields listed in the following table for each log template (i.e., CSV, JSON, TSV). While [configuring your log receiver](https://help.zscaler.com/zpa/configuring-log-receiver), you can edit the default log stream content to capture only specific fields, and create a custom log template.
+
+- View an example User Activity log.
+
+```
+{"LogTimestamp": "Fri May 31 17:35:42 2019","Customer": "ANZ Team/zdemo in beta","SessionID": "SqyZIMkg0JTj7EABsvwA","ConnectionID": "SqyZIMkg0JTj7EABsvwA,Q+EjXGdrvbF2lPiBbedm","InternalReason": "","ConnectionStatus": "active","IPProtocol": 6,"DoubleEncryption": 0,"Username": "ZPA LSS Client","ServicePort": 10011,"ClientPublicIP": "34.209.189.218","ClientPrivateIP": "","ClientLatitude": 45.000000,"ClientLongitude": -119.000000,"ClientCountryCode": "US","ClientZEN": "broker1b.pdx2","Policy": "ANZ Lab Apps_1","Connector": "ZDEMO ANZ Lab-1","ConnectorZEN": "broker1b.pdx2","ConnectorIP": "192.168.1.53","ConnectorPort": 60266,"Host": "192.168.1.57","Application": "ANZ Lab Apps","AppGroup": "ANZ Lab Apps","Server": "0","ServerIP": "192.168.1.57","ServerPort": 10011,"PolicyProcessingTime": 28,"CAProcessingTime": 1330,"ConnectorZENSetupTime": 191017,"ConnectionSetupTime": 192397,"ServerSetupTime": 465,"AppLearnTime": 0,"TimestampConnectionStart": "2019-05-30T08:20:42.230Z","TimestampConnectionEnd": "","TimestampCATx": "2019-05-30T08:20:42.230Z","TimestampCARx": "2019-05-30T08:20:42.231Z","TimestampAppLearnStart": "","TimestampZENFirstRxClient": "2019-05-30T08:20:42.424Z","TimestampZENFirstTxClient": "","TimestampZENLastRxClient": "2019-05-31T17:34:27.348Z","TimestampZENLastTxClient": "","TimestampConnectorZENSetupComplete": "2019-05-30T08:20:42.422Z","TimestampZENFirstRxConnector": "","TimestampZENFirstTxConnector": "2019-05-30T08:20:42.424Z","TimestampZENLastRxConnector": "","TimestampZENLastTxConnector": "2019-05-31T17:34:27.348Z","ZENTotalBytesRxClient": 2406926,"ZENBytesRxClient": 7115,"ZENTotalBytesTxClient": 0,"ZENBytesTxClient": 0,"ZENTotalBytesRxConnector": 0,"ZENBytesRxConnector": 0,"ZENTotalBytesTxConnector": 2406926,"ZENBytesTxConnector": 7115,"Idp": "Example IDP Config", "ClientToClient": "0", "ClientCity": "San Jose", "MicroTenantID": "145257480799129312", "AppMicrotenantID": "145257480799129312", "Platform": "windows", "Hostname": "DESKTOP-P669MN4", "PRAApprovalID": "15787", "PRAConsolesPolicyID": "72057597259256663", "PRAConsoleType": "SSH", "PRACredentialUserName": "SafemarchUser", "PRACredentialLoginType": "Username-Password", "PRACredentialPolicyID": "72057597259256964", "PRAConnectionID": "$b381e220-fb0f-4dc5-9c2a-e3e0fb2e5efb", "PRAErrorStatus": "Upstream Error", "PRAFileTransferList": "{\"file_list\":[{\"name\":\"\\/d546509ab6670f9ff31783ed72875dfc0f37fa2b666bd5870eecaaed2ebea4a8.elf\",\"action\":\"Upload\",\"status\":\"Inspection denied upload\",\"start_ts\":1704225544,\"end_ts\":1704225547,\"inspected\":\"True\",\"file_type\":\"elf\",\"md5\":\"4DDE761681684D7EDAD4E5E1FFDB940B\",\"inspection_verdict\":\"{\\n\\t\\\"code\\\": 200,\\n\\t\\\"message\\\": \\\"response OK\\\",\\n\\t\\\"virusName\\\": \\\"iot.trojan.gafgyt.botnet\\\",\\n\\t\\\"virusType\\\": \\\"Virus\\\",\\n\\t\\\"fileType\\\": \\\"elf\\\",\\n\\t\\\"md5\\\": \\\"4DDE761681684D7EDAD4E5E1FFDB940B\\\",\\n\\t\\\"sandboxSubmission\\\": \\\"Virus\\\"\\n}\",\"inspection_time\":\"less than 1 second\"},{\"name\":\"\\/4ce39251817198bbec7b84782507394e7d68bfe3a79b89be363f0c1e05558ef1.zip\",\"action\":\"Upload\",\"status\":\"Inspection denied upload\",\"start_ts\":1704225552,\"end_ts\":1704225557,\"inspected\":\"True\",\"file_type\":\"zip\",\"md5\":\"F5F7995BACD88A4BCF2D69DF063184AB\",\"inspection_verdict\":\"{\\n\\t\\\"code\\\": 200,\\n\\t\\\"message\\\": \\\"File not submitted to Sandbox\\\",\\n\\t\\\"fileType\\\": \\\"zip\\\",\\n\\t\\\"md5\\\": \\\"F5F7995BACD88A4BCF2D69DF063184AB\\\",\\n\\t\\\"sandboxSubmission\\\": \\\"File not Submitted to Sandbox\\\"\\n}\",\"inspection_time\":\"less than 1 second\"},{\"name\":\"\\/4ce39251817198bbec7b84782507394e7d68bfe3a79b89be363f0c1e05558ef1.xlsx\",\"action\":\"Upload\",\"status\":\"Inspection denied upload\",\"start_ts\":1704225568,\"end_ts\":1704225573,\"inspected\":\"True\",\"file_type\":\"xlsx\",\"md5\":\"FF43FB09E69439FCD3DD8196F5BCE11F\",\"inspection_verdict\":\"{\\n\\t\\\"code\\\": 200,\\n\\t\\\"message\\\": \\\"response OK\\\",\\n\\t\\\"virusName\\\": \\\"xls.downloader.qakbot\\\",\\n\\t\\\"virusType\\\": \\\"Sandbox Malware\\\",\\n\\t\\\"fileType\\\": \\\"xlsx\\\",\\n\\t\\\"md5\\\": \\\"FF43FB09E69439FCD3DD8196F5BCE11F\\\",\\n\\t\\\"sandboxSubmission\\\": \\\"Sandbox Malware\\\"\\n}\",\"inspection_time\":\"less than 1 second\"},{\"name\":\"\\/Populate_Existing_Flags_And_Overrides.xlsx\",\"action\":\"Upload\",\"status\":\"Success\",\"start_ts\":1704225591,\"end_ts\":1704225593,\"inspected\":\"True\",\"file_type\":\"xlsx\",\"md5\":\"D1A0596352BE4A1260B0419C7046F8FA\",\"inspection_verdict\":\"{\\n\\t\\\"code\\\": 200,\\n\\t\\\"message\\\": \\\"No active content found. File not suspicious\\\",\\n\\t\\\"fileType\\\": \\\"xlsx\\\",\\n\\t\\\"md5\\\": \\\"D1A0596352BE4A1260B0419C7046F8FA\\\",\\n\\t\\\"sandboxSubmission\\\": \\\"File not Submitted to Sandbox\\\"\\n}\",\"inspection_time\":\"less than 1 second\"}]}", "PRARecordingStatus": "Available", "PRASharedUserList": "{\"shared_user_list\":[{\"name\":\"lisa@zerotrust.to\"}]}", "PRASessionType": "PRA", "PRASharedMode": "control"}
+```
+
+The following table includes descriptions and supported field format specifications for each field within the template. To learn more about the format specifications listed for each field, including examples, see [Understanding the Log Stream Content Format](https://help.zscaler.com/zpa/understanding-log-stream-content-format).
+
+| Field | Description | Supported Field Format Specifications |
+| --- | --- | --- |
+| AppGroup | The application group name | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| AppLearnTime | The time in microseconds taken for App Connectors to learn about the requested application and report the learned information to the central authority | %[OPT]s; %[OPT]j; %[OPT]J |
+| Application | The application name | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| AppMicroTenantID | The Microtenant ID of the application | %[OPT]s; %[OPT]j |
+| CAProcessingTime | The time in microseconds taken for processing in the central authority | %[OPT]s; %[OPT]j; %[OPT]J |
+| ClientCountryCode | The country code of the Zscaler Client Connector location | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| ClientLatitude | The latitude coordinate of the Zscaler Client Connector location | %[OPT]f; %[OPT]o |
+| ClientLongitude | The longitude coordinate of the Zscaler Client Connector location | %[OPT]f; %[OPT]o |
+| ClientPrivateIP | The private IP address of the Zscaler Client Connector | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| ClientPublicIP | The public IP address of the Zscaler Client Connector | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| ClientCity | The city of the client | %[OPT]s; %[OPT]j |
+| ClientToClient | The status of the client-to-client connection | %[OPT]s |
+| ClientZEN | The Public Service Edge for Private Access that received the request from the Zscaler Client Connector | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| ConnectionID | The application connection ID | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| ConnectionSetupTime | The time taken by the App Connector to process a notification from the App Connector selection microservice and set up the connection to the application server | %[OPT]s; %[OPT]j; %[OPT]J |
+| ConnectionStatus | The status of the connection. The expected values for this field are: Open; Close; Active | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| Connector | The App Connector name | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| ConnectorIP | The source IP address of the App Connector | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| ConnectorPort | The source port of the App Connector | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
+| ConnectorZEN | The Public Service Edge that sent the request from the App Connector | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| ConnectorZENSetupTime | The time in microseconds taken for setting up the connection between the App Connector and Public Service Edge | %[OPT]s; %[OPT]j; %[OPT]J |
+| Customer | The customer name | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| DoubleEncryption | The double encryption status. The expected values for this field are: On; Off | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| Host | The destination host domain or IP address | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| Hostname | The name of the device as reported by Zscaler Client Connector. This field only provides valid values for Zscaler Client Connector and machine tunnel client types. | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| Idp | The name of the identity provider (IdP) as configured in the Zscaler Admin Console | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| InternalReason | The internal reason for the status of the transaction | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| IPProtocol | The IP protocol number | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| LogTimestamp | The timestamp when the log was generated | %[OPT]s; %[OPT]j; %[OPT]J |
+| MicroTenantID | The Microtenant ID of the user accessing the application | %[OPT]s; %[OPT]j |
+| Platform | The platform on the device as reported by Zscaler Client Connector (e.g., Windows) | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| Policy | The access policy rule name | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| PolicyProcessingTime | The time in microseconds taken for processing the access policy associated with the application | %[OPT]s; %[OPT]j; %[OPT]J |
+| PRAApprovalID | The privileged approval ID | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
+| PRAConsolesPolicyID | The consoles policy ID | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
+| PRAConnectionID | The Privileged Remote Access (PRA) connection ID | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| PRAConsoleType | The privileged console type. The expected values for this field are: RDP; SSH; VNC; RealVNC | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| PRACredentialLoginType | The login type of the privileged credential. The expected values for this field are: Username/Password; SSH Key; Password | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| PRACredentialPolicyID | The privileged credential policy ID | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
+| PRACredentialUserName | The name of the user that is logged in to the target privileged console | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| PRAErrorStatus | The PRA session error status, if available | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| PRAFileTransferList | The files transferred during the PRA session | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| PRARecordingStatus | The recording status of the PRA file transfer. The expected values for this field are: Available; Not Available; Started | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| PRASessionType | The PRA session type. The expected value is PRA. | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| PRASharedMode | The PRA shared mode. The expected values for this field are: Monitor; Control | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| PRASharedUserList | The users that the PRA session was shared with | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| Server | The server ID name. The server ID must be set to zero if Dynamic Server Discovery is enabled. | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| ServerIP | The destination IP address of the server | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| ServerPort | The destination port of the server | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
+| ServerSetupTime | The time in microseconds taken to set up the connection at the server | %[OPT]s; %[OPT]j; %[OPT]J |
+| ServicePort | The service port associated with the application request | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
+| SessionID | The TLS session ID | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| TimestampConnectionStart | The timestamp in microseconds when the Public Service Edge or Private Service Edge for Private Access received the initial request from Zscaler Client Connector to start the connection | %[OPT]s; %[OPT]j; %[OPT]J |
+| TimestampConnectionEnd | The timestamp in microseconds when the Public Service Edge or Private Service Edge terminated the connection | %[OPT]s; %[OPT]j; %[OPT]J |
+| TimestampCATx | The timestamp in microseconds when the central authority sent a request to the Public Service Edge or Private Service Edge | %[OPT]s; %[OPT]j; %[OPT]J |
+| TimestampCARx | The timestamp in microseconds when the central authority received a request from the Public Service Edge or Private Service Edge | %[OPT]s; %[OPT]j; %[OPT]J |
+| TimestampAppLearnStart | The timestamp in microseconds when Private Access services start the process to learn about an application | %[OPT]s; %[OPT]j; %[OPT]J |
+| TimestampZENFirstRxClient | The timestamp in microseconds when the Public Service Edge received the first byte from the Zscaler Client Connector | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
+| TimestampZENFirstTxClient | The timestamp in microseconds when the Public Service Edge sent the first byte to the Zscaler Client Connector | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
+| TimestampZENLastRxClient | The timestamp in microseconds when the Public Service Edge received the last byte from the Zscaler Client Connector | %[OPT]s; %[OPT]j; %[OPT]J |
+| TimestampZENLastTxClient | The timestamp in microseconds when the Public Service Edge sent the last byte to the Zscaler Client Connector | %[OPT]s; %[OPT]j; %[OPT]J |
+| TimestampConnectorZENSetupComplete | The timestamp in microseconds when the Public Service Edge received a request from the App Connector to set up a data connection. The request from the App Connector is triggered by the initial request for a specific application from Zscaler Client Connector. | %[OPT]s; %[OPT]j; %[OPT]J |
+| TimestampZENFirstRxConnector | The timestamp in microseconds when the Public Service Edge received the first byte from the App Connector | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
+| TimestampZENFirstTxConnector | The timestamp in microseconds when the Public Service Edge sent the first byte to the App Connector | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
+| TimestampZENLastRxConnector | The timestamp in microseconds when the Public Service Edge received the last byte from the App Connector | %[OPT]s; %[OPT]j; %[OPT]J |
+| TimestampZENLastTxConnector | The timestamp in microseconds when the Public Service Edge sent the last byte to the App Connector | %[OPT]s; %[OPT]j; %[OPT]J |
+| Username | The username as entered into Zscaler Client Connector | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
+| ZENBytesRxClient | The additional bytes received from Zscaler Client Connector since the last transaction log | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
+| ZENBytesTxClient | The additional bytes transmitted to Zscaler Client Connector since the last transaction log | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
+| ZENBytesRxConnector | The additional bytes received from the App Connector since the last transaction log | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
+| ZENBytesTxConnector | The additional bytes transmitted by the App Connector since the last transaction log | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
+| ZENTotalBytesRxClient | The total bytes received from Zscaler Client Connector by the Public Service Edge | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
+| ZENTotalBytesTxClient | The total bytes transmitted to Zscaler Client Connector from the Public Service Edge | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
+| ZENTotalBytesRxConnector | The total bytes received from the App Connector by the Public Service Edge | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
+| ZENTotalBytesTxConnector | The total bytes transmitted to the App Connector from the Public Service Edge | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zpa/understanding-user-behavior-anomaly-log-fields","lastmod":"2026-12-11T14:44Z","nid":"1548111"} -->
+## Understanding User Behavior Anomaly Log Fields
+
+- Source: https://help.zscaler.com/zpa/understanding-user-behavior-anomaly-log-fields
+- Product: Private Access (ZPA)
+- Path: Private Access (ZPA) Help > Log Streaming Service > Understanding User Behavior Anomaly Log Fields
+- Last modified: 2026-12-11T14:44Z
+- Summary: Information on the various Private Access (ZPA) User Behavior Anomaly log fields captured by Log Streaming Service (LSS) log receivers.
+
+The Log Streaming Service (LSS) can send User Behavior Anomaly log information to any third-party log analytics tool. By default, the User Behavior Anomaly log type includes the fields listed in the following table for each log template (i.e., CSV, JSON, TSV). While [configuring your log receiver](https://help.zscaler.com/zpa/configuring-log-receiver), you can edit the default log stream content to capture only specific fields, and create a custom log template.
+
+- View an example User Behavior Anomaly log.
+
+The following table includes descriptions and supported field format specifications for each field within the template. To learn more about the format specifications listed for each field, including examples, see [Understanding the Log Stream Content Format](https://help.zscaler.com/zpa/understanding-log-stream-content-format).
+
+| Field | Description | Supported Field Format Specifications |
+| --- | --- | --- |
+| record_id | A unique identifier for the log record | %[OPT]s, %[OPT]j |
+| anomaly_type | The main category of the anomaly (e.g., Port Scanning, Geographic Anomaly) | %[OPT]s, %[OPT]j |
+| anomaly_sub_type | A specific subcategory for the anomaly, if applicable | %[OPT]s, %[OPT]j |
+| user_id | The unique identifier for the user associated with the anomaly | %[OPT]s, %[OPT]j, %[OPT]o |
+| domain_name | The domain associated with the anomalous activity | %[OPT]s, %[OPT]j |
+| anomaly_timestamp | The timestamp when the anomaly was detected | %[OPT]s, %[OPT]j, %[OPT]J |
+| anomaly_lat | The latitude associated with the anomalous event (for Geographic Anomaly) | %[OPT]s, %[OPT]j, %[OPT]d |
+| anomaly_lon | The longitude associated with the anomalous event (for Geographic Anomaly) | %[OPT]s, %[OPT]j, %[OPT]d |
+| anomaly_country | The country associated with the anomalous event (for Geographic Anomaly) | %[OPT]s, %[OPT]j |
+| observed_lat | The latitude of the user's observed location (for Geographic Anomaly) | %[OPT]s, %[OPT]j, %[OPT]d |
+| observed_lon | The longitude of the user's observed location (for Geographic Anomaly) | %[OPT]s, %[OPT]j, %[OPT]d |
+| distance_travelled | The calculated distance traveled between locations (for Geographic Anomaly) | %[OPT]s, %[OPT]j, %[OPT]d |
+| user_speed | The calculated speed of travel of the user (for Geographic Anomaly) | %[OPT]s, %[OPT]j, %[OPT]d |
+| timestamp_delta | The time difference between two events (for Geographic Anomaly) | %[OPT]s, %[OPT]j, %[OPT]d |
+| observed_timestamp | The timestamp of the observed user activity | %[OPT]s, %[OPT]j, %[OPT]J |
+| observed_country_list | A comma-separated list of countries the user was observed in | %[OPT]s, %[OPT]j, %[OPT]o |
+| processed_time | The timestamp when the log was processed by the system | %[OPT]s, %[OPT]j, %[OPT]J |
+| observed_datetime_start_range | The start of the observation time window for the anomaly | %[OPT]s, %[OPT]j, %[OPT]J |
+| observed_datetime_end_range | The end of the observation time window for the anomaly | %[OPT]s, %[OPT]j, %[OPT]J |
+| current_login_timestamp | The timestamp of the current user login (for Dormant Account Activity) | %[OPT]s, %[OPT]j, %[OPT]J |
+| previous_login_timestamp | The timestamp of the previous user login (for Dormant Account Activity) | %[OPT]s, %[OPT]j, %[OPT]J |
+| inactive_days | The number of days the user account was inactive (for Dormant Account Activity) | %[OPT]s, %[OPT]j, %[OPT]d |
+| protocol_id | The ID of the network protocol (e.g., 6 for TCP) | %[OPT]s, %[OPT]j, %[OPT]d |
+| protocol_name | The name of the network protocol (e.g., TCP, UDP) | %[OPT]s, %[OPT]j |
+| ports_list | A comma-separated list of ports involved in the activity (for Port Scanning) | %[OPT]s, %[OPT]j, %[OPT]o |
+| ports_count | The number of unique ports in the ports_list | %[OPT]s, %[OPT]j, %[OPT]d |
+| total_count | The total count of related events or transactions | %[OPT]s, %[OPT]j, %[OPT]d |
+| reason | A text description explaining the reason for the anomaly detection | %[OPT]s, %[OPT]j |
+| Siem_integration_options | The options selected during log receiver configuration (e.g., Include Alert, Include Metadata) | %[OPT]s, %[OPT]j |
+
+```
+User Behaviour Anomaly zpa-lss: ,%s{record_id},%s{anomaly_type},%s{anomaly_sub_type},%s{user_id},%s{domain_name},%s{anomaly_timestamp},%f{anomaly_lat},%f{anomaly_lon},%s{anomaly_country},%f{observed_lat},%f{observed_lon},%f{distance_travelled},%f{user_speed},%f{timestamp_delta},%s{observed_timestamp},%s(,){observed_country_list},%s{processed_time},%s{observed_datetime_start_range},%s{observed_datetime_end_range},%s{current_login_timestamp},%s{previous_login_timestamp},%f{inactive_days},%d{protocol_id},%s{protocol_name},%d(,){ports_list},%d{ports_count},%d{total_count},%s{reason},%s{Siem_integration_options}\n
+```
+<!-- /ZS-ARTICLE -->
 
 ---
 
@@ -2699,13 +3083,13 @@ The widget displays the top 10 profile violations within the selected time frame
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/viewing-attribute-values","lastmod":"2026-12-02T13:32Z","nid":"1547963"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/viewing-attribute-values","lastmod":"2026-12-16T20:06Z","nid":"1547963"} -->
 ## Viewing Attribute Values
 
 - Source: https://help.zscaler.com/zpa/viewing-attribute-values
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Authentication > Identity Management > Viewing Attribute Values
-- Last modified: 2026-12-02T13:32Z
+- Last modified: 2026-12-16T20:06Z
 - Summary: How to view SCIM attribute values.
 
 You can view internal user ID attribute values for the [SCIM user](https://help.zscaler.com/zpa/about-scim-users).
@@ -3082,13 +3466,13 @@ You can edit any configuration objects to ensure they meet the configuration req
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/viewing-extranet-dashboard","lastmod":"2026-12-02T06:40Z","nid":"1510081"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/viewing-extranet-dashboard","lastmod":"2026-12-16T11:21Z","nid":"1510081"} -->
 ## Viewing the Extranet Dashboard
 
 - Source: https://help.zscaler.com/zpa/viewing-extranet-dashboard
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Dashboard & Diagnostics > Applications & Users Monitoring > Viewing the Extranet Dashboard
-- Last modified: 2026-12-02T06:40Z
+- Last modified: 2026-12-16T11:21Z
 - Summary: Information about the Extranet Dashboard and widgets available within the Zscaler Admin Console.
 
 The Extranet dashboard uses information gathered from Internet & SaaS (ZIA) to display extranet resources and locations with the lowest health score for overall performance and reliability in your organization. To view the dashboard in the Zscaler Admin Console, go to **Private Access** > **Dashboards** > **Applications** from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal).
@@ -3116,6 +3500,8 @@ The Extranet dashboard provides the following widgets:
 
 This score is the minimum of all the tunnels between the extranet resource and the Zscaler cloud via all possible locations. The score for both the VPN and IPSec tunnel ranges from 0 (unhealthy) to 100 (optimal health) for a maximum possible combined score of 200. The 5 lowest health scores appear in this widget.
 
+[Image: Extranet Resource Health Score Widget in the Zscaler Admin Console]
+
 - Hover over a value to view the individual VPN and tunnel scores for that resource.
 - Click **View Analytics** to open the Diagnostics page with a filter for the extranet resource applied to the table.
 
@@ -3132,6 +3518,57 @@ This widget displays the IPSec tunnels connected to extranet resources with the 
 
 - Hover over a value to view the tunnel score for that location.
 - Click **View Analytics** to open the Diagnostics page with a filter for the extranet location applied to the table.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zpa/viewing-federation-usage","lastmod":"2026-12-18T08:56Z","nid":"1548234"} -->
+## Viewing Federation Usage
+
+- Source: https://help.zscaler.com/zpa/viewing-federation-usage
+- Product: Private Access (ZPA)
+- Path: Private Access (ZPA) Help > Dashboard & Diagnostics > Applications & Users Monitoring > Applications & Users Insights > Viewing Federation Usage
+- Last modified: 2026-12-18T08:56Z
+- Summary: How to view the federation usage across Business-to-Business (B2B) partners on the Federation Usage page.
+
+Federation usage insights provide visibility into federated users and federated applications accessed across your Business-to-Business (B2B) Federation partners.
+
+From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer** > **Private Access** > **Usage** > **Federation Usage**.
+
+See image.
+
+Click **View As Host** to view federation usage as the host (i.e., partner users accessing your applications), or click **View As Guest**to view federation usage as the guest (i.e., your users accessing the partner applications).
+
+See image.
+
+Click the **Partners** filter to filter federation usage by all partners, or by a specific partner.
+
+See image.
+
+## Federation Usage Graphs
+
+The Federation Usage page consists of two graphs:
+
+- Federated Users
+- Federated Applications
+
+[Image: Federation Usage Page]
+
+[Image: View As host or View As Guest Toggle]
+
+[Image: Filter by Partners]
+
+The Federated Users line graph displays the number of federated users over a period of 12 months.
+
+[Image: The Federated Users Graph]
+
+Click anywhere along a line to see the total number of users at the selected point in time. You can also click **Export** to export the data as a CSV file.
+
+The Federated Applications line graph displays the number of federated applications over a period of 12 months.
+
+[Image: The Federated Applications Graph]
+
+Click anywhere along a line to see the total number of users at the selected point in time. You can also click **Export**to export the data as a CSV file.
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -3301,13 +3738,13 @@ For each Private Service Edge, you can view more information about it by hoverin
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/viewing-idp-configuration-details","lastmod":"2026-11-30T13:19Z","nid":"1547817"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/viewing-idp-configuration-details","lastmod":"2026-12-14T20:06Z","nid":"1547817"} -->
 ## Viewing IdP Configuration Details
 
 - Source: https://help.zscaler.com/zpa/viewing-idp-configuration-details
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Authentication > IdP Configuration > Viewing IdP Configuration Details
-- Last modified: 2026-11-30T13:19Z
+- Last modified: 2026-12-14T20:06Z
 - Summary: How to view a user's detailed information for identity provider (IdP) configurations.
 
 You can view detailed information about information associated with an [identity provider (IdP) configuration](https://help.zscaler.com/zpa/about-idp-configuration), and can also edit or delete an IdP configuration.
@@ -3356,22 +3793,23 @@ To view the IdP configuration details:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/viewing-ip-range-details","lastmod":"2026-12-08T11:25Z","nid":"1547936"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/viewing-ip-range-details","lastmod":"2026-12-18T15:15Z","nid":"1547936"} -->
 ## Viewing IP Range Details
 
 - Source: https://help.zscaler.com/zpa/viewing-ip-range-details
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Administration > Peer-to-Peer Connectivity > Viewing IP Range Details
-- Last modified: 2026-12-08T11:25Z
-- Summary: How to view virtual Zscaler IP range details.
+- Last modified: 2026-12-18T15:15Z
+- Summary: How to view virtual Zscaler IP address range details.
 
-You can view detailed information associated with a [Zscaler virtual IP address range](https://help.zscaler.com/zpa/about-client-connector-ip-assignment), and you can also edit an IP address range.
+You can view detailed information associated with a [Zscaler virtual IP address range](https://help.zscaler.com/zpa/about-client-connector-ip-assignment). You can also edit an IP address range.
 
 To view the IP address range details:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Private Access** > **Resources** > **IP Ranges**.
 2. Click the name of the IP address range. The **IP Range Details** drawer opens.
 3. In the **IP Range Details** drawer, you can view the following: [Image: IP Range Details drawer]
+  - **Actions**: Click to open the drop-down menu, and select **Edit** to [edit the IP address range](https://help.zscaler.com/zpa/editing-ip-ranges).
   - **Name**: The name of the IP address range.
   - **IP Range or IP Subnet**: The beginning and ending IP address range, or the IP address subnet in Classless Inter-Domain Routing (CIDR) notation.
   - **Location Details**: The location of the IP address range or IP subnet.
@@ -4890,7 +5328,7 @@ The following platforms support App Connector software packages. Where applicabl
 
 - Source: https://help.zscaler.com/zpa/zpa-appliance-physical-port-mapping
 - Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > ZPA Appliance > ZPA Appliance Physical Port Mapping
+- Path: Private Access (ZPA) Help > Private Access Appliances > ZPA Appliance Physical Port Mapping
 - Last modified: 2026-12-10T06:06Z
 - Summary: A description of the physical ports on the ZPA appliance, and its interface, port types, and roles.
 
@@ -5138,13 +5576,13 @@ If a network cable is connected, but no link light appears, there could be an is
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/zpa-private-service-edge-red-hat-enterprise-linux-9-migration","lastmod":"2026-12-10T11:42Z","nid":"1487746"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/zpa-private-service-edge-red-hat-enterprise-linux-9-migration","lastmod":"2026-12-16T11:39Z","nid":"1487746"} -->
 ## Red Hat Enterprise Linux 9 Migration for Private Service Edges
 
 - Source: https://help.zscaler.com/zpa/zpa-private-service-edge-red-hat-enterprise-linux-9-migration
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Private Service Edge Management > Private Service Edge Deployment Guides for Supported Platforms > Red Hat Enterprise Linux 9 Migration for Private Service Edges
-- Last modified: 2026-12-10T11:42Z
+- Last modified: 2026-12-16T11:39Z
 - Summary: Private Service Edge for Private Access (ZPA) migration steps for Red Hat Enterprise Linux 9.x.
 
 This article provides migration instructions to replace CentOS 7 instances with Red Hat Enterprise Linux 9.x (RHEL 9.x). The enrollment and provisioning of new Private Service Edges for Private Access (ZPA) can be automated in a few steps using Terraform (IaC) or Container Orchestration to further simplify deployment.
@@ -5167,9 +5605,9 @@ To migrate from CentOS 7 to RHEL 9.x:
 
 Only RHEL 9.x repositories and RPMs are supported on RHEL 9.x.
 
-1. Add trusted networks and enable **Publicly Accessible** (if applicable) on the new Private Service Edge groups. [Image: Edit Private Service Edges group]
+1. Add trusted networks and enable **Accessible Outside of Trusted Networks** (if applicable) on the new Private Service Edge groups. [Image: Edit Private Service Edges group]
 2. (Optional) [Disable the Private Service Edge groups](https://help.zscaler.com/zpa/editing-service-edge-groups) 15 minutes prior to the regional off-hours maintenance window to allow connections to gradually drain down.
-3. During regional off hours, remove trusted networks and disable public access (if applicable) on CentOS 7 Private Service Edge groups.
+3. During regional off hours, remove trusted networks and disable **Accessible Outside of Trusted Networks** (if applicable) on CentOS 7 Private Service Edge groups.
 
 [Image: Set version profile]
 <!-- /ZS-ARTICLE -->

@@ -1,7 +1,7 @@
 # Zscaler Help — ZCC — Zscaler Client Connector (part 2)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-14 18:01 UTC
+Generated: 2026-12-21 09:35 UTC
 Articles in this file: 68
 
 ---
@@ -1277,13 +1277,13 @@ To upload the custom certificate:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/using-fiddler-zscaler-client-connector","lastmod":"2026-11-30T15:40Z","nid":"1333356"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/using-fiddler-zscaler-client-connector","lastmod":"2026-12-14T20:06Z","nid":"1333356"} -->
 ## Using Fiddler with Zscaler Client Connector
 
 - Source: https://help.zscaler.com/zscaler-client-connector/using-fiddler-zscaler-client-connector
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Interoperability > Using Fiddler with Zscaler Client Connector
-- Last modified: 2026-11-30T15:40Z
+- Last modified: 2026-12-14T20:06Z
 - Summary: How to configure Zscaler Client Connector to use the Telerik Fiddler application.
 
 To use the Telerik Fiddler application with Zscaler Client Connector, you must configure Zscaler Client Connector to use a PAC file to point to a specific port. Then, you must ensure that Fiddler is listening to that port.
@@ -1415,13 +1415,13 @@ Zscaler Client Connector for iOS 1.5.3 is available for download from the iTunes
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/using-webview2-authentication","lastmod":"2026-11-06T20:06Z","nid":"1477906"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/using-webview2-authentication","lastmod":"2026-12-17T17:40Z","nid":"1477906"} -->
 ## Using WebView2 Authentication
 
 - Source: https://help.zscaler.com/zscaler-client-connector/using-webview2-authentication
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Platform and Authentication Management > Using WebView2 Authentication
-- Last modified: 2026-11-06T20:06Z
+- Last modified: 2026-12-17T17:40Z
 - Summary: Information about how to enable WebView2 in Zscaler Client Connector.
 
 If your organization uses advanced multi-factor authentication (MFA) for SAML or FIDO2 (Fast Identity Online 2), your users can authenticate using WebView2 in their embedded browser. Zscaler Client Connector still manages traffic for Internet & SaaS and provides access to applications through Private Access.
@@ -1460,11 +1460,11 @@ To enable WebView2 authentication in the Zscaler Admin Console:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector** > **Windows**.
 2. On the **Platform Settings** tab, click **Edit**.
-3. In the **Edit Platform Settings** window, under **Authentication Settings**: [Image: Enabling WebView2 authentication]
+3. In the **Edit Platform Settings** drawer, under **Authentication Settings**: [Image: Enabling WebView2 authentication]
   1. **WebView2**: Select this option to enable WebView2 authentication.
   2. **SSO using Windows Primary Account**: (Optional) Select this option to automatically log in users in an Azure AD environment using Windows as an IdP. If this option is disabled, users must enter their credentials separately to log in to Zscaler Client Connector. This option is available only for Zscaler Client Connector version 4.4 and later for Windows.
-  3. **Ignore Client Cert errors for Webview2**: (Optional) Select this option to have Zscaler Client Connector continue authenticating if the IdP requires a client certificate for mutual authentication but the client device does not have a client certificate or if the client certificate is invalid. This option is available only for Zscaler Client Connector version 4.4 and later for Windows.
-  4. **Allow WebView2 to follow System Proxy**: (Optional) Deselect this option to connect directly to the internet. This option is available only for Zscaler Client Connector version 4.5 and later for Windows.
+  3. **Allow WebView2 to follow System Proxy**: (Optional) Deselect this option to connect directly to the internet. This option is available only for Zscaler Client Connector version 4.5 and later for Windows.
+  4. **Ignore Client Cert errors for Webview2**: (Optional) Select this option to have Zscaler Client Connector continue authenticating if the IdP requires a client certificate for mutual authentication but the client device does not have a client certificate or if the client certificate is invalid. This option is available only for Zscaler Client Connector version 4.4 and later for Windows.
   5. **Additional IdP Domains**: (Optional) Enter additional domains if the user login domain is different from the IdP domain. These domains are added to the Auth Server allowlist in the embedded WebView2 browser along with the user login domain added by default. This option is available only for Zscaler Client Connector version 4.6 and later for Windows and you must [integrate with Imprivata](https://help.zscaler.com/zscaler-client-connector/zscaler-client-connector-and-imprivata-integration) to use it with a version earlier than 4.8.
   6. **Display certificate selection popup on desktop**: (Optional) Select this option to display a list of certificates for the user to select from in a pop-up window if multiple authentication certificates for the IdP are available. If disabled, the selection window displays only when users are viewing the app. Available only with Zscaler Client Connector version 4.7 and later for Windows. If you select this option, you can enable [app profile options](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles#auth) to control what displays when users reauthenticate to Private Access.
 4. Click **Save**.
@@ -1940,13 +1940,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/using-zscaler-notification-framework","lastmod":"2026-12-04T13:44Z","nid":"1392841"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/using-zscaler-notification-framework","lastmod":"2026-12-18T20:06Z","nid":"1392841"} -->
 ## Using the Zscaler Notification Framework
 
 - Source: https://help.zscaler.com/zscaler-client-connector/using-zscaler-notification-framework
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Administration > Zscaler Client Connector Notifications > Using the Zscaler Notification Framework
-- Last modified: 2026-12-04T13:44Z
+- Last modified: 2026-12-18T20:06Z
 - Summary: Information on the Zscaler Notifications Framework for Zscaler Client Connector.
 
 This article provides an overview of the Zscaler Notification Framework that, when enabled, overrides the Windows-based and macOS-based notification systems. Only administrators can enable and disable the Zscaler Notification Framework in the Zscaler Admin Console.
@@ -1981,20 +1981,20 @@ To enable the Zscaler Notification Framework on macOS devices:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/verifying-access-applications-classic-ui","lastmod":"2026-10-21T21:06Z","nid":"1514426"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/verifying-access-applications-classic-ui","lastmod":"2026-12-15T16:11Z","nid":"1514426"} -->
 ## Verifying Access to Applications in the Classic UI
 
 - Source: https://help.zscaler.com/zscaler-client-connector/verifying-access-applications-classic-ui
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > End User Guide for the Classic UI > Verifying Access to Applications in the Classic UI
-- Last modified: 2026-10-21T21:06Z
+- Last modified: 2026-12-15T16:11Z
 - Summary: How to verify access with additional authentication in the Classic UI
 
 This article provides information about the Classic UI version of the app available with Zscaler Client Connector versions earlier than 5.0. To learn more about the Modern UI version of the app available with Zscaler Client Connector version 5.0, see [Using Zscaler Client Connector in the Modern UI](https://help.zscaler.com/zscaler-client-connector/using-zscaler-client-connector-modern-ui).
 
 Your organization can require additional levels of authentication to access specific applications (e.g., your default access requires only a username and password, but an application with sensitive financial information requires multi-factor authentication). If you try to access an application that requires additional authentication, Zscaler Client Connector displays a pop-up notification prompting you to verify your access.
 
-This feature is available for Private Access only with Zscaler Client Connector version 4.6 and later for Windows and for Internet & SaaS (ZIA) only with Zscaler Client Connector version 4.7 and later for Windows. This feature is also available for Private Access and Internet & SaaS with Zscaler Client Connector version 4.7 and later for macOS and Zscaler Client Connector version 4.2 for both Android and Android on ChromeOS. Additional authentication requirements are set up by administrators in the Zscaler Admin Console and are available only if you are subscribed to Authentication Service. To use this feature with Internet & SaaS, you must enable Use Zscaler Notification Framework in the [app profile](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles#notification) and Enable ZIA Notifications in the [end user notifications](https://help.zscaler.com/zscaler-client-connector/configuring-end-user-notifications-zscaler-client-connector).
+This feature is available for Private Access only with Zscaler Client Connector version 4.6 and later for Windows and for Internet & SaaS (ZIA) only with Zscaler Client Connector version 4.7 and later for Windows. This feature is also available for Private Access and Internet & SaaS with Zscaler Client Connector version 4.7 and later for macOS, Zscaler Client Connector version 4.2.2 and later for Linux, and Zscaler Client Connector version 4.2 for both Android and Android on ChromeOS. Additional authentication requirements are set up by administrators in the Zscaler Admin Console and are available only if you are subscribed to Authentication Service. To use this feature with Internet & SaaS, you must enable Use Zscaler Notification Framework in the [app profile](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles#notification) and Enable ZIA Notifications in the [end user notifications](https://help.zscaler.com/zscaler-client-connector/configuring-end-user-notifications-zscaler-client-connector).
 
 To learn more, see [Understanding Step-Up Authentication](https://help.zscaler.com/zidentity/understanding-step-up-authentication), [Configuring Access Policies](https://help.zscaler.com/zpa/configuring-access-policies), and [Configuring the URL Filtering Policy](https://help.zscaler.com/zia/configuring-url-filtering-policy).
 
@@ -3908,23 +3908,21 @@ Use the `ZPA_AuthState` registry key to determine a device’s Private Access au
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/zscaler-app-update-intervals","lastmod":"2026-03-30T14:32Z","nid":"1330276"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/zscaler-app-update-intervals","lastmod":"2026-12-17T15:37Z","nid":"1330276"} -->
 ## Zscaler Client Connector Update Intervals
 
 - Source: https://help.zscaler.com/zscaler-client-connector/zscaler-app-update-intervals
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Client Connector Update Intervals
-- Last modified: 2026-03-30T14:32Z
+- Last modified: 2026-12-17T15:37Z
 - Summary: Information on the automatic update intervals for Zscaler Client Connector.
 
-Zscaler Client Connector automatically updates at the set intervals:
+Zscaler Client Connector automatically updates at the following set intervals:
 
 - Every 15 minutes, Zscaler Client Connector downloads the PAC files of the app profiles and forwarding profiles.
-- Every 80 minutes, Zscaler Client Connector connects for policy updates from the app profiles, forwarding profiles, and administration settings.
-
-If the PAC file URLs are changed, it automatically updates every 80 minutes because this counts as a profile change.
-
+- Every 80 minutes, Zscaler Client Connector connects for policy updates from the app profiles, forwarding profiles, and administration settings. If the PAC file URLs are changed, it automatically updates every 80 minutes because this counts as a profile change.
 - Every 2 hours, Zscaler Client Connector checks for software updates.
+- Every 20 minutes, Zscaler Client Connector updates Endpoint Data Loss Prevention (DLP) policies.
 
 You cannot configure these intervals. If the user manually updates the policy from their device, Zscaler Client Connector updates immediately.
 <!-- /ZS-ARTICLE -->
@@ -4339,13 +4337,13 @@ The table below provides a list of error messages your users might see for Zscal
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/zscaler-client-connector-processes-allowlist","lastmod":"2026-12-13T06:06Z","nid":"1285511"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/zscaler-client-connector-processes-allowlist","lastmod":"2026-12-20T06:06Z","nid":"1285511"} -->
 ## Zscaler Client Connector Processes to Allowlist
 
 - Source: https://help.zscaler.com/zscaler-client-connector/zscaler-client-connector-processes-allowlist
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Interoperability > Zscaler Client Connector Processes to Allowlist
-- Last modified: 2026-12-13T06:06Z
+- Last modified: 2026-12-20T06:06Z
 - Summary: Information on Zscaler Client Connector binaries and processes that the users' devices should allowlist.
 
 Zscaler recommends that your users' devices have inbound rules that allow the Zscaler Client Connector binaries and processes.

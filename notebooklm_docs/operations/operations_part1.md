@@ -1,8 +1,8 @@
 # Zscaler Help — Deployment / Operations / Terms (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-14 18:01 UTC
-Articles in this file: 94
+Generated: 2026-12-21 09:35 UTC
+Articles in this file: 95
 
 ---
 
@@ -430,6 +430,26 @@ If your organization currently uses the Client Certificate posture type for Andr
 Failing to update these policies may result in Private Access access issues for Android users.
 
 Announcement date: Jun 11, 2026
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/product-usage-terms/end-support-client-certificate-posture-type-all-android-devices-end-february-2027","lastmod":"2026-12-15T08:57Z","nid":"1548150"} -->
+## End-of-Support for the Client Certificate Posture Type for All Android Devices by the end of February 2027
+
+- Source: https://help.zscaler.com/product-usage-terms/end-support-client-certificate-posture-type-all-android-devices-end-february-2027
+- Product: Product Usage Terms & Policies
+- Path: Product Usage Terms & Policies > EOS & EOL Announcements > End-of-Support for the Client Certificate Posture Type for All Android Devices by the end of February 2027
+- Last modified: 2026-12-15T08:57Z
+- Summary: Announcement of End-of-Support for the Client Certificate Posture Type for Android
+
+This announcement updates and supersedes the [End-of-Support for the Client Certificate Posture Type for All Android Devices](https://help.zscaler.com/product-usage-terms/end-support-client-certificate-posture-type-all-android-devices) announcement, published on June 11, 2026, which stated support would end beginning with Zscaler Client Connector version 5.0 for Android.
+
+The end-of-support date for the Client Certificate posture check on Android has been extended to February 28, 2027. If your organization uses this posture type for Android, update your Private Access access policies to remove the Client Certificate posture check as soon as possible.
+
+The Client Certificate posture check is already nonfunctional for Android, even if it remains enabled in [Device Posture](https://help.zscaler.com/zscaler-client-connector/configuring-device-posture-profiles) or in a Private Access access policy.
+
+Announcement date: December 15, 2026
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -13387,13 +13407,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-incident-group-mappings","lastmod":"2026-12-13T06:06Z","nid":"1418161"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-incident-group-mappings","lastmod":"2026-12-20T06:06Z","nid":"1418161"} -->
 ## Managing Incident Group Mappings
 
 - Source: https://help.zscaler.com/workflow-automation/managing-incident-group-mappings
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Incident Management > Managing Incident Group Mappings
-- Last modified: 2026-12-13T06:06Z
+- Last modified: 2026-12-20T06:06Z
 - Summary: How to manage incident group mappings in Workflow Automation.
 
 An incident group mapping specifies the incidents that are associated with the incident group. Only admins with full access to Workflow Automation can map the incident groups. Incident groups are mapped to one or more of the attributes available in an incident transaction. These mappings can be simple or more complex to meet your requirements. After incident groups are configured, admins with full access can then assign these incident groups to the admins with restricted access who will be responsible for them. They do these assignments in the Zscaler Admin Console, on the Admin Assignment page. To learn more, see [Managing Admin Assignments](https://help.zscaler.com/workflow-automation/managing-admin-assignments).

@@ -1,7 +1,7 @@
 # Zscaler Help — Risk & Exposure Management (part 2)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-14 18:01 UTC
+Generated: 2026-12-21 09:35 UTC
 Articles in this file: 125
 
 ---
@@ -1429,13 +1429,13 @@ To learn more, see [About Server Agent Settings](https://help.zscaler.com/itdr/a
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/identity-protection/release-upgrade-summary-2026","lastmod":"2026-11-10T09:55Z","nid":"1539537"} -->
+<!-- ZS-ARTICLE {"url":"/identity-protection/release-upgrade-summary-2026","lastmod":"2026-12-15T03:20Z","nid":"1539537"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/identity-protection/release-upgrade-summary-2026
 - Product: Identity Protection
 - Path: Identity Protection Help > Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-11-10T09:55Z
+- Last modified: 2026-12-15T03:20Z
 - Summary: Identity Protection Release Upgrade Summary for service updates deployed in 2026.
 
 This article provides a summary of all new features and enhancements for Identity Protection.
@@ -3892,8 +3892,6 @@ The certificate is downloaded to your system. Upload the certificate as part of 
 - Path: SAML Configuration Guide for Okta
 - Last modified: 2024-07-02T20:03Z
 - Summary: How to configure SAML SSO for Risk360 with Okta.
-
-html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"
 
 The Risk360 service supports identity provider (IdP)-initiated SAML authentication for admins. The admin can log in to the [Risk360 Admin Portal](https://help.zscaler.com/risk360/accessing-and-navigating-risk-360-admin-portal) directly from a single sign-on (SSO) provider's portal by clicking the Risk360 application icon. This guide illustrates how to configure SAML SSO with Okta for the Risk360 service.
 
@@ -6960,13 +6958,13 @@ To apply changes to multiple tickets at the same time:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/uvm/release-upgrade-summary-2025","lastmod":"2026-11-25T06:26Z","nid":"1532348"} -->
+<!-- ZS-ARTICLE {"url":"/uvm/release-upgrade-summary-2025","lastmod":"2026-12-19T07:45Z","nid":"1532348"} -->
 ## Release Upgrade Summary (2025)
 
 - Source: https://help.zscaler.com/uvm/release-upgrade-summary-2025
 - Product: Unified Vulnerability Management (UVM)
 - Path: Unified Vulnerability Management (UVM) Help > Release Notes > Release Upgrade Summary (2025)
-- Last modified: 2026-11-25T06:26Z
+- Last modified: 2026-12-19T07:45Z
 - Summary: Unified Vulnerability Management (UVM) Release Upgrade Summary for service updates deployed in 2025.
 
 This article provides a summary of all new features and enhancements for Unified Vulnerability Management (UVM).

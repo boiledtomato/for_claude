@@ -1,7 +1,7 @@
 # Zscaler Help — Unified Platform / Admin / Logs (part 3)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-14 18:01 UTC
+Generated: 2026-12-21 09:35 UTC
 Articles in this file: 54
 
 ---
@@ -34,23 +34,36 @@ The following table lists the various dashboards and reports available in the Zs
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/understanding-automations","lastmod":"2026-12-10T06:06Z","nid":"1545372"} -->
+<!-- ZS-ARTICLE {"url":"/unified/understanding-automations","lastmod":"2026-12-15T02:01Z","nid":"1545372"} -->
 ## Understanding Automations
 
 - Source: https://help.zscaler.com/unified/understanding-automations
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Agentic Security Operations Platform Administration > Automations > Understanding Automations
-- Last modified: 2026-12-10T06:06Z
+- Last modified: 2026-12-15T02:01Z
 - Summary: Information about how automations use actions, playbooks, and automation rules to automate security response workflows.
 
-Automation is a Security Orchestration, Automation, and Response (SOAR) capability that enables you to automate and orchestrate security investigation and response workflows. Instead of manually investigating and responding to each security incident, you can define repeatable workflows that trigger an action, ensuring faster and consistent responses. Automation uses [playbooks](https://help.zscaler.com/unified/about-playbooks) and [automation rules](https://help.zscaler.com/unified/about-automation-rules) to create these workflows for supported entity types such as [alerts](https://help.zscaler.com/agentic-soc/about-alerts), [incidents](https://help.zscaler.com/agentic-soc/about-incidents), [users](https://help.zscaler.com/authentication-service/about-users), or [identity findings](https://help.zscaler.com/identity-protection/about-identity-findings). For example, you can create an automation rule to respond to an incident when its severity is critical. When this condition is met, the automation rule triggers a playbook that performs the configured response actions (e.g., blocking an IP address).
+Automation is a Security Orchestration, Automation, and Response (SOAR) capability that enables you to automate and orchestrate security investigation and response workflows. Instead of manually investigating and responding to each security incident, you can define repeatable workflows that trigger an action to ensure faster and consistent responses.
+
+Automation provides the following capabilities:
+
+- **Predefined Actions and Outbound Integrations (Outegrations)**: Playbooks can perform predefined actions and interact with supported third-party tools (e.g., endpoint security tools, identity providers, communication platforms like Slack and Teams, and ticketing systems) to automate investigation and response workflows.
+- **Predefined and Custom Playbooks**: Use predefined playbook templates or customize them based on organizational requirements.
+- **Condition-Based and Manual Triggers**: Automation rules can trigger playbooks based on configured conditions and filters, or they can be triggered manually on supported entities.
+- **Playbook Management and Monitoring**: Manage playbooks, configure playbook availability across applications, and monitor playbook runs and their outcomes. You can also view detailed run histories and playbook audit logs.
+
+Automation uses [playbooks](https://help.zscaler.com/unified/about-playbooks) and [automation rules](https://help.zscaler.com/unified/about-automation-rules) to create investigation and response workflows for supported entity types such as [alerts](https://help.zscaler.com/agentic-soc/about-alerts), [incidents](https://help.zscaler.com/agentic-soc/about-incidents), [users](https://help.zscaler.com/authentication-service/about-users), or [identity findings](https://help.zscaler.com/identity-protection/about-identity-findings). Playbooks perform actions based on the entity type, while automation rules define the conditions that trigger playbooks. For example, you can create an automation rule to trigger a playbook when an incident's severity is critical. The playbook then performs the configured response actions (e.g., blocking an IP address). You can also [manually trigger playbooks](https://help.zscaler.com/unified/manually-triggering-playbook).
+
+## Automation Components
 
 Automation uses the following components:
 
-- **Playbooks**: A collection of actions that run together as a single workflow. A playbook can perform multiple actions, such as sending a message via a communication platform, resetting a password, isolating a host, or suspending a user.
+- **Playbooks**: A collection of actions that run together as a single workflow. The available actions depend on the entity type and can include sending a message via a communication platform, resetting a password, isolating a host, or suspending a user.
 - **Automation Rules**: Rules trigger one or more playbooks when configured conditions are met.
 
-Automation uses predefined rules, triggers, and actions to facilitate an automated response with or without manual intervention. A typical automation workflow includes the following steps:
+## How Automation Workflows Operate
+
+Automation uses configured events, conditions, and actions to automate investigation and response workflows. A typical rule-based automation workflow includes the following steps:
 
 1. **Security Alert**: A security event or incident occurs, and an alert is triggered.
 2. **Evaluation**: The automation rule evaluates the alerts or incidents against the configured conditions and filters.
@@ -1912,13 +1925,13 @@ On the Best Practices page (Analytics > Health360 > Best Practices), you can:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/viewing-connector-activity-dashboard","lastmod":"2026-02-11T06:04Z","nid":"1544774"} -->
+<!-- ZS-ARTICLE {"url":"/unified/viewing-connector-activity-dashboard","lastmod":"2026-12-15T14:56Z","nid":"1544774"} -->
 ## Viewing the Connector Activity Dashboard
 
 - Source: https://help.zscaler.com/unified/viewing-connector-activity-dashboard
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Experience Center > Unified Analytics > Networking > Viewing the Connector Activity Dashboard
-- Last modified: 2026-02-11T06:04Z
+- Last modified: 2026-12-15T14:56Z
 - Summary: Information on the Connector Activity dashboard and widgets accessible within the Admin Portal.
 
 The Connector Activity dashboard provides an overview of Cloud Connector and Branch Connector activity in your organization.
@@ -1949,7 +1962,7 @@ This ring chart shows the throughput of the traffic flowing through the Cloud Co
 - **Internet**: The throughput forwarded through the Internet & SaaS cloud.
 - **Private**: The throughput forwarded through the Private Applications cloud.
 - **Direct**: The throughput forwarded directly.
-- **Log & Control**: The throughput forwarded through the Log and Control gateway.
+- **Logs & Control**: The throughput forwarded through the Log and Control gateway.
 
 See image.
 
@@ -1958,7 +1971,7 @@ This ring chart shows the session count data for the Cloud Connectors or Branch 
 - **Internet**: The session count data forwarded through the Internet & SaaS cloud.
 - **Private**: The session count data forwarded through the Private Applications cloud.
 - **Direct**: The session count data forwarded directly.
-- **Log & Control**: The session count data forwarded through the Log and Control gateway.
+- **Logs & Control**: The session count data forwarded through the Log and Control gateway.
 
 See image.
 
@@ -1979,12 +1992,12 @@ See image.
 
 Click any row in the table to see complete details about a Cloud Connector or Branch Connector.
 
-- To learn more about the Cloud Connector details shown, see [Analyzing Cloud Connector Details](https://help.zscaler.com/cloud-branch-connector/analyzing-cloud-connector-details). You can also view these details by going to **Infrastructure > Connectors > Cloud > Cloud Connector Monitoring**.
-- To learn more about the Branch Connector details shown, see [Analyzing Branch Connector Details](https://help.zscaler.com/cloud-branch-connector/analyzing-branch-connector-details). You can also view these details by going to **Infrastructure > Connectors > Edge > Branch Connector Monitoring**.
+- To learn more about the Cloud Connector details shown, see [Analyzing Cloud Connector Details](https://help.zscaler.com/cloud-branch-connector/analyzing-cloud-connector-details). You can also view these details by going to **Infrastructure** > **Connectors** > **Cloud** > **Cloud Connector Monitoring**.
+- To learn more about the Branch Connector details shown, see [Analyzing Branch Connector Details](https://help.zscaler.com/cloud-branch-connector/analyzing-branch-connector-details). You can also view these details by going to **Infrastructure** > **Connectors** > **Edge** > **Branch Connector Monitoring**.
 
 See image.
 
-[Image: Applying filters on the Connectors dashboard]
+[Image: Applying filters on the Connector Activity dashboard]
 
 [Image: Chart showing Traffic Volume Across Service widget on the Connector Activity dashboard]
 
@@ -2668,13 +2681,13 @@ To view the overrides:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/viewing-pipeline-monitoring-dashboards","lastmod":"2026-11-10T00:29Z","nid":"1547269"} -->
+<!-- ZS-ARTICLE {"url":"/unified/viewing-pipeline-monitoring-dashboards","lastmod":"2026-12-18T06:06Z","nid":"1547269"} -->
 ## Viewing the Pipeline Monitoring Dashboards
 
 - Source: https://help.zscaler.com/unified/viewing-pipeline-monitoring-dashboards
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Data Sources, Outegrations, & Data Management > Data Source Configuration > Viewing the Pipeline Monitoring Dashboards
-- Last modified: 2026-11-10T00:29Z
+- Last modified: 2026-12-18T06:06Z
 - Summary: How to view and interpret the Pipeline Monitoring dashboards, including the Status dashboard and the Trends dashboard.
 
 The Pipeline Monitoring dashboards in the Agentic Security Operations Platform (Agentic SecOps Platform) provide a centralized view of the health and performance of your data ingestion and aggregation processes. By correlating technical performance with critical outcomes like data freshness and data accuracy, these dashboards allow Agentic SecOps Platform admins to verify the reliability of their security data through granular, process-level visibility into the end-to-end data lifecycle. Use these dashboards to triage pipeline failures, identify performance bottlenecks, and monitor long-term volumetric trends to ensure your security environment remains current and complete.

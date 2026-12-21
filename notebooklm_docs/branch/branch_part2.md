@@ -1,8 +1,116 @@
 # Zscaler Help — Branch / Cellular / Cloud Connector (part 2)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-14 18:01 UTC
-Articles in this file: 97
+Generated: 2026-12-21 09:35 UTC
+Articles in this file: 98
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/deployment-templates-branch-connector-app-connector","lastmod":"2026-11-30T20:06Z","nid":"1444481"} -->
+## Deployment Templates for Branch Connector & App Connector
+
+- Source: https://help.zscaler.com/zero-trust-cloud/deployment-templates-branch-connector-app-connector
+- Product: Zero Trust Cloud
+- Path: Zero Trust Cloud Help > Zscaler Branch Connector Management > Deployment Management for Virtual Devices > Deployment Templates for Branch Connector & App Connector
+- Last modified: 2026-11-30T20:06Z
+- Summary: Information about the Zscaler Branch Connector Deployment templates on GitHub.
+
+Infrastructure as Code (IaC) deployment templates are available in [GitHub](https://github.com/zscaler) to assist in the deployment of Zscaler Branch Connector or Branch Connector & App Connector in VMware ESXi or Linux KVM. IaC deployment templates are not available for Branch Connector deployment on Hyper-V platforms.
+
+Downloading a Branch Connector image or a Branch Connector & App Connector image is one of the tasks you must complete before deployment. To learn more, see [Downloading Branch Connector Images](https://help.zscaler.com/cloud-branch-connector/downloading-branch-connector-images).
+
+## VMware ESXi Deployment Templates
+
+You can use the following deployment templates for VMware ESXi:
+
+- [Terraform](https://github.com/zscaler/terraform-esxi-branch-connector-modules): Use this repository to create the deployment resources required to deploy and operate Branch Connector or Branch Connector & App Connector.
+  - Starter Deployment Template
+  - Starter Deployment Template with High-Availability
+  - Starter Deployment Template with App Connector
+  - Starter Deployment Template with App Connector and High-Availability
+
+Use the Starter Deployment Template (bc) to deploy your Branch Connector. The following resources are created:
+
+- Zscaler Branch Connector virtual machine (VM)
+- Key pair for SSH access
+- Management interface
+- Service interface
+
+Use the Starter Deployment Template with High Availability (bc_ha) to deploy your Branch Connector with high availability. The following resources are created:
+
+- Two Zscaler Branch Connector VMs
+- Key pair for SSH access
+- Two Management interfaces
+- Two Service interfaces
+
+Use the Starter Deployment Template with App Connector (bc_ac) to deploy your Branch Connector & App Connector. The following resources are created:
+
+- Zscaler Branch Connector VM
+- Key Pair for SSH access
+- Management interface
+- Service interface
+- Control interface
+- App Connector provisioning key
+
+Use the Starter Deployment Template with App Connector and High Availability (bc_ha_ac) to deploy your Branch Connector & App Connector with high availability. The following resources are created:
+
+- Two Zscaler Branch Connector VMs
+- Key pair for SSH access
+- Two Management interfaces
+- Two Service interfaces
+- Two Control interfaces
+- App Connector provisioning key
+
+## Linux Deployment Templates
+
+You can use the following deployment templates for Linux:
+
+- [Terraform](https://github.com/zscaler/terraform-libvirt-branch-connector-modules): Use this repository to create the deployment resources required to deploy and operate Branch Connector or Branch Connector & App Connector.
+  - Starter Deployment Template
+  - Starter Deployment Template with High-Availability
+  - Starter Deployment Template with App Connector
+  - Starter Deployment Template with App Connector and High-Availability
+
+Use the Starter Deployment Template (bc) to deploy your Branch Connector. The following resources are created:
+
+- Zscaler Branch Connector VM
+- Key pair for SSH access
+- Management interface
+- Service interface
+- Cloud-init provisioning ISO
+- KVM storage volume
+
+Use the Starter Deployment Template with High Availability (bc_ha) to deploy your Branch Connector with high availability. The following resources are created:
+
+- Two Zscaler Branch Connector VMs
+- Key pair for SSH access
+- Two Management interfaces
+- Two Service interfaces
+- Two Cloud-init provisioning ISOs
+- Two KVM storage volumes
+
+Use the Starter Deployment Template with App Connector (bc_ac) to deploy your Branch Connector & App Connector. The following resources are created:
+
+- Zscaler Branch Connector VM
+- Key pair for SSH access
+- Management interface
+- Service interface
+- Control interface
+- Cloud-init provisioning ISO
+- KVM storage volume
+- App Connector provisioning key
+
+Use the Starter Deployment Template with App Connector and High Availability (bc_ha_ac) to deploy your Branch Connector & App Connector with high availability. The following resources are created:
+
+- Two Zscaler Branch Connector VMs
+- Key pair for SSH access
+- Two Management interfaces
+- Two Service interfaces
+- Two Control interfaces
+- Two Cloud-init provisioning ISOs
+- Two KVM storage volumes
+- App Connector provisioning key
+<!-- /ZS-ARTICLE -->
 
 ---
 
@@ -3057,40 +3165,44 @@ module.network.google_compute_subnetwork.service_subnet[0]
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/dns-insights-logs-columns","lastmod":"2026-11-01T23:52Z","nid":"1420671"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/dns-insights-logs-columns","lastmod":"2026-12-15T23:16Z","nid":"1420671"} -->
 ## DNS Insights Logs: Columns
 
 - Source: https://help.zscaler.com/zero-trust-cloud/dns-insights-logs-columns
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Analytics & Monitoring > Insights > Logs > DNS Insights Logs: Columns
-- Last modified: 2026-11-01T23:52Z
-- Summary: Information on the different columns in the DNS Insights Logs page in the Zscaler Zscaler Admin Console.
+- Last modified: 2026-12-15T23:16Z
+- Summary: Information on the different columns in the DNS Insights Logs page in the Zscaler Admin Console.
 
 You can customize your DNS logs by using column fields. To learn more about logs, see [About Insights Logs.](https://help.zscaler.com/cloud-branch-connector/about-insights-logs)
 
-From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer** > **Zero Trust Cloud** > **DNS Insights**. Choose the **Logs**tab, located in the top left corner of the page. You can view the following DNS Insights Logs columns:
+From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer** > **Zero Trust Cloud** > **DNS Insights**. Click the **Logs**tab, located in the top-left corner of the page. You can view the following DNS Insights Logs columns:
 
-- **AWS Account ID**: The Amazon Web Services (AWS) Account ID associated with your Cloud Connector.
+- **Action**: The action taken on the DNS request.
+- **AWS Account ID**: The Amazon Web Services (AWS) account ID associated with your Cloud Connector.
 - **AWS Availability Zone**: The availability zone where Cloud Connector for AWS is deployed.
 - **AWS Region**: The location of your AWS cloud account.
 - **Azure Availability Zone**: The availability zone where Cloud Connector for Azure is deployed.
 - **Azure Region**: The location of your Azure cloud account.
 - **Azure Subscription ID**: The Azure subscription ID associated with your Cloud Connector.
-- **CC Instance**: The specific Zscaler software instance from which you want to view the DNS logs.
-- **CC VM**: The Cloud Connector virtual machine.
-- **Cloud Connector Group**: The name of the Cloud Connector group.
+- **Connector Group**: The name of the Cloud Connector group.
+- **Connector VM**: The Cloud Connector virtual machine.
 - **DNS Error Status**: The error status returned in the DNS response.
+- **DNS Gateway Flag**: The DNS gateway flag.
+- **DNS Gateway Name**: The name of the DNS gateway.
 - **DNS Request Type**: The type of DNS request.
+- **Endpoint/Interface**: The endpoint or interface type.
 - **Event Time**: The date and time of the transaction.
+- **Forwarding Type**: The type of traffic forwarding mechanism for this session.
 - **GCP Availability Zone**: The availability zone where Cloud Connector for GCP is deployed.
 - **GCP Region**: The location of your GCP cloud account.
-- **LAN Rx**: Outbound transaction bytes to Cloud Connector.
-- **LAN Tx**: Inbound transaction bytes to Cloud Connector.
+- **GCP Project ID**: The GCP project ID associated with your Cloud Connector.
+- **In Bytes**: Inbound transaction bytes to Cloud Connector.
 - **Location**: The name of the location from which the DNS request was initiated.
-- **Logged Time**: The date and time the transaction was logged.
+- **Log Time**: The date and time the transaction was logged.
+- **Out Bytes**: Outbound transaction bytes to Cloud Connector.
 - **Platform**: The hypervisor or the cloud platform associated with the DNS insights.
 - **Protocol Type**: The IP protocol type.
-- **Request Action**: The action taken on the DNS request.
 - **Request Duration**: The request duration in seconds.
 - **Requested Domain**: The domain for which DNS resolution was requested.
 - **Request Rule Name**: Name of the rule that was applied to the DNS request.
@@ -3098,45 +3210,50 @@ From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admi
 - **Response Action**: The action taken on the DNS response. The Zscaler service does not apply DNS policies to responses, so this column always shows **None**.
 - **Response Rule Name**: The name of the rule that was applied to the DNS response. The Zscaler service only applies the DNS policy to requests. A rule applied to the response is labeled **None**, but the response itself is not.
 - **Server IP**: The server IP address.
+- **Server Port**: The server side port.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/dns-insights-logs-filters","lastmod":"2026-11-01T23:52Z","nid":"1420676"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/dns-insights-logs-filters","lastmod":"2026-12-15T22:28Z","nid":"1420676"} -->
 ## DNS Insights Logs: Filters
 
 - Source: https://help.zscaler.com/zero-trust-cloud/dns-insights-logs-filters
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Analytics & Monitoring > Insights > Logs > DNS Insights Logs: Filters
-- Last modified: 2026-11-01T23:52Z
+- Last modified: 2026-12-15T22:28Z
 - Summary: Information on the different filters in the DNS Insights Logs page in the Zscaler Cloud & Branch Connector Admin Portal.
 
 Filters define the DNS traffic information that you view in your DNS Insights Logs. To learn more about logs, see [About Insights Logs](https://help.zscaler.com/cloud-branch-connector/about-insights-logs).
 
-From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer** > **Zero Trust Cloud** > **DNS Insights**. Choose the **Logs**tab, located in the top left corner of the page. You can select the following DNS Insights Logs filters:
+From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer** > **Zero Trust Cloud** > **DNS Insights**. Click the **Logs**tab, located in the top-left corner of the page. You can select the following DNS Insights Logs filters:
 
+- **Action**: Use this filter to limit the data to traffic associated with a specific action (**Allow**, **Block**, or **Redirect**).
+- **AWS Account ID**: Use this filter to limit the data to traffic associated with specific AWS account IDs.
 - **AWS Availability Zone**: Use this filter to limit the data to traffic associated with the availability zone where Cloud Connector for AWS is deployed.
 - **AWS Region**: Use this filter to limit the data to traffic associated with the location of your AWS cloud account.
 - **Azure Availability Zone**: Use this filter to limit the data to traffic associated with the availability zone where Cloud Connector for Azure is deployed.
 - **Azure Region**: Use this filter to limit the data to traffic associated with the location of your Azure cloud account.
+- **Azure Subscription ID**: Use this filter to limit the data to traffic associated with specific Azure subscription IDs.
+- **Cloud Connector Name**: Use this filter to limit the data to traffic associated with the Cloud Connector name.
 - **Connector Group**: Use this filter to limit the data to traffic associated with the Cloud or Branch Connector group.
 - **Connector Instance**: Use this filter to limit the data to traffic associated with the specific Cloud or Branch Connector instance.
 - **Connector VM**: Use this filter to limit the data to traffic associated with the Cloud or Branch Connector virtual machine (VM) from which you want to view the DNS insights.
-- **Connector Name**: The name of the Cloud or Branch Connector.
-- **DNS Gateway Flag**: Use this filter to limit the data to traffic associated with the DNS gateway flag.
-- **DNS Request Type**: Use this filter to limit the data to the traffic associated with a specific type of DNS request. Choose the request type from the list.
+- **DNS Gateway Flag**: Use this filter to limit the data to traffic associated with the DNS gateway flag. **DNS Gateway Name**: Use this filter to limit the data to the traffic associated with a specific type of DNS request. Choose the request type from the list.
 - **DNS Rule Name**: The rule that was triggered by the DNS request, response, or both.
+- **Endpoint/Interface**: Use this filter to limit the data to traffic associated with the endpoints or interfaces.
 - **Forwarding Type**: Use this filter to limit the data to traffic associated with the forwarding type. Choose the forwarding type from the list.
 - **GCP Availability Zone**: Use this filter to limit the data to traffic associated with the availability zone where Cloud Connector for Google Cloud Platform (GCP) is deployed.
+- **GCP Project ID**: Use this filter to limit the data to traffic associated with specific GCP project IDs.
 - **GCP Region**: Use this filter to limit the data to traffic associated with the location of your GCP cloud account.
 - **In Bytes**: Use this filter to limit the data to packets sent from the server to the client that were within a specific size range. Choose a predefined range or specify a custom range.
 - **Location**: Use this filter to limit the data to a location's traffic. On the Locations page, select a location from the list of internet gateway locations. To find a specific location, use the Search function. You can choose to include or exclude certain locations.
 - **Out Bytes**: Use this filter to limit the data to packets that the server received that were within a specific size range. Choose a predefined range or specify a custom range.
 - **Platform**: Use this filter to limit the data to traffic associated with the hypervisor or the cloud platform from which you want to see the DNS insights.
 - **Protocol Type**: Use this filter to limit data to either TCP or UDP traffic.
-- **Request Action**: Use this filter to limit the data to a specific action that your DNS Control policy took.
 - **Request Duration**: Use this filter to limit the data to the traffic associated with the specified request duration.
 - **Requested Domain**: Use this filter to limit the data to the traffic associated with the domain for which DNS resolution was requested. Enter all or part of the domain in the text field and choose **Contains**, **Starts With**, **Ends With**, **Exact Match**, **Does Not Contain**, **Does Not End With**, **Not Null**, or **Is Null**.
+- **Resolver**: Use this filter to limit the data to traffic associated with the specific resolver.
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -3282,13 +3399,13 @@ To edit a Cloud Connector or Cloud Connector group:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/editing-physical-branch-devices","lastmod":"2026-11-01T23:53Z","nid":"1467031"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/editing-physical-branch-devices","lastmod":"2026-12-16T10:22Z","nid":"1467031"} -->
 ## Editing Physical Branch Devices
 
 - Source: https://help.zscaler.com/zero-trust-cloud/editing-physical-branch-devices
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Branch Connector Management > Editing Physical Branch Devices
-- Last modified: 2026-11-01T23:53Z
+- Last modified: 2026-12-16T10:22Z
 - Summary: How to edit physical branch devices from the Physical Branch Devices page in the Zscaler Admin Console.
 
 After deployment, you can modify physical branch devices.
@@ -3301,20 +3418,20 @@ To edit a physical branch device:
 - Group
 - Individual device
 
-1. In the **Edit Physical Branch Device** window:
+1. In the **Edit Physical Branch Device** window: See image.
   - **Software Upgrade Schedule**: Designate a day and time for periodic software updates. To learn more, see [Managing Cloud & Branch Connector Upgrades](https://help.zscaler.com/cloud-branch-connector/managing-cloud-branch-connector-upgrades).
   - **Auto Populate DNS Cache**: Click **Enable** to activate advance DNS resolution of the application service fully qualified domain names (FQDNs) or click **Disable** to disable this feature. By processing the response of the DNS queries, Branch Connector builds an IP cache that helps policy match even when the DNS queries do not pass through the device.
   - In the **Tunnel Information** section, configure the following:
     - **ZIA Tunnel Mode**: Select either **Unencrypted** or **DTLS** for the encryption type to be used when forwarding traffic to Internet & SaaS.
     - **Fallback to TLS**: You can only enable this feature if **Unencrypted UDP** or **DTLS** is selected as the **ZIA Tunnel Mode**. Select **Enable** to have the tunnel type automatically switch to **TLS** if the tunnel becomes unhealthy. Select **Disable** to deactivate this feature. This feature is enabled by default.
-  - In the **Location Information** section, view the following: See image.
+  - In the **Location Information** section, view the following:
     - **Name**: The name of the Branch Connector group.
     - **Location Name**: The [location](https://help.zscaler.com/cloud-branch-connector/about-locations) where your Branch Connector was deployed from.
     - **No. of Connectors**: The number of Branch Connectors belonging to the Branch Connector Group.
     - **Connector Names**: The names of the Branch Connectors.
 2. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
 
-1. In the **Edit Physical Branch Device** window:
+1. In the **Edit Physical Branch Device** window: See image.
   - **Status**: Select **Enable** or **Disable** to activate or disable the device.
   - **Last Heartbeat Received On**: View the date and time the device last received a heartbeat.
   - **Software Upgrade Schedule**: Designate a day and time for periodic software updates. To learn more, see [Managing Cloud & Branch Connector Upgrades](https://help.zscaler.com/cloud-branch-connector/managing-cloud-branch-connector-upgrades). You can view the following information:
@@ -3338,7 +3455,7 @@ To edit a physical branch device:
     - **Internal Gateway IP Address**: The gateway IP address.
     - **DNS Server 1**: The IP address of the primary DNS server.
     - **DNS Server 2**: The IP address of the secondary DNS server.
-  - **Service Information**: View the following: See image.
+  - **Service Information**: View the following:
     - **Service IP**: The service IP address.
     - **Virtual IP Address**: The virtual IP address.
     - **Load Balancer**: The load balancer IP address.
@@ -3351,13 +3468,13 @@ To edit a physical branch device:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/editing-virtual-branch-devices","lastmod":"2026-11-06T14:18Z","nid":"1467041"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/editing-virtual-branch-devices","lastmod":"2026-12-16T11:13Z","nid":"1467041"} -->
 ## Editing Virtual Branch Devices
 
 - Source: https://help.zscaler.com/zero-trust-cloud/editing-virtual-branch-devices
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Branch Connector Management > Editing Virtual Branch Devices
-- Last modified: 2026-11-06T14:18Z
+- Last modified: 2026-12-16T11:13Z
 - Summary: How to edit virtual branch devices from the VM Group page in the Zscaler Admin Console.
 
 After deployment, you can modify virtual branch devices.
@@ -3370,19 +3487,19 @@ To edit a virtual branch device:
 - Group
 - Individual device
 
-1. In the **Edit Virtual Branch Device** window:
+1. In the **Edit Virtual Branch Device** window: See image.
   - **Software Upgrade Schedule**: Designate a day and time for periodic software updates. To learn more, see [Managing Cloud & Branch Connector Upgrades](https://help.zscaler.com/cloud-branch-connector/managing-cloud-branch-connector-upgrades).
   - In the **Tunnel Information** section, configure the following:
     - **ZIA Tunnel Mode**: Select either **Unencrypted** or **DTLS** for the encryption type to be used when forwarding traffic to Internet & SaaS.
     - **Fallback to TLS**: You can only enable this feature if **Unencrypted UDP** or **DTLS** is selected as the **ZIA Tunnel Mode**. Select **Enable** to have the tunnel type automatically switch to **TLS** if the tunnel becomes unhealthy. Select **Disable** to deactivate this feature. This feature is enabled by default.
-  - In the **Location Information** section, view the following: See image.
+  - In the **Location Information** section, view the following:
     - **Name**: The name of the Branch Connector group.
     - **Location Name**: The [location](https://help.zscaler.com/cloud-branch-connector/about-locations) where your Branch Connector was deployed from.
     - **No. of Connectors**: The number of Branch Connectors belonging to the Branch Connector Group.
     - **Connector Names**: The names of the Branch Connectors.
 2. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
 
-1. In the **Edit Virtual Branch Device** window:
+1. In the **Edit Virtual Branch Device** window: See image.
   - **Status**: Select **Enable** or **Disable** to activate or disable the device.
   - **Last Heartbeat Received On**: View the date and time the device last received a heartbeat.
   - **Software Upgrade Schedule**: Designate a day and time for periodic software updates. To learn more, see [Managing Cloud & Branch Connector Upgrades](https://help.zscaler.com/cloud-branch-connector/managing-cloud-branch-connector-upgrades). You can view the following information:
@@ -3403,7 +3520,7 @@ To edit a virtual branch device:
   - **Forwarding Information**: View the following:
     - **Internal Gateway IP Address**: The gateway IP address.
     - **DNS Server 1**: The IP address of the primary DNS server.
-  - **Service Information**: View the following: See image.
+  - **Service Information**: View the following:
     - **Service IP**: The service IP address.
     - **Virtual IP Address**: The virtual IP address.
     - **Load Balancer**: The load balancer IP address.
@@ -3416,45 +3533,42 @@ To edit a virtual branch device:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/editing-zero-trust-branch-devices","lastmod":"2026-11-01T23:53Z","nid":"1483146"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/editing-zero-trust-branch-devices","lastmod":"2026-12-15T15:19Z","nid":"1483146"} -->
 ## Editing Zero Trust Branch Devices
 
 - Source: https://help.zscaler.com/zero-trust-cloud/editing-zero-trust-branch-devices
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Branch Connector Management > Editing Zero Trust Branch Devices
-- Last modified: 2026-11-01T23:53Z
+- Last modified: 2026-12-15T15:19Z
 - Summary: Information on how to edit Zero Trust Branch Devices in the Zscaler Admin Console.
 
 Modifying Zero Trust Branch Devices is one of the tasks you can complete after deployment.
 
 To edit a Zero Trust Branch Device:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Branch Connector** > **ZT Devices**.
-2. On the [ZT Devices](https://help.zscaler.com/cloud-branch-connector/about-zero-trust-branch-devices) page, locate the device you want to modify and click the **Edit** icon. See image.
-3. In the **Edit ZT Device** window:
+1. Go to **Administration** > **ZT Devices**.
+2. From the [ZT Devices](https://help.zscaler.com/cloud-branch-connector/about-zero-trust-branch-devices) page, locate the device you want to modify and click the **Edit** icon. See image.
+3. In the **Edit ZT Device** window: See image.
   - **Device Name**: Enter a name for the Zero Trust Branch Device.
-  - **Serial Number**: View the serial number of the Zero Trust Branch Device.
-  - **Location**: View the location of the Zero Trust Branch Device.
-  - **Template**: View the template the Zero Trust Branch Device.
-  - **Description**: Enter a description for the Zero Trust Branch Device.
+  - **Description (Optional)**: Enter a description for the Zero Trust Branch Device.
   - **Zscaler Initiated On-Demand Support Tunnel**: Select **Enable** to give Zscaler Support control over the tunnel's start and stop. Select **Disable** to not grant Zscaler Support control.
-  - **Establish Support Tunnel**: Select **Enable** to allow Zscaler Support to access the Zero Trust Branch Device through the tunnel. Select **Disable** to not grant Zscaler Support access. See image.
-4. Click Save and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
+  - **Establish Support Tunnel**: Select **Enable** to allow Zscaler Support to access the Zero Trust Branch Device through the tunnel. Select **Disable** to not grant Zscaler Support access.
+4. Click Save and activate the change.
 
-[Image: The Edit icon on the ZT Devices page of the Zscaler Admin Console]
+[Image: The Edit icon on the ZT Devices page of the Zscaler Cloud & Branch Connector Admin Portal]
 
-[Image: The Edit ZT Device window in the Zscaler Admin Console]
+[Image: The Edit ZT Device window in the Zscaler Cloud & Branch Connector Admin Portal]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/editing-zero-trust-gateways","lastmod":"2026-12-10T14:26Z","nid":"1529794"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/editing-zero-trust-gateways","lastmod":"2026-12-16T09:29Z","nid":"1529794"} -->
 ## Editing Zero Trust Gateways
 
 - Source: https://help.zscaler.com/zero-trust-cloud/editing-zero-trust-gateways
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zero Trust Gateway Management > Editing Zero Trust Gateways
-- Last modified: 2026-12-10T14:26Z
+- Last modified: 2026-12-16T09:29Z
 - Summary: How to modify the Zero Trust Gateway details from the Cloud Connector Groups page in the Zscaler Admin Console.
 
 Modifying Zscaler Zero Trust Gateway groups or viewing individual Zero Trust Gateways are some of the tasks you can complete after deployment.
@@ -3470,9 +3584,11 @@ To edit or view a Zero Trust Gateway:
 3. In the **Edit Group** window, you can configure or view the following:
 
 - In the **Tunnel Information** section, under **ZIA Tunnel Mode**, select **Unencrypted UDP** or **DTLS**
-- In the **Group Information** section, you can view: See image.
+- In the **Group Information** section, you can view:
   - **Name**: The name of the Zero Trust Gateway group
   - **Location Name**: The [location](https://help.zscaler.com/cloud-branch-connector/about-locations) from where your Zero Trust Gateway group was deployed
+
+See image.
 
 4. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
 
@@ -3483,7 +3599,7 @@ In the **Edit Group** window, you can view the following:
   - **Name**: The name of the Zero Trust Gateway
   - **Location Name**: The [location](https://help.zscaler.com/cloud-branch-connector/about-locations) from where your Zero Trust Gateway was deployed
 
-[Image: The Edit and View icon that can be selected on the Cloud Connector Groups page for Zero Trust Gateways in the Zscaler Admin Console]
+[Image: The Edit and View icon that you can select on the Cloud Connector Groups page for Zero Trust Gateways in the Zscaler Admin Console]
 
 [Image: The Edit Group window displays the Tunnel and Group Information on the Cloud Connector Groups page of the Zscaler Admin Console]
 
@@ -3759,13 +3875,13 @@ The following table displays information on GCP image releases.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/installing-zero-trust-sd-wan-devices","lastmod":"2026-12-11T13:33Z","nid":"1468541"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/installing-zero-trust-sd-wan-devices","lastmod":"2026-12-15T11:48Z","nid":"1468541"} -->
 ## Installing Zero Trust SD-WAN Devices
 
 - Source: https://help.zscaler.com/zero-trust-cloud/installing-zero-trust-sd-wan-devices
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Branch Connector Management > Deployment Management for Physical Devices > Installing Zero Trust SD-WAN Devices
-- Last modified: 2026-12-11T13:33Z
+- Last modified: 2026-12-15T11:48Z
 - Summary: Information on installing Zero Trust SD-WAN Devices.
 
 Upon receipt of the Zscaler Branch Connector hardware, install your Zero Trust Software-Defined Wide Area Network (SD-WAN) Device according to the instructions provided for gateway and non-gateway (one-arm) mode.
@@ -3956,13 +4072,13 @@ In the cloud provisioning template, you can select Stable, Latest, or Beta as yo
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/managing-organization-api-keys","lastmod":"2026-11-03T12:44Z","nid":"1420826"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/managing-organization-api-keys","lastmod":"2026-12-14T13:01Z","nid":"1420826"} -->
 ## Managing Organization API Keys
 
 - Source: https://help.zscaler.com/zero-trust-cloud/managing-organization-api-keys
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Administration > API Key Management > Managing Organization API Keys
-- Last modified: 2026-11-03T12:44Z
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Administration > API Key Management > Managing Organization API Keys
+- Last modified: 2026-12-14T13:01Z
 - Summary: How to replace, edit, regenerate, and delete your organization's API key within the Zscaler Admin Console.
 
 After your API subscription is enabled, your organization's cloud service API key is initially provisioned by Zscaler, enabled, and displayed on the API Key Management page along with the base URL.
@@ -4032,13 +4148,13 @@ After confirmation, the key is immediately removed and invalidated.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/modifying-default-dns-control-rule","lastmod":"2026-11-30T14:40Z","nid":"1420546"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/modifying-default-dns-control-rule","lastmod":"2026-12-14T20:06Z","nid":"1420546"} -->
 ## Modifying the Default DNS Control Rule
 
 - Source: https://help.zscaler.com/zero-trust-cloud/modifying-default-dns-control-rule
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Forwarding > DNS Policies > Modifying the Default DNS Control Rule
-- Last modified: 2026-11-30T14:40Z
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Forwarding > DNS Policies > Modifying the Default DNS Control Rule
+- Last modified: 2026-12-14T20:06Z
 - Summary: How to modify the default DNS Control rule in the Zscaler Admin Console.
 
 The DNS Control policy has a default rule that allows all DNS traffic. The default rule always maintains the lowest precedence. You can modify its actions, but you cannot delete or duplicate it.
@@ -4260,7 +4376,7 @@ edom_str has been added as a hex-encoded field.
 
 - Source: https://help.zscaler.com/zero-trust-cloud/nss-feed-output-format-event-logs
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Nanolog Streaming Service > NSS Feeds > Formatting NSS Feeds > NSS Feed Output Format: Event Logs
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Nanolog Streaming Service > NSS Feeds > Formatting NSS Feeds > NSS Feed Output Format: Event Logs
 - Last modified: 2026-12-02T07:11Z
 - Summary: Information about Event log fields that the Nanolog Streaming Service (NSS) sends to security information and event management (SIEM) systems.
 
@@ -4762,7 +4878,7 @@ Resource NSS feeds consist of metrics at the resource level. For example, a reso
 
 - Source: https://help.zscaler.com/zero-trust-cloud/nss-feed-output-format-session-logs
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Nanolog Streaming Service > NSS Feeds > Formatting NSS Feeds > NSS Feed Output Format: Session Logs
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Nanolog Streaming Service > NSS Feeds > Formatting NSS Feeds > NSS Feed Output Format: Session Logs
 - Last modified: 2026-11-01T23:53Z
 - Summary: Information about the Session fields that the Nanolog Streaming Service (NSS) sends to security information and event management (SIEM) systems.
 
@@ -4884,13 +5000,13 @@ When the Zscaler service sends logs to the NSS, it hex encodes all nonprintable 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/registering-endpoint-amazon-web-services","lastmod":"2026-12-09T14:55Z","nid":"1519146"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/registering-endpoint-amazon-web-services","lastmod":"2026-12-16T10:09Z","nid":"1519146"} -->
 ## Registering an Endpoint in Amazon Web Services
 
 - Source: https://help.zscaler.com/zero-trust-cloud/registering-endpoint-amazon-web-services
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zero Trust Gateway Management > AWS Zero Trust Gateway Management > Registering an Endpoint in Amazon Web Services
-- Last modified: 2026-12-09T14:55Z
+- Last modified: 2026-12-16T10:09Z
 - Summary: Information on how to register an endpoint in Amazon Web Services (AWS).
 
 Zero Trust Gateways allow you to register an endpoint in Amazon Web Services (AWS). Registering your endpoint with the Zscaler service allows you to route and secure your traffic to the Zero Trust Exchange (ZTE).
@@ -4913,17 +5029,17 @@ To register an endpoint:
 2. Click **VPC**. The **VPC dashboard** appears. Endpoints are deployed in the virtual private cloud (VPC). If you want to use centralized deployment, use the transit gateway. To learn more, refer to the [AWS documentation](https://aws.amazon.com/blogs/networking-and-content-delivery/centralized-inspection-architecture-with-aws-gateway-load-balancer-and-aws-transit-gateway/).
 3. On the **VPC dashboard**, from the left-side navigation, under **PrivateLink and Lattice**, select **Endpoints**. See image.
 4. On the **Endpoints** page, click **Create endpoint**. See image.
-5. On the **Create endpoint** page, configure the following:
+5. On the **Create endpoint** page, configure the following: See image.
   1. In the **Endpoint settings** section:
     - **Name tag**: Enter a name for your endpoint.
-    - **Type**: Select **Endpoint services that use NLBs and GWLBs**. See image.
-  2. In the **Services** section:
-    - **Service name**: Paste the **Endpoint Service Name** from the Zscaler Admin Console and click **Verify service**.
-    - **Service Region**: Leave this setting unchanged. See image.
-  3. In the **Network settings** section, under **VPC**, from the **Select a VPC** drop-down menu, select the VPC where you want to deploy the endpoint. See image.
-  4. In the **Subnets** section, select the **Availability Zone** where you want to deploy the endpoint by selecting the checkbox next to the name of the **Availability Zone**. See image.
-  5. In the **Tags** section, leave the settings unchanged.
-  6. Click **Create endpoint**.
+    - **Type**: Select **Endpoint services that use NLBs and GWLBs**.
+6. In the **Services** section: See image.
+  - **Service name**: Paste the **Endpoint Service Name** from the Zscaler Admin Console and click **Verify service**.
+  - **Service Region**: Leave this setting unchanged.
+7. In the **Network settings** section, under **VPC**, from the **Select a VPC** drop-down menu, select the VPC where you want to deploy the endpoint. See image.
+8. In the **Subnets** section, select the **Availability Zone** where you want to deploy the endpoint by selecting the checkbox next to the name of the **Availability Zone**. See image.
+9. In the **Tags** section, leave the settings unchanged.
+10. Click **Create endpoint**.
 
 The endpoint is deployed.
 
@@ -5274,22 +5390,22 @@ passwd zsroot
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/session-data-types-filters","lastmod":"2026-12-10T08:29Z","nid":"1420701"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/session-data-types-filters","lastmod":"2026-12-18T04:46Z","nid":"1420701"} -->
 ## Session Data Types and Filters
 
 - Source: https://help.zscaler.com/zero-trust-cloud/session-data-types-filters
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Analytics & Monitoring > Insights > Session Data Types and Filters
-- Last modified: 2026-12-10T08:29Z
+- Last modified: 2026-12-18T04:46Z
 - Summary: Information on Session data types to define Session traffic information in a dashboard and charts in Session Insights.
 
 There are two ways to view Session data types and filters to define Session traffic information. You can view them on a dashboard or when analyzing charts on an Insights page. To learn more about how to analyze your Insights traffic, see [Analyzing Traffic Using Insights](https://help.zscaler.com/cloud-branch-connector/analyzing-traffic-using-insights).
 
-From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer** > **Zero Trust Cloud**> **Session Insights** and select a data type to view from the menu above the chart and apply filters that you choose from the **Add Filter** menu on the left-side navigation.
+From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer** > **Zero Trust Cloud**> **Session Insights**, and select a data type to view from the drop-down menu above the chart, and apply filters using the **Add Filter** menu in the left-side navigation.
 
 ## Data Types and Filters
 
-You can view the Session Insights based on the following data types:
+You can view the session insights based on the following data types:
 
 - Overall Traffic
 - TS Direction (traffic stream direction)
@@ -5304,7 +5420,7 @@ You can view the Session Insights based on the following data types:
 - Forwarding Type
 - Location
 
-Using the following filters, you can further drill down into the Session Insights data that you want to view for any selected data type:
+Using the following filters, you can further drill down into the session insights data that you want to view for any selected data type:
 
 - **AWS Account ID**: Limits the data to traffic associated with the AWS Account ID.
 - **AWS Region**: Limits the data to traffic associated with the location of your AWS cloud account.
@@ -5317,13 +5433,13 @@ Using the following filters, you can further drill down into the Session Insight
 - **Connector Instance**: Limits the data to traffic associated with the specific Zscaler software instance.
 - **Forwarding Rule**: Limits the data to traffic associated with the type of forwarding rule used.
 - **Forwarding Type**: Limits the data to traffic associated with the type of forwarding method used.
-- **GCP Project ID**: Limits the data to traffic associated with the GCP Project ID.
+- **GCP Project ID**: Limits the data to traffic associated with the Google Cloud Platform (GCP) Project ID.
 - **GCP Availability Zone**: Limits the data to traffic associated with the availability zone where Cloud Connector for GCP is deployed.
 - **GCP Region**: Limits the data to traffic associated with the location of your GCP cloud account.
 - **Location**: Limits the data to a location's traffic.
 - **Platform:**Limits the data to traffic associated with the hypervisor or the cloud platform from which you want to see the session insights.
 - **TS Direction**: Limits the data to either transmitted (TX) or received (RX) traffic.
-- **Traffic Type**: Limits the data to traffic associated with the type of traffic: ZIA, ZPA, or direct.
+- **Traffic Type**: Limits the data to traffic associated with the type of traffic: Internal traffic, External traffic, or Default.
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -5411,8 +5527,8 @@ From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admi
 - **Connector VM**: Use this filter to limit the data to traffic associated with the Cloud Connector virtual machine (VM) from which you want to view the session insights.
 - **Client Destination IP**: Use this filter to limit the data about traffic associated with a specific client destination IP address.
 - **Client Destination Name**: For Advanced Firewall, use this filter to limit the data to traffic associated with a specific destination FQDN.
-- **Client NW Protocol**: Use this filter to limit the data to traffic associated with a specific client network protocol.
 - **Client Destination Port**: Use this filter to limit the data to traffic associated with a specific client destination port.
+- **Client NW Protocol**: Use this filter to limit the data to traffic associated with a specific client network protocol.
 - **Client Source IP**: Use this filter to limit the data about traffic associated with a specific client source IP address.
 - **Client Source Port**: Use this filter to limit the data to traffic associated with a specific client source port.
 - **Connector Group**: Use this filter to limit the data to traffic associated with the Cloud Connector group.
@@ -5449,13 +5565,13 @@ From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admi
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/siem-integration-nss","lastmod":"2026-12-02T14:45Z","nid":"1455426"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/siem-integration-nss","lastmod":"2026-12-16T20:06Z","nid":"1455426"} -->
 ## SIEM Integration for NSS
 
 - Source: https://help.zscaler.com/zero-trust-cloud/siem-integration-nss
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Nanolog Streaming Service > SIEM Integration for NSS
-- Last modified: 2026-12-02T14:45Z
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Nanolog Streaming Service > SIEM Integration for NSS
+- Last modified: 2026-12-16T20:06Z
 - Summary: Understanding SIEM Integration for NSS.
 
 Cloud NSS allows you to instantly stream logs from the Zscaler Admin Console directly into a compatible cloud-based security information and event management (SIEM) system. If you subscribe to Cloud NSS, you can enable direct cloud-to-cloud log streaming.
@@ -5554,13 +5670,13 @@ The Zscaler service provides real-time log consolidation across the globe, so yo
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/step-step-configuration-guide-zscaler-client-connector-vdi","lastmod":"2026-12-07T05:18Z","nid":"1472246"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/step-step-configuration-guide-zscaler-client-connector-vdi","lastmod":"2026-12-16T11:42Z","nid":"1472246"} -->
 ## Step-by-Step Configuration Guide for Zscaler Client Connector for VDI
 
 - Source: https://help.zscaler.com/zero-trust-cloud/step-step-configuration-guide-zscaler-client-connector-vdi
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Client Connector for VDI Management > Step-by-Step Configuration Guide for Zscaler Client Connector for VDI
-- Last modified: 2026-12-07T05:18Z
+- Last modified: 2026-12-16T11:42Z
 - Summary: Information on the configuration tasks an organization must complete to begin using Zscaler Client Connector for VDI.
 
 This guide takes you step-by-step through the configuration tasks you must complete to begin using Zscaler Client Connector for Virtual Desktop Infrastructure (VDI) for your organization.
@@ -5589,6 +5705,7 @@ To configure Zscaler Client Connector for VDI, complete the following steps:
 - Step 7: Customize Zscaler Client Connector for VDI with Installer Options
 - Step 8: Configure DNS for Private Access
 - Step 9: (Optional) Review Best Practices for FSLogix, Citrix, and AVD
+- Step 10: (Optional) Configure Endpoint DLP with Zscaler Client Connector for VDI
 
 Zscaler Client Connector for VDI currently supports only modern Windows operating systems. You must be running Windows 10 or Windows Server 2016 or later. Additionally, only Azure Virtual Desktop and Citrix, on-premises and cloud-hosted, have been tested. Other vendors might work, but have not been tested.
 
@@ -5601,6 +5718,8 @@ For Cloud Connector deployment, see the following articles:
 - [Deploying Zscaler Cloud Connector with Microsoft Azure](https://help.zscaler.com/cloud-branch-connector/deploying-zscaler-cloud-connector-microsoft-azure)
 - [Deploying Zscaler Cloud Connector on the Google Cloud Platform](https://help.zscaler.com/cloud-branch-connector/deploying-zscaler-cloud-connector-google-cloud-platform)
 
+Amazon Web Services (AWS) and Google Cloud Platform (GCP) are not supported by Zscaler Client Connector for VDI.
+
 For Branch Connector deployment, see the following articles:
 
 - [Downloading Branch Connector Images](https://help.zscaler.com/cloud-branch-connector/downloading-branch-connector-images)
@@ -5609,8 +5728,6 @@ For Branch Connector deployment, see the following articles:
 - [Deploying Branch Connector with Linux KVM](https://help.zscaler.com/cloud-branch-connector/deploying-branch-connector-linux-kvm)
 
 If you leverage load balancers to distribute traffic to Cloud Connector or Branch Connector, Zscaler recommends using source IP address affinity (2-tuple) hashing.
-
-Zscaler supports only network load balancers and not DNS-based load balancing such as F5 BIG-IP Global Traffic Manager (GTM) between Zscaler Client Connector for VDI and Cloud & Branch Connectors.
 
 The Cloud Connector and Branch Connector instances require only outbound connections to the Zscaler cloud. They do not require any inbound connections to your network from the Zscaler cloud. For user authentication, Zscaler Client Connector for VDI communicates with the Zscaler cloud using TCP/443. It also requires UDP/7443 to be open between the application software and the Cloud Connector or Branch Connector. This is how Zscaler Client Connector for VDI tunnels traffic to the Cloud Connector or Branch Connector. UDP/7443 to the Cloud Connector or Branch Connector and TCP/443 to the Zscaler cloud are required. Additionally, Zscaler Client Connector for VDI connects on TCP 9090 to the Cloud Connector service endpoint for policy updates. To view the outbound access requirements for your specific account, go to the following URL: https://config.zscaler.com/<Zscaler Cloud Name>/cloud-branch-connector.
 
@@ -5697,6 +5814,15 @@ The following best practices apply to AVD:
 - To learn about best practices for Zscaler Client Connector for VDI, see [Downloading Zscaler Client Connector for VDI](https://help.zscaler.com/cloud-branch-connector/downloading-zscaler-client-connector-vdi) and [Customizing Zscaler Client Connector for VDI with Install Options for MSI](https://help.zscaler.com/cloud-branch-connector/customizing-zscaler-client-connector-vdi-install-options-msi).
 
 To learn more about bypasses, see [Configuring VDI Forwarding Profiles](https://help.zscaler.com/cloud-branch-connector/configuring-vdi-forwarding-profiles#AzureIPFQDN).
+
+You can configure Zscaler Endpoint Data Loss Prevention (DLP) with Zscaler Client Connector for VDI to protect your organization from data loss in multisession VDI environments. The Zscaler Client Connector for VDI service enforces Endpoint DLP policies per individual user session.
+
+Endpoint DLP support is in Limited Availability (LA). To enable this feature, contact Zscaler Support.
+
+To learn more, see the following articles:
+
+- [Configuring Endpoint DLP with Zscaler Client Connector for VDI](https://help.zscaler.com/zero-trust-cloud/configuring-endpoint-dlp-zscaler-client-connector-vdi)
+- [Step-by-Step Configuration Guide for Zscaler Endpoint DLP](https://help.zscaler.com/zia/step-by-step-endpoint-dlp)
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -6738,13 +6864,13 @@ To access the CLI via the bastion subnet:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/troubleshooting-zscaler-client-connector-vdi","lastmod":"2026-12-09T00:49Z","nid":"1494866"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/troubleshooting-zscaler-client-connector-vdi","lastmod":"2026-12-16T08:57Z","nid":"1494866"} -->
 ## Troubleshooting Zscaler Client Connector for VDI
 
 - Source: https://help.zscaler.com/zero-trust-cloud/troubleshooting-zscaler-client-connector-vdi
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Client Connector for VDI Management > Troubleshooting Zscaler Client Connector for VDI
-- Last modified: 2026-12-09T00:49Z
+- Last modified: 2026-12-16T08:57Z
 - Summary: Information on various issue that may occur in Zscaler Client Connector for VDI and their solutions.
 
 This article provides troubleshooting information and guidelines for Zscaler Client Connector for Virtual Desktop Infrastructure (VDI) deployment. You can review issues and corresponding solutions for Zscaler Client Connector for VDI. You can export logs by launching Zscaler Client Connector for VDI in Admin mode by clicking on the system tray icon in the bottom right of the screen. The logs are exported and stored in the ZCCVDI logs directory (`%ProgramData%/ZCCVDI`). If you cannot reach a solution, contact Zscaler Support. Additionally, ensure that you bypass services you want to keep local to Microsoft Azure or Citrix. To learn more about bypasses, see [Configuring VDI Forwarding Profiles](https://help.zscaler.com/cloud-branch-connector/configuring-vdi-forwarding-profiles).
@@ -6834,6 +6960,14 @@ The following table lists Zscaler Client Connector for VDI Private Access data p
 | The incorrect application segment is selected in Private Access. | Check the application segment configuration in Private Access to verify that it is correct. |
 | Synthetic IP pool is not included in the VDI forwarding profile. | Ensure that the VDI forwarding policy includes synthetic IP pools in the Include list. |
 | DNS requests are not being received. | Ensure that Cloud Connector is seeing DNS requests and able to match them to the Private Access application or FQDN. To learn more, see [Step-by-Step Configuration Guide for Zscaler Client Connector for VDI](https://help.zscaler.com/cloud-branch-connector/step-step-configuration-guide-zscaler-client-connector-vdi). |
+
+[Image: Registration troubleshooting for Zscaler Client Connector for VDI]
+
+[Image: Authentication troubleshooting for Zscaler Client Connector for VDI]
+
+[Image: ZIA data path troubleshooting for Zscaler Client Connector for VDI]
+
+[Image: ZPA data path for Zscaler Client Connector for VDI]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -6929,7 +7063,7 @@ From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admi
 
 - Source: https://help.zscaler.com/zero-trust-cloud/tunnel-insights-logs-filters
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Analytics & Monitoring > Insights > Logs > Tunnel Insights Logs: Filters
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Analytics & Monitoring > Insights > Logs > Tunnel Insights Logs: Filters
 - Last modified: 2026-12-02T07:12Z
 - Summary: Information on the different filters in the Tunnel Insights logs page in the Zscaler Cloud & Branch Connector Admin Portal.
 
@@ -6956,7 +7090,7 @@ From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admi
 
 - Source: https://help.zscaler.com/zero-trust-cloud/understanding-cloud-branch-connector-software-updates
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Deployment Management for Virtual Devices > Understanding Cloud & Branch Connector Software Updates
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Deployment Management for Virtual Devices > Understanding Cloud & Branch Connector Software Updates
 - Last modified: 2026-11-25T00:58Z
 - Summary: Information on Cloud & Branch Connector software updates within the Zscaler Admin Console.
 
@@ -7283,7 +7417,7 @@ To view the status:
 
 - Source: https://help.zscaler.com/zero-trust-cloud/understanding-cloud-connector-deployments-azure-virtual-machine-scale-sets
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Deployment Management for Virtual Devices > Cloud Connector Deployment Management > Cloud Connector Deployment Management for Azure > Understanding Cloud Connector Deployments with Azure Virtual Machine Scale Sets
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Deployment Management for Virtual Devices > Cloud Connector Deployment Management > Cloud Connector Deployment Management for Azure > Understanding Cloud Connector Deployments with Azure Virtual Machine Scale Sets
 - Last modified: 2026-11-01T23:53Z
 - Summary: Information about Azure Virtual Machine Scale Sets (VMSS) deployment with Zscaler Cloud Connector
 
@@ -7968,7 +8102,7 @@ See image.
 
 - Source: https://help.zscaler.com/zero-trust-cloud/understanding-disaster-recovery
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Administration > Global Profiles > Understanding Disaster Recovery
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Administration > Global Profiles > Understanding Disaster Recovery
 - Last modified: 2026-11-17T14:44Z
 - Summary: Overview information on Disaster Recovery (DR) Gateways with respect to BCC and Global Profiles in Zscaler Admin Console.
 
@@ -8097,7 +8231,7 @@ Zscaler also recommends enabling AWS Gateway Load Balancer (GWLB) cross-zone loa
 
 - Source: https://help.zscaler.com/zero-trust-cloud/understanding-namespaces
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Administration > Cloud Connector Partner Integrations > Understanding Namespaces
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Administration > Cloud Connector Partner Integrations > Understanding Namespaces
 - Last modified: 2026-12-02T06:06Z
 - Summary: Understanding Namespaces for Amazon Web Services and Microsoft Azure Accounts
 
@@ -8154,13 +8288,13 @@ When deploying applications in Azure, you can reuse the same CIDR block in a dep
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/understanding-zero-trust-sd-wan-devices","lastmod":"2026-12-11T13:28Z","nid":"1468276"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/understanding-zero-trust-sd-wan-devices","lastmod":"2026-12-15T11:46Z","nid":"1468276"} -->
 ## Understanding Zero Trust SD-WAN Devices
 
 - Source: https://help.zscaler.com/zero-trust-cloud/understanding-zero-trust-sd-wan-devices
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Branch Connector Management > Deployment Management for Physical Devices > Understanding Zero Trust SD-WAN Devices
-- Last modified: 2026-12-11T13:28Z
+- Last modified: 2026-12-15T11:46Z
 - Summary: Information on Zero Trust SD-WAN Devices for Zscaler Branch Connector.
 
 Enabled by the Zscaler Zero Trust Exchange (ZTE), Zero Trust Software-Defined Wide Area Network (SD-WAN) Devices are hardware devices that use Zero Trust Branch Connectivity to simplify traffic forwarding to Zscaler services. The Zero Trust SD-WAN Device is deployed as a [Zscaler Branch Connector](https://help.zscaler.com/cloud-branch-connector/what-zscaler-branch-connector) virtual machine (VM). It supplies branches and service locations with fast and reliable access to the internet and private applications with a direct-to-cloud architecture.
@@ -8179,7 +8313,7 @@ In non-gateway (one-arm) mode, the Zero Trust SD-WAN Device does not connect dir
 
 Zero Trust SD-WAN Devices are installed in your organization's on-premises locations and are loaded with the required deployment configurations using [Branch Configuration Templates](https://help.zscaler.com/cloud-branch-connector/about-branch-provisioning-template). You can stage the device configuration in the Zscaler Admin Console before a device is powered on and connected to the on-premises location. When your organization is ready for the ZTE to adopt the device, you’ll change the template status from Staged to Ready to Deploy. After an on-site technician powers up the device and provides it with network connectivity, the device software connects to the Zscaler cloud and authenticates itself. After the authentication is successful, the device is provided with its deployment configuration. This simplified method for loading the deployment configuration on on-premises devices is referred to as Zero Touch Provisioning.
 
-To learn more, see[Deploying Zero Trust SD-WAN Devices](https://help.zscaler.com/cloud-branch-connector/deploying-zero-trust-sd-wan-devices) and [Installing Zero Trust SD-WAN Devices](https://help.zscaler.com/cloud-branch-connector/installing-zero-trust-sd-wan-devices).
+To learn more, see [Deploying Zero Trust SD-WAN Devices](https://help.zscaler.com/cloud-branch-connector/deploying-zero-trust-sd-wan-devices) and [Installing Zero Trust SD-WAN Devices](https://help.zscaler.com/cloud-branch-connector/installing-zero-trust-sd-wan-devices).
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -8387,20 +8521,20 @@ The Zero Trust SD-WAN and Branch Connector capabilities are as follows:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/what-zscaler-client-connector-vdi","lastmod":"2026-12-02T07:11Z","nid":"1472116"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/what-zscaler-client-connector-vdi","lastmod":"2026-12-16T11:30Z","nid":"1472116"} -->
 ## What Is Zscaler Client Connector for VDI?
 
 - Source: https://help.zscaler.com/zero-trust-cloud/what-zscaler-client-connector-vdi
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Client Connector for VDI Management > What Is Zscaler Client Connector for VDI?
-- Last modified: 2026-12-02T07:11Z
+- Last modified: 2026-12-16T11:30Z
 - Summary: Information on Zscaler Client Connector for VDI, its key features, and how it works.
 
 Zscaler Client Connector for Virtual Desktop Infrastructure (VDI) is a lightweight Windows application that runs in the user space of the VDI session host to authenticate multiple concurrent users, forward traffic to Zscaler Cloud Connector or Zscaler Branch Connector, and exchange user context within the Cloud Connector or Branch Connector. Using Zscaler Client Connector for VDI, users can get all the benefits of the Zscaler service through granular, policy-based access to internet resources from a single point.
 
 To enable this feature, contact Zscaler Support.
 
-Zscaler Client Connector for VDI allows you to inspect all ports and protocols for multisession, nonpersistent VDI deployments in the public cloud and on-premises service locations. Organizations can apply granular threat- and data-protection policies per individual user session, enabling those organizations to maintain common security policies across all environments.
+Zscaler Client Connector for VDI allows you to inspect all ports and protocols for multisession, nonpersistent VDI deployments in the public cloud and on-premises data centers. Organizations can apply granular threat- and data-protection policies per individual user session, enabling those organizations to maintain common security policies across all environments.
 
 [Image: The Zscaler Client Connector for VDI window with Connectivity, Diagnostics, and More on the left-side navigation and a table showing the Username, Service Status, Authentication Status, Server IP, Client IP, Total Bytes Sent, and Total Bytes Received.]
 
@@ -8409,10 +8543,13 @@ Zscaler Client Connector for VDI allows you to inspect all ports and protocols f
 The following are some key features and benefits of Zscaler Client Connector for VDI:
 
 - **Authentication**: The application supports all authentication mechanisms that the Zscaler service supports.
-- **Remote access**: Users can connect to their VDI from any location.
+- **Remote access**: Users can connect to Zscaler Client Connector for VDI from any location.
 - **Reduced cost**: With processing established on the server, hardware requirements for end devices are significantly lower.
 - **Security**: In a VDI environment, data lives on the server rather than on your end device.
 - **Centralized management**: The centralized format of Zscaler Client Connector for VDI allows for easy updates or configurations for all the virtual desktops within a system.
+- **Endpoint DLP support**: Users can configure Zscaler Endpoint Data Loss Prevention (DLP) with Zscaler Client Connector for VDI to protect their organization from data loss in multisession VDI environments.
+
+Endpoint DLP support is in Limited Availability (LA). To learn more, contact Zscaler Support
 
 ## How Does Zscaler Client Connector for VDI Work?
 
@@ -8705,7 +8842,7 @@ To rack mount the Zero Trust SD-WAN Device 800:
 
 - Source: https://help.zscaler.com/zero-trust-cloud/zero-trust-security-aws-workloads-zscaler-cloud-connector
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Reference Architecture > Zero Trust Security for AWS Workloads with Zscaler Cloud Connector
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Reference Architecture > Zero Trust Security for AWS Workloads with Zscaler Cloud Connector
 - Last modified: 2026-11-01T23:53Z
 - Summary: The Zero Trust Security for Amazon Web Services (AWS) Workloads with Zscaler Cloud Connector reference architecture guide that steers you through the architecture process, and provides technical deep dives into specific platform functionality and integrations.
 

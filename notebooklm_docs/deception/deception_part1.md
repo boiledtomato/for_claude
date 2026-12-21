@@ -1,7 +1,7 @@
 # Zscaler Help — Zscaler Deception (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-14 18:01 UTC
+Generated: 2026-12-21 09:35 UTC
 Articles in this file: 295
 
 ---
@@ -636,13 +636,13 @@ On the Deception Strategy page (Miragemaker > Strategy Builder > Deception Strat
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/deception/about-decoy-connectors","lastmod":"2026-12-08T02:09Z","nid":"1545665"} -->
+<!-- ZS-ARTICLE {"url":"/deception/about-decoy-connectors","lastmod":"2026-12-18T06:09Z","nid":"1545665"} -->
 ## About Decoy Connectors 
 
 - Source: https://help.zscaler.com/deception/about-decoy-connectors
 - Product: Deception
 - Path: Deception Help > Settings > Topology > Decoy Connectors > About Decoy Connectors 
-- Last modified: 2026-12-08T02:09Z
+- Last modified: 2026-12-18T06:09Z
 - Summary: Information on Decoy Connectors and the Decoy Connectors page within the Zscaler Deception Admin Portal.
 
 [Watch a video on Adding and Connecting Decoy Connectors.](https://fast.wistia.net/embed/iframe/u6tiabaqnr)
@@ -667,6 +667,8 @@ On the Decoy Connectors page (Settings > Topology > Decoy Connectors), you can d
   - [Microsoft Hyper-V](https://help.zscaler.com/deception/decoy-connector-deployment-guide-microsoft-hyper-v)
   - [Microsoft Azure](https://help.zscaler.com/deception/decoy-connector-deployment-guide-microsoft-azure)
   - [Amazon Web Services (AWS)](https://help.zscaler.com/deception/decoy-connector-deployment-guide-aws)
+  - [Nutanix AHV](https://help.zscaler.com/deception/decoy-connector-deployment-guide-nutanix-ahv)
+  - Linux (refer to the Linux documentation for more information)
 2. [Add a Decoy Connector to the Deception Admin Portal](https://help.zscaler.com/deception/adding-connecting-decoy-connector-admin-portal).
 3. View a list of all deployed Decoy Connectors. For each deployed Decoy Connector, you can see:
   - **Name**: The name of the Decoy Connector. The following icons indicate the connection status of the Decoy Connector with the Deception Admin Portal:
@@ -678,10 +680,10 @@ On the Decoy Connectors page (Settings > Topology > Decoy Connectors), you can d
   - **Management IP**: The management IP of the Decoy Connector.
   - **Last Connected Time**: The time when the Decoy Connector was last connected to the Deception Admin Portal.
 4. Perform one of the following actions:
-  - [Obtain recovery and diagnostic credentials for a Decoy Connector](https://help.zscaler.com/deception/obtaining-decoy-connector-recovery-and-diagnostics-credentials).
-  - [Reboot a Decoy Connector](https://help.zscaler.com/deception/rebooting-decoy-connector).
-  - [Edit or delete a Decoy Connector](https://help.zscaler.com/deception/editing-or-deleting-decoy-connector).
-5. [View update logs](https://help.zscaler.com/deception/viewing-decoy-connector-update-logs) and [download the debug logs](https://help.zscaler.com/deception/downloading-decoy-connector-debug-logs) for a Decoy Connector.
+  - [Obtain recovery and diagnostic credentials for a Decoy Connector](https://help.zscaler.com/deception/managing-decoy-connectors#obtain-decoy-connector-recovery).
+  - [Reboot a Decoy Connector](https://help.zscaler.com/deception/managing-decoy-connectors#reboot).
+  - [Edit or delete a Decoy Connector](https://help.zscaler.com/deception/managing-decoy-connectors#edit-delete).
+5. [View update logs](https://help.zscaler.com/deception/managing-decoy-connectors#view-logs) and [download the debug logs](https://help.zscaler.com/deception/managing-decoy-connectors#download-logs) for a Decoy Connector.
 
 [Image: About the Decoy Connectors page]
 <!-- /ZS-ARTICLE -->
@@ -1327,13 +1329,13 @@ On the Orchestrate menu, you can do the following:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/deception/about-orchestration-rules","lastmod":"2026-11-17T20:49Z","nid":"1545810"} -->
+<!-- ZS-ARTICLE {"url":"/deception/about-orchestration-rules","lastmod":"2026-12-18T05:27Z","nid":"1545810"} -->
 ## About Orchestration Rules
 
 - Source: https://help.zscaler.com/deception/about-orchestration-rules
 - Product: Deception
 - Path: Deception Help > Orchestrate  > Orchestration Rules > About Orchestration Rules
-- Last modified: 2026-11-17T20:49Z
+- Last modified: 2026-12-18T05:27Z
 - Summary: Information about the orchestration rules in the Zscaler Deception Admin Portal.
 
 Zscaler Deception allows you to create orchestration rules using queries and conditions to take immediate actions when events with threats are detected.
@@ -1341,7 +1343,7 @@ Zscaler Deception allows you to create orchestration rules using queries and con
 Orchestration rules provide the following benefits and enable you to:
 
 - Automate tagging, deleting, or marking events as safe.
-- Configure alert notifications about attackers to specific users via emails, phone calls with voice messages, and text messages.
+- Configure alert notifications about attackers to specific users via emails.
 - Automate containment of attacks in response to detections using integration with other third-party solutions.
 
 Each event that is generated in the Zscaler Deception Admin Portal runs through the orchestration rule pipeline. When an event matches the conditions of the rule, the corresponding actions are taken.
@@ -3681,13 +3683,13 @@ To delete a web server banner:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/deception/configuring-browser-lures","lastmod":"2026-12-07T05:09Z","nid":"1545697"} -->
+<!-- ZS-ARTICLE {"url":"/deception/configuring-browser-lures","lastmod":"2026-12-14T07:22Z","nid":"1545697"} -->
 ## Configuring Browser Lures
 
 - Source: https://help.zscaler.com/deception/configuring-browser-lures
 - Product: Deception
 - Path: Deception Help > Deceive  > Landmine Decoys > Policies > Configuring Browser Lures
-- Last modified: 2026-12-07T05:09Z
+- Last modified: 2026-12-14T07:22Z
 - Summary: How to configure landmine policies to deploy various browser lures on endpoints.
 
 The Browser Lures module enables you to add decoy credentials, cookies, and bookmarks to browsers such as Google Chrome (Windows, macOS, and Linux), Mozilla Firefox (Windows and Linux only), and Microsoft Edge (Windows only) on endpoints.
@@ -11175,13 +11177,13 @@ After the Decoy Connector management network is configured, you must [add the De
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/deception/deploying-endpoint-deception-zscaler-client-connector-windows","lastmod":"2026-12-10T20:45Z","nid":"1545800"} -->
+<!-- ZS-ARTICLE {"url":"/deception/deploying-endpoint-deception-zscaler-client-connector-windows","lastmod":"2026-12-15T06:25Z","nid":"1545800"} -->
 ## Deploying Endpoint Deception with Zscaler Client Connector for Windows
 
 - Source: https://help.zscaler.com/deception/deploying-endpoint-deception-zscaler-client-connector-windows
 - Product: Deception
 - Path: Deception Help > Deceive  > Landmine Decoys > Endpoint Deception With Zscaler Client Connector > Deploying Endpoint Deception with Zscaler Client Connector for Windows
-- Last modified: 2026-12-10T20:45Z
+- Last modified: 2026-12-15T06:25Z
 - Summary: How to deploy endpoint deception with Zscaler Client Connector for Windows.
 
 If your organization is provisioned for Internet & SaaS (ZIA), you can deploy endpoint deception capabilities on Microsoft Windows machines using Zscaler Client Connector.
@@ -16016,13 +16018,13 @@ The illusionblack.com cloud represents all clouds, and updates to specific cloud
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/deception/release-upgrade-summary-2026","lastmod":"2026-12-07T07:03Z","nid":"1545992"} -->
+<!-- ZS-ARTICLE {"url":"/deception/release-upgrade-summary-2026","lastmod":"2026-12-14T21:00Z","nid":"1545992"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/deception/release-upgrade-summary-2026
 - Product: Deception
 - Path: Deception Help > Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-12-07T07:03Z
+- Last modified: 2026-12-14T21:00Z
 - Summary: Zscaler Deception release summary for updates deployed in 2026.
 
 This article provides a summary of all new features and enhancements for Zscaler Deception.
@@ -17221,13 +17223,13 @@ To test the Netmonastery DNIF SIEM integration, access a decoy and generate aler
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/deception/siem-configuration-guide-splunk","lastmod":"2026-12-11T04:09Z","nid":"1545782"} -->
+<!-- ZS-ARTICLE {"url":"/deception/siem-configuration-guide-splunk","lastmod":"2026-12-13T18:27Z","nid":"1545782"} -->
 ## SIEM Configuration Guide for Splunk Enterprise and Cloud Platform
 
 - Source: https://help.zscaler.com/deception/siem-configuration-guide-splunk
 - Product: Deception
 - Path: Deception Help > Orchestrate  > SIEM Integrations > SIEM Configuration Guide for Splunk Enterprise and Cloud Platform
-- Last modified: 2026-12-11T04:09Z
+- Last modified: 2026-12-13T18:27Z
 - Summary: How to configure a Service Connector to forward events or audit logs to the Splunk SIEM.
 
 This article provides information on prerequisites and how to configure a Service Connector to forward events or audit logs to the Splunk security information and event management (SIEM) solution.

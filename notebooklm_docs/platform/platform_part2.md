@@ -1,8 +1,8 @@
 # Zscaler Help — Unified Platform / Admin / Logs (part 2)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-14 18:01 UTC
-Articles in this file: 181
+Generated: 2026-12-21 09:35 UTC
+Articles in this file: 182
 
 ---
 
@@ -116,6 +116,32 @@ The following table shows the default functions for commonly used fields:
 | --- | --- | --- | --- | --- |
 | [Image: Date icon] | First Seen (for all entity types) | MIN | The earliest date value | Finding First Seen |
 | [Image: Date icon] | Last Seen (for all entity types) | MAX | Themost recent date value | Asset Last Seen |
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/unified/bookmarking-page","lastmod":"2026-12-17T13:58Z","nid":"1548199"} -->
+## Bookmarking a Page
+
+- Source: https://help.zscaler.com/unified/bookmarking-page
+- Product: Getting Started with Zscaler
+- Path: Getting Started with Zscaler > Getting Started with Experience Center > Experience Center Set Up, Onboarding, & Access > Zscaler Admin Console Access & Navigation > Bookmarking a Page
+- Last modified: 2026-12-17T13:58Z
+- Summary: How to bookmark a page in Zscaler Admin Console.
+
+To help you quickly navigate to Zscaler Admin Console pages that you visit frequently, you can bookmark pages and access them later from the top navigation.
+
+To bookmark a page in Zscaler Admin Console:
+
+1. Navigate to a page you visit frequently and click the **Bookmark**icon. See image.
+2. (Optional) In the pop-up window that appears, give the bookmark a name.
+3. Click **Save**.
+
+To access the bookmark later, click the **Bookmarks**icon in the top navigation and select the bookmark from the pop-up menu. To remove a bookmark, go to the page, then click the **Bookmark**icon. In the pop-up window that appears, click **Remove**.
+
+[Image: Bookmarking a page]
+
+[Image: Bookmark icon]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -13935,13 +13961,13 @@ If a source behaves unexpectedly, you can also review audit logs to track change
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/deploying-outegration-configurations","lastmod":"2026-12-13T06:06Z","nid":"1545218"} -->
+<!-- ZS-ARTICLE {"url":"/unified/deploying-outegration-configurations","lastmod":"2026-12-20T06:06Z","nid":"1545218"} -->
 ## Deploying Outegration Configurations
 
 - Source: https://help.zscaler.com/unified/deploying-outegration-configurations
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Data Sources, Outegrations, & Data Management > Outegration Configuration > Deploying Outegration Configurations
-- Last modified: 2026-12-13T06:06Z
+- Last modified: 2026-12-20T06:06Z
 - Summary: Information about deploying outegration configuration in the Agentic Security Operations Platform.
 
 The Agentic Security Operations Platform (Agentic SecOps Platform) enables you to send security findings, alerts, remediation tasks, and operational context to a wide array of external tools, including ticketing systems, work management platforms, cloud storage services, streaming platforms, and other third-party systems. Connecting these external destinations to your account establishes outbound workflows that move Agentic SecOps Platform data and actions into the systems where security, IT, and engineering teams already work.
@@ -16192,13 +16218,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/managing-user-roles","lastmod":"2026-11-04T13:22Z","nid":"1545214"} -->
+<!-- ZS-ARTICLE {"url":"/unified/managing-user-roles","lastmod":"2026-12-15T14:14Z","nid":"1545214"} -->
 ## Managing User Roles
 
 - Source: https://help.zscaler.com/unified/managing-user-roles
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Agentic Security Operations Platform Administration > Account Management > User Management > Managing User Roles
-- Last modified: 2026-11-04T13:22Z
+- Last modified: 2026-12-15T14:14Z
 - Summary: How to assign and manage user roles in the Agentic Security Operations Platform (Agentic SecOps Platform).
 
 User roles control access to features and actions within the Agentic Security Operations Platform (Agentic SecOps Platform). After [creating users](https://help.zscaler.com/unified/creating-managing-users) in your account, you can assign roles to define their access and permissions within the system.
@@ -16215,6 +16241,8 @@ When managing roles, you can perform the following actions:
 - Remove Roles
 
 You can assign a role to users to grant them specific permissions and access within the system.
+
+If you are subscribed to Authentication Service, you can only assign roles to admins from Authentication Service. To learn more, see [About Administrative Entitlements](https://help.zscaler.com/zidentity/about-administrative-entitlements).
 
 To assign a role to users:
 
@@ -16904,13 +16932,13 @@ Review the information and click **Next**to continue.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/ranges-limitations","lastmod":"2026-12-09T14:30Z","nid":"1543658"} -->
+<!-- ZS-ARTICLE {"url":"/unified/ranges-limitations","lastmod":"2026-12-16T13:06Z","nid":"1543658"} -->
 ## Ranges & Limitations
 
 - Source: https://help.zscaler.com/unified/ranges-limitations
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Experience Center > Experience Center Set Up, Onboarding, & Access > Zscaler Admin Console Access & Navigation > Ranges & Limitations
-- Last modified: 2026-12-09T14:30Z
+- Last modified: 2026-12-16T13:06Z
 - Summary: Information about product and feature ranges and limitations.
 
 This article lists the ranges and limitations of rules, policies, fields, and other features. All values are per organization unless noted otherwise.
@@ -17544,6 +17572,14 @@ The following table shows the ranges and limitations for Cloud Connector managem
 | Cloud Connector M-Tunnel Requests | 200 M-Tunnels per second The 200 M-Tunnels per second limit can be changed. To learn more, contact Zscaler Support. |
 | Workload Groups | 64 workload groups |
 
+### Extranet
+
+The following table shows the ranges and limitations for [Extranet Application Support](https://help.zscaler.com/zia/understanding-extranet-application-support):
+
+| Feature | Limit |
+| --- | --- |
+| Extranet Client | 4,000 applications and 4,000 application segments Client forwarding policies must be used to forward applications to the extranet client. If the configured applications or application segments exceed these limits, Zscaler evaluates only the first 4,000 applications and 4,000 application segments for the extranet client. |
+
 ### Identity Management
 
 The following table shows the ranges and limitations for identity management:
@@ -18126,13 +18162,13 @@ The service automatically activates an admin's saved changes if the admin:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/searching-viewing-recently-accessed-admin-console","lastmod":"2026-12-10T09:06Z","nid":"1544586"} -->
+<!-- ZS-ARTICLE {"url":"/unified/searching-viewing-recently-accessed-admin-console","lastmod":"2026-12-17T11:32Z","nid":"1544586"} -->
 ## Searching and Viewing Recently Accessed Pages in the Zscaler Admin Console
 
 - Source: https://help.zscaler.com/unified/searching-viewing-recently-accessed-admin-console
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Experience Center > Experience Center Set Up, Onboarding, & Access > Zscaler Admin Console Access & Navigation > Searching and Viewing Recently Accessed Pages in the Zscaler Admin Console
-- Last modified: 2026-12-10T09:06Z
+- Last modified: 2026-12-17T11:32Z
 - Summary: How to search in the Zscaler Admin Console.
 
 To help you navigate faster, you can search for pages and see recently accessed pages in the Zscaler Admin Console. Search results include Zscaler Admin Console pages (except for items in the Help menu) and do not include:
@@ -18422,13 +18458,13 @@ To pin an app to the top navigation bar, click the **App Menu** icon, then click
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/signing-zscaler-admin-console","lastmod":"2026-12-10T12:24Z","nid":"1543573"} -->
+<!-- ZS-ARTICLE {"url":"/unified/signing-zscaler-admin-console","lastmod":"2026-12-17T12:17Z","nid":"1543573"} -->
 ## Signing in to the Zscaler Admin Console
 
 - Source: https://help.zscaler.com/unified/signing-zscaler-admin-console
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Experience Center > Experience Center Set Up, Onboarding, & Access > Zscaler Admin Console Access & Navigation > Signing in to the Zscaler Admin Console
-- Last modified: 2026-12-10T12:24Z
+- Last modified: 2026-12-17T12:17Z
 - Summary: How to sign in to and navigate the Zscaler Admin Console, the unified user interface for Experience Center.
 
 The Zscaler Admin Console is the unified user interface for Experience Center (i.e., console.zscaler.com).
@@ -18467,7 +18503,9 @@ The Zscaler Admin Console includes the following items at the top of the page:
 
 See image.
 
-- Click the navigation menu to access pages throughout the Zscaler Admin Console. [Image: Navigation Menu] You can also see the pages that you have navigated to most recently by clicking **Recently Accessed** to the left of the **Search menu**. See image.
+- Click the navigation menu to access pages throughout the Zscaler Admin Console. [Image: Navigation Menu]
+- Click the **Bookmarks**icon to see the list of pages you have saved as bookmarks. To learn more, see [Bookmarking a Page](https://help.zscaler.com/unified/bookmarking-page). See image.
+- Click the **Recently Accessed** icon to see the pages to which you have most recently navigated. See image.
 - Use the **Search menu** to locate pages within the Zscaler Admin Console user interface. To learn more, see [Searching and Viewing Recently Accessed Pages in the Zscaler Admin Console](https://help.zscaler.com/unified/searching-viewing-recently-accessed-admin-console).
 - Click the **Wand** icon to display ZAgent. To learn more, see [About ZAgent](https://help.zscaler.com/unified/about-zagent).
 - Click the **Help** icon to display context-sensitive help on the **Page Help** tab. You can also open any article in a new tab. Technical documentation includes, but is not limited to, overview, configuration, and deployment information. All technical documentation is also accessible from the [Zscaler Help Portal](https://help.zscaler.com). See image. Click the**Tools & Resources**tab to access these additional resources: See image.
@@ -18498,6 +18536,8 @@ When the navigation menu is selected, the following top-level categories are dis
 - **Data Explorer** - This section includes insights, logs (i.e., log streaming, event logs, audit logs, etc.), and other log-related settings for various Zscaler services.
 
 You can also access, via SSO, the **AI Security** admin portal and the **Service Portal** for Authentication Service.
+
+[Image: Bookmarks menu in the Zscaler Admin Console]
 
 [Image: Recently Accessed pages in the Zscaler Admin Console]
 

@@ -1,7 +1,7 @@
 # Zscaler Help — API / SDK (part 4)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-14 18:01 UTC
+Generated: 2026-12-21 09:35 UTC
 Articles in this file: 42
 
 ---
@@ -5242,23 +5242,23 @@ Updates the password for a specific user
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/using-zscaler-microsegmentation-api","lastmod":"2026-04-28T07:06Z","nid":"1532646"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/using-zscaler-microsegmentation-api","lastmod":"2026-12-13T20:02Z","nid":"1532646"} -->
 ## Using Zscaler Microsegmentation API
 
 - Source: https://help.zscaler.com/legacy-apis/using-zscaler-microsegmentation-api
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > Microsegmentation API > Using Zscaler Microsegmentation API
-- Last modified: 2026-04-28T07:06Z
+- Last modified: 2026-12-13T20:02Z
 - Summary: How to access the Microsegmentation API via the OneAPI GraphQL gateway.
 
-The Microsegmentation API is available via the GraphQL API endpoint accessible via the OneAPI Gateway. A single endpoint allows clients to query multiple data domains relevant to Microsegmentation (e.g., agents, agent groups, versions, connection status, metadata).
+The Microsegmentation API is available via the GraphQL API endpoint accessible via the OneAPI Gateway. A single endpoint allows clients to query multiple data domains relevant to Microsegmentation (e.g., agents, agent groups, versions, connection status, metadata). For supported policy operations, the API also provides a concurrency control token (`policyVersion`) to prevent concurrent administrators from overwriting one another’s changes. To learn more, see [Microsegmentation API GraphQL Schema Reference](https://help.zscaler.com/legacy-apis/microsegmentation-api-graphql-schema-reference).
 
 ### Prerequisites
 
 To use the Microsegmentation API, ensure the following:
 
 - [Create an API client](https://help.zscaler.com/zidentity/adding-api-client) with the appropriate role that can access the Microsegmentation APIs.
-- Enable and provision [Microsegmentation](https://help.zscaler.com/zpa/what-is-microsegmentation) in your Zscaler Private Access (ZPA) tenant.
+- Enable and provision [Microsegmentation](https://help.zscaler.com/zpa/what-is-microsegmentation) in your Private Access (ZPA) tenant.
 
 ### Endpoints
 
@@ -5281,7 +5281,7 @@ To configure authentication for the Microsegmentation API:
   3. Under **Configure New Token**, enter token details:
     1. **Token Name**: Enter any name for the token.
     2. **Grant Type**: Select **Client Credentials** from the drop-down menu.
-    3. **Access Token URL**: Enter the Authentication Service access token URL, `<Authentication Service tenant domain>/oauth2/v1/token>`. For example, `https://acme.zsloginbeta.net/oauth2/v1/token`
+    3. **Access Token URL**: Enter the Authentication Service access token URL, `<Authentication Service tenant domain>``/oauth2/v1/token`. For example, `https://acme.zsloginbeta.net/oauth2/v1/token`
     4. **Client ID**: Enter the Client ID from API client creation.
     5. **Client Secret**: Enter the Client Secret from API client creation.
     6. **Scope**: Enter the multiple scopes of access separated by a space.
@@ -5300,22 +5300,22 @@ The GraphQL API schema is generally self-documenting and can be loaded into your
 
 #### Using Postman Introspection (Recommended)
 
-The preferred method is to utilize the built-in introspection feature within the Postman client to retrieve the schema, as it automatically uses the preconfigured authentication credentials.
+The preferred method is to use the built-in introspection feature within the Postman client to retrieve the schema, as it automatically uses the preconfigured authentication credentials.
 
-After you have configured the endpoint URL and authentication as described in the earlier section, the Postman can use these credentials to automatically fetch the schema.
+After you have configured the endpoint URL and authentication as described in the Setting Up Authentication in Postman section, Postman can use these credentials to automatically fetch the schema.
 
 To obtain the schema using introspection:
 
 1. In your Postman GraphQL request, select the **Schema** tab.
 2. Select the option to **Use GraphQL Introspection**.
 
-The Postman loads the schema in the schema explorer and enables query auto-completion.
+Postman loads the schema in the schema explorer and enables query auto-completion.
 
 #### Alternative Method
 
 Alternatively, you can fetch or download the schema directly.
 
-These methods require a valid authorization header in the request, else the request would fail with a `403 Forbidden` error.
+These methods require a valid authorization header in the request. Otherwise, the request fails with a `403 Forbidden` error.
 
 To get the schema manually, use any of the following methods:
 
@@ -5332,7 +5332,7 @@ You are required to set the User-Agent header in this format:
 
 For example, `ACME/acme-insights-app/1.0.1 (iPhone; iOS 15.4) Region=US`
 
-### Creating GraphQL Queries (Examples)
+### Creating GraphQL Queries Examples
 
 After importing the schema, you can build queries. Postman allows you to create a GraphQL query visually by selecting the checkboxes and providing appropriate values in the text inputs, as well as selecting fields to be present in the response.
 
@@ -5340,8 +5340,8 @@ After importing the schema, you can build queries. Postman allows you to create 
 
 To create a query for fetching page 2 of agent group results with up to 10 records per page, for customer ID `97531` that matches the search term `doc`, ordered by `createdDate` in ascending order with the group description, admin region, and admin status:
 
-1. Select **AgentGroups**.
-2. Set the following arguments values in the query:
+1. Select **agentGroups**.
+2. Set the following argument values in the query:
   - customerId: `97531`
   - page: `2`
   - pageSize: `10`
@@ -5349,8 +5349,8 @@ To create a query for fetching page 2 of agent group results with up to 10 recor
   - sort: `createdDate`
   - sortDir: `ASC`
 3. GraphQL allows selecting the exact fields that should be part of the response. Select an entry and the fields that must be part of the entry. For example, select **description**, **adminRegion**, and **adminStatus**.
-4. Limit the number of returned nodes using **pageSize** and **pageNumber**.
-5. Click **Query** next to the URL field to make the request and fetch the response, which you can see in the response tab.
+4. Limit the number of returned nodes using **pageSize** and **page**.
+5. Click **Query** next to the URL field to make the request and fetch the response, which appears in the **Response** tab.
 
 See image.
 
@@ -5364,35 +5364,197 @@ Click **Query** at the top-right of the query panel to make a request. The respo
 
 See image.
 
+### Managing Policy Mutations with Optimistic Concurrency Control
+
+When multiple administrators edit the same customer's Microsegmentation policy configuration concurrently, saves based on stale data can overwrite another administrator's changes. To prevent lost updates, the Microsegmentation API supports optimistic concurrency control using a shared customer-level `policyVersion` token across policy rules, perimeter policy rules, resource groups with perimeters, and recommended policies.
+
+#### Key Principles
+
+To prevent lost updates when modifying policies via the API, the following four-step workflow is implemented:
+
+- 1. Read the Current Policy Version
+- 2. Store the `policyVersion`
+- 3. Perform the Mutation with `policyVersion`
+- 4. Handle Conflicts
+
+#### Best Practices
+
+1. **Always include**`**policyVersion**`**in mutations:** When optimistic concurrency control is enabled for your tenant, mutations without `policyVersion` are rejected with a `400 Bad Request` error.
+2. **Use the latest**`**policyVersion**`**:** Always pass the `policyVersion` from the most recent read or mutation operation rather than a cached value.
+3. **Update**`**policyVersion**`**after successful mutations:** Use the updated `policyVersion` returned by a successful mutation for subsequent operations, or re-fetch the list and store the new `policyVersion`.
+4. **Share a single version for bulk operations:** When calling `managePolicies`, the entire bulk operation uses a single `policyVersion`token.
+5. **Handle conflicts:** Implement refresh-and-retry logic when a client receives a `409 Conflict` error.
+
+Query the relevant policy, perimeter policy, recommended policy, or resource group endpoint and include `policyVersion` in the selection set.
+
+**Example Query** (`GetPolicyRules`):
+
+```
+query GetPolicyRules($customerId: ID!) {
+  policyRules(customerId: $customerId) {
+    nodes {
+      id
+      name
+      action
+      priority
+    }
+    pageInfo {
+      hasNextPage
+      hasPreviousPage
+    }
+    policyVersion
+  }
+}
+```
+
+**Variables**:
+
+```
+{
+  "customerId": "12345"
+}
+```
+
+**Response**:
+
+```
+{
+  "data": {
+    "policyRules": {
+      "nodes": [
+        {
+          "id": "rule-1",
+          "name": "Allow HTTPS",
+          "action": "ALLOW",
+          "priority": 100
+        }
+      ],
+      "pageInfo": {
+        "hasNextPage": false,
+        "hasPreviousPage": false
+      },
+      "policyVersion": "42"
+    }
+  }
+}
+```
+
+Extract and store the `policyVersion` value (e.g., `"42"`) from the read response.
+
+Include the stored `policyVersion` token in the mutation request, and capture the incremented `policyVersion` returned in the response.
+
+**Example Mutation** (`PolicyRuleUpdate`):
+
+```
+mutation PolicyRuleUpdate(
+  $customerId: ID!,
+  $id: String!,
+  $policyRuleUpdateInput: PolicyRuleUpdateInput!,
+  $policyVersion: String
+) {
+  policyRuleUpdate(
+    customerId: $customerId
+    id: $id
+    policyRuleUpdateInput: $policyRuleUpdateInput
+    policyVersion: $policyVersion
+  ) {
+    policyRule {
+      id
+      name
+      action
+      priority
+    }
+    policyVersion
+  }
+}
+```
+
+**Example Request**:
+
+```
+mutation UpdatePolicyRule {
+  policyRuleUpdate(
+    customerId: "12345"
+    id: "rule-1"
+    policyRuleUpdateInput: {
+      name: "Allow HTTPS (Updated)"
+      priority: 150
+    }
+    policyVersion: "42"
+  ) {
+    policyRule {
+      id
+      name
+      priority
+    }
+    policyVersion
+  }
+}
+```
+
+**Response (Success)**:
+
+```
+{
+  "data": {
+    "policyRuleUpdate": {
+      "policyRule": {
+        "id": "rule-1",
+        "name": "Allow HTTPS (Updated)",
+        "priority": 150
+      },
+      "policyVersion": "43"
+    }
+  }
+}
+```
+
+If the client receives a `409 Conflict` error, another administrator or session has modified the customer's policy configuration since the last read. To learn more, see [Microsegmentation API GraphQL Schema Reference](https://help.zscaler.com/legacy-apis/microsegmentation-api-graphql-schema-reference#error).
+
+To recover from the conflict, perform the following steps:
+
+1. Re-fetch the current data (see 1. Read the Current Policy Version).
+2. Update the local state with the latest `policyVersion`.
+3. Re-apply the changes to the refreshed data.
+4. Retry the mutation (see 3. Perform the Mutation with `policyVersion`) using the refreshed `policyVersion`.
+
 ```
 query AgentGroups {
-    agentGroups(customerId: "97531", page: 18) {
-        nodes {
-            adminStatus
-            adminVPC
-            agentCount
-        }
+  agentGroups(customerId: "97531", page: 1, pageSize: 10) {
+    nodes {
+      id
+
+      adminStatus
+      adminVPC
+      agentCount
     }
-    agentVersionStatistics(customerId: "97531") {
-        agentVersions {
-            version
-        }
+  }
+  agentVersionStatistics(customerId: "97531") {
+    agentVersions {
+      version
     }
-    agents(customerId: "97531", page: 18) {
-        nodes {
-            agentGroupAdminStatus
-            agentGroupName
-        }
+  }
+  agents(customerId: "97531", page: 1, pageSize: 10) {
+    nodes {
+      id
+
+      agentGroupName
+      agentGroupAdminStatus
     }
-    policyRules(customerId: "97531") {
-        nodes {
-            action
-            creationTime
-            appZoneScopes {
-                appZoneName
-            }
-        }
+  }
+  policyRules(customerId: "97531") {
+    nodes {
+      id
+
+      action
+      creationTime
+      appZoneScopes {
+        appZoneName
+      }
     }
+    policyVersion
+
+  }
 }
 ```
 

@@ -1,8 +1,8 @@
 # Zscaler Help — Other (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-14 18:01 UTC
-Articles in this file: 82
+Generated: 2026-12-21 09:35 UTC
+Articles in this file: 83
 
 ---
 
@@ -674,13 +674,13 @@ To create a custom incident:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/agentic-soc/customizing-alert-and-incident-detail-pages","lastmod":"2026-12-04T13:12Z","nid":"1534217"} -->
+<!-- ZS-ARTICLE {"url":"/agentic-soc/customizing-alert-and-incident-detail-pages","lastmod":"2026-12-16T15:56Z","nid":"1534217"} -->
 ## Customizing Incident and Alert Detail Pages
 
 - Source: https://help.zscaler.com/agentic-soc/customizing-alert-and-incident-detail-pages
 - Product: Agentic SOC
 - Path: Agentic SOC Help > Incidents & Alerts > Customizing Incident and Alert Detail Pages
-- Last modified: 2026-12-04T13:12Z
+- Last modified: 2026-12-16T15:56Z
 - Summary: How to customize the incident and alert detail pages in Zscaler Agentic SOC.
 
 Agentic SOC provides a default view with important alert and incident details, but you can customize the default configuration or create new configurations. The tiles on the page (e.g., Details, Entities) appear as tabs on the detail pages for both incidents and alerts. To help make Agentic SOC incident and alert data easier to parse, you can customize the detail pages you see when you click an incident on the [Incidents page](https://help.zscaler.com/agentic-soc/about-incidents) or an alert on the [Alerts page](https://help.zscaler.com/agentic-soc/about-alerts).
@@ -812,13 +812,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/agentic-soc/release-upgrade-summary-2026","lastmod":"2026-12-09T06:37Z","nid":"1534331"} -->
+<!-- ZS-ARTICLE {"url":"/agentic-soc/release-upgrade-summary-2026","lastmod":"2026-12-19T10:35Z","nid":"1534331"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/agentic-soc/release-upgrade-summary-2026
 - Product: Agentic SOC
 - Path: Agentic SOC Help > 	Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-12-09T06:37Z
+- Last modified: 2026-12-19T10:35Z
 - Summary: Agentic SOC Release Upgrade Summary for service updates deployed in 2026.
 
 This article provides a summary of all new features and enhancements for Agentic SOC.
@@ -888,39 +888,20 @@ When viewing an incident or alert, you can run a [playbook](https://help.zscaler
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/agentic-soc/taking-action-incidents","lastmod":"2026-11-11T08:55Z","nid":"1546684"} -->
+<!-- ZS-ARTICLE {"url":"/agentic-soc/taking-action-incidents","lastmod":"2026-12-16T15:44Z","nid":"1546684"} -->
 ## Taking Action on Incidents
 
 - Source: https://help.zscaler.com/agentic-soc/taking-action-incidents
 - Product: Agentic SOC
 - Path: Agentic SOC Help > Incidents & Alerts > Incidents > Taking Action on Incidents
-- Last modified: 2026-11-11T08:55Z
+- Last modified: 2026-12-16T15:44Z
 - Summary: How to take action on Agentic SOC incidents.
 
 Within the MITRE ATT&CK framework, taking action on an incident is the key operational transition from investigation to resolution. After an agentic investigation or triage completes, security analysts and AI agents respond by setting investigation verdicts, updating the status, and configuring automated response actions.
 
-## Setting the Verdict
-
-The verdict reflects the final conclusion of an incident's investigation.
-
-To view or set the verdict:
-
-1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform), click **Agentic SOC**.
-2. In the left-side navigation, click **Incidents**.
-3. Click an incident. The **Incident Detail**page appears. The verdict is located in the top-left region of the page. See image.
-
-Analysts and agents can set the following verdicts:
-
-- **Benign**: The incident is confirmed to pose no security risk or was successfully blocked inline by existing controls (e.g., ZIA inline policy block).
-- **False Positive**: The incident is determined to be a benign event or authorized activity incorrectly flagged as a security threat.
-- **Inconclusive**: The incident is unable to be assigned a definitive conclusion automatically due to insufficient telemetry or data access constraints, requiring human analyst follow-up.
-- **Malicious**: The incident is a confirmed security threat requiring active remediation or containment workflows.
-- **Suspicious**: The incident is flagged with potential threat indicators requiring specialized human expertise to validate due to domain-specific complexity.
-- **True Positive**: The incident is a verified security event where the flagged malicious or unauthorized activity accurately represents a real security risk.
-
 ## Updating the Status
 
-The incident status is used to track updates to the investigation.
+The status is used to track updates to the incident's investigation.
 
 To update the status:
 
@@ -930,15 +911,42 @@ To update the status:
 
 Analysts and AI agents can set the following statuses:
 
-- **Discovered**: The incident was first identified via a series of alerts before any investigation has begun.
-- **Opened**: An analyst has begun actively investigating the incident.
-- **Acknowledged**: The incident has been reviewed and confirmed to be a legitimate issue requiring further action.
-- **Not Remediated**:
-  - **Testing**: The activity was performed as part of explicit security testing, such as penetration testing.
-  - **False Positive**: The incident was investigated and determined not to be a security threat.
-  - **Authorized Activity**: The activity under investigation was necessary for a valid job function.
-- **Confirmed**: The incident is closed and the assigned verdict is confirmed to be correct.
-- **Closed**: The incident is closed without passing judgment on the assigned verdict.
+- **New**:
+  - **Ready to Investigate**: The incident has been created and is awaiting initial review, triage, or assignment. No investigation activity has started yet.
+- **In Progress**:
+  - **Investigating**: An analyst is actively examining available evidence, validating the alert or report, determining scope and impact, and assessing whether the activity is benign, suspicious, or malicious.
+- **Needs Follow-up:**
+  - **Needs Follow-up (Inconclusive)**: Available evidence is insufficient to confirm whether the activity is benign or malicious. Additional context, monitoring, or investigation is required before the incident can be resolved.
+  - **Needs Follow-up (Suspicious)**: The activity shows indicators of potentially malicious or unauthorized behavior, but further investigation or validation is required before escalation, containment, or remediation decisions are made.
+- **Needs Remediation:**
+  - **Ready to Remediate**: The required remediation actions have been identified, approved, or assigned, and the incident is ready for remediation work to begin.
+- **Remediating:**
+  - **Acknowledged**: The incident has been reviewed and accepted by the responsible owner or responder. The issue is known, ownership has been established, and any required next steps are being tracked.
+- **Closed:**
+  - **Closed**: The incident investigation and any required follow-up have been completed, and the incident has reached a final disposition.
+  - **Remediated**: Corrective actions have been completed and verified, and the identified threat, exposure, or policy violation has been resolved.
+  - **Not Remediated (Risk Accepted)**: The identified risk has not been remediated because an authorized business or risk owner has formally accepted the residual risk.
+  - **Not Remediated (Testing)**: The activity was determined to be related to authorized testing, validation, simulation, or assessment activity, and no remediation is required.
+  - **Not Remediated (Sanctioned)**: The activity or condition was determined to be authorized, approved, or sanctioned by the organization, and no remediation is required.
+  - **Not Remediated (False Positive)**: The incident was determined not to represent actual suspicious, malicious, unauthorized, or policy-violating activity. No remediation is required.
+
+### Viewing the Verdict
+
+The verdict reflects the final conclusion of an incident's investigation.
+
+To view the verdict:
+
+1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform), click **Agentic SOC**.
+2. In the left-side navigation, click **Incidents**.
+3. Click an incident. The **Incident Detail**page appears. The verdict is located in the top-left region of the page. See image.
+
+The following verdicts are updated based on the status selected by an analyst or agent:
+
+- **Pending**: The incident's investigation has not started. Incidents with the status **Ready to Investigate** or**Investigating** set the verdict to **Pending**.
+- **Inconclusive**: The incident is unable to be assigned a definitive conclusion automatically due to insufficient telemetry or data access constraints, requiring human analyst follow-up. Incidents with the status **Needs Follow-up (Inconclusive)** set the verdict to **Inconclusive**.
+- **Suspicious**: The incident is flagged with potential threat indicators requiring specialized human expertise to validate due to domain-specific complexity. Incidents with the status **Needs Follow-up (Suspicious)** set the verdict to **Suspicious**.
+- **Malicious**: The incident is a confirmed security threat requiring active remediation or containment workflows. Incidents with the status **Ready to Remediate**, **Acknowledged**, **Remediated**, or **Not Remediated (Risk Accepted)** set the verdict to **Malicious**.
+- **Benign**: The incident is confirmed to pose no security risk or was successfully blocked inline by existing controls (e.g., Internet & SaaS (ZIA), inline policy block). Incidents with the status **Closed**, **Not Remediated (Testing)**, **Not Remediated (Sanctioned)**, or **Not Remediated (False Positive)** set the verdict to **Benign**.
 
 ## Manually Triggering a Playbook
 
@@ -956,9 +964,9 @@ To manually trigger a playbook from a recommended response action, perform the f
 
 To learn more about configuring and evaluating playbook execution results, see [Managing Playbooks](https://help.zscaler.com/unified/managing-playbooks).
 
-[Image: Verdict drop-down list]
+[Image: Status dropdown]
 
-[Image: Status drop-down list]
+[Image: Verdict badge]
 
 [Image: AI Response Actions section]
 <!-- /ZS-ARTICLE -->
@@ -1440,13 +1448,13 @@ On the Agent Telemetry page (Data Explorer > Microsegmentation > Agent Telemetry
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/microsegmentation/about-agents","lastmod":"2026-11-01T23:33Z","nid":"1531950"} -->
+<!-- ZS-ARTICLE {"url":"/microsegmentation/about-agents","lastmod":"2026-12-18T13:03Z","nid":"1531950"} -->
 ## About Agents
 
 - Source: https://help.zscaler.com/microsegmentation/about-agents
 - Product: Microsegmentation
 - Path: Microsegmentation Help > Agent Management > Agents > About Agents
-- Last modified: 2026-11-01T23:33Z
+- Last modified: 2026-12-18T13:03Z
 - Summary: Information about the Agents page for Microsegmentation in the Zscaler Admin Console.
 
 The Agents page gives insight into your organization's agent data. It allows you to monitor and analyze the data for all configured agents in your organization.
@@ -1462,26 +1470,31 @@ The Agents page provides the following benefits and enables you to:
 
 On the Agents page (Zero Trust Cloud > Microsegmentation > Agents), you can do the following:
 
-1. Refresh the Agents page to reflect the most current information.
-2. Show or hide available columns.
-3. Show or hide available filters.
-4. Filter the information. Click the **+** icon to view additional filters. After configuring your preferred filters, click the button to apply the filters (e.g., Apply 1 filter, Apply 2 filters) and view the results. By default, no filters are applied. See image.
+1. Refresh the page.
+2. Show or hide available columns. To learn more, see [Using Tables](https://help.zscaler.com/unified/using-tables).
+3. Show or hide available filters. To learn more, see [Using Tables](https://help.zscaler.com/unified/using-tables).
+4. Filter the information. Click the **+** icon to view additional filters. After configuring your preferred filters, click the button to apply the filters (e.g., **Apply 1 filter**, **Apply 2 filters**) and view the results. By default, no filters are applied. See image.
 5. View a list of all agents that are configured for your organization. For each agent, you can see:
   - **Name**: The name of the agent.
   - **Type**: The type of agent.
   - **Current Software Version**: The software version of the agent.
   - **Connection Status**: The connection status of the agent.
+  - **Health Status**: The health status of the agent. If the agent has any connections that are down or any subsystems that are in a degraded state, then the agent is considered Unhealthy.
   - **Admin Status**: The admin status of the agent.
-6. Click an individual agent to view its complete information. See image.
-7. [Edit an agent.](https://help.zscaler.com/zpa/editing-agents)
-8. Manually upgrade an agent.
-9. [Delete an agent.](https://help.zscaler.com/zpa/deleting-agents)
+6. Click an individual agent to view its details. See image.
+7. Click the health status of an agent to view its health information. If an agent is unhealthy, you can see which of the five logical connections to the Agent Controller are down, if any, and which subsystems (e.g., Kernel) are in a degraded state. See image.
+8. [Edit an agent.](https://help.zscaler.com/zpa/editing-agents)
+9. Manually upgrade an agent.
+10. [Delete an agent.](https://help.zscaler.com/zpa/deleting-agents)
+11. Display more rows or a different page of the table.
 
-[Image: A view of the Agents page and all its actions.]
+[Image: The Agents page]
 
 [Image: Button to apply configured filters]
 
-[Image: The Agents page]
+[Image: Agent Details]
+
+[Image: Agent Health]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -1616,13 +1629,13 @@ On the Event Logs page (Data Explorer > Microsegmentation > Event Logs), you can
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/microsegmentation/about-flow-log-aggregations","lastmod":"2026-11-16T13:24Z","nid":"1545453"} -->
+<!-- ZS-ARTICLE {"url":"/microsegmentation/about-flow-log-aggregations","lastmod":"2026-12-20T06:06Z","nid":"1545453"} -->
 ## About Flow Log Aggregations
 
 - Source: https://help.zscaler.com/microsegmentation/about-flow-log-aggregations
 - Product: Microsegmentation
 - Path: Microsegmentation Help > Analytics > About Flow Log Aggregations
-- Last modified: 2026-11-16T13:24Z
+- Last modified: 2026-12-20T06:06Z
 - Summary: Information about the Flow Log Aggregations page for Microsegmentation in the Zscaler Admin Console.
 
 The Flow Log Aggregations page for Microsegmentation in the Zscaler Admin Console provides insight into your organization's aggregated network flows. You can view flows within a specific time period (up to the last 14 days) and filter the flows by AppZone and further by the source and destination resource groups within that AppZone.
@@ -1809,13 +1822,13 @@ On the Resource Policies page (Zero Trust Cloud > Microsegmentation > Policy Rul
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/microsegmentation/about-ml-recommendations-resource-groups","lastmod":"2026-11-16T11:52Z","nid":"1531949"} -->
+<!-- ZS-ARTICLE {"url":"/microsegmentation/about-ml-recommendations-resource-groups","lastmod":"2026-12-20T06:06Z","nid":"1531949"} -->
 ## About ML Recommendations for Resource Groups
 
 - Source: https://help.zscaler.com/microsegmentation/about-ml-recommendations-resource-groups
 - Product: Microsegmentation
 - Path: Microsegmentation Help > Resource Management > About ML Recommendations for Resource Groups
-- Last modified: 2026-11-16T11:52Z
+- Last modified: 2026-12-20T06:06Z
 - Summary: Information about the ML Recommendations for Resource Groups page for Microsegmentation in the Zscaler Admin Console.
 
 When [configuring resource groups](https://help.zscaler.com/zpa/configuring-resource-groups) for [Microsegmentation policies](https://help.zscaler.com/zpa/configuring-microsegmentation-policies), admins can eliminate manual time and effort spent on reviewing [resources](https://help.zscaler.com/zpa/about-resources). To help admins easily find resources with enough similarities to group together, admins can generate machine-learning (ML) recommendations to provide suggestions for configuration. To learn more, see [About Resources](https://help.zscaler.com/zpa/about-resources).
@@ -1860,59 +1873,81 @@ On the ML Recommendations for Resource Groups page (Zero Trust Cloud > Microsegm
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/microsegmentation/about-ml-tag-recommendations","lastmod":"2026-11-23T11:37Z","nid":"1533997"} -->
+<!-- ZS-ARTICLE {"url":"/microsegmentation/about-ml-tag-recommendations","lastmod":"2026-12-18T12:37Z","nid":"1533997"} -->
 ## About ML Tag Recommendations
 
 - Source: https://help.zscaler.com/microsegmentation/about-ml-tag-recommendations
 - Product: Microsegmentation
 - Path: Microsegmentation Help > Tag Management > About ML Tag Recommendations
-- Last modified: 2026-11-23T11:37Z
+- Last modified: 2026-12-18T12:37Z
 - Summary: Information about the machine learning (ML) Tag Recommendations page for Microsegmentation in the Zscaler Admin Console.
 
-The machine learning (ML) Tag Recommendations page shows which applications from the Applications Catalog have been detected running on managed resources in the environment. It allows you to review tag recommendations in depth, and accept or ignore them depending on if you want to keep the application tag information accessible for later configuration.
+Microsegmentation uses machine learning (ML) to analyze your network traffic and recommend application tags that you can apply to resources in your environment. You can review these recommendations on the ML Tag Recommendations page in the Zscaler Admin Console.
+
+ML tag recommendations are generated for both servers and clients. Servers are resources that host an application (e.g., a domain controller that hosts Active Directory), and clients are the resources that connect to and use that application. Client tag recommendations are derived from server tag recommendations, meaning only applications that first have server recommendations can then have client recommendations.
+
+Microsegmentation’s ML tag recommendations engine creates a client tag recommendation through the following process:
+
+1. Identifies the resources whose observed traffic (i.e., ports, protocols, and processes) matches an application in the [Application Catalog](https://help.zscaler.com/microsegmentation/about-application-catalog-microsegmentation). These are the servers.
+2. Identifies the resources connected to those servers on the ports that match the application.
+3. Recommends each of those resources as a client of that application. If a resource connects to several servers of the same application, it gets one client tag recommendation for that application, not one per server.
+
+A resource can have both server and client roles for the same application and therefore, have both server and client tag recommendations. However, the recommendations are independent of each other. For example, you can ignore a server recommendation for a resource but accept its client tag recommendation for the same application. When you accept a client tag recommendation, you can then group resources based on the role (e.g., all DNS clients) and create [Microsegmentation policies](https://help.zscaler.com/microsegmentation/configuring-microsegmentation-policies) between servers and clients.
 
 The ML Tag Recommendations page provides the following benefits and enables you to:
 
-- View machine learning recommendations for matching application tags.
-- Compare similar application information.
-- Discover insights about collective application data.
+- Review updated ML tag recommendations for server and clients every 7 days.
+- Accept and ignore pending recommendations for servers and clients in an organized queue.
+- Provide feedback for ignored or unassigned recommendations to improve future recommendations.
 
 ## About the ML Tag Recommendations Page
 
 On the ML Tag Recommendations page (Zero Trust Cloud > Microsegmentation > Tag Recommendations), you can do the following:
 
-1. If applicable, view a message regarding the availability of flow data for tag recommendations.
-2. Show or hide the ignored list of ML tag recommendations.
-3. Refresh the ML Tag Recommendations page to reflect the most current information.
-4. Show or hide available columns.
-5. Show or hide the available filters.
-6. Filter the information by **Application Name** and **Application Category**. After configuring your preferred filters, click the button to apply the filters (e.g., Apply 1 filter, Apply 2 filters) and view the results. See image.
-7. View a list of all ML tag recommendations for your organization. For each recommendation, you can see:
-  - **Application Name**: The name of the application.
-  - **Application Category**: The category type of the application.
-  - **Member Count**: How many resources are in the recommendation.
-8. Review a recommendation to view its complete information and accept, edit, or ignore it. Any resources that are not selected while accepting the recommendation are considered `ignored`. If the user wants to review the previously ignored recommendations, they must check that list. See image.
-9. Delete a recommendation.
-10. Display more rows or a different page of the table.
-11. View the last time a recommendations check was run, and when the next check is scheduled.
-12. View instructions to have Zscaler Support enable or disable ML tag recommendations for your organization.
+1. Search for recommendations by application (e.g., HTTPS) or application category (e.g., Web Services) based on the [Application Catalog](https://help.zscaler.com/microsegmentation/about-application-catalog-microsegmentation).
+2. View the tags that are recommended for the application.
+3. View the total Pending, Accepted, and Ignored recommendations for the application.
+4. View the total Pending, Accepted, and Ignored recommendations for applications in the last 7 days of observed traffic.
+5. Select an application to view its recommended tags and list of resources.
+6. Refresh the table. To learn more, see [Using Tables](https://help.zscaler.com/unified/using-tables).
+7. Show or hide available columns. To learn more, see [Using Tables](https://help.zscaler.com/unified/using-tables).
+8. Show or hide available filters. To learn more, see [Using Tables](https://help.zscaler.com/unified/using-tables).
+9. Filter the information by **Resource Name**, **App Zone**, and **App Match Score**. After configuring your preferred filters, click the button to apply the filters (e.g., **Apply 1 filter**, **Apply 2 filters**) and view the results. See image.
+10. View a list of resources to which the recommendations apply. For each resource, you can see:
+  - **Resource Name**: The name of the resource.
+  - **Clients**: The number of clients connected to the resource. On the **Client** tab, the equivalent column is **Servers**, showing the number of servers to which the client is connected. See image.
+  - **App Match Score**: A number from 0 to 100 that shows how much evidence supports a recommendation. The more evidence that matches, the higher the score. Only recommendations with a score of 50 or higher are shown.
+  - **App Match Reason**: The evidence that supports the App Match Score. The following evidence is considered: For a client, the ports, protocols, and processes are the ones matched on its servers. If a client connects to more than one server, they are combined.
+    - Matched Ports: The application ports that are observed.
+    - Matched Protocols: The protocols (TCP or UDP) observed on those ports.
+    - Matched Processes: The application processes that are observed, if any.
+  - **App Zone**: The [AppZone](https://help.zscaler.com/microsegmentation/about-appzones) to which the resource belongs, if available.
+11. Select all resources. You can either accept the recommendation, applying the tags to all resources, or ignore the recommendation. To learn more, see [Reviewing ML Tag Recommendations](https://help.zscaler.com/microsegmentation/reviewing-ml-tag-recommendations).
+12. Select an individual resource. To learn more, see [Reviewing ML Tag Recommendations](https://help.zscaler.com/microsegmentation/reviewing-ml-tag-recommendations).
+13. Click to view and search the list of clients connected to the resource. See image. On the **Client** tab, you can click the **Servers**column to view and search the servers to which the client is connected. See image.
+14. Display more rows or a different page of the table.
+15. View ML tag recommendations for client applications. The **Client** tab has feature parity with the **Server** tab. The key difference: The table in the **Client** tab includes the **Servers** column showing the number of servers connected to the resource. You can click the number to open a drawer with the list of connected servers. Just as with servers, you can accept and ignore ML tag recommendations for clients as described in [Reviewing ML Tag Recommendations](https://help.zscaler.com/microsegmentation/reviewing-ml-tag-recommendations).
 
-[Image: A view of the ML Tag Recommendations page and its filters]
+[Image: The Server tab of the ML Tag Recommendations page]
 
-[Image: Button to apply configured filters]
+[Image: Apply configured filters button]
 
-[Image: The information details for an individual ML tag recommendation.]
+[Image: The Servers column on the Client tab of the ML Tag Recommendations page]
+
+[Image: Clients drawer on Server tab of ML Tag Recommendations page]
+
+[Image: Servers drawer on Client tab of ML Tag Recommendations page]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/microsegmentation/about-perimeter-policies","lastmod":"2026-11-11T13:12Z","nid":"1543027"} -->
+<!-- ZS-ARTICLE {"url":"/microsegmentation/about-perimeter-policies","lastmod":"2026-12-15T06:06Z","nid":"1543027"} -->
 ## About Perimeter Policies
 
 - Source: https://help.zscaler.com/microsegmentation/about-perimeter-policies
 - Product: Microsegmentation
 - Path: Microsegmentation Help > Policy Management > Perimeter Policies > About Perimeter Policies
-- Last modified: 2026-11-11T13:12Z
+- Last modified: 2026-12-15T06:06Z
 - Summary: Information on the Perimeter Policies page for Microsegmentation in the Zscaler Admin Console.
 
 Perimeter policies allow you to easily define how Microsegmentation handles inbound, outbound, and internal traffic for managed resource groups. You can create perimeter policies on the Perimeter Policies page in the Zscaler Admin Console.
@@ -2046,13 +2081,13 @@ On the User-Defined Resource Groups page (Zero Trust Cloud > Microsegmentation >
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/microsegmentation/about-resources","lastmod":"2026-11-01T23:33Z","nid":"1498241"} -->
+<!-- ZS-ARTICLE {"url":"/microsegmentation/about-resources","lastmod":"2026-12-18T12:44Z","nid":"1498241"} -->
 ## About Resources
 
 - Source: https://help.zscaler.com/microsegmentation/about-resources
 - Product: Microsegmentation
 - Path: Microsegmentation Help > Resource Management > About Resources
-- Last modified: 2026-11-01T23:33Z
+- Last modified: 2026-12-18T12:44Z
 - Summary: Information about the Resources page for Microsegmentation in the Zscaler Admin Console.
 
 The Resources page gives insight into your organization's configured object data. It allows you to monitor and analyze the data for all configured agents and AppZones in your organization.
@@ -2071,7 +2106,7 @@ On the Resources page (Zero Trust Cloud > Microsegmentation > Resources VM), you
 1. Refresh the Resources page to reflect the most current information.
 2. Show or hide available columns.
 3. Show or hide available filters.
-4. Filter the information. Click the **+** icon to view additional filters. After configuring your preferred filters, click the button to apply the filters (e.g., Apply 1 filter, Apply 2 filters) and view the results. See image.
+4. Filter the information. Click the **+** icon to view additional filters. After configuring your preferred filters, click the button to apply the filters (e.g., **Apply 1 filter**, **Apply 2 filters**) and view the results. See image.
 5. View a list of all resources that are configured for your organization. For each resource, you can see:
   - **Name**: The name of the resource.
   - **AppZone**: The name of the AppZone connected to the resource.
@@ -2082,7 +2117,7 @@ On the Resources page (Zero Trust Cloud > Microsegmentation > Resources VM), you
   - **Last Seen**: The last time the resource connected.
 6. Click an individual resource to view its complete information:
   - Click **Resource Details** to see **General Information** and **Environment** data. See image.
-  - Click **Tags** to configure and manage tag data. To learn more, see [Configuring Resource Tags](https://help.zscaler.com/zpa/configuring-resource-tags). See image.
+  - Click **Tags** to configure and manage tag data. To learn more, see [Configuring Resource Tags](https://help.zscaler.com/zpa/configuring-resource-tags) and [Reviewing ML Tag Recommendations](https://help.zscaler.com/microsegmentation/reviewing-ml-tag-recommendations). See image.
 7. Display more rows or a different page of the table.
 
 [Image: A view of the Resources page and its filters]
@@ -2096,16 +2131,16 @@ On the Resources page (Zero Trust Cloud > Microsegmentation > Resources VM), you
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/microsegmentation/about-system-resource-groups","lastmod":"2026-11-11T13:24Z","nid":"1545488"} -->
+<!-- ZS-ARTICLE {"url":"/microsegmentation/about-system-resource-groups","lastmod":"2026-12-18T12:54Z","nid":"1545488"} -->
 ## About System Resource Groups
 
 - Source: https://help.zscaler.com/microsegmentation/about-system-resource-groups
 - Product: Microsegmentation
 - Path: Microsegmentation Help > Resource Management > About System Resource Groups
-- Last modified: 2026-11-11T13:24Z
+- Last modified: 2026-12-18T12:54Z
 - Summary: Information on the System Resource Groups page for Microsegmentation in the Zscaler Admin Console.
 
-The System Resource Groups page lists unmanaged system-level resource groups. You can use these view-only resource groups to define policies. To learn more, see [Configuring Microsegmentation Policies](https://help.zscaler.com/zpa/configuring-microsegmentation-policies).
+The System Resource Groups page lists unmanaged system-level resource groups, which include IPv6 and IPv4 address spaces. You can use these view-only resource groups to define policies. To learn more, see [Configuring Microsegmentation Policies](https://help.zscaler.com/zpa/configuring-microsegmentation-policies).
 
 The System Resource Groups page provides the following benefits and enables you to:
 
@@ -3177,13 +3212,13 @@ You are prompted to confirm policy settings before they take effect.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/microsegmentation/installing-upgrading-agent-manager","lastmod":"2026-11-01T23:33Z","nid":"1531951"} -->
+<!-- ZS-ARTICLE {"url":"/microsegmentation/installing-upgrading-agent-manager","lastmod":"2026-12-15T09:52Z","nid":"1531951"} -->
 ## Installing & Upgrading the Agent Manager
 
 - Source: https://help.zscaler.com/microsegmentation/installing-upgrading-agent-manager
 - Product: Microsegmentation
 - Path: Microsegmentation Help > Agent Management > Agents > Installing & Upgrading the Agent Manager
-- Last modified: 2026-11-01T23:33Z
+- Last modified: 2026-12-15T09:52Z
 - Summary: How to install the Zscaler Microsegmentation agent manager.
 
 The agent manager installs the Zscaler Microsegmentation agent service onto your device. It performs initial installation of the agent as well as agent upgrades.
@@ -3198,13 +3233,13 @@ See image.
 
 To learn more, see [Creating Certificate Signing Requests for Enrollment (CA) Certificates](https://help.zscaler.com/zpa/creating-certificate-signing-requests-enrollment-ca-certificates).
 
-Microsegmentation agents and Zscaler Client Connector are not compatible and should not be installed on the same host.
+Microsegmentation agents and Zscaler Client Connector are not compatible and must not be installed on the same host.
 
 ## Installing the Agent Manager
 
 To install the agent manager:
 
-1. Download the agent manager installer and view the installation instructions for your operating system (Linux or Windows) by doing either of the following: See image.
+1. Download the agent manager installer and view the installation instructions for your operating system (Linux or Windows) by doing either of the following: See image. If your Linux OS has GPG key checking enabled, you must install the GPG key before installing the agent manager.
   - Create a new agent group. To learn more, see [Configuring Agent Groups](https://help.zscaler.com/zpa/configuring-agent-groups).
   - If an appropriate agent group already exists, go to **Zero Trust Cloud** > **Microsegmentation** > **Agent Groups** and click the **Download** icon in the **Actions** column. To learn more, see [About Agent Groups](https://help.zscaler.com/zpa/about-agent-groups).
 2. After the agent manager is installed, the manager automatically downloads and installs the agent version selected in the agent group’s version profile. After the agent is downloaded and installed onto your device, the agent initiates a connection to the Zscaler Zero Trust Exchange (ZTE), and the setup is complete.
@@ -3286,13 +3321,13 @@ To manage an agent group:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/microsegmentation/release-upgrade-summary-2026","lastmod":"2026-12-05T16:30Z","nid":"1547080"} -->
+<!-- ZS-ARTICLE {"url":"/microsegmentation/release-upgrade-summary-2026","lastmod":"2026-12-18T12:58Z","nid":"1547080"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/microsegmentation/release-upgrade-summary-2026
 - Product: Microsegmentation
 - Path: Microsegmentation Help > Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-12-05T16:30Z
+- Last modified: 2026-12-18T12:58Z
 - Summary: Release Upgrade Summary for Microsegmentation deployed per cloud in 2026.
 
 This article provides a summary of all new features and enhancements per Zscaler cloud for the Zscaler Admin Console. To see scheduled maintenance updates for your cloud, visit the [Trust Portal](https://trust.zscaler.com/).
@@ -3300,6 +3335,89 @@ This article provides a summary of all new features and enhancements per Zscaler
 When Zscaler cloud and the Zscaler Admin Console updates are deploying, some functionality will not be available until the deployment process completes.
 
 Release notes published prior to November 2026 can be found in the [Private Access release notes](https://help.zscaler.com/release-notes/private-access-zpa-release-notes/zpa-service-release-notes).
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/microsegmentation/reviewing-ml-tag-recommendations","lastmod":"2026-12-18T12:40Z","nid":"1547871"} -->
+## Reviewing ML Tag Recommendations
+
+- Source: https://help.zscaler.com/microsegmentation/reviewing-ml-tag-recommendations
+- Product: Microsegmentation
+- Path: Microsegmentation Help > Tag Management > Reviewing ML Tag Recommendations
+- Last modified: 2026-12-18T12:40Z
+- Summary: How to accept and ignore machine learning (ML) tag recommendations for Microsegmentation in the Zscaler Admin Console.
+
+On the [ML Tag Recommendations](https://help.zscaler.com/microsegmentation/about-ml-tag-recommendations) page, you can review machine-learning-based recommendations for application tags.
+
+After reviewing the recommendations, you can either accept the recommendations to apply the tags to resources, or you can ignore them and provide feedback to improve future recommendations. Accepting or ignoring a client tag recommendation does not change the server tag recommendation for the same resource and application, and vice versa. You can also unassign a recommendation that you previously accepted and provide feedback.
+
+The ML Tag Recommendations page shows the date when recommendations were last refreshed and the date when the next run is scheduled. Recommendations are refreshed every 7 days. Accepted and ignored recommendations are not refreshed. Recommendations that are still pending are refreshed every run, so their App Match Score and App Match Reason can change as new traffic is observed. To learn more about App Match Score and App Match Reason, see [About ML Tag Recommendations](https://help.zscaler.com/microsegmentation/about-ml-tag-recommendations).
+
+## Accepting a Tag Recommendation
+
+To accept a tag recommendation:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Cloud** > **Microsegmentation** > **Tag Recommendations**.
+2. Select the **Server** or **Client** tab to review their respective recommendations. See image.
+3. Select an application to view the tag recommendations and the list of resources to which those tags can be applied. You can select an application from either the list of **Pending** recommendations or previously **Ignored** recommendations. See image.
+4. Select at least one resource. Optionally, you can select all resources.
+5. Click **Accept** **Selected**. See image. A confirmation window appears.
+6. In the confirmation window, click **Confirm** to accept the recommendation, applying the ML tags to the selected resources. See image.
+
+The tag recommendation is added to the list of accepted recommendations.
+
+## Unassigning a Resource from an Accepted Recommendation
+
+After accepting a recommendation, you can later unassign it from a resource. To do this:
+
+1. Select an application from the list of **Accepted** recommendations on the **Server** or **Client** tab. See image.
+2. Select at least one resource. Optionally, you can select all resources.
+3. Click **Unassign recommendations**. See image. A confirmation window appears.
+4. In the confirmation window: See image.
+  1. Select a reason for unassigning the tag:
+    - If you select **Accepted by mistake**, the system can generate the recommendation in the future.
+    - If you select **Application no longer present**, the recommendation is not generated again.
+  2. (Optional) Enter a comment.
+  3. Enter `CONFIRM`.
+  4. Click **Unassign recommendations**.
+
+The tag is unassigned from the resource.
+
+You can also unassign an ML tag from a resource on the Resources page. To learn more, see [About Resources](https://help.zscaler.com/microsegmentation/about-resources).
+
+## Ignoring a Tag Recommendation
+
+To ignore a tag recommendation:
+
+1. Select an application from the list of **Pending** recommendations on the **Server** or **Client** tab. See image.
+2. Select at least one resource. Optionally, you can select all resources.
+3. Click **Ignore Selected**. See image. A confirmation window appears.
+4. In the confirmation window: See image.
+  1. Select a reason why you are ignoring the tag recommendation. If you select **Other**, you must enter a comment.
+  2. Click **Ignore**.
+
+The tag recommendation is added to the list of ignored recommendations.
+
+[Image: Server and Client tabs on ML Tag Recommendations page]
+
+[Image: Pending and Ignored ML tag recommendations]
+
+[Image: Accept selected ML tag recommendations]
+
+[Image: Accept recommendations confirmation]
+
+[Image: Accepted ML tag recommendations]
+
+[Image: Unassign ML tag recommendations]
+
+[Image: Unassign recommendations confirmation]
+
+[Image: Pending ML tag recommendations]
+
+[Image: Ignore selected ML tag recommendations]
+
+[Image: Ignore recommendations confirmation]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -3444,18 +3562,18 @@ For enabling anti-tamper protection on agents and agent groups, see [Enabling An
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/microsegmentation/understanding-implicit-policies","lastmod":"2026-11-18T12:05Z","nid":"1547278"} -->
+<!-- ZS-ARTICLE {"url":"/microsegmentation/understanding-implicit-policies","lastmod":"2026-12-18T12:53Z","nid":"1547278"} -->
 ## Understanding Implicit Policies
 
 - Source: https://help.zscaler.com/microsegmentation/understanding-implicit-policies
 - Product: Microsegmentation
 - Path: Microsegmentation Help > Policy Management > Understanding Implicit Policies
-- Last modified: 2026-11-18T12:05Z
+- Last modified: 2026-12-18T12:53Z
 - Summary: Information about implicit policies in Microsegmentation.
 
 Microsegmentation agents enforce your configured policies with the host's native firewall: Windows Filtering Platform on Windows and nftables on Linux. A restrictive policy, such as a [perimeter policy](https://help.zscaler.com/microsegmentation/about-perimeter-policies) or the [default resource policy rule](https://help.zscaler.com/microsegmentation/enabling-microsegmentation-policy-settings) set to Block, can cut off the host from the basic services that it requires. As a result, the host can lose its DHCP lease, fail to resolve DNS names, drift out of time sync, or lose access to its cloud platform's services.
 
-To prevent these issues, every agent applies a set of implicit policies that *always* allow essential infrastructure traffic. These policies are built into the agent—you don’t configure them, and they don’t appear on the [Resource Policies](https://help.zscaler.com/microsegmentation/about-microsegmentation-policies) or [Perimeter Policies](https://help.zscaler.com/microsegmentation/about-perimeter-policies) pages in the Zscaler Admin Console. Each implicit policy is limited to specific protocols, ports, and destinations.
+To prevent these issues, every agent applies a set of implicit policies that *always* allow essential infrastructure, link-local, and service discovery multicast traffic. These policies are built into the agent—you don’t configure them, and they don’t appear on the [Resource Policies](https://help.zscaler.com/microsegmentation/about-microsegmentation-policies) or [Perimeter Policies](https://help.zscaler.com/microsegmentation/about-perimeter-policies) pages in the Zscaler Admin Console. Each implicit policy is limited to specific protocols, ports, and destinations.
 
 ## Evaluation Order
 
@@ -3477,6 +3595,10 @@ The following table lists the implicit policies that are built into Microsegment
 | Allow DHCP | Inbound | Any IPv4, Any IPv6 | Any (local host) | UDP | Any | 68 (v4), 546 (v6) |
 | Allow NTP | Outbound | Any (local host) | Any IPv4, Any IPv6 | UDP | Any | 123 |
 | Allow Azure Server | Outbound | Any (local host) | 168.63.129.16/32 | TCP | Any | 80, 32526 |
+| Allow Link-Local | Outbound | Any (local host) | URG-LINK-LOCAL (fe80::/10 + 169.254.0.0/16 + ff02::1:2/128 (DHCPv6)) | TCP, UDP | Any | 1–65535 |
+| Allow Link-Local | Inbound | URG-LINK-LOCAL (fe80::/10 + 169.254.0.0/16 + ff02::1:2/128 (DHCPv6)) | Any (local host) | TCP, UDP | 1–65535 | Any |
+| Allow Service Discovery Multicast | Outbound | Any (local host) | URG-SERVICE-DISCOVERY-MULTICAST (ff02::fb/128 (mDNS) + ff02::1:3/128 (LLMNR) + 224.0.0.251-252) | UDP | Any | 5353,5355 |
+| Allow Service Discovery Multicast | Inbound | Any (local host) | Any IPv4, Any IPv6 | UDP | Any | 5353, 5355 |
 
 When viewing the information in the table, consider the following:
 
@@ -3486,7 +3608,9 @@ When viewing the information in the table, consider the following:
 
 ## Traffic Flows
 
-Traffic flows allowed by an implicit policy appear on the Flow Logs page in the Zscaler Admin Console. You can identify them by the Action (Allow) and Rule Name (Infrastructure Traffic) columns.
+Traffic flows allowed by an implicit policy appear on the Flow Logs page in the Zscaler Admin Console. You can identify them by the Action (Allow) and Rule Name (Infrastructure Traffic, Link-Local Traffic, or Service Discovery Multicast Traffic) columns.
+
+See image.
 
 Infrastructure traffic flows are expected on every enforced host and do not mean a policy is misconfigured.
 
@@ -3495,11 +3619,19 @@ To view traffic flows allowed by implicit policies:
 1. In the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer** > **Microsegmentation** > **Flow Logs**.
 2. Click the **Gear** icon to show the list of available columns for the table.
 3. Check the **Rule Name** column, then click **Apply**. See image.
-4. Narrow the results with available filters, such as the **Destination IP** or **Destination Port**.
+4. Click the **Rule Name** filter to open the drop-down menu.
+5. Select the following options, then click **Apply 1 filter**: See image.
+  - **Infrastructure Traffic**
+  - **Link-Local Traffic**
+  - **Service Discovery Multicast Traffic**
 
 To learn more, see [About Flow Logs](https://help.zscaler.com/microsegmentation/about-flow-logs).
 
+[Image: Flow logs filtered by implicit policy rule names]
+
 [Image: Rule Name column on the Flow Logs page]
+
+[Image: Rule Name filter on the Flow Logs page]
 <!-- /ZS-ARTICLE -->
 
 ---

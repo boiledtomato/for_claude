@@ -1,7 +1,7 @@
 # Zscaler Help — Data Security — DSPM (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-14 18:01 UTC
+Generated: 2026-12-21 09:35 UTC
 Articles in this file: 177
 
 ---
@@ -962,6 +962,64 @@ On the On-Premises Scanner Integrations page (Data Security > DSPM > On-Premises
 [Image: Scanner integration details showing status Operational, and API key information.]
 
 [Image: The On-Premises Scanner Integration page with a list of scanners and annotations on different parts of the page]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/dspm/about-premises-service-locations","lastmod":"2026-12-10T22:59Z","nid":"1526556"} -->
+## About On-Premises Service Locations
+
+- Source: https://help.zscaler.com/dspm/about-premises-service-locations
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > On-Premises Service Locations and Scanners > On-Premises Service Locations > About On-Premises Service Locations
+- Last modified: 2026-12-10T22:59Z
+- Summary: Information about on-premises service locations in the Zscaler Admin Console.
+
+An on-premises service location refers to a facility that hosts various IT infrastructure components, including databases, servers, and networking applications, which are managed independently by the organization rather than a cloud service provider. These service locations are typically located within the premises of the organization. On-premises service locations provide organizations with complete control over their data, security, and infrastructure, making them an essential component of many hybrid and on-premises IT environments.
+
+DSPM scans the databases in these on-premises service locations, providing visibility into the sensitive data that is stored in the databases. This allows you to manage and secure the data and maintain a strong security posture.
+
+Onboarding on-premises service locations to DSPM provides the following benefits and enables you to:
+
+- Gain comprehensive visibility into data stored across all on-premises databases and systems.
+- Improve database security posture.
+- Have a unified view of data assets across hybrid environments (cloud and on-premise).
+- Centralize risk assessment and management of on-premises databases.
+
+Organizations can maintain consistent security policies and data protection measures across the hybrid infrastructure by integrating on-premises service locations with DSPM.
+
+## About the On-Premises Service Locations Page
+
+On the On-Premises Service Locations page (Data Security > DSPM > On-Premises Service Locations), you can do the following:
+
+1. Apply [filters](https://help.zscaler.com/unified/using-tables#filter) to view specific data.
+2. [Add an on-premises service location to DSPM](https://help.zscaler.com/dspm/managing-premises-data-center).
+3. View the list of on-premises service locations. For each on-premises service location, you can view:
+  - **Account**: The name of the service location. Click to view the service location details.
+    - Service Location Details
+  - **Location**: The regions where the service locations are located.
+  - **Business Unit**: The [business unit](https://help.zscaler.com/dspm/about-business-units) assigned to the service location.
+  - **Added By**: The user who added the service location.
+  - **Added On**: The date and time the service location was added.
+4. Sort the column data.
+5. [Modify the table and its columns](https://help.zscaler.com/unified/using-tables#hide).
+6. Click the **Action** icon to [edit](https://help.zscaler.com/dspm/editing-or-deleting-unmanaged-database) or [delete](https://help.zscaler.com/dspm/editing-or-deleting-unmanaged-database) the service locations.
+
+[Image: The On-Premises Service Locations page with a list of service locations and annotations on different parts of the page]
+
+For each service location, you can:
+
+1. [Edit the service location configuration](https://help.zscaler.com/dspm/managing-premises-data-center).
+2. [Delete the service location configuration](https://help.zscaler.com/dspm/managing-premises-data-center).
+3. **Service Location**: View the following information for the service location:
+  - **Location**: The regions where the service locations are located.
+  - **Business Unit**: The business unit assigned to the service location.
+  - **Added On**: The date and time the service location was added.
+  - **Added By**: The user who added the service location.
+4. **Connected Scanners to the Service Location**: View the scanner connections configured for the service location:
+  - **On-Premises Scanners Integration**: View a list of scanner integrations linked to the service location.
+
+[Image: The On-Premises Service Location details page showing the configuration details and annotations on different sections]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -2846,7 +2904,7 @@ The first step in the [onboarding process](https://help.zscaler.com/dspm/onboard
 
 - Source: https://help.zscaler.com/dspm/adding-or-deleting-scanner-integration
 - Product: Data Security Posture Management
-- Path: Data Security Posture Management Help > On-Premises Data Centers and Scanners > On-Premises Scanners > Adding or Deleting a Scanner Integration
+- Path: Data Security Posture Management Help > On-Premises Service Locations and Scanners > On-Premises Scanners > Adding or Deleting a Scanner Integration
 - Last modified: 2026-09-17T21:14Z
 - Summary: Information about how to add or delete an on-premises scanner integration in the Zscaler Admin Console.
 
@@ -12626,6 +12684,105 @@ To change the policy severity:
 
 ---
 
+<!-- ZS-ARTICLE {"url":"/dspm/managing-premises-service-location","lastmod":"2026-12-10T22:53Z","nid":"1526566"} -->
+## Managing an On-Premises Service Location
+
+- Source: https://help.zscaler.com/dspm/managing-premises-service-location
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > On-Premises Service Locations and Scanners > On-Premises Service Locations > Managing an On-Premises Service Location
+- Last modified: 2026-12-10T22:53Z
+- Summary: Information about how to manage an on-premises service location in the Zscaler Admin Console
+
+You can add, modify, or delete [on-premises service locations](https://help.zscaler.com/dspm/about-data-center) on DSPM as required.
+
+## Prerequisites
+
+Make sure the following prerequisites are met:
+
+- [Onboard the account using a custom model](https://help.zscaler.com/dspm/onboarding-microsoft-azure-tenant#SelectNetworkConfiguration) to establish network connectivity to the on-premises service location.
+- Modify security groups to allow connections from the scanner or orchestrator subnets.
+- Create a [custom role with required permissions to configure SQL authentication.](https://help.zscaler.com/dspm/configuring-sql-authentication-unmanaged-databases)
+- Provide SQL connection strings and authentication credentials for our solution to access the on-premises service locations.
+
+## Adding On-Premises Service Location
+
+To add an on-premises service location to scan for sensitive data and posture risks:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Security** > **DSPM** > **On-Premises Service Locations**.
+2. On the **On-Premises Service Locations** page, click **Add Service Location**. See image. The **Add New On-Premises Service Location** drawer appears.
+3. In the **Add New On-Premises Service Location** drawer: See image.
+  - Service Location
+  - Connect Scanners to the Service Location
+4. Click **Save**. The **Add Service Location** window appears.
+5. In the **Add Service Location** window, click **Confirm and Save**. See image.
+
+The on-premises service location is added and displayed on the [On-Premises Service Locations](https://help.zscaler.com/dspm/about-data-center) page.
+
+To configure scan settings to scan the sensitive data in the on-premises service location, see [Configuring Scan Settings for On-Premises Service Location](https://help.zscaler.com/dspm/configuring-scan-settings-premise-unmanaged-database).
+
+1. **Service Location Name**: Enter a unique name for the on-premises service location.
+2. **Location**: Search for and select the region where the service location is located.
+3. **Business Unit**: Assign the [business unit](https://help.zscaler.com/dspm/about-business-units) to the service location.
+
+**Select On-Premises Scanner Integration**: Select an existing [on-premises scanner integration](https://help.zscaler.com/dspm/about-premises-scanner-integrations) to connect with the service location.
+
+[Image: Add Service Location confirmation window for service locations with an annotation around Confirm and Save button]
+
+[Image: Adding a new on-premises service location with required fields to add a service location]
+
+[Image: On-Premises Service Locations page with an annotation around the Add Service Location button]
+
+## Editing an On-Premises Service Location
+
+To edit an on-premises service location:
+
+1. Go to **Data Security** > **DSPM** > **On-Premises Service Locations**.
+2. Do one of the following: The **Edit Service Location** window appears.
+  - Click **Actions** (), and select **Edit** for the required service location. See image.
+  - Click the name of the service location to go to the [On-Premises Service Location details](https://help.zscaler.com/dspm/about-data-center) page, then click **Actions** and select **Edit**. See image.
+3. In the **Edit Service Location** window, click **Proceed** to continue. See image. The **Edit On-Premises Service Location** drawer appears.
+4. In the **Edit On-Premises Service Location** drawer, update the following: See image.
+  - **Business Unit**: Update the [business unit](https://help.zscaler.com/dspm/about-business-units) for the service location.
+  - **Connect Scanners to the Service Location**: Update the scanner integrations that must be linked to the service location.
+    - **Select On-Premises Scanner Integration**: Update an existing [on-premises scanner integration](https://help.zscaler.com/dspm/about-premises-scanner-integrations) to connect with the service location.
+5. Click **Save**.
+
+The on-premises service location is updated.
+
+Changes made to the on-premises service location configuration only take effect at the next scheduled scan.
+
+[Image: The on-premises service location page with information relating to the service location and cloud network association]
+
+[Image: Confirm editing on-premises service location window]
+
+[Image: On-Premises Service Locations page with the Actions menu open, and showing the Edit option annotated]
+
+[Image: On-Premises Service Location details page with a highlighted edit icon]
+
+## Deleting an On-Premises Service Location
+
+To delete an on-premises service location:
+
+Deleting an on-premises service location is restricted if it is associated with any [unmanaged databases](https://help.zscaler.com/dspm/about-unmanaged-database). The **Delete** option is grayed out in such cases.
+
+1. Go to **Data Security** > **DSPM** > **On-Premises Service Locations**.
+2. Do one of the following: The **Delete Service Location** window appears.
+  - Click **Actions** (), and select **Delete**for the required service location. See image.
+  - Click the name of the service location to go to the [On-Premises Service Location details](https://help.zscaler.com/dspm/about-data-center) page, then click **Actions** and select **Delete**. See image.
+3. In the **Delete Service Location** window, read the message, and then enter `CONFIRM` in the text box. See image.
+4. Click **Delete Server**.
+
+The on-premises service location is deleted from the Zscaler Admin Console.
+
+[Image: On-Premises Service Locations page with the Actions menu open, and showing the Delete option annotated]
+
+[Image: Data center details page with a highlighted delete icon]
+
+[Image: Confirming deletion of a service location]
+<!-- /ZS-ARTICLE -->
+
+---
+
 <!-- ZS-ARTICLE {"url":"/dspm/managing-regions","lastmod":"2026-10-07T09:10Z","nid":"1507481"} -->
 ## Managing Regions
 
@@ -17345,238 +17502,4 @@ View the list of noncompliant policies along with the corresponding resources fo
 [Image: The Compliance page with annotation around the available tabs for the selected compliance framework]
 
 [Image: The Findings tab with annotation around the common options across the compliance framework tabs]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/dspm/viewing-data-discovery-dashboard","lastmod":"2026-10-20T09:12Z","nid":"1477746"} -->
-## Viewing the Data Discovery Dashboard
-
-- Source: https://help.zscaler.com/dspm/viewing-data-discovery-dashboard
-- Product: Data Security Posture Management
-- Path: Data Security Posture Management Help > Dashboards > Viewing the Data Discovery Dashboard
-- Last modified: 2026-10-20T09:12Z
-- Summary: Information about the aggregated scan results displayed on the DSPM Data Discovery dashboard in the Zscaler Admin Console.
-
-The DSPM Data Discovery dashboard provides a high-level overview of your cloud accounts' data security posture. The dashboard includes interactive widgets that visually depict the number of data stores scanned, sensitive data discovered, top accounts and data stores that contain the maximum amount of sensitive data, number of DLP engines and dictionaries used to classify the sensitive data, geographic location of your cloud accounts along with the resources containing sensitive data, and data types. All of this information helps you prioritize and take the necessary action. Some of the data displayed on this dashboard are clickable, and you can go to other pages (Alerts, Policies, Resource Inventory, etc.) to gather more context and information for further analysis.
-
-To view the Data Discovery dashboard:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Security** > **DSPM** > **Data Discovery**.
-2. On the **Data Discovery Dashboard** page, you can view the following widgets:
-  - Data Stores Discovered and Scanned
-  - Top Accounts by Sensitive Data
-  - Top Data Stores by Sensitive Data
-  - Data Insights
-  - Data Regions
-
-The total number of data stores that are discovered and scanned. Click the number to view additional details on the [Resource Inventory](https://help.zscaler.com/dspm/about-resource-inventory) page.
-
-See image.
-
-The following tabs include additional details:
-
-- **Gen AI Classification**: The chart displays the files classified using generative AI. Click each circle to view a specific file type discovered in different data stores. Click the number to view additional details on the [Resource Inventory](https://help.zscaler.com/dspm/about-resource-inventory) page. See image.
-- **DLP Engines**: The chart displays the number of DLP engines used for data classification. Click each circle to view the total number of files classified in different data stores and triggers in various regions. Click the number to view additional details on the [Resource Inventory](https://help.zscaler.com/dspm/about-resource-inventory) page. See image.
-
-[Image: Total data stores that are discovered and scanned]
-
-The top accounts with the maximum amount of sensitive data. The accounts are displayed in descending order based on the amount of sensitive data and alerts triggered for each account. Click the **Cloud Account** name to view additional details on the [Resource Inventory](https://help.zscaler.com/dspm/about-resource-inventory) page.
-
-See image.
-
-The top data stores with the maximum amount of sensitive data. The data stores are displayed in descending order based on the amount of sensitive data and alerts triggered for each account. Click the **Data Store** name to view the graph on the [Resource Inventory](https://help.zscaler.com/dspm/about-resource-inventory) page.
-
-See image.
-
-The different data types discovered in the data stores.
-
-See image.
-
-A world map shows the geographic regions where all of your cloud accounts and data stores are located.
-
-See image.
-
-- Select the **Show sensitive data only** checkbox to view only those regions with data stores containing sensitive data.
-- Click the numbers on the map to view the cloud accounts, data stores, and data types in that region. See image.
-
-The size of the circles is relative to each other. A bigger circle indicates that the region has more number of sensitive records when compared to the region represented by a smaller circle. The number in the circle indicates that there are multiple regions in the same geographical location.
-
-[Image: Accounts with the maximum amount of sensitive data]
-
-[Image: Data stores with the maximum amount of sensitive data]
-
-[Image: Types of files and documents discovered]
-
-[Image: Cloud accounts discovered in various locations]
-
-[Image: World map shows regions where cloud accounts are located]
-
-[Image: Data discovered by Gen AI]
-
-[Image: DLP engines used for data classification]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/dspm/viewing-graph-ai-services","lastmod":"2026-10-04T21:40Z","nid":"1524201"} -->
-## Viewing the Graph for AI Services
-
-- Source: https://help.zscaler.com/dspm/viewing-graph-ai-services
-- Product: Data Security Posture Management
-- Path: Data Security Posture Management Help > Graphs > Viewing the Graph for AI Services
-- Last modified: 2026-10-04T21:40Z
-- Summary: Information on the Resource Inventory graph for AI services that have access to sensitive data.
-
-After DSPM scans an Artificial Intelligence (AI) service, the Resource Inventory graph provides information about the primary resource, its associated resources, and its security posture. Depending on the AI service, the graph displays access paths to resources containing sensitive data, entities that can access the AI service, and public exposure information.
-
-You can view graphs for the following AI services:
-
-- AWS Bedrock Custom Model
-- AWS Bedrock Imported Model
-- AWS Bedrock Knowledge Base
-- AWS Bedrock Agent
-- Azure AI Foundry Hub
-- Azure AI Foundry
-- Azure OpenAI
-
-To view the graph for an AI service:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Security** > **DSPM** > **Resource Inventory**.
-2. Click any AI service name to view the AI service's details page. The AI service's details page appears.
-3. On the AI service's details page, select the **Risk Explorer** tab. You can see the graph for the selected service:
-
-- Azure AI Foundry Hub
-- AWS Bedrock Knowledge Base
-
-The following image is a sample of an Azure AI Foundry Hub graph:
-
-[Image: Azure AI Foundry Hub has access to sensitive records.]
-
-Click the nodes to view additional details of each entity:
-
-The nodes displayed on the graph vary depending on the selected resource and its associated resources.
-
-- 1. Public Internet
-- 2. Primary Resource
-- 3. Storage Account
-- 4. Resource with Sensitive Data
-- 5. Sensitive Records
-- 6. Services
-- 7. Managed Identity
-- 8. Users
-- 9. External
-- 10. Applications
-
-The following image is a sample of an AWS Bedrock Knowledge Base graph:
-
-[Image: AWS Bedrock Knowledge Base has access to sensitive data records.]
-
-Click the nodes to view additional details of each entity:
-
-The nodes displayed on the graph vary depending on the selected resource and its associated resources.
-
-- 1. Primary Resource
-- 2. Resource
-- 3. Resource with Sensitive Data
-- 4. Sensitive Data Records
-- 5. Roles
-- 6. Federated
-- 7. Users
-- 8. Services
-- 9. External
-
-View details of AWS Bedrock Knowledge Base.
-
-- **Resource Category**: The type of data store.
-- **Resource Type**: The type of primary resource.
-- **Account ID**: The unique identifier of the account to which the primary resource belongs.
-- **Account Name**: The name of the account in which the resource is located.
-- **Organization ID**: The unique identifier of the organization to which the project belongs.
-- **Region**: The region where the resource is located.
-- **Latest Scan Status**: The status of the last scan.
-- **Last Completed Scan**: The status of the last scan.
-- **Triggers**: Number of alerts raised for the resource.
-- **Matched Files**: The number of files that matched the DLP engines.
-- **DLP Engines**: The [DLP engines](https://help.zscaler.com/dspm/understanding-dlp-engines-and-dictionaries) that match sensitive records.
-- **DLP Dictionaries**: The dictionaries associated with the DLP engines.
-- **Document Categories**: The category of document detected in the resource.
-- **Document Types**: The number of documents detected in the resource.
-- **ARN**: Copy the Amazon Resource Name (ARN) to identify this resource in the AWS account.
-- **Tags**: The tags associated with the resource.
-- **Posture**: The [security posture](https://help.zscaler.com/dspm/understanding-security-posture-state)of the resource.
-
-[Image: Details of the primary source with blurred out sensitive information.]
-
-View details of the Amazon Bedrock resource types.
-
-[Image: A list of resource types available in the AWS Bedrock Knowledge Base.]
-
-View the list of users who can access the resource.
-
-[Image: A list of users and their access level to a resource, and blurred out sensitive information.]
-
-View the identity and access management (IAM) roles that has permissions to access the resource.
-
-[Image: A list of IAM roles that have permission to access the resource, and blurred out sensitive information.]
-
-View the services that can access the resource.
-
-[Image: A list of services that can access the resource, and blurred out sensitive information.]
-
-View the external entities that can access the resource. These entities are part of a different cloud account that is not onboarded into the Zscaler Admin Console.
-
-[Image: A list of external entities that can access the resource, and blurred out sensitive information.]
-
-View the federated identities that can access the resource.
-
-[Image: A list of federated identities that can access the resource, and blurred out sensitive information.]
-
-View details of the resources that contain sensitive data.
-
-[Image: Lists the resources that contain sensitive data records.]
-
-View details of the sensitive record.
-
-[Image: The sensitive data records for an AWS Bedrock Knowledge Base with blurred out sensitive information.]
-
-The storage account that contains the sensitive records.
-
-[Image: The scan result for the storage account.]
-
-View the details of the storage account.
-
-[Image: View Azure storage account details]
-
-The details of the sensitive record, including the DLP engines and dictionaries that match the record, the security posture of the record, ID and tags, and the timestamp of the last completed scan.
-
-[Image: The details of the file containing credit card numbers.]
-
-The reason why the AI service is publicly exposed to the internet.
-
-[Image: Details of how the Azure AI Foundry instance is exposed to the internet.]
-
-The users who can access the AI service.
-
-[Image: Viewing the list of users and their access levels to access the AI service]
-
-The external entities that can access the AI service. These entities are part of a different cloud account that is not onboarded to the DSPM Admin Portal.
-
-[Image: Viewing the external entities that can access the AI service.]
-
-The applications that can access the AI service.
-
-[Image: Applications that can access the AI service.]
-
-The services that can access the AI service.
-
-[Image: The services that can access the AI service.]
-
-The managed identities (service principals) that can access the AI service.
-
-[Image: The managed identities that can access the AI service.]
-
-View details of the primary resource.
-
-[Image: View the primary resource details]
 <!-- /ZS-ARTICLE -->

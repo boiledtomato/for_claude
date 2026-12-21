@@ -1,7 +1,7 @@
 # Zscaler Help — ZPA — Private Access (part 2)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-14 18:01 UTC
+Generated: 2026-12-21 09:35 UTC
 Articles in this file: 190
 
 ---
@@ -618,13 +618,13 @@ If Workload Group is selected, Cloud Connector as a client type is required.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-administrator-roles","lastmod":"2026-12-02T20:06Z","nid":"1484001"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-administrator-roles","lastmod":"2026-12-18T09:46Z","nid":"1484001"} -->
 ## Configuring Administrator Roles
 
 - Source: https://help.zscaler.com/zpa/configuring-administrator-roles
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Administration > Admins and Roles > Configuring Administrator Roles
-- Last modified: 2026-12-02T20:06Z
+- Last modified: 2026-12-18T09:46Z
 - Summary: How to add and configure a new admin role within the Zscaler Admin Console.
 
 This article describes how to add a new admin role. For a complete list of ranges and limits for roles, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#private-applications).
@@ -2607,13 +2607,13 @@ For security purposes, Zscaler recommends rotating Microsoft Azure and Google Cl
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-company-profile","lastmod":"2026-11-30T14:06Z","nid":"1483476"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-company-profile","lastmod":"2026-12-14T20:06Z","nid":"1483476"} -->
 ## Configuring the Company Profile
 
 - Source: https://help.zscaler.com/zpa/configuring-company-profile
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Administration > Configuring the Company Profile
-- Last modified: 2026-11-30T14:06Z
+- Last modified: 2026-12-14T20:06Z
 - Summary: How to configure your organization's profile within the Zscaler Admin Console.
 
 To configure your organization's profile for Private Access (ZPA):
@@ -2992,13 +2992,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-defined-application-segments","lastmod":"2026-12-07T05:51Z","nid":"1483606"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-defined-application-segments","lastmod":"2026-12-17T06:56Z","nid":"1483606"} -->
 ## Configuring Defined Application Segments
 
 - Source: https://help.zscaler.com/zpa/configuring-defined-application-segments
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Application Management > Application Segments > Configuring Defined Application Segments
-- Last modified: 2026-12-07T05:51Z
+- Last modified: 2026-12-17T06:56Z
 - Summary: How to configure defined application segments and manage applications within the Zscaler Admin Console.
 
 When defining a new application within an application segment, you can:
@@ -3165,7 +3165,7 @@ Zscaler recommends excluding DNS traffic (port 53) from TCP and UDP port ranges.
   - The [IP](https://help.zscaler.com/zpa/about-user-activity-diagnostics#connector) data appears and the Internal Status Code on the [User Activity Diagnostics page](https://help.zscaler.com/zpa/about-user-activity-diagnostics#time) shows as successful (e.g., BRK_MT_TERMINATED) after the App Connector is selected, even though it is unreachable. This can occur if the App Connector is set up to provide on access or no [health reporting](https://help.zscaler.com/zpa/understanding-health-reporting), as health reporting does not work well with ICMP.
   - If an application is blocked based on an [access policy](https://help.zscaler.com/zpa/about-access-policy), Zscaler Client Connector creates a new Microtunnel request for every ICMP echo request.
   - ICMP does not work with Double Encryption, so you might not want to enable Double Encryption for application segments where you enabled ICMP.
-4. **Multimatch**: Enable to configure inclusive policies that allow an application request to match multiple application segments. To learn more, see [Using Application Segment Multimatch](https://help.zscaler.com/zpa/using-app-segment-multimatch). Multimatch is not supported for applications that have Source IP Anchoring enabled. If Multimatch is enabled, Health Reporting on an app segment can only be set to **On Access** or **None**. To learn more about limitations, see [Using Application Segment Multimatch](https://help.zscaler.com/zpa/using-app-segment-multimatch).
+4. **Adaptive Traffic Steering**: Enable to automatically redirect traffic in the event of regional disruptions or fiber cuts affecting long-distance internet paths. This failover mechanism helps prevent service disruptions and maintains high availability by routing traffic to healthy resources. To learn more, see [Understanding Adaptive Traffic Steering](https://help.zscaler.com/zpa/understanding-adaptive-traffic-steering). Adaptive Traffic Steering is only available for organizations that have Business Continuity configured. To learn more, see [Understanding Business Continuity](https://help.zscaler.com/zpa/understanding-business-continuity).
 5. **Bypass during Reauthentication**: Choose whether application access during reauthentication bypasses Private Access (**Enabled**) or not (**Disabled**). For example, if your IdP is configured to do multi-factor authentication (MFA) for off-premises users, enabling this option redirects the user to the IdP via the internet where the IdP prompts the user for MFA. For on-premises users, enabling this option redirects the user to the IdP via the internet where the IdP prompts them for MFA. This feature requires Zscaler Client Connector version 4.3 or later for Windows, macOS, and iOS.
 6. **FQDN-to-IP Policy Evaluation**: Enable to force all Microtunnels (M-Tunnels) to undergo dual evaluation—first for the FQDN, and then for the resolved IP address. When the evaluation is complete, the most relevant policy is applied. If disabled, the second evaluation for the resolved IP address is not performed. This setting is disabled by default. This feature is available with the Segmentation add-on. To learn more, contact your Zscaler Account team. Enabling this option can have a slight impact on performance due to M-Tunnels undergoing a dual evaluation, and might result in longer access times for applications.
 
@@ -3182,7 +3182,9 @@ See image.
 1. **Health Reporting**: Choose whether the App Connector reports the health status of all applications within an application segment continuously (**Continuous**), while a user is accessing it (**On Access**), or not at all (**None**). The default setting is **On Access**. If you are creating the segment for an extranet application, select **None**. You can see the status of the application on the [Health dashboard](https://help.zscaler.com/zpa/about-dashboard/health). To learn more, see [Understanding Health Reporting](https://help.zscaler.com/zpa/understanding-health-reporting). You can't choose **Continuous** health reporting for applications configured with more than 10 ports or if any of the applications in the application segment are defined with only a wildcard (e.g., *). Additionally, if an application has client hostname validation enabled to facilitate client-to-client remote assistance, then the application is not shown on the Health Dashboard. To learn more, see [Validating a Client Hostname](https://help.zscaler.com/zpa/validating-client-hostname).
 2. **App Connector Selection Method**: Choose **Closer to Application** if you prefer the App Connector is closest to the application to be selected. By default, Private Access chooses the App Connector as closest to the user (**Closer to User**). After you make a selection, Private Access selects an App Connector that has the shortest round-trip time towards the requested application. This setting supports TCP and UDP applications. The limit for the number of targets that check the health of the defined applications at the App Connector is 6,000. If this limit is exceeded, then the **Health Reporting** of the application is set to **None**, and a random selection of App Connectors is chosen. If Health Reporting is set to **None**, the **App Connector Selection Method** feature cannot be enabled and an error message appears. To enable **Closer to Application**for UDP, contact Zscaler Support.
 3. **Client Connector can receive CNAME**: Choose whether App Connectors resolve CNAME records. This setting is enabled by default, and Zscaler Client Connector receives CNAME DNS records from the App Connector. Disabling means App Connectors do not send CNAME DNS records. This setting is not applicable for Browser Access applications, and Private Access functions as if the option is disabled. If Zscaler Client Connector is on a macOS or an iOS device and the application needs to be accessed by CNAME, it is best to disable this setting.
-4. **Adaptive Traffic Steering**: Enable to automatically redirect traffic in the event of regional disruptions or fiber cuts affecting long-distance internet paths. This failover mechanism helps prevent service disruptions and maintains high availability by routing traffic to healthy resources. To learn more, see [Understanding Adaptive Traffic Steering](https://help.zscaler.com/zpa/understanding-adaptive-traffic-steering). Adaptive Traffic Steering is only available for organizations that have Business Continuity configured. To learn more, see [Understanding Business Continuity](https://help.zscaler.com/zpa/understanding-business-continuity).
+4. **Multimatch**: Enable to configure inclusive policies that allow an application request to match multiple application segments. To learn more, see [Using Application Segment Multimatch](https://help.zscaler.com/zpa/using-app-segment-multimatch). Multimatch is not supported for applications that have Source IP Anchoring enabled. If Multimatch is enabled, Health Reporting on an app segment can only be set to **On Access** or **None**. To learn more about limitations, see [Using Application Segment Multimatch](https://help.zscaler.com/zpa/using-app-segment-multimatch).
+5. **Sticky Cache Identifier**: Choose the primary identifier that the sticky cache uses to direct application traffic to a specific App Connector. Select **User** to maintain stickiness per user, or select **Device** to maintain stickiness per device.
+6. **Sticky Cache Destination Grouping**: Choose how the sticky cache groups application destinations when maintaining stickiness. Select **Domain** to maintain stickiness for all application segments within the same domain, or select **Application Segment** to maintain stickiness separately for each application segment. By default, the system maintains stickiness for application segments based on the user at the domain level.
 
 See image.
 
@@ -3194,7 +3196,7 @@ See image.
 
 [Image: Additional Configuration settings]
 
-[Image: Common Configuration settings]
+[Image: Common Configuration in Defined Application Segments]
 
 You must identify the segment group to which this application segment belongs. Placing the application segment in a segment group allows you to configure user [access policies](https://help.zscaler.com/zpa/about-policies) based on that group.
 
@@ -3309,21 +3311,20 @@ If you do not need to make any policy changes, click **Cancel**.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-diagnostics-settings","lastmod":"2026-12-03T08:46Z","nid":"1532456"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-diagnostics-settings","lastmod":"2026-12-17T08:02Z","nid":"1532456"} -->
 ## Configuring Diagnostics Settings
 
 - Source: https://help.zscaler.com/zpa/configuring-diagnostics-settings
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Dashboard & Diagnostics > Configuring Diagnostics Settings
-- Last modified: 2026-12-03T08:46Z
+- Last modified: 2026-12-17T08:02Z
 - Summary: How to configure the diagnostics settings in the Zscaler Admin Console.
 
 To configure settings for diagnostics pages in the Zscaler Admin Console:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer**>**Private Access**>**Private Diagnostics**.
-2. Click the **Settings** icon. The **Settings** drawer opens.
-3. In the **Settings** drawer, select the default filter operator (i.e., **Equals** or **Contains**) from thedrop-down menu. The **Default Filter Operator** is set to **Equals** by default. See image.
-4. Click **Save** to apply your changes. The selected filter operator is saved for future sessions.
+1. Click the **Settings** icon. The **Settings** drawer opens.
+2. In the **Settings** drawer, select the default filter operator (i.e., **Equals** or **Contains**) from thedrop-down menu. The **Default Filter Operator** is set to **Equals** by default. See image.
+3. Click **Save** to apply your changes. The selected filter operator is saved for future sessions.
 
 [Image: Viewing the Settings drawer in the diagnostics pages]
 <!-- /ZS-ARTICLE -->
@@ -4027,13 +4028,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-microtenants","lastmod":"2026-12-02T20:06Z","nid":"1485686"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-microtenants","lastmod":"2026-12-18T09:46Z","nid":"1485686"} -->
 ## Configuring Microtenants
 
 - Source: https://help.zscaler.com/zpa/configuring-microtenants
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Administration > Delegated Tenant Administration > Configuring Microtenants
-- Last modified: 2026-12-02T20:06Z
+- Last modified: 2026-12-18T09:46Z
 - Summary: How to add and configure a new Microtenant within the Zscaler Admin Console.
 
 Within the Zscaler Admin Console, you can add Microtenants. For a complete list of ranges and limitations for Microtenants, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#private-applications).
@@ -4116,13 +4117,13 @@ Choose a specific SCIM group from the drop-down menu to apply the Microtenant to
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-network-connector-groups","lastmod":"2026-11-17T15:33Z","nid":"1542667"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-network-connector-groups","lastmod":"2026-12-17T12:59Z","nid":"1542667"} -->
 ## Configuring Network Connector Groups
 
 - Source: https://help.zscaler.com/zpa/configuring-network-connector-groups
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > VPN (for Legacy Apps) > Network Connector Management > Network Connector Groups > Configuring Network Connector Groups
-- Last modified: 2026-11-17T15:33Z
+- Last modified: 2026-12-17T12:59Z
 - Summary: How to add and configure a new Network Connector group in the Zscaler Admin Console.
 
 [Watch a video about Network Connector Groups.](https://fast.wistia.net/embed/iframe/dt7qtvdrqj)
@@ -4134,15 +4135,15 @@ To add a Network Connector group:
 1. Go to **Private Access**>**VPN (for Legacy Apps)**>**Network Connector Groups**.
 2. Click **Add**. The **Add**page appears.
 3. On the **Add**page: See image.
-  - **Name**: Enter a name for the group. The name cannot contain special characters, except for periods (.), hyphens (-), and underscores ( _ ).
-  - **Status**: Make sure **Enabled** is selected to activate the group upon creation.
-  - **Description**: (Optional) Enter a description for the group.
-  - **Enrollment Certificate**: Select the certificate that Private Access (ZPA) uses to sign certificates it issues to the Network Connector. This certificate authenticates the connector to the Private Access cloud. To learn more, see [Understanding Certificates](https://help.zscaler.com/zpa/understanding-certificates).
-  - **Persist Local Version Profile**: Select **Override**to have the Network Connector group maintain its current software version, even if the global version profile is updated. By default, the Network Connector group inherits the version profile.
-  - **Network Connector Location**: Enter the physical location where the Network Connectors in this group are deployed. The map displays the location you enter and automatically populates the **Latitude**, **Longitude**, and **Location Details** fields.
-  - **Version Profile**: Inherited from customer-level configuration. To learn more, see [Configuring a Version Profile](https://help.zscaler.com/zpa/configuring-version-profile).
-  - **Software Update Schedule**: Schedule the software update for the group by selecting the day of the week and start time. Zscaler recommends scheduling updates during off-peak hours.
-  - **Routing Configuration**: Select an option to define how routing is handled and advertised: Choosing an enabling BGP option displays the following options:
+  1. **Name**: Enter a name for the group. The name cannot contain special characters, except for periods (.), hyphens (-), and underscores ( _ ).
+  2. **Status**: Make sure **Enabled** is selected to activate the group upon creation.
+  3. **Description**: (Optional) Enter a description for the group.
+  4. **Enrollment Certificate**: Select the certificate that Private Access (ZPA) uses to sign certificates it issues to the Network Connector. This certificate authenticates the connector to the Private Access cloud. To learn more, see [Understanding Certificates](https://help.zscaler.com/zpa/understanding-certificates).
+  5. **Persist Local Version Profile**: Select **Override**to have the Network Connector group maintain its current software version, even if the global version profile is updated. By default, the Network Connector group inherits the version profile.
+  6. **Network Connector Location**: Enter the physical location where the Network Connectors in this group are deployed. The map displays the location you enter and automatically populates the **Latitude**, **Longitude**, and **Location Details** fields.
+  7. **Version Profile**: Inherited from customer-level configuration. To learn more, see [Configuring a Version Profile](https://help.zscaler.com/zpa/configuring-version-profile).
+  8. **Software Update Schedule**: Schedule the software update for the group by selecting the day of the week and start time. Zscaler recommends scheduling updates during off-peak hours.
+  9. **Routing Configuration**: Select an option to define how routing is handled and advertised: Choosing an enabling BGP option displays the following options:
     - **Local Advertise**: Select to advertise to the connected LAN segments to the VPN Service Edge.
     - **Enable BGP**: Select to establish peering sessions and updates with other BGP devices.
     - **Enable BGP with Local Advertise**: Select to enable BGP and advertise local LAN segments.
@@ -4745,13 +4746,13 @@ For example, enter the regular expression `*.database.windows.net` to match Azur
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-private-service-edge-settings","lastmod":"2026-12-11T14:18Z","nid":"1548109"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-private-service-edge-settings","lastmod":"2026-12-15T10:07Z","nid":"1548109"} -->
 ## Configuring Private Service Edge Settings
 
 - Source: https://help.zscaler.com/zpa/configuring-private-service-edge-settings
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Private Service Edge Management > Private Service Edge > Configuring Private Service Edge Settings
-- Last modified: 2026-12-11T14:18Z
+- Last modified: 2026-12-15T10:07Z
 - Summary: How to configure Private Service Edge settings.
 
 Private Service Edge settings allow you to enable Auto Delete for Private Service Edges with a disconnected status.
@@ -4759,9 +4760,9 @@ Private Service Edge settings allow you to enable Auto Delete for Private Servic
 To configure your Private Service Edge settings:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to**Private Access**>**Private Infrastructure**>**Private Service Edges**.
-2. Click **Settings**. The **Private Service Edge Settings** drawer opens. See image.
-3. In the **Private Service Edge Settings** drawer, See image.
-  1. Enable **Auto Delete** to set disconnected Private Service Edges to be deleted after a set amount of time. **Auto Delete** is set to **Disabled**by default.
+2. Click **Settings**. See image. The **Private Service Edge Settings** drawer opens.
+3. In the **Private Service Edge Settings** drawer: See image.
+  1. Enable **Auto Delete** to set disconnected Private Service Edges to be deleted after a set amount of time. **Auto Delete** is disabledby default.
   2. From the drop-down menu that appears, select the number of days for disconnected Private Service Edges to be deleted.
   3. (Optional) To delete disabled Private Service Edges at the same time, select the **Include disabled Private Service Edges**checkbox.
 4. Click **Save**.
@@ -5386,25 +5387,25 @@ After you create a segment group, you can create access policies associated with
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-server-client-connectivity","lastmod":"2026-12-10T15:40Z","nid":"1485586"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-server-client-connectivity","lastmod":"2026-12-18T15:36Z","nid":"1485586"} -->
 ## Configuring Server-to-Client Connectivity
 
 - Source: https://help.zscaler.com/zpa/configuring-server-client-connectivity
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Administration > Peer-to-Peer Connectivity > Configuring Server-to-Client Connectivity
-- Last modified: 2026-12-10T15:40Z
+- Last modified: 2026-12-18T15:36Z
 - Summary: How to configure server-to-client connectivity in the Zscaler Admin Console.
 
-Server-to-client connectivity allows an admin to connect to an end user's device to troubleshoot, provide remote assistance, or push software updates. To use this in Private Access (ZPA), complete the following steps.
+Server-to-client connectivity allows an admin to connect to an end user's device to troubleshoot, provide remote assistance, or push software updates.
 
-To enable server-to-client connectivity:
+To enable server-to-client connectivity with Private Access:
 
-1. Deploy a Zscaler Cloud Connector or Branch Connector. To learn more, see [Zscaler Cloud & Branch Connector Help](https://help.zscaler.com/cloud-branch-connector/getting-started).
+1. Deploy a Zscaler Cloud Connector or Branch Connector. To learn more, see [Zero Trust Cloud Help](https://help.zscaler.com/zero-trust-cloud/getting-started).
 
 Check with your Zscaler Account team to confirm your license for Cloud Connector or Branch Connector.
 
-1. If you are deploying Branch or Cloud Connector specifically for *server-to-client connectivity through an FQDN*, Zscaler recommends you configure conditional DNS forwarding so only the DNS requests from the applications requiring server-to-client connections are forwarded to the Branch or Cloud Connector. To learn more, see [Zscaler Cloud and Branch Connector Help](https://help.zscaler.com/cloud-branch-connector/getting-started).
-2. If you are using Zscaler IP-based connectivity, point the IP gateway from those servers to the Branch or Cloud Connector's service IP.
+1. If you are deploying Branch or Cloud Connector specifically for *server-to-client connectivity through an FQDN*, Zscaler recommends that you configure conditional DNS forwarding so only the DNS requests from the applications requiring server-to-client connections are forwarded to the Branch or Cloud Connector. To learn more, see [Zero Trust Cloud Help](https://help.zscaler.com/zero-trust-cloud/getting-started).
+2. If you are using Zscaler IP-based connectivity, point the IP gateway from those servers to the Branch or Cloud Connector's service IP address.
   1. For Windows devices, enter the following command and check that it is applied using the `route print` command:
 
 ```
@@ -5433,21 +5434,21 @@ For example:
 sudo route add default gw 10.66.36.132
 ```
 
-1. Ensure the destination device is running versions Zscaler Client Connector 4.2 for Windows or later. Private Access must be enabled and turned on, with a user logged in, on the destination machine. To learn more, see [Configuring an App Update in the Zscaler Client Connector App Store](https://help.zscaler.com/zscaler-client-connector/configuring-app-update-zscaler-client-connector-app-store).
+1. Ensure that the destination device is running version Zscaler Client Connector 4.2 for Windows or later. Private Access must be enabled on the destination device with a user logged in. To learn more, see [Configuring an App Update in the Zscaler Client Connector App Store](https://help.zscaler.com/zscaler-client-connector/configuring-app-update-zscaler-client-connector-app-store).
 2. Configure and [validate a client hostname](https://help.zscaler.com/zpa/validating-client-hostname) to enroll endpoints and accept the incoming connections.
-3. If you are using Zscaler IP-based connectivity, create a virtual IP range that is assigned to Zscaler Client Connector as a Zscaler IP. This IP range must be non-overlapping. To learn more, see [About Client Connector IP Assignment](https://help.zscaler.com/zpa/about-client-connector-ip-assignment).
-4. Create application segments that include the Zscaler IP of the clients for an IP-based connection, or FQDNs of the clients for a FQDN-based connection. To learn more, see [Configuring AI-Powered Recommendedations](https://help.zscaler.com/zpa/configuring-ai-powered-recommendations).
+3. If you are using Zscaler IP-based connectivity, create a virtual IP address range that is assigned to Zscaler Client Connector as a Zscaler IP address. This IP address range must be non-overlapping. To learn more, see [About IP Ranges](https://help.zscaler.com/zpa/about-ip-ranges).
+4. Create application segments that include the Zscaler IP address of the clients for an IP-based connection, or FQDNs of the clients for a FQDN-based connection. To learn more, see [Configuring AI-Powered Recommendations](https://help.zscaler.com/zpa/configuring-ai-powered-recommendations).
 
 If you have the same namespace for both your applications and workstations, Zscaler recommends creating different application segments for client-based remote assistance and for application access, with separate FQDNs or wildcard subdomains if possible. Alternatively, you can use the Zscaler IP-based connectivity and create the Zscaler IP-based application segments.
 
 1. Create or update an existing policy to control which servers can connect to the existing remote users. Add additional criteria to your access policy if you want more granular access control. To learn more, see [Configuring Access Policies](https://help.zscaler.com/zpa/configuring-access-policies) and [Editing Access Policies](https://help.zscaler.com/zpa/editing-access-policies).
 
-If access policies are not created or updated for the server-to-client connection, then any user in their organization can use this feature to connect to any endpoints enrolled in this feature within their organization.
+If access policies are not created or updated for the server-to-client connection, then any user in their organization can connect to any endpoints enrolled in this feature within their organization.
 
 For Microsoft Remote Assistance (MSRA) with Zscaler IP-based connectivity, the following changes must be made in the invitation file by the destination user:
 
 1. Remove the `LHTICKET` attribute.
-2. Replace the IP address for the `RCTICKET` value with the [Zscaler IP](https://help.zscaler.com/zpa/about-client-connector-ip-assignment). The following is an example `RCTICKET` value with the Zscaler IP:
+2. Replace the IP address for the `RCTICKET` value with the [Zscaler IP address](https://help.zscaler.com/zpa/about-ip-ranges). The following is an example `RCTICKET` value with the Zscaler IP address:
 
 ```
 <UPLOADINFO TYPE=“Escalated”><UPLOADDATA USERNAME=“Zscaler”
@@ -5816,13 +5817,13 @@ You can create tag groups by grouping tags from different namespaces.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-timeout-policies","lastmod":"2026-11-30T14:42Z","nid":"1483801"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-timeout-policies","lastmod":"2026-12-16T14:06Z","nid":"1483801"} -->
 ## Configuring Timeout Policies
 
 - Source: https://help.zscaler.com/zpa/configuring-timeout-policies
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Policies > Timeout Policy > Configuring Timeout Policies
-- Last modified: 2026-11-30T14:42Z
+- Last modified: 2026-12-16T14:06Z
 - Summary: How to configure timeout policy rules within the Zscaler Admin Console.
 
 Timeout policy rules enable you to implement access control based on when a user must reauthenticate and how long a user's application session is idle. To learn more, see [About Timeout Policy](https://help.zscaler.com/zpa/about-timeout-policy).
@@ -5978,8 +5979,8 @@ Choose the client types to which the rule applies, and click **Done**. You can s
 - **Client Connector**: To learn more, see [What Is Zscaler Client Connector?](https://help.zscaler.com/zscaler-client-connector/what-is-zscaler-client-connector)
 - **Cloud Browser**: To learn more, see [Understanding Cloud Browser](https://help.zscaler.com/zero-trust-browser/understanding-cloud-browser). The recommended time interval for the Cloud Browser client type is one day. When the user is authenticated, the session timeout value is the minimum timeout across all timeout policies configured though. After the timeout happens, the user needs to reauthenticate with Private Access to access applications via Isolation.
 - **Web Browser**: To learn more, see [About Browser Access](https://help.zscaler.com/zpa/about-BrowserAccess).
-- **Zero Trust Browser**: To learn more, see [Understanding Enterprise Browser](https://help.zscaler.com/zero-trust-browser/understanding-enterprise-browser) and [Forwarding Traffic to Internet & SaaS and Private Access from Zero Trust Browser](https://help.zscaler.com/zero-trust-browser/forwarding-traffic-internet-saas-and-private-access-zero-trust-browser).
 - **Zero Trust Browser Extension**: To learn more, see [Understanding Browser Extension](https://help.zscaler.com/zero-trust-browser/understanding-browser-extension) and [Forwarding Traffic to Internet & SaaS and Private Access from Zero Trust Browser](https://help.zscaler.com/zero-trust-browser/forwarding-traffic-internet-saas-and-private-access-zero-trust-browser).
+- **Zero Trust Enterprise Browser**: To learn more, see [Understanding Enterprise Browser](https://help.zscaler.com/zero-trust-browser/understanding-enterprise-browser) and [Forwarding Traffic to Internet & SaaS and Private Access from Zero Trust Browser](https://help.zscaler.com/zero-trust-browser/forwarding-traffic-internet-saas-and-private-access-zero-trust-browser).
 - **Internet & SaaS Service Edge**: To learn more, see [About Source IP Anchoring](https://help.zscaler.com/zia/about-source-ip-anchoring). Rules using the **Web Browser** or **Internet & SaaS (ZIA) Service Edge** client types can not also use posture profiles. The posture profile criteria only works with **Client Connector**.
 
 If you added multiple client types to the policy rule, Private Access uses an OR Boolean operator between them.
@@ -6202,16 +6203,18 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-version-profile","lastmod":"2026-11-24T11:07Z","nid":"1485026"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-version-profile","lastmod":"2026-12-14T13:56Z","nid":"1485026"} -->
 ## Configuring a Version Profile
 
 - Source: https://help.zscaler.com/zpa/configuring-version-profile
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Private Access Software Components > Private Access Software Component Updates > Configuring a Version Profile
-- Last modified: 2026-11-24T11:07Z
+- Last modified: 2026-12-14T13:56Z
 - Summary: Information on how to configure a version profile for the App Connector group, Private Cloud Controller group, Private Service Edge for Private Access (ZPA) group, or Network Connector group build.
 
-A version profile can be used to tie an App Connector group, Private Service Edge for Private Access (ZPA) group, Private Cloud Controller group, or Network Connector to a specific build. Configuring a version profile allows you to select a desired build for that profile; the version profile can then be assigned to one or more software component groups. This allows you to upgrade all software component groups to a specific build, or take a controlled approach to upgrade select software component groups to a specific build. Software components refer to App Connectors, Private Service Edges, Private Cloud Controllers, and Network Connectors.
+A version profile can be used to tie an App Connector group, Private Service Edge group for Private Access (ZPA), Private Cloud Controller group, or Network Connector group to a specific build. Configuring a version profile allows you to select a desired build for that profile; the version profile can then be assigned to one or more software component groups. This allows you to upgrade all software component groups to a specific build, or take a controlled approach to upgrade select software component groups to a specific build.
+
+Software components refer to App Connectors, Private Service Edges, Private Cloud Controllers, and Network Connectors.
 
 The version profile is configured in the Zscaler Admin Console on the following pages:
 
@@ -6235,20 +6238,20 @@ Zscaler recommends the following version profile best practices to balance stabi
 
 [Image: Choose a version profile]
 
-The **Customer Version Profile** drawer appears.
+The **Customer Version Profile** drawer opens.
 
 1. In the **Customer Version Profile** drawer, click the **Version Profile** drop-down menu and select the desired profile:
-  - **Default**: The cloud-wide stable and default build. A software component build becomes a part of the default version profile when the respective profile is stable enough to push to a majority of users. This usually occurs at least one week after the New Release to ensure that enough adoption has occurred to declare the build as stable.
-  - **Previous Default**: The cloud-wide previous stable and default build. Provides a rollback ability. If you select **Previous Default**, the software components under the related group are checked weekly for updates.
-  - **New Release**: The latest cloud-wide released build. If you select **New Release**, the software components under the related group are checked daily for updates.
-  - **Custom**: A specialized build released only to help resolve issues. Zscaler Support provides custom version profiles to address and debug issues. Custom version profiles might not be visible in the Zscaler Admin Console.
+  - **Default**: The cloud-wide stable and default build. A software component build becomes a part of the default version profile when the respective profile is stable enough to push to a majority of users. This usually occurs at least one week after the new release to ensure that enough adoption has occurred to declare the build as stable.
+  - **Previous Default**: The cloud-wide previous stable and default build. Provides a rollback ability. The software components under the related group are checked weekly for updates.
+  - **New Release**: The latest cloud-wide released build. The software components under the related group are checked daily for updates.
+  - **Custom**: A specialized build released only to help resolve issues. Zscaler Support provides custom version profiles to address and debug issues. Custom version profiles might not be visible in the Zscaler Admin Console. Select a custom version profile from the **Select a Version Profile** drop-down menu that appears.
 
 See image.
 
-1. Choose whether you want to force update the software component group's version profiles that have**Persist Local Profile** enabled at the software component group level. To learn more, see [Configuring App Connectors](https://help.zscaler.com/zpa/configuring-connectors), [Configuring Private Service Edges](https://help.zscaler.com/zpa/configuring-service-edges), [Configuring Private Cloud Controllers](https://help.zscaler.com/zpa/configuring-private-cloud-controllers), and [Configuring Network Connectors](https://help.zscaler.com/zpa/configuring-network-connectors). Admins can still override the version profile. However, Zscaler recommends the version profile is not changed when Force update the version profiles with persist local profile is enabled.
+1. (Optional) If you want to force update the software component group's version profiles that have**Persist Local Profile** enabled at the software component group level, select the checkbox. To learn more, see [Configuring App Connectors](https://help.zscaler.com/zpa/configuring-connectors), [Configuring Private Service Edges](https://help.zscaler.com/zpa/configuring-service-edges), [Configuring Private Cloud Controllers](https://help.zscaler.com/zpa/configuring-private-cloud-controllers), and [Configuring Network Connectors](https://help.zscaler.com/zpa/configuring-network-connectors). Admins can still override the version profile. However, Zscaler recommends the version profile is not changed when the checkbox is selected.
 2. Click **Save**.
 
-In the scenario where a cloud stability fix or potential staged rollout is required, Private Access automatically assigns a build to a profile. This is denoted by the Zscaler Assigned text below the feature. When Private Access assigns the build for the profile, the version profile and force update features are disabled.
+In the scenario where a cloud stability fix or potential staged rollout is required, Private Access automatically assigns a build to a profile. This is denoted by Zscaler Assigned under the feature. When Private Access assigns the build for the profile, the version profile and force update features are disabled.
 
 See image
 
@@ -6257,15 +6260,16 @@ The Zscaler Assigned version profile is displayed under the Version Profile feat
 After the Zscaler Assigned version profile is deactivated, individual software component groups are reverted to the default version profile and cannot be reverted to the previous state of the build.
 
 1. Go to the software component group page in the Zscaler Admin Console.
-2. Click the **Edit**icon for the software component group you want to configure the version profile for.
+2. Locate the software component group you want to configure the version profile for, and click the **Edit**icon.
 3. On the **Edit**page for the software component group, click **Update Settings** and set the version profile for the selected group.
-  1. **Persist Local Version Profile:**Select **Inherit** to apply the version profile configured at the customer level or select **Override**to configure a version profile for the selected group.
-  2. If you overrode the version profile, click the **Choose a Version Profile** drop-down menu and select the desired profile:
-    - **Default**: The cloud-wide stable and default build. A software component build becomes a part of the default version profile when the respective profile is stable enough to push to a majority of users. This usually occurs at least one week after the New Release to ensure that enough adoption has occurred to declare the build as stable.
-    - **Previous Default**: The cloud-wide previous stable and default build. Provides a rollback ability. If you select **Previous Default**, the software components under the related group are checked weekly for updates.
-    - **New Release**: The latest cloud-wide released build. If you select **New Release**, the software components under the related group are checked daily for updates.
-    - **Custom**: A specialized build released only to help resolve issues. Zscaler Support provides custom version profiles to address and debug issues. Custom version profiles might not be visible in the Zscaler Admin Console.
-  3. Select a day and time to update software components in the group for the software update schedule.
+  1. **Persist Local Version Profile**: Select an option:
+    - **Inherit**: Apply the version profile configured at the customer level.
+    - **Override:**Configure a version profile for the selected group. If you select this option, the **Choose a Version Profile** drop-down menu appears. Select a profile:
+      - **Default**: The cloud-wide stable and default build. A software component build becomes a part of the default version profile when the respective profile is stable enough to push to a majority of users. This usually occurs at least one week after the new release to ensure that enough adoption has occurred to declare the build as stable.
+      - **Previous Default**: The cloud-wide previous stable and default build. Provides a rollback ability. The software components under the related group are checked weekly for updates.
+      - **New Release**: The latest cloud-wide released build. The software components under the related group are checked daily for updates.
+      - **Custom**: A specialized build released only to help resolve issues. Zscaler Support provides custom version profiles to address and debug issues. Custom version profiles might not be visible in the Zscaler Admin Console. Select a custom version profile from the **Select a Version Profile** drop-down menu that appears.
+  2. **Software Update Schedule**: Select a day and time to update software components in the group for the software update schedule.
 
 See image.
 
@@ -6561,13 +6565,13 @@ Choose a specific SCIM group name from the drop-down menu to apply the rule acti
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-websocket-controls","lastmod":"2026-12-13T06:06Z","nid":"1485211"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-websocket-controls","lastmod":"2026-12-20T06:06Z","nid":"1485211"} -->
 ## Configuring WebSocket Controls
 
 - Source: https://help.zscaler.com/zpa/configuring-websocket-controls
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > AppProtection for Private Application Traffic > WebSocket Controls > Configuring WebSocket Controls
-- Last modified: 2026-12-13T06:06Z
+- Last modified: 2026-12-20T06:06Z
 - Summary: How to add and configure a new set of WebSocket custom controls for AppProtection profiles within the Zscaler Admin Console.
 
 You can add WebSocket Controls to use as part of your [AppProtection profiles](https://help.zscaler.com/zpa/about-appprotection-profiles) in the Zscaler Admin Console. To learn more, see [About WebSocket Controls](https://help.zscaler.com/zpa/about-websocket-controls).
@@ -9096,13 +9100,13 @@ In the case of an unsigned disaster recovery activation, the public key does not
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/creating-scheduled-backup-configurations","lastmod":"2026-11-30T10:01Z","nid":"1485866"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/creating-scheduled-backup-configurations","lastmod":"2026-12-14T20:06Z","nid":"1485866"} -->
 ## Creating Scheduled Backup Configurations
 
 - Source: https://help.zscaler.com/zpa/creating-scheduled-backup-configurations
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Administration > Backup & Restore > Creating Scheduled Backup Configurations
-- Last modified: 2026-11-30T10:01Z
+- Last modified: 2026-12-14T20:06Z
 - Summary: How to create a scheduled backup configuration for the backup and restore feature in the Zscaler Admin Console.
 
 The backup configuration allows you to automatically back up policies and configuration settings. You can create a backup configuration schedule at which the backups are automatically created at fixed intervals. An organization can have up to 10 backups, including manual and scheduled backups. If the number of backups reaches a limit of 10, then the next backup is created by removing the oldest backup in the list. If the oldest backup is a golden backup, then the next oldest backup is removed. To learn more, see [About Backup and Restore](https://help.zscaler.com/zpa/about-backup-and-restore).
@@ -9968,6 +9972,653 @@ Do not configure unsupported scenarios. Configurations that violate these requir
 
 ---
 
+<!-- ZS-ARTICLE {"url":"/zpa/detaching-software-component-zscaler-cloud","lastmod":"2026-12-17T15:00Z","nid":"1547932"} -->
+## Detaching a Software Component from the Zscaler Cloud
+
+- Source: https://help.zscaler.com/zpa/detaching-software-component-zscaler-cloud
+- Product: Private Access (ZPA)
+- Path: Private Access (ZPA) Help > Business Continuity Management > Private Cloud Controller Deployment Guides for Supported Platforms > Detaching a Software Component from the Zscaler Cloud
+- Last modified: 2026-12-17T15:00Z
+- Summary: How to detach an App Connector, Private Service Edges for Private Access (ZPA), or Private Cloud Controller from the Zscaler cloud.
+
+Cloud detach mode allows administrators to detach all but one Private Cloud Controller from the Zscaler cloud, and from one to all Private Service Edges and App Connectors from the Zscaler cloud. When the configuration changes in the Zscaler cloud (e.g., an application is added or deleted, a policy changes, there's a software update or rollback, etc.), the connected Private Cloud Controller continues to receive configuration information, and relays those configurations to any detached App Connectors, Private Service Edges, and Private Cloud Controllers.
+
+This feature is beneficial to customers who need a component to be silent in the Zscaler cloud (e.g., during an audit, a network change, or a controlled test) without losing configuration updates and without switching to a frozen offline copy of the configuration. Review the following guidelines about cloud detach mode:
+
+- **It is local and per software component**: The administrator runs a command on the software component itself. Nothing is sent to the Zscaler cloud and no other software component is changed by the command.
+- **It is explicit and symmetric**: A software component stays detached until the administrator runs the matching `attach` command on that same software component. A restart, crash, software upgrade, or disabling the feature flag does not reattach the software component to the Zscaler cloud.
+- **It has no timer**: A detached software component never expires. It remains detached until it is manually attached.
+- **It is disabled by default**: A feature flag must be enabled on each software component for this feature to work.
+- **It does not change user traffic paths**: Cloud detach mode only affects the configuration, status, logs, enrollment, and updates.
+
+## Prerequisites
+
+Before you begin any procedures in this article, make sure that you have all of the following prerequisites:
+
+- The Private Cloud has an offline domain configured. Without one, the `detach` command is refused.
+- At least one other Private Cloud Controller at the site remains attached and connected to the Zscaler cloud, and the detached software component has access to the attached Private Cloud Controller.
+- The feature flag for the component type is enabled.
+- The Private Cloud Controller, Private Service Edge, and App Connector must be on version 26.59.1 or later.
+- Commands must be run locally on the software component by an administrator with access to the local debug interface for the software component.
+
+## Terminology
+
+Review the following table for terms used in this article:
+
+| Term | Description |
+| --- | --- |
+| Leaf | An App Connector or Private Service Edge. They sit below a Private Cloud Controller and receive their configuration from it when they are detached from the Zscaler cloud. Some commands and logs refer to them as leaves. |
+| Connected Private Cloud Controller | A Private Cloud Controller that is not detached and is connected to the Zscaler cloud. Detached software components use it as their source of configuration. There is no special setting that makes a Private Cloud Controller the connected Private Cloud Controller; it is a Private Cloud Controller that is attached. If a Private Cloud Controller is detached, it cannot be used as a connected Private Cloud Controller and does not serve other Private Cloud Controllers. It refuses their configuration connections. |
+| Detached software component | A Private Cloud Controller, App Connector, or Private Service Edge that is detached from the Zscaler cloud. |
+| Master | The Private Cloud Controller that remains connected to the Zscaler cloud that a detached software component receives its configuration from. It is named by the Private Cloud Controller ID (e.g., `217329048513151627`). This is not the same as the `master` or `designated master` used for offline config. |
+| Offline domain | The domain configured for your site for Business Continuity. If a master is specified with a domain, it must use the offline domain. |
+| Business Continuity domain | The same domain used to automatically find a Private Cloud Controller (see Discover). |
+| Pinned | An App Connector or Private Service Edge that was detached with an explicit master. Not pinned means it discovers a Private Cloud Controller by itself. |
+| Discover | An App Connector or Private Service Edge detached without a master finds a Private Cloud Controller through the Business Continuity domain. |
+
+## Enabling the Feature Flag
+
+Before you can detach a software component or perform any of the commands in this article, you must enable the feature flag to support the set of commands. Feature flags can be set individually for an instance, for a group of instances, for a customer, or globally. The most specific setting wins: instance, then group, then customer, and then global. An App Connector that belongs to several groups is enabled if the value that applies to any of its groups is on; an explicit instance-level 0 overrides a group-level 1.
+
+If the feature flag is enabled with a value of `1`, the feature flag supports a detachment from the Zscaler cloud and setting the master Private Cloud Controller.
+
+The feature flag does not affect any of the following commands or the behavior after a restart:
+
+- `attach`
+- `status`
+- `config`
+- `stats`
+- `conns`
+- `history`
+- `suppressed`
+
+If the feature flag is disabled while software components are detached, the software components stay detached until you run the `attach` command.
+
+The following table describes the commands used for the feature flag:
+
+| Component | Command | Value |
+| --- | --- | --- |
+| Private Cloud Controller | `config.feature.sitec.bcp.cloud_detach.enable` | `0`: (default) Disables the feature flag and all commands are refused. If the feature flag is disabled with a value of `0`, a `detach` command is refused with the ID `cloud_detach.refused.feature_disabled`. If a software component is detached, setting the feature flag value to `0` does not reattach any software components that are already detached. You must enter an `attach` command on each detached software component to reconnect it to the Zscaler cloud. `1`: Enables the feature flag and supports all commands, including detaching the software component from the Zscaler cloud and setting the master Private Cloud Controller that already detached software components receive configurations from. Enabling the feature flag alone does not detach the software component from the cloud. You must enter a `detach` command after enabling the feature flag. |
+| Private Service Edge | `config.feature.pbroker.bcp.cloud_detach.enable` |  |
+| App Connector | `config.feature.assistant.bcp.cloud_detach.enable` |  |
+
+## Commands
+
+All commands run on the software component itself. They are local debug commands that should be entered in the local debug interface. These commands are not available in the Zscaler Admin Console or the REST API.
+
+The following commands are available:
+
+- Detach
+- Attach
+- Status
+- Config
+- Stats
+- Conns
+- History
+- Suppressed
+- Leaves (Private Cloud Controller only)
+- Peers (Private Cloud Controller only)
+- Existing commands that now show the mode
+
+Detaches the software component from the Zscaler cloud. The following commands are available:
+
+- Private Cloud Controller
+- Private Service Edge
+- App Connector
+
+If the `detach` command is accepted:
+
+1. The software component (and the master, if set) are indicated as detached in a small local record, so that the mode survives a restart.
+2. Connections to the Zscaler cloud are cut (the control connection, statistics, logs, and the other cloud-only connections).
+3. The configuration connections are pointed at the connected Private Cloud Controller or the chosen master and keep running.
+
+The following table describes the possible results and their descriptions:
+
+| Returned Result | Refusal ID | Description |
+| --- | --- | --- |
+| Cloud detach OK | N/A | Accepted. The software component is detached (or moved to a new master). |
+| Cloud detach: nothing to do. This ... is already detached (master: <master>). Result: ALREADY_IN_STATE | N/A | The software component is already detached with this master (or no master was given for an already detached software component). Nothing was written. |
+| Cloud detach REFUSED. Nothing was changed. | `cloud_detach.refused.feature_disabled` | The feature flag is off for this component. Enable the feature flag. For the refusal ID, the command prints the ID without the `cloud_detach.refused` prefix, (e.g., `REFUSED (feature_disabled)`). The logs, history, and stats use the full ID. |
+| Cloud detach REFUSED. Nothing was changed. | `cloud_detach.refused.no_offline_domain` | The site has no offline domain. Configure the offline domain for the site. |
+| Cloud detach REFUSED. Nothing was changed. | `cloud_detach.refused.firedrill_active` | Force Business Continuity is enabled on the software component. Wait until Force Business Continuity ends before attempting to detach the software component. |
+| Cloud detach REFUSED. Nothing was changed. | `cloud_detach.refused.offline_config_active` | Offline config is active on the software component. Disable offline config before attempting to detach the software component. |
+| Cloud detach REFUSED. Nothing was changed. | `cloud_detach.refused.master_invalid` | The master is incorrect for one of the following reasons: The Private Cloud Controller ID (or `bcpsp-<ID>`) is not correct.; The domain used is not listed as this software component's offline domain.; For Private Cloud Controller only:The master is for the same Private Cloud Controller you are trying to detach.; The master is not associated with a Private Cloud Controller.; The master names a Private Cloud Controller that is not in this Private Cloud Controller's local copy of your Private Cloud Controller list, or it is deleted or disabled.A Private Cloud Controller that is not in the local list yet is refused, and a message prompts you to try again in a few seconds. If prompted to try again, update the master or repeat the command. When the refusal returns `master_invalid`, the command also prints the help of the `master` parameter after the reason, as shown in the following example: `''' Cloud detach REFUSED (master_invalid): missing parameter master=<Private Cloud Controllerid> Accepted queries: master - mandatory: the PCC connected to the cloud, its gid (bcpsp-<gid> and bcpsp-<gid>.<offline domain> also work) Nothing was changed. '''`If you provide a different master, and then enter `detach` again on an already detached software component, the configuration connections move to the new master, but the software component remains detached from the Zscaler cloud. If you enter `detach` again with the same master (or, on a Private Service Edge or App Connector with no master), a message of `Result: ALREADY_IN_STATE` is returned and nothing is changed. A Private Service Edge or App Connector that was pinned cannot go back to discovery by entering `detach` with no master. To update it, attach the software component and then detach it again. |
+| Cloud detach FAILED: the detach record could not be saved. Nothing was changed. | N/A | The local record could not be written (e.g., the disk is full) and the software component is not detached. |
+| Cloud detach FAILED to retarget | N/A | Private Cloud Controller only: The software component is detached from the Zscaler cloud, but none of its configuration connections could be pointed at the master. Run `detach` again with a reachable master. The software component is not reattached to the cloud automatically. |
+
+For Private Cloud Controller, enter the following command:
+
+```
+/sitec/cloud/detach master=
+<Private Cloud Controller ID>
+```
+
+You must specify the master Private Cloud Controller ID that the detached Private Cloud Controller receives configurations from. For example:
+
+```
+/sitec/cloud/detach master=217329048513151627
+```
+
+You can also use `bcpsp-``<Private Cloud Controller ID>` and `bcpsp-``<Private Cloud Controller ID>.<offline domain>'`. The offline domain must be the domain for this Private Cloud Controller.
+
+For Private Service Edge, enter the following command:
+
+```
+/pbroker/site/cloud/detach
+
+You can optionally enter a master Private Cloud Controller to pin a Private Service Edge to a specific Private Cloud Controller:
+/pbroker/site/cloud/detach master=
+<Private Cloud Controller ID>
+For example:
+/pbroker/site/cloud/detach master=217329048513151627
+```
+
+If a master is provided, any relevant control, configuration, statistics, and log connections from the Private Cloud Controller are sent to the Private Service Edge, and a request from a Private Cloud Controller to move to another Private Cloud Controller is ignored. If omitted, the software component discovers a connected Private Cloud Controller through the Business Continuity domain.
+
+For App Connector, enter the following command:
+
+```
+/assistant/site/cloud/detach
+
+You can optionally enter a master Private Cloud Controller to pin an App Connector to a specific Private Cloud Controller. 
+/pbroker/site/cloud/detach master=
+<Private Cloud Controller ID>
+For example:
+/assistant/site/cloud/detach master=217329048513151627
+```
+
+If a master is provided, any relevant control, configuration, statistics, and log connections from the Private Cloud Controller are sent to the App Connector, and a request from a Private Cloud Controller to move to another Private Cloud Controller is ignored. If omitted, the software component discovers a connected Private Cloud Controller through the Business Continuity domain.
+
+Reattaches the software component to the Zscaler cloud. It works even when the Zscaler cloud cannot be reached, because it does not contact the cloud first.
+
+This is the only way to return a detached software component to the Zscaler cloud.
+
+The following commands are available:
+
+- Private Cloud Controller
+- Private Service Edge
+- App Connector
+
+The following table describes the possible results and their descriptions:
+
+| Returned Result | Description |
+| --- | --- |
+| Cloud attach OK: cloud connections restored. | The software component is attached and reconnects to the cloud. |
+| Cloud attach OK: detach cleared, but this ... is still isolated from the cloud by: <reason>. | The detachment has been removed, but Force Business Continuity or an offline config is still active, so the software component remains off of the Zscaler cloud until that ends. |
+| Cloud attach: nothing to do. This <software component> is not in Cloud Detach mode. | The software component is not detached from the Zscaler cloud, so there is nothing to attach. |
+| Result: ALREADY_IN_STATE | The software component is not detached from the Zscaler cloud, so there is nothing to attach. |
+| Cloud attach FAILED: the detach record could not be cleared. Nothing was changed. | The local record could not be written (e.g., the disk is full). The software component stays detached. Fix the cause and try to attach the software component again. |
+
+If Force Business Continuity ended while the software component was detached, the Force Business Continuity's exit resumes automatically after running the `attach` command.
+
+For Private Cloud Controller, enter the following command:
+
+```
+/sitec/cloud/attach
+```
+
+For Private Service Edge, enter the following command:
+
+```
+/pbroker/site/cloud/attach
+```
+
+For App Connector, enter the following command:
+
+```
+/assistant/site/cloud/attach
+```
+
+Displays the current state of the software component with one `name: value` per line. The following commands are available:
+
+- Private Cloud Controller
+- Private Service Edge
+- App Connector
+
+The `status` command works when the feature flag is enabled or disabled.
+
+The following table describes the possible results and their descriptions:
+
+| Result Returned | Description |
+| --- | --- |
+| cloud_detach_active | This displays as `1` if the software component is detached. |
+| active_since | The date and time when the software component entered cloud detach mode (the `detach` command was run, or the startup after a restart while detached). If the software component isn't detached, this row shows as `-`. |
+| master | The master Private Cloud Controller. On a Private Service Edge or App Connector with no master defined, it indicates that the software component discovered a Private Cloud Controller. |
+| pinned | For Private Service Edge or App Connector, this displays as `1` if the software component was detached with a master. |
+| master_conn_state | This shows as `connected` or `down`. On a Private Service Edge or App Connector, it is the state of the software component's control connection to its Private Cloud Controller (the master, if the software component is pinned). On a Private Cloud Controller, this shows as `connected`, `partial` (some of the connections pointed at the master are up), `down`, or `none`(no connection was pointed at the master). Only a connection that is up and pointing at the Private Cloud Controller counts. If the software component is attached, this entry shows as `n/a`. |
+| cloud_conns_enabled | Private Cloud Controller only: The cloud connections that are enabled while the software component is detached (e.g., `ovd, stats`, or `none`). When detached, this value should be `none`. If cloud connections are enabled, the `detach` command does not close. If the software component is attached, this entry shows as `n/a`. |
+| offline_domain | The site's offline domain. |
+| isolation_reasons | The reasons the software component is off the cloud, including during Force Business Continuity, `offline_config`, `cloud_detach`, or `none`. This message also shows a Force Business Continuity that is recorded while the software component is detached. |
+| isolation_records_inconsistent | This displays as `1` if more than one reason was recorded at startup. This value should be `0`. To learn more, see Troubleshooting. |
+| feature_enabled | This displays as `1` if the feature flag is enabled for this software component. |
+| reenroll_deferred | This displays as `1` if a certificate reenrollment was deferred since the current detach began. |
+| retargeted | Private Cloud Controller only: The number of connections that were pointed at the master. A normal detach on a Private Cloud Controller shows a value of `4`: configuration, static configuration, configuration override, and user database. A site with additional configuration shards (for example for Internet & SaaS (ZIA) tenants) shows one more for each extra shard. |
+
+For Private Cloud Controller, enter the following command:
+
+```
+/sitec/cloud/status
+```
+
+For Private Service Edge, enter the following command:
+
+```
+/pbroker/site/cloud/status
+```
+
+For App Connector, enter the following command:
+
+```
+/assistant/site/cloud/status
+```
+
+The settings behind the feature, including:
+
+- The flag name and its current and default value
+- The offline domain
+- The stored detach record (active, master) and where it is kept
+- The prefix the software component currently uses to find a Private Cloud Controller (for Private Service Edge and App Connector)
+- The interval between repeated reenrollment deferred log messages (10 minutes)
+
+The following commands are available:
+
+- Private Cloud Controller
+- Private Service Edge
+- App Connector
+
+For Private Cloud Controller, enter the following command:
+
+```
+/sitec/cloud/config
+```
+
+For Private Service Edge, enter the following command:
+
+```
+/pbroker/site/cloud/config
+```
+
+For App Connector, enter the following command:
+
+```
+/assistant/site/cloud/config
+```
+
+The number of counters since the process started. Counters reset when the software component restarts. The following commands are available:
+
+- Private Cloud Controller
+- Private Service Edge
+- App Connector
+
+The following table describes the counters and their descriptions:
+
+| Counter | Description |
+| --- | --- |
+| detach, retarget, attach | How many of each were done. |
+| persist_failed | How many detach or attach attempts failed because the record could not be saved. |
+| refused.<id> | The number of refusals and their cause, such as: `feature_disabled`; `no_offline_domain`; `firedrill_active`; `offline_config_active`; `master_invalid` |
+| last_detach, last_attach | The UTC time of the last detachment or attachment. If neither command has been run, this entry displays as never. |
+| reenroll_deferred | The reenrollments that were skipped while the software component was detached. |
+| firedrill_exit_suppressed | Any Force Business Continuity exits that weren't able to exit because the software component was detached. |
+| offline_enable_declined | Any offline config enablements that this software component declined because it (or a leaf it serves) was detached. |
+| stack_upload_deferred | Any crash report uploads at startup that were skipped because the software component was detached. |
+| peer_config_refused | Private Cloud Controller only: Configuration connections from other Private Cloud Controllers that were refused because this Private Cloud Controller was detached. |
+
+For Private Cloud Controller, enter the following command:
+
+```
+/sitec/cloud/stats
+```
+
+For Private Service Edge, enter the following command:
+
+```
+/pbroker/site/cloud/stats
+```
+
+For App Connector, enter the following command:
+
+```
+/assistant/site/cloud/stats
+```
+
+Shows one line per cloud-related connection with fields in fixed columns, including:
+
+- `state` (without the `fohh_connection_` prefix: `connected`, `disconnected`, `backoff`, ...)
+- `disabled` (`0` or `1`)
+- `endpoint` (`cloud`, `pcc`, or `-` for a connection that never switches)
+- `sport` (the local port, `-` if it never connected)
+- `sni` (the name the connection presents; its suffix is the cloud's domain or the site's offline domain)
+
+The endpoint determines whether a connection goes to the Zscaler cloud. A host name that ends in the cloud's domain can still be a Private Cloud Controller. The fastest way to check isolation while detached is to use the Zscaler Admin Console and verify that a detached software component doesn't appear on the [Private Cloud Controller](https://help.zscaler.com/zpa/about-private-cloud-controllers), [Private Service Edge](https://help.zscaler.com/zpa/about-private-service-edges), or[App Connector](https://help.zscaler.com/zpa/about-connectors) page and isn't enabled.
+
+For full details of a connection (the remote host and address), find it by `sport` in `fohh/clients?small`.
+
+The following commands are available:
+
+- Private Cloud Controller
+- Private Service Edge
+- App Connector
+
+The command shows every configuration connection of every shard (the key shard is marked), plus static configuration, override, user database, control, statistics, and log connections. The log connections use the following convention: `log:<name>` (e.g., `log:auth` or `log:ast_waf`).
+
+For Private Cloud Controller, enter the following command:
+
+```
+/sitec/cloud/conns
+```
+
+The command shows every connection the Private Service Edge keeps toward the cloud or a Private Cloud Controller, plus the broker control connection. The configuration connection of the primary shard is `pbcfg`, and that of each other shard is `pbcfg.sd<shard>`, the same as in the SNI.
+
+For Private Service Edge, enter the following command:
+
+```
+/pbroker/site/cloud/conns
+```
+
+The command shows the control connections and the configuration, override, statistics, and log connections. For App Connector, enter the following command:
+
+```
+/assistant/site/cloud/conns
+```
+
+The last 32 events in memory, newest first, with UTC time: detach, retarget, attach, refusals (with id), failed saves, startup while detached, and declined offline-config enables. It resets when the process restarts. The following commands are available:
+
+- Private Cloud Controller
+- Private Service Edge
+- App Connector
+
+For Private Cloud Controller, enter the following command:
+
+```
+/sitec/cloud/history
+```
+
+For Private Service Edge, enter the following command:
+
+```
+/pbroker/site/cloud/history
+```
+
+For App Connector, enter the following command:
+
+```
+/assistant/site/cloud/history
+```
+
+Shows each way a software component can contact the Zscaler cloud that cloud detach mode suppresses, whether it is suppressed now, and where it is counted, how many times, and when it was last suppressed. The following commands are available:
+
+- Private Cloud Controller
+- Private Service Edge
+- App Connector
+
+The following table describes the possible results and their descriptions:
+
+| Line | Description |
+| --- | --- |
+| reenroll | Certificate reenrollment (with count and last time). |
+| upgrade | Software upgrade handling. |
+| geoip_isp | Download of the GeoIP and ISP databases for Private Cloud Controller and Private Service Edge. App Connector does not have these downloads. |
+| firedrill_exit | The connection Force Business Continuity uses to end (with count and last time). |
+| offline_enable | Offline config enable that was declined (with count and last time). |
+| stack_upload | Upload of a crash report at startup (with count and last time). |
+| peer_config | Private Cloud Controller only: Configuration connections from other Private Cloud Controllers (with count and last time). |
+
+For Private Cloud Controller, enter the following command:
+
+```
+/sitec/cloud/suppressed
+```
+
+For Private Service Edge, enter the following command:
+
+```
+/pbroker/site/cloud/suppressed
+```
+
+For App Connector, enter the following command:
+
+```
+/assistant/site/cloud/suppressed
+```
+
+The Private Service Edges and App Connectors that are connected to a Private Cloud Controller are referred to as leaves. This is the Private Cloud Controller that last heard from the leaves. A leaf reports its cloud detach mode state to its Private Cloud Controller whenever it connects and whenever it detaches, retargets, or attaches. A leaf that is not connected is not listed by this command.
+
+For Private Cloud Controller, enter the following command:
+
+```
+/sitec/cloud/leaves
+```
+
+This command must be run on each Private Cloud Controller.
+
+A list of summary lines are returned with the following information:
+
+- `leaves_served`: The number of leaves that are connected to this Private Cloud Controller.
+- `leaves_detached`: The number of leaves that are detached.
+- `leaves_pinned`: The number of detached leaves where a master was set.
+- `leaves_declined_offline_enable`: The number of leaves that declined an offline config switch because they are detached.
+- A line for each individual leaf appears with the following information:
+  - `leaf-<id>`: The ID associated with the Private Service Edge or App Connector.
+  - `kind`: Indicates if this is a Private Service Edge (`pbctl`) or App Connector (`actl`).
+  - `detached`: Indicates if this leaf is currently detached.
+  - `pinned`: Indicates if this leaf has a master set.
+  - `declined_offline_enable`: Indicates if this leaf declined an offline config switch because it was detached.
+  - `last_report`: The UTC time of the last report.
+
+The Private Cloud Controllers that receive configuration information from this Private Cloud Controller. A Private Cloud Controller is a peer when it is detached and uses this Private Cloud Controller as its master, and also when the site runs offline config. The `peers` command cannot tell the difference between a detached Private Cloud Controller or one running in offline config. To determine which one it is, you can use the status command on the other Private Cloud Controller.
+
+For Private Cloud Controller, enter the following command:
+
+```
+/sitec/cloud/peers
+```
+
+A list of summary lines are returned with the following information:
+
+- `peer_config_connections`: The number of Private Cloud Controllers that are receiving configurations from this Private Cloud Controller.
+- A line for each connected Private Cloud Controller appears with the following information: `pcc-<id>/<type>` where type can have a value of `config`, `static_config`, `override`, or `userdb`, with the time it was established and the remote it came from. A Private Cloud Controller that uses another Private Cloud Controller as its master normally appears 4 times, once per type (more if the site has additional configuration shards).
+
+Three existing "show configuration" commands print three extra lines, so an administrator can see the following information without knowing the new commands: `cloud_detach_feature`, `cloud_detach_active`, and `cloud_detach_master`.
+
+For Private Cloud Controller, enter the following command:
+
+```
+/sitec/config
+```
+
+For Private Service Edge, enter the following command:
+
+```
+/pbroker/site/config
+```
+
+For App Connector, enter the following command:
+
+```
+/assistant/cfg/site/info
+```
+
+## Understanding Changes to Detached Software Components
+
+The following table describes the changes that occur on detached software components:
+
+| What | Private Cloud Controller | Private Service Edge | App Connector |
+| --- | --- | --- | --- |
+| Connection to the Zscaler cloud for control | Cut off from the Zscaler cloud and doesn't attempt to make a connection to the Zscaler cloud. | Cut off from the Zscaler cloud and doesn't attempt to make a connection to the Zscaler cloud. The control connection to the Private Cloud Controller remains or moves to the master if the Private Service Edge is pinned. | Cut off from the Zscaler cloud and doesn't attempt to make a connection to the Zscaler cloud. The control connection to the Private Cloud Controller remains or moves to the master if the App Connector is pinned. |
+| Configuration, static configuration, configuration override, user database | Points to the master Private Cloud Controller and keeps running (4 connections, plus one configuration connection per extra shard) | Pointed at a Private Cloud Controller (either the pinned master, or discovered). | Pointed at a Private Cloud Controller (configuration and override only). |
+| Statistics and logs | This information is not sent anywhere. | This information is sent to a Private Cloud Controller. | This information is sent to a Private Cloud Controller. |
+| Other cloud-only connections | Cut off from other cloud-only connnections. | Cut off from other cloud-only connnections. | Cut off from other cloud-only connnections. |
+| Load reporting to Private Cloud Controllers | Unaffected | Unaffected | N/A |
+| Status reporting between Private Cloud Controllers | Unaffected | Sends the control connection to the Private Cloud Controller. | Sends the control connection to the Private Cloud Controller. |
+| Certificate re-enrollment | Reenrollment is deferred. The Private Cloud Controller logs a critical message at most every 10 minutes. The certificate is not rotated until an `attach` command reattaches the Private Cloud Controller to the Zscaler cloud. | Reenrollment is deferred. The Private Service Edge logs a critical message at most every 10 minutes. The certificate is not rotated until an `attach` command reattaches the Private Service Edge to the Zscaler cloud. | Reenrollment is deferred. The App Connector logs a critical message at most every 10 minutes. The certificate is not rotated until an `attach` command reattaches the App Connector to the Zscaler cloud. |
+| Software updates | Software update requests from the Private Cloud Controller itself are not started, and a pending update that the Private Cloud Controller would start does not run. The Manager software is not aware of cloud detach mode and can still fetch a new software version, roll back to the previous version after repeated crashes, and update its own and the operating system packages, and all of these contact the cloud. To learn more, see Limitations. | Software update requests from the Private Service Edge itself are not started, and a pending update that the Private Service Edge would start does not run. The Manager software is not aware of cloud detach mode and can still fetch a new software version, roll back to the previous version after repeated crashes, and update its own and the operating system packages, and all of these contact the cloud. To learn more, see Limitations. | Software update requests from the App Connector itself are not started, and a pending update that the App Connector would start does not run. The Manager software is not aware of cloud detach mode and can still fetch a new software version, roll back to the previous version after repeated crashes, and update its own and the operating system packages, and all of these contact the cloud. To learn more, see Limitations. |
+| DNS lookups of the Zscaler cloud | The Private Cloud Controller does not look up the names of the cloud brokers, neither in the default cloud nor in the alternate cloud. Lookups of other names (the offline domain, a log receiver, the disaster recovery domain) are not changed. Lookups of the cloud names resume within seconds after an `attach` command runs. | The Private Service Edge does not look up the names of the cloud brokers, neither in the default cloud nor in the alternate cloud. Lookups of other names (the offline domain, a log receiver, the disaster recovery domain) are not changed. Lookups of the cloud names resume within seconds after an `attach` command runs. | The App Connector does not look up the names of the cloud brokers, neither in the default cloud nor in the alternate cloud. Lookups of other names (the offline domain, a log receiver, the disaster recovery domain) are not changed. Lookups of the cloud names resume within seconds after an `attach` command runs. |
+| GeoIP and ISP database downloads | GeoIP and ISP database downloads are not started. They resume automatically after an `attach` command runs. | GeoIP and ISP database downloads are not started. They resume automatically after an `attach` command runs. | GeoIP and ISP database downloads are not started. They resume automatically after an `attach` command runs. |
+| Crash reports | If the process crashes and restarts while the Private Cloud Controller is detached, the report of the crash (the stack file) is not uploaded to the Zscaler cloud. The file is kept and is uploaded at the first start after an `attach` command runs. This applies to the Private Cloud Controller's own report and to the Manager software report. | If the process crashes and restarts while the Private Service Edge is detached, the report of the crash (the stack file) is not uploaded to the Zscaler cloud. The file is kept and is uploaded at the first start after an `attach` command runs. This applies to the Private Service Edge's own report and to the Manager software report. | If the process crashes and restarts while the App Connector is detached, the report of the crash (the stack file) is not uploaded to the Zscaler cloud. The file is kept and is uploaded at the first start after an `attach` command runs. This applies to the App Connector's own report and to the Manager software report. |
+| Firedrill exit | If Force Business Continuity was running when the Private Cloud Controller detached, or starts while it is detached, the connection that would end it is not made. After reattaching the Private Cloud Controller, the exit resumes. | If Force Business Continuity was running when the Private Service Edge detached, or starts while it is detached, the connection that would end it is not made. After reattaching the Private Service Edge, the exit resumes. | If Force Business Continuity was running when the App Connector detached, or starts while it is detached, the connection that would end it is not made. After reattaching the App Connector, the exit resumes. |
+
+For Private Service Edge, it also stops forwarding connections from client types that rely on the Zscaler cloud, the same way it does during Force Business Continuity.
+
+While detached, the following features continue to work:
+
+- **Configuration updates**: Changes made in the Zscaler cloud (add, change, and delete) reach every detached software component through the connected Private Cloud Controller. A leaf served by a detached Private Cloud Controller receives them in two hops (Zscaler cloud, connected Private Cloud Controller, detached Private Cloud Controller, and then leaf).
+- **User traffic that is handled locally:**Cloud detach mode changes the control plane only.
+- **Leaf behavior**: A Private Service Edge or App Connector works the same whether its Private Cloud Controller is the connected Private Cloud Controller or a detached one.
+- **Connected Private Cloud Controller**: The connected Private Cloud Controller is unaffected when other software components detach; they become ordinary subscribers to it.
+
+Configuration authoring is not possible on a detached software component.
+
+### Example Procedures
+
+The following procedures show examples of using the commands to detach and attach software components:
+
+- Detach a Single Private Service Edge or App Connector
+- Detach a Private Cloud Controller
+- Detach a Site
+- Move to Another Master
+- Attach a Software Component
+
+1. Enable the feature flag for the software component you want to detach.
+2. (Optional) Select the Private Cloud Controller you want to use as the master and note its Private Cloud Controller ID.
+3. On the Private Service Edge or App Connector, enter the detach command (with `master=<Private Cloud Controller ID>` to pin it, or without a master to let it discover a Private Cloud Controller).
+4. Enter the status command to verify the detachment. You should see the following message: `cloud_detach_active: 1`.
+5. Enter the conns command and verify that there aren't any enabled connections on the Zscaler cloud.
+
+1. Make sure at least one other Private Cloud Controller stays attached and connected to the Zscaler cloud, and that it is reachable from this Private Cloud Controller.
+2. Enable the feature flag for the Private Cloud Controller you want to detach.
+3. On the Private Cloud Controller, enter the detach command and set the `master=<ID of the connected Private Cloud Controller>`.
+4. Enter the status command to verify the detachment. You should see a message similar to: `cloud_detach_active: 1, retargeted: 4 or more, and master_conn_state: connected`. You can run the `detach` command on every Private Cloud except the connected Private Cloud Controller. At least one Private Cloud Controller must remain attached.
+
+1. Make sure at least one other Private Cloud Controller stays attached and connected to the Zscaler cloud, and that it is reachable.
+2. For each remaining Private Cloud Controller, Private Service Edge, and App Connector:
+  1. Enable the feature flag for the software component you want to detach.
+  2. On each Private Cloud Controller, enter the detach command and set the `master=<ID of the connected Private Cloud Controller>`.
+  3. Enter the detach command for the Private Service Edges and App Connectors in any order. A leaf that discovers a Private Cloud Controller might land on a Private Cloud Controller that is itself detached; this works (two hops).
+
+On a detached software component, enter the detach command again and set a new master (`master=<ID of the connected Private Cloud Controller>`). The Private Cloud Controller must be reachable and a Private Cloud Controller at this site.
+
+1. Enter the attach command on each detached software component. The order does not matter.
+2. Enter the status command to verify the attachment. You should see a message similar to: `cloud_detach_active: 0`.
+3. Enter the conns command and verify that the Zscaler cloud connections are coming back up.
+
+## Managing a Lost or Stopped Connection to the Connected Private Cloud Controller
+
+If the connected Private Cloud Controller loses its Zscaler cloud link or stops, detached software components keep running and keep their last configuration, but they receive no updates. Nothing switches over by itself. To recover, either restore the connected Private Cloud Controller, or point the detached software components at another Private Cloud Controller that is attached and connected. Then, run `detach` again on each and specify the new master. The Zscaler cloud is not aware of which software components are detached; it sees them as offline.
+
+While the connected Private Cloud Controller itself is in Force Business Continuity, it has no cloud link, so detached software components receive no configuration updates until Force Business Continuity ends. Plan any Force Business Continuity drills on the connected Private Cloud Controller with this in mind.
+
+## Setting a New Connected Private Cloud Controller
+
+A detached Private Cloud Controller that should connect to the Zscaler cloud again must have the attach command run again. It then acts as a connected Private Cloud Controller and other software components can use it as their master. Running `detach` with its own ID does not do this; it only reports that the Private Cloud Controller is already the master (if not detached) or is refused (if detached).
+
+## Interaction with Other Features
+
+The following table shows how cloud detach mode interacts with other features.
+
+| Situation | What Occurs |
+| --- | --- |
+| Run `detach` while Force Business Continuity is active on the software component. | The detachment is refused with `cloud_detach.refused.firedrill_active`. |
+| A firedrill starts on a detached software component | The software component stays detached, and the Force Business Continuity exit does not contact the cloud. After `attach` is run on the software component, the Force Business Continuity exit resumes. You can use the status command to show both the `firedrill` and`cloud_detach` in `isolation_reasons`. |
+| Run `detach` while offline config is active on the software component | The detachment is refused with `cloud_detach.refused.offline_config_active`. |
+| Enable offline config while a Private Cloud Controller at the site is detached, or a Private Service Edge or App Connector served by one of the Private Cloud Controllers is detached | The detachment is refused. The Private Cloud Controller responds with an error that names the cause, or, if another Private Cloud Controller refused, the `last_enable_failure` entry on `/configmgr/v1/offline_config/health` lists the Private Cloud Controllers that did not agree. Attach the detached software components, then try again. |
+| The leaf is told to enter offline config after it detached (rare timing) | The leaf refuses and stays detached. The Private Cloud Controller lists it as a `partial_transition` on the health response. Attach that leaf to resolve it: the Private Cloud Controller then drops the entry, and enables offline config on the leaf if the site is in offline config mode. Offline config is not rolled back, and the leaf is not restarted. |
+| The software component is detached, and the feature flag is then turned off | The software component stays detached. |
+| Restart, crash, or upgrade restart of a detached software component | The software component comes back detached and does not contact the Zscaler cloud while starting. The Manager software can still contact the Zscaler cloud when it starts. |
+
+## Offline Config REST Responses
+
+The following responses are returned from the existing offline config REST interface (not new endpoints):
+
+| Response | When |
+| --- | --- |
+| HTTP 409, id 'offline_mode.enable.cloud_detached_self', reason "this Private Cloud Controller is in Cloud Detach mode; run the cloud attach command on it, then retry offline-config enable" | Offline config enable was sent to a detached Private Cloud Controller. |
+| HTTP 409, id 'offline_mode.enable.cloud_detached_leaf', parameter the leaf id, reason "leaf gid=<id> served by this Private Cloud Controller is in Cloud Detach mode; run the cloud attach command on that leaf, then retry" | A leaf served by the Private Cloud Controller is detached. |
+| 'last_enable_failure' object on 'GET /configmgr/v1/offline_config/health', id 'offline_mode.enable.prepare_quorum_failed', parameters the Private Cloud Controllers that did not agree | Another Private Cloud Controller did not agree to the enable request within 60 seconds. The message can apply to a detached Private Cloud Controller, a Private Cloud Controller serving a detached leaf, or a Private Cloud Controller that cannot be reached. |
+| 'partial_transition' array on the same health response, id 'offline_mode.enable.leaf_cloud_detached' | A leaf declined the switch because it was detached. |
+
+## Logging
+
+All messages for this feature contain a `cloud_detach` prefix.
+
+The log messages described in this section are examples that explain what happened. Their wording, their severity, how often they are written, and whether they exist at all are subject to change without notification. Do not quote them as a fixed interface, and do not build alerts, parsers, or other automation on their exact text.
+
+| Message (shortened) | Severity | Description |
+| --- | --- | --- |
+| 'detached from the cloud, master ...' / 'retargeted, master B, was A' / 'attached ...' | Notice | A change of state. A retarget names the old and the new master. |
+| 'detach refused (<id>): ...' | Notice | The detach command was refused. |
+| 'certificate re-enrollment deferred while in Cloud Detach mode; run the attach command ...' | Critical, at most every 10 minutes | The software component is overdue for a certificate renewal and cannot do it while detached. |
+| 'firedrill exit connection to the cloud suppressed ...' | Critical | Force Business Continuity was unable to exit due to the detached software component. |
+| 'crash stack upload deferred while in Cloud Detach mode ...' | Notice | A crash report was not uploaded at startup because the software component is detached; it is uploaded at the first start after `attach`. |
+| 'firedrill activated ... (recorded only: Cloud Detach is active)' / 'firedrill activation successful ... (recorded only: ...)' / 'firedrill recorded only, no connection is touched' | Info / Notice | Force Business Continuity started on a detached software component. It is recorded and nothing has changed. Force Business Continuity starts after the software component is attached. |
+| 'resolver lets name=<name> through, it is neither an offline domain name nor a cloud name' | Notice, at most every 10 minutes per name | A host name that the software component still looks up while detached and that is not blocked. It is for finding lookups that should be blocked. |
+| 'redirect from the Private Cloud Controller ignored, this software component is pinned to its master' | Notice | A Private Cloud Controller asked a pinned Private Service Edge or App Connector to move to another Private Cloud Controller, and the software component stayed on its master. |
+| 'refusing the configuration connection of Private Cloud Controller<id> ...' | Notice, at most every 10 minutes | A detached Private Cloud Controller refused another Private Cloud Controller that wanted to use it as its source. |
+| 'offline-config prepare from Private Cloud Controller<id> declined ...' / 'offline-config enable ... declined ...' | Critical | A detached software component, or a Private Cloud Controller serving a detached software component, refused to join an offline config enable. |
+| 'this software component has been in Cloud Detach mode for N hours M minutes; run the attach command ...' | Critical, every 15 minutes while detached | A reminder that the software component is still detached, so that a forgotten detach shows up. The first reminder appears 15 minutes after detaching a software component. |
+| 'several isolation records are set at boot (...)' | Critical | The software component found more than one isolation record at startup. To learn more, see Troubleshooting. |
+| 'detached at boot but no master is recorded ...' / '... no connection could be retargeted ...' / 'master <name> is not usable ...' | Critical | A Private Cloud Controller restarted while detached but cannot reach its master. |
+| 'leaf <...> declined enable_and_restart ...' | Critical | A leaf declined an offline config switch because it is detached. |
+
+## Restarts and Updates
+
+Review the following details regarding restarts and updates:
+
+- The detach record is stored locally and survives restarts, crashes, and software updates. A software component that restarts while detached remains detached.
+- During startup, the software component creates its cloud connections as disabled, so it does not connect to the Zscaler cloud.
+- A Private Cloud Controller that restarts while detached repoints its configuration connections at the recorded master. If the master cannot be used, the Private Cloud Controller stays detached without a configuration source and logs a critical message. If this occurs, use the detach command again and set a master that can be reached.
+- Software updates that the component starts are held while detached. After attaching, the normal update logic runs. The Manager software process is not held. To learn more, see Limitations.
+- If you downgrade or roll back to an earlier version, the earlier version does not know the record and silently rejoins the Zscaler cloud. In this case, use the attach command on every detached software component before installing an earlier version.
+
+## Limitations
+
+Review the following limitations for this release:
+
+- If the connected Private Cloud Controller fails, there isn't an automatic failover. To learn more, see Managing a Lost Connection to a Connected Private Cloud Controller.
+- Detached software components communicate with the Zscaler cloud, and the Zscaler cloud does not know they are detached.
+- Certificate rotation is deferred while detached; there is only a warning. A detach that lasts longer than the certificate's remaining life fails when the certificate expires.
+- Cloud detach mode has no time limit and the software component can remain detached indefinitely. The only reminder is a log message every 15 minutes.
+- The Manager software is not aware of cloud detach mode. While a software component is detached, Manager software can still contact the Zscaler cloud to perform the following actions:
+  - Fetch a new software version.
+  - Fetch the previous version if a rollback is needed.
+  - Update its own and the operating system packages.
+  - Download the Manager software's cloud configuration and optionally the GeoIP data. A detached software component is not guaranteed to make a connection to the Zscaler cloud. The guarantee covers the component itself (Private Cloud Controller, Private Service Edge, or App Connector). For a strict audit, restrict these connections at the network level or keep automatic software updates off for the software component.
+- The commands are not subject to role-based access control. Anyone who can use the local debug interface of the software component can run `detach` or `attach` commands.
+- Configuration cannot be authored on a detached software component, and no data-plane retargeting happens.
+- Offline config enable is refused while any Private Cloud Controller or any served leaf is detached.
+- Counters and history are kept in memory only and reset on restart.
+- Detaching all Private Cloud Controllers at a site leaves no connected Private Cloud Controller; detached software components do not receive configuration updates. Always keep one Private Cloud Controller attached.
+- A detached Private Cloud Controller does not serve other Private Cloud Controllers. Naming a detached Private Cloud Controller as the master leaves the software component without a source: `master_conn_state` stays `down` and the master's log shows the refusals. Because of this, a chain or a ring of detached Private Cloud Controllers cannot form, but detaching the Private Cloud Controller that other Private Cloud Controllers use also cuts them off. Use the peers command on a Private Cloud Controller before you detach it.
+
+## Troubleshooting
+
+The following table provides common solutions to help troubleshoot this feature:
+
+| Symptom | Likely Cause | Steps to Resolve |
+| --- | --- | --- |
+| `detach` command returns `feature_disabled` | Feature flag is disabled. | Enable the feature flag for that component and scope. |
+| `detach` command returns `master_invalid` | There is a typo, wrong domain specified, wrong ID, Private Cloud Controller detaching to itself, master missing on a Private Cloud Controller, a Private Cloud Controller ID that is not in the local Private Cloud Controller list ("try again in a few seconds", then "no Private Cloud Controller with id ... exists"), or the master is deleted or is disabled. | Review the reason text. The master is the Private Cloud Controller ID (a number). You can also use the `bcpsp-<number>` and `bcpsp-<number>.<offline domain>`. |
+| `status` command returns `master_conn_state: down` | The software component cannot reach its Private Cloud Controller or master, or the master is itself detached (a detached Private Cloud Controller refuses other Private Cloud Controllers). | Check that the Private Cloud Controller is up, and that the name is right; run `detach` again with another master if needed. |
+| Private Cloud Controller `status` command returns `retargeted: 0` | None of the configuration connections could be pointed at the master. | Run `detach` again with a reachable master. Do not run `attach` to fix this since it would reconnect to the Zscaler cloud. |
+| Configuration changes do not reach a detached software component | The connected Private Cloud Controller is down, in Force Business Continuity, or is not connected to the Zscaler cloud. | Fix the connected Private Cloud Controller, or move the software component to another attached Private Cloud Controller. |
+| `isolation_records_inconsistent: 1` | The software component started with more than one isolation record (e.g., Force Business Continuity and `detach`). | The software component stays isolated. Nothing is cleared automatically. Decide which mode is wanted, and run `attach` if the software component should exit detach mode. Then, resolve the other record separately. |
+| Offline config enable fails and 'last_enable_failure' lists Private Cloud Controllers | The Private Cloud Controllers did not agree. | Run `status` on each. If a Private Cloud Controller is detached, or serves a detached leaf, run `attach`, then retry. |
+| Certificate warning every 10 minutes | Certificate reenrollment is overdue and deferred. | Run `attach` on the software component. |
+| After a restart the software component shows detached | This is intended; the mode survives restarts. | Run `attach` to leave it. |
+
+## FAQs
+
+Review the following FAQs for more information:
+
+- Does the software component need the cloud to attach? No.
+- Does detach change anything on other software components? No. A software component's detach or attach affects only that software component. The connected Private Cloud Controller just gets extra subscribers.
+- Can a leaf be detached while its Private Cloud Controller is attached? Yes. A leaf can point at any Private Cloud Controller that is attached.
+- Is cloud detach mode visible in the Zscaler Admin Console? No. The Zscaler cloud is not aware that a software component is detached. To determine if a software component is detached, run the status command on the software component.
+- Where is the state stored? In a small local record on the software component. It is not stored in the Zscaler cloud.
+<!-- /ZS-ARTICLE -->
+
+---
+
 <!-- ZS-ARTICLE {"url":"/zpa/disabling-access-applications","lastmod":"2026-09-22T07:40Z","nid":"1483531"} -->
 ## Disabling Access to Applications
 
@@ -10201,13 +10852,13 @@ The **Edit AppProtection Profile** window appears.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-backups","lastmod":"2026-11-30T13:44Z","nid":"1485856"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-backups","lastmod":"2026-12-18T15:11Z","nid":"1485856"} -->
 ## Editing Backups
 
 - Source: https://help.zscaler.com/zpa/editing-backups
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Administration > Backup & Restore > Editing Backups
-- Last modified: 2026-11-30T13:44Z
+- Last modified: 2026-12-18T15:11Z
 - Summary: How to edit a backup for the backup and restore feature.
 
 To edit a [backup](https://help.zscaler.com/zpa/about-backup-and-restore):
@@ -10222,7 +10873,7 @@ To edit a [backup](https://help.zscaler.com/zpa/about-backup-and-restore):
 
 If the backup status has failed, it can't be marked as a golden backup.
 
-[Image: Edit Backup window]
+[Image: The Edit Backup drawer]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -10362,24 +11013,21 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-consoles-policies","lastmod":"2026-12-01T20:06Z","nid":"1485536"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-consoles-policies","lastmod":"2026-12-15T13:00Z","nid":"1485536"} -->
 ## Editing Consoles Policies
 
 - Source: https://help.zscaler.com/zpa/editing-consoles-policies
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Privileged Remote Access Management > Privileged Remote Access Policy > Editing Consoles Policies
-- Last modified: 2026-12-01T20:06Z
+- Last modified: 2026-12-15T13:00Z
 - Summary: How to edit an existing consoles policy rule within the Zscaler Admin Console.
 
 To edit a consoles policy rule:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Browser**>**Privileged Remote Access**>**Consoles Policy**.
-2. Locate the consoles policy rule you want to modify and click the **Edit** icon.
-
-If you only want to change a consoles policy rule's place in the Rule Order, you can manually enter a new value in the [About Consoles Policy](https://help.zscaler.com/zpa/about-consoles-policy).
-
-1. In the **Edit Rule** window, modify fields as necessary. For more information about each field, see [Configuring Consoles Policies](https://help.zscaler.com/zpa/configuring-consoles-policies).
-2. Click **Save**.
+2. Locate the policy you want to edit, and click the **Edit** icon. The **Edit Rule** page appears. If you only want to change a consoles policy rule's order, you can manually enter a new value in the **Rule Order** column.
+3. On the **Edit Rule** page, modify fields as necessary. For more information about each field, see [Configuring Consoles Policies](https://help.zscaler.com/zpa/configuring-consoles-policies). See image.
+4. Click **Save**.
 
 [Image: Edit Rule window]
 
@@ -11308,13 +11956,13 @@ To edit a redirection policy rule:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-saml-attributes","lastmod":"2026-11-30T16:09Z","nid":"1483651"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-saml-attributes","lastmod":"2026-12-14T20:06Z","nid":"1483651"} -->
 ## Editing SAML Attributes
 
 - Source: https://help.zscaler.com/zpa/editing-saml-attributes
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Authentication > SAML Attributes > Editing SAML Attributes
-- Last modified: 2026-11-30T16:09Z
+- Last modified: 2026-12-14T20:06Z
 - Summary: How to edit SAML attributes within the Zscaler Admin Console.
 
 To edit a SAML attribute:
@@ -11411,24 +12059,24 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-service-edge-groups","lastmod":"2026-12-10T13:18Z","nid":"1484491"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-service-edge-groups","lastmod":"2026-12-16T13:32Z","nid":"1484491"} -->
 ## Editing Private Service Edge Groups
 
 - Source: https://help.zscaler.com/zpa/editing-service-edge-groups
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Private Service Edge Management > Private Service Edge Groups > Editing Private Service Edge Groups
-- Last modified: 2026-12-10T13:18Z
+- Last modified: 2026-12-16T13:32Z
 - Summary: How to edit Private Service Edge groups for Private Access (ZPA) in the Zscaler Admin Console.
 
 To edit a configured Private Service Edge group for Private Access (ZPA):
 
-1. Go to **Private Access**>**Private Infrastructure**>**Private Service Edge Groups**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Private Access**>**Private Infrastructure**>**Private Service Edge Groups**.
 2. Locate the Private Service Edge group you want to edit, and click the **Edit**icon. Private Service Edge groups that are managed by Zscaler are read only and cannot be edited. The **Edit** page appears.
-3. On the **Edit** page, you can modify any field. To learn more, see [Adding Private Service Edges to an Existing Private Service Edge Group](https://help.zscaler.com/zpa/adding-service-edges-existing-service-edge-group). To learn how settings on this page impact Private Service Edge redirection, see [Understanding Private Service Edge Redirection Criteria](https://help.zscaler.com/zpa/understanding-private-service-edge-redirection-criteria).
+3. On the **Edit** page, you can modify any field. To learn more, see [Configuring Private Service Edge Groups](https://help.zscaler.com/zpa/configuring-private-service-edge-groups). To learn how settings on this page impact Private Service Edge redirection, see [Understanding Private Service Edge Redirection Criteria](https://help.zscaler.com/zpa/understanding-private-service-edge-redirection-criteria).
 
 See image.
 
-When you disable **Publicly Accessible** without a trusted network, the IP address of the Private Service Edge is returned to the client for both on-premises and roaming users that are located closest to the Private Service Edge. To mitigate connectivity issues for remote users who want to connect to this Private Service Edge, ensure that it's reachable over a public IP address.
+When you disable **Accessible Outside of Trusted Networks** without a trusted network, the IP address of the Private Service Edge is returned to the client for both on-premises and roaming users that are located closest to the Private Service Edge. To mitigate connectivity issues for remote users who want to connect to this Private Service Edge, ensure that it's reachable over a public IP address.
 
 1. Click **Save**.
 
@@ -11668,13 +12316,13 @@ To replace an expired certificate, you must upload a new one. To learn more, see
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-websocket-controls","lastmod":"2026-12-13T06:06Z","nid":"1485206"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-websocket-controls","lastmod":"2026-12-20T06:06Z","nid":"1485206"} -->
 ## Editing WebSocket Controls
 
 - Source: https://help.zscaler.com/zpa/editing-websocket-controls
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > AppProtection for Private Application Traffic > WebSocket Controls > Editing WebSocket Controls
-- Last modified: 2026-12-13T06:06Z
+- Last modified: 2026-12-20T06:06Z
 - Summary: How to edit a WebSocket custom control within the Zscaler Admin Console.
 
 All [WebSocket custom controls](https://help.zscaler.com/zpa/about-websocket-controls) can be edited, even ones currently in use by an [AppProtection profile](https://help.zscaler.com/zpa/about-inspection-profiles).
@@ -12193,13 +12841,13 @@ To learn more, see [Migrating to a New IdP Configuration](https://help.zscaler.c
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/importing-saml-attributes","lastmod":"2026-11-30T16:03Z","nid":"1483826"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/importing-saml-attributes","lastmod":"2026-12-14T20:06Z","nid":"1483826"} -->
 ## Importing SAML Attributes
 
 - Source: https://help.zscaler.com/zpa/importing-saml-attributes
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Authentication > SAML Attributes > Importing SAML Attributes
-- Last modified: 2026-11-30T16:03Z
+- Last modified: 2026-12-14T20:06Z
 - Summary: How to import SAML attributes from an identity provider (IdP) configuration within the Zscaler Admin Console.
 
 Within the Zscaler Admin Console, you can have up to 100 SAML attributes. For a complete list of ranges and limits per feature, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#private-applications).
@@ -13406,13 +14054,13 @@ In certain scenarios, AD FS caches the expired certificate. Zscaler recommends d
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/managing-zpa-use-china","lastmod":"2026-12-02T08:28Z","nid":"1516656"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/managing-zpa-use-china","lastmod":"2026-12-16T11:22Z","nid":"1516656"} -->
 ## Managing Private Access Use in China
 
 - Source: https://help.zscaler.com/zpa/managing-zpa-use-china
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Private Service Edge Management > Private Service Edge Managing & Troubleshooting > Managing Private Access Use in China
-- Last modified: 2026-12-02T08:28Z
+- Last modified: 2026-12-16T11:22Z
 - Summary: Information on how to manage Private Access (ZPA) in some use cases for China.
 
 Zscaler's China Premium Service for Private Access (ZPA) feature provides a way for users residing in mainland China to access private applications both inside and outside of mainland China. If you are looking for China Premium Internet Access for Internet & SaaS, see [Managing Internet & SaaS Use in China](https://help.zscaler.com/zia/managing-zia-use-china).
@@ -13452,24 +14100,24 @@ A user in China makes a connection with a Private Service Edge within China with
 
 Zscaler is the single point of contact for Private Access China Premium services.
 
-[Image: Accessing private applications outside of China using the premium service for ZPA]
+[Image: Accessing private applications outside of China using the premium service for Private Access]
 
 A user in China makes a connection with a Private Service Edge within China with a premium circuit in China. The user doesn't connect to the public service location. The user connects to the closest Private Service Edge, based on the user's location (either in Beijing or Shanghai Premium service locations), creating a Z-Tunnel which forms the M-Tunnel. The App Connector in China then connects to the Private Service Edge in China, creating a Z-Tunnel which forms the M-Tunnel. The user then connects to private applications within China. The Great Firewall of China doesn't apply in this use case, as the traffic is inside China and never crosses the China borders.
 
 Zscaler is the single point of contact for Private Access China Premium services.
 
-[Image: Accessing private applications inside of China using the premium service for ZPA]
+[Image: Accessing private applications inside of China using the premium service for Private Access]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/manually-adding-saml-attributes","lastmod":"2026-11-30T16:07Z","nid":"1483646"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/manually-adding-saml-attributes","lastmod":"2026-12-14T20:06Z","nid":"1483646"} -->
 ## Manually Adding SAML Attributes
 
 - Source: https://help.zscaler.com/zpa/manually-adding-saml-attributes
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Authentication > SAML Attributes > Manually Adding SAML Attributes
-- Last modified: 2026-11-30T16:07Z
+- Last modified: 2026-12-14T20:06Z
 - Summary: How to manually add SAML attributes from your identity provider (IdP) to the Zscaler Admin Console.
 
 This article describes how to manually add a SAML attribute. You can have up to 100 attributes in total. For a complete list of ranges and limits per feature, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#private-applications).
@@ -14444,13 +15092,13 @@ To learn more, see [About the Private Service Edge Dashboard](https://help.zscal
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/moving-resources-microtenant","lastmod":"2026-11-30T14:34Z","nid":"1485741"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/moving-resources-microtenant","lastmod":"2026-12-14T20:06Z","nid":"1485741"} -->
 ## Moving Resources from a Microtenant
 
 - Source: https://help.zscaler.com/zpa/moving-resources-microtenant
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Administration > Delegated Tenant Administration > Moving Resources from a Microtenant
-- Last modified: 2026-11-30T14:34Z
+- Last modified: 2026-12-14T20:06Z
 - Summary: Information about moving Private Access resources from one Microtenant to another Microtenant in the Zscaler Admin Console.
 
 Resources can be moved from one [Microtenant](https://help.zscaler.com/zpa/about-microtenants) to another. The following resources can be moved:
@@ -14506,505 +15154,4 @@ Zscaler recommends that you are aware of the following when moving a resource fr
 [Image: Moving a defined application segment to a Microtenant]
 
 [Image: Moving a privileged credential to a Microtenant]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/network-connector-deployment-guide-amazon-web-services","lastmod":"2026-12-06T06:06Z","nid":"1547017"} -->
-## Network Connector Deployment Guide for Amazon Web Services
-
-- Source: https://help.zscaler.com/zpa/network-connector-deployment-guide-amazon-web-services
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > VPN (for Legacy Apps) > Network Connector Deployment Guides for Supported Platforms > Network Connector Deployment Guide for Amazon Web Services
-- Last modified: 2026-12-06T06:06Z
-- Summary: How to deploy a Network Connector on Amazon Web Services (AWS), including platform prerequisites and recommendations as well as post-deployment verification checks.
-
-This deployment guide provides information on prerequisites, how to deploy a Network Connector on Amazon Web Services (AWS) and post-deployment verification checks.
-
-- Step 1: Make Sure That You Have Met All of the Network Connector Deployment Prerequisites
-- Step 2: Deploy the Network Connector on AWS
-- Step 3: Configure the Networking for the Deployed Network Connector
-- Step 4: Verify the Status of the Deployed Network Connector
-
-After you have verified your deployment, you can perform additional tasks to maintain the system (i.e., changing your Network Connector console admin credentials or performing system software updates). To learn more, see [Managing Deployed Software Components](https://help.zscaler.com/zpa/managing-deployed-software-components).
-
-Before deploying a Network Connector on any supported platform, Zscaler highly recommends reading the following information and making the necessary changes to your organization's environment, where applicable.
-
-- Network Connector Specifications and Sizing Requirements
-- Network Connector Platform Prerequisites
-- Network Connector Security Guidance and Firewall Requirements
-
-After you have met all the prerequisites, you can deploy the Network Connector.
-
-The following specifications are recommended by Zscaler for each Network Connector:
-
-- Memory: 4 GB RAM
-- CPU:
-  - 2 CPU cores (Xeon E5 class) for physical machines without hyperthreading
-  - 8 CPU cores (Xeon E5 class) recommended for virtual machines (VMs) with hyperthreading; minimum 4 CPU cores (Xeon E5 class) for VMs with hyperthreading
-
-Using the [PassMark Software Pty Ltd](https://www.cpubenchmark.net/cpu_list.php) benchmark to verify the CPU Mark score, Zscaler recommends using a minimum CPU benchmark score of 2640 when choosing a CPU processor. The Intel Advanced Encryption Standard New Instructions (AES-NI) instecc3a2ruction set must also be enabled on the CPU processor.
-
-To learn more, see the [Network Connector Deployment Guide for Linux](https://help.zscaler.com/zpa/network-connector-deployment-guide-linux).
-
-- Disk Space: 80 GB (thin provisioned) for all deployment platforms
-- Network Card: 1 NIC (minimum)
-- For VMware platform deployment, the default configuration to allow the host to dynamically allocate VM resources is not recommended. Configure the VM setting to reserve the following memory and CPU allocations:
-  - Memory: 8 GB RAM
-  - CPU: total CPU GHz (the number of cores (2 or 8 cores) multiplied by the GHz per core)
-
-To learn more, refer to the [VMware documentation](https://docs.vmware.com/en/VMware-vSphere/7.0/com.vmware.vsphere.resmgmt.doc/GUID-8B88D3D8-E9D9-4C05-A065-B3DE1FFFB401.html).
-
-After a Network Connector is enrolled, an outbound TLS tunnel over port 443 is established to the Private Access (ZPA) cloud infrastructure. Outbound VPN tunnels establish a gateway to VPN Service Edge using a port range from 51820 to 53000. This communication channel provides various functionality and utilizes minimal bandwidth, which includes traffic for Network Connector software upgrades (upgrades are completed based on a weekly schedule).
-
-Each Network Connector maps to a single Network Connector group. It is critical that the Network Connector is always available and running or there won't be any traffic. A Network Connector fronts the subnets configured in Network segments. For example, if you have 4 IP address ranges, they can all be mapped to the same Network Connector group. That means the Network Connector needs to route all the packets to these IP addresses. Subnets can be mapped to the same Network Connector, but you must make sure that they are reachable to each other.
-
-Using these specifications, each Network Connector supports up to 500 Mbps of throughput.
-
-Before you begin any procedures within the [Network Connector Deployment Guide for Linux](https://help.zscaler.com/zpa/vpn-connector-deployment-prerequisites), make sure that you have met all the following prerequisites:
-
-- Intel x86_64/AMD64-based architecture
-- systemd
-- Root or sudo access to the system to configure a new package repository and install packages
-- DNS resolution and network access
-- For OAuth 2.0 enrollment, Manager software and Network Connector version 25.47.3 or later
-- An OAuth 2.0 enrollment token obtained from a hyperscaler marketplace or virtual image provided by Zscaler, or a Network Connector [provisioning key](https://help.zscaler.com/zpa/about-network-connector-provisioning-keys) obtained from the Zscaler Admin Console The OAuth server only supports IPv4-based communication. If a Network Connector only has an IPv6 address, it cannot access the OAuth server.
-- A static MAC address
-- Network Connector can connect to the Zero Trust Network Access Service Edge - TCP port 443 for all Public Service Edges
-- An outbound connection to the VPN Service Edges IP address on the UDP port range from 51820 to 53000 must be allowed, not blocked. This is required to establish a VPN tunnel between the Network Connector and VPN Service Edge.
-- Gateway IP address is available in the Zscaler Admin Console after you instantiate a gateway instance in VPN Service Edges. To learn more, see [About VPN Service Edges](https://help.zscaler.com/zpa/about-vpn-service-edges).
-- Network Connector is sized appropriately. The minimum instance size can support an AWS instance size of:
-  - vCPU: 8
-  - Memory (GiB): 32
-  - Instance Storage (GB): EBS-Only
-  - Network Bandwidth (Gbps): Up to 10
-
-Zscaler recommends treating access to Network Connectors as privileged, so only authorized personnel can access a Network Connector's console. By limiting access, there is the added benefit of shielding interprocess communication within the Network Connector from attack.
-
-## Operating System Security
-
-The Network Connector is installed as an OS package. Due to the fact that vulnerabilities are regularly found in core open-source components such as DNS resolvers and the Linux Kernel, Zscaler recommends patching the OS on a regular basis or protecting Network Connectors using firewall policies.
-
-Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the service location. It is possible to deploy a Network Connector in such an environment as long as the Network Connector can reach all Zscaler service locations containing Public Service Edges for Private Access. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud).
-
-## Firewall Requirements and Interoperability Guidelines
-
-All Zscaler service locations containing Public Service Edges must be allowed. A partial firewall configuration can result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
-
-Because the service enforces TLS certificate pinning for both client and server certificates, all forms of inline or man-in-the-middle TLS interception or inspection must be disabled. Network Connectors do not function if the TLS certificates presented by the Public Service Edges or Private Service Edges do not cryptographically verify against Zscaler-trusted public keys.
-
-By design, certificate verification is not configurable to maintain the integrity of the service. So ensure that *.prod.zpath.net is in your SSL bypass list for traffic originating from the Network Connector. This is necessary for allowing the Network Connector to resolve and reach Public Service Edges or Private Service Edges. If you need to allowlist additional Zscaler IP addresses, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). If you are using OAuth 2.0, ensure that the OAuth server FQDN`zpa-oauth.private.zscaler.com` is in the allowlist, and user devices are allowed to make an outbound connection to the `zpa-oauth.private.zscaler.com` server. If you need to allowlist additional Zscaler IP addresses, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
-
-### Firewalld Configuration for VPN Redundancy (RPM Install Only)
-
-If you install a Network Connector from an RPM and plan to use firewalld on a Network Connector that's using VPN redundancy, you must perform additional steps to modify the firewall filter rule so VPN redundancy can work properly.
-
-- See instructions.
-
-1. Log in to the Network Connector console.
-2. Enter the following command to verify whether firewalld is running: `$ systemctl status firewalld ● firewalld.service - firewalld - dynamic firewall daemon Loaded: loaded (/usr/lib/systemd/system/firewalld.service; enabled; preset: enabled) Active: active (running) since Wed 2025-08-27 16:12:04 UTC; 3min 15s ago Docs: man:firewalld(1) Main PID: 768075 (firewalld) Tasks: 2 (limit: 402811) Memory: 23.6M CPU: 292ms CGroup: /system.slice/firewalld.service └─768075 /usr/bin/python3 -s /usr/sbin/firewalld --nofork --nopid Aug 27 16:12:04 npconnector1.pdx2.dev.zpath.net systemd[1]: Starting firewalld - dynamic firewall daemon... Aug 27 16:12:04 npconnector1.pdx2.dev.zpath.net systemd[1]: Started firewalld - dynamic firewall daemon.`
-3. Ensure that `NftablesTableOwner` is set to `no` in `firewalld.conf`.
-  1. Open `/etc/firewalld/firewalld.conf` and enter the following command: `$ sudo vi /etc/firewalld/firewalld.conf`
-  2. If `NftablesTableOwner` is currently set to `yes`, change the value to `no`. If `NftablesTableOwner` doesn't exist, enter the following configuration: `# NftablesTableOwner # If set to yes, the generated nftables rule set will be owned exclusively by # firewalld. This prevents other entities from mistakenly (or maliciously) # modifying firewalld's rule set. If you intentionally modify firewalld's # rules, then you will have to set this to "no" # Defaults to "yes" NftablesTableOwner=no`
-4. Verify that the configuration was updated: `$ grep NftablesTableOwner /etc/firewalld/firewalld.conf # NftablesTableOwner NftablesTableOwner=no`
-5. Reload the firewall: `$ sudo firewall-cmd --reload`
-6. Create a Python script named `network-connector-firewall.py` with the following command: `#!/usr/bin/env python3 import dbus import dbus.mainloop.glib from gi.repository import GLib import subprocess import sys # The D-Bus interface and path for firewalld DBUS_INTERFACE = "org.fedoraproject.FirewallD1" DBUS_PATH = "/org/fedoraproject/FirewallD1" # Commands you want to run after firewalld reload PORT_COMMANDS = [ "firewall-cmd --add-port=51820/udp", "firewall-cmd --add-port=3784/udp", "firewall-cmd --add-port=4784/udp", ] RULE_COMMANDS = [ ('if ! nft list chain inet firewalld filter_FORWARD | grep -q \'iifname "npwg0" accept\'; then ' 'nft insert rule inet firewalld filter_FORWARD iifname npwg0 accept; fi'), ('if ! nft list chain inet firewalld filter_FORWARD | grep -q \'oifname "npwg0" accept\'; then ' 'nft insert rule inet firewalld filter_FORWARD oifname npwg0 accept; fi') ] def execute_shell_commands(commands): """ Helper function to execute a list of shell commands. """ for cmd in commands: try: subprocess.run(cmd, shell=True, check=True) print(f"Executed: {cmd}") except subprocess.CalledProcessError as e: print(f"Error executing '{cmd}': {e}", file=sys.stderr) def apply_firewall_rules_for_npwg0(): # Execute port-opening commands print("Running port-opening commands...") execute_shell_commands(PORT_COMMANDS) # Execute rule insertion commands print("Running rule insertion commands...") execute_shell_commands(RULE_COMMANDS) def reloaded_signal_handler(): """ This function is called when the Reloaded signal is received. """ print("Firewalld has been reloaded. Running post-reload actions.") apply_firewall_rules_for_npwg0() def main(): apply_firewall_rules_for_npwg0() # Set up the D-Bus main loop dbus.mainloop.glib.DBusGMainLoop(set_as_default=True) # Connect to the system bus bus = dbus.SystemBus() # Add a signal receiver bus.add_signal_receiver( reloaded_signal_handler, signal_name="Reloaded", dbus_interface=DBUS_INTERFACE, bus_name=DBUS_INTERFACE, path=DBUS_PATH ) print("Listening for firewalld 'Reloaded' signal...") # Start the GLib main loop loop = GLib.MainLoop() try: loop.run() except KeyboardInterrupt: print("\nStopping listener.") loop.quit() if __name__ == '__main__': main()`
-  - Learn more.
-7. Save the script to `/opt/zscaler/etc/network-connector-firewall.py` and make it an executable: `$ sudo chmod +x /opt/zscaler/etc/network-connector-firewall.py`
-8. Create a systemd service file at `/etc/systemd/system/network-connector-firewall.service` with the following command: `[Unit] Description=Network Connector Firewall Rules After=firewalld.service Requires=firewalld.service [Service] ExecStart=/opt/zscaler/etc/network-connector-firewall.py Restart=always User=root [Install] WantedBy=multi-user.target`
-9. Enable and start the `network-connector-firewall` service: `$ sudo systemctl enable network-connector-firewall $ sudo systemctl start network-connector-firewall`
-10. Check the status of the `network-connector-firewall` service: `$ systemctl status network-connector-firewall ● network-connector-firewall.service - Network Connector Firewall Rules Loaded: loaded (/etc/systemd/system/network-connector-firewall.service; enabled; preset: disabled) Active: active (running) since Thu 2025-08-28 20:47:07 UTC; 3min 34s ago Main PID: 9253 (python3) Tasks: 1 (limit: 98904) Memory: 7.3M CPU: 610ms CGroup: /system.slice/network-connector-firewall.service └─9253 python3 /usr/local/bin/network-connector-firewall.py Aug 28 20:47:07 ip-10-3-21-9.us-west-2.compute.internal systemd[1]: Started Network Connector Firewall Rules. Aug 28 20:47:07 ip-10-3-21-9.us-west-2.compute.internal network-connector-firewall.py[9254]: success Aug 28 20:47:07 ip-10-3-21-9.us-west-2.compute.internal network-connector-firewall.py[9255]: success Aug 28 20:47:08 ip-10-3-21-9.us-west-2.compute.internal network-connector-firewall.py[9256]: success`
-
-This Python script is a utility that manages and maintains custom firewall configurations for a specific network setup. It interacts with firewalld through D-Bus and listens for the reloaded signal whenever firewalld reloads its rules. It executes shell commands when the reload signal is detected or during script initialization to:
-
-- Open specific ports.Adds UDP ports (51820, 3784, 4784) using the `firewall-cmd` tool for enabling communication over these ports, typically used for services like VPNs or other networking tools.
-- Apply traffic forwarding rules. Inserts `Nftables` rules to allow all traffic in both directions on the npwg0 interface (`iifname npwg0` for incoming traffic, and `oifname npwg0` for outgoing traffic). These rules are set conditionally to prevent redundant entries and ensure forwarding functionality for the interface.
-
-The script ensures that these firewall configurations persist and are reapplied dynamically after any firewalld reload event. It runs indefinitely, monitoring signal events, unless interrupted manually. This tool is particularly useful in scenarios where maintaining consistent network rules and access is critical—such as with VPN setups, custom networking interfaces, or specific port-based services.
-
-After you have deployed a software component on a supported platform, you can complete the following networking configurations. Software components refer to App Connectors, Private Service Edges, Private Cloud Controllers, and Network Connectors.
-
-You can configure a Domain Name System (DNS) Resolver, Network Time Protocol (NTP) servers, static routing, and other features from the Zscaler Admin Console. To learn more, see [Editing Network Settings](https://help.zscaler.com/zpa/editing-network-settings).
-
-- Configure DHCP IP Addressing (App Connector, Private Service Edge, or Private Cloud Controller)
-- Configure Static IP Addressing (all software components)
-- Configure Additional Interfaces (App Connector or Private Service Edge)
-- Configure a Proxy Bypass (App Connector)
-- Configure yum to Use an HTTP Proxy Server (App Connector or Private Service Edge)
-
-By default, virtual machine-based App Connectors, Private Service Edges, or Private Cloud Controllers are configured to use DHCP networking on their primary interface. If necessary, you can configure a static IP address for the software component.
-
-If DHCP is not available, you can configure a static IP address on a VM-based App Connector, Private Service Edge, Private Cloud Controller, or Network Connector.
-
-1. Log in to the software component's console using your admin credentials.
-2. View the IP address. `$ ip addr show`
-3. View the current connection profile.
-
-```
-$ nmcli connection show
-```
-
-1. Modify the connection profile using the following format: `<profile name>``connection.id``<new connection name>`. For example:
-
-```
-$ sudo nmcli connection modify "Profile 1" connection.id LAN autoconnect yes
-```
-
-1. Review the current connection profile.
-
-```
-$ nmcli connection show
-```
-
-1. Edit the profile using a static IP and a default gateway with the following format: `<connection ID>``ipv4.method manual ipv4.addresses``<IP addresses>``ipv4.gateway``<gateway IP>``ipv4.dns``<DNS IP>``ipv4.dns-search``<domain name>`. For example:
-
-```
-$ sudo nmcli connection modify LAN ipv4.method manual ipv4.addresses 172.30.1.88/24 ipv4.gateway 172.30.1.1 ipv4.dns 172.30.1.254 ipv4.dns-search company.com
-```
-
-1. To apply the changes, bring the connection ID back up. For example:
-
-```
-$ sudo nmcli connection up LAN
-```
-
-1. Verify the IP address.
-
-```
-$ ip addr show
-```
-
-1. Verify the default gateway.
-
-```
-$ ip route show default
-```
-
-1. Verify the DNS settings.
-
-```
-$ sudo cat /etc/resolv.conf
-```
-
-If necessary, additional changes can be made to interfaces by configuring new ones using `nmcli connection add con-name` or by renaming existing ones using `nmcli connection modify`.
-
-1. Log in to the software component's console using your admin credentials.
-2. View the IP address.
-
-```
-$ ip addr show
-```
-
-1. View the current connection profiles.
-
-```
-$ nmcli connection show
-```
-
-1. Configure the interface's IP network using either a dynamic or static Ethernet configuration.
-
-For dynamic, modify the connection profile. For example:
-
-```
-$ sudo nmcli connection modify "Profile 1" ipv4.method auto autoconnect yes
-```
-
-For static, modify the connection profile and identify the IP addresses and gateway using the following format: `<profile name>``ipv4.method manual ipv4.addresses``<address>``ipv4.gateway``<gateway IP>`. For example:
-
-```
-$ sudo nmcli connection modify "Profile 1" ipv4.method manual ipv4.addresses 192.168.2.241/24 ipv4.gateway 192.168.2.254
-```
-
-1. To apply the changes, bring the connection profile back up. For example:
-
-```
-$ sudo nmcli connection up "Profile 1"
-```
-
-1. Verify the IP address.
-
-```
-$ ip addr show
-```
-
-1. Verify the new connection.
-
-```
-$ nmcli connection show
-```
-
-If you want to configure yum to communicate through an HTTP proxy server, refer to the [Red Hat documentation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/system_administrators_guide/ch-yum).
-
-If an App Connector is configured to send traffic to a proxy, you can set up a proxy bypass on it for the traffic that needs to be exempted from the proxy (i.e., traffic between the App Connector and the Public or Private Service Edges for Private Access). To use a proxy bypass for an App Connector, a proxy bypass file needs to be added to the App Connector.
-
-To configure the App Connector to do a proxy bypass:
-
-1. Log in to the App Connector console using your admin credentials.
-2. Create a file named `opt/zscaler/var/proxy-bypass`. Use an editor, such as vi. For example:
-
-```
-$sudo vi /opt/zscaler/var/proxy-bypass
-```
-
-1. Enter the necessary bypass entries using IP addresses, subnets, domains, or domains with a prefix wildcard. For example:
-
-```
-1.2.3.4
-111.222.33.0/24
-myexampledomain.com
-*.internal.local
-```
-
-1. To apply the changes, restart the App Connector using the following command:
-
-```
-$ sudo systemctl restart zpa-connector
-```
-
-For AWS, you must deploy Network Connectors in your Virtual Private Clouds (VPCs). For each VPC, there should be a pair of Network Connectors deployed for resilience and scalability. The Network Connectors should be deployed across availability zones to ensure continuity of service in the event of an incident. Zscaler automatically load balances across the Network Connectors. Additional capacity can be handled by adding additional Network Connectors into each availability zone.
-
-Network Connectors should be in appropriate security groups to accept incoming connections from Zscaler Client Connector and VPN Service Edge. The Network Connector's security group should permit inbound and outbound access on port 443. The security group should allow inbound SSH to the AWS EC2 instance.
-
-- Deploying a Network Connector
-- Deploying a Network Connector using a Launch Template with Auto Scaling (Advanced Deployment)
-
-This procedure describes how you can deploy a Network Connector in AWS. If you require a more scalable solution, Zscaler recommends deploying the Network Connector using a launch template with auto scaling.
-
-This procedure assumes that you have an Amazon Virtual Private Cloud (VPC) created and that you also have full access to create EC2 instances. It is also assumed that you already have a security group created and have edit access to it.
-
-To deploy a Network Connector on AWS:
-
-1. Log in to the AWS Management Console.
-2. From the menu, select **All Services**.
-3. Click **EC2**.
-4. On the **EC2 Dashboard** page, click **Launch Instance**. The **Launch an Instance**page appears. See image.
-5. On the **Launch an Instance**page:
-  1. **Name and tags**: Enter a name for the instance.
-  2. **Application and OS Images (Amazon Machine Image)**: Search for `zscaler network connector` and select the following options:
-    1. On the **Choose an Amazon Machine Image (AMI)** page, click **AWS Marketplace AMIs**.
-    2. When the **Zscaler Private Access Network Connector** AMI appears, click **Select**. See image. The **Launch an Instance**page reappears with a message stating that your AWS Marketplace subscription was successful at the top of the page.
-  3. **Instance Type**: Select an instance type that supports the Network Connector's sizing requirements.
-  4. **Key pair (login)**: Click **Create new key pair** and configure a new key pair for your instance.
-  5. **Network Settings**: Click **Edit** and select the following options:
-    1. **VPC**: Verify that the values for your VPC are suitable.
-    2. **Auto-assign Public IP**: Choose **Disable** to assign a private IP address (recommended) to the Network Connector. If you want to assign a public IP address, leave this option set to **Enable**.
-    3. **Firewall (security groups)**: Choose **Select existing security group**. Select a security group from the **Common security groups** drop-down menu.
-6. Click **Preview code** to verify the planned instance code.
-7. Click **Launch Instance**to power on the instance.
-8. Verify that the instance launched successfully and that the **Instance State** is running.
-9. Select the instance. On the **Instance Summary** page that appears, take note of the private key name (i.e., a .pem file) and public hostname or IP address for your instance. You will need this information for the next step.
-
-If the proper columns are shown, you can also see this information within the table on the **Instances** page.
-
-1. Update the security group associated with the Network Connector to temporarily allow inbound access on port 22, then complete the following steps to connect to the instance. SSH access is required to configure the provisioning key for the Network Connector.
-
-- See instructions.
-
-1. Enroll the Network Connector using one of the following methods: The image attempts to use OAuth enrollment tokens by default but applies a provisioning key first if one is available.
-  - OAuth 2.0 enrollment token See instructions.
-  - Network Connector provisioning key See instructions.
-
-After the Network Connector is enrolled, verify that the deployed Network Connector is [running and healthy](https://help.zscaler.com/zpa/managing-deployed-software-components).
-
-1. Zscaler highly recommends [updating the Network Connector system software](https://help.zscaler.com/zpa/managing-deployed-software-components#Updating) before proceeding.
-
-1. Log in to the Network Connector console using your AWS private key.
-
-After the initial boot of a Network Connector instance, it might take up to 15 minutes for the admin credentials to apply. If you receive an invalid credentials error after the initial boot, wait a few minutes and try again.
-
-1. Using a standard SSH client, enter the following command to connect to the AWS instance: `ssh -i admin@`. In the following example, the private key for the AWS instance is `AWS.pem` and the Network Connector IP address is 172.16.255.255: ``ssh -i AWS.pem admin@172.16.255.25`.`
-2. When asked if you want to continue connecting, enter `yes`.
-
-1. Stop running the `np-connector` service. If the provisioning key is not detected when the Network Connector first starts, the Network Connector is in a sleep cycle and looks for the key again every 24 hours.
-
-```
-$ sudo systemctl stop np-connector
-```
-
-1. Create a provisioning key file with 644 permissions at `/opt/zscaler/var/provision_key`. For example:
-
-```
-$ sudo touch /opt/zscaler/var/provision_key
-$ sudo chmod 644 /opt/zscaler/var/provision_key
-```
-
-1. Copy the provisioning key from the Zscaler Admin Console, paste it into the file, and save it. Use an editor, such as vi.
-
-```
-$ sudo vi /opt/zscaler/var/provision_key
-```
-
-If you are using vi, make sure it is in insert mode before you paste the key into the file.
-
-If you are unfamiliar with the vi editor, you can also use the following `echo` and `tee` commands to paste in the provisioning key:
-
-```
-echo "
-<Network Connector Provisioning Key>
-" | sudo tee /opt/zscaler/var/provision_key
-```
-
-Make sure that the key is within double quotes (").
-
-1. Enter the following command to verify the file's content:
-
-```
-$ sudo cat /opt/zscaler/var/provision_key
-```
-
-The output should return the provisioning key you entered in the previous step.
-
-1. Start the `np-connector` service.
-
-```
-start np-connector
-```
-
-In AWS, make sure you disable inbound access on port 22 for the security group associated with the Network Connector.
-
-This procedure describes how you can deploy Private Access in AWS through launch templates and auto scaling configurations to create a scalable and supportable infrastructure.
-
-This procedure assumes that you have an Amazon Virtual Private Cloud (VPC) created and that you also have full access to create EC2 instances.
-
-OAuth 2.0 enrollment is unavailable with auto scaling.
-
-To deploy a Network Connector on AWS using a launch template with auto scaling:
-
-1. Log in to the AWS Management Console.
-2. From the menu, select **All Services**.
-3. Click **EC2**.
-4. In the left-side navigation, under **Network & Security**, click **Security Groups**.
-5. Click **Create security group**. The **Create security group** page appears.
-6. On the **Create security group** page: See image.
-  1. **Security group name**:Enter a name for the security group.
-  2. **Description**: Enter a description of the security group.
-  3. **VPC**:Select the virtual private cloud you want to associate with the security group from the drop-down menu.
-  4. **Inbound rules**: Click **Add rule** and allow access to the public IP address on port 443.
-  5. **Outbound rules**: Allow access to 0.0.0.0/0 on all ports. If necessary, outbound access can be restricted to Private Access hosts and ports. For details regarding required IP addresses, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud).
-  6. Click **Create security group**. The new group appears on the **Security Groups** page.
-7. In the left-side navigation, under **Instances**, click **Launch Templates**.
-8. Click **Create launch template**. Within the EC2 Management Console, the **Create launch template** page appears. See image.
-9. Create a launch template on the **Create launch template** page.
-
-- See instructions.
-
-1. On the confirmation page that appears, click **Create Auto Scaling Group**. Within the EC2 Management Console, the **Create Auto Scaling Group** wizard appears.
-2. In **Step 1: Choose launch template or configuration**, the launch template you created previously is automatically selected: See image.
-  1. **Auto Scaling group name**: Enter a name for the auto scaling group.
-  2. Click **Next**.
-3. In **Step** **2: Choose instance launch options**: See image.
-  1. **Availability Zones and subnet**: Select 2 subnets from the drop-down menu. This is where your Network Connectors are deployed. For each VPC there should be a pair of Network Connectors deployed for resilience and scalability, so make sure that you select 2 subnets from the drop-down menu.
-  2. Click **Next**.
-4. In **Step 3: Integrate with other services**, click**Next**.
-5. **In Step 4: Configure group size and scaling**: See image.
-  1. **Desired capacity**: Enter `2` for the initial number of instances to launch.
-  2. **Scaling limits**: Enter the minimum and maximum size for the scale between instances.
-  3. **Choose whether to use a target tracking policy**: Select **Target tracking scaling policy**, then set the following options:
-    1. **Scaling policy name**: Modify the name of the scaling policy, if needed.
-    2. **Metric type**: Select **Average CPU Utilization** from the drop-down menu.
-    3. **Target value**: Enter `50`. Each Network Connector is capable of passing 400 to 500 Mbps traffic. An additional Network Connector can be added when this limit is reached, which occurs when the Network Connector runs at about 50% CPU utilization. To learn more about Network Connector throughput, see Network Connector Specifications and Sizing Requirements.
-  4. Click **Next**.
-6. In **Step 5: Add notifications**, set up your notifications as needed and click **Next**. To learn more, refer to the [AWS documentation](https://docs.aws.amazon.com/autoscaling/ec2/userguide/ASGettingNotifications.html#as-configure-asg-for-sns). See image.
-7. In **Step 6: Add tags**, set up your tags as needed and click **Review**. To learn more, refer to the [AWS documentation](https://docs.aws.amazon.com/autoscaling/ec2/userguide/autoscaling-tagging.html). See image.
-8. In **Step 7: Review**, verify your configuration settings and click **Create Auto Scaling group**. After the Network Connectors are initialized, they'll be provisioned into the Network Connector group you specified in the Zscaler Admin Console. The provisioning is based on the provisioning key included in the script you entered in the **User data** field for the launch template. See image.
-
-1. On the **Create launch template** page:
-  1. **Launch template name**: Enter a name for the template.
-  2. **Template version description**: Enter a description of the template.
-  3. **Auto Scaling guidance**: Select the **Provide guidance to help me set up a template that I can use with EC2 Auto Scaling** checkbox.
-  4. In the **Launch template contents** section, search for `zscaler network connector`.
-    1. On the **Choose an Amazon Machine Image (AMI)** page, click **AWS Marketplace AMIs**.
-    2. When the **Zscaler Network Connector** AMI appears, click **Select**.
-    3. Click **Create template with AMI** in the pane that appears on the right. The **Create launch template** page reappears with a message stating that your AWS Marketplace subscription was successful at the top of the page.
-  5. **Instance type**: Select a type that supports the Network Connector's sizing requirements.
-  6. **Key pair name**:Select the proper SSH key pair to deploy.
-  7. In the **Network settings** section:
-    1. **Firewall (security groups)**: Choose **Select existing security group**. Select the group you created previously from the **Common security groups** drop-down menu.
-    2. (Optional) **Advanced network configuration**:Expand this section and click **Add network interface** to customize your network interfaces, if necessary. However, the default settings are adequate for deployment.
-    3. (Optional) **Resource tags**: Expand this section and click **Add new tag** to add resource tags to the launch template, if necessary. To learn more, refer to the [AWS documentation](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_Tags.html).
-  8. Expand the **Advanced details** section.
-  9. In the **User data** field, enter the following script:
-
-```
-#!/bin/bash 
-#Stop the Network Connector service which was auto-started at boot time 
-systemctl stop np-connector
-#Create a file from the Network Connector provisioning key created in the Zscaler Admin Console 
-#Make sure that the provisioning key is between double quotes 
-echo "
-<Network Connector Provisioning Key>
-" > /opt/zscaler/var/provision_key 
-#Run a yum update to apply the latest patches 
-yum update -y 
-#Start the Network Connector service to enroll it in the Private Access(ZPA) cloud 
-systemctl start np-connector
-#Wait for the Network Connector to download latest build 
-sleep 60 
-#Stop and then start the Network Connector for the latest build 
-systemctl stop np-connector 
-systemctl start np-connector
-```
-
-In the `echo` statement above, make sure that you have included the Network Connector provisioning key you copied from the Zscaler Admin Console, for example:
-
-```
-echo 
-"1|api.private.zscaler.com|IhQ9C+gJG+x1AFcO3XGlrMW1SDkIuuyRsNwfB4B+cDc2RNNPePNGuI26N/zZJ08ZjaGW5EKiIQ28rfE9TobevoQAt192+CcUgiKUCtGO7w5+2MeOmhiOTjB+Ox/PlWEoJSqqZFKR5EdNDZr+zd2/gYXTNAn8oG+BDT7NMV7YocvcnvBZG6DfOImAwtSlOSY45tJprEtoCSpT+SCsijyPCuv61QdqObIJcnA5Cs8jo6LjSqqlVYkBYgTEJgZdNKHlMkV5lxk/Ayh43A4hGLCnY+InMTj0sF7US8/NZlR/2mdAbAbmf+1ujDr/k1YgC9QQX3alr7qpHIFO/HxvyutzIu9+QXqkdCA6tL8o+RQiFrDJ7YTiQ/HxlVPlN0tKyw2K" > /opt/zscaler/var/provision_key For all other fields within this section, the default settings are adequate for deployment.
-```
-
-The domain (e.g., api.private.com) in the echo statement will depend on which Private Access cloud you are on.
-
-1. Click **Create launch template**.
-
-[Image: Launching an instance in AWS]
-
-[Image: Selecting an AMI]
-
-[Image: Creating a security group in AWS]
-
-[Image: Creating a launch template in AWS]
-
-[Image: Choosing a launch template or configuration]
-
-[Image: Choosing instance launch options]
-
-[Image: Configuring group size and scaling]
-
-[Image: Adding notifications]
-
-[Image: Adding tags]
-
-[Image: Reviewing autoscaling configuration]
-
-Verify that the deployed App Connector is
-
-[running and healthy](https://help.zscaler.com/zpa/managing-deployed-software-components#Status)
-
-. Also, check that it meets your
-
-[sizing](https://help.zscaler.com/zpa/managing-deployed-software-components#VerifySizing)
-
-requirements.
-
-1. In the software component's virtual serial console, a login prompt appears followed by an OAuth Token value, similar to the following example: `$ OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T`[Image: Example Oauth Enrollment Token]
-2. Copy the OAuth token that appears. Tokens are valid for 2 hours.
-3. In the Zscaler Admin Console, add the enrollment token for your software component:
-  - App Connector
-  - Private Service Edge
-  - Private Cloud Controller
-  - Network Connector
-
-Add an App Connector and enter the OAuth enrollment token on the **Add App Connectors** page. To learn more, see [Configuring App Connectors](https://help.zscaler.com/zpa/configuring-connectors).
-
-[Image: Adding an OAuth token to an App Connector]
-
-Add a Private Service Edge and enter the OAuth enrollment token on the **Add Private Service Edge** page. To learn more, see [Configuring Private Service Edges](https://help.zscaler.com/zpa/configuring-service-edges).[Image: Adding an OAuth token to a Private Service Edge]
-
-Add a Private Cloud Controller and enter the OAuth enrollment token on the **Add Private Cloud Controller**page. To learn more, see [Configuring Private Cloud Controllers](https://help.zscaler.com/zpa/configuring-private-cloud-controllers).
-
-[Image: Adding an OAuth token to a Private Cloud Controller]
-
-Add a Network Connector and enter the OAuth enrollment token on the **Add Network Connector**page. To learn more, see [Configuring Network Connectors](https://help.zscaler.com/zpa/configuring-network-connectors).
-
-[Image: Adding an OAuth token to a Network Connector]
 <!-- /ZS-ARTICLE -->

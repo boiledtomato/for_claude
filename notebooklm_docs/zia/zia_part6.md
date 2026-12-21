@@ -1,3103 +1,18 @@
 # Zscaler Help — ZIA — Internet & SaaS (part 6)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-14 18:01 UTC
-Articles in this file: 112
+Generated: 2026-12-21 09:35 UTC
+Articles in this file: 124
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/modifying-predefined-dns-control-rules","lastmod":"2026-09-29T03:07Z","nid":"1399921"} -->
-## Modifying the Predefined DNS Control Rules
-
-- Source: https://help.zscaler.com/zia/modifying-predefined-dns-control-rules
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Policies > Firewall > DNS Control > Modifying the Predefined DNS Control Rules
-- Last modified: 2026-09-29T03:07Z
-- Summary: How to modify the default DNS Control rules in the Zscaler Admin Console.
-
-The DNS Control policy has predefined rules based on best practice recommendations to manage specific types of traffic. These rules can be used readily by an organization to protect its traffic against specific threats. Depending on the rule functionality and the severity of threats against which they offer protection, some rules are highly restrictive and do not support customization for rule conditions and actions, whereas others allow for greater flexibility, including rule deletion. Similarly, certain rules contain system-defined Rule Order (i.e., default Rule Order), which cannot be modified by admins. These rules with default Rule Order always maintain the lowest precedence.
-
-- Predefined DNS rules can be enabled or disabled based on your organization's requirements. However, these rules cannot be deleted unless specified otherwise.
-- In the event of false positives triggered by predefined DNS rules, you can either create custom rules using higher ranks or disable the rule that's causing the false positives.
-
-## Predefined DNS Control Rules
-
-The Zscaler service provides a set of predefined rules for managing your DNS traffic.
-
-List of Predefined DNS Control Rules
-
-## Modifying a Predefined DNS Control Rule
-
-To modify a predefined DNS rule:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Internet Access** > **Policy** > **DNS Control**.
-2. Click the **Edit** icon for the rule you want to modify. The **Edit Rule** page appears.
-3. On the**Edit Rule** page, you can modify the rule attributes, criteria, and actions that are available to edit for the selected predefined rule:
-  - Unknown DNS Traffic
-  - Default Firewall DNS Rule
-  - Fallback ZPA Resolver for Locations
-  - Fallback ZPA Resolver for Road Warrior
-  - Critical Risk DNS Categories
-  - Critical Risk DNS Tunnels
-  - High-Risk DNS Categories
-  - High-Risk DNS Tunnels
-  - Risky DNS Categories
-  - Risky DNS Tunnels
-4. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
-
-The following table provides the list of predefined DNS rules along with their description.
-
-| Rule Name | Description |
-| --- | --- |
-| Unknown DNS Traffic | The Unknown DNS Traffic rule is predefined to take action on suspected malformed traffic, non-standard DNS traffic, or even non-DNS traffic attempting to conceal itself as DNS traffic (not otherwise identified as another application). Zscaler recommends blocking the traffic matching this rule. |
-| Default Firewall DNS Rule | The Default Firewall DNS Rule is predefined to manage all the DNS traffic that is not specifically defined and actioned in the higher-ranked, user-defined rules. Zscaler recommends blocking the traffic matching the rule, but only if the permitted DNS traffic is defined in a higher-ranked rule. If a higher-ranked allow rule is not defined, then many applications fail as DNS is essential for their operation. |
-| Fallback ZPA Resolver for Locations | The Fallback ZPA Resolver for Locations rule is predefined to redirect source IP anchored traffic from location users to the preconfigured IP pools during control plane maintenance. You can edit the IP address range configured for the IP pools on the [IP Pool](https://help.zscaler.com/zia/about-ip-pool) page. This rule is disabled by default and cannot be deleted. It is only enabled during control plane maintenance to ensure the resiliency of the Source IP Anchoring feature. |
-| Fallback ZPA Resolver for Road Warrior | The Fallback ZPA Resolver for Road Warrior rule is predefined to redirect source IP anchored traffic of remote users to the preconfigured IP pools during control plane maintenance. You can edit the IP address range configured for the IP pools on the [IP Pool](https://help.zscaler.com/zia/about-ip-pool) page. This rule is disabled by default and cannot be deleted. It is only enabled during control plane maintenance to ensure the resiliency of the Source IP Anchoring feature. |
-| Critical Risk DNS Categories | The Critical Risk DNS Categories rule is predefined to block DNS traffic with the highest security risks in DNS request and response categories that are encountered by every organization. This block rule is implemented by all organizations, unless they are exceptional and very permissive circumstances. It blocks traffic that matches known or suspected critical security threats in DNS requests and responses, such as malicious IP addresses and FQDNs, Domain Generation Algorithm (DGA) domains, and other advanced security threats. This rule is enabled by default and is created with a higher rule order. The Critical Risk DNS Categories rule contains predefined values for specific rule attributes, conditions, and action. While the rule attributes, such as Rule Order and Rule Label, are modifiable by admins to suit their organization's requirements, the rule conditions and action, are read-only fields and can only use default values. |
-| Critical Risk DNS Tunnels | The Critical Risk DNS Tunnels rule is predefined to block DNS tunnels with the highest security risks (e.g., commonly blocked DNS tunnels) that are encountered by every organization. This block rule is implemented by all organizations, unless they are exceptional and very permissive circumstances. This rule is enabled by default and is created with a higher rule order. The Critical Risk DNS Tunnels rule contains predefined values for specific rule attributes, conditions, and action. While the rule attributes, such as Rule Order and Rule Label, are modifiable by admins to suit their organization's requirements, the rule conditions and action, are read-only fields and can only use default values. |
-| High-Risk DNS Categories | The High-Risk DNS Categories rule is predefined to block DNS traffic with high security risks to an organization's network. It blocks DNS traffic that matches newly registered and observed domains, newly revived domains, and other similar security threats in DNS requests and responses. This rule warrants careful consideration by an organization, and it is strongly recommended by Zscaler to implement this block rule. This rule is enabled by default and is created with a higher rule order. The High-Risk DNS Categories rule contains predefined values for specific rule attributes, conditions, and action. While the rule attributes, such as Rule Order and Rule Label, are modifiable by admins to suit their organization's requirements, the rule conditions and action, are read-only fields and can only use default values. |
-| High-Risk DNS Tunnels | The High-Risk DNS Tunnels rule is predefined to block DNS tunnels with high security risks (e.g., unknown DNS tunnels) to an organization's network. This rule warrants careful consideration by an organization, and it is strongly recommended by Zscaler to implement this block rule. This rule is enabled by default and is created with a higher rule order. The High-Risk DNS Tunnels rule contains predefined values for specific rule attributes, conditions, and action. While the rule attributes, such as Rule Order and Rule Label, are modifiable by admins to suit their organization's requirements, the rule conditions and action, are read-only fields and can only use default values. |
-| Risky DNS Categories | The Risky DNS Categories rule is recommended and predefined to block common DNS security threats to an organization's network. It blocks traffic that matches risky categories in DNS requests and responses, including content representing abuse or exploitative behavior, adult material, militancy/hate and extremism, violence, malicious content, etc. Blocking these categories is recommended, but the rule implementation might vary depending on your organization's requirements and corporate policies. The Risky DNS Categories rule is not enabled by default. Admins of sufficient rank can enable, fully customize, or delete this rule. |
-| Risky DNS Tunnels | The Risky DNS Tunnels rule is recommended and predefined to block DNS tunnels that are common security threats to an organization's network. Blocking these tunnels is recommended but the rule implementation might vary depending on your organization's requirements and corporate policies. The Risky DNS Tunnels rule is not enabled by default. Admins of sufficient rank can enable, fully customize, or delete this rule. |
-
-The **Notification** option appears only when you select **Block** for **Network Traffic**.
-
-1. Select a **Rule Label** for the rule.
-2. Select an action for the **Network Traffic**field:
-  - **Allow**: Allows the DNS requests and responses.
-  - **Block**: Silently blocks all DNS requests and responses.
-3. Configure an end user notification (EUN) using one of the following options: Both Client Connector EUN and Web EUN cannot function simultaneously. When both options are enabled, the Web EUN takes precedence and only this notification is displayed to users. To learn more, see [DNS End User Notifications](https://help.zscaler.com/zia/dns-end-user-notifications) and [Configuring the DNS Control Policy](https://help.zscaler.com/zia/configuring-dns-control-policy).
-  - **Client Connector EUN**: (Requires Advanced DNS provided by Advanced Firewall) Enabling this option shows pop-up notifications to users via Zscaler Client Connector for DNS transactions that match the configured policy action. When this option is enabled, an additional Notification Message drop-down menu appears. You can select from default and [custom notification messages](https://help.zscaler.com/zia/configuring-euns-dns-control) to display for users.
-  - **Web EUN**: Enable to show a web notification to end users when they access domains that are blocked by this rule. This EUN is a standard web EUN page provided by Zscaler with support for customization.
-
-The **Notification** option appears only when you select **Block** for **Network Traffic**.
-
-1. Select a **Rule Label** for the rule.
-2. Select an action for the **Network Traffic**field:
-  - **Allow**: Allows the DNS requests and responses.
-  - **Block**: Silently blocks all DNS requests and responses.
-3. Configure an end user notification (EUN) using one of the following options: Both Client Connector EUN and Web EUN cannot function simultaneously. When both options are enabled, the Web EUN takes precedence and only this notification is displayed to users. To learn more, see [DNS End User Notifications](https://help.zscaler.com/zia/dns-end-user-notifications) and [Configuring the DNS Control Policy](https://help.zscaler.com/zia/configuring-dns-control-policy).
-  - **Client Connector EUN**: (Requires Advanced DNS provided by Advanced Firewall) Enabling this option shows pop-up notifications to users via Zscaler Client Connector for DNS transactions that match the configured policy action. When this option is enabled, an additional Notification Message drop-down menu appears. You can select from default and [custom notification messages](https://help.zscaler.com/zia/configuring-euns-dns-control) to display for users.
-  - **Web EUN**: Enable to show a web notification to end users when they access domains that are blocked by this rule. This EUN is a standard web EUN page provided by Zscaler with support for customization.
-
-Choose the **Rule Label** for the rule.
-
-Choose the **Rule Label** for the rule.
-
-1. Configure the rule attributes listed as follows:
-  - Modify the **Rule Order** as per your requirements. If [Admin Rank](https://help.zscaler.com/zia/about-admin-rank) is enabled, your assigned admin rank determines the Rule Order values you can select.
-  - Modify the **Rule Status** to enable or disable the rule.
-  - Configure the **Rule Label**.
-2. View the rule criteria (read-only) information in the following bulleted list: The rule is configured only with specific criteria in the **DNS Application** category.
-  - **Request Categories**: Botnet Callback, Domain Generation Algorithm (DGA) Domains, Malicious Content, Phishing, and Spyware/Adware are selected.
-  - **Response Categories**: Botnet Callback, Domain Generation Algorithm (DGA) Domains, Malicious Content, Phishing, and Spyware/Adware are selected.
-3. View the rule action details and configure the Traffic Capture option as follows:
-  - **Network Traffic**: (Non-modifiable) **Block** is selected.
-  - **Logging**: (Non-modifiable) **Full Logging** is configured.
-  - **Capture**: (Modifiable) If [Traffic Capture is enabled](https://help.zscaler.com/zia/configuring-traffic-capture), the Capture option appears. By enabling this option, you can capture blocked traffic and store it in PCAP files for later analysis. To learn more, see [About Traffic Capture Settings](https://help.zscaler.com/zia/about-traffic-capture).
-4. Configure an end user notification (EUN) using one of the following options: Both Client Connector EUN and Web EUN cannot function simultaneously. When both options are enabled, the Web EUN takes precedence and only this notification is displayed to users. To learn more, see [DNS End User Notifications](https://help.zscaler.com/zia/dns-end-user-notifications) and [Configuring the DNS Control Policy](https://help.zscaler.com/zia/configuring-dns-control-policy).
-  - **Client Connector EUN**: (Requires Advanced DNS provided by Advanced Firewall) Enabling this option shows pop-up notifications to users via Zscaler Client Connector for DNS transactions that match the configured policy action. This EUN is supported for **Block**, **Block with Response Code**, and **Redirect Response** actions. When this option is enabled, an additional Notification Message drop-down menu appears. You can select from default and [custom notification messages](https://help.zscaler.com/zia/configuring-euns-dns-control) to display for users.
-  - **Web EUN**: Enable to show a web notification to end users when they access domains that are blocked by this rule. This EUN is a standard web EUN page provided by Zscaler with support for customization. This EUN is supported for the **Block**action.
-
-1. Configure the rule attributes listed as follows:
-  - Change the **Rule Order** as per your requirements. If [Admin Rank](https://help.zscaler.com/zia/about-admin-rank) is enabled, your assigned admin rank determines the Rule Order values you can select.
-  - Change the **Rule Status** to enable or disable the rule.
-  - Configure the **Rule Label**.
-2. View the rule criteria information (read-only) in the following bulleted list: The rule is configured only with specific criteria in the **DNS Application** category.
-  - **DNS Tunnels & Network Apps**: All DNS tunnels that are classified under the **Commonly Blocked DNS Tunnels** category by Zscaler are selected.
-3. View the rule action details and configure the Traffic Capture option as follows:
-  - **Network Traffic**: (Non-modifiable) **Block** is selected.
-  - **Logging**: (Non-modifiable) **Full Logging** is configured.
-  - **Capture**: (Modifiable) If [Traffic Capture is enabled](https://help.zscaler.com/zia/configuring-traffic-capture), the Capture option appears. By enabling this option, you can capture blocked traffic and store it in PCAP files for later analysis. To learn more, see [About Traffic Capture Settings](https://help.zscaler.com/zia/about-traffic-capture).
-4. Configure an end user notification (EUN) using one of the following options: Both Client Connector EUN and Web EUN cannot function simultaneously. When both options are enabled, the Web EUN takes precedence and only this notification is displayed to users. To learn more, see [DNS End User Notifications](https://help.zscaler.com/zia/dns-end-user-notifications) and [Configuring the DNS Control Policy](https://help.zscaler.com/zia/configuring-dns-control-policy).
-  - **Client Connector EUN**: (Requires Advanced DNS provided by Advanced Firewall) Enabling this option shows pop-up notifications to users via Zscaler Client Connector for DNS transactions that match the configured policy action. This EUN is supported for **Block**, **Block with Response Code**, and **Redirect Response** actions. When this option is enabled, an additional Notification Message drop-down menu appears. You can select from default and [custom notification messages](https://help.zscaler.com/zia/configuring-euns-dns-control) to display for users.
-  - **Web EUN**: Enable to show a web notification to end users when they access domains that are blocked by this rule. This EUN is a standard web EUN page provided by Zscaler with support for customization. This EUN is supported for the **Block**action.
-
-1. Configure the rule attributes listed as follows:
-  - Change the **Rule Order** as per your requirements. If [Admin Rank](https://help.zscaler.com/zia/about-admin-rank) is enabled, your assigned admin rank determines the Rule Order values you can select.
-  - Change the **Rule Status** to enable or disable the rule.
-  - Configure the **Rule Label**.
-2. View the rule criteria information (read-only) in the following bulleted list. The rule is configured only with specific criteria in the DNS Application category.
-  - **Request Categories**: Newly Registered and Observed Domains, Newly Revived Domains, and Other Security are selected.
-  - **Response Categories**: Newly Registered and Observed Domains, Newly Revived Domains, and Other Security are selected.
-3. View the rule action details and configure the Traffic Capture option as follows:
-  - **Network Traffic**: (Non-modifiable) **Block** is selected.
-  - **Logging**: (Non-modifiable) **Full Logging** is configured.
-  - **Capture**: (Modifiable) If [Traffic Capture is enabled](https://help.zscaler.com/zia/configuring-traffic-capture), the Capture option appears. By enabling this option, you can capture blocked traffic and store it in PCAP files for later analysis. To learn more, see [About Traffic Capture Settings](https://help.zscaler.com/zia/about-traffic-capture).
-4. Configure an end user notification (EUN) using one of the following options: Both Client Connector EUN and Web EUN cannot function simultaneously. When both options are enabled, the Web EUN takes precedence and only this notification is displayed to users. To learn more, see [DNS End User Notifications](https://help.zscaler.com/zia/dns-end-user-notifications) and [Configuring the DNS Control Policy](https://help.zscaler.com/zia/configuring-dns-control-policy).
-  - **Client Connector EUN**: (Requires Advanced DNS provided by Advanced Firewall) Enabling this option shows pop-up notifications to users via Zscaler Client Connector for DNS transactions that match the configured policy action. This EUN is supported for **Block**, **Block with Response Code**, and **Redirect Response** actions. When this option is enabled, an additional Notification Message drop-down menu appears. You can select from default and [custom notification messages](https://help.zscaler.com/zia/configuring-euns-dns-control) to display for users.
-  - **Web EUN**: Enable to show a web notification to end users when they access domains that are blocked by this rule. This EUN is a standard web EUN page provided by Zscaler with support for customization. This EUN is supported for the **Block**action.
-
-1. Configure the rule attributes listed as follows:
-  - Change the **Rule Order** as per your requirements. If [Admin Rank](https://help.zscaler.com/zia/about-admin-rank) is enabled, your assigned admin rank determines the Rule Order values you can select.
-  - Change the **Rule Status** to enable or disable the rule.
-  - Configure the **Rule Label**.
-2. View the rule criteria information (read-only) in the following bulleted list. The rule is configured only with specific criteria in the DNS Application category.
-  - **DNS Tunnels & Network Apps**: All DNS tunnels that are classified under the **Unknown DNS Tunnels** category by Zscaler are selected.
-3. View the rule action details and configure the Traffic Capture option as follows:
-  - **Network Traffic**: (Non-modifiable) **Block** is selected.
-  - **Logging**: (Non-modifiable) **Full Logging** is configured.
-  - **Capture**: (Modifiable) If [Traffic Capture is enabled](https://help.zscaler.com/zia/configuring-traffic-capture), the Capture option appears. By enabling this option, you can capture blocked traffic and store it in PCAP files for later analysis. To learn more, see [About Traffic Capture Settings](https://help.zscaler.com/zia/about-traffic-capture).
-4. Configure an end user notification (EUN) using one of the following options: Both Client Connector EUN and Web EUN cannot function simultaneously. When both options are enabled, the Web EUN takes precedence and only this notification is displayed to users. To learn more, see [DNS End User Notifications](https://help.zscaler.com/zia/dns-end-user-notifications) and [Configuring the DNS Control Policy](https://help.zscaler.com/zia/configuring-dns-control-policy).
-  - **Client Connector EUN**: (Requires Advanced DNS provided by Advanced Firewall) Enabling this option shows pop-up notifications to users via Zscaler Client Connector for DNS transactions that match the configured policy action. This EUN is supported for **Block**, **Block with Response Code**, and **Redirect Response** actions. When this option is enabled, an additional Notification Message drop-down menu appears. You can select from default and [custom notification messages](https://help.zscaler.com/zia/configuring-euns-dns-control) to display for users.
-  - **Web EUN**: Enable to show a web notification to end users when they access domains that are blocked by this rule. This EUN is a standard web EUN page provided by Zscaler with support for customization. This EUN is supported for the **Block**action.
-
-You can customize all attributes of the rule, rule conditions, action, and end user notifications. To learn how to configure DNS Control rules, see [Configuring the DNS Control Policy](https://help.zscaler.com/zia/configuring-dns-control-policy).
-
-The rule cannot have different sets of URL categories selected under **Request Categories** and **Response Categories**. However, you can have only one of the two conditions configured for the rule by clearing the selection for the other condition.
-
-You can customize all attributes of the rule, rule conditions, action, and end user notifications. To learn how to configure DNS Control rules, see [Configuring the DNS Control Policy](https://help.zscaler.com/zia/configuring-dns-control-policy).
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/modifying-predefined-network-services","lastmod":"2026-10-05T21:06Z","nid":"1399961"} -->
-## Modifying Predefined Network Services
-
-- Source: https://help.zscaler.com/zia/modifying-predefined-network-services
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Policies > Firewall > Firewall Policy Resources > Modifying Predefined Network Services
-- Last modified: 2026-10-05T21:06Z
-- Summary: How to modify the ports of a predefined network service in the Zscaler Admin Console.
-
-Zscaler provides more than 50 predefined [network services](https://help.zscaler.com/zia/about-network-services), including the typical TCP and UDP source and destination ports on which these services operate. You can customize the ports assigned to these predefined services by adding new ports, as well as modifying or deleting existing ones.
-
-The following predefined network services are view-only and cannot be modified: ESP, GRE, ICMP, TCP, UDP, and Zscaler Proxy Network Services (includes all Zscaler-specific web proxy ports including customer-specific Dedicated Proxy Ports).
-
-To modify the ports of a predefined network service:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Internet Access**> **Resources** >**Network Services**.
-2. Locate the predefined network service you want to modify and click the **Edit** icon displayed for the service. The **Edit Network Service** drawer appears.
-3. In the **Edit Network Service** drawer, you can modify: See image.
-  - **Description**: Additional notes or information about the network service.
-  - **TCP Ports**: TCP source and destination ports used by the network service.
-  - **UDP Ports**: UDP source and destination ports used by the network service.
-4. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
-
-Similarly, you can edit custom network services and modify their port assignments.
-
-[Image: Edit a network service by modifying the description and the ports]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/modifying-zscaler-incident-receiver","lastmod":"2026-11-04T20:06Z","nid":"1401731"} -->
-## Modifying a Zscaler Incident Receiver
-
-- Source: https://help.zscaler.com/zia/modifying-zscaler-incident-receiver
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Incident Receiver > Modifying a Zscaler Incident Receiver
-- Last modified: 2026-11-04T20:06Z
-- Summary: How to edit a Zscaler Incident Receiver, including how to delete the incident receiver and download or regenerate the certificate.
-
-To edit or delete a Zscaler Incident Receiver:
-
-1. Go to **Data Security**> **Common Resources**> **DLP Incident Receiver**
-2. Select the **Zscaler Incident Receiver** tab.
-3. Locate the Zscaler Incident Receiver in the table and click **Edit**.
-
-The **Edit Zscaler Incident Receiver** window appears.
-
-1. In the **Edit Zscaler Incident Receiver** window:
-  - **Name**: Change the Incident Receiver Name.
-  - **Status**: Change the status to **Enabled** or **Disabled**.
-  - **Server URI**: Change the Incident Receiver URI. If you change the URI, make sure you update the Incident Receiver virtual machine (VM). To learn more, see [Configuring the Zscaler Incident Receiver](https://help.zscaler.com/zia/configuring-zscaler-incident-receiver).
-  - **Certificate**: Download or regenerate the certificate. If you regenerate the certificate, make sure you update the Incident Receiver VM with the new file. To learn more, see [Configuring the Zscaler Incident Receiver](https://help.zscaler.com/zia/configuring-zscaler-incident-receiver).
-
-If you want to remove the Incident Receiver, click **Delete**.
-
-See image.
-
-1. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
-
-[Image: The Edit Zscaler Incident Receiver window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/monitoring-or-blocking-outbound-content-data-size","lastmod":"2026-10-31T12:37Z","nid":"1400001"} -->
-## Monitoring or Blocking Outbound Content by Data Size
-
-- Source: https://help.zscaler.com/zia/monitoring-or-blocking-outbound-content-data-size
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > Monitoring or Blocking Outbound Content by Data Size
-- Last modified: 2026-10-31T12:37Z
-- Summary: How to create a Data Loss Prevention (DLP) policy to monitor or block outbound content by file size using the Zscaler service.
-
-You might want to leverage Zscaler's Data Loss Prevention (DLP) policy to monitor or block specific types of outbound content by file size, without scanning for specific files within the content. For example, you could block outbound image files (such as GIF or JPEG). In Internet Access > Policy > File Type Control, you can set the policy to block image files. You can set the policy to block images on the [File Type Control page](https://help.zscaler.com/zia/about-file-type-control-policy).
-
-For this scenario, you can leverage the Rule Without Content Inspection policy option. When configuring the policy, you can specify the criteria Zscaler uses for monitoring or blocking content, but refrain from specifying an ICAP server. Zscaler monitors or blocks outbound content based on the criteria you specify, but does not send content to any external DLP engines. The following illustration details the process that takes place when you configure DLP policies for this scenario:
-
-[Image: Diagram showing the process that takes place when you configure DLP policies for the External DLP Engine policy option]
-
-To configure rules for this scenario:
-
-1. [Configure your DLP notification templates](https://help.zscaler.com/zia/configuring-dlp-notification-templates). When configured, email notifications are sent to your organization's auditor when DLP rules are applied to users' content.
-2. [Define your DLP policy rule without content inspection](https://help.zscaler.com/zia/configuring-dlp-policy-rules-without-content-inspection#Add).
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/monitoring-virtual-service-edge-clusters-internet-saas","lastmod":"2026-12-03T21:29Z","nid":"1398876"} -->
-## Monitoring Virtual Service Edge Clusters for Internet & SaaS
-
-- Source: https://help.zscaler.com/zia/monitoring-virtual-service-edge-clusters-internet-saas
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Service Edges > Monitoring Virtual Service Edge Clusters for Internet & SaaS
-- Last modified: 2026-12-03T21:29Z
-- Summary: Information on how to monitor a Virtual Service Edge cluster for Internet & SaaS (ZIA) with a management system that supports SNMPv3. Listed are MIB objects queried to retrieve Virtual Service Edge cluster information.
-
-If you configure a GRE tunnel or Layer 2 forwarding from your router to a Virtual Service Edge for Internet & SaaS (ZIA), you can enable IPSLAs to monitor the tunnels. Additionally, Virtual Service Edges support NET-SNMP, a collection of applications that are used to implement the SNMP protocol. To learn more about NET-SNMP and the Management Information Base (MIB) files distributed with NET-SNMP, refer to the [NET-SNMP documentation](http://net-snmp.sourceforge.net/).
-
-You can use a management system that supports SNMPv3 to monitor a Virtual Service Edge cluster. Virtual Service Edge clusters include an SNMP agent that collects data and stores them as objects in MIBs. To learn more about accessing Zscaler SNMP MIBs, see [Accessing the Zscaler SNMP MIBs](https://help.zscaler.com/zia/about-the-zscaler-snmp-mibs). You can query the objects in the MIBs to retrieve information about the Virtual Service Edge. The SNMP agent can also send traps (or notifications) to alert you when certain events occur on the network or in the Virtual Service Edge.
-
-## Enabling SNMP for Virtual Service Edge
-
-To enable SNMP for Virtual Service Edge:
-
-1. Edit the `rc.conf` file: vi /etc/rc.conf
-2. Set the following setting to `YES`: snmpd_enable="YES"By default, this entry is set to `NO`.
-3. Ensure that the path of the `snmp.conf` file is as follows: snmpd_conffile="/usr/local/etc/snmpd.conf"
-4. Save the `rc.conf` file.
-5. Start the SNMP agent daemon (snmpd) service: service snmpd start
-6. Restart the Virtual Service Edge: sudo vzen restart
-
-## Zscaler-Recommended MIBs for Monitoring Virtual Service Edges
-
-The following are the Zscaler-recommended MIB objects for monitoring Virtual Service Edges:
-
-| VSE-MIB ( .1.3.6.1.4.1.46262) |  |
-| --- | --- |
-| Object | Description |
-| VSE-MIB::vseName ( .1.3.6.1.4.1.46262.9.2) | The name of the Virtual Service Edge. |
-| VSE-MIB::ca_connectivity (.1.3.6.1.4.1.46262.9.2.1.5) | The Virtual Service Edge connection to Zscaler Central Authority (CA). It's set to 3 if the connection is established. The connection is not established between Virtual Service Edge and CA if one of the following values is returned: 0: Virtual Service Edge is not authenticated; 1: Virtual Service Edge authentication is bypassed; 2: Virtual Service Edge authentication is bypassed with probe; 4: Virtual Service Edge is down |
-| VSE-MIB::smsm_connectivity (.1.3.6.1.4.1.46262.9.2.1.6) | The Virtual Service Edge connection to Zscaler log and reporting infrastructure. It's set to 4 or 5 if the connection is established. The connection is not established between Virtual Service Edge and Zscaler log and reporting infrastructure if one of the following values is returned: 2: Initiated logging server connection; 3: Waiting for the logging server to connect to Virtual Service Edge; 6: Closing logging server connection; 7: Closed logging server connection |
-| VSE-MIB::cpu_percentage (.1.3.6.1.4.1.46262.4.2.1.12.1) | The CPU usage percentage. It's in integer values (e.g., 5,000); divide the integer value by 100 to get a percentage value (e.g., 5,000/100 = 50%). A CPU usage percentage less than 90% is acceptable. If the CPU usage percentage is more than 90%, an alert must be triggered. |
-| VSE-MIB::swapinfo (.1.3.6.1.4.1.46262.6.2.1.11) | The swap memory usage percentage. It's in integer values (e.g., 3,500); divide the integer value by 100 to get a percentage value (e.g., 3,500/100 = 35%). A swap memory usage percentage of less than 50% is acceptable. If the swap memory usage percentage is more than 50%, an alert must be triggered. |
-
-The following Object Identifiers (OIDs) generate SNMP alert traps by default:
-
-- Process Monitoring – UCD-SNMP-MIB::prTable (.1.3.6.1.4.1.2021.2)
-- Disk Monitoring – UCD-SNMP-MIB::dskTable (.1.3.6.1.4.1.2021.9)
-- System Load – UCD-SNMP-MIB::laTable (.1.3.6.1.4.1.2021.10)
-- Interface Events – IF-MIB::linkDown (.1.3.6.1.6.3.1.1.5.3) and IF-MIB::linkUp (.1.3.6.1.6.3.1.1.5.4)
-
-## SNMP MIB Objects
-
-The following are the MIB objects that can be queried to retrieve information about the Virtual Service Edge cluster. To learn more about the objects, refer to the [NET-SNMP documentation](http://www.net-snmp.org/docs/mibs/ucdavis.html).
-
-| UCD-SNMP-MIB (.1.3.6.1.4.1.2021) |  |
-| --- | --- |
-| Object | Description |
-| UCD-SNMP-MIB::prTable (.1.3.6.1.4.1.2021.2) | A table containing information on running programs/daemons configured for monitoring in the snmpd.conf file of the agent. Processes violating the number of running processes required by the agent's configuration file are flagged with numerical and textual errors. |
-| UCD-SNMP-MIB::prNames | The process name you're counting or checking on. |
-| UCD-SNMP-MIB::prCount | The number of current processes running with the name in question. |
-| UCD-SNMP-MIB::prErrorFlag | An error flag to indicate trouble with a process. It goes to 1 if there is an error, 0 if there is no error. |
-| UCD-SNMP-MIB::prErrMessage | An error message describing the problem (if one exists). |
-| UCD-SNMP-MIB::dskTable (.1.3.6.1.4.1.2021.9) | Disk-watching information. Partitions to be watched are configured by the snmpd.conf file of the agent. |
-| UCD-SNMP-MIB::dskPath | Path where the disk is mounted. |
-| UCD-SNMP-MIB::dskDevice | Path of the device for the partition. |
-| UCD-SNMP-MIB::dskMinPercent | Percentage of minimum space required on the disk before the errors are triggered. |
-| UCD-SNMP-MIB::dskTotal | Total size of the disk or partition (kBytes). For large disks (>2Tb), this value latches at INT32_MAX (2147483647). |
-| UCD-SNMP-MIB::dskAvail | Available space on the disk. For large lightly used disks (>2Tb), this value latches at INT32_MAX (2147483647). |
-| UCD-SNMP-MIB::laTable (.1.3.6.1.4.1.2021.10) | Load average information. |
-| UCD-SNMP-MIB::laLoad | The 1-, 5-, and 15-minute load averages (one per row). |
-| UCD-SNMP-MIB::laErrorFlag | An error flag to indicate that the load average has crossed its threshold value defined in the snmpd.conf file. It is set to 1 if the threshold is crossed, 0 if not. |
-| UCD-SNMP-MIB::laErrMessage | An error message describing the load average and its surpassed watch-point value. |
-| UCD-SNMP-MIB::systemStats (.1.3.6.1.4.1.2021.11) | System statistics. |
-| UCD-SNMP-MIB::memory (.1.3.6.1.4.1.2021.4) | Memory-related information. |
-
-| IF-MIB (.1.3.6.1) |  |
-| --- | --- |
-| Object | Description |
-| IF-MIB::interfaces (.1.3.6.1.2.1.2) | Information about the interfaces. |
-| IF-MIB::ifNumber (.1.3.6.1.2.1.2.1) | The number of network interfaces (regardless of their current state) present on this system. |
-| IF-MIB::ifTable - (.1.3.6.1.2.1.2.2) | A list of interface entries. The number of entries is given by the value of ifNumber. |
-| IF-MIB::ifDescr | A textual string containing information about the interface. This string should include the name of the manufacturer, the product name, and the version of the interface hardware or software. |
-| IF-MIB::ifType | The type of interface. Additional values for ifType are assigned by the Internet Assigned Numbers Authority (IANA), through updating the syntax of the IANAifType textual convention. |
-| IF-MIB::ifMtu | The size of the largest packet that can be sent or received on the interface, specified in octets. |
-| IF-MIB::ifPhysAddress | The interface's address at its protocol sublayer. For example, for an 802.x interface, this object normally contains a MAC address. The interface's media-specific MIB must define the bit and byte ordering and the format of the value of this object. |
-| IF-MIB::ifAdminStatus | The desired state of the interface. The testing(3) state indicates that no operational packets can be passed. When a managed system initializes, all interfaces start with ifAdminStatus in the down(2) state. As a result of either explicit management action or per-configuration information retained by the managed system, ifAdminStatus is then changed to either the up(1) or testing(3) states (or remains in the down(2) state). |
-| IF-MIB::ifOperStatus | The current operational state of the interface. The testing(3) state indicates that no operational packets can be passed. If ifAdminStatus is down(2), then ifOperStatus should be down(2). If ifAdminStatus is changed to up(1), then ifOperStatus changes to up(1) if the interface is ready to transmit and receive network traffic. It changes to dormant(5) if the interface is waiting for external actions (such as a serial line waiting for an incoming connection). It remains in the down(2) state if and only if there is a fault that prevents it from going to the up(1) state. It remains in the notPresent(6) state if the interface has missing (typically, hardware) components. |
-| IF-MIB::ifInOctets | The total number of octets received on the interface, including framing characters. |
-| IF-MIB::ifInUcastPkts | The number of packets, delivered by this sublayer to a higher sublayer, which were not addressed to a multicast or broadcast address at this sublayer. |
-| IF-MIB::ifOutOctets | The total number of octets transmitted out of the interface, including framing characters. |
-| IF-MIB::ifOutUcastPkts | The total number of packets that higher-level protocols requested be transmitted, and which were not addressed to a multicast or broadcast address at this sublayer, including those that were discarded or not sent. |
-| IF-MIB::ifOutNUcastPkts | The total number of packets that higher-level protocols requested be transmitted, and which were addressed to a multicast or broadcast address at this sublayer, including those that were discarded or not sent. |
-| IF-MIB::ifPromiscuousMode | This object has a value of false(2) if this interface only accepts packets/frames that are addressed to this station. This object has a value of true(1) if the station accepts all packets or frames transmitted on the media. |
-| IF-MIB::linkDown  (.1.3.6.1.6.3.1.1.5.3) | The interface link is down. |
-| IF-MIB::linkUp  (.1.3.6.1.6.3.1.1.5.4) | The interface link is up. |
-
-| HOST-RESOURCES-MIB (.1.3.6.1.2.1.25) |  |
-| --- | --- |
-| Object | Description |
-| HOST-RESOURCES-MIB::hrSystem (.1.3.6.1.2.1.25.1) | Information about the host. |
-| HOST-RESOURCES-MIB::hrSystemUptime | The amount of time since this host was last initialized. |
-| HOST-RESOURCES-MIB::hrSystemDate | The host's notion of the local date and time of day. |
-| HOST-RESOURCES-MIB::hrSystemProcesses | The number of process contexts currently loaded or running on this system. |
-| HOST-RESOURCES-MIB::hrSystemMaxProcesses | The number of processes that the system can support. The maximum number of process contexts this system can support. If there is no fixed maximum, the value should be zero. On systems that have a fixed maximum, this object can help diagnose failures that occur when this maximum is reached. |
-| HOST-RESOURCES-MIB::hrStorage (.1.3.6.1.2.1.25.2) | Information about the storage areas of the host. |
-| HOST-RESOURCES-MIB::hrStorageType | The type of storage represented by this entry. |
-| HOST-RESOURCES-MIB::hrStorageDescr | A description of the type and instance of the storage described by this entry. |
-| HOST-RESOURCES-MIB::hrStorageSize | The size of the storage represented by this entry, in units of hrStorageAllocationUnits. |
-| HOST-RESOURCES-MIB::hrStorageUsed | The amount of the storage represented by this entry that is allocated, in units of hrStorageAllocationUnits. |
-| HOST-RESOURCES-MIB::hrStorageAllocationUnits | The size, in bytes, of the data objects allocated from this pool. If this entry is monitoring sectors, blocks, buffers, or packets, for example, this number is commonly greater than one. Otherwise, this number is typically one. |
-
-| SNMPv2-MIB::system (.1.3.6.1.2.1.1) |  |
-| --- | --- |
-| Object | Description |
-| SNMPv2-MIB::sysContact | The textual identification of the contact person for this managed node, together with information on how to contact this person. If no contact information is known, the value is the zero-length string. |
-| SNMPv2-MIB::sysName | An administratively assigned name for this managed node. By convention, this is the node's FQDN. If the name is unknown, the value is the zero-length string. |
-| SNMPv2-MIB::sysLocation | The physical location of this node (e.g., "telephone closet, 3rd floor"). If the location is unknown, the value is the zero-length string. |
-| SNMPv2-MIB::sysServices | A value that indicates the set of services that this entity may potentially offer. The value is a sum. This sum initially takes the value 0. Then, for each layer, L, in the range 1 through 7, that this node performs transactions for, 2 raised to (L - 1) is added to the sum. For example, a node that performs only routing functions has a value of 4 (2^(3-1)). In contrast, a node that is a host offering application services has a value of 72 (2^(4-1) + 2^(7-1)). In the context of the internet suite of protocols, values should be calculated accordingly: **Layer** **Functionality** 1 physical (e.g., repeaters) 2 datalink/subnetwork (e.g., bridges) 3 internet (e.g., supports IP) 4 end-to-end (e.g., supports TCP) 7 applications (e.g., supports SMTP) For systems including OSI protocols, Layers 5 and 6 can also be counted. |
-| SNMPv2-MIB::snmpEnableAuthenTraps | Indicates whether the SNMP entity is permitted to generate authenticationFailure traps. The value of this object overrides any configuration information; as such, it provides a means whereby you can disable all authenticationFailure traps. |
-| SNMPv2-MIB::snmpInPkts | The total number of messages delivered to the SNMP entity from the transport service. |
-| SNMPv2-MIB::snmpOutPkts | The total number of SNMP messages that were passed from the SNMP protocol entity to the transport service. |
-| SNMPv2-MIB::snmpInGetRequests | The total number of SNMP Get-Request PDUs that the SNMP protocol entity has accepted and processed. |
-| SNMPv2-MIB::snmpOutGetResponses | The total number of SNMP Get-Request PDUs that the SNMP protocol entity has generated. |
-| SNMPv2-MIB::snmpOutTraps | The total number of SNMP Trap PDUs that the SNMP protocol entity has generated. |
-
-| TCP-MIB (.1.3.6.1.2.1.6) |  |
-| --- | --- |
-| Object | Description |
-| TCP-MIB::tcpActiveOpens | The number of times that TCP connections have made a direct transition to the SYN-SENT state from the CLOSED state. |
-| TCP-MIB::tcpPassiveOpens | The number of times TCP connections have made a direct transition to the SYN-RCVD state from the LISTEN state. |
-| TCP-MIB::tcpCurrEstab | The number of TCP connections for which the current state is either ESTABLISHED or CLOSE-WAIT. |
-| TCP-MIB::tcpConnectionTable | A table containing information about existing TCP connections. |
-| TCP-MIB::tcpListenerTable | A table containing information about TCP listeners. A listening application can be represented in three possible ways: An application that is willing to accept both IPv4 and IPv6 datagrams is represented by a tcpListenerLocalAddressType of unknown (0) and a tcpListenerLocalAddress of ''h (a zero-length octet-string).; An application that is willing to accept only IPv4 or IPv6 datagrams is represented by a tcpListenerLocalAddressType of the appropriate address type and a tcpListenerLocalAddress of '0.0.0.0' or '::' respectively.; An application that is listening for data destined only to a specific IP address, but from any remote system, is represented by a tcpListenerLocalAddressType of an appropriate address type, with tcpListenerLocalAddress as the specific local address.The address type in this table represents the address type used for the communication, irrespective of the higher-layer abstraction. For example, an application using IPv6 sockets to communicate via IPv4 between ::ffff:10.0.0.1 and ::ffff:10.0.0.2 would use InetAddressType ipv4(1))." |
-
-## Virtual Service Edge Traps
-
-The Virtual Service Edge SNMP agent generates traps when the following events occur:
-
-### Process Monitoring
-
-- The snmpd restarts
-- The SME goes down and the link to the Zscaler cloud becomes inactive
-- The number of mountd processes is more than 1
-- The number of ntalkd processes goes out of range (0–4)
-- The number of sendmail processes goes out of range (1–10)
-
-### Disk Monitoring
-
-- The root partition has less than 10 MBs of space
-- Any of the other partitions have less than 10% space
-
-### System Load
-
-- The load average crosses the threshold: 3 for 1 minute, 2 for 5 minutes, 1 for 15 minutes
-- CPU usage goes beyond 90%
-
-### Interface events
-
-The link goes down or comes up
-
-## Virtual Service Edge Health Monitoring
-
-The Zscaler service performs ICMP and HTTP monitoring from the Load Balancer (LB) to the Virtual Service Edge in order to monitor the health of the instance and ensure that traffic is distributed appropriately. If you want to perform this monitoring yourself, you can enable an HTTP server on a Virtual Service Edge by implementing the following commands:
-
-1. Go to the /sc/sme/conf folder: cd /sc/sme/conf
-2. Create a custom configuration file (e.g., vzen_custom.conf): touch vzen_custom.conf
-3. Edit the vzen_custom.conf file: vi vzen_custom.conf
-4. Enter the following port in the vzen_custom.conf file and save: [SME] serv_port=3128 [-end-of-SME-]
-5. Ensure that the entries are saved in the vzen_custom.conf file: cat vzen_custom.conf
-6. Restart the SME instance: /sc/update/vzen stop sme /sc/update/vzen start sme
-7. Ensure that the SME is running: vzen statusYou can check whether the Virtual Service Edge is listening to port 3128 using the following command: ZSINSTANCE=/sc/sme/ /sc/sme/bin/smmgr -ys smnet="netstat" | grep LISTEN | grep 3128
-8. Enter the following command prompt: curl -v http://<Virtual Service Edge IP>:3128/index.html?=100The number 100 represents the size of the response sent back to the client making the cURL request. Therefore, if the monitoring tool makes a request to the URL http://<Virtual Service Edge IP>:3128/index.html?=100, the Virtual Service Edge responds with a 200 OK and a payload size of 100 bytes.
-
-After the commands have been applied, you can use the LB to fetch the page and investigate the availability of a particular Virtual Service Edge. This does not include ICMP monitoring.
-
-If you cannot monitor the health status of the Virtual Service Edge connectivity to the CA using the `VSE-MIB::ca_connectivity` MIB (listed in the Zscaler-Recommended MIBs for Monitoring Virtual Service Edges section), you can verify the connectivity status directly using the command-line interface (CLI).
-
-To check the connectivity status:
-
-1. Run the following command: `sudo ZSINSTANCE=/sc/sme/ /sc/sme/bin/smmgr -ys show=auth`
-2. Verify the output. If the output shows the following line, the Virtual Service Edge connectivity to the CA is established and healthy: `SMCA HEALTH = SMCROLE_HEALTHY`If the `SMCA HEALTH` parameter does not show `SMCROLE_HEALTHY`, verify that the network can reach the CA.
-3. Run the following command to check the CA's reachability: `sudo vzen test-firewall`If the reachability is good and the connectivity to the CA still remains unhealthy, contact Zscaler Support.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/multiple-language-support-for-euns","lastmod":"2026-09-16T03:53Z","nid":"1399646"} -->
-## Multiple Language Support for EUNs
-
-- Source: https://help.zscaler.com/zia/multiple-language-support-for-euns
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > End User Notifications (EUNs) > Browser EUNs > Global Configuration > Multiple Language Support for EUNs
-- Last modified: 2026-09-16T03:53Z
-- Summary: Information about the languages that are supported in the end-user notifications and how users can change the language.
-
-The Zscaler service supports the following languages for [end user notifications](https://help.zscaler.com/zia/configuring-browser-based-global-end-user-notifications) (EUNs):
-
-- English
-- Simplified Chinese
-- Traditional Chinese
-- Dutch
-- French
-- German
-- Japanese
-- Brazilian Portuguese
-- European Portuguese
-- Russian
-- Spanish
-- Spanish (Latin America)
-- Italian
-- Indonesian
-- Korean
-- Turkish
-- Thai
-- Vietnamese
-
-To have users view EUNs in one of these languages, ensure that the language setting in your users' browser is set to that language. TheZscaler service automatically detects the browser language setting and displays EUNs in that language. See the browser documentation for instructions on changing the language setting of that browser. If you configure your browser to display a language the service doesn't support, the service displays the EUNs in English.
-
-If you redirect users to an external site that hosts EUNs, keep in mind that those pages are global for the entire organization. Therefore, to enable your non-English speaking users to view EUNs in a specific language, ensure that your external site has browser language detection enabled.
-
-The Zscaler service only displays the Authentication dialog box in English. When configuring the [Acceptable Use Policy](https://help.zscaler.com/zia/configuring-browser-based-global-end-user-notifications) notification, you can create a message containing multiple languages, because it's a free-form text field. However, a browser language check won't take place.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/multiple-language-support-zscaler-client-connector-based-euns","lastmod":"2026-08-25T09:11Z","nid":"1505071"} -->
-## Multiple Language Support for Zscaler Client Connector-Based EUNs
-
-- Source: https://help.zscaler.com/zia/multiple-language-support-zscaler-client-connector-based-euns
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > End User Notifications (EUNs) > Zscaler Client Connector EUNs > Multiple Language Support for Zscaler Client Connector-Based EUNs
-- Last modified: 2026-08-25T09:11Z
-- Summary: Information about the languages that are supported in the Zscaler Client Connector-based end user notifications.
-
-Zscaler Client Connector supports the following languages for [end user notifications](https://help.zscaler.com/zia/about-zscaler-client-connector-based-end-user-notifications) (EUNs):
-
-- English
-- Chinese (Traditional)
-- French
-- German
-- Japanese
-- Spanish
-
-The EUN language is based on the OS language setting in your system. The Zscaler Client Connector automatically detects your system's OS language and displays EUNs in that language. If your system's OS language is different from the EUN supported languages, Zscaler Client Connector displays EUNs in English, by default.
-
-Only the default messages are translated to all the languages that the Zscaler Client Connector supports. You can modify the default messages per language. Modifying the message in a specific language does not impact the respective message in other languages. Zscaler Client Connector does not automatically translate customized messages.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/nss-collector-deployment-guide-vmware-vsphere","lastmod":"2026-11-12T20:06Z","nid":"1463366"} -->
-## NSS Collector Deployment Guide for VMware vSphere
-
-- Source: https://help.zscaler.com/zia/nss-collector-deployment-guide-vmware-vsphere
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Deployment Guides > NSS Collector Deployment Guide for VMware vSphere
-- Last modified: 2026-11-12T20:06Z
-- Summary: Information on the tasks required to deploy Nanolog Streaming Service (NSS) Collector via the VMware vSphere platform to collect logs from your third-party security devices and stream them to the Zscaler cloud.
-
-The NSS Collector functionality and the data collected using this functionality are exclusive to [SaaS Security Report](https://help.zscaler.com/zia/about-shadow-it-report). To enable this feature for your organization, contact Zscaler Support.
-
-This guide describes the tasks required to deploy [Nanolog Streaming Service (NSS) Collector](https://help.zscaler.com/zia/about-nss-collector-servers) to collect logs in real time from third-party security devices inside your network perimeter and stream them to the Zscaler cloud. Each step in the guide links you to the appropriate article for that configuration task on vSphere.
-
-## Prerequisites
-
-Ensure you have a [subscription](https://help.zscaler.com/unified/viewing-subscriptions) to NSS Collector and review the following specifications and requirements:
-
-- VM Specs
-- Host Specs
-- Network Specs
-- Firewall Requirements
-- User Provisioning
-
-## Deploying NSS Collector
-
-To deploy NSS Collector:
-
-- Step 1: In the Zscaler Admin Console, Add an NSS Collector Server and Download the SSL Certificate
-- Step 2: Use the ESX/ESXi Server to Configure and Start the NSS Collector on the VM Instance
-- Step 3: Configure Third-Party syslog Feed for NSS Collector
-
-- 2 CPU cores: NSS Collector uses one core for the control plane and another core for the data plane.
-- Instance memory:
-  - 8 GB for up to 15K users
-  - 16 GB for up to 40K users
-  - 32 GB for up to 100K users
-- Data disk size: 500 GB
-
-- Hypervisor: VMware ESX/ESXi v5.0 and later
-- Host CPU: 64-bit Xeon or equivalent
-- Host CPU Speed: Greater than or equal to 2.40GHz
-- VMware vSphere Client or vCenter
-
-- Network Adapter: E1000
-- VM Network: 2 Virtual NICs. Optionally, you might need two additional virtual NICs.
-- Bandwidth for Log Streaming: 11 Mbps for 10K users is an example average value.
-- IP Addresses: The following table lists the IP addresses and the interfaces on which they're configured. Internal IP addresses are allowed. The management IP address and service IP address can be on different subnets, as long as the DNS server can be reached on both subnets.
-  | Virtual Interface | IP Address | Description |
-  | --- | --- | --- |
-  | em0 (First network adapter) | Management IP Address | This is used for control connections to the Zscaler cloud and to make an SSH connection to the NSS Collector VM for configuration and management. You can customize the deployment and define a separate IP address for the SSH connection to the NSS Collector VM. |
-  | em1 (Second network adapter) | Service IP Address | This is used for data connections to the Zscaler cloud. |
-
-The firewall requirements are as follows:
-
-- You must deploy the NSS Collector instance behind a VM network security group. The NSS Collector instance requires only outbound connections to the Zscaler cloud. It doesn't require any inbound connections to your network from the Zscaler cloud.
-- To view the firewall requirements for your specific account, refer to the Zscaler Cloud Configuration Requirements for your Zscaler cloud: https://config.zscaler.com/<Zscaler Cloud Name>/nss. You can find the name of your Zscaler cloud in the URL you use to log in to the Zscaler service. For example, if you log in to admin.zscaler.net, then go to [https://config.zscaler.com/zscaler.net/nss](https://config.zscaler.com/zscaler.net/nss). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
-- The IP address ranges are necessary to ensure that the service isn't affected by future Zscaler cloud expansion.
-- Communication from the NSS Collector to the Zscaler cloud must be excluded from Secure Sockets Layer (SSL) inspection to ensure that the NSS Collector can authenticate to the Nanolog cluster using Mutual Transport Layer Security (mTLS).
-
-To leverage complete SaaS Security Report functionality, users whose traffic traversed through third-party vendor devices need to be provisioned through one of the mechanisms supported by Zscaler. To learn about user provisioning, see [Choosing Provisioning and Authentication Methods](https://help.zscaler.com/zia/choosing-provisioning-authentication-methods).
-
-You can configure the [NSS Collector server](https://help.zscaler.com/zia/about-nss-collector-servers) in the Zscaler Admin Console to obtain the packaged software (VM image) that must be installed in your organization’s network perimeter. To learn more about NSS Collectors and their use in third-party log integration with Zscaler, see [Understanding Nanolog Streaming Service (NSS)](https://help.zscaler.com/zia/understanding-nanolog-streaming-service).
-
-An organization can have up to 4 NSS Collector servers.
-
-To add an NSS Collector server:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer** >**Log Streaming**>**Internet Log Streaming** - **Nanolog Streaming Service**.
-2. On the **NSS Collector Servers** tab, click **Add NSS Collector Server**.
-3. In the **Add NSS Collector Server** window:
-  - **Name**: Enter a name for the NSS Collector server.
-  - **Vendor**: Select the vendor of the third-party firewall or web proxy service used by your organization for which the logs must be integrated with Zscaler.
-  - **Status**: Select **Enabled** to allow the NSS Collector to process and stream logs from the third-party firewalls or web proxies to the Zscaler service. When disabled, the NSS Collector does not process or stream logs from third-party security solutions.
-4. Click **Save**.
-
-See image.
-
-When the NSS Collector server is added to the Zscaler Admin Console, Zscaler generates the packaged software for installation and issues an SSL certificate to the server.
-
-To download the packaged software and the SSL certificate for the server:
-
-1. Click the **Edit** icon displayed against the NSS Collector server.
-2. In the **Edit NSS Server** window:
-  - Under the **SSL Certificate** field, you can download the SSL Certificate issued for the NSS Collector server. You can also regenerate a new certificate for the server as required. The SSL certificate must be installed on the NSS Collector VM so that the NSS Collector can authenticate as a client with the Zscaler service.
-  - Under the **Software Package**field, you can download the packaged software generated for the server for installation.
-
-See image.
-
-You can also download the SSL certificate directly from the **NSS Collector Servers** table by clicking the **Download** button against the required NSS Collector server under the **SSL Certificate** column.
-
-See image.
-
-Before you configure and start the NSS Collector on the vSphere client, ensure that you have downloaded the NSS Collector OVA file and SSL certificate from the Zscaler Admin Console.
-
-To configure the NSS Collector virtual appliance on the VM, log in to the vSphere client and perform the following actions:
-
-- a. Import the NSS Collector OVA file.
-- b. Configure the network.
-- c. Configure the NSS Collector.
-- d. Install the SSL certificate.
-- e. Download the NSS Collector binaries.
-- f. Start the NSS Collector.
-
-Go to **File** > **Deploy OVF Template** and use the Deploy OVF Template wizard to deploy the NSS Collector VM.
-
-1. Select the NSS Collector VM and either click the **Power On** button or power on the virtual machine.
-2. On the **Console** tab, log in to the ZscalerOS command prompt with the following credentials:
-  - Username: `zsroot`
-  - Password: `zsroot`
-
-By default, root login is not permitted. Administrators must use the utility `sudo` to run a command with higher privileges.
-
-Zscaler strongly recommends that you change this default password by running the command `passwd`. For more details about running this command, click here.
-
-1. Enter the command `sudo nss configure` and complete the following:
-  1. Enter the DNS server IP address (e.g., `192.168.1.1`).
-  2. Enter the management interface IP with CIDR netmask. Use the management IP address for SSH or FTP (e.g., `192.168.3.1/16`).
-  3. Enter the default gateway for the management IP address (e.g., `192.168.1.1`).
-  4. Enter the service IP address with CIDR netmask (e.g., `192.168.3.2/16`). NSS Collector uses the service IP address to communicate with the Zscaler cloud and with your security information and event management (SIEM).
-  5. Enter the default gateway for the service IP address (e.g., `192.168.1.1`).
-
-The management IP address and service IP address can be on different subnets, as long as the DNS server can be reached on both subnets.
-
-See image.
-
-1. Check the applied network configuration by running the following command:
-
-```
-sudo nss dump-config
-```
-
-1. To change the password, enter `passwd` and your username. For example, if you are using the default username, the command is:
-
-```
-passwd zsroot
-```
-
-1. When prompted, specify the following:
-  - Your current password
-  - Your new password
-
-[Image: FreeBSD Command Prompt Password]
-
-Enter the command `sudo nss collector-configure` and then enter the third-party log vendor name (`PANFW`, `FORTIFW`, or `BLUECOAT`).
-
-The NSS Collector uses this certificate to authenticate itself to the Zscaler service. Ensure that the SSL certificate is installed on only one active NSS Collector VM at a time. Having multiple NSS Collector VMs that use the same certificate causes cloud connection flapping, which would disrupt the streaming of logs to the Zscaler cloud.
-
-1. Navigate to the SSL certificate that you previously downloaded from the Zscaler Admin Console.
-2. Use FTP, SCP, or SFTP to upload it to the management IP address of the NSS Collector.
-3. On the vSphere client, click the **Console** tab, and log in with the following credentials:
-  - Username: `zsroot`
-  - Password: `zsroot`
-4. Go to the **Console** tab or use SSH to connect to the management IP address.
-5. Run the following command:
-
-```
-sudo nss install-cert
-```
-
-Specify the path to the uploaded certificate bundle.
-
-1. Check the configuration by running the following command:
-
-```
-sudo nss dump-config
-```
-
-Before starting the NSS Collector:
-
-1. On the vSphere client, click the **Console** tab or use SSH to connect to the management IP address.
-2. Run the following command to download and install the NSS Collector binaries:
-
-```
-sudo nss update-now
-```
-
-After the first NSS Collector software deployment, the software is automatically updated with new versions.
-
-1. On the vSphere client, click the **Console** tab or use SSH to connect to the management IP address.
-2. Run the following command:
-
-```
-sudo nss start
-```
-
-Ensure that the command shows that the NSS Collector started successfully. It can take a few minutes for the NSS Collector to start collecting logs and sending them to the Zscaler cloud.
-
-After starting the NSS Collector for the first time, you can run the following command to check that the latest NSS Collector software version is installed:
-
-```
-sudo nss checkversion
-```
-
-To enable the NSS Collector to start automatically after a restart, run the following command:
-
-```
-sudo nss enable-autostart
-```
-
-You can also explore other options by running the following command:
-
-```
-sudo nss help
-```
-
-The following configuration steps pertain to Palo Alto Networks and they provide information on how to configure a syslog feed for the NSS Collector to collect traffic logs of clients behind the Palo Alto Networks firewall.
-
-The configuration steps cover the minimum information required in each step and use examples where necessary. For details on all of the configuration fields, refer to the [Palo Alto Networks documentation](https://docs.paloaltonetworks.com/).
-
-- a. Configure Syslog Server Profile
-- b. Configure Log Forwarding Profile
-- c. Configure a Security Policy to Allow User Traffic and Enable Logging
-- d. Configure User Authentication by Enabling Captive Portal
-
-1. Log in to the Palo Alto Networks firewall via the web interface.
-2. Go to the **Devices** tab, click the **Server Profiles** drop-down menu in the left-side navigation, and select **Syslog**.
-3. Click **Add** and provide the following information in the window that appears:
-  1. **Name**: Enter a name for the syslog server profile.
-  2. On the **Servers** tab, click **Add**, and fill out the following information: See image.
-    - **Name**: Enter a name for the syslog server.
-    - **Syslog Server**: Enter the IP address of the syslog server (i.e., NSS Collector server) deployed for your organization on the Zscaler cloud. This information can be obtained from the SSL certificate generated and downloaded for the NSS Collector server that is configured in the Zscaler Admin Console.
-    - **Transport**: Select **TCP** as the transport protocol for your syslog messages.
-    - **Port**: Specify the port number of the syslog server. Default and custom ports are supported.
-    - **Format**: Select **IETF** as the syslog format.
-    - **Facility**: Select **LOG_USER** from the drop-down menu to log user-based traffic.
-  3. On the **Custom Log Format** tab, click **Log Type** to specify a custom log format. In the window that appears, click the **Traffic** field and enter the following string, and click **OK** to save the value: `CEF:0|Palo Alto Networks|PAN-OS|$sender_sw_version|$subtype|$type|1|rt=$cef-formatted-receive_time deviceExternalId=$serial src=$src dst=$dst suser=$srcuser app=$app spt=$sport proto=$proto act=$action in=$bytes_sent out=$bytes_received start=$cef-formatted-time_generated reason=$session_end_reason`See image.
-4. Click **OK** to save the settings.
-
-1. Go to the **Objects** tab, click **Log Forwarding** in the left-side navigation, and click **Add** to create a log forwarding profile.
-2. In the window that appears, enter a name and description for the profile.
-3. Click **Add** to add a match list profile and fill out the following details: See image.
-  - **Name**: Enter a name for the match list profile.
-  - **Log Type**: Select **traffic** from the drop-down menu.
-  - **Filter**: Select **All Logs** from the drop-down menu.
-  - **Forward Method**: Click **Add** and select the syslog server profile configured in the previous step from the list displayed.
-4. Click **OK** to save the log forwarding profile.
-
-1. Go to the **Policies** tab, click **Security** on the left-side navigation, and click **Add**. Alternatively, you can modify an existing security policy to include the traffic log forwarding configurations.
-2. On the **General** tab, enter a name for the rule.
-3. Configure the rule criteria under the respective tabs as necessary. The rule must be configured to allow traffic coming from the trust zone (LAN) under the **Source** tab to reach the untrust zone (WAN) under the **Destination** tab. See image.
-4. On the **Actions** tab: See image.
-  - Under **Action Setting**, select **Allow** for **Action**.
-  - Under **Log Setting**:
-    - Enable **Log at Session Start** and **Log at Session End** options.
-    - From the **Log Forwarding** drop-down menu, select the log forwarding profile configured in the previous step.
-5. Click **OK** to save the security policy.
-
-The traffic log data forwarded by Palo Alto Networks firewall is processed by Zscaler and made available for analysis in the [SaaS Security Report](https://help.zscaler.com/zia/about-shadow-it-report) in the Zscaler Admin Console. The SaaS Security Report provides analytics for the entire organization, as well as on a per user basis. To facilitate report generation on a per user basis, the identity of users must be verified by Palo Alto Networks firewall and logs must be recorded for the user-based traffic. To do this, you need to add the Internet Access (ZIA) users to the Palo Alto Networks firewall and configure an authentication mechanism for the users. When the NSS Collector server receives the log data, it matches the user information with the Internet Access users and then forwards the logs pertaining to Internet Access users to Zscaler for processing.
-
-The following sections provide step-by-step instructions for this configuration:
-
-This configuration uses a captive portal as the authentication mechanism. However, you can use other Palo Alto Networks firewall-supported authentication mechanisms per your deployment. To learn more, refer to the [Palo Alto Networks documentation](https://docs.paloaltonetworks.com/).
-
-- i. Create an Interface Management Profile
-- ii. Map the Interface Management Profile with the Client-Side LAN Interface
-- iii. Add Users for the Captive Portal and Map Them to an Authentication Profile
-- iv. Enable Captive Portal
-
-1. Go to the **Network** tab, click the **Network Profiles** drop-down menu in the left-side navigation, and select **Interface Mgmt**.
-2. Click **Add** to create an Interface Management profile.
-3. Enter a name for the profile.
-4. Under **Permitted Services**, select **Response Pages** and **User-ID** and any other necessary permitted services. These services are required for enabling captive portal authentication on the trust interface. See image.
-5. Click **OK** to save the Interface Management profile.
-
-1. Go to the **Network** tab, click **Interfaces**, and then click **Ethernet**.
-2. Locate the client-side LAN interface that is typically configured for your environment in the Palo Alto Networks firewall. Click the ethernet interface to modify its settings and map the Interface Management profile configured in the previous step.
-3. In the window that appears, go to the **Advanced** tab, and select the Interface Management profile configured in the previous step using the **Management Profile** drop-down menu. See image.
-4. Click **OK** to save the configuration. The following image shows an example configuration of the client-side LAN interface. See image.
-
-1. Go to the **Device** tab, click the **Local User Database** drop-down menu in the left-side navigation, and then select **Users**.
-2. Click **Add** displayed at the bottom-left corner of the page and fill out the user information in the window that appears: The username and password information in the Palo Alto Networks firewall must match the user details configured in the Zscaler Admin Console. See image.
-  - **Name**: Enter the username.
-  - **Mode**: Select **Password** as the mode.
-  - **Password**: Enter the user's login password.
-  - **Confirm Password**: Re-enter the user's login password.
-  - Select **Enable**.
-3. Click **OK** to save the configuration.
-4. On the **Device** tab, click **Authentication Profile** in the left-side navigation, and click **Add**.
-5. Fill out the following information in the authentication profile: The following image shows an example authentication profile configuration: See image.
-  1. **Name**: Enter a name for the profile.
-  2. On the **Authentication** tab:
-    - Select **Type** as **Local Database** using the drop-down menu. **Local Database** authentication type corresponds to the captive portal authentication mechanism used in this example configuration. You can select the authentication type depending on the authentication mechanism used in your firewall deployment.
-    - Optionally, you can select the **Username Modifier** using the drop-down menu to restrict the format in which users must enter their username in the authentication portal served by the Palo Alto Networks firewall. See image.
-  3. On the **Advanced** tab, click **Add**, and select the list of users configured earlier. See image.
-  4. Click **OK** to save the configuration.
-
-1. On the **Device** tab, click **User Identification** in the left-side navigation, and go to the **Captive Portal Settings** tab.
-2. Click the **Settings** icon on the top-right to make modifications. See image.
-3. In the window that appears, select **Enable Captive Portal** and enter the necessary information, such as: See image.
-  - **Authentication Profile**: Select the authentication profile configured in the previous step using the drop-down menu.
-  - **Mode**: Select the **Redirect** checkbox to allow the firewall to intercept web requests that match the authentication profile and redirect them to the specified redirect host.
-  - **Redirect Host**: Enter the IP address of the Palo Alto Networks firewall trust interface to which the client must be redirected for authentication.
-4. Click **OK** to save the configuration.
-
-[Image: The Add NSS Collector Server window]
-
-[Image: The Edit NSS Collector Server window]
-
-[Image: vSphere NSS Configure Command Prompt]
-
-[Image: The SSL certificate download option for NSS Collector server]
-
-[Image: Palo Alto Networks Firewall Syslog Server Profile Configuration]
-
-[Image: Custom log format for PAN syslog server profile]
-
-[Image: Palo Alto Networks Firewall Log Forwarding Profile Configuration]
-
-[Image: Palo Alto Networks Firewall Syslog Security Policy Action]
-
-[Image: Palo Alto Networks Firewall Security Policy Conditions]
-
-[Image: Palo Alto Networks Firewall Interface Management Profile]
-
-[Image: Palo Alto Networks Firewall Ethernet Interface Configuration]
-
-[Image: Palo Alto Networks Firewall Ethernet Interface Configuration]
-
-[Image: Palo Alto Networks Firewall Local User Configuration]
-
-[Image: Palo Alto Networks Firewall Authentication Profile Configuration]
-
-[Image: Palo Alto Networks Firewall Authentication Profile User Configuration]
-
-[Image: Palo Alto Networks Firewall Authentication Profile]
-
-[Image: Palo Alto Networks Firewall Captive Portal Settings Icon]
-
-[Image: Palo Alto Networks Firewall Captive Portal Settings]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/nss-deployment-guide-amazon-web-services","lastmod":"2026-11-11T20:06Z","nid":"1401561"} -->
-## NSS Deployment Guide for Amazon Web Services
-
-- Source: https://help.zscaler.com/zia/nss-deployment-guide-amazon-web-services
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Deployment Guides > NSS Deployment Guide for Amazon Web Services
-- Last modified: 2026-11-11T20:06Z
-- Summary: Information on the tasks required to deploy Nanolog Streaming Service (NSS) via Amazon Web Services (AWS).
-
-Zscaler's [Nanolog Streaming Service (NSS)](https://help.zscaler.com/zia/understanding-nanolog-streaming-service) can be deployed via Amazon Web Services (AWS). This guide describes the tasks required for NSS deployment, enabling you to stream either web or firewall logs to your security information and event management (SIEM).
-
-As shown in the following diagram, the web and mobile traffic logs and the firewall logs are stored in the [Nanolog](https://help.zscaler.com/zia/about-zscaler-cloud-architecture) in the Zscaler cloud. An organization can deploy the NSS instance on an EC2 instance on AWS. When an organization deploys one NSS for web and mobile logs and another NSS for firewall logs, each NSS opens a secure tunnel to the Nanolog in the Zscaler cloud. The Nanolog then streams copies of the logs to each NSS in a highly compressed format to reduce bandwidth footprint; the original logs are retained in the Nanolog.
-
-[Image: Diagram of copies of web and mobile logs and firewall logs being streamed to each NSS in a compressed format through AWS]
-
-## Prerequisites
-
-Ensure you have a [subscription](https://help.zscaler.com/unified/viewing-subscriptions) to either NSS for Web or NSS for Firewall and review the following specifications and requirements:
-
-- VM Specs
-- Network Specs
-- Firewall Requirements
-
-## Deploying NSS
-
-To deploy NSS:
-
-- Step 1: In the Zscaler Admin Console, Add an NSS Server and Download the SSL Certificate
-- Step 2: In the Zscaler Admin Console, Compute the Recommended VM Instance Specifications
-- Step 3: In the AWS Management Console, Provision and Configure an EC2 Instance
-- Step 4: Configure and Verify the NSS on the VM Instance
-- Step 5: In the Zscaler Admin Console, Add a TCP NSS Feed
-- (Optional) Step 6: In the Zscaler Admin Console, Add an HTTP NSS Feed
-
-## Post-Deployment Tasks
-
-After you have verified your deployment, you can perform additional tasks:
-
-- Troubleshoot Deployed NSS Servers
-- Configure Advanced NSS Settings
-- Deploy Multiple NSS Virtual Machines for Reliability
-
-- EC2 instance type: One of the following dual-core instances. NSS uses one core for the control plane and another core for the data plane:
-  - t2.large
-  - t2.xlarge
-  - t2.2xlarge
-  - m4.large
-  - m4.4xlarge
-  - r4.large
-  - r4.xlarge
-  - r4.4xlarge
-  - c4.8xlarge
-- Instance memory:
-  - 8 GB for up to 15K users
-  - 16 GB for up to 40K users
-  - 32 GB for up to 100K users
-- EBS storage volume type: Magnetic is sufficient, but General Purpose SSD is recommended.
-- Data disk size: 500 GB
-
-To learn more, see [Compute the Recommended VM Instance Specifications](https://help.zscaler.com/zia/nss-deployment-guide-amazon-web-services#step-get-recommended-vm-specs).
-
-- Two network interfaces: Second management or service network interfaces are currently not supported in the NSS over AWS deployment.
-  - The first network interface is the management IP address. It is used for control connections to the Zscaler cloud and to make an SSH connection to the NSS VM for configuration and management. You can customize the deployment and define a separate IP address for the SSH connection to the NSS VM.
-  - The second network interface is the service IP address. It is used for data connections to the Zscaler cloud and to the SIEM.
-- Two Elastic IPs to assign a public IP address with both network interfaces. The two elastic IPs are not required when using a NAT. A NAT network configuration works correctly as long as it has sufficient network bandwidth.
-- Bandwidth for log download: 11 Mbps for 10K users is an example average value.
-
-The firewall requirements are as follows:
-
-- You must deploy the NSS instance behind a VM network security group. The NSS instance requires only outbound connections to the Zscaler cloud. It doesn't require any inbound connections to your network from the Zscaler cloud.
-- To view the firewall requirements for your specific account, refer to the Zscaler Cloud Configuration Requirements for your Zscaler cloud: https://config.zscaler.com/<Zscaler Cloud Name>/nss. You can find the name of your Zscaler cloud in the URL you use to log in to the Zscaler service. For example, if you log in to admin.zscaler.net, then go to [https://config.zscaler.com/zscaler.net/nss](https://config.zscaler.com/zscaler.net/nss). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
-- The IP address ranges are necessary to ensure that the service isn't affected by future Zscaler cloud expansion.
-- Communication from the NSS instance to the Zscaler cloud must be excluded from Secure Sockets Layer (SSL) inspection to ensure that the NSS can authenticate to the Nanolog cluster using Mutual Transport Layer Security (mTLS).
-- Zscaler does not recommend or support forwarding outbound traffic from the NSS to or through the Public Service Edge for Internet Access (ZIA) as this can result in networking, latency, and administration issues.
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer** > **Log Streaming** > **Internet Log Streaming** - **Nanolog Streaming Service**.
-2. From the **NSS Servers**tab, click **Add NSS Server**. The **Add NSS Server** window appears.
-3. In the **Add NSS Server**window: See image.
-  - **Name**: Enter a name for the NSS server.
-  - **Type**: The **NSS for Web**type is selected by default. To configure NSS for firewall logs, select **NSS for Firewall**. If you have Zscaler Cloud & Branch Connector, **NSS for Firewall** (NSS type) displays as **NSS for Firewall, Cloud & Branch Connector**.
-  - **Status**: The NSS is **Enabled** by default.
-4. Click **Save**.
-5. Click **Download** in the **SSL Certificate** column of your newly added NSS server and save the certificate for later [configuring the NSS on the VM instance](https://help.zscaler.com/zia/nss-deployment-guide-amazon-web-services#step-configure-start-nss). See image.
-
-[Image: Screenshot of the Add NSS Server window in the Zscaler Admin Console]
-
-[Image: Screenshot of the NSS Servers tab in the Zscaler Admin Console. The Download button under the SSL Certificate column is highlighted.]
-
-You must enter information about your traffic and users so that the Zscaler service can compute the appropriate resources for your NSS.
-
-The NSS buffers the logs for at least one hour. If a SIEM goes offline for maintenance, or if the connection between the NSS and the SIEM is disrupted, the NSS buffers the logs and sends them when the connection is re-established. The amount of memory required to buffer the logs is incorporated into the VM spec computation. The buffer size increases proportionally to the amount of RAM allocated to the NSS.
-
-To compute the appropriate resources for your NSS:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer** > **Log Streaming** > **Internet Log Streaming** - **Nanolog Streaming Service**.
-2. Click **Deploy NSS Virtual Appliance** to enter data that the Zscaler service needs to compute the appropriate resources for your NSS. The **NSS Virtual Appliance Deployment** window appears.
-3. In the **NSS Virtual Appliance Deployment**window, choose either of the following NSS types: If you have Zscaler Cloud & Branch Connector, **NSS for Firewall** (NSS type) displays as **NSS for Firewall, Cloud & Branch Connector**.
-  - NSS for Web
-  - NSS for Firewall
-4. For the platform, select **AWS**.
-5. Click **Compute**.
-
-The recommended EC2 instance type is displayed. You use this information when later setting up the EC2 instance. You can click the **Configuration Info** links for more information on AWS and how to set up an EC2 instance.
-
-See image.
-
-See the following table for AWS EC2 instance specifications:
-
-| Instance Type | Memory | Cores |
-| --- | --- | --- |
-| t2.large | 8 GB | 2 |
-| t2.xlarge | 16 GB | 4 |
-| t2.2xlarge | 32 GB | 8 |
-| m4.large | 8 GB | 2 |
-| m4.4xlarge | 64 GB | 16 |
-| r4.large | 15.25 GB | 2 |
-| r4.xlarge | 30.5 GB | 4 |
-| r4.4xlarge | 122 GB | 16 |
-| c4.8xlarge | 60 GB | 36 |
-
-1. Click **Close**.
-
-[Image: Recommended EC2 instance type and configuration info in the NSS Virtual Appliance Deployment window in the Zscaler Admin Console]
-
-To determine the memory and bandwidth requirements:
-
-- **Number of Users**:Enter the number of users. The service displays the recommended resources for NSS and the EC2 instance.
-- **Peak Transactions per Hour**: Enter the peak number of transactions in an hour. You can retrieve this data by going to **Internet Access** > **Dashboards**. This is recommended to adjust the VM specification to your organization’s workload.
-
-See image.
-
-The recommended internet bandwidth is the peak bandwidth required to download the logs from the Nanolog in the Zscaler cloud. If NSS is not allocated the bandwidth it needs, the logs can accumulate in the Nanolog. This can result in frequent connection resets and the logs not being streamed to NSS.
-
-[Image: The NSS Virtual Appliance Deployment window with NSS for Web selected. The platform is AWS.]
-
-To determine the memory and bandwidth requirements:
-
-- **Number of Users**:Enter the number of users. The service displays the recommended resources for NSS and the EC2 instance.
-- **Peak Sessions per Hour**:Enter the peak number of sessions in an hour. You can retrieve this data by going to **Internet Access** > **Dashboards** > **Firewall Overview**. This is recommended to adjust the VM specification to your organization’s workload.
-- **Peak DNS Requests per Hour**: Enter the peak number of DNS requests in an hour. You can retrieve this data by going to **Internet Access** > **Dashboards** > **DNS Overview**. This is recommended to adjust the VM specification to your organization’s workload.
-
-See image.
-
-The recommended internet bandwidth is the peak bandwidth required to download the logs from the Nanolog in the Zscaler cloud. If NSS is not allocated the bandwidth it needs, the logs can accumulate in the Nanolog. This can result in frequent connection resets and the logs not being streamed to NSS.
-
-[Image: The NSS Virtual Appliance Deployment window with NSS for Firewall selected. The platform is AWS.]
-
-Use the following procedure to launch a new EC2 instance with an NSS AMI, configure two network interfaces with Elastic IPs, and configure the required security group settings:
-
-1. In AWS, in the top-right corner of the screen, select the region where you want to launch the instance. See image.
-2. Create a security group:
-  1. Go to **EC2**.
-  2. In the left-side navigation, go to **Network & Security** > **Security Groups**.
-  3. Click **Create security group**. The **Create security group** page appears.
-  4. In the **Basic details** section: See image.
-    - **Security group name**: Enter a name for the security group (e.g., `Zscaler NSS`). You later assign this security group to the two network interfaces that you create when launching an EC2 instance.
-    - **Description**: Enter a description of the security group.
-    - **VPC**: The virtual private cloud (VPC) of the security group
-  5. In the **Inbound rules** section, click **Add rule** and configure the connection requirements. See image. To connect to your EC2 instance via SSH, you are required to open port 22 for inbound connections. In production, you should authorize only a specific IP address or range of addresses to access your instance and not use 0.0.0.0. To learn more, refer to the [AWS documentation](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/authorizing-access-to-an-instance.html).
-  6. In the **Outbound rules** section, click **Add rule**and configure the connection requirements. See image. The inbound and outbound rules are required to enable the NSS AMI to communicate with the Zscaler cloud and Nanolog and enable remote control of the instance via SSH. To learn more about the outbound connection requirements, refer to https://config.zscaler.com/<Zscaler Cloud Name>/nss. The <Zscaler Cloud Name> can be found in the URL that you use to log in to the Zscaler Admin Console. For example, if you log in to admin.zscaler.net, then go to [https://config.zscaler.com/zscaler.net/nss.](https://config.zscaler.com/zscaler.net/nss.)
-  7. Click **Create security group**.
-3. Launch an EC2 instance:
-  1. Go to **EC2** > **Instances**.
-  2. Click **Launch instances**. The **Launch an instance**page appears.
-  3. In the **Name and tags** section, enter a name for the instance.
-  4. In the **Application and OS Images (Amazon Machine Image)** section:
-    1. Click **Browse more AMIs**. See image. The **Choose an Amazon Machine Image (AMI)** page appears.
-    2. Enter `zsos42` in the search bar and press `Enter`.
-    3. Select **AWS Marketplace AMIs**.
-    4. Click **Select** next to **Zscaler NSS (ZSOS42) AMI** in the results. See image.
-    5. Click **Subscribe now**when prompted. You are redirected to the **Application and OS Images (Amazon Machine Image)** section, which shows that the AMI is verified. See image.
-  5. In the **Instance type** section, select the recommended EC2 instance type [previously computed](https://help.zscaler.com/zia/nss-deployment-guide-amazon-web-services#step-get-recommended-vm-specs) in the Zscaler Admin Console. See image. Zscaler’s EC2 instance type recommendation is based on the expected number of transactions, users, and the most economical option for the customer. If you are unable to select the recommended type, contact Zscaler Support.
-  6. In the **Key pair (login)** section, select or create a key pair. Creating a key pair generates a PEM file that you later use to [log in to the VM instance](https://help.zscaler.com/zia/nss-deployment-guide-amazon-web-services#remote-login) via SSH. To create a key pair:
-    1. Click **Create new key pair**. The **Create key pair** window appears.
-    2. In the **Create key pair** window: See image.
-      - **Key pair name**: Enter a name for the key pair.
-      - **Key pair type**: Select **RSA**.
-      - **Private key file format**: Select **.pem**.
-    3. Click **Create key pair**. The PEM file is automatically downloaded.
-  7. In the **Network settings** section, click **Edit** and configure the following fields:
-    1. **Subnet**: Select the subnet of the instance.
-    2. **Auto-assign public IP**: Ensure that this setting is disabled. Auto-assign IP can only be assigned to instances with one network interface; NSS requires two network interfaces.
-    3. **Firewall (security groups)**: Click **Select existing security group** and select the security group that you previously created (e.g., Zscaler NSS). See image.
-    4. In the **Advanced network configuration** subsection:
-      1. **Network interface 1**: Leave all fields in their default settings, and then click **Add network interface**. See image.
-      2. **Network interface 2**: Ensure that the second network interface is in the same subnet as the first network interface. Otherwise, leave all fields in their default settings. See image. By default, the EC2 instance has one network interface (eth0), but NSS requires an additional interface (eth1) in the same subnet. The management interface (eth0) is used for control connections to the Zscaler cloud and to make an SSH connection to the NSS for configuration and management. The service interface (eth1) is used for data connections to the Zscaler cloud (streaming Nanologs) and to the SIEM (syslog feed).
-  8. In the **Configure storage** section, select the storage specifications [previously computed](https://help.zscaler.com/zia/nss-deployment-guide-amazon-web-services#step-get-recommended-vm-specs) in the Zscaler Admin Console. **General purpose SSD (gp3)** is recommended, but **Magnetic (standard)** is sufficient. See image.
-  9. Review your EC2 instance configuration, and then click **Launch instance**. After the instance launches, a success message appears with the instance ID link. See image.
-  10. Click the instance ID link. You are redirected to the **Instances** page.
-  11. On the **Instances** page, click the **Instance ID** of the instance. See image.
-  12. Scroll down and click the **Networking** tab. See image.
-  13. In the **Network Interfaces** section, copy and save the interface IDs of the two network interfaces created for the instance. You use the IDs when associating Elastic IPs to the network interfaces. See image. The first network interface is the management interface (eth0). The second network interface is the service interface (eth1).
-4. Allocate and associate two Elastic IPs:
-  1. Go to **Network & Security** > **Elastic IPs**.
-  2. Click **Allocate Elastic IP address**. The **Allocate Elastic IP address** page appears.
-  3. Ensure the **Network border group** is in the same region you previously selected, and then click **Allocate**. See image. You are redirected to the **Elastic IP addresses** page, and a success message appears.
-  4. Click the newly allocated Elastic IP address. See image. This is the public IP address of the management interface. You later use this IP address to [log in to the VM instance](https://help.zscaler.com/zia/nss-deployment-guide-amazon-web-services#remote-login).
-  5. Click **Associate Elastic IP address**. See image. The **Associate Elastic IP address** page appears.
-  6. On the **Associate Elastic IP** **address** page:
-    1. **Resource type**: Select **Network interface**.
-    2. **Network interface**: Enter the interface ID of the first (i.e., management) network interface that you previously copied and saved.
-    3. **Private IP address**: Select the private IP address of the network interface that automatically populates in the field. See image.
-    4. Click **Associate**. After the Elastic IP address is associated, a success message appears.
-    5. Go to your EC2 instance page (**EC2** > **Instances**) to verify that the Elastic IP address is allocated. See image.
-  7. Repeat the entire procedure to allocate and associate a second Elastic IP address to the second (i.e., service) interface.
-
-[Image: Region drop-down menu in AWS]
-
-[Image: Create security group page with Basic details configured in AWS]
-
-[Image: Inbound rules configured for a security group in AWS]
-
-[Image: Outbound rules configured for a security group in AWS]
-
-[Image: Browse more AMIs in AWS. An AMI is a template that contains the software configuration required to launch an EC2 instance.]
-
-[Image: The Zscaler NSS (ZSOS42) AMI selected in AWS]
-
-[Image: The Zscaler NSS (ZSOS42) AMI is from a verified provider]
-
-[Image: m4.large is one of several recommended instance types for deploying NSS over AWS]
-
-[Image: Key pairs generate a .pem file for download that is used for securely login purposes]
-
-[Image: The Network settings configuration in AWS for deploying NSS]
-
-[Image: The Advanced network configuration of Network interface 1 of an EC2 instance in AWS]
-
-[Image: Network interface 2 of an EC2 instance in AWS. Deploying NSS requires two network interfaces in the same subnet]
-
-[Image: General purpose SSD is the recommended storage specification for NSS over AWS deployment]
-
-[Image: The launch of an instance in AWS is successfully initiated]
-
-[Image: The Instance ID of a launched EC2 instance in AWS]
-
-[Image: The Networking tab has details on an instance and its network interfaces]
-
-[Image: Copy the interface ID of the network interfaces of an EC2 instance]
-
-[Image: Allocate an Elastic IP address to an EC2 instance in AWS]
-
-[Image: After allocating an Elastic IP address, it can be associated to a network interface]
-
-[Image: The Associate Elastic IP address button in AWS]
-
-[Image: The Associate Elastic IP address configuration for an allocated Elastic IP address in AWS]
-
-[Image: The Instance summary shows an allocated and associated Elastic IP address]
-
-The following NSS configuration procedure runs through an SSH terminal connection. You use the PEM file that you [previously downloaded](https://help.zscaler.com/zia/nss-deployment-guide-amazon-web-services#create-key-pair-pem-file) to log in to the VM instance.
-
-Before you start:
-
-1. Ensure you have completed the [provisioning and configuration of an EC2 instance](https://help.zscaler.com/zia/nss-deployment-guide-amazon-web-services#step-provision-configure-ec2-instance).
-2. Note the private IP address and subnet mask of the service network interface (eth1) that you created for the EC2 instance:
-  1. In AWS, go to **EC2**.
-  2. In the left-side navigation, go to **Instances**.
-  3. Select your newly launched EC2 instance, and then scroll down and click the **Networking** tab. See image.
-  4. In the **Network Interfaces** section, copy the **Private IPv4 address**of thesecond (i.e.,service - eth1) network interface and save for [configuring the NSS network settings](https://help.zscaler.com/zia/nss-deployment-guide-amazon-web-services#configure-nss). See image.
-  5. In the **Networking details** section, click the **Subnet ID** link. See image. The **Subnets**page appears.
-  6. On the **Subnets** page, select the subnet and note the subnet mask (e.g., /24) in the**IPv4 CIDR** column. See image.
-
-### Configuring the NSS Virtual Appliance on AWS
-
-To configure the NSS virtual appliance on the VM:
-
-- a. Copy the SSL certificate.
-- b. Remote log in to the VM instance.
-- c. Install the SSL certificate.
-- d. Configure the NSS network settings.
-- e. Download the NSS binaries.
-- f. Start the NSS.
-- g. Verify the configuration.
-- h. (Optional) Remove the SSL certificate.
-
-1. Using FTP, SCP, or SFTP, copy the SSL certificate file that you [previously downloaded](https://help.zscaler.com/zia/nss-deployment-guide-amazon-web-services#step-add-nss-server-download-ssl-certificate) from the Zscaler Admin Console to the VM.
-2. Find the public hostname or IP address of your instance in the VM.
-
-Use the following SSH command with your previously downloaded PEM file and public IP address of your instance to get shell access to the VM.
-
-```
-ssh -i
-<key-pair-name>
-.pem zsroot@
-<instance-public-IP-address>
-```
-
-The following is an example:
-
-```
-ssh -i
-nss-zscaler
-.pem zsroot@
-44.239.205.223
-```
-
-NSS uses an SSL certificate to authenticate itself to the Zscaler service. Make sure that the SSL certificate is installed on only one active NSS VM at a time. Having multiple NSS VMs that use only one certificate causes cloud connection flapping, which disrupts the streaming of logs to the NSS.
-
-1. Copy the `NssCertificate.zip` file to the `/home/zsroot` root directory.
-2. Run the following command:
-
-```
-sudo nss install-cert NssCertificate.zip
-```
-
-1. Check the configuration by running the following command**:**
-
-```
-sudo nss dump-config
-```
-
-1. Enter the command `netstat -rn` and note the default gateway IP address. For example:
-  | Destination | Gateway |
-  | --- | --- |
-  | Default | 172.31.16.1 |
-  | 127.0.0.1 | link#1 |
-  | 172.31.16.0/20 | link#3 |
-  | 172.31.30.202 | link#3 |
-
-The first network interface (i.e., management - eth0) is configured by default when you start the VM.
-
-1. Configure the NSS network (i.e., the service interface - eth1 only) by running the command `sudo nss configure` and completing the following IP configurations:
-  1. Enter a name server (e.g., 172.31.0.2). You can change (`C`), delete (`D`), or not change it (`N`). In this case, enter `N`.
-  2. You can optionally add a name server. In this case, enter `N`.
-  3. Enter the service interface IP address with the subnet mask (smnet_dev). This is the private IP address and subnet mask of the second network interface (i.e., service interface - eth1) that you previously noted in AWS.
-  4. Enter the service interface default gateway IP address (smnet_dflt_gw). This is the default gateway IP address (e.g., 172.31.16.1) that you noted previously after running the command `netstat -rn`.
-
-[Image: The Networking tab of an EC2 instance in AWS]
-
-[Image: Private IPv4 address of service interface in AWS]
-
-[Image: The subnet ID link for the service interface in AWS]
-
-[Image: The subnet mask of the service interface in AWS]
-
-Before starting the NSS, run the following commandto download and install the NSS binaries:
-
-```
-sudo nss update-now
-```
-
-After the first NSS software deployment, the software is automatically updated with new versions.
-
-Unless you are planning to use this instance for passive backup, run the command `sudo nss start` and ensure that the command shows that the NSS virtual appliance started successfully. It can take a few minutes for the NSS to start streaming logs to the SIEM.
-
-After starting the NSS for the first time, you can run the following command to check that the latest NSS software version is installed:
-
-```
-sudo nss checkversion
-```
-
-To enable the NSS to start automatically after a restart, run the following command:
-
-```
-sudo nss enable-autostart
-```
-
-You can also explore other options by running the following command:
-
-```
-sudo nss help
-```
-
-To verify the configuration, run the following command:
-
-```
-sudo nss troubleshoot netstat|grep tcp
-```
-
-When the output of the command is displayed, verify that the following TCP connections are established in the following order:
-
-1. **Connection to the Zscaler cloud on port 443**: This is the control connection that is used to authenticate NSS to the Zscaler Central Authority (CA) and to download the configuration. It's also the data connection to the Nanolog so it can stream the logs.
-2. **Connection to the SIEM**: This is the long-lived TCP connection to the SIEM on the specified log data port. If there are multiple feeds configured, multiple connections must be listed.
-
-The absence of any one of the preceding connections, even after waiting a few minutes, usually indicates that there is a firewall configuration issue and the logs cannot be streamed. To troubleshoot issues, see [Troubleshooting Deployed NSS Servers](https://help.zscaler.com/zia/troubleshooting-nss).
-
-As a security measure, you can remove the SSL certificate from the VM. To remove the SSL certificate, run the `rm` command. See the following example:
-
-```
-rm NssCertificate.zip
-```
-
-If you do not remove the SSL certificate from the VM, you must change the file permission to be readable only by the root user.
-
-A TCP Nanolog Streaming Service (NSS) feed specifies the data from the logs that the NSS sends to the security information and event management (SIEM) system. You can filter the data so that you send only the data you need to the SIEM, and you can add up to 16 TCP NSS feeds for each [NSS server](https://help.zscaler.com/zia/about-nss-servers). ([Web](https://help.zscaler.com/zia/adding-nss-feeds-web-logs) and [Firewall](https://help.zscaler.com/zia/adding-nss-feeds-firewall-logs) logs are each limited to 8 feeds per NSS server to ensure optimal performance.) Each feed can have different filters and fields, and a different output format (e.g., CSV). To learn more about how to configure each feed, see:
-
-- [Adding TCP NSS Feeds for Web Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-web-logs)
-- [Adding TCP NSS Feeds for Firewall Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-firewall-logs)
-- [Adding TCP NSS Feeds for DNS Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-dns-logs)
-- [Adding TCP NSS Feeds for Tunnel Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-tunnel-logs)
-- [Adding TCP NSS Feeds for SaaS Security Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-saas-security-logs)
-- [Adding TCP NSS Feeds for SaaS Security Activity Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-saas-security-activity-logs)
-- [Adding TCP NSS Feeds for Alerts](https://help.zscaler.com/zia/adding-tcp-nss-feeds-alerts)
-- [Adding TCP NSS Feeds for Admin Audit Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-admin-audit-logs)
-- [Adding TCP NSS Feeds for Endpoint DLP Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-endpoint-dlp-logs)
-- [Adding TCP NSS Feeds for Email DLP Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-email-dlp-logs)
-- [Adding TCP NSS Feeds for Sandbox Verdict Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-sandbox-verdict-logs)
-- [Adding TCP NSS Feeds for Authentication Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-authentication-logs)
-- [Adding TCP NSS Feeds for SCIM Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-scim-logs)
-- [Adding TCP NSS Feeds for 3rd-Party App Governance Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-3rd-party-app-governance-logs)
-- [Adding TCP NSS Feeds for Posture Management Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-posture-management-logs)
-
-In addition to TCP-based NSS feeds, you can optionally stream NSS logs to SIEM over HTTP connections. To add HTTP-based NSS feeds, you must:
-
-1. Run the following command in your VM instance: `nss configure-nssas`
-2. (Optional) Run the following command to configure a self-signed certificate: You can use self-signed or internally issued certificates for the SIEM connectivity test. `nss add-cert-to-trust <self-signed certificate>`Replace <self-signed certificate> with the path of your self-signed certificate from the NSS node in the command.
-3. Run the following command to restart the NSS service: `sudo nss restart`
-
-After the NSS restarts, you can configure HTTPS-based NSS feeds for Internet Access (ZIA).
-
-An HTTP NSS feed specifies the data from the logs that the HTTP NSS sends to the security information and event management (SIEM) system. You can add up to 8 HTTP NSS feeds for each [NSS server](https://help.zscaler.com/zia/about-nss-servers). [Web](https://help.zscaler.com/zia/adding-nss-feeds-web-logs) and [firewall](https://help.zscaler.com/zia/adding-nss-feeds-firewall-logs) log types are each limited to two feeds per NSS server to ensure optimal performance.
-
-To learn more about how to configure each feed, see the following links:
-
-- [Adding HTTP NSS Feeds for Web Logs](https://help.zscaler.com/zia/adding-http-nss-feeds-web-logs)
-- [Adding HTTP NSS Feeds for Firewall Logs](https://help.zscaler.com/zia/adding-http-nss-feeds-firewall-logs)
-- [Adding HTTP NSS Feeds for DNS Logs](https://help.zscaler.com/zia/adding-http-nss-feeds-dns-logs)
-- [Adding HTTP NSS Feeds for Tunnel Logs](https://help.zscaler.com/zia/adding-http-nss-feeds-tunnel-logs)
-- [Adding HTTP NSS Feeds for SaaS Security Logs](https://help.zscaler.com/zia/adding-http-nss-feeds-saas-security-logs)
-- [Adding HTTP NSS Feeds for SaaS Security Activity Logs](https://help.zscaler.com/zia/adding-http-nss-feeds-saas-security-activity-logs)
-- [Adding HTTP NSS Feeds for Alerts](https://help.zscaler.com/zia/adding-http-nss-feeds-alerts)
-- [Adding HTTP NSS Feeds for Admin Audit Logs](https://help.zscaler.com/zia/adding-http-nss-feeds-admin-audit-logs)
-- [Adding HTTP NSS Feeds for Endpoint DLP Logs](https://help.zscaler.com/zia/adding-http-nss-feeds-endpoint-dlp-logs)
-- [Adding HTTP NSS Feeds for Email DLP Logs](https://help.zscaler.com/zia/adding-http-nss-feeds-email-dlp-logs)
-- [Adding HTTP NSS Feeds for Sandbox Verdict Logs](https://help.zscaler.com/zia/adding-http-nss-feeds-sandbox-verdict-logs)
-
-An [NSS server](https://help.zscaler.com/zia/adding-nss-servers) represents the NSS VM in the Zscaler Admin Console. When you create an NSS server in the console, an SSL certificate is generated. You download the SSL certificate from the console and upload it to the NSS VM that you configure and [deploy](https://help.zscaler.com/zia/deploying-nss-virtual-appliances). The newly configured NSS VM uses the SSL certificate to authenticate itself to the Zscaler service.
-
-Each NSS server supports up to 16 [NSS feeds](https://help.zscaler.com/zia/adding-nss-feeds). ([Web](https://help.zscaler.com/zia/adding-nss-feeds-web-logs) and [Firewall](https://help.zscaler.com/zia/adding-nss-feeds-firewall-logs) logs are each limited to 8 feeds per NSS to ensure optimal performance.) Each NSS feed can have different filters and fields and a different output format (e.g., CSV).
-
-For site reliability, you can deploy multiple NSS VMs, either in an active-active or active-passive configuration.
-
-### Active-Active Configuration
-
-Zscaler recommends leveraging two NSS servers per NSS type (i.e., NSS for Web and NSS for Firewall) and deploying each pair in an active-active configuration. In this configuration, you create two NSS servers of the same NSS type in the Zscaler Admin Console with separate SSL certificates.
-
-Running multiple active NSS VMs with the same SSL certificate causes cloud connection flapping, which disrupts the streaming of logs to the NSS.
-
-Optionally, for optimal reliability, you can configure the NSS VMs to stream logs to two separate SIEMs. In this configuration, each NSS VM runs independently, streaming logs to its respective SIEM at the same time.
-
-Zscaler does not recommend configuring two NSS VMs of the same NSS type to stream logs to a single SIEM. In this case, each NSS VM sends copies of the same logs to the SIEM, which might not be able to deduplicate them.
-
-### Active-Passive Configuration
-
-Alternatively, you can deploy multiple NSS VMs in an active-passive configuration. In this configuration, you create one NSS server (for Web or Firewall) in the Zscaler Admin Console and use the generated SSL certificate to deploy one active NSS VM; the second VM serves as a cold standby. Both NSS VMs use the same SSL certificate in this configuration, but they should not connect to the Zscaler [Nanolog](https://help.zscaler.com/zia/understanding-zscaler-cloud-architecture) at the same time as this results in connection flapping.
-
-If the active NSS VM fails, you must perform failover activities, ideally within one hour of the failure to prevent data loss. In this time frame, you can leverage the following NSS reliability mechanisms:
-
-- **NSS to SIEM**: The NSS buffers the logs in the VM memory to increase its resiliency to transient network issues between the SIEM and the NSS. If the connection drops, the NSS replays logs from the buffer, according to the Duplicate Logs setting.
-- **Nanolog to SIEM**: If the connectivity between the Zscaler cloud and the NSS is interrupted, the NSS misses logs that arrived at the [Nanolog cluster](https://help.zscaler.com/zia/understanding-zscaler-cloud-architecture) during the interruption, and they are not delivered to the SIEM. When the connection is restored, the NSS one-hour recovery allows the Nanolog to replay logs up to one hour back.
-
-Standby VM nodes are not configured for automatic ZSOS upgrades. Zscaler recommends redeploying a standby VM at least once a year to prevent outdated ZSOS settings.
-
-To learn more about NSS for Web, NSS for Firewall, and NSS Log Recovery subscriptions, contact Zscaler Support.
-
-When deploying the NSS, additional features that facilitate successful deployment require advanced NSS settings in cases where you have specific requirements or restrictions. It includes the following topics:
-
-The first three sections listed pertain to the [NSS deployment over VMware vSphere](https://help.zscaler.com/zia/nss-deployment-guide-vmware-vsphere) only.
-
-- Configuring a Second Management Interface
-- Configuring a Second Service Interface
-- Configuring the Additional Interfaces from the Console
-- Configuring a Local NTP Server
-- Configuring NSS in Explicit Proxy Mode
-- Updating an NSS VM Hostname
-- Allowing SSH Access to the NSS Only from a Specific Subnet or IP Address
-- Setting Up Key-Based Authentication to the NSS
-
-Sometimes, the default management interface can't be used for SSH due to VLAN restrictions. In those cases, Zscaler recommends that you add an additional interface just for management, so the first interface is used only for control connections to the cloud.
-
-There are two ways to add a second management interface:
-
-- Zscaler recommends that you log in to your client and configure the additional interface from the console tab. See [Configuring the Additional Interfaces from the Console](https://help.zscaler.com/zia/nss-advanced-deployment#Additional).
-- Alternatively, you can manually configure the second management interface.
-
-To manually add a management interface:
-
-1. Shut down the NSS and stop the VM.
-2. Using your client, assign an additional interface to the VM. Map it to an appropriate network or VLAN.
-3. Reboot the NSS.
-4. Run the following command and ensure that the em2 interface is active:
-
-```
-ifconfig
-```
-
-1. Update the system configuration file `/etc/rc.conf` to configure the interface automatically after each system restart. To do this, run the following command:
-
-```
-sudo vi /etc/rc.conf
-```
-
-1. Add the em2 interface to the list of network interfaces. Modify the line that starts with `network_interfaces` and change it to:
-
-```
-network_interfaces="em0 em1 em2 lo0"
-```
-
-1. Add a new line at the end of the file:
-
-```
-ifconfig_em2="
-<subnet-ip-address>
-"
-```
-
-Ensure that you replace <subnet-ip-address> with the IP address of the subnet. For example:
-
-```
-ifconfig_em2="
-192.168.1.100/24
-”
-```
-
-1. The default gateway is automatically added via the em0 interface. To add a static route to a different subnet or VLAN for the newly added em2 interface, add the following lines at the end of the file:
-
-```
-static_routes="em2"
-route_em2="-net
-<destination-subnet> <gateway-ip-address>
-"
-```
-
-Replace <destination-subnet> with the IP address of the destination subnet, and replace <gateway-ip-address>with the appropriate gateway IP address. For example:
-
-```
-static_routes="em2"
-route_em2="-net
-198.51.100.0/24 192.168.1.3
-"
-```
-
-1. Reboot the VM.
-2. To verify the changes, ping the newly added subnet gateway and run the following command to print the route information:
-
-```
-sudo netstat -rn
-```
-
-The NSS typically uses the service interface to download logs from the Nanolog in the Zscaler cloud and send them to your security information and event management (SIEM).
-
-Some organizations might need to use one interface to connect to the Zscaler cloud and another interface to connect to the SIEM. For example, an organization might have a SIEM in a management LAN that is not routed to the internet, and it might also have a service LAN that is routed to the internet but not to the management LAN, as shown in the following diagram:
-
-See image.
-
-If your organization has a similar requirement, you can configure a second service interface. You can then use one interface to connect to the Zscaler cloud to download the logs and a different interface to send the logs to the SIEM located in the management LAN.
-
-There are two ways to add a second service interface:
-
-- Zscaler recommends that you log in to your client and configure the additional interface from the console tab. See [Configuring the Additional Interfaces from the Console](https://help.zscaler.com/zia/nss-advanced-deployment#Additional).
-- Alternatively, you can manually configure the second service interface.
-
-[Image: One interface connecting to the Zscaler cloud and another interface connecting to the SIEM.]
-
-To manually add a second service interface:
-
-1. Shut down the NSS and stop the VM.
-2. Using your client, assign an additional interface to the VM. Map it to an appropriate network or VLAN.
-3. Reboot the NSS.
-4. Run the following command and ensure that the em2 interface is active:
-
-```
-ifconfig
-```
-
-1. Copy the `sc.conf` file.
-
-```
-cp /sc/conf/sc.conf /sc/conf/sc.conf.old
-```
-
-1. Use the vi Editor to edit the `sc.conf` file. Run the following command:
-
-```
-vi /sc/conf/sc.conf
-```
-
-1. Add the following lines to the file, replacing the sample values in red per your configuration:
-
-```
-smnet_dev=em2=zs1:
-192.168.223.41/24
-smnet_route=
-10.0.0.0/8
-/
-192.168.223.1
-```
-
-In this example, em2=zs1 is the second service interface, and 192.168.223.41/24 is the service IP address with the subnet mask. If your SIEM is in the same subnet, then the second line is not required. If your SIEM is in a different subnet, add `smnet_route` and define values in the second line. For example, to reach 10.0.0.0/8, use gateway 192.168.223.1.
-
-1. Save the changes in the file and then restart the NSS by running the following command:
-
-```
-sudo nss restart
-```
-
-1. Verify whether the NSS is using the second service interface by running the following command:
-
-```
-sudo nss dump-config
-```
-
-To configure both a second management interface and service interface, first ensure that you run the followingcommand to establish your network settings:
-
-```
-sudo nss configure
-```
-
-Then, run the following command to specify the IP addresses for the additional interfaces and their corresponding routes:
-
-```
-sudo nss configure split-interface
-```
-
-****[Image: The FreeBSD command prompt showing the command sudo nss configure split-interface]****
-
-During a split-interface configuration, the NSS asks for an `smnet_route`. If your SIEM is in a different network compared to the NSS smnet interface (em3=zs1) subnet, you can enter specific routes for feeds.
-
-See the following example:
-
-```
-[root@NSS /sc/update]# nss configure split-interface
-            ifconfig_em2 (Internal Management interface IP address with netmask) [1.1.1.1/23]:
-            route_net:-net 1.1.1.2/12 2.1.1.1 (Options <c:change, d:delete, n:no change>) [n]
-            Do you wish to add a new route_net? <n:no y:yes> [n]:
-            smnet_dev=em3 (Internal Service interface IP address with netmask) [10.10.35.20/24]:
-Do you wish to add a new smnet_route? <n:no y:yes> [n]: y
-            Atleast one entry required for smnet_route
-            smnet_route (Static route for Siem N/w ,e.g (network/subnet/gateway): 172.12.1.0/21/10.10.35.1) []: 1.3.2.1/2/2.2.1.2
-            Do you wish to add a new smnet_route? <n:no y:yes> [n]: 2.1.2.3/2/43.3.3.2
-```
-
-If you have a local NTP server, you can configure the NSS to synchronize time with that server:
-
-1. Run the following command as root:
-
-```
-crontab -e
-```
-
-1. Run the following command:
-
-```
-PATH=/sbin:/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/usr/games:/sc/update:/home/zsroot/bin:/sc/update
-```
-
-1. Run the following command:
-
-```
-*/10 * * * * ntpdate -u <ntp-server-name>
-```
-
-Replace <ntp-server-name> with your local NTP server's FQDN or IP address.
-
-1. Save and exit.
-
-The time synchronization command runs every 10 minutes. You can find logs for the NTP process in `/var/log/cron.`
-
-Some customers might have a [no-default route environment](https://help.zscaler.com/zia/implementing-zscaler-no-default-route-environments). This prevents the NSS from establishing connections to the Zscaler cloud. For this scenario, you can configure the NSS in explicit proxy mode, so that it tunnels all Zscaler cloud-bound connections through a proxy. These include [network connections](https://config.zscaler.com/zscaler.net/nss) and TCP connections from the NSS to the:
-
-- Nanolog (SMSM)
-- Zscaler Central Authority (CA) (SMCA)
-- Update server (SMCDSS) for software updates
-- Kafka server for audit log streaming
-
-Connections from the NSS to the SIEM are not tunneled.
-
-The NSS in explicit proxy mode can tunnel Zscaler cloud-bound connections. Based on your configuration, you can tunnel these connections without the need for internet-facing DNS resolution.
-
-If you configure the `dnsoverproxy` flag to `1`, then the NSS in explicit proxy mode makes a CONNECT request to the following domains, and the explicit proxy performs the name resolution:
-
-- msmca.<cloudname> for the connection to the Zscaler CA
-- zdistribute.<cloudname> for the connection to the update server
-- kproxy.hdeu1.zdataservices.net for the connection to the Kafka server
-
-If you configure the `dnsoverproxy` flag to `0`, then the NSS needs DNS resolution for the connections to the current master CA IP address, update server, and Kafka server.
-
-NTP connections are not tunneled. The NSS needs DNS resolution for the NTP server. To learn more, see [Configuring a Local NTP Server](https://help.zscaler.com/zia/configuring-advanced-nss-settings#Local).
-
-To configure the NSS in explicit proxy mode:
-
-1. Run the `nss configure` command to configure the two network interfaces.
-2. Run the `nss configure proxy` command. For example:
-
-```
-[root@NSS /usr/home/zsroot]#
-nss configure proxy
-proxyserver (Proxy Host ) [10.81.153.26]:
-        proxyport (Proxy Port ) [443]:
-        dnsoverproxy (DNS over proxy: 0/1 ) []:
-1
-Successfully configured proxy
-```
-
-To undo this configuration, you can use `remove`:
-
-```
-nss configure proxy
-remove
-```
-
-1. Run the `sudo nss restart` command to restart the NSS service. When the NSS starts, it tries to connect to the Zscaler CA or Nanolog using the proxy it configured.
-2. Run the `nss troubleshoot netstat` command to verify the proxy (e.g., 10.81.153.26) connections for the Zscaler CA and Nanolog. See image.
-
-[Image: The established TCP connections to the Zscaler Central Authority (CA) and Nanolog]
-
-To update your NSS VM hostname:
-
-1. Log in to your NSS VM.
-2. Edit the file `/etc/rc.conf` using the vi Editor.
-
-```
-[zsroot@New_Hostname ~/$ vi /etc/rc.conf
-```
-
-1. Add the hostname entry to the file.
-
-```
-hostname=<name>
-```
-
-1. Run the `reboot` command.
-
-```
-root@New_Hostname:/usr/home/zsroot # reboot
-```
-
-1. After the NSS restarts, your new hostname appears.
-
-You can restrict SSH access based on IP/Subject using the following configuration in `sshd_config`:
-
-```
-AllowUsers zsroot@10.66.70.*
-```
-
-In this example, SSH is allowed only from the source IP address range 10.66.70.0/24. Then, run the followingcommand to make the configuration change effective:
-
-```
-service sshd restart
-```
-
-To configure key-based authentication:
-
-1. Create a .ssh directory in the home directory:`/home/zsroot/` under the user`root`*.*
-2. Upload your user public key file to the file `authorized_keys` under the directory `/home/zsroot/.ssh.`
-3. Adjust the file `/etc/ssh/sshd_config` with the following updates: (Make a backup of this file before changing it.)
-
-```
-ChallengeResponseAuthentication no
-PasswordAuthentication no
-```
-
-These entries are set to `yes` by default. You can set them to `no`or comment them out.
-
-1. Use the following command to restart the `sshd` service:
-
-```
-service sshd restart
-```
-
-Replace option `restart` with `stop` and `start` as required.
-
-1. Test the new configuration on the client side using SSH (e.g., PuTTY).
-
-You can use the following commands within the virtual machine (VM) console for your platform to configure and troubleshoot the NSS server. By default, root login is not permitted, so admins must use the `sudo` utility to run a command with higher privileges.
-
-- To start the service: `sudo nss start`
-- To stop the service: `sudo nss stop`
-- To restart the service: `sudo nss restart`
-- To smoothly shut down the OS: `sudo nss halt`
-- To change the network configuration (i.e., IP addresses, gateway information) for the service: `sudo nss configure`To learn more, see the [NSS deployment guide](https://help.zscaler.com/zia/deploying-nss-virtual-appliances) for your platform.
-- To configure additional interfaces: `sudo nss configure split-interface`To learn more, see [Configuring the Additional Interfaces from the Console](https://help.zscaler.com/zia/nss-advanced-deployment#Additional).
-- To configure an explicit proxy: `sudo nss configure proxy`To learn more, see [Configuring NSS in Explicit Proxy Mode](https://help.zscaler.com/zia/nss-advanced-deployment#proxy).
-- To remove the configuration (if you configured additional interfaces using the `sudo nss configure split-interface` command): `sudo nss configure split-interface --wipe`
-- To remove the network settings that were configured using the `sudo nss configure` command: `sudo nss configure --wipe`
-- To display the configuration file that was changed using the `sudo nss configure` command: `sudo nss dump-config`
-- To install NSS certificates from a specified certificate bundle file: `sudo nss install-cert <certificate bundle file>`
-- To check whether a new NSS version is available: `sudo nss checkversion`
-- To manually update the NSS to the latest version: `sudo nss update-now`
-- To force the NSS to update, regardless of whether a new version is available: `sudo nss force-update-now`
-- To check the firewall configuration: `sudo nss test-firewall`This command does active firewall configuration probing by attempting to resolve the DNS names and establishing outbound connections to the Zscaler cloud. This command doesn't reset the management IP interface, so you can run it on an SSH connection.
-- To view troubleshooting help command information: `sudo nss troubleshoot help`
-- To show the active connections on the service IP address: `sudo nss troubleshoot netstat`The output is similar to that of the `netstat` utility.
-- To show the connections and their statuses: `sudo nss troubleshoot connection`This command probes the connection status over a period of time and indicates whether the connections are stable or flapping.
-- To show the status of the NSS feeds for TCP, HTTP, and Cloud NSS: `sudo nss troubleshoot feeds`This command probes the status of the feeds and determines whether the logs are queued due to the slow consumption of logs by your security information and event management (SIEM).
-- To generate diagnostic information to send to Zscaler Support: `sudo nss collect-diagnostics`This command collects the configuration, vital statistics regarding the health of the NSS, and error statistics, and then downloads the data to a local file. You can email this file to Zscaler Support for troubleshooting purposes.
-- To reset the network configuration: `sudo nss reset-network`
-- To change the SNMP admin user configuration: `sudo nss snmp-admin-configure`You must restart the NSS using the `sudo nss restart` command for the changes to take effect.
-- To change the SNMP trap configuration: `sudo nss snmp-trap-configure`You must restart the NSS using the `sudo nss restart` command for the changes to take effect.
-- To set the SNMP community string: `sudo nss snmp-community-string <community string>`You must restart the NSS using the `sudo nss restart` command for the changes to take effect.
-- To automatically start the NSS after reboot: `sudo nss enable-autostart`
-- To disable the automatic start of the NSS after reboot: `sudo nss disable-autostart`
-- To set up and enable MCAS: `sudo nss configure-mcas2`You must restart the NSS using the `sudo nss restart` command for the changes to take effect. To learn more, see [Integrating with Microsoft Cloud App Security](https://help.zscaler.com/zia/integrating-microsoft-cloud-app-security).
-- To disable MCAS: `sudo nss disable-mcas`You must restart the NSS using the `sudo nss restart` command for the changes to take effect. You can re-enable MCAS by re-issuing the `sudo nss configure-mcas2` command.
-
-## Enabling Remote Access
-
-An admin can request remote assistance and allow Zscaler Support to log in to their NSS server without having to open a firewall connection for inbound traffic. This feature is disabled by default and must be enabled explicitly for the duration that remote support assistance is required.
-
-Use the following commands to manage remote access to your NSS server:
-
-- To enable Zscaler Support to access your NSS server: `sudo nss support-access-start`This creates a long-lived SSH tunnel to the Zscaler cloud and sets up remote port forwarding. Zscaler Support can then use this tunnel to log in to your NSS server.
-- To disable Zscaler Support access to your NSS server: `sudo nss support-access-stop`This brings down the long-lived SSH tunnel to the Zscaler cloud and all the remote connections.
-- To check the status of the Zscaler Support access to your NSS server: `sudo nss support-access-status`This checks the status of the long-lived SSH tunnel to the Zscaler cloud, which Zscaler Support uses to log in to your NSS server.
-- To enable a remote debugging session: `sudo nss enable-remote-debugging`
-- To disable a remote debugging session: `sudo nss disable-remote-debugging`
-
-## Error Codes
-
-The following are error codes that you might encounter when executing the `sudo nss update-now` command:
-
-| Error Code | Description |
-| --- | --- |
-| 96 | The client certificate is invalid. |
-| 97 | A timeout occurred while contacting the upgrade server. |
-| 99 | A problem occurred while downloading and installing the latest version. The `sudo force-update-now` command needs to be explicitly issued. |
-
-## Use Case
-
-You can use the following commands to check the DNS resolution issues on the service interface and routes to the surface interface:
-
-- To check the reachability of a server IP address using ICMP: `/sc/bin/smmgr -ys smnet='ping <IP address or Domain Name>'`
-- To print the server interface IP address config details: `/sc/bin/smmgr -ys smnet=ifconfig`
-- To check the DNS resolution of a hostname: `/sc/bin/smmgr -ys smnet='route'/sc/bin/smmgr -ys host="<Domain Name>" -ys connect=dns`
-- To check the communication or port reachability of a server: `/sc/bin/smmgr -ys host="<FQDN of SIEM server>" -ys port=<Listening port> -ys connect=tcp`
-
-## What happens if the NSS goes down?
-
-In the event of a connection loss between the NSS server and the cloud [Nanolog](https://help.zscaler.com/zia/about-zscaler-cloud-architecture), the cloud retransmits the logs to the NSS up to a maximum of one hour. If the NSS is down for more than an hour, the logs falling out of the one-hour window aren't retrieved by the NSS.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/nss-deployment-guide-google-cloud-platform","lastmod":"2026-11-11T20:06Z","nid":"1503901"} -->
-## NSS Deployment Guide for Google Cloud Platform
-
-- Source: https://help.zscaler.com/zia/nss-deployment-guide-google-cloud-platform
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Deployment Guides > NSS Deployment Guide for Google Cloud Platform
-- Last modified: 2026-11-11T20:06Z
-- Summary: Information on the tasks required to deploy Nanolog Streaming Service (NSS) via Google Cloud Platform.
-
-Zscaler’s [Nanolog Streaming Service (NSS)](https://help.zscaler.com/zia/understanding-nanolog-streaming-service) supports the configuration and deployment of an NSS virtual machine (VM) on Google Cloud Platform (GCP).
-
-After configuring and deploying an NSS VM on GCP, you can stream your organization’s web or firewall logs from the Zscaler cloud to your security information and event management (SIEM).
-
-The following guide describes the deployment procedure with sample configurations.
-
-## Prerequisites
-
-Before you begin deployment, you must get access to the Zscaler-owned NSS VMDK file. To get access, contact Zscaler Support.
-
-You must also have a Google Cloud Storage bucket for storing the VMDK file. To learn more about creating Google Cloud Storage buckets, refer to the [Google Cloud documentation](https://cloud.google.com/storage/docs/creating-buckets).
-
-Additionally, ensure you have a [subscription](https://help.zscaler.com/unified/viewing-subscriptions) to either NSS for Web or NSS for Firewall and review the following specifications and requirements:
-
-- VM Specs
-- Network Specs
-- Firewall Requirements
-
-## Deploying NSS
-
-To deploy NSS:
-
-- Step 1: In the Zscaler Admin Console, Add an NSS Server and Download the SSL Certificate
-- Step 2: In the Zscaler Admin Console, Add a TCP NSS Feed
-- (Optional) Step 3: In the Zscaler Admin Console, Add an HTTP NSS Feed
-- Step 4. In the Google Cloud Console, Transfer the VMDK File into the Bucket
-- Step 5: In the Google Cloud Console, Create an NSS Image from the VMDK File
-- Step 6: In the Google Cloud Console, Create a VM Instance with the NSS Image
-- Step 7: In the Google Cloud Console, Configure and Verify the NSS on the VM Instance
-
-## Post-Deployment Tasks
-
-After you have verified your deployment, you can perform additional tasks:
-
-- Troubleshoot Deployed NSS Servers
-- Configure Advanced NSS Settings
-- Deploy Multiple NSS Virtual Machines for Reliability
-
-You [create a VM instance](https://help.zscaler.com/zia/nss-deployment-guide-google-cloud-platform#create-vm-instance) as a step in the deployment procedure. The VM must meet the following requirements:
-
-- vCPUs: 2 vCPU (1 shared core)
-- CPU speed: Greater than or equal to 2.40GHz
-- Instance memory:
-  - 8 GB for up to 8K users
-  - 16 GB for up to 20K users
-  - 32 GB for up to 50K users
-  - 48 GB for up to 75K users
-  - 64 GB for more than 75K users
-
-The following VM specs are recommended:
-
-- Machine family: General purpose
-- Boot disk type: Standard persistent disk
-- Boot disk size: 500 GB
-
-To learn more about machine types, refer to the [Google Cloud documentation](https://cloud.google.com/compute/docs/machine-resource).
-
-- Two network interfaces: You [create two network interfaces](https://help.zscaler.com/zia/nss-deployment-guide-google-cloud-platform#create-vm-instance) as a step in the deployment procedure.
-  - The first network interface is the management IP address. It is used for control connections to the Zscaler cloud and to make an SSH connection to the NSS VM for configuration and management. You can customize the deployment and define a separate IP address for the SSH connection to the NSS VM.
-  - The second network interface is the service IP address. It is used for data connections to the Zscaler cloud and to the SIEM.
-- Two public IP addresses: The two public IP addresses are not required when using a NAT. A NAT network configuration works correctly as long as it has sufficient network bandwidth.
-- Bandwidth for log download: 11 Mbps for 10K users is an example average value.
-
-The firewall requirements are as follows:
-
-- You must deploy the NSS VM instance behind a network security group. The NSS VM instance requires only outbound connections to the Zscaler cloud. It doesn't require any inbound connections to your network from the Zscaler cloud.
-- To view the firewall requirements for your specific account, refer to the Zscaler configuration requirements for your Zscaler cloud: https://config.zscaler.com/<Zscaler Cloud Name>/nss. You can find the name of your Zscaler cloud in the URL that you use to log in to the Zscaler service. For example, if you log in to admin.zscaler.net, then go to [https://config.zscaler.com/zscaler.net/nss](https://config.zscaler.com/zscaler.net/nss). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
-- The Zscaler Hub IP address ranges are necessary to ensure that the service isn't affected by future Zscaler cloud expansion.
-- Communication from the NSS instance to the Zscaler cloud must be excluded from Secure Sockets Layer (SSL) inspection to ensure that the NSS can authenticate to the Nanolog cluster using Mutual Transport Layer Security (mTLS).
-- Zscaler does not recommend or support forwarding outbound traffic from the NSS to or through the Public Service Edge for Internet Access (ZIA) as this can result in networking, latency, and administration issues.
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer** > **Log Streaming** > **Internet Log Streaming** - **Nanolog Streaming Service**.
-2. From the **NSS Servers**tab, click **Add NSS Server**. The **Add NSS Server** window appears.
-3. In the **Add NSS Server**window: See image.
-  - **Name**: Enter a name for the NSS server.
-  - **Type**: **NSS for Web** is selected by default. To add an NSS server for firewall logs, select **NSS for Firewall**. If you have Zscaler Cloud & Branch Connector, **NSS for Firewall** (NSS type) displays as **NSS for Firewall, Cloud & Branch Connector**.
-  - **Status**: The NSS server is **Enabled** by default.
-4. Click **Save**. The NSS server is added to the Zscaler Admin Console.
-5. Click **Download** in the **SSL Certificate** column of the newly added NSS server, and then save the SSL certificate for later [configuring the NSS on the VM instance](https://help.zscaler.com/zia/nss-deployment-guide-google-cloud-platform#configure-start-nss). See image.
-
-A TCP Nanolog Streaming Service (NSS) feed specifies the data from the logs that the NSS sends to the security information and event management (SIEM) system. You can filter the data so that you send only the data you need to the SIEM, and you can add up to 16 TCP NSS feeds for each [NSS server](https://help.zscaler.com/zia/about-nss-servers). ([Web](https://help.zscaler.com/zia/adding-nss-feeds-web-logs) and [Firewall](https://help.zscaler.com/zia/adding-nss-feeds-firewall-logs) logs are each limited to 8 feeds per NSS server to ensure optimal performance.) Each feed can have different filters and fields, and a different output format (e.g., CSV). To learn more about how to configure each feed, see:
-
-- [Adding TCP NSS Feeds for Web Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-web-logs)
-- [Adding TCP NSS Feeds for Firewall Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-firewall-logs)
-- [Adding TCP NSS Feeds for DNS Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-dns-logs)
-- [Adding TCP NSS Feeds for Tunnel Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-tunnel-logs)
-- [Adding TCP NSS Feeds for SaaS Security Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-saas-security-logs)
-- [Adding TCP NSS Feeds for SaaS Security Activity Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-saas-security-activity-logs)
-- [Adding TCP NSS Feeds for Alerts](https://help.zscaler.com/zia/adding-tcp-nss-feeds-alerts)
-- [Adding TCP NSS Feeds for Admin Audit Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-admin-audit-logs)
-- [Adding TCP NSS Feeds for Endpoint DLP Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-endpoint-dlp-logs)
-- [Adding TCP NSS Feeds for Email DLP Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-email-dlp-logs)
-- [Adding TCP NSS Feeds for Sandbox Verdict Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-sandbox-verdict-logs)
-- [Adding TCP NSS Feeds for Authentication Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-authentication-logs)
-- [Adding TCP NSS Feeds for SCIM Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-scim-logs)
-- [Adding TCP NSS Feeds for 3rd-Party App Governance Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-3rd-party-app-governance-logs)
-- [Adding TCP NSS Feeds for Posture Management Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-posture-management-logs)
-
-When adding a feed, note the SIEM IP address and TCP port for later [verifying the NSS-to-SIEM connection](https://help.zscaler.com/zia/nss-deployment-guide-google-cloud-platform#verify-nss-configuration).
-
-In addition to TCP-based NSS feeds, you can optionally stream NSS logs to SIEM over HTTP connections. To add HTTP-based NSS feeds, you must:
-
-1. Run the following command in your VM instance: `nss configure-nssas`
-2. (Optional) Run the following command to configure a self-signed certificate: You can use self-signed or internally issued certificates for the SIEM connectivity test. `nss add-cert-to-trust <self-signed certificate>`Replace <self-signed certificate> with the path of your self-signed certificate from the NSS node in the command.
-3. Run the following command to restart the NSS service: `sudo nss restart`
-
-After the NSS restarts, you can configure HTTPS-based NSS feeds for Internet Access.
-
-An HTTP NSS feed specifies the data from the logs that the HTTP NSS sends to the security information and event management (SIEM) system. You can add up to 8 HTTP NSS feeds for each [NSS server](https://help.zscaler.com/zia/about-nss-servers). [Web](https://help.zscaler.com/zia/adding-nss-feeds-web-logs) and [firewall](https://help.zscaler.com/zia/adding-nss-feeds-firewall-logs) log types are each limited to two feeds per NSS server to ensure optimal performance.
-
-To learn more about how to configure each feed, see the following links:
-
-- [Adding HTTP NSS Feeds for Web Logs](https://help.zscaler.com/zia/adding-http-nss-feeds-web-logs)
-- [Adding HTTP NSS Feeds for Firewall Logs](https://help.zscaler.com/zia/adding-http-nss-feeds-firewall-logs)
-- [Adding HTTP NSS Feeds for DNS Logs](https://help.zscaler.com/zia/adding-http-nss-feeds-dns-logs)
-- [Adding HTTP NSS Feeds for Tunnel Logs](https://help.zscaler.com/zia/adding-http-nss-feeds-tunnel-logs)
-- [Adding HTTP NSS Feeds for SaaS Security Logs](https://help.zscaler.com/zia/adding-http-nss-feeds-saas-security-logs)
-- [Adding HTTP NSS Feeds for SaaS Security Activity Logs](https://help.zscaler.com/zia/adding-http-nss-feeds-saas-security-activity-logs)
-- [Adding HTTP NSS Feeds for Alerts](https://help.zscaler.com/zia/adding-http-nss-feeds-alerts)
-- [Adding HTTP NSS Feeds for Admin Audit Logs](https://help.zscaler.com/zia/adding-http-nss-feeds-admin-audit-logs)
-- [Adding HTTP NSS Feeds for Endpoint DLP Logs](https://help.zscaler.com/zia/adding-http-nss-feeds-endpoint-dlp-logs)
-- [Adding HTTP NSS Feeds for Email DLP Logs](https://help.zscaler.com/zia/adding-http-nss-feeds-email-dlp-logs)
-- [Adding HTTP NSS Feeds for Sandbox Verdict Logs](https://help.zscaler.com/zia/adding-http-nss-feeds-sandbox-verdict-logs)
-
-1. In the Google Cloud Console, go to **Cloud Storage** >**Buckets** and select the bucket that you previously created. The **Bucket details** page appears.
-2. On the **Bucket details** page, click **Upload** > **Upload files** and upload the TSV file that you previously obtained from Zscaler Support. The TSV file contains the signed URL of the Zscaler-owned NSS VMDK file [later used to create an NSS image](https://help.zscaler.com/zia/nss-deployment-guide-google-cloud-platform#step-create-nss-image). See image. The signed URL expires after 24 hours. If your signed URL expires, and you require a new one, contact Zscaler Support.
-3. After uploading, select the TSV file to open its **Object details** page.
-4. On the **Object details** page, copy the **gsutil URI** for use in the subsequent steps. See image.
-5. Return to the **Bucket details**page.
-6. Click **Transfer data** > **Transfer data in**. See image. The **Create a transfer job** panel opens.
-7. In the **Create a transfer job** panel: You are redirected to the **Bucket details** page and a status message appears. In the status message, you can click **Go to job** to monitor the job in Storage Transfer Service. See image. On the **Operations**tab of the**Job details**page, you can see the job status is 100 percent successful. See image. When the job status is 100 percent successful, you can see the NSS VMDK file in your specified destination bucket. See image.
-  1. **Get started**: Select **URL list** as the **Source type**, leave **Google Cloud Storage** as the **Destination type**, and then click **Next step**. See image.
-  2. **Choose a source**: Enter the **gsutil URI** that you previously copied in the **URL of TSV file** field and then click **Next step**. See image.
-  3. **Choose a destination**: Specify the path of your destination bucket and then click **Next step**. See image.
-  4. **Choose when to run job**: Ensure **Run once** and **Starting now** are selected and then click **Next step**. See image.
-  5. **Choose settings**: No specific settings are required.
-  6. Click **Create**. See image.
-
-With the NSS VMDK file in your Cloud Storage bucket, you can import it into **Compute Engine** as a custom image.
-
-To create an NSS image from the VMDK file:
-
-1. Go to **Compute Engine** > **Images**.
-2. Click **Create Image**. The **Create an image**page appears.
-3. On the **Create an image** page: See image. If the image creation fails due to a permission issue, copy the command provided in the error message that appears and run the command in Cloud Shell to resolve the issue. The following image shows an example. See image.
-  1. **Name**: Enter a name for the image.
-  2. **Source**: Select **Virtual disk (VMDK, VHD)**. When prompted, select **Go to new Image Import** and continue configuring the remaining fields. See image.
-  3. **Source Cloud Storage file**: Browse to and select the NSS VMDK file in your Cloud Storage bucket.
-  4. **Region**: Select the desired region for the image.
-  5. **Target project**: Select the target project for the image. (Optional) To add a new target project:
-    1. Click **Manage Targets**. See image. You are redirected to the **Migrate to Virtual Machines** page.
-    2. On the **Migrate to Virtual Machines** page, click **+ Add**. See image. The **Add target projects**panel opens.
-    3. In the **Add target projects** panel, select the target project and click **Add**. See image.
-  6. **Skip OS adaptation**: Enable this setting.
-  7. Click **Create** to start the import process.
-
-To create a VM instance with the NSS image:
-
-- a. Create two VPC networks.
-- b. Create a firewall policy.
-- c. Create a VM instance.
-
-1. In the Google Cloud console, go to **VPC Network** > **VPC networks**.
-2. Click **Create VPC Network**. The **Create a VPC network** page appears.
-3. On the **Create a VPC network** page:
-  1. **Name**: Enter a name for the VPC network (e.g., nss-test). This first network is later used for assigning an internal IP address to the first network interface (i.e., the management interface). The management IP address is used to control connections to the Zscaler cloud and to make an SSH connection to the NSS VM for configuration and management.
-  2. **Maximum transmission unit (MTU)**: Zscaler recommends **1460**.
-  3. **Subnet creation mode**: Zscaler recommends **Automatic**, which creates a subnet in each region. If you want to manually define subnets, select **Custom**. To learn more about subnet creation mode, refer to the [Google Cloud documentation](https://cloud.google.com/vpc/docs/vpc?_gl=1*5ojig8*_ga*NjE2MjIyMjM0LjE3MDgyODUyODQ.*_ga_WH2QY8WWF5*MTcyNDk5MzUyMC4yOC4xLjE3MjQ5OTM5MTkuNTUuMC4w#subnet-ranges). See image.
-  4. (Optional) In the **Firewall rules** section, you can select from existing firewall rules if they are appropriate for the VPC network. To learn more, see the [Firewall Requirements](https://help.zscaler.com/zia/nss-deployment-guide-google-cloud-platform#firewall-reqs) section. If you want to configure new rules, you can configure a firewall policy and associate it with the VPC network in the [subsequent step](https://help.zscaler.com/zia/nss-deployment-guide-google-cloud-platform#create-firewall-policy). For example, if you are creating custom subnets, you can create an appropriate firewall policy to manage them.
-  5. Click **Create**.
-4. Repeat the previous steps to create the second VPC network (e.g., nss-test2) for assigning an internal IP address to the second network interface (i.e., the service interface). The service IP address is used for data connections to the Zscaler cloud and your SIEM.
-
-1. Go to **VPC Network** > **Firewall**.
-2. Click **Create Firewall Policy**. The **Create a network firewall policy** page appears.
-3. On the **Create a network firewall policy**page:
-  1. In the **Configure policy** section, enter a name for the firewall policy, and then click **Continue**. See image.
-  2. In the **Add rules** section, create and add firewall rules for incoming (ingress) and outgoing (egress) traffic according to your organization’s policies, and then click **Continue**. To learn more about creating firewall rules, see the [Firewall Requirements](https://help.zscaler.com/zia/nss-deployment-guide-google-cloud-platform#firewall-reqs) section and refer to the [Google Cloud documentation](https://cloud.google.com/firewall/docs/firewalls). See image.
-  3. In the **Associate policy with VPC networks** section:
-    1. Click **Associate**. The **Associate policy with VPC networks** panel opens.
-    2. On the **Associate policy with VPC networks** panel, select the VPC networks that you created (e.g., nss-test and nss-test2), and then click **Associate**. See image.
-  4. Click **Continue**.
-  5. Click **Create**.
-
-1. Go to **Compute Engine** > **Images**.
-2. Select the NSS image that you created, and then click **Create Instance**. The **Create an instance** page appears.
-3. On the **Create an instance** page:
-  1. **Name**: Enter a name for the instance.
-  2. **Region**: Select the region for the instance.
-  3. **Zone**: Select the zone for the instance. See image.
-  4. In the **Machine configuration** section, select a machine that meets the requirements in the [VM Specs](https://help.zscaler.com/zia/nss-deployment-guide-google-cloud-platform#vm-specs) section. The following image shows an example of a machine that meets the requirements: See image.
-  5. In the **Boot disk**section, ensure your appropriate boot disk**Type** (e.g., New standard persistent disk) and **Size** (e.g., 500 GB) are configured. If not, click **Change** and configure. See image.
-  6. In the **Advanced options** >**Networking** section:
-    1. **IP forwarding**: Enable this setting.
-    2. **Network interface card**: Select **VirtIO**. See image.
-    3. **Network interfaces**: Add two network interfaces: the first as the management interface, and the second as the service interface. To add the two network interfaces:
-      1. **Network**: Select the network that you created for the management interface (e.g., nss-test).
-      2. **Subnetwork**: Select an appropriate subnetwork.
-      3. **Primary internal IPv4 address**: Select **Ephemeral (Automatic)** to allocate an internal IP address from the subnet range. Select **Ephemeral (Custom)**to manually enter one.
-      4. **External IPv4 address**: Select **Ephemeral** to assign an external IP address from a shared pool. Alternatively, you can use a reserved static external IP address. To learn more about network interface IP address allocation, refer to the [Google Cloud documentation](https://cloud.google.com/vpc/docs/create-use-multiple-interfaces). See image.
-      5. Click **Done**.
-      6. Click **Add a Network Interface** and add the second network interface, configuring the network (e.g., nss-test2), subnetwork, and internal and external IP addresses for the service interface. After creating the network interfaces, the management interface is assigned to `vtnet0` and the service interface is assigned to `vtnet1`, as shown in the configuration file in the [subsequent step](https://help.zscaler.com/zia/nss-deployment-guide-google-cloud-platform#verify-network-interfaces).
-  7. Click **Create** and wait for the VM instance to be provisioned.
-
-Complete the following steps to configure the NSS on the VM instance:
-
-- a. Configure the NSS and install the SSL certificate.
-- b. Verify the NSS configuration.
-- c. (Optional) Remove the SSL certificate.
-
-1. Go to the newly created VM instance (**Compute Engine** > **VM Instances**) and connect via SSH or the [Serial Console](https://cloud.google.com/compute/docs/troubleshooting/troubleshooting-using-serial-console), if connecting to serial ports is enabled.
-2. When prompted, enter the username and password (e.g., `zsroot`/ `zsroot`).
-3. Run the following command to configure the NSS: sudo nss configure
-4. When prompted, enter the following IP addresses: The following configuration is an example. Replace the values in red with the IP addresses for your deployment: [root@nss /usr/home/zsroot]# nss dump-config Configured Values: CloudName:zscalerthree.net nameserver:169.254.169.254 Mgmt IP: Default gateway for Mgmt IP: Internal Mgmt IP: route_net: Service IP Address:/dev/tap0:192.168.4.13/24 Default gateway for Service IP:192.168.4.1 Routes for Siem N/w:
-  1. Nameserver IP address
-  2. Internal service IP address associated with the service interface
-  3. Default gateway for the internal service IP address
-5. Copy the [previously downloaded](https://help.zscaler.com/zia/nss-deployment-guide-google-cloud-platform#add-nss-server-ssl-certificate) SSL certificate to the VM instance.
-6. Run the following command to install the SSL certificate: nss install-cert <SSL Certificate>Replace the parameter in red with the SSL certificate file name (e.g., `NssCertificate.zip`) if you are in the path of the file. If not, use the file path (e.g., `/usr/home/zsroot/NssCertificate.zip`). The NSS uses the SSL certificate to authenticate itself to the Zscaler service. Ensure that the SSL certificate is installed on only one active VM at a time. Having multiple VMs that use only one certificate causes cloud connection flapping, which disrupts log streaming.
-7. Before starting the NSS, run the following command to download and install the NSS binaries: sudo nss update-nowAfter the first NSS software deployment, the software is automatically updated with new versions.
-8. Run the following command to start the NSS: sudo nss startThe NSS starts within a few minutes.
-
-To verify the NSS configuration, run the following command:
-
-```
-sudo nss troubleshoot netstat | less
-```
-
-The output of the command shows the following TCP connections:
-
-- **Connection to the Zscaler cloud on port 443**: This is the control connection that is used to authenticate the NSS to the Zscaler Central Authority (CA) and to download the configuration. It is also the data connection to the Zscaler Nanolog so that it can stream the logs.
-- **Connection to the SIEM**: This is the long-lived TCP connection to the SIEM on the specified log data port (e.g., 192.168.0.3.34561). If there are multiple feeds configured, then multiple connections must be listed.
-
-The following image shows a sample output verifying the TCP connections are established:
-
-See image.
-
-### Troubleshooting
-
-If the NSS does not start, open the `/etc/rc.conf` file to verify the following configuration:
-
-```
-#configurable per-machine info goes here (vtnet0 is mgmt and vtnet1 is service int)
-network_interfaces="lo0 vtnet0 vtnet1"
-ifconfig_vtnet0="UP"
-ifconfig_vtnet0="DHCP"
-ifconfig_vtnet0="SYNCDHCP mtu 1460"
-```
-
-The configuration confirms that there are two network interfaces (i.e., management and service), and that the management interface (i.e., `vtnet0`) is working as expected. If the configuration is not present in `/etc/rc.conf`, add it to the file and save, and then run the following command to restart the service:
-
-```
-/etc/rc.d/netif restart
-```
-
-If the NSS connection with the Zscaler CA fluctuates (i.e., it is established and then disconnects), run the following command:
-
-```
-ifconfig vtnet1 -rxcsum -txcsum -rxcsum6 -txcsum6 -tso4
-```
-
-If the NSS connection with the SIEM is not established:
-
-1. Add `smnet_route` in the `/sc/conf/sc.conf` file, replacing the following parameters shown in red with the values for your deployment. smnet_route=<SIEM IP Address>/32/<SIEM Gateway IP Address>The following is an example: `smnet_route=``192.168.0.2``/32/``192.168.4.1`
-2. Run the following command to restart the NSS service: sudo nss restart
-
-Zscaler recommends adding a custom route in the `sc.conf` file if your downstream SIEM IP address is in the same subnet.
-
-As a security measure, you can remove the SSL certificate from the VM. To remove the SSL certificate, run the `rm` command. See the following example:
-
-```
-rm NssCertificate.zip
-```
-
-If you do not remove the SSL certificate from the VM, you must change the file permission to be readable only by the root user.
-
-You can use the following commands within the virtual machine (VM) console for your platform to configure and troubleshoot the NSS server. By default, root login is not permitted, so admins must use the `sudo` utility to run a command with higher privileges.
-
-- To start the service: `sudo nss start`
-- To stop the service: `sudo nss stop`
-- To restart the service: `sudo nss restart`
-- To smoothly shut down the OS: `sudo nss halt`
-- To change the network configuration (i.e., IP addresses, gateway information) for the service: `sudo nss configure`To learn more, see the [NSS deployment guide](https://help.zscaler.com/zia/deploying-nss-virtual-appliances) for your platform.
-- To configure additional interfaces: `sudo nss configure split-interface`To learn more, see [Configuring the Additional Interfaces from the Console](https://help.zscaler.com/zia/nss-advanced-deployment#Additional).
-- To configure an explicit proxy: `sudo nss configure proxy`To learn more, see [Configuring NSS in Explicit Proxy Mode](https://help.zscaler.com/zia/nss-advanced-deployment#proxy).
-- To remove the configuration (if you configured additional interfaces using the `sudo nss configure split-interface` command): `sudo nss configure split-interface --wipe`
-- To remove the network settings that were configured using the `sudo nss configure` command: `sudo nss configure --wipe`
-- To display the configuration file that was changed using the `sudo nss configure` command: `sudo nss dump-config`
-- To install NSS certificates from a specified certificate bundle file: `sudo nss install-cert <certificate bundle file>`
-- To check whether a new NSS version is available: `sudo nss checkversion`
-- To manually update the NSS to the latest version: `sudo nss update-now`
-- To force the NSS to update, regardless of whether a new version is available: `sudo nss force-update-now`
-- To check the firewall configuration: `sudo nss test-firewall`This command does active firewall configuration probing by attempting to resolve the DNS names and establishing outbound connections to the Zscaler cloud. This command doesn't reset the management IP interface, so you can run it on an SSH connection.
-- To view troubleshooting help command information: `sudo nss troubleshoot help`
-- To show the active connections on the service IP address: `sudo nss troubleshoot netstat`The output is similar to that of the `netstat` utility.
-- To show the connections and their statuses: `sudo nss troubleshoot connection`This command probes the connection status over a period of time and indicates whether the connections are stable or flapping.
-- To show the status of the NSS feeds for TCP, HTTP, and Cloud NSS: `sudo nss troubleshoot feeds`This command probes the status of the feeds and determines whether the logs are queued due to the slow consumption of logs by your security information and event management (SIEM).
-- To generate diagnostic information to send to Zscaler Support: `sudo nss collect-diagnostics`This command collects the configuration, vital statistics regarding the health of the NSS, and error statistics, and then downloads the data to a local file. You can email this file to Zscaler Support for troubleshooting purposes.
-- To reset the network configuration: `sudo nss reset-network`
-- To change the SNMP admin user configuration: `sudo nss snmp-admin-configure`You must restart the NSS using the `sudo nss restart` command for the changes to take effect.
-- To change the SNMP trap configuration: `sudo nss snmp-trap-configure`You must restart the NSS using the `sudo nss restart` command for the changes to take effect.
-- To set the SNMP community string: `sudo nss snmp-community-string <community string>`You must restart the NSS using the `sudo nss restart` command for the changes to take effect.
-- To automatically start the NSS after reboot: `sudo nss enable-autostart`
-- To disable the automatic start of the NSS after reboot: `sudo nss disable-autostart`
-- To set up and enable MCAS: `sudo nss configure-mcas2`You must restart the NSS using the `sudo nss restart` command for the changes to take effect. To learn more, see [Integrating with Microsoft Cloud App Security](https://help.zscaler.com/zia/integrating-microsoft-cloud-app-security).
-- To disable MCAS: `sudo nss disable-mcas`You must restart the NSS using the `sudo nss restart` command for the changes to take effect. You can re-enable MCAS by re-issuing the `sudo nss configure-mcas2` command.
-
-## Enabling Remote Access
-
-An admin can request remote assistance and allow Zscaler Support to log in to their NSS server without having to open a firewall connection for inbound traffic. This feature is disabled by default and must be enabled explicitly for the duration that remote support assistance is required.
-
-Use the following commands to manage remote access to your NSS server:
-
-- To enable Zscaler Support to access your NSS server: `sudo nss support-access-start`This creates a long-lived SSH tunnel to the Zscaler cloud and sets up remote port forwarding. Zscaler Support can then use this tunnel to log in to your NSS server.
-- To disable Zscaler Support access to your NSS server: `sudo nss support-access-stop`This brings down the long-lived SSH tunnel to the Zscaler cloud and all the remote connections.
-- To check the status of the Zscaler Support access to your NSS server: `sudo nss support-access-status`This checks the status of the long-lived SSH tunnel to the Zscaler cloud, which Zscaler Support uses to log in to your NSS server.
-- To enable a remote debugging session: `sudo nss enable-remote-debugging`
-- To disable a remote debugging session: `sudo nss disable-remote-debugging`
-
-## Error Codes
-
-The following are error codes that you might encounter when executing the `sudo nss update-now` command:
-
-| Error Code | Description |
-| --- | --- |
-| 96 | The client certificate is invalid. |
-| 97 | A timeout occurred while contacting the upgrade server. |
-| 99 | A problem occurred while downloading and installing the latest version. The `sudo force-update-now` command needs to be explicitly issued. |
-
-## Use Case
-
-You can use the following commands to check the DNS resolution issues on the service interface and routes to the surface interface:
-
-- To check the reachability of a server IP address using ICMP: `/sc/bin/smmgr -ys smnet='ping <IP address or Domain Name>'`
-- To print the server interface IP address config details: `/sc/bin/smmgr -ys smnet=ifconfig`
-- To check the DNS resolution of a hostname: `/sc/bin/smmgr -ys smnet='route'/sc/bin/smmgr -ys host="<Domain Name>" -ys connect=dns`
-- To check the communication or port reachability of a server: `/sc/bin/smmgr -ys host="<FQDN of SIEM server>" -ys port=<Listening port> -ys connect=tcp`
-
-## What happens if the NSS goes down?
-
-In the event of a connection loss between the NSS server and the cloud [Nanolog](https://help.zscaler.com/zia/about-zscaler-cloud-architecture), the cloud retransmits the logs to the NSS up to a maximum of one hour. If the NSS is down for more than an hour, the logs falling out of the one-hour window aren't retrieved by the NSS.
-
-When deploying the NSS, additional features that facilitate successful deployment require advanced NSS settings in cases where you have specific requirements or restrictions. It includes the following topics:
-
-The first three sections listed pertain to the [NSS deployment over VMware vSphere](https://help.zscaler.com/zia/nss-deployment-guide-vmware-vsphere) only.
-
-- Configuring a Second Management Interface
-- Configuring a Second Service Interface
-- Configuring the Additional Interfaces from the Console
-- Configuring a Local NTP Server
-- Configuring NSS in Explicit Proxy Mode
-- Updating an NSS VM Hostname
-- Allowing SSH Access to the NSS Only from a Specific Subnet or IP Address
-- Setting Up Key-Based Authentication to the NSS
-
-Sometimes, the default management interface can't be used for SSH due to VLAN restrictions. In those cases, Zscaler recommends that you add an additional interface just for management, so the first interface is used only for control connections to the cloud.
-
-There are two ways to add a second management interface:
-
-- Zscaler recommends that you log in to your client and configure the additional interface from the console tab. See [Configuring the Additional Interfaces from the Console](https://help.zscaler.com/zia/nss-advanced-deployment#Additional).
-- Alternatively, you can manually configure the second management interface.
-
-To manually add a management interface:
-
-1. Shut down the NSS and stop the VM.
-2. Using your client, assign an additional interface to the VM. Map it to an appropriate network or VLAN.
-3. Reboot the NSS.
-4. Run the following command and ensure that the em2 interface is active:
-
-```
-ifconfig
-```
-
-1. Update the system configuration file `/etc/rc.conf` to configure the interface automatically after each system restart. To do this, run the following command:
-
-```
-sudo vi /etc/rc.conf
-```
-
-1. Add the em2 interface to the list of network interfaces. Modify the line that starts with `network_interfaces` and change it to:
-
-```
-network_interfaces="em0 em1 em2 lo0"
-```
-
-1. Add a new line at the end of the file:
-
-```
-ifconfig_em2="
-<subnet-ip-address>
-"
-```
-
-Ensure that you replace <subnet-ip-address> with the IP address of the subnet. For example:
-
-```
-ifconfig_em2="
-192.168.1.100/24
-”
-```
-
-1. The default gateway is automatically added via the em0 interface. To add a static route to a different subnet or VLAN for the newly added em2 interface, add the following lines at the end of the file:
-
-```
-static_routes="em2"
-route_em2="-net
-<destination-subnet> <gateway-ip-address>
-"
-```
-
-Replace <destination-subnet> with the IP address of the destination subnet, and replace <gateway-ip-address>with the appropriate gateway IP address. For example:
-
-```
-static_routes="em2"
-route_em2="-net
-198.51.100.0/24 192.168.1.3
-"
-```
-
-1. Reboot the VM.
-2. To verify the changes, ping the newly added subnet gateway and run the following command to print the route information:
-
-```
-sudo netstat -rn
-```
-
-The NSS typically uses the service interface to download logs from the Nanolog in the Zscaler cloud and send them to your security information and event management (SIEM).
-
-Some organizations might need to use one interface to connect to the Zscaler cloud and another interface to connect to the SIEM. For example, an organization might have a SIEM in a management LAN that is not routed to the internet, and it might also have a service LAN that is routed to the internet but not to the management LAN, as shown in the following diagram:
-
-See image.
-
-If your organization has a similar requirement, you can configure a second service interface. You can then use one interface to connect to the Zscaler cloud to download the logs and a different interface to send the logs to the SIEM located in the management LAN.
-
-There are two ways to add a second service interface:
-
-- Zscaler recommends that you log in to your client and configure the additional interface from the console tab. See [Configuring the Additional Interfaces from the Console](https://help.zscaler.com/zia/nss-advanced-deployment#Additional).
-- Alternatively, you can manually configure the second service interface.
-
-[Image: One interface connecting to the Zscaler cloud and another interface connecting to the SIEM.]
-
-To manually add a second service interface:
-
-1. Shut down the NSS and stop the VM.
-2. Using your client, assign an additional interface to the VM. Map it to an appropriate network or VLAN.
-3. Reboot the NSS.
-4. Run the following command and ensure that the em2 interface is active:
-
-```
-ifconfig
-```
-
-1. Copy the `sc.conf` file.
-
-```
-cp /sc/conf/sc.conf /sc/conf/sc.conf.old
-```
-
-1. Use the vi Editor to edit the `sc.conf` file. Run the following command:
-
-```
-vi /sc/conf/sc.conf
-```
-
-1. Add the following lines to the file, replacing the sample values in red per your configuration:
-
-```
-smnet_dev=em2=zs1:
-192.168.223.41/24
-smnet_route=
-10.0.0.0/8
-/
-192.168.223.1
-```
-
-In this example, em2=zs1 is the second service interface, and 192.168.223.41/24 is the service IP address with the subnet mask. If your SIEM is in the same subnet, then the second line is not required. If your SIEM is in a different subnet, add `smnet_route` and define values in the second line. For example, to reach 10.0.0.0/8, use gateway 192.168.223.1.
-
-1. Save the changes in the file and then restart the NSS by running the following command:
-
-```
-sudo nss restart
-```
-
-1. Verify whether the NSS is using the second service interface by running the following command:
-
-```
-sudo nss dump-config
-```
-
-To configure both a second management interface and service interface, first ensure that you run the followingcommand to establish your network settings:
-
-```
-sudo nss configure
-```
-
-Then, run the following command to specify the IP addresses for the additional interfaces and their corresponding routes:
-
-```
-sudo nss configure split-interface
-```
-
-****[Image: The FreeBSD command prompt showing the command sudo nss configure split-interface]****
-
-During a split-interface configuration, the NSS asks for an `smnet_route`. If your SIEM is in a different network compared to the NSS smnet interface (em3=zs1) subnet, you can enter specific routes for feeds.
-
-See the following example:
-
-```
-[root@NSS /sc/update]# nss configure split-interface
-            ifconfig_em2 (Internal Management interface IP address with netmask) [1.1.1.1/23]:
-            route_net:-net 1.1.1.2/12 2.1.1.1 (Options <c:change, d:delete, n:no change>) [n]
-            Do you wish to add a new route_net? <n:no y:yes> [n]:
-            smnet_dev=em3 (Internal Service interface IP address with netmask) [10.10.35.20/24]:
-Do you wish to add a new smnet_route? <n:no y:yes> [n]: y
-            Atleast one entry required for smnet_route
-            smnet_route (Static route for Siem N/w ,e.g (network/subnet/gateway): 172.12.1.0/21/10.10.35.1) []: 1.3.2.1/2/2.2.1.2
-            Do you wish to add a new smnet_route? <n:no y:yes> [n]: 2.1.2.3/2/43.3.3.2
-```
-
-If you have a local NTP server, you can configure the NSS to synchronize time with that server:
-
-1. Run the following command as root:
-
-```
-crontab -e
-```
-
-1. Run the following command:
-
-```
-PATH=/sbin:/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/usr/games:/sc/update:/home/zsroot/bin:/sc/update
-```
-
-1. Run the following command:
-
-```
-*/10 * * * * ntpdate -u <ntp-server-name>
-```
-
-Replace <ntp-server-name> with your local NTP server's FQDN or IP address.
-
-1. Save and exit.
-
-The time synchronization command runs every 10 minutes. You can find logs for the NTP process in `/var/log/cron.`
-
-Some customers might have a [no-default route environment](https://help.zscaler.com/zia/implementing-zscaler-no-default-route-environments). This prevents the NSS from establishing connections to the Zscaler cloud. For this scenario, you can configure the NSS in explicit proxy mode, so that it tunnels all Zscaler cloud-bound connections through a proxy. These include [network connections](https://config.zscaler.com/zscaler.net/nss) and TCP connections from the NSS to the:
-
-- Nanolog (SMSM)
-- Zscaler Central Authority (CA) (SMCA)
-- Update server (SMCDSS) for software updates
-- Kafka server for audit log streaming
-
-Connections from the NSS to the SIEM are not tunneled.
-
-The NSS in explicit proxy mode can tunnel Zscaler cloud-bound connections. Based on your configuration, you can tunnel these connections without the need for internet-facing DNS resolution.
-
-If you configure the `dnsoverproxy` flag to `1`, then the NSS in explicit proxy mode makes a CONNECT request to the following domains, and the explicit proxy performs the name resolution:
-
-- msmca.<cloudname> for the connection to the Zscaler CA
-- zdistribute.<cloudname> for the connection to the update server
-- kproxy.hdeu1.zdataservices.net for the connection to the Kafka server
-
-If you configure the `dnsoverproxy` flag to `0`, then the NSS needs DNS resolution for the connections to the current master CA IP address, update server, and Kafka server.
-
-NTP connections are not tunneled. The NSS needs DNS resolution for the NTP server. To learn more, see [Configuring a Local NTP Server](https://help.zscaler.com/zia/configuring-advanced-nss-settings#Local).
-
-To configure the NSS in explicit proxy mode:
-
-1. Run the `nss configure` command to configure the two network interfaces.
-2. Run the `nss configure proxy` command. For example:
-
-```
-[root@NSS /usr/home/zsroot]#
-nss configure proxy
-proxyserver (Proxy Host ) [10.81.153.26]:
-        proxyport (Proxy Port ) [443]:
-        dnsoverproxy (DNS over proxy: 0/1 ) []:
-1
-Successfully configured proxy
-```
-
-To undo this configuration, you can use `remove`:
-
-```
-nss configure proxy
-remove
-```
-
-1. Run the `sudo nss restart` command to restart the NSS service. When the NSS starts, it tries to connect to the Zscaler CA or Nanolog using the proxy it configured.
-2. Run the `nss troubleshoot netstat` command to verify the proxy (e.g., 10.81.153.26) connections for the Zscaler CA and Nanolog. See image.
-
-[Image: The established TCP connections to the Zscaler Central Authority (CA) and Nanolog]
-
-To update your NSS VM hostname:
-
-1. Log in to your NSS VM.
-2. Edit the file `/etc/rc.conf` using the vi Editor.
-
-```
-[zsroot@New_Hostname ~/$ vi /etc/rc.conf
-```
-
-1. Add the hostname entry to the file.
-
-```
-hostname=<name>
-```
-
-1. Run the `reboot` command.
-
-```
-root@New_Hostname:/usr/home/zsroot # reboot
-```
-
-1. After the NSS restarts, your new hostname appears.
-
-You can restrict SSH access based on IP/Subject using the following configuration in `sshd_config`:
-
-```
-AllowUsers zsroot@10.66.70.*
-```
-
-In this example, SSH is allowed only from the source IP address range 10.66.70.0/24. Then, run the followingcommand to make the configuration change effective:
-
-```
-service sshd restart
-```
-
-To configure key-based authentication:
-
-1. Create a .ssh directory in the home directory:`/home/zsroot/` under the user`root`*.*
-2. Upload your user public key file to the file `authorized_keys` under the directory `/home/zsroot/.ssh.`
-3. Adjust the file `/etc/ssh/sshd_config` with the following updates: (Make a backup of this file before changing it.)
-
-```
-ChallengeResponseAuthentication no
-PasswordAuthentication no
-```
-
-These entries are set to `yes` by default. You can set them to `no`or comment them out.
-
-1. Use the following command to restart the `sshd` service:
-
-```
-service sshd restart
-```
-
-Replace option `restart` with `stop` and `start` as required.
-
-1. Test the new configuration on the client side using SSH (e.g., PuTTY).
-
-An [NSS server](https://help.zscaler.com/zia/adding-nss-servers) represents the NSS VM in the Zscaler Admin Console. When you create an NSS server in the console, an SSL certificate is generated. You download the SSL certificate from the console and upload it to the NSS VM that you configure and [deploy](https://help.zscaler.com/zia/deploying-nss-virtual-appliances). The newly configured NSS VM uses the SSL certificate to authenticate itself to the Zscaler service.
-
-Each NSS server supports up to 16 [NSS feeds](https://help.zscaler.com/zia/adding-nss-feeds). ([Web](https://help.zscaler.com/zia/adding-nss-feeds-web-logs) and [Firewall](https://help.zscaler.com/zia/adding-nss-feeds-firewall-logs) logs are each limited to 8 feeds per NSS to ensure optimal performance.) Each NSS feed can have different filters and fields and a different output format (e.g., CSV).
-
-For site reliability, you can deploy multiple NSS VMs, either in an active-active or active-passive configuration.
-
-### Active-Active Configuration
-
-Zscaler recommends leveraging two NSS servers per NSS type (i.e., NSS for Web and NSS for Firewall) and deploying each pair in an active-active configuration. In this configuration, you create two NSS servers of the same NSS type in the Zscaler Admin Console with separate SSL certificates.
-
-Running multiple active NSS VMs with the same SSL certificate causes cloud connection flapping, which disrupts the streaming of logs to the NSS.
-
-Optionally, for optimal reliability, you can configure the NSS VMs to stream logs to two separate SIEMs. In this configuration, each NSS VM runs independently, streaming logs to its respective SIEM at the same time.
-
-Zscaler does not recommend configuring two NSS VMs of the same NSS type to stream logs to a single SIEM. In this case, each NSS VM sends copies of the same logs to the SIEM, which might not be able to deduplicate them.
-
-### Active-Passive Configuration
-
-Alternatively, you can deploy multiple NSS VMs in an active-passive configuration. In this configuration, you create one NSS server (for Web or Firewall) in the Zscaler Admin Console and use the generated SSL certificate to deploy one active NSS VM; the second VM serves as a cold standby. Both NSS VMs use the same SSL certificate in this configuration, but they should not connect to the Zscaler [Nanolog](https://help.zscaler.com/zia/understanding-zscaler-cloud-architecture) at the same time as this results in connection flapping.
-
-If the active NSS VM fails, you must perform failover activities, ideally within one hour of the failure to prevent data loss. In this time frame, you can leverage the following NSS reliability mechanisms:
-
-- **NSS to SIEM**: The NSS buffers the logs in the VM memory to increase its resiliency to transient network issues between the SIEM and the NSS. If the connection drops, the NSS replays logs from the buffer, according to the Duplicate Logs setting.
-- **Nanolog to SIEM**: If the connectivity between the Zscaler cloud and the NSS is interrupted, the NSS misses logs that arrived at the [Nanolog cluster](https://help.zscaler.com/zia/understanding-zscaler-cloud-architecture) during the interruption, and they are not delivered to the SIEM. When the connection is restored, the NSS one-hour recovery allows the Nanolog to replay logs up to one hour back.
-
-Standby VM nodes are not configured for automatic ZSOS upgrades. Zscaler recommends redeploying a standby VM at least once a year to prevent outdated ZSOS settings.
-
-To learn more about NSS for Web, NSS for Firewall, and NSS Log Recovery subscriptions, contact Zscaler Support.
-
-[Image: Upload files to Google Cloud Storage bucket]
-
-[Image: gsutil URL of TSV file in Google Cloud]
-
-[Image: Transfer data into Cloud Storage bucket]
-
-[Image: Source type URL list]
-
-[Image: URL of TSV file]
-
-[Image: Path of destination Cloud Storage bucket]
-
-[Image: Run transfer job once in Google Cloud]
-
-[Image: Create a transfer job in Google Cloud]
-
-[Image: Transfer job status in Google Cloud]
-
-[Image: Transfer job success in Storage Transfer]
-
-[Image: NSS VMDK file in Google Cloud Storage bucket]
-
-[Image: New Image Import in Google Cloud]
-
-[Image: Create an image in Google Cloud using new Image Import]
-
-[Image: Manage target projects in Google Cloud]
-
-[Image: Add target projects in Migrate to Virtual Machines]
-
-[Image: Add target projects in Google Cloud]
-
-[Image: Failed to create image with command in Google Cloud]
-
-[Image: Create a VPC network in Google Cloud Platform]
-
-[Image: Create a network firewall policy in Google Cloud Platform]
-
-[Image: Create a network firewall policy in Google Cloud Platform]
-
-[Image: Create a network firewall policy in Google Cloud Platform]
-
-[Image: Create an instance in Google Cloud Platform]
-
-[Image: Create an instance in Google Cloud Platform]
-
-[Image: Create an instance in Google Cloud Platform]
-
-[Image: Create an instance in Google Cloud Platform]
-
-[Image: Add network interfaces in Google Cloud Platform]
-
-[Image: Add NSS server]
-
-[Image: Download SSL certificate from NSS server]
-
-[Image: Verified NSS connections to the Zscaler Central Authority (CA) and SIEM]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/nss-deployment-guide-hyper-v","lastmod":"2026-10-28T19:58Z","nid":"1532796"} -->
-## NSS Deployment Guide for Hyper-V
-
-- Source: https://help.zscaler.com/zia/nss-deployment-guide-hyper-v
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Deployment Guides > NSS Deployment Guide for Hyper-V
-- Last modified: 2026-10-28T19:58Z
-- Summary: Information on the tasks required to deploy Nanolog Streaming Service (NSS) via Hyper-V.
-
-Zscaler's [Nanolog Streaming Service (NSS)](https://help.zscaler.com/zia/understanding-nanolog-streaming-service) can be deployed via Microsoft Hyper-V. This guide describes the tasks required for NSS deployment, enabling you to stream either web or firewall logs to your security information and event management (SIEM).
-
-## Prerequisites
-
-Ensure you have a [subscription](https://help.zscaler.com/unified/viewing-subscriptions) to either NSS for Web or NSS for Firewall and review the following specifications and requirements:
-
-- VM Specs
-- Host Specs
-- Network Specs
-- Firewall Requirements
-
-## Deploying NSS
-
-To deploy NSS:
-
-- Step 1: In the Zscaler Admin Console, Add an NSS Server and Download the SSL Certificate
-- Step 2: In the Zscaler Admin Console, Add a TCP NSS Feed
-- (Optional) Step 3: In the Zscaler Admin Console, Add an HTTP NSS Feed
-- Step 4: In the Zscaler Admin Console, Compute the Recommended VM Instance Specifications
-- Step 5: In the Hyper-V Manager, Create the VM Instance
-- Step 6: Configure and Verify the NSS on the VM Instance
-
-## Post-Deployment Tasks
-
-After you have verified your deployment, you can perform additional tasks:
-
-- Troubleshoot the NSS
-- Configure Advanced NSS Settings
-- Deploy Multiple NSS Virtual Machines for Reliability
-
-- 2 CPU cores: NSS uses one core for the control plane and another core for the data plane.
-- Instance memory: If you have more than 100K users, contact Zscaler Support.
-  - 8 GB for up to 8K users
-  - 16 GB for up to 20K users
-  - 32 GB for up to 50K users
-  - 48 GB for up to 75K users
-  - 64 GB for more than 75K users
-- Recommended disk size: 500 GB
-
-- Hypervisor: Hyper-V Manager
-- Host CPU: 64-bit Xeon or equivalent
-- Host CPU Speed: Greater than or equal to 2.40GHz
-- Hyper-V VM
-
-- Network Adapter: E1000
-- VM Network: 2 Virtual NICs. Optionally, you might need two additional virtual NICs as described in [Configuring Advanced NSS Settings](https://help.zscaler.com/zia/configuring-advanced-nss-settings).
-- Bandwidth for Log Download: 11 Mbps for 10K users is an example average value.
-- IP Addresses: The following table lists the IP addresses and the interfaces on which they're configured. Internal IP addresses are allowed. The management IP address and service IP address can be on different subnets, as long as the DNS server can be reached on both subnets.
-  | Virtual Interface | IP Address | Description |
-  | --- | --- | --- |
-  | hn0 (First network adapter) | Management IP Address | This is used for control connections to the Zscaler cloud and to make an SSH connection to the NSS VM for configuration and management. You can customize the deployment and define a separate IP address for the SSH connection to the NSS VM. To learn more, see [Configuring Advanced NSS Settings](https://help.zscaler.com/zia/configuring-advanced-nss-settings). |
-  | hn1 (Second network adapter) | Service IP Address | This is used for data connections to the Zscaler cloud and to the SIEM. |
-  | hn2 (Third network adapter) | (Optional) Second Management IP Address | In cases where the default management interface cannot be used for SSH due to VLAN restrictions, Zscaler recommends that you add another interface just for management, so the first interface is used only for control connections to the cloud. To learn more, see [Configuring Advanced NSS Settings](https://help.zscaler.com/zia/configuring-advanced-nss-settings). |
-  | hn3 (Fourth network adapter) | (Optional) Second Service IP Address | In cases where the default service interface cannot be used to connect to the Zscaler cloud and to the SIEM, you can add another service interface, so one service interface can be used to connect to the Zscaler cloud, and a separate interface can be used to connect to the SIEM. |
-
-The firewall requirements are as follows:
-
-- You must deploy the NSS instance behind a VM network security group. The NSS instance requires only outbound connections to the Zscaler cloud. It doesn't require any inbound connections to your network from the Zscaler cloud.
-- To view the firewall requirements for your specific account, refer to the Zscaler Cloud Configuration Requirements for your Zscaler cloud: https://config.zscaler.com/<Zscaler Cloud Name>/nss. You can find the name of your Zscaler cloud in the URL you use to log in to the Zscaler service. For example, if you log in to admin.zscaler.net, then go to [https://config.zscaler.com/zscaler.net/nss](https://config.zscaler.com/zscaler.net/nss). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
-- The IP address ranges are necessary to ensure that the service isn't affected by future Zscaler cloud expansion.
-- Communication from the NSS instance to the Zscaler cloud must be excluded from Secure Sockets Layer (SSL) inspection to ensure that the NSS can authenticate to the Nanolog cluster using Mutual Transport Layer Security (mTLS).
-- Zscaler does not recommend or support forwarding outbound traffic from the NSS to or through the Public Service Edge for Internet Access (ZIA) as this can result in networking, latency, and administration issues.
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer**>**Log Streaming**>**Internet Log Streaming**-**Nanolog Streaming Service**.
-2. From the **NSS Servers**tab, click **Add NSS Server**. The **Add NSS Server** window appears.
-3. In the **Add NSS Server**window: See image.
-  - **Name**: Enter a name for the NSS server.
-  - **Type**: **NSS for Web** is selected by default. If you are configuring an NSS for Firewall logs, select **NSS for Firewall**. If you have Zscaler Cloud & Branch Connector, **NSS for Firewall** (NSS type) displays as **NSS for Firewall, Cloud & Branch Connector**.
-  - **Status**: The NSS is **Enabled** by default.
-4. Click **Save**. The NSS server is added to the Zscaler Admin Console.
-5. Click **Download** in the **SSL Certificate** column of the newly added NSS server, and then save the SSL certificate for later [configuring the NSS on the VM instance](https://help.zscaler.com/zia/nss-deployment-guide-hyper-v#step-configure-start-nss). See image.
-
-A TCP Nanolog Streaming Service (NSS) feed specifies the data from the logs that the NSS sends to the security information and event management (SIEM) system. You can filter the data so that you send only the data you need to the SIEM, and you can add up to 16 TCP NSS feeds for each [NSS server](https://help.zscaler.com/zia/about-nss-servers). ([Web](https://help.zscaler.com/zia/adding-nss-feeds-web-logs) and [Firewall](https://help.zscaler.com/zia/adding-nss-feeds-firewall-logs) logs are each limited to 8 feeds per NSS server to ensure optimal performance.) Each feed can have different filters and fields, and a different output format (e.g., CSV). To learn more about how to configure each feed, see:
-
-- [Adding TCP NSS Feeds for Web Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-web-logs)
-- [Adding TCP NSS Feeds for Firewall Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-firewall-logs)
-- [Adding TCP NSS Feeds for DNS Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-dns-logs)
-- [Adding TCP NSS Feeds for Tunnel Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-tunnel-logs)
-- [Adding TCP NSS Feeds for SaaS Security Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-saas-security-logs)
-- [Adding TCP NSS Feeds for SaaS Security Activity Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-saas-security-activity-logs)
-- [Adding TCP NSS Feeds for Alerts](https://help.zscaler.com/zia/adding-tcp-nss-feeds-alerts)
-- [Adding TCP NSS Feeds for Admin Audit Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-admin-audit-logs)
-- [Adding TCP NSS Feeds for Endpoint DLP Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-endpoint-dlp-logs)
-- [Adding TCP NSS Feeds for Email DLP Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-email-dlp-logs)
-- [Adding TCP NSS Feeds for Sandbox Verdict Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-sandbox-verdict-logs)
-- [Adding TCP NSS Feeds for Authentication Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-authentication-logs)
-- [Adding TCP NSS Feeds for SCIM Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-scim-logs)
-- [Adding TCP NSS Feeds for 3rd-Party App Governance Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-3rd-party-app-governance-logs)
-- [Adding TCP NSS Feeds for Posture Management Logs](https://help.zscaler.com/zia/adding-tcp-nss-feeds-posture-management-logs)
-
-When adding a feed, note the SIEM IP address and TCP port for later [verifying the NSS-to-SIEM connection](https://help.zscaler.com/zia/nss-deployment-guide-hyper-v#verify-nss-configuration).
-
-In addition to TCP-based NSS feeds, you can optionally stream NSS logs to SIEM over HTTP connections. To add HTTP-based NSS feeds, you must:
-
-1. Run the following command in your VM instance: `nss configure-nssas`
-2. (Optional) Run the following command to configure a self-signed certificate: You can use self-signed or internally issued certificates for the SIEM connectivity test. `nss add-cert-to-trust <self-signed certificate>`Replace <self-signed certificate> with the path of your self-signed certificate from the NSS node in the command.
-3. Run the following command to restart the NSS service: `sudo nss restart`
-
-After the NSS restarts, you can configure HTTPS-based NSS feeds for Internet Access.
-
-An HTTP NSS feed specifies the data from the logs that the HTTP NSS sends to the security information and event management (SIEM) system. You can add up to 8 HTTP NSS feeds for each [NSS server](https://help.zscaler.com/zia/about-nss-servers). [Web](https://help.zscaler.com/zia/adding-nss-feeds-web-logs) and [firewall](https://help.zscaler.com/zia/adding-nss-feeds-firewall-logs) log types are each limited to two feeds per NSS server to ensure optimal performance.
-
-To learn more about how to configure each feed, see the following links:
-
-- [Adding HTTP NSS Feeds for Web Logs](https://help.zscaler.com/zia/adding-http-nss-feeds-web-logs)
-- [Adding HTTP NSS Feeds for Firewall Logs](https://help.zscaler.com/zia/adding-http-nss-feeds-firewall-logs)
-- [Adding HTTP NSS Feeds for DNS Logs](https://help.zscaler.com/zia/adding-http-nss-feeds-dns-logs)
-- [Adding HTTP NSS Feeds for Tunnel Logs](https://help.zscaler.com/zia/adding-http-nss-feeds-tunnel-logs)
-- [Adding HTTP NSS Feeds for SaaS Security Logs](https://help.zscaler.com/zia/adding-http-nss-feeds-saas-security-logs)
-- [Adding HTTP NSS Feeds for SaaS Security Activity Logs](https://help.zscaler.com/zia/adding-http-nss-feeds-saas-security-activity-logs)
-- [Adding HTTP NSS Feeds for Alerts](https://help.zscaler.com/zia/adding-http-nss-feeds-alerts)
-- [Adding HTTP NSS Feeds for Admin Audit Logs](https://help.zscaler.com/zia/adding-http-nss-feeds-admin-audit-logs)
-- [Adding HTTP NSS Feeds for Endpoint DLP Logs](https://help.zscaler.com/zia/adding-http-nss-feeds-endpoint-dlp-logs)
-- [Adding HTTP NSS Feeds for Email DLP Logs](https://help.zscaler.com/zia/adding-http-nss-feeds-email-dlp-logs)
-- [Adding HTTP NSS Feeds for Sandbox Verdict Logs](https://help.zscaler.com/zia/adding-http-nss-feeds-sandbox-verdict-logs)
-
-You must enter information about your traffic and users so that the Zscaler service can compute the appropriate resources for your NSS.
-
-The NSS buffers the logs for at least one hour. If a SIEM goes offline for maintenance, or if the connection between the NSS and the SIEM is disrupted, the NSS buffers the logs and sends them when the connection is re-established. The amount of memory required to buffer the logs is incorporated into the VM spec computation. The buffer size increases proportionally to the amount of RAM allocated to the NSS.
-
-To compute the appropriate resources for your NSS:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer**>**Log Streaming**>**Internet Log Streaming**-**Nanolog Streaming Service**.
-2. Click **Deploy NSS Virtual Appliance**. The **NSS Virtual Appliance Deployment** window appears.
-3. In the **NSS Virtual Appliance Deployment**window, choose either of the following NSS types: If you have Zscaler Cloud & Branch Connector, **NSS for Firewall** (NSS type) displays as **NSS for Firewall, Cloud & Branch Connector**.
-  - NSS for Web
-  - NSS for Firewall
-4. For your platform, select **Hyper-V**.
-5. Click **Compute**. The recommended VM specs and hypervisor specs are displayed.
-6. Click **Download NSS Virtual Appliance** to download the NSS VHDX file. See image.
-7. Click **Close**.
-
-To determine the memory and bandwidth requirements:
-
-- **Number of Users**:Enter the number of users. The service displays the recommended resources for the NSS and the Hyper-V Manager hypervisor.
-- **Peak Transactions per Hour**: Enter the peak number of transactions in an hour. You can retrieve this data by going to **Internet Access**> **Dashboards**. It is recommended to fine-tune the VM specification to your organization’s workload.
-
-See image.
-
-The recommended internet bandwidth is the peak bandwidth required to download the logs from the Nanolog in the Zscaler cloud. If the NSS is not allocated the bandwidth it needs, the logs can accumulate in the Nanolog. This can result in frequent connection resets and the logs not being streamed to the NSS.
-
-To determine the memory and bandwidth requirements:
-
-- **Number of Users**:Enter the number of users. The service displays the recommended resources for the NSS and the Hyper-V Manager hypervisor.
-- **Peak Sessions per Hour**:Enter the peak number of sessions in an hour. You can retrieve this data by going to **Internet Access**> **Dashboards** > **Firewall Overview**. It is recommended to fine-tune the VM specification to your organization’s workload.
-- **Peak DNS Requests per Hour**: Enter the peak number of DNS requests in an hour. You can retrieve this data by going to **Internet Access**> **Dashboards** > **DNS Overview**. It is recommended to fine-tune the VM specification to your organization’s workload.
-
-See image.
-
-The recommended internet bandwidth is the peak bandwidth required to download the logs from the Nanolog in the Zscaler cloud. If the NSS is not allocated the bandwidth it needs, the logs can accumulate in the Nanolog. This can result in frequent connection resets and the logs not being streamed to the NSS.
-
-Before you create a VM instance on Hyper-V, ensure that you have [downloaded the NSS VHDX file](https://help.zscaler.com/zia/nss-deployment-guide-hyper-v#step-compute-recommended-vm-instance-specs) from the Zscaler Admin Console.
-
-To configure the NSS virtual appliance on the VM:
-
-1. Open Hyper-V Manager and connect to your virtualization server.
-2. Right-click the server name, select **New**, and then select **Virtual Machine**. See image. The **New Virtual Machine Wizard** appears displaying the **Before You Begin** page.
-3. On the **Before You Begin** page, review the instructions and click **Next**.
-4. On the **Specify Name and Location**page that appears, enter a name for the VM and click **Next**. See image. Optionally, you can enable **Store the virtual machine in a different location** to store the VM in a preferred location.
-5. On the **Specify Generation** page that appears, select **Generation 1** and click **Next**. See image.
-6. On the **Assign Memory** page that appears, enter the memory in MB to allocate to the VM and click **Next**. See image.
-7. On the **Configure Networking** page that appears, select the VM network from the **Connection** drop-down menu and click **Next**. See image.
-8. On the **Connect Virtual Hard Disk** page that appears, select **Use an existing virtual hard disk** and upload the NSS VHDX (`.vhdx`) file you previously downloaded. See image.
-9. Review your settings. Click **Finish** to close the wizard and deploy the VM.
-
-After you have configured the VM, you must add a minimum of two network interface adapters: one for the management interface and another for the service interface.
-
-To add network adapters to the VM:
-
-1. Select the newly created VM and go to **Settings**.
-2. Click **Add Hardware**.
-3. On the **Add Hardware** page, select **Network Adapter** and click **Add**. See image.
-4. On the **Network Adapter** page, select the network configuration from the **Virtual switch** drop-down menu. The network configuration you select must match the VM network selected on the [configure networking](https://help.zscaler.com/zia/nss-deployment-guide-hyper-v#step-configure-start-nss-vm-instance) page. See image. Optionally, you can enable the VLAN identification and bandwidth management settings.
-5. Click **Apply** and then **OK**.
-
-Similarly, add another network adapter for the VM with the same network configuration for the **Virtual Switch**.
-
-Before you configure and start the NSS on the Hyper-V VM, ensure that you have [downloaded the SSL certificate](https://help.zscaler.com/zia/nss-deployment-guide-hyper-v#step-add-nss-server-download-ssl-certificate) from the Zscaler Admin Console.
-
-Complete the following steps to configure NSS on the VM instance:
-
-- a. Configure the NSS and install the SSL certificate.
-- b. Verify the NSS configuration.
-- c. (Optional) Remove the SSL certificate.
-
-1. Go to the newly created VM instance from the Hyper-V console and assign the management IP address. (Optional) To configure the management IP address, in the `/etc/rc.conf` file:
-  1. Add ifconfig_hn0= "xx.xx.xx.xx/xx".
-  2. Add defaultrouter= "xx.xx.xx.xx".
-  3. Ensure that the network_interfaces="hn0 hn1 lo0".
-  4. Save the file and reboot the VM to apply the management IP configuration.
-  5. After the VM reboots, the management IP address is available in the `ifconfig hn0` field and the gateway is reachable.
-2. When prompted, enter the username and password (e.g., `zsroot`/ `zsroot`).
-3. Run the following command to configure the NSS: sudo nss configure
-4. When prompted, enter the following IP addresses: The following configuration is an example. Replace the values in red with the IP addresses for your deployment: [root@nss /usr/home/zsroot]# nss dump-config Configured Values: CloudName:zscalerthree.net nameserver:169.254.169.254 Mgmt IP: Default gateway for Mgmt IP: Internal Mgmt IP: route_net: Service IP Address:/dev/tap0:192.168.4.13/24 Default Gateway for Service IP:192.168.4.1 Default Router:192.168.1.1 ifconfig_hn0: inet 192.168.1.100 netmask 255.255.255.0 Routes for Siem N/w:
-  1. Nameserver IP address
-  2. Internal service IP address associated with the service interface
-  3. Default gateway for the internal service IP address
-  4. Default gateway for the management IP address
-  5. Management interface IP with CIDR netmask
-5. Copy the [previously downloaded](https://help.zscaler.com/zia/nss-deployment-guide-hyper-v#step-add-nss-server-download-ssl-certificate) SSL certificate to the VM instance.
-6. Run the following command to install the SSL certificate: nss install-cert <SSL Certificate>Replace the parameter in red with the SSL certificate file name (e.g., `NssCertificate.zip`) if you are in the path of the file. If not, use the file path (e.g., `/usr/home/zsroot/NssCertificate.zip`). The NSS uses the SSL certificate to authenticate itself to the Zscaler service. Ensure that the SSL certificate is installed on only one active VM at a time. Having multiple VMs that use only one certificate causes cloud connection flapping, which disrupts log streaming.
-7. Check the configuration by running the following command: sudo nss dump-config
-8. Before starting the NSS, run the following command to download and install the NSS binaries: sudo nss update-nowAfter the first NSS software deployment, the software is automatically updated with new versions.
-9. Run the following command to reboot the NSS: sudo reboot
-10. Run the following command to start the NSS: sudo nss startThe NSS starts within a few minutes.
-
-To verify the NSS configuration, run the following command:
-
-```
-sudo nss troubleshoot netstat | less
-```
-
-The output of the command shows the following TCP connections:
-
-- **Connection to the Zscaler cloud on port 443**: This is the control connection that is used to authenticate the NSS to the Zscaler Central Authority (CA) and to download the configuration. It is also the data connection to the Zscaler Nanolog so that it can stream the logs.
-- **Connection to the SIEM**: This is the long-lived TCP connection to the SIEM on the specified log data port (e.g., 192.168.0.3.34561). If there are multiple feeds configured, then multiple connections must be listed.
-
-The following image shows a sample output verifying the TCP connections are established:
-
-See image.
-
-### Troubleshooting
-
-If the NSS does not start, open the `/etc/rc.conf` file to verify the following configuration:
-
-```
-#configurable per-machine info goes here (hn0 is mgmt and hn1 is service int)
-network_interfaces="lo0 hn0 hn1"
-ifconfig_hn0="UP"
-ifconfig_hn0="DHCP"
-ifconfig_hn0="SYNCDHCP mtu 1460"
-```
-
-The configuration confirms that there are two network interfaces (i.e., management and service), and that the management interface (i.e., `hn0`) is working as expected. If the configuration is not present in `/etc/rc.conf`, add it to the file and save, and then run the following command to restart the service:
-
-```
-/etc/rc.d/netif restart
-```
-
-Zscaler recommends adding a custom route to the `sc.conf` file if your downstream SIEM IP address is in the same subnet.
-
-As a security measure, you can remove the SSL certificate from the VM. To remove the SSL certificate, run the `rm` command. See the following example:
-
-```
-rm NssCertificate.zip
-```
-
-If you do not remove the SSL certificate from the VM, you must change the file permission to be readable only by the root user.
-
-An [NSS server](https://help.zscaler.com/zia/adding-nss-servers) represents the NSS VM in the Zscaler Admin Console. When you create an NSS server in the console, an SSL certificate is generated. You download the SSL certificate from the console and upload it to the NSS VM that you configure and [deploy](https://help.zscaler.com/zia/deploying-nss-virtual-appliances). The newly configured NSS VM uses the SSL certificate to authenticate itself to the Zscaler service.
-
-Each NSS server supports up to 16 [NSS feeds](https://help.zscaler.com/zia/adding-nss-feeds). ([Web](https://help.zscaler.com/zia/adding-nss-feeds-web-logs) and [Firewall](https://help.zscaler.com/zia/adding-nss-feeds-firewall-logs) logs are each limited to 8 feeds per NSS to ensure optimal performance.) Each NSS feed can have different filters and fields and a different output format (e.g., CSV).
-
-For site reliability, you can deploy multiple NSS VMs, either in an active-active or active-passive configuration.
-
-### Active-Active Configuration
-
-Zscaler recommends leveraging two NSS servers per NSS type (i.e., NSS for Web and NSS for Firewall) and deploying each pair in an active-active configuration. In this configuration, you create two NSS servers of the same NSS type in the Zscaler Admin Console with separate SSL certificates.
-
-Running multiple active NSS VMs with the same SSL certificate causes cloud connection flapping, which disrupts the streaming of logs to the NSS.
-
-Optionally, for optimal reliability, you can configure the NSS VMs to stream logs to two separate SIEMs. In this configuration, each NSS VM runs independently, streaming logs to its respective SIEM at the same time.
-
-Zscaler does not recommend configuring two NSS VMs of the same NSS type to stream logs to a single SIEM. In this case, each NSS VM sends copies of the same logs to the SIEM, which might not be able to deduplicate them.
-
-### Active-Passive Configuration
-
-Alternatively, you can deploy multiple NSS VMs in an active-passive configuration. In this configuration, you create one NSS server (for Web or Firewall) in the Zscaler Admin Console and use the generated SSL certificate to deploy one active NSS VM; the second VM serves as a cold standby. Both NSS VMs use the same SSL certificate in this configuration, but they should not connect to the Zscaler [Nanolog](https://help.zscaler.com/zia/understanding-zscaler-cloud-architecture) at the same time as this results in connection flapping.
-
-If the active NSS VM fails, you must perform failover activities, ideally within one hour of the failure to prevent data loss. In this time frame, you can leverage the following NSS reliability mechanisms:
-
-- **NSS to SIEM**: The NSS buffers the logs in the VM memory to increase its resiliency to transient network issues between the SIEM and the NSS. If the connection drops, the NSS replays logs from the buffer, according to the Duplicate Logs setting.
-- **Nanolog to SIEM**: If the connectivity between the Zscaler cloud and the NSS is interrupted, the NSS misses logs that arrived at the [Nanolog cluster](https://help.zscaler.com/zia/understanding-zscaler-cloud-architecture) during the interruption, and they are not delivered to the SIEM. When the connection is restored, the NSS one-hour recovery allows the Nanolog to replay logs up to one hour back.
-
-Standby VM nodes are not configured for automatic ZSOS upgrades. Zscaler recommends redeploying a standby VM at least once a year to prevent outdated ZSOS settings.
-
-To learn more about NSS for Web, NSS for Firewall, and NSS Log Recovery subscriptions, contact Zscaler Support.
-
-When deploying the NSS, additional features that facilitate successful deployment require advanced NSS settings in cases where you have specific requirements or restrictions. It includes the following topics:
-
-The first three sections listed pertain to the [NSS deployment over VMware vSphere](https://help.zscaler.com/zia/nss-deployment-guide-vmware-vsphere) only.
-
-- Configuring a Second Management Interface
-- Configuring a Second Service Interface
-- Configuring the Additional Interfaces from the Console
-- Configuring a Local NTP Server
-- Configuring NSS in Explicit Proxy Mode
-- Updating an NSS VM Hostname
-- Allowing SSH Access to the NSS Only from a Specific Subnet or IP Address
-- Setting Up Key-Based Authentication to the NSS
-
-Sometimes, the default management interface can't be used for SSH due to VLAN restrictions. In those cases, Zscaler recommends that you add an additional interface just for management, so the first interface is used only for control connections to the cloud.
-
-There are two ways to add a second management interface:
-
-- Zscaler recommends that you log in to your client and configure the additional interface from the console tab. See [Configuring the Additional Interfaces from the Console](https://help.zscaler.com/zia/nss-advanced-deployment#Additional).
-- Alternatively, you can manually configure the second management interface.
-
-To manually add a management interface:
-
-1. Shut down the NSS and stop the VM.
-2. Using your client, assign an additional interface to the VM. Map it to an appropriate network or VLAN.
-3. Reboot the NSS.
-4. Run the following command and ensure that the em2 interface is active:
-
-```
-ifconfig
-```
-
-1. Update the system configuration file `/etc/rc.conf` to configure the interface automatically after each system restart. To do this, run the following command:
-
-```
-sudo vi /etc/rc.conf
-```
-
-1. Add the em2 interface to the list of network interfaces. Modify the line that starts with `network_interfaces` and change it to:
-
-```
-network_interfaces="em0 em1 em2 lo0"
-```
-
-1. Add a new line at the end of the file:
-
-```
-ifconfig_em2="
-<subnet-ip-address>
-"
-```
-
-Ensure that you replace <subnet-ip-address> with the IP address of the subnet. For example:
-
-```
-ifconfig_em2="
-192.168.1.100/24
-”
-```
-
-1. The default gateway is automatically added via the em0 interface. To add a static route to a different subnet or VLAN for the newly added em2 interface, add the following lines at the end of the file:
-
-```
-static_routes="em2"
-route_em2="-net
-<destination-subnet> <gateway-ip-address>
-"
-```
-
-Replace <destination-subnet> with the IP address of the destination subnet, and replace <gateway-ip-address>with the appropriate gateway IP address. For example:
-
-```
-static_routes="em2"
-route_em2="-net
-198.51.100.0/24 192.168.1.3
-"
-```
-
-1. Reboot the VM.
-2. To verify the changes, ping the newly added subnet gateway and run the following command to print the route information:
-
-```
-sudo netstat -rn
-```
-
-The NSS typically uses the service interface to download logs from the Nanolog in the Zscaler cloud and send them to your security information and event management (SIEM).
-
-Some organizations might need to use one interface to connect to the Zscaler cloud and another interface to connect to the SIEM. For example, an organization might have a SIEM in a management LAN that is not routed to the internet, and it might also have a service LAN that is routed to the internet but not to the management LAN, as shown in the following diagram:
-
-See image.
-
-If your organization has a similar requirement, you can configure a second service interface. You can then use one interface to connect to the Zscaler cloud to download the logs and a different interface to send the logs to the SIEM located in the management LAN.
-
-There are two ways to add a second service interface:
-
-- Zscaler recommends that you log in to your client and configure the additional interface from the console tab. See [Configuring the Additional Interfaces from the Console](https://help.zscaler.com/zia/nss-advanced-deployment#Additional).
-- Alternatively, you can manually configure the second service interface.
-
-[Image: One interface connecting to the Zscaler cloud and another interface connecting to the SIEM.]
-
-To manually add a second service interface:
-
-1. Shut down the NSS and stop the VM.
-2. Using your client, assign an additional interface to the VM. Map it to an appropriate network or VLAN.
-3. Reboot the NSS.
-4. Run the following command and ensure that the em2 interface is active:
-
-```
-ifconfig
-```
-
-1. Copy the `sc.conf` file.
-
-```
-cp /sc/conf/sc.conf /sc/conf/sc.conf.old
-```
-
-1. Use the vi Editor to edit the `sc.conf` file. Run the following command:
-
-```
-vi /sc/conf/sc.conf
-```
-
-1. Add the following lines to the file, replacing the sample values in red per your configuration:
-
-```
-smnet_dev=em2=zs1:
-192.168.223.41/24
-smnet_route=
-10.0.0.0/8
-/
-192.168.223.1
-```
-
-In this example, em2=zs1 is the second service interface, and 192.168.223.41/24 is the service IP address with the subnet mask. If your SIEM is in the same subnet, then the second line is not required. If your SIEM is in a different subnet, add `smnet_route` and define values in the second line. For example, to reach 10.0.0.0/8, use gateway 192.168.223.1.
-
-1. Save the changes in the file and then restart the NSS by running the following command:
-
-```
-sudo nss restart
-```
-
-1. Verify whether the NSS is using the second service interface by running the following command:
-
-```
-sudo nss dump-config
-```
-
-To configure both a second management interface and service interface, first ensure that you run the followingcommand to establish your network settings:
-
-```
-sudo nss configure
-```
-
-Then, run the following command to specify the IP addresses for the additional interfaces and their corresponding routes:
-
-```
-sudo nss configure split-interface
-```
-
-****[Image: The FreeBSD command prompt showing the command sudo nss configure split-interface]****
-
-During a split-interface configuration, the NSS asks for an `smnet_route`. If your SIEM is in a different network compared to the NSS smnet interface (em3=zs1) subnet, you can enter specific routes for feeds.
-
-See the following example:
-
-```
-[root@NSS /sc/update]# nss configure split-interface
-            ifconfig_em2 (Internal Management interface IP address with netmask) [1.1.1.1/23]:
-            route_net:-net 1.1.1.2/12 2.1.1.1 (Options <c:change, d:delete, n:no change>) [n]
-            Do you wish to add a new route_net? <n:no y:yes> [n]:
-            smnet_dev=em3 (Internal Service interface IP address with netmask) [10.10.35.20/24]:
-Do you wish to add a new smnet_route? <n:no y:yes> [n]: y
-            Atleast one entry required for smnet_route
-            smnet_route (Static route for Siem N/w ,e.g (network/subnet/gateway): 172.12.1.0/21/10.10.35.1) []: 1.3.2.1/2/2.2.1.2
-            Do you wish to add a new smnet_route? <n:no y:yes> [n]: 2.1.2.3/2/43.3.3.2
-```
-
-If you have a local NTP server, you can configure the NSS to synchronize time with that server:
-
-1. Run the following command as root:
-
-```
-crontab -e
-```
-
-1. Run the following command:
-
-```
-PATH=/sbin:/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/usr/games:/sc/update:/home/zsroot/bin:/sc/update
-```
-
-1. Run the following command:
-
-```
-*/10 * * * * ntpdate -u <ntp-server-name>
-```
-
-Replace <ntp-server-name> with your local NTP server's FQDN or IP address.
-
-1. Save and exit.
-
-The time synchronization command runs every 10 minutes. You can find logs for the NTP process in `/var/log/cron.`
-
-Some customers might have a [no-default route environment](https://help.zscaler.com/zia/implementing-zscaler-no-default-route-environments). This prevents the NSS from establishing connections to the Zscaler cloud. For this scenario, you can configure the NSS in explicit proxy mode, so that it tunnels all Zscaler cloud-bound connections through a proxy. These include [network connections](https://config.zscaler.com/zscaler.net/nss) and TCP connections from the NSS to the:
-
-- Nanolog (SMSM)
-- Zscaler Central Authority (CA) (SMCA)
-- Update server (SMCDSS) for software updates
-- Kafka server for audit log streaming
-
-Connections from the NSS to the SIEM are not tunneled.
-
-The NSS in explicit proxy mode can tunnel Zscaler cloud-bound connections. Based on your configuration, you can tunnel these connections without the need for internet-facing DNS resolution.
-
-If you configure the `dnsoverproxy` flag to `1`, then the NSS in explicit proxy mode makes a CONNECT request to the following domains, and the explicit proxy performs the name resolution:
-
-- msmca.<cloudname> for the connection to the Zscaler CA
-- zdistribute.<cloudname> for the connection to the update server
-- kproxy.hdeu1.zdataservices.net for the connection to the Kafka server
-
-If you configure the `dnsoverproxy` flag to `0`, then the NSS needs DNS resolution for the connections to the current master CA IP address, update server, and Kafka server.
-
-NTP connections are not tunneled. The NSS needs DNS resolution for the NTP server. To learn more, see [Configuring a Local NTP Server](https://help.zscaler.com/zia/configuring-advanced-nss-settings#Local).
-
-To configure the NSS in explicit proxy mode:
-
-1. Run the `nss configure` command to configure the two network interfaces.
-2. Run the `nss configure proxy` command. For example:
-
-```
-[root@NSS /usr/home/zsroot]#
-nss configure proxy
-proxyserver (Proxy Host ) [10.81.153.26]:
-        proxyport (Proxy Port ) [443]:
-        dnsoverproxy (DNS over proxy: 0/1 ) []:
-1
-Successfully configured proxy
-```
-
-To undo this configuration, you can use `remove`:
-
-```
-nss configure proxy
-remove
-```
-
-1. Run the `sudo nss restart` command to restart the NSS service. When the NSS starts, it tries to connect to the Zscaler CA or Nanolog using the proxy it configured.
-2. Run the `nss troubleshoot netstat` command to verify the proxy (e.g., 10.81.153.26) connections for the Zscaler CA and Nanolog. See image.
-
-[Image: The established TCP connections to the Zscaler Central Authority (CA) and Nanolog]
-
-To update your NSS VM hostname:
-
-1. Log in to your NSS VM.
-2. Edit the file `/etc/rc.conf` using the vi Editor.
-
-```
-[zsroot@New_Hostname ~/$ vi /etc/rc.conf
-```
-
-1. Add the hostname entry to the file.
-
-```
-hostname=<name>
-```
-
-1. Run the `reboot` command.
-
-```
-root@New_Hostname:/usr/home/zsroot # reboot
-```
-
-1. After the NSS restarts, your new hostname appears.
-
-You can restrict SSH access based on IP/Subject using the following configuration in `sshd_config`:
-
-```
-AllowUsers zsroot@10.66.70.*
-```
-
-In this example, SSH is allowed only from the source IP address range 10.66.70.0/24. Then, run the followingcommand to make the configuration change effective:
-
-```
-service sshd restart
-```
-
-To configure key-based authentication:
-
-1. Create a .ssh directory in the home directory:`/home/zsroot/` under the user`root`*.*
-2. Upload your user public key file to the file `authorized_keys` under the directory `/home/zsroot/.ssh.`
-3. Adjust the file `/etc/ssh/sshd_config` with the following updates: (Make a backup of this file before changing it.)
-
-```
-ChallengeResponseAuthentication no
-PasswordAuthentication no
-```
-
-These entries are set to `yes` by default. You can set them to `no`or comment them out.
-
-1. Use the following command to restart the `sshd` service:
-
-```
-service sshd restart
-```
-
-Replace option `restart` with `stop` and `start` as required.
-
-1. Test the new configuration on the client side using SSH (e.g., PuTTY).
-
-You can use the following commands within the virtual machine (VM) console for your platform to configure and troubleshoot the NSS server. By default, root login is not permitted, so admins must use the `sudo` utility to run a command with higher privileges.
-
-- To start the service: `sudo nss start`
-- To stop the service: `sudo nss stop`
-- To restart the service: `sudo nss restart`
-- To smoothly shut down the OS: `sudo nss halt`
-- To change the network configuration (i.e., IP addresses, gateway information) for the service: `sudo nss configure`To learn more, see the [NSS deployment guide](https://help.zscaler.com/zia/deploying-nss-virtual-appliances) for your platform.
-- To configure additional interfaces: `sudo nss configure split-interface`To learn more, see [Configuring the Additional Interfaces from the Console](https://help.zscaler.com/zia/nss-advanced-deployment#Additional).
-- To configure an explicit proxy: `sudo nss configure proxy`To learn more, see [Configuring NSS in Explicit Proxy Mode](https://help.zscaler.com/zia/nss-advanced-deployment#proxy).
-- To remove the configuration (if you configured additional interfaces using the `sudo nss configure split-interface` command): `sudo nss configure split-interface --wipe`
-- To remove the network settings that were configured using the `sudo nss configure` command: `sudo nss configure --wipe`
-- To display the configuration file that was changed using the `sudo nss configure` command: `sudo nss dump-config`
-- To install NSS certificates from a specified certificate bundle file: `sudo nss install-cert <certificate bundle file>`
-- To check whether a new NSS version is available: `sudo nss checkversion`
-- To manually update the NSS to the latest version: `sudo nss update-now`
-- To force the NSS to update, regardless of whether a new version is available: `sudo nss force-update-now`
-- To check the firewall configuration: `sudo nss test-firewall`This command does active firewall configuration probing by attempting to resolve the DNS names and establishing outbound connections to the Zscaler cloud. This command doesn't reset the management IP interface, so you can run it on an SSH connection.
-- To view troubleshooting help command information: `sudo nss troubleshoot help`
-- To show the active connections on the service IP address: `sudo nss troubleshoot netstat`The output is similar to that of the `netstat` utility.
-- To show the connections and their statuses: `sudo nss troubleshoot connection`This command probes the connection status over a period of time and indicates whether the connections are stable or flapping.
-- To show the status of the NSS feeds for TCP, HTTP, and Cloud NSS: `sudo nss troubleshoot feeds`This command probes the status of the feeds and determines whether the logs are queued due to the slow consumption of logs by your security information and event management (SIEM).
-- To generate diagnostic information to send to Zscaler Support: `sudo nss collect-diagnostics`This command collects the configuration, vital statistics regarding the health of the NSS, and error statistics, and then downloads the data to a local file. You can email this file to Zscaler Support for troubleshooting purposes.
-- To reset the network configuration: `sudo nss reset-network`
-- To change the SNMP admin user configuration: `sudo nss snmp-admin-configure`You must restart the NSS using the `sudo nss restart` command for the changes to take effect.
-- To change the SNMP trap configuration: `sudo nss snmp-trap-configure`You must restart the NSS using the `sudo nss restart` command for the changes to take effect.
-- To set the SNMP community string: `sudo nss snmp-community-string <community string>`You must restart the NSS using the `sudo nss restart` command for the changes to take effect.
-- To automatically start the NSS after reboot: `sudo nss enable-autostart`
-- To disable the automatic start of the NSS after reboot: `sudo nss disable-autostart`
-- To set up and enable MCAS: `sudo nss configure-mcas2`You must restart the NSS using the `sudo nss restart` command for the changes to take effect. To learn more, see [Integrating with Microsoft Cloud App Security](https://help.zscaler.com/zia/integrating-microsoft-cloud-app-security).
-- To disable MCAS: `sudo nss disable-mcas`You must restart the NSS using the `sudo nss restart` command for the changes to take effect. You can re-enable MCAS by re-issuing the `sudo nss configure-mcas2` command.
-
-## Enabling Remote Access
-
-An admin can request remote assistance and allow Zscaler Support to log in to their NSS server without having to open a firewall connection for inbound traffic. This feature is disabled by default and must be enabled explicitly for the duration that remote support assistance is required.
-
-Use the following commands to manage remote access to your NSS server:
-
-- To enable Zscaler Support to access your NSS server: `sudo nss support-access-start`This creates a long-lived SSH tunnel to the Zscaler cloud and sets up remote port forwarding. Zscaler Support can then use this tunnel to log in to your NSS server.
-- To disable Zscaler Support access to your NSS server: `sudo nss support-access-stop`This brings down the long-lived SSH tunnel to the Zscaler cloud and all the remote connections.
-- To check the status of the Zscaler Support access to your NSS server: `sudo nss support-access-status`This checks the status of the long-lived SSH tunnel to the Zscaler cloud, which Zscaler Support uses to log in to your NSS server.
-- To enable a remote debugging session: `sudo nss enable-remote-debugging`
-- To disable a remote debugging session: `sudo nss disable-remote-debugging`
-
-## Error Codes
-
-The following are error codes that you might encounter when executing the `sudo nss update-now` command:
-
-| Error Code | Description |
-| --- | --- |
-| 96 | The client certificate is invalid. |
-| 97 | A timeout occurred while contacting the upgrade server. |
-| 99 | A problem occurred while downloading and installing the latest version. The `sudo force-update-now` command needs to be explicitly issued. |
-
-## Use Case
-
-You can use the following commands to check the DNS resolution issues on the service interface and routes to the surface interface:
-
-- To check the reachability of a server IP address using ICMP: `/sc/bin/smmgr -ys smnet='ping <IP address or Domain Name>'`
-- To print the server interface IP address config details: `/sc/bin/smmgr -ys smnet=ifconfig`
-- To check the DNS resolution of a hostname: `/sc/bin/smmgr -ys smnet='route'/sc/bin/smmgr -ys host="<Domain Name>" -ys connect=dns`
-- To check the communication or port reachability of a server: `/sc/bin/smmgr -ys host="<FQDN of SIEM server>" -ys port=<Listening port> -ys connect=tcp`
-
-## What happens if the NSS goes down?
-
-In the event of a connection loss between the NSS server and the cloud [Nanolog](https://help.zscaler.com/zia/about-zscaler-cloud-architecture), the cloud retransmits the logs to the NSS up to a maximum of one hour. If the NSS is down for more than an hour, the logs falling out of the one-hour window aren't retrieved by the NSS.
-
-[Image: The Add NSS Server window on the Nanolog Streaming Service page]
-
-[Image: Option to download the SSL Certificate for the NSS Server]
-
-[Image: The recommended specs for the Hyper-V VM and Hypervisor for the NSS Virtual Appliance Deployment]
-
-[Image: Selecting the NSS type and platform for the Virtual Appliance Deployment for Web logs]
-
-[Image: Selecting the NSS type and platform for the Virtual Appliance Deployment for Firewall logs]
-
-[Image: The New > Virtual Machine option in the Hyper-V server]
-
-[Image: The Specify Name and Location page on the New Virtual Machine Wizard for the Hyper-V server]
-
-[Image: The Specify Generation page on the New Virtual Machine Wizard for the Hyper-V server]
-
-[Image: The Assign Memory page on the New Virtual Machine Wizard for the Hyper-V server]
-
-[Image: The Configure Networking page on the New Virtual Machine Wizard for the Hyper-V server]
-
-[Image: The Connect Virtual Hard Disk page on the New Virtual Machine Wizard for the Hyper-V server]
-
-[Image: The Add Hardware option to add network adapters for the Hyper-V server]
-
-[Image: Specifying the Network Adapter configurations for the Hyper-V server]
-
-[Image: Verifying TCP connections in Hyper-V server]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/nss-deployment-guide-microsoft-azure","lastmod":"2026-11-12T20:06Z","nid":"1401336"} -->
+<!-- ZS-ARTICLE {"url":"/zia/nss-deployment-guide-microsoft-azure","lastmod":"2026-12-17T17:48Z","nid":"1401336"} -->
 ## NSS Deployment Guide for Microsoft Azure
 
 - Source: https://help.zscaler.com/zia/nss-deployment-guide-microsoft-azure
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Deployment Guides > NSS Deployment Guide for Microsoft Azure
-- Last modified: 2026-11-12T20:06Z
+- Last modified: 2026-12-17T17:48Z
 - Summary: Information on the tasks required to deploy Nanolog Streaming Service (NSS) via Microsoft Azure.
 
 Zscaler's [Nanolog Streaming Service (NSS)](https://help.zscaler.com/zia/understanding-nanolog-streaming-service) can be deployed via Microsoft Azure. This guide describes the tasks required for NSS deployment, enabling you to stream either web or firewall logs to your security information and event management (SIEM).
@@ -3154,9 +69,9 @@ The firewall requirements are as follows:
 - To view the firewall requirements for your specific account, refer to the Zscaler Cloud Configuration Requirements for your Zscaler cloud: https://config.zscaler.com/<Zscaler Cloud Name>/nss. You can find the name of your Zscaler cloud in the URL you use to log in to the Zscaler service. For example, if you log in to admin.zscaler.net, then go to [https://config.zscaler.com/zscaler.net/nss](https://config.zscaler.com/zscaler.net/nss). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
 - The IP address ranges are necessary to ensure that the service isn't affected by future Zscaler cloud expansion.
 - Communication from the NSS instance to the Zscaler cloud must be excluded from Secure Sockets Layer (SSL) inspection to ensure that the NSS can authenticate to the Nanolog cluster using Mutual Transport Layer Security (mTLS).
-- Zscaler does not recommend or support forwarding outbound traffic from the NSS to or through the Public Service Edge for Internet Access (ZIA) as this can result in networking, latency, and administration issues.
+- Zscaler does not recommend or support forwarding outbound traffic from the NSS to or through the Public Service Edge for Internet & SaaS (ZIA) as this can result in networking, latency, and administration issues.
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer**>**Log Streaming**>**Internet Log Streaming**-**Nanolog Streaming Service**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer**>**Log Streaming**>**Nanolog Streaming Service**.
 2. On the **NSS Servers**tab, click **Add NSS Server**. The **Add NSS Server** window appears.
 3. In the **Add NSS Server**window: See image.
   - **Name**: Enter a name for the NSS server.
@@ -3437,7 +352,7 @@ In addition to TCP-based NSS feeds, you can optionally stream NSS logs to SIEM o
 2. (Optional) Run the following command to configure a self-signed certificate: You can use self-signed or internally issued certificates for the SIEM connectivity test. `nss add-cert-to-trust <self-signed certificate>`Replace <self-signed certificate> with the path of your self-signed certificate from the NSS node in the command.
 3. Run the following command to restart the NSS service: `sudo nss restart`
 
-After the NSS restarts, you can configure HTTPS-based NSS feeds for Internet Access.
+After the NSS restarts, you can configure HTTPS-based NSS feeds for Internet & SaaS.
 
 An HTTP NSS feed specifies the data from the logs that the HTTP NSS sends to the security information and event management (SIEM) system. You can add up to 8 HTTP NSS feeds for each [NSS server](https://help.zscaler.com/zia/about-nss-servers). [Web](https://help.zscaler.com/zia/adding-nss-feeds-web-logs) and [firewall](https://help.zscaler.com/zia/adding-nss-feeds-firewall-logs) log types are each limited to two feeds per NSS server to ensure optimal performance.
 
@@ -3868,13 +783,13 @@ To learn more about NSS for Web, NSS for Firewall, and NSS Log Recovery subscrip
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/nss-deployment-guide-nutanix","lastmod":"2026-11-12T20:06Z","nid":"1530967"} -->
+<!-- ZS-ARTICLE {"url":"/zia/nss-deployment-guide-nutanix","lastmod":"2026-12-17T17:54Z","nid":"1530967"} -->
 ## NSS Deployment Guide for Nutanix
 
 - Source: https://help.zscaler.com/zia/nss-deployment-guide-nutanix
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Deployment Guides > NSS Deployment Guide for Nutanix
-- Last modified: 2026-11-12T20:06Z
+- Last modified: 2026-12-17T17:54Z
 - Summary: Information on the tasks required to deploy Nanolog Streaming Service (NSS) via Nutanix.
 
 Zscaler’s [Nanolog Streaming Service (NSS)](https://help.zscaler.com/zia/understanding-nanolog-streaming-service) supports the configuration and deployment of an NSS virtual machine (VM) on Nutanix.
@@ -3935,9 +850,9 @@ The firewall requirements are as follows:
 - To view the firewall requirements for your specific account, refer to the Zscaler configuration requirements for your Zscaler cloud: https://config.zscaler.com/<Zscaler Cloud Name>/nss. You can find the name of your Zscaler cloud in the URL that you use to log in to the Zscaler service. For example, if you log in to admin.zscaler.net, then go to [https://config.zscaler.com/zscaler.net/nss](https://config.zscaler.com/zscaler.net/nss). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
 - The Zscaler Hub IP address ranges are necessary to ensure that the service isn't affected by future Zscaler cloud expansion.
 - Communication from the NSS instance to the Zscaler cloud must be excluded from Secure Sockets Layer (SSL) inspection to ensure that the NSS can authenticate to the Nanolog cluster using Mutual Transport Layer Security (mTLS).
-- Zscaler does not recommend or support forwarding outbound traffic from the NSS to or through the Public Service Edge for Internet Access (ZIA) as this can result in networking, latency, and administration issues.
+- Zscaler does not recommend or support forwarding outbound traffic from the NSS to or through the Public Service Edge for Internet & SaaS (ZIA) as this can result in networking, latency, and administration issues.
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer**>**Log Streaming**>**Internet Log Streaming**-**Nanolog Streaming Service**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer**>**Log Streaming**>**Nanolog Streaming Service**.
 2. From the **NSS Servers**tab, click **Add NSS Server**. The **Add NSS Server** window appears.
 3. In the **Add NSS Server**window: See image.
   - **Name**: Enter a name for the NSS server.
@@ -3972,7 +887,7 @@ In addition to TCP-based NSS feeds, you can optionally stream NSS logs to SIEM o
 2. (Optional) Run the following command to configure a self-signed certificate: You can use self-signed or internally issued certificates for the SIEM connectivity test. `nss add-cert-to-trust <self-signed certificate>`Replace <self-signed certificate> with the path of your self-signed certificate from the NSS node in the command.
 3. Run the following command to restart the NSS service: `sudo nss restart`
 
-After the NSS restarts, you can configure HTTPS-based NSS feeds for Internet Access.
+After the NSS restarts, you can configure HTTPS-based NSS feeds for Internet & SaaS.
 
 An HTTP NSS feed specifies the data from the logs that the HTTP NSS sends to the security information and event management (SIEM) system. You can add up to 8 HTTP NSS feeds for each [NSS server](https://help.zscaler.com/zia/about-nss-servers). [Web](https://help.zscaler.com/zia/adding-nss-feeds-web-logs) and [firewall](https://help.zscaler.com/zia/adding-nss-feeds-firewall-logs) log types are each limited to two feeds per NSS server to ensure optimal performance.
 
@@ -3996,8 +911,8 @@ The NSS buffers the logs for at least one hour. If a SIEM goes offline for maint
 
 To compute the appropriate resources for your NSS:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer**>**Log Streaming**>**Internet Log Streaming**-**Nanolog Streaming Service**.
-2. Click **Deploy NSS Virtual Appliance**. The **NSS Virtual Appliance Deployment** window appears.
+1. Go to **Data Explorer**>**Log Streaming**>**Nanolog Streaming Service**.
+2. From the **NSS Servers** tab, click **Deploy NSS Virtual Appliance**. The **NSS Virtual Appliance Deployment** window appears.
 3. In the **NSS Virtual Appliance Deployment**window, choose either of the following NSS types: If you have a subscription to Cloud & Branch Connector, **NSS for Firewall** (NSS type) displays as **NSS for Firewall, Cloud & Branch Connector**.
   - NSS for Web
   - NSS for Firewall
@@ -4564,13 +1479,13 @@ To learn more about NSS for Web, NSS for Firewall, and NSS Log Recovery subscrip
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/nss-deployment-guide-vmware-vsphere","lastmod":"2026-11-12T20:06Z","nid":"1401441"} -->
+<!-- ZS-ARTICLE {"url":"/zia/nss-deployment-guide-vmware-vsphere","lastmod":"2026-12-17T18:00Z","nid":"1401441"} -->
 ## NSS Deployment Guide for VMware vSphere
 
 - Source: https://help.zscaler.com/zia/nss-deployment-guide-vmware-vsphere
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Deployment Guides > NSS Deployment Guide for VMware vSphere
-- Last modified: 2026-11-12T20:06Z
+- Last modified: 2026-12-17T18:00Z
 - Summary: Information on the tasks required to deploy Nanolog Streaming Service (NSS) via VMware vSphere.
 
 Zscaler's [Nanolog Streaming Service (NSS)](https://help.zscaler.com/zia/understanding-nanolog-streaming-service) can be deployed via VMware vSphere. This guide describes the tasks required for NSS deployment, enabling you to stream either web or firewall logs to your security information and event management (SIEM).
@@ -4633,9 +1548,9 @@ The firewall requirements are as follows:
 - To view the firewall requirements for your specific account, refer to the Zscaler Cloud Configuration Requirements for your Zscaler cloud: https://config.zscaler.com/<Zscaler Cloud Name>/nss. You can find the name of your Zscaler cloud in the URL you use to log in to the Zscaler service. For example, if you log in to admin.zscaler.net, then go to [https://config.zscaler.com/zscaler.net/nss](https://config.zscaler.com/zscaler.net/nss). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
 - The IP address ranges are necessary to ensure that the service isn't affected by future Zscaler cloud expansion.
 - Communication from the NSS instance to the Zscaler cloud must be excluded from Secure Sockets Layer (SSL) inspection to ensure that the NSS can authenticate to the Nanolog cluster using Mutual Transport Layer Security (mTLS).
-- Zscaler does not recommend or support forwarding outbound traffic from the NSS to or through the Public Service Edge for [Internet Access (ZIA) as this can result in networking, latency, and administration issues.
+- Zscaler does not recommend or support forwarding outbound traffic from the NSS to or through the Public Service Edge for Internet & SaaS (ZIA) as this can result in networking, latency, and administration issues.
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer** > **Log Streaming** > **Internet Log Streaming**-**Nanolog Streaming Service**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer** > **Log Streaming** >**Nanolog Streaming Service**.
 2. On the **NSS Servers**tab, click **Add NSS Server**. The **Add NSS Server** window appears.
 3. In the **Add NSS Server**window: See image.
   - **Name**: Enter a name for the NSS server.
@@ -4654,8 +1569,8 @@ The NSS buffers the logs for at least one hour. If a SIEM goes offline for maint
 
 To compute the appropriate resources for your NSS:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer** > **Log Streaming** > **Internet Log Streaming**-**Nanolog Streaming Service**.
-2. Click **Deploy NSS Virtual Appliance**. The **NSS Virtual Appliance Deployment** window appears.
+1. Go to **Data Explorer** > **Log Streaming** >**Nanolog Streaming Service**.
+2. From the **NSS Servers** tab, click **Deploy NSS Virtual Appliance**. The **NSS Virtual Appliance Deployment** window appears.
 3. In the **NSS Virtual Appliance Deployment**window, choose either of the following NSS types: If you have Zscaler Cloud & Branch Connector, **NSS for Firewall** (NSS type) displays as **NSS for Firewall, Cloud & Branch Connector**.
   - NSS for Web
   - NSS for Firewall
@@ -4876,7 +1791,7 @@ In addition to TCP-based NSS feeds, you can optionally stream NSS logs to SIEM o
 2. (Optional) Run the following command to configure a self-signed certificate: You can use self-signed or internally issued certificates for the SIEM connectivity test. `nss add-cert-to-trust <self-signed certificate>`Replace <self-signed certificate> with the path of your self-signed certificate from the NSS node in the command.
 3. Run the following command to restart the NSS service: `sudo nss restart`
 
-After the NSS restarts, you can configure HTTPS-based NSS feeds for Internet Access.
+After the NSS restarts, you can configure HTTPS-based NSS feeds for Internet & SaaS.
 
 An HTTP NSS feed specifies the data from the logs that the HTTP NSS sends to the security information and event management (SIEM) system. You can add up to 8 HTTP NSS feeds for each [NSS server](https://help.zscaler.com/zia/about-nss-servers). [Web](https://help.zscaler.com/zia/adding-nss-feeds-web-logs) and [firewall](https://help.zscaler.com/zia/adding-nss-feeds-firewall-logs) log types are each limited to two feeds per NSS server to ensure optimal performance.
 
@@ -5510,13 +2425,13 @@ Fields that support obfuscation are documented in the following tables with the 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/nss-feed-output-format-dns-logs","lastmod":"2026-12-11T11:50Z","nid":"1400571"} -->
+<!-- ZS-ARTICLE {"url":"/zia/nss-feed-output-format-dns-logs","lastmod":"2026-12-17T21:04Z","nid":"1400571"} -->
 ## NSS Feed Output Format: DNS Logs
 
 - Source: https://help.zscaler.com/zia/nss-feed-output-format-dns-logs
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Formatting NSS Feeds > NSS Feed Output Format: DNS Logs
-- Last modified: 2026-12-11T11:50Z
+- Last modified: 2026-12-17T21:04Z
 - Summary: Information on the DNS log fields and their sample values.
 
 The DNS Nanolog Streaming Service (NSS) feed specifies the data from the DNS logs that the NSS sends to the security information and event management (SIEM) system. You can configure an NSS feed by including one or more fields. The fields and their values display in the NSS feed output.
@@ -5628,7 +2543,7 @@ The following are service location fields:
 
 | Field | Description | Example | Insights Logs |
 | --- | --- | --- | --- |
-| %s{datacenter} | The name of the service location | CA Client Node DC | Service Location |
+| %s{datacenter} | The name of the service location | CA Client Node SL | Service Location |
 | %s{datacentercity} | The city where the service location is located | Sa |  |
 | %s{datacentercountry} | The country where the service location is located | US |  |
 
@@ -5664,13 +2579,13 @@ The following are hex-encoded fields:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/nss-feed-output-format-email-dlp-logs","lastmod":"2026-12-11T12:37Z","nid":"1483226"} -->
+<!-- ZS-ARTICLE {"url":"/zia/nss-feed-output-format-email-dlp-logs","lastmod":"2026-12-18T05:14Z","nid":"1483226"} -->
 ## NSS Feed Output Format: Email DLP Logs
 
 - Source: https://help.zscaler.com/zia/nss-feed-output-format-email-dlp-logs
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Formatting NSS Feeds > NSS Feed Output Format: Email DLP Logs
-- Last modified: 2026-12-11T12:37Z
+- Last modified: 2026-12-18T05:14Z
 - Summary: Information on Email Data Loss Prevention (DLP) log fields and their sample values.
 
 The Email Data Loss Prevention (DLP) Nanolog Streaming Service (NSS) feed specifies the data from the Email DLP logs that the NSS sends to the security information and event management (SIEM) system. You can configure an NSS feed by including one or more fields. The fields and their values display in the NSS feed output.
@@ -5754,6 +2669,7 @@ The following are email information fields:
 | %s{other_rcpt_doms} | The domain of the recipients of an email that did not trigger a DLP rule (i.e., no action was taken) | [externalcompany.com] |
 | %s{justification} | The reason for sending the email | [alert] |
 | %ld{scanned_by_plugin} | Indicates whether the email was scanned by the Outlook Add-in. To learn more, see [Configuring the Zscaler Data Security Add-in for Outlook](https://help.zscaler.com/zia/configuring-zscaler-data-security-add-outlook). | Scanned by Outlook Add-In |
+| %s{ac_unscannable_types} | The unscannable file type: Encrypted or password-protected (e.g., GZIP, PDF); Unscannable (e.g., corrupt archive); Undetectable (unable to determine the file type, based on multiple methods)The maximum array length is 8. | Encrypted File; Undetectable File; Unscannable File |
 
 ## DLP Information
 
@@ -5992,13 +2908,13 @@ The following are hex-encoded fields:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/nss-feed-output-format-firewall-logs","lastmod":"2026-12-11T11:44Z","nid":"1400561"} -->
+<!-- ZS-ARTICLE {"url":"/zia/nss-feed-output-format-firewall-logs","lastmod":"2026-12-17T20:53Z","nid":"1400561"} -->
 ## NSS Feed Output Format: Firewall Logs
 
 - Source: https://help.zscaler.com/zia/nss-feed-output-format-firewall-logs
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Formatting NSS Feeds > NSS Feed Output Format: Firewall Logs
-- Last modified: 2026-12-11T11:44Z
+- Last modified: 2026-12-17T20:53Z
 - Summary: Information on the Firewall log fields and their sample values.
 
 The Firewall Nanolog Streaming Service (NSS) feed specifies the data from the Firewall logs that the NSS sends to the security information and event management (SIEM) system. You can configure an NSS feed by including one or more fields. The fields and their values display in the NSS feed output.
@@ -6154,7 +3070,7 @@ The following are service location fields:
 
 | Field | Description | Example | Insights Logs |
 | --- | --- | --- | --- |
-| %s{datacenter} | The name of the service location | CA Client Node DC | Service Location |
+| %s{datacenter} | The name of the service location | CA Client Node SL | Service Location |
 | %s{datacentercity} | The city where the service location is located | Sa |  |
 | %s{datacentercountry} | The country where the service location is located | US |  |
 
@@ -6167,7 +3083,7 @@ The following are Forwarding Control fields:
 | %s{rdr_rulename} | The name of the redirect/forwarding policy | FWD_Rule_1; Any name under the Rule Name column on the [Forwarding Control](https://help.zscaler.com/zia/about-forwarding-policies) page | Forwarding Rule |
 | %s{fwd_type} | The type of forwarding method used | Direct; Drop; Proxy Chaining; ZPA | Forwarding Method |
 | %s{fwd_gw_name} | The name of the gateway defined in a forwarding rule | FWD_1 | Gateway Name |
-| %s{zpa_app_seg_name} | The name of the Private Access (ZIA) application segment | ZPA_test_app_segment | Application Segment |
+| %s{zpa_app_seg_name} | The name of the Private Access (ZPA) application segment | ZPA_test_app_segment | Application Segment |
 
 ```
 "Mon Jun 20 15:35:48 2022","new-gre","Default Department","new-gre","80","36084","80","0","172.17.3.49","216.113.179.53","0.0.0.0","216.113.179.53","10.66.89.115","0","GRE","Drop","No","Yes","No","HTTP","ebay","TCP","Online Shopping","United States","21","Firewall_1","14693","548","0","21","1","None","None","None","NA","NA"
@@ -6326,13 +3242,13 @@ The following are SaaS Security activity fields:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/nss-feed-output-format-saas-security-logs","lastmod":"2026-12-02T06:13Z","nid":"1401651"} -->
+<!-- ZS-ARTICLE {"url":"/zia/nss-feed-output-format-saas-security-logs","lastmod":"2026-12-18T05:48Z","nid":"1401651"} -->
 ## NSS Feed Output Format: SaaS Security Logs
 
 - Source: https://help.zscaler.com/zia/nss-feed-output-format-saas-security-logs
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Formatting NSS Feeds > NSS Feed Output Format: SaaS Security Logs
-- Last modified: 2026-12-02T06:13Z
+- Last modified: 2026-12-18T05:48Z
 - Summary: Information on the SaaS Security log fields and their sample values.
 
 Some sections in this article include table pagination. Use the Search function in those tables to find your desired field.
@@ -6403,6 +3319,7 @@ The following are collaboration application fields:
 | %s{otenant} | The obfuscated version of the SaaS application tenant | 8794487099 |
 | %s{applicationname} | The name of the sanctioned SaaS application | Slack |
 | %s{upload_doctypename} | The type of document uploaded or downloaded during the transaction | Corporate Finance; Court Form; DMV; Insurance; Legal |
+| %s{unscannable_type} | The unscannable file type: Encrypted or password-protected (e.g., GZIP, PDF); Unscannable (e.g., corrupt archive); Undetectable (unable to determine the file type, based on multiple methods) | Encrypted File; Undetectable File; Unscannable File |
 | %s{labelname} | The type of Microsoft Information Protection (MIP) label applied to the assets | Confidential; Personal; Public/Anyone; All Employees |
 | %s{accessibility_flags} | A multivalue flag that provides the accessibility information of the asset | Accessible by MSCopilot |
 | %s{copilot_accessible} | Indicates whether the asset is accessible by the Microsoft Copilot Readiness Assessment | Yes\|No |
@@ -6460,6 +3377,7 @@ The following are CRM application fields:
 | %s{collabscope} | The collaboration scope and permissions for SaaS application tenant files | External Collaborators - View Internal Collaborators - Edit Private - Edit |
 | %s{filemd5} | The MD5 hash for the file | 3ce0e6d87e586b7e898b624e4a7cf4ef |
 | %s{filename} | The name of the suspicious file detected by the Data at Rest Scanning policy | test.pdf |
+| %s{unscannable_type} | The unscannable file type: Encrypted or password-protected (e.g., GZIP, PDF); Unscannable (e.g., corrupt archive); Undetectable (unable to determine the file type, based on multiple methods) | Encrypted File; Undetectable File; Unscannable File |
 | %s{dlpdictnames} | The Data Loss Prevention (DLP) dictionary names | Credit Cards\|Gambling\|MRN Numbers |
 | %s{odlpdictnames} | The obfuscated version of the DLP dictionary names | 10831489 |
 | %s{dlpenginenames} | The DLP engine names | HIPAA\|PCI\|Social Security Numbers |
@@ -6491,6 +3409,7 @@ The following are email application fields:
 | %s{ruletype} | The type of policy that took action during the transaction | OfflineCASBDLPEMail; OfflineCASBAVEMail |
 | %d{filescantimems} | The amount of time (in milliseconds) the Data at Rest Scanning policy took to scan content within the tenant | 2128 |
 | %d{filedownloadtimems} | The download time (in milliseconds) of the suspicious file detected by the Data at Rest Scanning policy | 1469 |
+| %s{attchunscannable_types} | The unscannable file type: Encrypted or password-protected (e.g., GZIP, PDF); Unscannable (e.g., corrupt archive); Undetectable (unable to determine the file type, based on multiple methods)The maximum array length is 8. | Encrypted File; Undetectable File; Unscannable File |
 | %s{time} | The time and date of the transaction. This excludes the time zone. | Mon Oct 13 22:55:48 2025 |
 | %s{tz} | The time zone. This is the same as the time zone you specified when you configured the NSS feed. | GMT |
 | %02d{ss} | Seconds (0–59) | 48 |
@@ -6562,6 +3481,7 @@ The following are file application fields:
 | %s{ruletype} | The type of policy that took action during the transaction | OfflineCASBDLPFile; OfflineCASBAVFile |
 | %d{filescantimems} | The amount of time (in milliseconds) the Data at Rest Scanning policy took to scan content within the tenant | 2128 |
 | %d{filedownloadtimems} | The download time (in milliseconds) of the suspicious file detected by the Data at Rest Scanning policy | 1469 |
+| %s{unscannable_type} | The unscannable file type: Encrypted or password-protected (e.g., GZIP, PDF); Unscannable (e.g., corrupt archive); Undetectable (unable to determine the file type, based on multiple methods) | Encrypted File; Undetectable File; Unscannable File |
 | %s{time} | The time and date of the transaction. This excludes the time zone. | Mon Oct 13 22:55:48 2025 |
 | %s{tz} | The time zone. This is the same as the time zone you specified when you configured the NSS feed. | GMT |
 | %02d{ss} | Seconds (0–59) | 48 |
@@ -6669,6 +3589,7 @@ The following are generative AI application fields:
 | %d{filesize} | The size of the file in bytes | 4061912 |
 | %s{filemd5} | The MD5 hash for the file | 3ce0e6d87e586b7e898b624e4a7cf4ef |
 | %s{filesha} | The SHA-256 hash for the file | ceeedc88dc02cd599865e89696f2bc33a049dc823a698183d429b9bc65735a3a |
+| %s{unscannable_type} | The unscannable file type: Encrypted or password-protected (e.g., GZIP, PDF); Unscannable (e.g., corrupt archive); Undetectable (unable to determine the file type, based on multiple methods) | Encrypted File; Undetectable File; Unscannable File |
 | %s{datacenter} | The name of the service location | CA Client Node DC |
 | %s{datacentercity} | The city where the service location is located | Sa |
 | %s{datacentercountry} | The country where the service location is located | US |
@@ -6730,6 +3651,7 @@ The following are IT service management application fields:
 | %s{sha} | The SHA-256 hash for the file | ceeedc88dc02cd599865e89696f2bc33a049dc823a698183d429b9bc65735a3a |
 | %s{filemd5} | The MD5 hash for the file | 3ce0e6d87e586b7e898b624e4a7cf4ef |
 | %s{filename} | The name of the suspicious file detected by the Data at Rest Scanning policy | test.pdf |
+| %s{unscannable_type} | The unscannable file type: Encrypted or password-protected (e.g., GZIP, PDF); Unscannable (e.g., corrupt archive); Undetectable (unable to determine the file type, based on multiple methods) | Encrypted File; Undetectable File; Unscannable File |
 | %s{dlpdictnames} | The Data Loss Prevention (DLP) dictionary names | Credit Cards\|Gambling\|MRN Numbers |
 | %s{odlpdictnames} | The obfuscated version of the DLP dictionary names | 10831489 |
 | %s{dlpenginenames} | The DLP engine names | HIPAA\|PCI\|Social Security Numbers |
@@ -6805,6 +3727,7 @@ The following are public cloud storage application fields:
 | %s{otenant} | The obfuscated version of the SaaS application tenant | 8794487099 |
 | %s{applicationname} | The name of the sanctioned SaaS application | Amazon S3 |
 | %s{upload_doctypename} | The type of document uploaded or downloaded during the transaction | Corporate Finance; Court Form; DMV; Insurance; Legal |
+| %s{unscannable_type} | The unscannable file type: Encrypted or password-protected (e.g., GZIP, PDF); Unscannable (e.g., corrupt archive); Undetectable (unable to determine the file type, based on multiple methods) | Encrypted File; Undetectable File; Unscannable File |
 
 ## Repository
 
@@ -6849,6 +3772,7 @@ The following are repository application fields:
 | %s{sha} | The SHA-256 hash for the file | ceeedc88dc02cd599865e89696f2bc33a049dc823a698183d429b9bc65735a3a |
 | %s{filemd5} | The MD5 hash for the file | 3ce0e6d87e586b7e898b624e4a7cf4ef |
 | %s{filename} | The name of the suspicious file detected by the Data at Rest Scanning policy | test.pdf |
+| %s{unscannable_type} | The unscannable file type: Encrypted or password-protected (e.g., GZIP, PDF); Unscannable (e.g., corrupt archive); Undetectable (unable to determine the file type, based on multiple methods) | Encrypted File; Undetectable File; Unscannable File |
 | %s{dlpdictnames} | The Data Loss Prevention (DLP) dictionary names | Credit Cards\|Gambling\|MRN Numbers |
 | %s{odlpdictnames} | The obfuscated version of the DLP dictionary names | 10831489 |
 | %s{dlpenginenames} | The DLP engine names | HIPAA\|PCI\|Social Security Numbers |
@@ -7285,13 +4209,13 @@ The following are obfuscated fields:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/nss-feed-output-format-web-logs","lastmod":"2026-12-10T16:20Z","nid":"1400566"} -->
+<!-- ZS-ARTICLE {"url":"/zia/nss-feed-output-format-web-logs","lastmod":"2026-12-17T21:01Z","nid":"1400566"} -->
 ## NSS Feed Output Format: Web Logs
 
 - Source: https://help.zscaler.com/zia/nss-feed-output-format-web-logs
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Feeds > Formatting NSS Feeds > NSS Feed Output Format: Web Logs
-- Last modified: 2026-12-10T16:20Z
+- Last modified: 2026-12-17T21:01Z
 - Summary: Information on the web log fields and their sample values.
 
 The web Nanolog Streaming Service (NSS) feed specifies the data from the web logs that the NSS sends to the security information and event management (SIEM) system. You can configure an NSS feed by including one or more fields. The fields and their values display in the NSS feed output.
@@ -7372,7 +4296,7 @@ The following are service location fields:
 
 | Field | Description | Example | Insights Logs |
 | --- | --- | --- | --- |
-| %s{datacenter} | The name of the service location | CA Client Node DC | Service Location |
+| %s{datacenter} | The name of the service location | CA Client Node SL | Service Location |
 | %s{datacentercity} | The city where the service location is located | Sa |  |
 | %s{datacentercountry} | The country where the service location is located | US |  |
 
@@ -9664,13 +6588,13 @@ This article provides a summary of all new features and enhancements per Zscaler
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/release-upgrade-summary-2025","lastmod":"2026-12-02T06:28Z","nid":"1515996"} -->
+<!-- ZS-ARTICLE {"url":"/zia/release-upgrade-summary-2025","lastmod":"2026-12-18T13:18Z","nid":"1515996"} -->
 ## Release Upgrade Summary (2025)
 
 - Source: https://help.zscaler.com/zia/release-upgrade-summary-2025
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Release Notes > Internet & SaaS Service Release Notes > Release Upgrade Summary (2025)
-- Last modified: 2026-12-02T06:28Z
+- Last modified: 2026-12-18T13:18Z
 - Summary: Zscaler Internet Access (ZIA) Release Upgrade Summary for service updates deployed per cloud in 2025.
 
 This article provides a summary of all new features and enhancements per Zscaler cloud for Zscaler Internet Access (ZIA). Zscaler will email a notification to your organization's registered support contacts approximately one week before your cloud is upgraded. To see scheduled maintenance updates for your cloud, visit the [Trust Portal](https://trust.zscaler.com).
@@ -9678,13 +6602,13 @@ This article provides a summary of all new features and enhancements per Zscaler
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/release-upgrade-summary-2026","lastmod":"2026-12-11T08:40Z","nid":"1534325"} -->
+<!-- ZS-ARTICLE {"url":"/zia/release-upgrade-summary-2026","lastmod":"2026-12-18T11:08Z","nid":"1534325"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/zia/release-upgrade-summary-2026
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Release Notes > Internet & SaaS Service Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-12-11T08:40Z
+- Last modified: 2026-12-18T11:08Z
 - Summary: Zscaler Internet Access (ZIA) Release Upgrade Summary for service updates deployed per cloud in 2026.
 
 This article provides a summary of all new features and enhancements per Zscaler cloud for Zscaler Internet Access (ZIA). Zscaler will email a notification to your organization's registered support contacts approximately one week before your cloud is upgraded. To see scheduled maintenance updates for your cloud, visit the [Trust Portal](https://trust.zscaler.com).
@@ -9778,21 +6702,21 @@ To resend alerts:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/resending-executive-insights-app-download-instructions","lastmod":"2026-12-09T14:10Z","nid":"1401196"} -->
+<!-- ZS-ARTICLE {"url":"/zia/resending-executive-insights-app-download-instructions","lastmod":"2026-12-16T18:49Z","nid":"1401196"} -->
 ## Resending the Executive Insights App Download Instructions
 
 - Source: https://help.zscaler.com/zia/resending-executive-insights-app-download-instructions
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Authentication & Administration > Administrator & Role Management > Administrators > Resending the Executive Insights App Download Instructions
-- Last modified: 2026-12-09T14:10Z
+- Last modified: 2026-12-16T18:49Z
 - Summary: How to resend the Executive Insights App download instructions.
 
 To resend an admin the Executive Insights App download instructions:
 
-1. Go to **Administration**> **Legacy Admin Management**> **Internet & SaaS**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**> **Legacy Admin Management**> **Internet & SaaS**.
 2. On the **Administrators**tab, click the **Edit** icon for the admin you want to email the download instructions to. The **Edit Administrator** drawer appears.
 3. In the **Edit Administrator** drawer, click **Resend App Download Email**. See image. The **Confirm Sending the Executive Insights App Download Email**window appears.
-4. In the window, click **Send**.
+4. In the **Confirm Sending the Executive Insights App Download Email** window, click **Send**.
 
 [Image: Resend App Download Email button in the Edit Administrator drawer]
 <!-- /ZS-ARTICLE -->
@@ -10280,13 +7204,13 @@ Zscaler operation processes and its Information Security Management System (ISMS
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/saml-configuration-guide-adfs-2.0","lastmod":"2026-11-13T20:06Z","nid":"1399686"} -->
+<!-- ZS-ARTICLE {"url":"/zia/saml-configuration-guide-adfs-2.0","lastmod":"2026-12-18T11:10Z","nid":"1399686"} -->
 ## SAML Configuration Guide for AD FS 2.0
 
 - Source: https://help.zscaler.com/zia/saml-configuration-guide-adfs-2.0
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > SAML & SCIM > SAML Configuration Guide for AD FS 2.0
-- Last modified: 2026-11-13T20:06Z
+- Last modified: 2026-12-18T11:10Z
 - Summary: How to configure a Windows Server 2008 R2 running AD FS 2.0 as the identity provider for the Zscaler service.
 
 This guide illustrates how to configure a Windows Server 2008 R2 running Active Directory Federation Services 2.0 (AD FS) as the identity provider (IdP) for the Zscaler service. It assumes that AD FS 2.0 is already installed on the Windows server. To learn more about the steps in Windows Server 2008 R2, refer to the [Microsoft AD FS documentation](https://docs.microsoft.com/en-us/windows-server/identity/active-directory-federation-services).
@@ -10304,14 +7228,14 @@ Ensure that you have the following before you start configuring the AD FS server
 
 To configure SAML with AD FS:
 
-- 1. Add a Relying Party Trust
-- 2. Upload the Zscaler SAML SSL Certificate
-- 3. Add a Claim Rule
-- 4. Download the AD FS SAML Certificate
-- 5. (Optional) Restrict Groups
-- [6. Add AD FS as the IdP for the Zscaler Service](https://help.zscaler.com/zia/adding-identity-providers)
-- 7. Configure SAML SSO in the Zscaler Admin Console
-- 8. Configure the Zscaler Authentication Exemptions List
+- 1. Add a relying party trust.
+- 2. Upload the Zscaler SAML SSL certificate.
+- 3. Add a claim rule.
+- 4. Download the AD FS SAML certificate.
+- 5. (Optional) Restrict groups.
+- [6. Add the AD FS as the IdP for the Zscaler service.](https://help.zscaler.com/zia/adding-identity-providers)
+- 7. Configure the SAML SSO in the Zscaler Admin Console.
+- 8. Configure the Zscaler authentication exemptions list.
 
 ## Testing the SAML Configuration
 
@@ -10509,6 +7433,8 @@ See image.
 
 [Image: Screenshot highlighting the SAML option under Authentication Type on the Authentication Profile page.]
 
+If your organization does not use Zscaler Client Connector, you must configure the Zscaler Authentication Exemptions list to enable users to access AD FS.
+
 To configure the Zscaler Authentication Exemptions list and enable users access to AD FS:
 
 1. Go to **Policies** > **Common Configuration** > **Advanced** > **Advanced Settings**.
@@ -10546,13 +7472,13 @@ If you are using PAC files, enter the AD FS URL in the [PAC file](https://help.z
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/saml-configuration-guide-adfs-3.0","lastmod":"2026-11-13T20:06Z","nid":"1402081"} -->
+<!-- ZS-ARTICLE {"url":"/zia/saml-configuration-guide-adfs-3.0","lastmod":"2026-12-18T11:08Z","nid":"1402081"} -->
 ## SAML Configuration Guide for AD FS 3.0
 
 - Source: https://help.zscaler.com/zia/saml-configuration-guide-adfs-3.0
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > SAML & SCIM > SAML Configuration Guide for AD FS 3.0
-- Last modified: 2026-11-13T20:06Z
+- Last modified: 2026-12-18T11:08Z
 - Summary: How to configure a Windows Server 2012 R2 running AD FS 3.0 as the identity provider for the Zscaler service.
 
 This guide illustrates how to configure a Windows Server 2012 R2 running Active Directory Federation Services 3.0 (AD FS) as the identity provider (IdP) for the Zscaler service. It assumes that AD FS 3.0 is already installed on the Windows server. To learn more about the steps in the Windows Server 2012 R2, refer to the [Microsoft AD FS documentation](https://docs.microsoft.com/en-us/windows-server/identity/active-directory-federation-services).
@@ -10571,13 +7497,13 @@ Ensure that you have the following before you start configuring the AD FS server
 
 To configure SAML with AD FS:
 
-- 1. Add a Relying Party Trust and Claim Rule
-- 2. Upload the Zscaler SAML Certificate
-- 3. Download the AD FS SAML Certificate
-- 4. (Optional) Restrict Groups
-- [5. Add AD FS as the IdP for the Zscaler Service](https://help.zscaler.com/zia/adding-identity-providers)
-- 6. Configure SAML SSO in the Zscaler Admin Console
-- 7. Configure the Zscaler Authentication Exemptions List
+- 1. Add a relying party trust and claim rule.
+- 2. Upload the Zscaler SAML certificate.
+- 3. Download the AD FS SAML certificate.
+- 4. (Optional) Restrict groups.
+- [5. Add the AD FS as the IdP for the Zscaler service](https://help.zscaler.com/zia/adding-identity-providers).
+- 6. Configure the SAML SSO in the Zscaler Admin Console.
+- 7. Configure the Zscaler authentication exemptions list.
 
 ## Testing the SAML Configuration
 
@@ -10922,6 +7848,8 @@ See image.
 
 [Image: The SAML option under Authentication Type on the Authentication Profile page.]
 
+If your organization does not use Zscaler Client Connector, you must configure the Zscaler Authentication Exemptions list to enable users to access AD FS.
+
 To configure the Zscaler Authentication Exemptions list and enable users access to AD FS:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Internet Access**> **Setting**> **Advanced Settings**.
@@ -10938,13 +7866,13 @@ If you are using PAC files, enter the AD FS URL in the [PAC file](https://help.z
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/saml-configuration-guide-ca-single-sign-on","lastmod":"2026-11-13T20:06Z","nid":"1399661"} -->
+<!-- ZS-ARTICLE {"url":"/zia/saml-configuration-guide-ca-single-sign-on","lastmod":"2026-12-14T16:10Z","nid":"1399661"} -->
 ## SAML Configuration Guide for CA Single Sign-On
 
 - Source: https://help.zscaler.com/zia/saml-configuration-guide-ca-single-sign-on
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > SAML & SCIM > SAML Configuration Guide for CA Single Sign-On
-- Last modified: 2026-11-13T20:06Z
+- Last modified: 2026-12-14T16:10Z
 - Summary: How to configure CA Single Sign-On as the IdP for the Zscaler service.
 
 This guide illustrates how to configure CA SiteMinder running version of R12 SP3 CR5 as the identity provider (IdP) for the Zscaler service.
@@ -10979,11 +7907,11 @@ Ensure this file is included in the WAR file so that it is included in any reboo
 
 To configure CA SSO as the IdP for the Zscaler service:
 
-- 1. Configure CA SSO as the IdP
-- 2. Configure the CA SSO SAML Service Provider Properties
-- [3. Add CA SSO as the IdP for the Zscaler Service](https://help.zscaler.com/zia/adding-identity-providers)
-- 4. Configure SAML SSO in the Zscaler Admin Console
-- 5. Configure the Zscaler Authentication Exemptions List
+- 1. Configure CA SSO as the IdP.
+- 2. Configure the CA SSO SAML Service Provider Properties.
+- [3. Add CA SSO as the IdP for the Zscaler Service.](https://help.zscaler.com/zia/adding-identity-providers)
+- 4. Configure SAML SSO in the Zscaler Admin Console.
+- 5. Configure the Zscaler Authentication Exemptions List.
 
 ## Troubleshooting
 
@@ -11028,13 +7956,13 @@ return "DIRECT";
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/saml-configuration-guide-onelogin","lastmod":"2026-11-13T20:06Z","nid":"1399666"} -->
+<!-- ZS-ARTICLE {"url":"/zia/saml-configuration-guide-onelogin","lastmod":"2026-12-18T11:15Z","nid":"1399666"} -->
 ## SAML Configuration Guide for OneLogin
 
 - Source: https://help.zscaler.com/zia/saml-configuration-guide-onelogin
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > SAML & SCIM > SAML Configuration Guide for OneLogin
-- Last modified: 2026-11-13T20:06Z
+- Last modified: 2026-12-18T11:15Z
 - Summary: How to configure OneLogin as an identity provider for the Zscaler service.
 
 This guide illustrates how to configure OneLogin as the identity provider (IdP) for the Zscaler service. It also describes how to integrate Active Directory and configure an AD connector. Refer to the [OneLogin documentation](https://onelogin.service-now.com/support?id=kb_view2) for additional information about the steps in the example.
@@ -11050,14 +7978,14 @@ Ensure that you have the following before you start configuring OneLogin as the 
 
 To configure OneLogin as the IdP for the Zscaler service:
 
-- 1. Add the Zscaler Application in OneLogin
-- 2. Download the OneLogin SAML Certificate
-- 3. Assign Users to the Zscaler Application
-- 4. Add an Active Directory Server
-- 5. Install the OneLogin Active Directory Connector
-- [6. Add OneLogin as the IdP for the Zscaler service](https://help.zscaler.com/zia/adding-identity-providers)
-- 7. Configure SAML SSO in the Zscaler Admin Console
-- 8. Configure the Zscaler Authentication Exemptions List
+- 1. Add the Zscaler application in OneLogin.
+- 2. Download the OneLogin SAML certificate.
+- 3. Assign users to the Zscaler application.
+- 4. Add an Active Directory server.
+- 5. Install the OneLogin Active Directory connector.
+- [6. Add OneLogin as the IdP for the Zscaler service.](https://help.zscaler.com/zia/adding-identity-providers)
+- 7. Configure the SAML SSO in the Zscaler Admin Console.
+- 8. Configure the Zscaler authentication exemptions list.
 
 ## Testing the SAML Configuration
 
@@ -11133,6 +8061,8 @@ See image.
 
 [Image: The SAML option under Authentication Type on the Authentication Profile page.]
 
+If your organization does not use Zscaler Client Connector, you must configure the Zscaler Authentication Exemptions list to enable users to access Onelogin.
+
 To configure the Zscaler Authentication Exemptions list and enable users access to OneLogin:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Internet Access** > **Setting**> **Advanced Settings**.
@@ -11163,13 +8093,13 @@ If (shExpMatch(host, "app.onelogin.com"))
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/saml-scim-configuration-guide-google-workspace","lastmod":"2026-11-13T20:06Z","nid":"1399656"} -->
+<!-- ZS-ARTICLE {"url":"/zia/saml-scim-configuration-guide-google-workspace","lastmod":"2026-12-18T11:13Z","nid":"1399656"} -->
 ## SAML & SCIM Configuration Guide for Google Workspace
 
 - Source: https://help.zscaler.com/zia/saml-scim-configuration-guide-google-workspace
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > SAML & SCIM > SAML & SCIM Configuration Guide for Google Workspace
-- Last modified: 2026-11-13T20:06Z
+- Last modified: 2026-12-18T11:13Z
 - Summary: How to configure SAML and SCIM with Google Workspace as the identity provider for the Zscaler service.
 
 This guide illustrates how to configure Google Workspace as the identity provider (IdP) for the Zscaler service.
@@ -11323,6 +8253,8 @@ To perform SP-initiated SSO:
 4. In **Advanced settings**, deselect **Hide extensions for known file types** to view extensions. See image.
 5. Rename the certificate to change the extension.
 
+If your organization does not use Zscaler Client Connector, you must configure the Zscaler Authentication Exemptions list to enable users to access Google Workspace.
+
 To configure the list and enable users access to Google Workspace:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Internet Access**> **Setting**> **Advanced Settings**.
@@ -11387,13 +8319,13 @@ This option only applies to user traffic from known locations. To learn more, se
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/saml-scim-configuration-guide-microsoft-entra-id","lastmod":"2026-11-13T20:06Z","nid":"1400361"} -->
+<!-- ZS-ARTICLE {"url":"/zia/saml-scim-configuration-guide-microsoft-entra-id","lastmod":"2026-12-18T11:04Z","nid":"1400361"} -->
 ## SAML & SCIM Configuration Guide for Microsoft Entra ID
 
 - Source: https://help.zscaler.com/zia/saml-scim-configuration-guide-microsoft-entra-id
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > SAML & SCIM > SAML & SCIM Configuration Guide for Microsoft Entra ID
-- Last modified: 2026-11-13T20:06Z
+- Last modified: 2026-12-18T11:04Z
 - Summary: How to configure SAML and SCIM in the Microsoft Entra admin center and the Zscaler Admin Console.
 
 This guide illustrates how to configure Microsoft Entra ID (formerly Azure Active Directory) as the identity provider (IdP) for the Zscaler service. To learn more about the steps in the Microsoft Entra admin center, refer to the [Microsoft Entra ID documentation](https://learn.microsoft.com/en-us/entra/identity/saas-apps/zscaler-tutorial).
@@ -11536,6 +8468,8 @@ This testing method only applies if you're forwarding traffic using PAC files, G
 4. Click **Save**and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
 
 [Image: Screenshot highlighting the SAML option under Authentication Type on the Authentication Profile page.]
+
+If your organization does not use Zscaler Client Connector, you must configure the Zscaler Authentication Exemptions list to enable users to access Microsoft Entra ID.
 
 To configure the Zscaler Authentication Exemptions list and enable users access to Microsoft Entra ID in the Zscaler Admin Console:
 
@@ -11815,13 +8749,13 @@ To learn more about configuring SCIM in the Zscaler Admin Console, see [Configur
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/saml-scim-configuration-guide-okta","lastmod":"2026-11-13T20:06Z","nid":"1399671"} -->
+<!-- ZS-ARTICLE {"url":"/zia/saml-scim-configuration-guide-okta","lastmod":"2026-12-18T11:03Z","nid":"1399671"} -->
 ## SAML & SCIM Configuration Guide for Okta
 
 - Source: https://help.zscaler.com/zia/saml-scim-configuration-guide-okta
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > SAML & SCIM > SAML & SCIM Configuration Guide for Okta
-- Last modified: 2026-11-13T20:06Z
+- Last modified: 2026-12-18T11:03Z
 - Summary: How to configure SAML and SCIM with Okta as the identity provider for the Zscaler service.
 
 This guide illustrates how to configure and install the Internet & SaaS (ZIA) app in Okta, which enables the user to use SAML as the method of authentication and System for Cross-domain Identity Management (SCIM) as the method of provisioning.
@@ -12074,6 +9008,8 @@ To provision groups:
 8. Click **Close**.
 9. On the **Push Groups** page, verify that all of your groups have been added. See image.
 
+If your organization does not use Zscaler Client Connector, you must configure the Zscaler Authentication Exemptions list to enable users to access Okta.
+
 To configure the Zscaler Authentication Exemptions list and enable users access to Okta:
 
 1. In the Zscaler Admin Console, go to **Policies**> **Common Configuration** > **Advanced**> **Advanced Settings**.
@@ -12158,13 +9094,13 @@ To perform SP-initiated SSO:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/saml-scim-configuration-guide-pingfederate","lastmod":"2026-11-13T20:06Z","nid":"1401201"} -->
+<!-- ZS-ARTICLE {"url":"/zia/saml-scim-configuration-guide-pingfederate","lastmod":"2026-12-14T15:07Z","nid":"1401201"} -->
 ## SAML & SCIM Configuration Guide for PingFederate
 
 - Source: https://help.zscaler.com/zia/saml-scim-configuration-guide-pingfederate
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > SAML & SCIM > SAML & SCIM Configuration Guide for PingFederate
-- Last modified: 2026-11-13T20:06Z
+- Last modified: 2026-12-14T15:07Z
 - Summary: How to configure Ping Identity's PingFederate server as the identity provider for the Zscaler service.
 
 This guide illustrates how to configure Ping Identity's PingFederate server as the identity provider (IdP) for the Zscaler service.
@@ -12192,7 +9128,7 @@ Test the SAML configuration with one or both of the following methods:
 - Test the SAML Configuration by Logging Out of the Zscaler Service
 - Test the SAML Configuration with the Test URL
 
-To test the SCIM configuration, in the Zscaler Admin Console, go to **Administration**> **Internet & SaaS Authentication** > **Internet & SaaS Users**. You should see a complete list of the users and groups added to your user database.
+To test the SCIM configuration, in the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**> **Internet & SaaS Authentication** > **Internet & SaaS Users**. You should see a complete list of the users and groups added to your user database.
 
 ## Troubleshooting
 
@@ -12212,13 +9148,13 @@ This testing method only applies if you're forwarding traffic using PAC files, G
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/saml-scim-configuration-guide-pingone","lastmod":"2026-11-13T20:06Z","nid":"1524896"} -->
+<!-- ZS-ARTICLE {"url":"/zia/saml-scim-configuration-guide-pingone","lastmod":"2026-12-18T11:07Z","nid":"1524896"} -->
 ## SAML & SCIM Configuration Guide for PingOne
 
 - Source: https://help.zscaler.com/zia/saml-scim-configuration-guide-pingone
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > SAML & SCIM > SAML & SCIM Configuration Guide for PingOne
-- Last modified: 2026-11-13T20:06Z
+- Last modified: 2026-12-18T11:07Z
 - Summary: How to configure SAML and SCIM with PingOne as the identity provider for the Zscaler service.
 
 This guide illustrates how to configure SAML and SCIM with Ping Identity's PingOne server as the identity provider (IdP) for the Zscaler service.
@@ -12388,6 +9324,8 @@ This testing method only applies if you're forwarding traffic using PAC files, G
 4. In **Advanced settings**, deselect **Hide extensions for known file types** to view extensions. See image.
 5. Rename the certificate to change the extension.
 
+If your organization does not use Zscaler Client Connector, you must configure the Zscaler Authentication Exemptions list to enable users to access PingOne.
+
 To configure the list and enable users access to PingOne:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Internet Access** > **Setting**> **Advanced Settings**.
@@ -12452,61 +9390,6 @@ To perform SP-initiated SSO:
 
 1. Open any site secured with the Zscaler service. You are redirected to `https://gateway.``<Zscaler cloud Name>``.net` and prompted for a username.
 2. Enter your **User Name** and click **Sign in**.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/sandbox-verdict-insights-logs-columns","lastmod":"2026-09-30T08:57Z","nid":"1529735"} -->
-## Sandbox Verdict Insights Logs: Columns
-
-- Source: https://help.zscaler.com/zia/sandbox-verdict-insights-logs-columns
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Insights > Logs > Sandbox Verdict Insights Logs: Columns
-- Last modified: 2026-09-30T08:57Z
-- Summary: Information on the different columns in the Sandbox Insights Logs page in the Zscaler Admin Console.
-
-You can view the Sandbox Verdict Insights Logs data, depending on the filters you applied, in a table format. To learn more about logs, see [About Insights Logs.](https://help.zscaler.com/zia/about-insights-logs)
-
-You can view the following Sandbox Verdict Logs column fields:
-
-- **Analysis Completed Time**: Displays the timestamp of when the Sandbox analysis of the payload is completed.
-- **Download File Type**: Displays the downloaded file type.
-- **File MD5**: Displays the MD5 hash of suspicious files. Click the MD5 hash value to view the Sandbox Detail Report. See image.
-- **File SHA256**: Displays the SHA-256 hash of suspicious files.
-- **Tactic**: Displays the MITRE ATT&CK techniques and tactics IDs.
-- **Threat Name**:Displays the name of the threat detected. Click the threat name to learn more about the threat in the [Zscaler Threat Library](https://threatlibrary.zscaler.com).
-- **Verdict**: Displays the verdict of the Sandbox analysis. Verdicts include Benign, Suspicious, or Sandbox subtypes (e.g., Ransomware, Sandbox Offensive Security Tools).
-
-[Image: Sandbox Detailed Report shows a detailed summary.]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/sandbox-verdict-insights-logs-filters","lastmod":"2026-12-06T20:50Z","nid":"1529521"} -->
-## Sandbox Verdict Insights Logs: Filters
-
-- Source: https://help.zscaler.com/zia/sandbox-verdict-insights-logs-filters
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Insights > Logs > Sandbox Verdict Insights Logs: Filters
-- Last modified: 2026-12-06T20:50Z
-- Summary: Information on the different filters in the Sandbox Verdict Insights Logs page in the Zscaler Admin Console.
-
-Sandbox Verdict Insights Logs provides an overview of all the recent cloud sandbox analysis activity logs. Filters define the traffic information that you view in your Sandbox Verdict Insight Logs. To learn more about logs, see [About Insights Logs](https://help.zscaler.com/zia/about-insights-logs).
-
-You can also choose to include or exclude the selected values. Some filters support additional operators (i.e., Does Not Contain, Does Not Start With, Does Not End With, Is Null, Is Not Null) for filters that perform string match.
-
-You can view the Sandbox Verdict Insights Logs if you are already using Standard or Advanced Sandbox. To enable Sandbox Verdict Insights Logs, contact your Zscaler Account team.
-
-You can select from the following Sandbox Verdict Insights Log filters:
-
-- **Analysis Completed Time**: Use this filter to limit the data to the period when the Sandbox analysis of the payload is completed. You can filter data by **Current Day**, **Current Week**, **Current Month**, **Previous Day**, **Previous Week**, **Previous Month**or **Custom**.
-- **Download File Type**: Use this filter to limit the data based on the downloaded file type in the transaction. The default option for this filter is **Any**.
-- **File MD5**: Use this filter to limit the data based on the file MD5 hash value. Enter all or part of the file MD5 hash value in the text field and choose **Contains**, **Starts With**, **Ends With**, **Exact Match**, **Does Not Contain**, **Does Not End With**, **Not Null**, or **Is Null**.
-- **File SHA256**: Use this filter to limit data based on the file SHA-256 hash value. Enter all or part of the file SHA-256 name in the text field and choose **Contains**, **Starts With**, **Ends With**, **Exact Match**, **Does Not Contain**, **Does Not End With**, **Not Null**, or **Verdict**: **Is Null**.
-- **Tactic**: Use this filter to limit the data based on the MITRE ATT&CK tactic. Enter all or part of the name in the text field and choose **Contains**, **Starts With**, **Ends With**, **Exact Match**, **Does Not Contain**, **Does Not End With**, **Not Null**, or **Is Null**.
-- **Technique**: Use this filter to limit the data based on the MITRE ATT&CK technique. Enter all or part of the name in the text field and choose **Contains**, **Starts With**, **Ends With**, **Exact Match**, **Does Not Contain**, **Does Not End With**, **Not Null**, or **Is Null**.
-- **Threat Name**: Use this filter to limit data to specific threats detected in the transaction. Enter all or part of the threat name in the text field and choose **Contains**, **Starts With**, **Ends With**, **Exact Match**, **Does Not Contain**, **Does Not End With**, **Not Null**, or **Is Null**.
-- **Verdict**: Use this filter to limit the data based on the verdict of the Sandbox analysis. The default option for this filter is **Any**. You can select one or more of the verdict types related to Sandbox, Advanced Threat Protection, Malware Protection, etc.
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -12635,13 +9518,13 @@ You can edit or delete the scheduled email deliveries at any time. To learn more
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/scim-api-examples","lastmod":"2026-11-13T20:06Z","nid":"1400836"} -->
+<!-- ZS-ARTICLE {"url":"/zia/scim-api-examples","lastmod":"2026-12-14T14:53Z","nid":"1400836"} -->
 ## SCIM API Examples
 
 - Source: https://help.zscaler.com/zia/scim-api-examples
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > SAML & SCIM > SCIM API Examples
-- Last modified: 2026-11-13T20:06Z
+- Last modified: 2026-12-14T14:53Z
 - Summary: Information on some of the API requests and responses that can be made using SCIM on the Zscaler service.
 
 Using SCIM operations enables you to do things like creating and deleting users and groups. To perform these operations, you need to enable SCIM-based provisioning and have your Base URL and Bearer Token. To learn how to do this, see [Configuring SCIM](https://help.zscaler.com/zia/configuring-scim). Most API calls to Zscaler SCIM servers will be authenticated using the Bearer Token. However, there are several API calls (/Schemas, /ServiceProviderConfig, /ResourceTypes) that do not require authentication, as they are informational for the SCIM server and not particular to any company.
@@ -12747,7 +9630,7 @@ create_scim_user.json
 " -H "Content-Type: application/scim+json"
 ```
 
-Where create_scim_user.json is a file containing the following information about the user in JSON format.
+Where `create_scim_user.json` is a file containing the following information about the user in JSON format.
 
 **New user file example**
 
@@ -13554,13 +10437,13 @@ With ZIA, inspection at scale is not a concern. The Zscaler Zero Trust Exchange 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/step-by-step-endpoint-dlp","lastmod":"2026-10-08T10:36Z","nid":"1463211"} -->
+<!-- ZS-ARTICLE {"url":"/zia/step-by-step-endpoint-dlp","lastmod":"2026-12-18T09:07Z","nid":"1463211"} -->
 ## Step-by-Step Configuration Guide for Zscaler Endpoint DLP
 
 - Source: https://help.zscaler.com/zia/step-by-step-endpoint-dlp
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Endpoint Data Loss Prevention > Step-by-Step Configuration Guide for Zscaler Endpoint DLP
-- Last modified: 2026-10-08T10:36Z
+- Last modified: 2026-12-18T09:07Z
 - Summary: A high-level overview of how to use Zscaler Endpoint Data Loss Prevention (DLP) to prevent data loss on endpoints.
 
 This guide takes you through the configuration steps you need to complete to begin using Zscaler Endpoint Data Loss Prevention (DLP) for your organization. Because Endpoint DLP integrates with Zscaler Client Connector, you can set up and configure Endpoint DLP policies before pushing those policies to Zscaler Client Connector. To learn more, see the [Step-by-Step Configuration Guide for Zscaler Client Connector](https://help.zscaler.com/client-connector/step-step-configuration-guide-zscaler-client-connector).
@@ -13593,8 +10476,24 @@ To configure Zscaler Endpoint DLP, complete the following steps:
 - Virtual desktop infrastructure (VDI) support:
   - VMware vSphere-hosted VDI
   - Amazon WorkSpaces VDI
-- To ensure that [Endpoint Data Scan](https://help.zscaler.com/zia/about-endpoint-data-scan) properly scans all the endpoints connected to your organization's traffic, you must place the following URLs on [the allowlist](https://help.zscaler.com/zia/adding-urls-allowlist):
-  - URLs to Add to the Allowlist
+  - VDI multi-session environments (requires Zscaler Client Connector for VDI 1.8.0.2 or later)
+    - Limitations in VDI multi-session environments
+  - To ensure that [Endpoint Data Scan](https://help.zscaler.com/zia/about-endpoint-data-scan) properly scans all the endpoints connected to your organization's traffic, you must place the following URLs on [the allowlist](https://help.zscaler.com/zia/adding-urls-allowlist):
+    - URLs to Add to the Allowlist
+
+When using Endpoint DLP in VDI multisession environments, keep the following limitations in mind:
+
+- The Data Protection and Notification tabs in Zscaler Client Connector are not available. As a result, users cannot:
+  - Stop the Endpoint DLP service
+  - Start exemption mode
+  - Manually update the latest DLP policy
+  - View notification history
+- Endpoint Data Scan is not available.
+- Device Trust Level and Network Awareness aren't supported in Endpoint DLP rule criteria.
+- Logged-in users are not reported as part of Device Investigation.
+- Additional limitations:
+  - End User Notifications and the Confirm action are not supported for Inline Web DLP policy rules.
+  - Anti-tampering is not supported.
 
 - endpoints.prod.us-east-1.m0.dataprotection.zscaler.net
 - endpoints.prod.us-east-1.w1.dataprotection.zscaler.net
@@ -15182,13 +12081,13 @@ After configuring GPO to push the cross-realm trust to your users, complete the 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/troubleshooting-saml","lastmod":"2026-07-13T21:06Z","nid":"1399651"} -->
+<!-- ZS-ARTICLE {"url":"/zia/troubleshooting-saml","lastmod":"2026-12-14T14:45Z","nid":"1399651"} -->
 ## Troubleshooting SAML
 
 - Source: https://help.zscaler.com/zia/troubleshooting-saml
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > SAML & SCIM > Troubleshooting SAML
-- Last modified: 2026-07-13T21:06Z
+- Last modified: 2026-12-14T14:45Z
 - Summary: Troubleshooting information and guidelines on browser settings and the SAML authentication error codes.
 
 This article provides some troubleshooting information and guidelines about the SAML authentication error codes. To learn more about SAML, see [Understanding SAML](https://help.zscaler.com/zia/understanding-saml). To configure SAML, see [Configuring SAML.](https://help.zscaler.com/zia/configuring-saml)
@@ -15276,7 +12175,7 @@ When a SAML authentication request fails, SAML error codes are displayed in the 
 | 0xE5507 | An invalid SAML response was received. | Retry after a few seconds. If the error persists, contact Zscaler Support. |
 | 0xE5508 | An invalid SAML response was received. | Retry after a few seconds. If the error persists, contact Zscaler Support. |
 | 0xE5509 | The SAML response was tampered with. | An IdP issue, or the SAML response was corrupted. |
-| 0xE550A | If the IdP supports passing RelayState arguments as part of the sign on URI, this error code appears when the URI that the IdP is using to obtain the SAML assertion doesn't point to the correct SAML context on the Customer Assertion Service (which is the Zscaler Central Authority (CA)). | Check that the relay state is being sent in the SAML response (sometimes, this happens when REDIRECT binding is configured, instead of POST binding). Also, check the relying party SAML 2.0 SSO service URI. Ensure that the URI points to the respective organization’s Org-ID on the sso_upd page as shown in the following example: https://login.zscalerbeta.net/sso_upd/3817660 In the example, 3817660 is the Org-ID of safemarch.net on the zscalerbeta.net cloud. To see the organization ID, log in to the Zscaler Admin Console and go to **Administration** > **Account Management** > **Organization**. |
+| 0xE550A | If the IdP supports passing RelayState arguments as part of the sign on URI, this error code appears when the URI that the IdP is using to obtain the SAML assertion doesn't point to the correct SAML context on the Customer Assertion Service (which is the Zscaler Central Authority (CA)). | Check that the relay state is being sent in the SAML response (sometimes, this happens when REDIRECT binding is configured, instead of POST binding). Also, check the relying party SAML 2.0 SSO service URI. Ensure that the URI points to the respective organization’s Org-ID on the sso_upd page as shown in the following example: https://login.zscalerbeta.net/sso_upd/3817660 In the example, 3817660 is the Org-ID of safemarch.net on the zscalerbeta.net cloud. To see the organization ID, log in to the Zscaler Admin Console and go to **Administration** > **Organization**>**General Information**. |
 | 0xE550B | The relay state wasn't present in the SAML response, or the relay state is invalid. | Check if the relay state is being sent in the SAML response (sometimes, this happens when REDIRECT binding is configured, instead of POST binding), or check if the response that was sent through Zscaler didn't send the request. |
 | 0xE550C | The request is too old and has timed out. | Retry after a few seconds. If the error persists, contact Zscaler Support. |
 | 0xE550D | A transient cloud issue. | Retry after a few seconds. If the error persists, contact Zscaler Support. |
@@ -15501,177 +12400,6 @@ The following are the tunnel data types and their filters:
   - All
   - GRE
   - IPSec
-- **VPN Credential**: Use this filter to view metrics associated with a specific [VPN credential](https://help.zscaler.com/zia/about-vpn-credentials). The default option for this filter is **All**. You can search for specific VPN credentials.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/tunnel-insights-logs-columns","lastmod":"2026-12-04T14:05Z","nid":"1401061"} -->
-## Tunnel Insights Logs: Columns
-
-- Source: https://help.zscaler.com/zia/tunnel-insights-logs-columns
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Insights > Logs > Tunnel Insights Logs: Columns
-- Last modified: 2026-12-04T14:05Z
-- Summary: Information on the different columns in the Tunnel Insights Logs page in the Zscaler Admin Console.
-
-You can customize your tunnel logs using the columns. To learn more about logs, see [About Insights Logs](https://help.zscaler.com/zia/about-insights-logs).
-
-Following are the tunnel columns you can select:
-
-- **Authentication Algorithm**: The authentication algorithm used for IPSec Phase 1 and Phase 2. The following states appear under this column:
-  - HMAC-MD5
-  - HMAC-SHA
-  - HMAC-SHA-256
-  - HMAC-SHA-384
-  - HMAC-SHA-512
-  - DES-MAC
-  - KPDK
-- **Authentication Type**: The method IPSec peers use to authenticate each other. The following methods appear under this column:
-  - PSK
-  - DSS Signature
-  - RSA Signature
-  - RSA Encryption
-  - RSA Rev
-- **Cipher Protocol**: The cipher protocol used by the tunnel (i.e., TLS or DTLS).
-- **Cipher**: The ciphers used for the control and data channel of the tunnel.
-- **Cloud Connector Instance**: The specific Zscaler software instance from which you want to view the tunnel logs.
-- **Service Location**: The service location associated with the tunnel.
-- **Encryption Algorithm**: The encryption algorithm used to encrypt handshakes (IPSec Phase 1) and data (IPSec Phase 2). The following algorithms appear under this column:
-  - DES-IV64
-  - DES
-  - 3DES
-  - RC5
-  - IDEA
-  - CAST
-  - Blowfish
-  - 3IDEA
-  - DES-IV32
-  - RC4
-  - NULL
-  - AES
-  - Twofish
-- **Event Time**: The date and time the event occurred.
-- **Extranet Name**: The extranet name configured for your organization.
-- **Event Reason**: The reason that the status change occurred for a tunnel. The following reasons appear under this column:
-  - Lifetime expired
-  - PSK not found
-  - PSK mismatch
-  - Invalid proposal
-  - DPD timeout
-  - Timeout
-  - Org excluded from DC
-- **IKE Phase 2 SPI**: The Security Parameter Index (SPI) for the IKE SA established in Phase 2.
-- **Initiator Cookie**: The initiator's cookie value used during the IPSec IKE Phase 1 message exchange.
-- **IPSec Protocol**: Protocols used in establishing the IPSec VPN tunnel.
-  - None
-  - AH
-  - ESP
-  - ISAKMP
-  - IPComp
-- **Keep-Alive Packets**: The keep-alive packet ensures that the SSL VPN connection remains open even when the device is inactive.
-- **Location**: The [location](https://help.zscaler.com/zia/about-locations) associated with the tunnel.
-- **Life Bytes**: The total number of life bytes that is transmitted over an IPSec SA before it expires.
-- **Logged Time**: The date and time the event was logged.
-- **Log Type**: The type of tunnel logs. The following types appear under this column:
-  - **Sample**: Logs regarding data activity through the tunnel. Applies to both GRE and IPSec.
-  - **IPSec Phase 1**: Logs containing details for IPSec Phase 1 negotiation. Applies to IPSec only.
-  - **IPSec Phase 2**: Logs containing details for IPSec Phase 2 negotiation. Applies to IPSec only.
-  - **Tunnel Event**: Logs indicating status changes or failure events. Applies to both GRE and IPSec.
-- **Policy Direction**: The direction in which the IPSec Phase 2 policies (allowed subnets/ports/protocols) are proposed. The following directions appear under this column:
-  - **Inbound**: From the organization's IPSec gateway to Zscaler.
-  - **Outbound**: From Zscaler to the organization's IPSec gateway.
-- **P2 Policy Dest IP - Start**: The start destination IP address specified in the IPSec Phase 2 policy proposal.
-- **P2 Policy Dest IP - End**: The end destination IP address specified in the IPSec Phase 2 policy proposal.
-- **P2 Policy Src IP - Start**: The start source IP address specified in the IPSec Phase 2 policy proposal.
-- **P2 Policy Src IP - End**: The end source IP address specified in the IPSec Phase 2 policy proposal.
-- **P2 Policy Src Port - Start**: The start source port number specified in the IPSec Phase 2 policy proposal.
-- **P2 Policy Dest Port - End**: The end destination port number specified in the IPSec Phase 2 policy proposal.
-- **P2 Policy Protocol**: The protocol specified in the IPSec Phase 2 policy proposal. The following protocols appear under this column:
-  - Any
-  - TCP
-  - UDP
-  - ICMP
-- **Received Bytes**: The total bytes of data Zscaler received through the tunnel from the organization in the one-minute sample interval.
-- **Received Packets**: The total number of packets Zscaler received through the tunnel from the organization in the one-minute sample interval.
-- **Responder Cookie**: The responder's cookie value used during the IPSec IKE Phase 1 message exchange.
-- **Sent Bytes**: The total bytes of data Zscaler sent through the tunnel to the organization in the one-minute sample interval.
-- **Sent Packets**: The total number of packets Zscaler sent through the tunnel to the organization in the one-minute sample interval.
-- **Session ID**: A cryptographically generated random number that is unique per tunnel.
-- **Tunnel Destination IP**: The VPN or GRE VIP that the tunnel is destined to.
-- **Tunnel Destination Port**: The destination port number of the tunnel.
-- **Tunnel Lifetime**: The time after an IKE expires for the IPSec VPN tunnel.
-- **Tunnel Source IP**: The source IP address from which the tunnel is initiated.
-- **Tunnel Source Port**: The port number from which the tunnel is initiated.
-- **Tunnel Status**: The status of the tunnel. The following states appear under this column:
-  - IPSec tunnel is up
-  - IPSec tunnel is down
-  - IPSec tunnel is renegotiated
-  - Phase 1 is down
-  - Phase 2 is down
-  - Error while establishing Phase 1
-  - Error while establishing Phase 2
-  - None
-
-The tunnel status **None** indicates that there is no change to the status of the tunnel from the last known status. Any change in the status is indicated by the respective tunnel status value.
-
-- **Tunnel Type**: The type of networking tunnel. The following types appear under this column:
-  - GRE
-  - IPSec IKEv1
-  - IPSec IKEv2
-- **Vendor ID**: The vendor associated with the tunnel. The following vendors appear under this column:
-  - Cisco
-  - Juniper
-  - strongSwan
-  - Shrew Soft
-  - Aruba
-  - Check Point
-  - QuickSec
-  - SonicWall
-- **VPN Credential**: The [VPN credential](https://help.zscaler.com/zia/about-vpn-credentials) associated with the IPSec VPN tunnel.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/tunnel-insights-logs-filters","lastmod":"2026-12-03T19:51Z","nid":"1401056"} -->
-## Tunnel Insights Logs: Filters
-
-- Source: https://help.zscaler.com/zia/tunnel-insights-logs-filters
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Insights > Logs > Tunnel Insights Logs: Filters
-- Last modified: 2026-12-03T19:51Z
-- Summary: Information on the different filters in the Tunnel Insights Logs page in the Zscaler Admin Console.
-
-Filters define the traffic information that you view in your Tunnel Insights Logs. To learn more about logs, see [About Insights Logs](https://help.zscaler.com/zia/about-insights-logs).
-
-Certain filters, like**Users**, **Departments**, **Locations**, and others, support the selection of multiple values. For these, you can select up to 200 values in a single filter. You can also choose to include or exclude the selected values. Also, certain filters support additional operators (i.e., Does Not Contain, Does Not Start With, Does Not End With, Is Null, Is Not Null) for filters that perform string match, like **Threat Category** and others.
-
-Following are the tunnel log filters you can select:
-
-- **Extranet Name**: Use this filter to view the metrics associated with a specific extranet name. The default option for this filter is **Any**. You can search for a specific name.
-- **Location**: Use this filter to view metrics associated with a specific [location](https://help.zscaler.com/zia/about-locations). The default option for this filter is **All**. Select **Hide Deleted**if you want to remove deleted locations from the list. Click **Select All** to select all the configured locations. You can search for specific locations.
-- **Location Group**: Use this filter to view metrics associated with a specific [location group](https://help.zscaler.com/zia/about-location-groups). The default option for this filter is **None**. You can search for specific location groups.
-- **Location Type**: Use this filter to view transactions associated with a specific location type. The default option for this filter is **None**. The following location types appear under this filter:
-  - Corporate User Traffic Group
-  - Guest Wifi Group
-  - IoT Traffic Group
-  - Server Traffic Group
-  - Unassigned Locations
-  - Workload Traffic Group
-- **Tunnel Destination IP**: Use this filter to view metrics associated with a destination IP address. If you want to filter by multiple IP addresses, you can enter:
-  - individual IP addresses separated by commas (e.g., 192.0.2.0, 192.0.2.1)
-  - a range of IP addresses (e.g., 192.0.2.0-192.0.2.100)
-  - a subnet mask (e.g., 192.0.2.0/24)
-- **Tunnel Source IP**: Use this filter to view metrics associated with a source IP address. If you want to filter by multiple IP addresses, you can enter:
-  - individual IP addresses separated by commas (e.g., 192.0.2.0, 192.0.2.1)
-  - a range of IP addresses (e.g., 192.0.2.0-192.0.2.100)
-  - a subnet mask (e.g., 192.0.2.0/24)
-- **Tunnel Type**: Use this filter to view metrics based on different types of tunnels. The default option for this filter is **All**. You can search for a specific tunnel type. The following types appear under this filter:
-  - All
-  - Extranet
-  - GRE
-  - IPSec
-  - Z-Tunnel 2.0
 - **VPN Credential**: Use this filter to view metrics associated with a specific [VPN credential](https://help.zscaler.com/zia/about-vpn-credentials). The default option for this filter is **All**. You can search for specific VPN credentials.
 <!-- /ZS-ARTICLE -->
 
@@ -15960,4 +12688,3526 @@ The following table is a quick reference guide:
 | Advanced DLP Private Service Edge per Cluster | 2 | 2 | 2–4 |
 
 Contact your Zscaler Sales representative for further details on appropriate sizing.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/understanding-assets-report-assets-with-incidents","lastmod":"2026-11-30T03:43Z","nid":"1401971"} -->
+## Understanding the Assets Report: Assets with Incidents
+
+- Source: https://help.zscaler.com/zia/understanding-assets-report-assets-with-incidents
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > SaaS Security > Understanding the Assets Report: Assets with Incidents
+- Last modified: 2026-11-30T03:43Z
+- Summary: Information about the Assets with Incidents page, which is part of the Assets Report. It provides a comprehensive view for each selected application and tenant in the main report page.
+
+When you click to further analyze an application or tenant in the main [Assets Report](https://help.zscaler.com/zia/saas-assets-report) page, you are redirected to the Assets with Incidents page, which provides a comprehensive view of each selected application and tenant. The filters are preset to the application or tenant, and time frame you choose to further analyze, but you can click **Clear** to reset the filtersat any time. You can also go back to the main Assets Report page by clicking the **SaaS Security Assets**link next to the page's title.
+
+For GitLab and Bitbucket, file-deletion behavior differs from other apps. Deleting a file from the repository does not remove the file from the Assets with Incidents page. The original asset entry remains visible, and the delete event is logged as a new transaction in [SaaS Security Insights Logs](https://help.zscaler.com/zia/about-saas-security-insights-logs). The delete transaction is not linked to the original asset because its File ID and File Source Location differ from the original file.
+
+To view your assets with incidents:
+
+1. Select the individual **Application** you’d like to analyze.
+2. Select which **Tenant** you’d like to analyze. You can choose **All Tenants** or specific ones. You can also search for tenants.
+3. Select to view a **Current Scan**, a **Previous Scan**, or **All Scans**.
+4. Select to view the scans for a particular time frame. You can choose to view scans for the current day, the current week, the last 24 hours, the last 7 days, or choose a custom time frame.
+5. Once you select your **Application**, **Tenant**, **Scan**, and scan time, click **Apply** to update the page with your selections. You can click **Reset** at any time.
+6. You can export the data.
+
+[Image: The filters and export button in the Assets with Incidents page, which is part of the SaaS Assets Report]
+
+## Collaboration Applications and Tenants
+
+The following tabs and advanced filters appear on your generated page:
+
+- Messages
+- Senders
+- Show Advanced Filters
+
+## CRM Applications and Tenants
+
+The following tabs and advanced filters appear on your generated page:
+
+- Objects
+- Owners
+- Collaborators
+- Show Advanced Filters
+
+## Email Applications and Tenants
+
+The following tabs and advanced filters appear on your generated page:
+
+- Email Messages
+- Senders
+- Recipients
+- Show Advanced Filters
+
+## File Sharing Applications and Tenants
+
+The following tabs and advanced filters appear on your generated page:
+
+- Files
+- Owners
+- Collaborators
+- Show Advanced Filters
+
+## Gen AI Applications and Tenants
+
+The following tabs and advanced filters appear on your generated page:
+
+- Messages
+- Senders
+- Show Advanced Filters
+
+## ITSM Applications and Tenants
+
+The following tabs and advanced filters appear on your generated page:
+
+- Objects
+- Owners
+- Collaborators
+- Show Advanced Filters
+
+## Source Code Repository Applications and Tenants
+
+The following tabs and advanced filters appear on your generated page:
+
+- Objects
+- Owners
+- Collaborators
+- Show Advanced Filters
+
+## Public Cloud Storage Applications and Tenants
+
+To enable Amazon S3, Google Cloud Platform, and Microsoft Azure for your organization, contact your Zscaler Account team.
+
+The following tabs and advanced filters appear on your generated page:
+
+- Objects
+- Owners
+- Collaborators
+- Show Advanced Filters
+
+You can select to view one of the following tiles:
+
+- Messages with Incidents Matching a Rule
+- Messages with DLP Violation
+- Messages with Malware
+- Messages with External Collaborators
+- Externally Sent Messages with DLP Violation
+- Quarantined Messages
+
+See image.
+
+Each tile has the following columns:
+
+- **File Name**: The name of the file.
+- **Message ID**: The message ID of the file.
+- **Last Scan Time**: The last time, by time and date, a file was scanned. You can sort this column.
+- **File MD5**: The MD5 hash of the file.
+- **File Size**: The size of the file.
+- **Workspace Name**: The workspace name for the collaboration application.
+- **Internal Recipients**: The recipients within your organization.
+- **External Recipients**: Therecipients outside your organization.
+- **Run ID**: The ID of the run. A run is when a scan is stopped and started. Every run is identified and tracked with a run ID.
+- **Collaboration Scope**: The collaboration scope and permissions for the SaaS application tenant files (e.g., External Collaborators - Edit). This column is currently only available for MS Teams.
+- **Remediation Action**: You can take the following remediation actions when you click on the ellipsis:
+  - **View Scan History**: You can view the scan history. You'll be redirected to the [SaaS Security Insights Logs](https://help.zscaler.com/zia/saas-security-insights-logs) page.
+  - **Quarantine**: You can quarantine a message or file that is malware-reported, with incidents, or DLP violations.
+  - **Remove**: You can permanently remove a message or file that is quarantined, malware-reported, with incidents, or DLP violations. When you select **Quarantine** or **Remove** as a remediation action, it appears as a separate incident entry. The new entry has the most current Last Scan Time value, and the Action category is updated to reflect the remediation action you selected.
+  - **Restore**: You can restore a quarantined message or file that is malware-reported, with incidents, or DLP violations (for Slack only).
+- **File Type**: The type of file (e.g., CSV, TXT, etc.).
+- **Severity**: The severity level of the incidents detected by the Data at Rest Scanning DLP policy.
+- **Shared Channel Hostname**: The hostname of the Slack, Webex Teams, Microsoft Teams, or Zoom shared channel.
+- **Channel Name**: The name of the Slack, Webex Teams, Microsoft Teams, or Zoom channel.
+- **SHA**: The secure hash algorithm (SHA).
+- **Sender**: The sender of the file.
+- **Scan ID**: The ID of a scan. Every scan that is defined in the Historic Scan Configuration has a unique identifier associated with it.
+- **Non-Provisioned Owner**: The file owners (inside or outside your organization) that are not provisioned to the Internet & SaaS (ZIA) services.
+
+When a non-provisioned file owner within your organization is later provisioned to the Internet & SaaS services, the service begins to log the file owner under the **User**column.
+
+- **Owner**: The owner of the file.
+- **DLP Dictionary**: The [DLP dictionary](https://help.zscaler.com/zia/about-dlp-dictionaries) that was triggered.
+- **DLP Engine**: The [DLP engine](https://help.zscaler.com/zia/about-dlp-engines) that was detected.
+- **Document Type**: The type of document uploaded or downloaded during the transaction.
+- **Rule Name**: The name of the rule that triggered the session or aggregated sessions.
+- **Advanced Threat Category**: The detected viruses and spyware for a specific advanced threat category (e.g., Trojan).
+- **Threat Super Category**: The detected viruses and spyware for a specific super threat category (i.e., Malware, Sandbox, Spyware, and Virus).
+- **Policy Type**: The type of policy that took action (e.g., DLP).
+- **Download Time**: The download time, in milliseconds, of the file.
+- **Threat Name**: The name of the threat.
+- **Action**: The Data at Rest Scanning DLP policy rule action.
+- **Label**: The Microsoft Information Protection (MIP) label applied to the asset.
+- **Accessibility Flag**: A multivalue flag that provides the accessibility information of the asset.
+  - **Accessible by MS Copilot**: Indicates if the asset is accessible by Microsoft Copilot.
+
+Hover over the **Column Menu** icon on the top right of the table to customize these columns. You can select and deselect the ones you want to view or hide on the page. You can also arrange them in the order you want to view them. You can search for columns.
+
+[Image: The Column Menu for the Messages tab in the Collaboration app category in the Assets with Incidents page]
+
+For each email message, you can click **See Scan History**; you're redirected to the [SaaS Security Insights Logs](https://help.zscaler.com/zia/saas-security-insights-logs) page.
+
+[Image: The Messages tab in the Collaboration app category]
+
+You can select to view one of the following tiles:
+
+- Senders Affected with Incidents Matching a Rule
+- Senders of Messages with DLP Violations
+- Senders of Messages with Malware
+
+See image.
+
+Each tile has the following columns:
+
+- **Sender**: The sender of the message.
+- **Number of Messages with Incidents**: The number of messages that contain incidents.
+
+You can click on a number, and the **Messages with Incidents - Senders** window appears for that particular owner. In the **Messages with Incidents - Owners window**, the columns shown are the same ones in the **Senders** tab.
+
+Hover over the **Column Menu** icon on the top right of the table to customize these columns by checking and unchecking the ones you want to view or hide on the page and arranging them in the order you want to view them. You can also search for columns. You can export the list.
+
+- **Number of External Recipients**: The number of recipients outside your organization.
+- **Number of Internal Recipients**: The number of recipients within your organization.
+
+Hover over the **Column Menu** icon on the top right of the table to customize these columns. You can select and deselect the ones you want to view or hide on the page. You can also arrange them in the order you want to view them. You can search for columns.
+
+[Image: The Column Menu for the Senders tab in the Collaboration app category in the Assets with Incidents page]
+
+[Image: The Senders tab in the Collaboration app category]
+
+You can add advanced filters to tailor certain fields with your specific searches. For example, you might want to filter your page to include a specific file name; in that case, you can add the advanced filter **File Name** and include the operator **Equals**. You can also select or add other operators to your fields:
+
+- Equals
+- Ends with
+- Starts with
+- Contains
+- Does not equal
+- Does not start with
+- Does not end with
+- Does not contain
+
+You can add or remove multiple advanced filters, and you can select, add, or remove operators to best tailor your filtering. Click **Apply** to update the page to reflect your filters or **Reset** to start over.
+
+See image.
+
+The following are the advanced filters you can use:
+
+- **Number of Internal Recipients**: The recipients within your organization.
+- **Number of External Recipients**: The number of recipients outside your organization.
+- **Internal Recipients**: The recipients within your organization.
+- **File Name**: The name of the file.
+- **External Recipients**: The recipients outside your organization.
+- **File MD5**: The MD5 hash of the file.
+- **File Size**: The size of the file.
+- **Channel Name**: The name of the Slack, Webex Teams, Microsoft Teams, or Zoom channel.
+- **Collaboration Message**: The message that was collaborated on.
+- **Shared Channel Hostname**: The hostname of the Slack, Webex Teams, Microsoft Teams, or Zoom shared channel.
+- **SHA**: The secure hash algorithm (SHA).
+- **Sender Name**: The sender of the file.
+- **Action**: The Data at Rest Scanning DLP policy rule action.
+- **Severity**: The severity level of the incidents detected by the Data at Rest Scanning DLP policy.
+- **Advanced Threat Category**: The detected viruses and spyware for a specific advanced threat category (e.g., Trojan).
+- **Threat Super Category**: The detected viruses and spyware for a specific super threat category (i.e., Malware, Sandbox, Spyware, and Virus).
+- **Scan Time**: The amount of time, in milliseconds, the Data at Rest Scanning policy took to scan content within the tenant.
+- **Document Type**: The type of document uploaded or downloaded during the transaction.
+- **Download Time**: The download time, in milliseconds, of the file.
+- **Threat Name**: The name of the threat.
+- **Owner Name**: The owner of the account where the questionable message is located. It can be a sender (DLP) or a recipient (Malware).
+- **DLP Engine**: The [DLP engine](https://help.zscaler.com/zia/about-dlp-engines) that was detected.
+- **DLP Dictionary**: The [DLP dictionary](https://help.zscaler.com/zia/about-dlp-dictionaries) that was triggered.
+- **Label**: The Microsoft Information Protection (MIP) label applied to the asset.
+- **Accessibility Flag**: A multivalue flag that provides the accessibility information of the asset.
+  - **Accessible by MS Copilot**: Indicates if the asset is accessible by Microsoft Copilot.
+
+[Image: The Advanced Filters section in the Assets with Incidents page]
+
+You can select to view one of the following tiles:
+
+- Messages with Incidents Matching a Rule
+- Messages with DLP Violation
+- Messages with Malware
+
+See image.
+
+Each tile has the following columns:
+
+- **Bot Name**: The name of the bot that triggered a DLP response.
+- **Component**: The name of the component (i.e., file or message).
+- **File Name**: The name of the file.
+- **Message ID**: The message ID of the file.
+- **Last Scan Time**: The last time, by time and date, a file was scanned. You can sort this column.
+- **File MD5**: The MD5 hash of the file.
+- **File Size**: The size of the file.
+- **File Type**: The type of file (e.g., CSV, TXT, etc.).
+- **Sender Type**: The type of sender (i.e., bot, system, or user).
+- **Severity**: The severity level of the incidents detected by the Data at Rest Scanning DLP policy.
+- **Run ID**: The ID of the run. A run is when a scan is stopped and started. Every run is identified and tracked with a run ID.
+- **Remediation Action**: You can take the following remediation action when you click on the ellipsis:
+  - **View Scan History**: You can view the scan history. You'll be redirected to the [SaaS Security Insights Logs](https://help.zscaler.com/zia/saas-security-insights-logs) page.
+- **Scan ID**: The ID of a scan. Every scan that is defined in the Historic Scan Configuration has a unique identifier associated with it.
+- **Non-Provisioned Owner**: The file owners (inside or outside your organization) that are not provisioned to the Internet & SaaS services.
+
+When a non-provisioned file owner within your organization is later provisioned to the Internet & SaaS services, the service begins to log the file owner under the **User**column.
+
+- **Owner**: The owner of the file.
+- **DLP Dictionary**: The [DLP dictionary](https://help.zscaler.com/zia/about-dlp-dictionaries) that was triggered.
+- **DLP Engine**: The [DLP engine](https://help.zscaler.com/zia/about-dlp-engines) that was detected.
+- **Document Type**: The type of document uploaded or downloaded during the transaction.
+- **Rule Name**: The name of the rule that triggered the session or aggregated sessions.
+- **Advanced Threat Category**: The detected viruses and spyware for a specific advanced threat category (e.g., Trojan).
+- **Threat Super Category**: The detected viruses and spyware for a specific super threat category (i.e., Malware, Sandbox, Spyware, and Virus).
+- **Policy Type**: The type of policy that took action (e.g., DLP).
+- **Download Time**: The download time, in milliseconds, of the file.
+- **Threat Name**: The name of the threat.
+- **Action**: The Data at Rest Scanning DLP policy rule action.
+
+Hover over the **Column Menu** icon on the top right of the table to customize these columns. You can select and deselect the ones you want to view or hide on the page. You can also arrange them in the order you want to view them. You can search for column names.
+
+[Image: This image shows the Gen AI Messages Tab Column menu]
+
+[Image: This image shows the Gen AI Messages tab.filters]
+
+You can select to view one of the following tiles:
+
+- Senders Affected with Incidents Matching a Rule
+- Senders of Messages with DLP Violations
+- Senders of Messages with Malware
+
+See image.
+
+Each tile has the following columns:
+
+- **Sender**: The sender of the message.
+- **Number of Messages with Incidents**: The number of messages that contain incidents.
+
+You can click on a number, and the **Messages with Incidents - Senders** window appears for that particular sender.
+
+Hover over the **Column Menu** icon on the top right of the table to customize these columns. You can select and deselect the ones you want to view or hide on the page. You can search for columns.
+
+[Image: This image shows the Gen AI Senders tab.]
+
+You can add advanced filters to tailor certain fields with your specific searches. For example, you might want to filter your page to include a specific file name; in that case, you can add the advanced filter **File Name** and include the operator **Equals**. You can also select or add other operators to your fields:
+
+- Equals
+- Ends with
+- Starts with
+- Contains
+- Does not equal
+- Does not start with
+- Does not end with
+- Does not contain
+
+You can add or remove multiple advanced filters, and you can select, add, or remove operators to best tailor your filtering. Click **Apply** to update the page to reflect your filters or **Reset** to start over.
+
+See image.
+
+The following are the advanced filters you can use:
+
+- **Action**: The Data at Rest Scanning DLP policy rule action.
+- **Advanced Threat Category**: The detected viruses and spyware for a specific advanced threat category (e.g., Trojan).
+- **Bot Name**: The name of the bot that triggered the DLP response.
+- **DLP Dictionary**: The [DLP dictionary](https://help.zscaler.com/zia/about-dlp-dictionaries) that was triggered.
+- **DLP Engine**: The [DLP engine](https://help.zscaler.com/zia/about-dlp-engines) that was detected.
+- **Document Type**: The type of document uploaded or downloaded during the transaction.
+- **Download Time**: The download time, in milliseconds, of the file.
+- **File Name**: The name of the file.
+- **File MD5**: The MD5 hash of the file.
+- **File Size**: The size of the file.
+- **Message ID**: The message ID of the file.
+- **Owner Name**: The owner of the account where the questionable message is located. It can be a sender (DLP) or a recipient (Malware).
+- **Scan Time**: The amount of time, in milliseconds, the Data at Rest Scanning policy took to scan content within the tenant.
+- **Sender Type**: The name of the sender (i.e., bot, system, or user).
+- **Severity**: The severity level of the incidents detected by the Data at Rest Scanning DLP policy.
+- **Tenant**: The name of the SaaS application tenant.
+- **Threat Name**: The name of the threat.
+- **Threat Super Category**: The detected viruses and spyware for a specific super threat category (i.e., Malware, Sandbox, Spyware, and Virus).
+
+[Image: This image shows the advanced filters]
+
+You can select to view one of the following tiles:
+
+- Objects with Incidents Matching a Rule
+- Objects with DLP Violation
+- Objects with Malware
+- Objects with External Collaborators
+
+See image.
+
+Each tile has the following columns:
+
+- **Object ID**: The ID of the object.
+- **Object Name**: The name of the object.
+- **Object Type**: The type of object (e.g., report, campaign, dashboard).
+- **File Name**: The name of the suspicious file detected by the Data at Rest Scanning policy.
+- **Scan Time**: The amount of time, in milliseconds, the Data at Rest Scanning policy took to scan content within the tenant
+- **Severity**: The severity level of the incidents detected by the Data at Rest Scanning DLP policy.
+- **Owner**: The owner of the file.
+- **External Collaborators**: The collaborators outside your organization.
+- **Policy Type**: The type of policy that took action (e.g., DLP).
+- **Rule Name**: The name of the rule that triggered the session or aggregated sessions.
+- **DLP Identifier**: The ID number used to search for records. Whenever a DLP rule is hit, and the appropriate alert is configured, an email containing this ID is sent to your auditors.
+- **Document Type**: The type of document uploaded or downloaded during the transaction.
+- **Action**: The Data at Rest Scanning DLP policy rule action.
+- **Threat Name**: The name of the threat.
+- **Public URL**: The public URL used to access a shared file.
+- **Advanced Threat Category**: The detected viruses and spyware for a specific advanced threat category (e.g., Trojan).
+- **Threat Super Category**: The detected viruses and spyware for a specific super threat category (i.e., Malware, Sandbox, Spyware, and Virus).
+- **DLP Dictionary**:The [DLP dictionary](https://help.zscaler.com/zia/about-dlp-dictionaries) that was triggered.
+- **DLP Engine**: The [DLP engine](https://help.zscaler.com/zia/about-dlp-engines) that was detected.
+- **Number of Internal Collaborators**: The number of collaborators within your organization.
+- **Number of External Collaborators**: The number of collaborators outside your organization.
+- **File Modification Time**: The last time, by time and date, a file was modified. You can sort this column.
+- **Internal Collaborators**: The internal collaborators within your organization.
+- **File Size**: The size of the file.
+- **File Path**: The path of the file.
+- **File Type**: The type of file (e.g., CSV, TXT, etc.).
+- **Collaboration Scope**: The collaboration scope and permissions for SaaS application tenant files (e.g., Edit).
+- **Last Scan Time**: The last time, by time and date, a file was scanned. You can sort this column.
+- **Download Time**: The download time, in milliseconds, of the file.
+- **Remediation Action**: You can take the following remediation actions when you click the **Remediation Action** icon:
+  - **Restore:** You can restore a quarantined malware file to its original location provided the file was initially quarantined using the Quarantine Malware action in the DLP Malware policy. This option is currently available only for Salesforce.
+  - **Go to File**: You're redirected to the file in question. This feature is currently available only for Salesforce.
+
+Hover over the **Column Menu** icon on the top right of the table to customize these columns. You can select and deselect the ones you want to view or hide on the page. You can also arrange them in the order you want to view them. You can search for columns.
+
+[Image: The Column Menu for the Objects tab in the CRM app category in the Assets with Incidents page]
+
+[Image: The Objects tab in the CRM app category]
+
+You can select to view one of the following tiles:
+
+- Owners of Files with Incidents Matching a Rule
+- Owners of Files with DLP Violation
+- Owners of Files with Malware
+- Owners of Files with External Collaborators
+
+See image.
+
+Each tile has the following columns:
+
+- **Owner**: The owner of the file.
+- **Number of Files with Incidents**: The number of files that contain incidents.
+
+You can click on a number, and the **Objects with Incidents - Owners** window appears for that particular owner. In the **Objects with Incidents - Owners** window, the columns shown are the same ones in the **Objects** tab.
+
+Hover over the **Column Menu** icon on the top right of the table to customize these columns by checking and unchecking the ones you want to view or hide on the page and arranging them in the order you want to view them. You can also search for columns. You can export the list.
+
+- **Number of External Collaborators**: The number of collaborators outside your organization.
+- **Number of Internal Collaborators**: The number of collaborators within your organization.
+
+Hover over the **Column Menu** icon on the top right of the table to customize these columns. You can select and deselect the ones you want to view or hide on the page. You can also arrange them in the order you want to view them. You can search for columns.
+
+[Image: The Column Menu for the Owners tab in the CRM app category in the Assets with Incidents page]
+
+[Image: The Owners tab in the CRM app category]
+
+You can view the External Collaborators of Files with Incidents Matching a Rule tile.
+
+See image.
+
+The tile has the following columns:
+
+- **External Collaborator**: The collaborator outside your organization.
+- **Number of Files with Incidents**: The number of files that contain incidents.
+
+You can click on a number, and the **Objects with Incidents - Collaborators** window appears for that particular external collaborator. In the **Objects with Incidents - Collaborators** window, the columns shown are the same ones in the **Objects** tab.
+
+Hover over the **Column Menu** icon on the top right of the table to customize these columns by checking and unchecking the ones you want to view or hide on the page and arranging them in the order you want to view them. You can also search for columns. You can export the list.
+
+- **Owners**: The owners of the files.
+
+Hover over the **Column Menu** icon on the top right of the table to customize these columns. You can select and deselect the ones you want to view or hide on the page. You can also arrange them in the order you want to view them. You can search for columns.
+
+[Image: The Column Menu for the Collaborators tab in the CRM app category in the Assets with Incidents page]
+
+[Image: The Collaborators tab in the CRM app category]
+
+You can add advanced filters to tailor certain fields with your specific searches. For example, you might want to filter your page to include a specific thread name; in that case, you can add the advanced filter **File Name** and include the operator **Equals**. You can also select or add other operators to your fields:
+
+- Equals
+- Ends with
+- Starts with
+- Contains
+- Does not equal
+- Does not start with
+- Does not end with
+- Does not contain
+
+You can add or remove multiple advanced filters, and you can select, add, or remove operators to best tailor your filtering. Click **Apply** to update the page to reflect your filters or **Reset** to start over.
+
+See image.
+
+The following are the advanced filters you can use:
+
+- **File Name**: The name of the suspicious file detected by the Data at Rest Scanning policy.
+- **Number of External Collaborators**: The number of collaborators outside your organization.
+- **External Collaborators**: The collaborators outside your organization.
+- **Number of Internal Collaborators**: The number of collaborators within your organization.
+- **Internal Collaborators**: The internal collaborators within your organization.
+- **File MD5**: The MD5 hash of the file.
+- **File Size**: The size of the file.
+- **Collaboration Scope**: The collaboration scope and permissions for SaaS application tenant files (e.g., External Collaborators - Edit).
+- **Object Name**: The name of the object.
+- **Object ID**: The ID of the object.
+- **Object Type**: The type of object (e.g., report, campaign, dashboard).
+- **Action**: The Data at Rest Scanning DLP policy rule action.
+- **Severity**: The severity level of the incidents detected by the Data at Rest Scanning DLP policy.
+- **Advanced Threat Category**: The detected viruses and spyware for a specific advanced threat category (e.g., Trojan).
+- **Threat Super Category**: The detected viruses and spyware for a specific super threat category (i.e., Malware, Sandbox, Spyware, and Virus).
+- **Scan Time**: The amount of time, in milliseconds, the Data at Rest Scanning policy took to scan content within the tenant.
+- **Document Type**: The type of document uploaded or downloaded during the transaction.
+- **Download Time**: The download time, in milliseconds, of the file.
+- **Threat Name**: The name of the threat.
+- **Owner Name**: The owner of the mailbox where the questionable email is located. It can be a sender (DLP) or a recipient (Malware).
+- **DLP Engine**: The [DLP engine](https://help.zscaler.com/zia/about-dlp-engines) that was detected.
+- **DLP Dictionary**: The [DLP dictionary](https://help.zscaler.com/zia/about-dlp-dictionaries) that was triggered.
+- **DLP Identifier**: The ID number used to search for records. Whenever a DLP rule is hit, and the appropriate alert is configured, an email containing this ID is sent to your auditors.
+
+[Image: The Advanced Filters section in the Assets with Incidents page]
+
+You can select to view one of the following tiles:
+
+- Email Messages with Incidents Matching a Rule
+- Email Messages with DLP Violation
+- Email Messages with Malware
+- Externally Sent Email Messages with DLP Violation
+
+See image.
+
+Each tile has the following columns:
+
+- **Document Type**: The type of document uploaded or downloaded during the transaction.
+- **Message ID**: The email message identifier. Every email message has a unique ID. An Exchange or Gmail administrator can log in to their admin portals and search and pull a specific message with this ID if needed.
+- **Thread Name**: The name of the email thread.
+- **Attachments**: The attachments within the email message.
+
+You can click on the attachment, click **View Details**, and the **Attachments for Message**window appears.
+
+In the **Attachments for Message** window, you can view the following columns:
+
+- **File Name**: The name of the email attachment.
+- **File Size**: The size of the email attachment.
+- **File MD5**: The MD5 hash of the email attachment.
+- **File Type**: The type of email attachment (e.g., CSV, TXT, etc.).
+
+Hover over the **Column Menu** icon on the top right of the table to customize these columns by checking and unchecking the ones you want to view or hide on the page and arranging them in the order you want to view them. You can also search for columns.
+
+- **Mail Sent Time**: The time and date the email was sent.
+- **Last Scan Time**: The last time, by time and date, a file was scanned. You can sort this column.
+- **Sender**: The email sender.
+- **Internal Recipients**: The email recipients within your organization.
+- **External Recipients**: The email recipients outside your organization.
+- **Scan Time**: The amount of time, in milliseconds, the Data at Rest Scanning policy took to scan content within the tenant.
+- **Message Size**: The size of the email message.
+- **Severity**: The severity level of the incidents detected by the Data at Rest Scanning DLP policy.
+- **DLP Identifier**: The ID number used to search for records. Whenever a DLP rule is hit, and the appropriate alert is configured, an email containing this ID is sent to your auditors.
+- **Advanced Threat Category**: The detected viruses or spyware.
+- **Threat Super Category**: The detected viruses and spyware for a specific super threat category (i.e., Malware, Sandbox, Spyware, and Virus).
+- **Non-Provisioned Owner**: The mailbox owners (inside or outside your organization) that are not provisioned to the Internet & SaaS services.
+
+When a non-provisioned file owner within your organization is later provisioned to the Internet & SaaS services, the service begins to log the file owner under the **User**column.
+
+- **DLP Dictionary**:The [DLP dictionary](https://help.zscaler.com/zia/about-dlp-dictionaries) that was triggered.
+- **DLP Engine**: The [DLP engine](https://help.zscaler.com/zia/about-dlp-engines) that was detected.
+- **Threat Name**: The name of the threat.
+- **Label**: The Microsoft Information Protection (MIP) label applied to the asset.
+- **Accessibility Flag**: A multivalue flag that provides the accessibility information of the asset.
+  - **Accessible by MS Copilot**: Indicates if the asset is accessible by Microsoft Copilot.
+
+Hover over the **Column Menu** icon on the top right of the table to customize these columns. You can select and deselect the ones you want to view or hide on the page. You can also arrange them in the order you want to view them. You can search for columns.
+
+[Image: Screenshot of the Column Menu for the Email Messages tab in the Email app category in the Assets with Incidents page]
+
+For each email message, you can click **See Scan History**; you're redirected to the [SaaS Security Insights Logs](https://help.zscaler.com/zia/saas-security-insights-logs) page.
+
+[Image: The Email Messages tab in the Email app category]
+
+You can select to view one of the following tiles:
+
+- Senders Affected with Incidents Matching a Rule
+- Senders of Messages with DLP Violations
+- Senders of Messages with Malware
+
+See image.
+
+Each tile has the following columns:
+
+- **Sender**: The email sender.
+- **Number of Email Messages with Incidents**: The number of email messages that contain incidents.
+
+You can click on a number, and the **Email Messages with Incidents - Senders**window appears for that particular sender. In the **Email Messages with Incidents - Senders** window, the columns shown are the same ones in the **Email Messages** tab.
+
+Hover over the **Column Menu** icon on the top right of the table to customize these columns by selecting and deselecting the ones you want to view or hide on the page and arranging them in the order you want to view them. You can also search for columns. You can export the list.
+
+- **Number of External Recipients**: The number of email recipients outside your organization.
+- **Number of Internal Recipients**: The number of email recipients within your organization.
+
+Hover over the **Column Menu** icon on the top right of the table to customize these columns. You can select and deselect the ones you want to view or hide on the page. You can also arrange them in the order you want to view them. You can search for columns.
+
+[Image: The Column Menu for the Senders tab in the Email app category in the Assets with Incidents page]
+
+[Image: The Senders tab in the Email app category]
+
+You can select to view one of the following tiles: External Recipients on Messages with DLP Violations or Users Who Received Messages with Malware.
+
+See image.
+
+Each tile has the following columns:
+
+- **External Recipients**: The email recipients outside your organization.
+- **Number of Email Messages with Incidents**: The number of email messages that contain incidents.
+
+You can click on a number, and the **Email Messages with Incidents - Recipients**window appears for that particular external recipient. In the **Email Messages with Incidents - Recipients** window, the columns shown are the same ones in the **Email Messages** tab.
+
+Hover over the **Column Menu** icon on the top right of the table to customize these columns. You can select and deselect the ones you want to view or hide on the page. You can also arrange them in the order you want to view them. You can search for columns. You can export the list.
+
+- **Senders**: The email senders that sent the email messages with incidents.
+
+Hover over the **Column Menu** icon on the top right of the table to customize these columns. You can select and deselect the ones you want to view or hide on the page. You can also arrange them in the order you want to view them. You can search for columns.
+
+[Image: The Column Menu for the Recipients tab in the Email app category in the Assets with Incidents page]
+
+[Image: The Recipients tab in the Email app category]
+
+You can add advanced filters to tailor certain fields with your specific searches. For example, you might want to filter your page to include a specific thread name; in that case, you can add the advanced filter **Thread Name** and include the operator **Equals**. You can also select or add other operators to your fields:
+
+- Equals
+- Ends with
+- Starts with
+- Contains
+- Does not equal
+- Does not start with
+- Does not end with
+- Does not contain
+
+You can add or remove multiple advanced filters, and you can select, add, or remove operators to best tailor your filtering. Click **Apply** to update the page to reflect your filters or **Reset** to start over.
+
+See image.
+
+The following are the advanced filters you can use:
+
+- **Threat Name**: The name of the threat.
+- **Attachment File Name**: The name of the attached file in the email message.
+- **Attachment File MD5**: The MD5 hash of the attached file.
+- **Message ID**: The email message identifier. Every email message has a unique ID. An Exchange or Gmail administrator can log in to their admin portals and search and pull a specific message with this ID if needed.
+- **Thread Name**: The name of the email thread.
+- **Number of Internal Recipients**: The email recipients within your organization.
+- **Number of External Recipients**: The number of email recipients outside your organization.
+- **Attachment File Size**: The size of the email attachment.
+- **Sender Name**: The email sender.
+- **Internal Recipients**: The email recipients within your organization.
+- **External Recipients**: The email recipients outside of your organization.
+- **Action**: The Data at Rest Scanning DLP policy rule action.
+- **Severity**: The severity level of the incidents detected by the Data at Rest Scanning DLP policy.
+- **Advanced Threat Category**: The detected viruses or spyware.
+- **Threat Super Category**: The detected viruses and spyware for a specific super threat category (i.e., Malware, Sandbox, Spyware, and Virus).
+- **Scan Time**: The amount of time, in milliseconds, the Data at Rest Scanning policy took to scan content within the tenant.
+- **Document Type**: The type of document uploaded or downloaded during the transaction.
+- **Download Time**: The download time, in milliseconds, of the file.
+- **Threat Name**: The name of the threat.
+- **Owner Name**: The owner of the mailbox where the questionable email is located. It can be a sender (DLP) or a recipient (Malware).
+- **DLP Engine**: The [DLP engine](https://help.zscaler.com/zia/about-dlp-engines) that was detected.
+- **DLP Dictionary**:The [DLP dictionary](https://help.zscaler.com/zia/about-dlp-dictionaries) that was triggered.
+- **DLP Identifier**: The ID number used to search for records. Whenever a DLP rule is hit, and the appropriate alert is configured, an email containing this ID is sent to your auditors.
+- **Label**: The Microsoft Information Protection (MIP) label applied to the asset.
+- **Accessibility Flag**: A multivalue flag that provides the accessibility information of the asset.
+  - **Accessible by MS Copilot**: Indicates if the asset is accessible by Microsoft Copilot.
+
+[Image: The Advanced Filters section in the Assets with Incidents page]
+
+You can select to view one of the following tiles:
+
+- Files with Incidents Matching a Rule
+- Files with DLP Violation
+- Files with Malware
+- Files with External Collaborators
+- Publicly Shared Files with DLP Violations
+- Quarantined Files
+
+See image.
+
+Each tile has the following columns:
+
+- **Document Type**: The type of document uploaded or downloaded during the transaction.
+- **File ID**: The ID of the file. For example, if a file is scanned multiple times, an admin can use the file ID to view the scan trail.
+- **File Name**: The name of the suspicious file detected by the Data at Rest Scanning policy.
+- **Last Scan Time**: The last time, by time and date, a file was scanned. You can sort this column.
+- **Last Modified User**: The email address of the user who last modified the file. For Smartsheet, only the user who performed the first activity, from the time of the file scan, is displayed even though the file might have had multiple activities thereafter.
+- **Last Shared User**: The email address of the user who last shared the file. This column does not populate user details for the following applications as it is not supported: For Dropbox, only the user who last modified a shared file is displayed, even if another user shared it and modified it immediately.
+  - Google Drive
+  - Box
+  - ShareFile
+  - Confluence
+  - Smartsheet
+- **Last Shared On**: The date and time when the file was shared. This column does not populate timeline details for the following applications as it is not supported:
+  - Google Drive
+  - ShareFile
+  - Confluence
+  - Smartsheet
+- **File Path**: The path of the file.
+- **Severity of Last Incident**: The severity level of the file's last incidents detected by the Data at Rest Scanning DLP policy.
+- **Owner**: The owner of the file.
+- **External Collaborators**: The collaborators outside your organization.
+- **External Collaborator Group**: The group of collaborators outside your organization with whom the user shares assets. A group can have both internal and external members. Individual members of a group are logged under either Internal Collaborator or External Collaborators, depending upon the type of domain they belong to. A group is classified as an external collaborator group if even one member is an external collaborator, regardless of how many internal members it contains (e.g., 1 external member in a group of 100, where 99 are internal).
+- **Scan Time**: The amount of time, in milliseconds, the Data at Rest Scanning policy took to scan content within the tenant.
+- **File Modification Time**: The last time, by time and date, a file was modified. You can sort this column.
+- **Action**: The Data at Rest Scanning DLP policy rule action.
+- **Remediation Action**: You can take the following remediation actions when you click on the ellipsis: Remediation actions are currently not supported for the Smartsheet application.
+  - **View Scan History**: You can view the scan history. You're redirected to the [SaaS Security Insights Logs](https://help.zscaler.com/zia/saas-security-insights-logs) page.
+  - **Go to File**: You're redirected to the file in question.
+  - **Remove Public Link**: You can remove the file's public link. This option will be grayed out after selecting it.
+  - **Remove Collaborators**: You can remove the file's collaborators. When you select this option, the **Remove Collaborators** window appears, where you can choose from the following options: See image.
+    - **Remove All Collaborators**: Removes all external and internal collaborators of the file.
+    - **Remove All External Collaborators**: Removes all external collaborators of the file.
+    - **Remove Specific External Collaborators**: Remove specific external collaborators from the file. From the **Collaborators** field, select the collaborators you want to remove and click **Done**, then **Remove**.
+  - **Remove Public Link and External Collaborators**: You can remove both the file's public link and the external collaborators.
+  - **Remove**: You can permanently remove a quarantined malware file or a malware reported file.
+  - **Remove Watermark**: You can remove a watermark that was applied to a file via a [watermark profile](https://help.zscaler.com/zia/adding-editing-watermark-profiles). This option is not available for image files.
+  - **Restore**: You can restore a quarantined file to its original location. The subsequent policy scans bypass the restored file until the file is modified. This action is available only for quarantined files.
+  - **Quarantine to User Root Folder**: You can quarantine an incident-reported file to the user's root folder by selecting a Tombstone Template that is used to create a tombstone file that replaces the quarantined file in its original location.
+  - **Restore Most Recent Redacted Version**: You can restore the most recent file to which redaction characters were applied via a redaction profile. Zscaler stores both the original file version and the redacted file version for possible recovery by administrators in the event of any inadvertent file deletions. To learn more, see [About Redaction](https://help.zscaler.com/zia/about-redaction) and [Adding and Editing Redaction Profiles](https://help.zscaler.com/zia/adding-editing-redaction-profiles).
+  - **Admin Quarantine**: An admin can quarantine sensitive files to a specific file location. Users must refer to the Tombstone template for admin contact details to request access to the file. This option is currently available only for Google Drive, Microsoft OneDrive, and Microsoft SharePoint.
+  - **Restore Admin Quarantine**: You can restore a file that was previously quarantined to the admin-specified location.
+  - **Apply MIP Label (SDK)**: You can apply a Microsoft Information Protection (MIP) label to Excel, Word, PPT, and PDF files within MIP onboarded OneDrive and SharePoint tenants. This action is not applicable to files that have had quarantine, redaction, or watermark actions applied previously.
+  - **Apply MIP Label (Metered API)**: You can apply a Microsoft Information Protection (MIP) label to Excel, Word, PPT, and PDF files or override an existing privileged label for OneDrive and SharePoint tenants onboarded with MIP Metered API Labeling. This action is not applicable to files that have had quarantine, redaction, or watermark actions applied previously.
+  - **Remove Internal Sharing Links After Expiry**: You can set a manual expiration period to remove access to a file’s internal shareable links after expiration. This option is currently available only for Google Drive.
+  - **Remove External Sharing Links After Expiry**: You can set a manual expiration period to remove access to a file’s external shareable links after expiration. This option is currently available only for Google Drive.
+  - **Remove Collaborators After Expiry**: You can set a manual expiration period to remove a file’s collaborators after expiration, including collaborator groups after expiration. This option is currently available only for Google Drive.
+  - **Remove Sharing After Expiry**: You can set a manual expiration period to remove access to any shareable links after expiration. This option is currently available only for Google Drive. Manual file expiration dates must meet or exceed the original expiration period. For instance, if a link was initially set to expire in 30 days, the system restricts you from selecting any manual expiration date that falls before that 30-day threshold.
+- **Advanced Threat Category**: The detected viruses or spyware.
+- **Threat Super Category**: The detected viruses and spyware for a specific super threat category (i.e., Malware, Sandbox, Spyware, and Virus).
+- **Non-Provisioned Owner**: The file owners (inside or outside your organization) that are not provisioned to the Internet & SaaS services.
+
+When a non-provisioned file owner within your organization is later provisioned to the Internet & SaaS services, the service begins to log the file owner under the **User**column.
+
+- **File MD5**: The MD5 hash of the file.
+- **Collaboration Scope**: The collaboration scope and permissions for SaaS application tenant files (e.g., Edit).
+- **DLP Dictionary**:The [DLP dictionary](https://help.zscaler.com/zia/about-dlp-dictionaries) that was triggered.
+- **DLP Engine**: The [DLP engine](https://help.zscaler.com/zia/about-dlp-engines) that was detected.
+- **Public URL**: The public URL used to access a shared file.
+- **Download Time**: The download time, in milliseconds, of the file.
+- **Internal Collaborators**: The internal collaborators within your organization.
+- **Internal Collaborator Group**: The group of collaborators within your organization with whom the user shares assets. A group can have both internal and external members. Individual members of a group are logged under either Internal Collaborator or External Collaborators, depending upon the type of domain they belong to.
+- **Number of Internal Collaborators**: The number of collaborators within your organization.
+- **Number of External Collaborators**: The number of collaborators outside your organization.
+- **Rule Name**: The name of the rule that triggered the session or aggregated sessions.
+- **Policy Type**: The type of policy that took action (e.g., DLP).
+- **File Size**: The size of the file.
+- **File Type**: The type of file (e.g., CSV, TXT, etc.).
+- **Threat Name**: The name of the threat.
+- **Label**: The Microsoft Information Protection (MIP) label applied to the asset.
+- **Accessibility Flag**: A multivalue flag that provides the accessibility information of the asset.
+  - **Accessible by MS Copilot**: Indicates if the asset is accessible by Microsoft Copilot.
+
+Hover over the **Column Menu** icon on the top right of the table to customize these columns. You can select and deselect the ones you want to view or hide on the page. You can also arrange them in the order you want to view them. You can search for columns.
+
+[Image: The Column Menu for the Files tab in the File Sharing app category in the Assets with Incidents page]
+
+[Image: The Files tab in the File Sharing app category]
+
+You can select to view one of the following tiles:
+
+- Owners of Files with Incidents Matching a Rule
+- Owners of Files with DLP Violation
+- Owners of Files with Malware
+- Owners of Files with External Collaborators
+- Owners of Publicly Shared Files
+
+See image.
+
+Each tile has the following columns:
+
+- **Owner**: The owner of the file.
+- **Number of Files with Incidents**: The number of files that contain incidents.
+
+You can click on a number, and the **Files with Incidents - Owners**window appears for that particular owner. In the **Files with Incidents - Owners** window, the columns shown are the same ones in the **Files** tab.
+
+Hover over the **Column Menu** icon on the top right of the table to customize these columns by checking and unchecking the ones you want to view or hide on the page and arranging them in the order you want to view them. You can also search for columns. You can export the list.
+
+- **Number of External Collaborators**: The number of collaborators outside your organization.
+- **Number of Internal Collaborators**: The number of collaborators within your organization.
+
+Hover over the **Column Menu** icon on the top right of the table to customize these columns. You can select and deselect the ones you want to view or hide on the page. You can also arrange them in the order you want to view them. You can search for columns.
+
+[Image: The Column Menu for the Owners tab in the File app category in the Assets with Incidents page]
+
+[Image: The Owners tab in the File Sharing app category]
+
+You can view the External Collaborators of Files with Incidents Matching a Ruletile.
+
+See image.
+
+The tile has the following columns:
+
+- **External Collaborator**: The collaborator outside your organization.
+- **Number of Files with Incidents**: The number of files that contain incidents.
+
+You can click on a number, and the **Files with Incidents - Collaborators** window appears for that particular external collaborator. In the **Files with Incidents - Collaborators** window, the columns shown are the same ones in the **Files** tab.
+
+Hover over the **Column Menu** icon on the top right of the table to customize these columns by checking and unchecking the ones you want to view or hide on the page and arranging them in the order you want to view them. You can also search for columns. You can export the list.
+
+- **Owners**: The owners of the files.
+
+Hover over the **Column Menu** icon on the top right of the table to customize these columns. You can select and deselect the ones you want to view or hide on the page. You can also arrange them in the order you want to view them. You can search for columns.
+
+[Image: The Column Menu for the Collaborators tab in the File Sharing app category in the Assets with Incidents page]
+
+[Image: The Collaborators tab in the File Sharing app category]
+
+You can add advanced filters to tailor certain fields with your specific searches. For example, you might want to filter your page to include a specific file name; in that case, you can add the advanced filter **File Name** and include the operator **Equals**. You can also select or add other operators to your fields:
+
+- Equals
+- Ends with
+- Starts with
+- Contains
+- Does not equal
+- Does not start with
+- Does not end with
+- Does not contain
+
+You can add or remove multiple advanced filters, and you can select, add, or remove operators to best tailor your filtering. Click **Apply** to update the page to reflect your filters or **Reset** to start over.
+
+See image.
+
+The following are the advanced filters you can use:
+
+- **File Name**: The name of the suspicious file detected by the Data at Rest Scanning policy.
+- **File ID**: The ID of the file. For example, if a file was scanned multiple times, an admin can use the file ID to view the scan trail.
+- **File Path**: The path of the file.
+- **File MD5**: The MD5 hash of the file.
+- **Number of Internal Collaborators**: The number of collaborators within your organization.
+- **Number of External Collaborators**: The number of collaborators outside your organization.
+- **File Size**: The size of the file.
+- **Collaboration Scope**: The collaboration scope and permissions for SaaS application tenant files (e.g., External Collaborators - Edit).
+- **Internal Collaborators**: The interna collaborators within your organization.
+- **External Collaborators**: The collaborators outside your organization.
+- **External Collaborator Group**: The group of collaborators outside your organization with whom the user shares assets.
+- **Internal Collaborator Group**: The group of collaborators within your organization with whom the user shares assets.
+- **Action**: The Data at Rest Scanning DLP policy rule action.
+- **Severity**: The severity level of the incidents detected by the Data at Rest Scanning DLP policy.
+- **Advanced Threat Category**: The detected viruses or spyware.
+- **Threat Super Category**: The detected viruses and spyware for a specific super threat category (i.e., Malware, Sandbox, Spyware, and Virus).
+- **Scan Time**: The amount of time, in milliseconds, the Data at Rest Scanning policy took to scan content within the tenant.
+- **Last Modified User**: Use this filter to view the records pertaining to the user who last modified the file that triggered the DLP violation. The default option for this filter is **None**.
+- **Last Shared User**: Use this filter to view the records pertaining to the user who last shared the file that triggered the DLP violation. The default option for this filter is **None**.
+- **Document Type**: The type of document uploaded or downloaded during the transaction.
+- **Download Time**: The download time, in milliseconds, of the file.
+- **Threat Name**: The name of the threat.
+- **Owner Name**: The owner of the mailbox where the questionable email is located. It can be a sender (DLP) or a recipient (Malware).
+- **DLP Engine**: The [DLP engine](https://help.zscaler.com/zia/about-dlp-engines) that was detected.
+- **DLP Dictionary**:The [DLP dictionary](https://help.zscaler.com/zia/about-dlp-dictionaries) that was triggered.
+- **DLP Identifier**: The ID number used to search for records. Whenever a DLP rule is hit, and the appropriate alert is configured, an email containing this ID is sent to your auditors.
+- **Label**: The Microsoft Information Protection (MIP) label applied to the asset.
+- **Accessibility Flag**: A multivalue flag that provides the accessibility information of the asset.
+  - **Accessible by MS Copilot**: Indicates if the asset is accessible by Microsoft Copilot.
+
+[Image: The Advanced Filters section in the Assets with Incidents page]
+
+You can select to view one of the following tiles:
+
+- Objects with Incidents Matching a Rule
+- Objects with DLP Violation
+- Objects with Malware
+- Objects with External Collaborators
+
+See image.
+
+Each tile has the following columns:
+
+- **Document Type**: The type of document uploaded or downloaded during the transaction.
+- **Object ID**: The ID of the object.
+- **Object Name**: The name of the object.
+- **Object Type**: The type of object (e.g., report, campaign, dashboard).
+- **File Name**: The name of the suspicious file detected by the Data at Rest Scanning policy.
+- **Scan Time**: The amount of time, in milliseconds, the Data at Rest Scanning policy took to scan content within the tenant
+- **Severity**: The severity level of the incidents detected by the Data at Rest Scanning DLP policy.
+- **Owner**: The owner of the file.
+- **External Collaborators**: The collaborators outside your organization.
+- **Policy Type**: The type of policy that took action (e.g., DLP).
+- **Rule Name**: The name of the rule that triggered the session or aggregated sessions.
+- **DLP Identifier**: The ID number used to search for records. Whenever a DLP rule is hit, and the appropriate alert is configured, an email containing this ID is sent to your auditors.
+- **Action**: The Data at Rest Scanning DLP policy rule action.
+- **Threat Name**: The name of the threat.
+- **Public URL**: The public URL used to access a shared file.
+- **Advanced Threat Category**: The detected viruses and spyware for a specific advanced threat category (e.g., Trojan).
+- **Threat Super Category**: The detected viruses and spyware for a specific super threat category (i.e., Malware, Sandbox, Spyware, and Virus).
+- **DLP Dictionary**: The [DLP dictionary](https://help.zscaler.com/zia/about-dlp-dictionaries) that was triggered.
+- **DLP Engine**: The [DLP engine](https://help.zscaler.com/zia/about-dlp-engines) that was detected.
+- **Number of Internal Collaborators**: The number of collaborators within your organization.
+- **Number of External Collaborators**: The number of collaborators outside your organization.
+- **File Modification Time**: The last time, by time and date, a file was modified. You can sort this column.
+- **Internal Collaborators**: The internal collaborators within your organization.
+- **File Size**: The size of the file.
+- **File Path**: The path of the file.
+- **File Type**: The type of file (e.g., CSV, TXT, etc.).
+- **Collaboration Scope**: The collaboration scope and permissions for SaaS application tenant files (e.g., Edit).
+- **Last Scan Time**: The last time, by time and date, a file was scanned. You can sort this column.
+- **Download Time**: The download time, in milliseconds, of the file.
+
+Hover over the **Column Menu** icon on the top right of the table to customize these columns. You can select and deselect the ones you want to view or hide on the page. You can also arrange them in the order you want to view them. You can search for columns.
+
+[Image: The Column Menu for the Objects tab in the ITSM app category in the Assets with Incidents page]
+
+[Image: The Objects tab in the ITSM app category]
+
+You can select to view one of the following tiles:
+
+- Owners of Files with Incidents Matching a Rule
+- Owners of Files with DLP Violation
+- Owners of Files with Malware
+- Owners of Files with External Collaborators
+
+See image.
+
+Each tile has the following columns:
+
+- **Owner**: The owner of the file.
+- **Number of Files with Incidents**: The number of files that contain incidents.
+
+You can click on a number, and the **Objects with Incidents - Owners** window appears for that particular owner. In the **Objects with Incidents - Owners** window, the columns shown are the same ones in the **Objects** tab.
+
+Hover over the **Column Menu** icon on the top right of the table to customize these columns by checking and unchecking the ones you want to view or hide on the page and arranging them in the order you want to view them. You can also search for columns. You can export the list.
+
+- **Number of External Collaborators**: The number of collaborators outside your organization.
+- **Number of Internal Collaborators**: The number of collaborators within your organization.
+
+Hover over the **Column Menu** icon on the top right of the table to customize these columns. You can select and deselect the ones you want to view or hide on the page. You can also arrange them in the order you want to view them. You can search for columns.
+
+[Image: The Column Menu for the Owners tab in the ITSM app category in the Assets with Incidents page]
+
+[Image: The Owners tab in the ITSM app category]
+
+You can view the External Collaborators of Files with Incidents Matching a Rule tile.
+
+See image.
+
+The tile has the following columns:
+
+- **External Collaborator**: The collaborator outside your organization.
+- **Number of Files with Incidents**: The number of files that contain incidents.
+
+You can click on a number, and the **Objects with Incidents - Collaborators** window appears for that particular external collaborator. In the **Objects with Incidents - Collaborators** window, the columns shown are the same ones in the **Objects** tab.
+
+Hover over the **Column Menu** icon on the top right of the table to customize these columns by checking and unchecking the ones you want to view or hide on the page and arranging them in the order you want to view them. You can also search for columns. You can export the list.
+
+- **Owners**: The owners of the files.
+
+Hover over the **Column Menu** icon on the top right of the table to customize these columns. You can select and deselect the ones you want to view or hide on the page. You can also arrange them in the order you want to view them. You can search for columns.
+
+[Image: The Column Menu for the Collaborators tab in the ITSM app category in the Assets with Incidents page]
+
+[Image: The Collaborators tab in the ITSM app category]
+
+You can add advanced filters to tailor certain fields with your specific searches. For example, you might want to filter your page to include a specific thread name; in that case, you can add the advanced filter **File Name** and include the operator **Equals**. You can also select or add other operators to your fields:
+
+- Equals
+- Ends with
+- Starts with
+- Contains
+- Does not equal
+- Does not start with
+- Does not end with
+- Does not contain
+
+You can add or remove multiple advanced filters, and you can select, add, or remove operators to best tailor your filtering. Click **Apply** to update the page to reflect your filters or **Reset** to start over.
+
+See image.
+
+The following are the advanced filters you can use:
+
+- **File Name**: The name of the suspicious file detected by the Data at Rest Scanning policy.
+- **Number of External Collaborators**: The number of collaborators outside your organization.
+- **External Collaborators**: The collaborators outside your organization.
+- **Number of Internal Collaborators**: The number of collaborators within your organization.
+- **Internal Collaborators**: The internal collaborators within your organization.
+- **File MD5**: The MD5 hash of the file.
+- **File Size**: The size of the file.
+- **Collaboration Scope**: The collaboration scope and permissions for SaaS application tenant files (e.g., External Collaborators - Edit).
+- **Object Name**: The name of the object.
+- **Object ID**: The ID of the object.
+- **Object Type**: The type of object (e.g., report, campaign, dashboard).
+- **Action**: The Data at Rest Scanning DLP policy rule action.
+- **Severity**: The severity level of the incidents detected by the Data at Rest Scanning DLP policy.
+- **Advanced Threat Category**: The detected viruses and spyware for a specific advanced threat category (e.g., Trojan).
+- **Threat Super Category**: The detected viruses and spyware for a specific super threat category (i.e., Malware, Sandbox, Spyware, and Virus).
+- **Scan Time**: The amount of time, in milliseconds, the Data at Rest Scanning policy took to scan content within the tenant.
+- **Document Type**: The type of document uploaded or downloaded during the transaction.
+- **Download Time**: The download time, in milliseconds, of the file.
+- **Threat Name**: The name of the threat.
+- **Owner Name**: The owner of the mailbox where the questionable email is located. It can be a sender (DLP) or a recipient (Malware).
+- **DLP Engine**: The [DLP engine](https://help.zscaler.com/zia/about-dlp-engines) that was detected.
+- **DLP Dictionary**: The [DLP dictionary](https://help.zscaler.com/zia/about-dlp-dictionaries) that was triggered.
+- **DLP Identifier**: The ID number used to search for records. Whenever a DLP rule is hit, and the appropriate alert is configured, an email containing this ID is sent to your auditors.
+
+[Image: The Advanced Filters section in the Assets with Incidents page]
+
+You can select to view one of the following tiles:
+
+- Objects with Incidents Matching a Rule
+- Objects with DLP Violation
+- Objects with Malware
+- Objects with External Collaborators
+
+See image.
+
+Each tile has the following columns:
+
+- **Document Type**: The type of document uploaded or downloaded during the transaction.
+- **File ID**: The ID of the file. For example, if a file was scanned multiple times, an admin can use the file ID to view the scan trail.
+- **File Name**: The name of the suspicious file detected by the Data at Rest Scanning policy.
+- **Repository**: The name of the repository.
+- **Project**: The name of the project.
+- **Scan Time**: The amount of time, in milliseconds, the Data at Rest Scanning policy took to scan content within the tenant.
+- **Severity**: The severity level of the incidents detected by the Data at Rest Scanning DLP policy.
+- **Owner**: The owner of the file.
+- **Collaboration Scope**: The collaboration scope and permissions for SaaS application tenant files (e.g., Edit).
+- **Policy Type**: The type of policy that took action (e.g., DLP).
+- **File MD5**: The MD5 hash of the file.
+- **File Path**: The path of the file.
+- **Non-Provisioned Owner**: The file owners (inside or outside your organization) that are not provisioned to the Internet & SaaS services.
+
+When a non-provisioned file owner within your organization is later provisioned to the Internet & SaaS services, the service begins to log the file owner under the **User**column.
+
+- **Threat Name**: The name of the threat.
+- **Advanced Threat Category**: The detected viruses and spyware for a specific advanced threat category (e.g., Trojan).
+- **Threat Super Category**: The detected viruses and spyware for a specific super threat category (i.e., Malware, Sandbox, Spyware, and Virus).
+- **DLP Dictionary**: The [DLP dictionary](https://help.zscaler.com/zia/about-dlp-dictionaries) that was triggered.
+- **DLP Engine**: The [DLP engine](https://help.zscaler.com/zia/about-dlp-engines) that was detected.
+- **File Size**: The size of the file.
+- **File Type**: The type of file (e.g., CSV, TXT, etc.).
+- **Rule Name**: The name of the rule that triggered the session or aggregated sessions.
+- **Action**: The Data at Rest Scanning DLP policy rule action.
+- **DLP Identifier**: The ID number used to search for records. Whenever a DLP rule is hit, and the appropriate alert is configured, an email containing this ID is sent to your auditors.
+- **External Collaborators**: The collaborators outside your organization.
+- **Number of External Collaborators**: The number of collaborators outside your organization.
+- **File Modification Time**: The last time, by time and date, a file was modified. You can sort this column.
+- **Download Time**: The download time, in milliseconds, of the file.
+
+Hover over the **Column Menu** icon on the top right of the table to customize these columns. You can select and deselect the ones you want to view or hide on the page. You can also arrange them in the order you want to view them. You can search for columns.
+
+[Image: The Column Menu for the Objects tab in the Source Code Repository app category in the Assets with Incidents page]
+
+For each file, you can click **See Scan History**; you're redirected to the [SaaS Security Insights Logs](https://help.zscaler.com/zia/saas-security-insights-logs) page.
+
+[Image: The Objects tab in the Source Code Repository app category]
+
+You can select to view one of the following tiles:
+
+- Owners of Files with Incidents Matching a Rule
+- Owners of Files with DLP Violation
+- Owners of Files with Malware
+- Owners of Files with External Collaborators
+
+See image.
+
+Each tile has the following columns:
+
+- **Owner**: The owner of the file.
+- **Number of Files with Incidents**: The number of files that contain incidents.
+
+You can click on a number, and the **Objects with Incidents - Owners** window appears for that particular owner. In the **Objects with Incidents - Owners** window, the columns shown are the same ones in the **Objects** tab.
+
+Hover over the **Column Menu** icon on the top right of the table to customize these columns by checking and unchecking the ones you want to view or hide on the page and arranging them in the order you want to view them. You can also search for columns. You can export the list.
+
+- **Number of External Collaborators**: The number of collaborators outside your organization.
+
+Hover over the **Column Menu** icon on the top right of the table to customize these columns. You can select and deselect the ones you want to view or hide on the page. You can also arrange them in the order you want to view them. You can search for columns.
+
+[Image: The Column Menu for the Owners tab in the Source Code Repository app category in the Assets with Incidents page]
+
+[Image: The Owners tab in the Source Code Repository app category]
+
+You can view the External Collaborators of Files with Incidents Matching a Rule tile.
+
+See image.
+
+The tile has the following columns:
+
+- **External Collaborator**: The collaborator outside your organization.
+- **Number of Files with Incidents**: The number of files that contain incidents.
+
+You can click on a number, and the **Objects with Incidents - Collaborators** window appears for that particular external collaborator. In the **Objects with Incidents - Collaborators** window, the columns shown are the same ones in the **Objects** tab.
+
+Hover over the **Column Menu** icon on the top right of the table to customize these columns by checking and unchecking the ones you want to view or hide on the page and arranging them in the order you want to view them. You can also search for columns. You can export the list.
+
+- **Owners**: The owners of the files.
+
+Hover over the **Column Menu** icon on the top right of the table to customize these columns. You can select and deselect the ones you want to view or hide on the page. You can also arrange them in the order you want to view them. You can search for columns.
+
+[Image: The Column Menu for the Collaborators tab in the Source Code Repository app category in the Assets with Incidents page]
+
+[Image: The Collaborators tab in the Source Code Repository app category]
+
+You can add advanced filters to tailor certain fields with your specific searches. For example, you might want to filter your page to include a specific thread name; in that case, you can add the advanced filter **File Name** and include the operator **Equals**. You can also select or add other operators to your fields:
+
+- Equals
+- Ends with
+- Starts with
+- Contains
+- Does not equal
+- Does not start with
+- Does not end with
+- Does not contain
+
+You can add or remove multiple advanced filters, and you can select, add, or remove operators to best tailor your filtering. Click **Apply** to update the page to reflect your filters or **Reset** to start over.
+
+See image.
+
+The following are the advanced filters you can use:
+
+- **File Name**: The name of the suspicious file detected by the Data at Rest Scanning policy.
+- **Number of External Collaborators**: The number of collaborators outside your organization.
+- **External Collaborators**: The collaborators outside your organization.
+- **File MD5**: The MD5 hash of the file.
+- **File Size**: The size of the file.
+- **Collaboration Scope**: The collaboration scope and permissions for SaaS application tenant files (e.g., External Collaborators - Edit).
+- **File Path**: The path of the file.
+- **Project Name**: The name of the project.
+- **Repository Name**: The name of the repository.
+- **Action**: The Data at Rest Scanning DLP policy rule action.
+- **Severity**: The severity level of the incidents detected by the Data at Rest Scanning DLP policy.
+- **Advanced Threat Category**: The detected viruses and spyware for a specific advanced threat category (e.g., Trojan).
+- **Threat Super Category**: The detected viruses and spyware for a specific super threat category (i.e., Malware, Sandbox, Spyware, and Virus).
+- **Scan Time**: The amount of time, in milliseconds, the Data at Rest Scanning policy took to scan content within the tenant.
+- **Document Type**: The type of document uploaded or downloaded during the transaction.
+- **Download Time**: The download time, in milliseconds, of the file.
+- **Threat Name**: The name of the threat.
+- **Owner Name**: The owner of the mailbox where the questionable email is located. It can be a sender (DLP) or a recipient (Malware).
+- **DLP Engine**: The [DLP engine](https://help.zscaler.com/zia/about-dlp-engines) that was detected.
+- **DLP Dictionary**: The [DLP dictionary](https://help.zscaler.com/zia/about-dlp-dictionaries) that was triggered.
+- **DLP Identifier**: The ID number used to search for records. Whenever a DLP rule is hit, and the appropriate alert is configured, an email containing this ID is sent to your auditors.
+
+[Image: The Advanced Filters section in the Assets with Incidents page]
+
+You can select to view one of the following tiles:
+
+- Objects with Incidents Matching a Rule
+- Objects with DLP Violation
+- Objects with Malware
+
+Each tile has the following columns:
+
+- **Document Type**: The type of document uploaded or downloaded during the transaction.
+- **File ID**: The ID of the file. For example, if a file was scanned multiple times, an admin can use the file ID to view the scan trail.
+- **File Name**: The name of the suspicious file detected by the Data at Rest Scanning policy.
+- **File Path**: The path of the file.
+- **Last Scan Time**: The last time, by time and date, a file was scanned. You can sort this column.
+- **Severity of Last Incident**: The severity level of the file's last incidents detected by the Data at Rest Scanning DLP policy.
+- **Bucket Owner**: The name of the owner of the bucket.
+- **Bucket Name**: The name of the bucket.
+- **Owner**: The owner of the files.
+- **Scan Time**: The amount of time, in milliseconds, the Data at Rest Scanning policy took to scan content within the tenant.
+- **File Modification Time**: The last time, by time and date, a file was modified. You can sort this column.
+- **Non-Provisioned Owner**: The file owners (inside or outside your organization) that are not provisioned to the Internet & SaaS services.
+
+When a non-provisioned file owner within your organization is later provisioned to the Internet & SaaS services, the service begins to log the file owner under the **User**column.
+
+- **File MD5**: The MD5 hash of the file.
+- **Collaboration Scope**: The collaboration scope and permissions for SaaS application tenant files (e.g., Edit).
+- **Public URL**: The public URL used to access a shared file.
+- **File Size**: The size of the file.
+- **File Type**: The type of file (e.g., CSV, TXT, etc.).
+- **SHA**: The secure hash algorithm (SHA).
+- **Number of Collaborators**: The number of file collaborators.
+- **Collaborators**: All the file collaborators.
+- **DLP Dictionary**: The [DLP dictionary](https://help.zscaler.com/zia/about-dlp-dictionaries) that was triggered.
+- **DLP Engine**: The [DLP engine](https://help.zscaler.com/zia/about-dlp-engines) that was detected.
+- **Rule Name**: The name of the rule that triggered the session or aggregated sessions.
+- **Advanced Threat Category**: The detected viruses or spyware.
+- **Policy Type**: The type of policy that took action (e.g., DLP).
+- **Download Time**: The download time, in milliseconds, of the file.
+- **Threat Name**: The name of the threat.
+- **Action**: The Data at Rest Scanning DLP policy rule action.
+
+See image.
+
+Hover over the **Column Menu** icon on the top right of the table to customize these columns. You can select and deselect the ones you want to view or hide on the page. You can also arrange them in the order you want to view them. You can search for columns.
+
+[Image: The Column Menu for the Owners tab in the Public Cloud Storage app category in the Assets with Incidents page]
+
+For each file, you can click **See Scan History**; you're redirected to the [SaaS Security Insights Logs](https://help.zscaler.com/zia/saas-security-insights-logs) page.
+
+[Image: The Objects tab in the Public Cloud Storage app category]
+
+You can select to view one of the following tiles:
+
+- Owners of Files with Incidents Matching a Rule
+- Owners of Files with DLP Violation
+- Owners of Files with Malware
+- Owners of Files with External Collaborators
+
+See image.
+
+Each tile has the following columns:
+
+- **Owner**: The owner of the files.
+- **Number of Files with Incidents**: The number of files that contain incidents.
+
+You can click on a number, and the **Objects with Incidents** window appears for that particular external collaborator. In the **Objects with Incidents** window, the columns shown are the same ones in the **Objects** tab.
+
+Hover over the **Column Menu** icon on the top right of the table to customize these columns by checking and unchecking the ones you want to view or hide on the page and arranging them in the order you want to view them. You can also search for columns. You can export the list.
+
+- **Collaborators**: The collaborators of the files.
+
+Hover over the **Column Menu** icon on the top right of the table to customize these columns. You can select and deselect the ones you want to view or hide on the page. You can also arrange them in the order you want to view them. You can search for columns.
+
+[Image: The Column Menu for the Owners tab in the Public Cloud Storage app category in the Assets with Incidents page]
+
+[Image: The Owners tab in the Public Cloud Storage app category]
+
+You can view the External Collaborators of Files with Incidents Matching a Rule tile.
+
+See image.
+
+The tile has the following columns:
+
+- **Collaborator**: The collaborator of the files.
+- **Number of Files with Incidents**: The number of files that contain incidents.
+
+You can click on a number, and the **Objects with Incidents - Collaborators** window appears for that particular external collaborator. In the **Objects with Incidents - Collaborators** window, the columns shown are the same ones in the **Objects** tab.
+
+Hover over the **Column Menu** icon on the top right of the table to customize these columns by checking and unchecking the ones you want to view or hide on the page and arranging them in the order you want to view them. You can also search for columns. You can export the list.
+
+- **Owners**: The owners of the files.
+
+Hover over the **Column Menu** icon on the top right of the table to customize these columns. You can select and deselect the ones you want to view or hide on the page. You can also arrange them in the order you want to view them. You can search for columns.
+
+[Image: The Column Menu for the Collaborators tab in the Public Cloud Storage app category in the Assets with Incidents page]
+
+[Image: The Collaborators tab in the Public Cloud Storage app category]
+
+You can add advanced filters to tailor certain fields with your specific searches. For example, you might want to filter your page to include a specific thread name; in that case, you can add the advanced filter **File Name** and include the operator **Equals**. You can also select or add other operators to your fields:
+
+- Equals
+- Ends with
+- Starts with
+- Contains
+- Does not equal
+- Does not start with
+- Does not end with
+- Does not contain
+
+You can add or remove multiple advanced filters, and you can select, add, or remove operators to best tailor your filtering. Click **Apply** to update the page to reflect your filters or **Reset** to start over.
+
+See image.
+
+The following are the advanced filters you can use:
+
+- **File Name**: The name of the file.
+- **File ID**: The ID of the file. For example, if a file was scanned multiple times, an admin can use the file ID to view the scan trail.
+- **File Path**: The path of the file.
+- **SHA**: The secure hash algorithm (SHA).
+- **Bucket Name**: The name of the bucket.
+- **Non-Provisioned Owner**: The file owners (inside or outside your organization) that are not provisioned to the Internet & SaaS services.
+
+When a non-provisioned file owner within your organization is later provisioned to the Internet & SaaS services, the service begins to log the file owner under the **User**column.
+
+- **File MD5**: The MD5 hash of the file.
+- Number of Collaborators
+- **File Size**: The size of the file.
+- **Action**: The Data at Rest Scanning DLP policy rule action.
+- **Severity**: The severity level of the incidents detected by the Data at Rest Scanning DLP policy.
+- **Advanced Threat Category**: The detected viruses and spyware for a specific advanced threat category (e.g., Trojan).
+- **Threat Super Category**: The detected viruses and spyware for a specific super threat category (i.e., Malware, Sandbox, Spyware, and Virus).
+- **Scan Time**: The amount of time, in milliseconds, the Data at Rest Scanning policy took to scan content within the tenant.
+- **Document Type**: The type of document uploaded or downloaded during the transaction.
+- **Download Time**: The download time, in milliseconds, of the file.
+- **Threat Name**: The name of the threat.
+- **Owner Name**: The owner of the account where the questionable message is located. It can be a sender (DLP) or a recipient (Malware).
+- **DLP Engine**: The [DLP engine](https://help.zscaler.com/zia/about-dlp-engines) that was detected.
+- **DLP Dictionary**: The [DLP dictionary](https://help.zscaler.com/zia/about-dlp-dictionaries) that was triggered.
+
+[Image: The Advanced Filters section in the Assets with Incidents page]
+
+[Image: Remove Collaborators window]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/understanding-basic-authentication","lastmod":"2026-07-30T09:42Z","nid":"1498526"} -->
+## Understanding Basic Authentication
+
+- Source: https://help.zscaler.com/zia/understanding-basic-authentication
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > Basic Authentication > Understanding Basic Authentication
+- Last modified: 2026-07-30T09:42Z
+- Summary: Information on using Basic authentication for Internet & SaaS, and how it works with user enrollment and traffic authentication.
+
+Zscaler supports Basic authentication, a simple authentication scheme built into the HTML protocol. Basic authentication prompts users for a username and password, which are sent as a Base64 encoded string in the HTTP request header.
+
+Basic authentication is not enabled by default. To access this feature, submit a support ticket from the Zscaler Admin Console.
+
+## How Basic Authentication Works with Zscaler
+
+The following diagram provides an overview of the Basic authentication flow with Zscaler:
+
+[Image: Basic Authentication traffic flow]
+
+1. The client sends a request along with the authentication credentials of its corresponding user enrolled with Zscaler.
+2. A Public Service Edge for Internet & SaaS (ZIA) calculates the HA1 value for the given credentials and authenticates the user upon successful validation.
+3. The traffic proceeds to its destination and a 200 OK verification code is sent back to the Zscaler service and client.
+
+## Basic Authentication Overview
+
+Basic authentication can be integrated with the following Zscaler workflows:
+
+- User Enrollment
+- Authenticating Traffic
+
+Basic authentication works with an HA1 value that must be initialized. Therefore, users need to be enrolled to the Zscaler Admin Console via API. This is necessary because Basic authentication is often used for workloads, which may not be able to interactively perform user enrollment on a browser.
+
+For more information about user enrollment, see [Deploying Basic Authentication](https://help.zscaler.com/zia/deploying-basic-authentication).
+
+After users are enrolled, they can browse the internet through an Internet & SaaS proxy and one of several forwarding proxy methods such as Static IP, DPCC, Virtual Service Edge for Internet & SaaS, or with transparent proxy such as GRE and VPN. User traffic from [locations](https://help.zscaler.com/zia/about-locations) can be configured for Basic authentication and the desired forwarding method.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/understanding-business-continuity-cloud-components","lastmod":"2026-07-01T12:02Z","nid":"1529488"} -->
+## Understanding the Business Continuity Cloud Components
+
+- Source: https://help.zscaler.com/zia/understanding-business-continuity-cloud-components
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Business Continuity > Understanding the Business Continuity Cloud Components
+- Last modified: 2026-07-01T12:02Z
+- Summary: Information on Business Continuity Cloud components: Private Policy Cache and Private PAC Servers, and their benefits and functionalities.
+
+The Zscaler-managed Business Continuity Cloud service includes two components, Private Policy Cache and Private PAC Servers, working with the Private Service Edges for Internet & SaaS (ZIA). These components apply the last known good policy configurations to the outgoing traffic and redirect traffic to the dedicated private cloud infrastructure during business continuity mode. Both Private Policy Cache and Private PAC Servers are deployed in redundant pairs in each Business Continuity Cloud site. They are managed by Zscaler and are subject to ongoing updates and enhancements at any time.
+
+The Internet & SaaS Business Continuity Cloud only supports Z-Tunnel 1.0, PAC files, and GRE tunnel connectivity.
+
+To learn more, see [Understanding Zscaler-Managed Business Continuity Cloud](https://help.zscaler.com/zia/understanding-zscaler-managed-business-continuity-cloud).
+
+## Private Policy Cache
+
+This component is integrated into the Private Service Edge infrastructure and acts as a local repository for policy configurations, ensuring business continuity when Zscaler cloud is unreachable.
+
+During public cloud software upgrades, the Business Continuity Cloud upgrade is delayed on purpose to prevent upgrade-related issues. This also delays the update of any new policies or configurations to support fault isolation.
+
+### Key Benefits
+
+Private Policy Cache provides the following benefits:
+
+- Ensures the last known good policies are available when the Zscaler cloud is inaccessible.
+- Continuously fetches and syncs tenant-specific configurations (location, users, groups, etc.) during normal operations.
+- Automatically integrates version upgrades to ensure consistency in functionality.
+- Supports a seamless switch between public and private clouds in business continuity mode.
+
+### Functionality
+
+Private Policy Cache supports the following functionalities:
+
+- During normal operations:
+  - Fetches and stores tenant-specific configurations from the cloud and syncs them regularly to be readily available in business continuity mode.
+  - Serves as the primary control path for local Service Edge instances, ensuring up-to-date policy availability for business continuity.
+- During business continuity:
+  - Facilitates access to applications with full cyber and data protection.
+  - Operates independently of public clouds to maintain security policies.
+
+## Private PAC Servers
+
+This component hosts the client's PAC files and reroutes traffic to the business continuity private cloud during critical failures.
+
+### Functionality
+
+Private PAC Servers support the following functionalities:
+
+- During normal operations:
+  - Receives and locally stores PAC files from the public cloud for each Business Continuity Cloud site.
+  - Ensures stored PAC files are geographically and health-aware for seamless failover.
+- During business continuity:
+  - Hosts disaster recovery PAC files to redirect client requests to the appropriate Business Continuity Cloud.
+  - Provides geo-awareness, allowing Zscaler Client Connector to connect to the nearest Business Continuity Cloud based on its IP address or location.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/understanding-cipa-compliance","lastmod":"2026-10-28T03:58Z","nid":"1401271"} -->
+## Understanding CIPA Compliance
+
+- Source: https://help.zscaler.com/zia/understanding-cipa-compliance
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > URL Filtering > Understanding CIPA Compliance
+- Last modified: 2026-10-28T03:58Z
+- Summary: Information about the CIPA Compliance rule.
+
+The Children's Internet Protection Act (CIPA) is aimed to prevent children from accessing obscene or harmful content over the internet. To learn more, refer to the [Children's Internet Protection Act (CIPA)](https://www.fcc.gov/sites/default/files/childrens_internet_protection_act_cipa.pdf). Schools or libraries are required to be CIPA compliant to receive discounts on internet access or internal connections through the E-rate program.
+
+To aid schools and organizations to be compliant with the CIPA requirements, Zscaler provides a predefined URL filtering rule ([CIPA Compliance Rule](https://help.zscaler.com/zia/about-cipa-compliance#view-CIPA-comp-rule)) and a control ([Enable CIPA Compliance](https://help.zscaler.com/zia/about-cipa-compliance#Enable-CIPA-Compliance)) to enable the predefined rule. It also provides a [CIPA Compliance Report](https://help.zscaler.com/zia/cipa-compliance-report) which gives insights into the traffic and users that are blocked from accessing the prohibited content based on the CIPA Compliance Rule.
+
+- Enabling CIPA Compliance
+- Viewing CIPA Compliance Rule
+
+To activate the **CIPA Compliance Rule**, enable the **Enable CIPA Compliance** option from the **Data Security**> **Inline CASB** > **Advanced Policy Settings**. To learn more, see [Configuring Advanced Policy Settings](https://help.zscaler.com/zia/configuring-advanced-policy-settings).
+
+- Effects of Enabling CIPA Compliance
+- Effects of Disabling CIPA Compliance
+
+You cannot enable the **Enable CIPA Compliance** option when:
+
+- The number of URL filtering policy rules exceeds the [limit](https://help.zscaler.com/unified/ranges-limitations).
+- A rule with rule order 1 exists with a higher admin rank.
+
+- The **CIPA Compliance Rule** is activated under **Internet Access**> **Policy** > **URL Filtering**.
+- The following **Advanced URL Filtering** **Options** under **Data Security**> **Inline CASB** > **Advanced Policy Settings** are enabled. You cannot disable the following options:
+  - Enable Suspicious New Domains Lookup
+  - Enable AI/ML-based Content Categorization
+  - Enable Embedded Sites Categorization
+  - Enforce SafeSearch
+
+To learn more, see [Configuring Advanced Policy Settings](https://help.zscaler.com/zia/configuring-advanced-policy-settings).
+
+- The **CIPA Compliance Report** option is enabled under the following locations:
+  - Liability Exposure
+  - Scheduled Reports
+
+See image.
+
+To learn more, see [CIPA Compliance Report](https://help.zscaler.com/zia/cipa-compliance-report).
+
+- When you disable the **Enable CIPA Compliance**option, a warning message appears and we can add an image. You can get the image in beta; just disable the toggle in **Advanced Settings** and the warning appears.
+- The **CIPA Compliance Rule** gets disabled under **Internet Access**> **Policy** > **URL Filtering**. However, you can view the disabled rule.
+- The **Advanced URL Filtering** **Options** under the **Data Security**> **Inline CASB** > **Advanced Policy Settings** are set to the recommended policy settings. To learn more, see [Recommended URL & Cloud App Control Policy](https://help.zscaler.com/zia/recommended-url-cloud-app-control-policy#adv-url-policy-settings).
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to**Analytics**> **Reports**> **Interactive Reports**.
+2. On the **Standard Reports** tab, go to the **Liability Exposure** section to view the report.
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Analytics**> **Reports**> **Interactive Reports**.
+2. On the **Scheduled Reports** tab, click **Add**. The **Add Scheduled Report**window appears.
+3. In the **Add Scheduled Report**window, for **Report**, select **CIPA Compliance Report**, and configure the rest of the window.
+4. Save and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
+
+You can view the **CIPA Compliance Rule** under **Internet Access**> **Policy** > **URL Filtering** if you select the **Enable CIPA Compliance** option at least once. To learn more, see Enabling CIPA Compliance.
+
+You can delete the CIPA Compliance Ruleonlywhen you disable the **Enable CIPA Compliance**toggle.
+
+The attributes defined for the rule are as follows:
+
+| Attributes | Value | Description |
+| --- | --- | --- |
+| Rule Order | 1 | (Editable) Order of precedence of the rule. When the CIPA Compliance Rule is activated for the first time, it takes the highest precedence (rule order 1) by default. The rule order is automatically incremented by 1 for the other rules. You can edit the rule order based on your preference. |
+| Admin Rank | 0 to 7 | (Editable) Admin rank of the logged-in user. If the logged-in user does not have an admin rank, then the rule is created with an admin rank 7. |
+| Rule Name | CIPA Compliance Rule | (Non-editable) Name of the rule. You cannot create any custom URL filtering rule with the name CIPA Compliance Rule. |
+| Rule Status | Disabled/Enabled | (Non-editable) Status of the rule. |
+| URL Categories | Adult Sex Education, Adult Themes, Alcohol/Tobacco, Anonymizer, Computer Hacking, Copyright Infringement, Drugs, Gambling, K-12 Sex Education, Lingerie/Bikini, Mature Humor, Militancy/Hate and Extremism, Newly Registered and Observed Domains, Nudity, Other Adult Material, Other Illegal or Questionable, Pornography, Profanity, Questionable, Body Art, Social Networking Adult, Tasteless, Violence, Weapons/Bombs | (Non-editable) List of all the predefined categories under the URL super category, **Legal Liabilities** with predefined URLs and keywords. The custom categories under **Legal Liabilities**are excluded. You cannot add or delete URL categories from the predefined list. However, you can add or delete custom URLs and keywords (CIPA related) from any predefined category under **Legal Liabilities**. |
+| HTTP Requests | OPTIONS, GET, HEAD, POST, PUT, DELETE, TRACE, CONNECT, OTHER, ALL | (Non-editable) List of predefined HTTP requests. |
+| Users | --- | (Non-editable) Applicable to all the users in the organization. |
+| Groups | --- | (Non-editable) Applicable to all the groups in the organization. |
+| Departments | --- | (Non-editable) Applicable to all the departments in the organization. |
+| Locations | --- | (Non-editable) Applicable to all the locations of the organization. |
+| Location Groups | --- | (Non-editable) Applicable to all the location groups of the organization. |
+| Time | --- | (Non-editable) Applicable at any time. |
+| Protocols | Any | (Non-editable) Applicable to all protocols. |
+| Web Traffic | Block | (Non-editable) Access is denied to all the sites that fall under the specified URL categories. |
+| Allow Override | Disabled | (Non-editable) No exception is allowed for the blocked sites. |
+| Redirect URL | --- | (Non-editable) No redirect URL is configured. |
+| Description | --- | (Editable) Additional notes or information about the rule. |
+
+[Image: CIPA Compliance Report]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/understanding-cloud-app-categories","lastmod":"2026-10-09T00:12Z","nid":"1399341"} -->
+## Understanding Cloud App Categories
+
+- Source: https://help.zscaler.com/zia/understanding-cloud-app-categories
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Cloud Apps > Cloud App Control Policies > Understanding Cloud App Categories
+- Last modified: 2026-10-09T00:12Z
+- Summary: Information on the Cloud App categories available with Internet & SaaS (ZIA) and which cloud apps are included in the categories.
+
+Cloud app categories are a key part of [Cloud App Control](https://help.zscaler.com/zia/about-cloud-app-control). The service organizes cloud applications into 19 categories. For 11 of the categories, you can [create rules](https://help.zscaler.com/zia/adding-rules-cloud-app-control-policy) to allow or block applications per category. For the other 8 categories, in addition to creating rules to allow or block applications per category, you can also apply granular controls (i.e., the specific actions a user can take within the application) as per your organizational requirements.
+
+## Cloud App Categories with Allow or Block Options
+
+Following are the cloud application categories with the allow or block options. To learn how to view the list of supported cloud applications for each category, see Viewing Supported Cloud Applications.
+
+- **Consumer**
+- **Custom Applications**
+- **DNS Over HTTPS Services**
+- **Finance**
+- **Health Care**
+- **Hosting Providers**
+- **Human Resources**
+- **IT Services**
+- **Legal**
+- **Productivity & CRM Tools**
+- **Sales & Marketing**
+
+## Cloud App Categories with Granular Controls
+
+Following are the cloud application categories with granular controls. To learn how to view the list of supported cloud applications for each category, see Viewing Supported Cloud Applications.
+
+- **AI & ML Applications**: Granular controls appear when ChatGPT or Microsoft Copilot are chosen with Application Access set to Allow.
+- **Collaboration & Online Meetings**: Granular controls appear when Microsoft Teams, SharePoint Online, Slack, or Webex Meetings are chosen with Application Access set to Allow.
+- **File Sharing**: Granular controls appear for all the applications and additional granular controls appear when Box, Dropbox, OneDrive, OneDrive for Business, or Google Drive are chosen with Viewing set to Allow.
+- **Instant Messaging**: Granular controls appear for all the applications with Chatting set to Allow.
+- **Social Networking**: Granular controls appear for all the applications and additional granular controls appear when LinkedIn is chosen with Viewing set to Allow.
+- **Streaming Media**: Granular controls appear for all the applications with Viewing/Listening set to Allow.
+- **System & Development**: Granular controls appear for all the applications and additional granular controls appear when GitHub is chosen with Viewing set to Allow.
+- **Webmail**: Granular controls appear for all the applications with Viewing Mail set to Allow.
+
+If more than one cloud application with granular controls is selected for a category, then only the actions that are common among the selected applications are displayed.
+
+## Viewing Supported Cloud Applications
+
+To view the supported cloud applications for a cloud app category from the Zscaler Admin Console:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Security** > **Inline CASB**> **SaaS/Cloud App Policy**.
+2. In the left-side menu, select a cloud app category, then click **Add Rule**.
+3. In the **Add Rule** window, click and open the **Cloud Applications**drop-down menu. The drop-down menu lists the supported cloud applications for the selected cloud app category. You can look up a cloud application for a URL using the [URL Lookup](https://help.zscaler.com/zia/looking-up-urls-zscaler-admin-console) tool or the [urlLookup](https://help.zscaler.com/zia/url-categories#/urlLookup-post) API.
+
+[Image: Add Cloud App Control Rule Window]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/understanding-customer-notifications","lastmod":"2026-12-02T06:15Z","nid":"1399226"} -->
+## Understanding Customer Notifications
+
+- Source: https://help.zscaler.com/zia/understanding-customer-notifications
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Understanding Customer Notifications
+- Last modified: 2026-12-02T06:15Z
+- Summary: Provides information regarding customer notifications available through the Zscaler Trust Portal or Zscaler Admin Console.
+
+Zscaler provides different types of communications to ensure that you are always well informed. You can view or receive notifications on new service locations or scheduled maintenance windows, product updates, security advisories, and other operational activities, as well as view up-to-date cloud status through the following portals:
+
+- Zscaler Trust Portal
+- Zscaler Admin Console
+
+## Service Continuity Customer Notification Protocol
+
+The following table provides information on the Zscaler Service Continuity Customer Notification Protocol:
+
+| Change Type | Typical Frequency | Summary | Notice On Trust | Email Notification |  |
+| --- | --- | --- | --- | --- | --- |
+| Planned | Security Update | Continous | Real-time threat updates to the cloud | No | No |
+| Service Update | Weekly | Cloud optimizations, feature enablement, and service tuning | Standard published maintenance window | No |  |
+| Service Upgrade | 3–6 Months | New platform capabilities and enhancements | Yes (minimum 24 hours prior) | Yes (minimum 7 days prior) |  |
+| Infrastructure Update | Weekly | Data center and network maintenance. No customer-visible IP address addition or removal. | Yes (minimum 24 hours prior) | No |  |
+| Infrastructure Upgrade | Monthly | Customer-visible additions or removals of service locations and IP addresses | Yes (minimum 24 hours prior) | Yes (minimum 60 days prior) |  |
+| Secrets Management | Quarterly | SAML Certificate Update | Yes (minimum 2 weeks prior) | Yes (minimum 2 weeks prior) |  |
+| Unplanned | Service Incident | N/A | Imminent or occurring service issue impacting multiple customers | Yes (during incident period) | No |
+
+Zscaler's Service Continuity Policy governs how and when we make changes to our services. Our End-of-Sale (EOS) and End-of-Life (EOL) Policy is separate from our Service Continuity Policy. To learn more, see [EOS and EOL Policy](https://help.zscaler.com/eos-eol/eos-and-eol-policy).
+
+You can go to the Zscaler Trust Portal at [https://trust.zscaler.com](https://trust.zscaler.com/) to view insights into cloud operation status, upcoming maintenance, and security updates.
+
+The information on this site is continually updated and maintained through the combined efforts of the Zscaler Operations, Engineering, and Security teams. The site provides a histogram that shows cloud platform issues, and indicators and explanations to help you better understand incidents. You also have access to 90 days of historical data. The subscription service gives you granular control over which service locations and services you want to receive updates for and the ability to add a mailing list to receive the updates.
+
+To have more granular control over what you see, go to [https://trust.zscaler.com](https://trust.zscaler.com/) and create an account:
+
+1. Click **Sign In**or**Subscribe**located on the top-right corner of the page.
+2. Click **Sign Up** and fill out the fields.
+3. Click **Submit**. You receive an email to verify your account.
+
+To add a group email, after you create your account, do the following:
+
+1. Log in to the Zscaler Trust Portal, select the **drop-down** icon next to your login email, and go to **Settings**. See image.
+2. Under the **Group Settings**section, enter your group email. Your group receives the same subscriptions based on your subscriptions.
+3. Click **Save Changes**.
+
+You can subscribe to receive notifications on maintenance and cloud status. To control your subscriptions, sign in to your Zscaler Trust Portal account, select the **drop-down** icon next to your login email, and go to the **Subscriptions** page.
+
+See image.
+
+On the Subscriptionspage:
+
+1. Select the cloud you want to manage subscriptions for.
+2. **Subscribe All** or **Unsubscribe All** for all notifications on the page.
+3. Subscribe to **Scheduled** and **Completed** maintenance notifications.
+4. Subscribe to **In Progress**and **Resolved**advisory notifications.
+5. Subscribe to notifications for **All** core cloud services, or select which core cloud services you want to subscribe to.
+6. Subscribe to **All** service locations, or select which service locations you want to subscribe to.
+
+[Image: The Zscaler Trust Subscriptions page]
+
+In addition to the notifications and bulletins that are posted or subscribed to on the Zscaler Trust Portal, Zscaler also sends the following notifications to the Technical and Business contacts listed on the [Organization](https://help.zscaler.com/unified/configuring-organization-profile) page (Administration > Administration > Organization > Contacts) in the Zscaler Admin Console:
+
+- **Security Updates**: Latest information on vulnerabilities and threats that might affect your organization.
+- **Service Updates**: New service and product enhancements, including new service location notifications and cloud release information.
+- **Product Updates**: Communication regarding important changes and updates to our service.
+
+Ensure that these contacts are always current. You can enter a group email address to send the notification to an entire team instead of an individual. Additionally, an admin can be subscribed to these updates [when adding or editing an admin](https://help.zscaler.com/zia/adding-zia-admins).
+
+[Image: Navigating to the Settings page in the Zscaler Trust Portal]
+
+[Image: Navigating to the Subscriptions page in the Zscaler Trust Portal]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/understanding-data-rest-scanning-policy","lastmod":"2026-04-28T07:49Z","nid":"1401626"} -->
+## Understanding the Data at Rest Scanning Policy
+
+- Source: https://help.zscaler.com/zia/understanding-data-rest-scanning-policy
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > SaaS Security > Data at Rest Scanning Policies > Understanding the Data at Rest Scanning Policy
+- Last modified: 2026-04-28T07:49Z
+- Summary: How to configure Zscaler SaaS Security Data at Rest Scanning policy, which includes the Data Loss Prevention (DLP) and Malware Detection policies.
+
+To enable Amazon S3, Google Cloud Platform, and Microsoft Azure for your organization, contact your Zscaler Account team.
+
+The Data at Rest Scanning policy consists of the [Data Loss Prevention (DLP)](https://help.zscaler.com/zia/about-saas-security-api-dlp) and [Malware Detection](https://help.zscaler.com/zia/about-saas-security-api-malware-detection) policies. You can configure these policies for the following SaaS application types:
+
+- Collaboration
+- CRM
+- Email
+- File sharing
+- Gen AI
+- ITSM
+- Public cloud storage
+- Source code repository
+
+## Policy Execution
+
+The Data at Rest Scanning rules consist of a series of logical operators between their criteria. The rules are triggered based on the result of the following logical operations between the criteria:
+
+DLP Engines (`AND`) SaaS Application Tenants (`AND`) [Owners (`OR`) Groups (`OR`) Departments] (`AND`) Collaboration Scope (`AND`) File Type (`AND`) [Trusted Domains (`OR`) Trusted Users].
+
+## Configuring the Data at Rest Scanning Policy
+
+To configure the Data at Rest Scanning policy:
+
+1. Configure the resources that the policies reference:
+  - [SaaS application tenants](https://help.zscaler.com/zia/adding-saas-application-tenants) for both your DLP and Malware Detection policies.
+  - [Users](https://help.zscaler.com/zia/about-users), [groups](https://help.zscaler.com/zia/about-groups), [departments](https://help.zscaler.com/zia/about-departments), and [DLP engines](https://help.zscaler.com/zia/about-dlp-engines) for your Data at Rest Scanning DLP policies.
+2. Define the rules for each policy:
+  - [SaaS Security DLP](https://help.zscaler.com/zia/configuring-saas-security-api-dlp-policy)
+  - [SaaS Security Malware Detection](https://help.zscaler.com/zia/configuring-saas-security-api-malware-detection-policy)
+3. [Configure SaaS Security Scan Schedules](https://help.zscaler.com/zia/configuring-saas-security-api-scan-schedules) for the DLP and Malware Detection policies to inspect content in sanctioned SaaS applications.
+
+When you define a DLP or Malware Detection rule for public cloud storage applications, you can specify buckets or blob containers for inspection. To specify buckets or blob containers for the Zscaler service to inspect:
+
+- When you first define a policy rule for a public cloud storage application, the following fields can’t be changed: Buckets, Bucket Owner, Blob Containers, and Blob Container Owner. You must create and save the rule without configuring these fields.
+- After saving the policy rule, create a scan schedule for the tenant. In the table, select the bucket or blob container names to create a list of available buckets or blob containers for the DLP and Malware Detection policies.
+- After you create the list and save the scan schedule, you can edit the rule and configure the Buckets, Bucket Owner, Blob Containers, or Blob Container Owner fields.
+
+1. Start scheduled scans from the [SaaS Security Scan Configuration page](https://help.zscaler.com/zia/about-saas-security-api-scan-configuration).
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/understanding-dedicated-geolocalized-ip","lastmod":"2026-12-02T06:15Z","nid":"1529310"} -->
+## Understanding Dedicated Geolocalized IP
+
+- Source: https://help.zscaler.com/zia/understanding-dedicated-geolocalized-ip
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Forwarding Control > Dedicated IP > Zscaler-Managed Dedicated IP > Understanding Dedicated Geolocalized IP
+- Last modified: 2026-12-02T06:15Z
+- Summary: Information on the Internet & SaaS (ZIA)-dedicated Geolocalized IP feature in the Zscaler Admin Console
+
+For users in a country not serviced by Zscaler Point-of-Presence (PoP), the dedicated geolocalized IP feature can be used to access local content or destinations that restrict access based on the source IP address. However, you must consult with your compliance or legal team to ensure the configuration complies with applicable local laws.
+
+Organizations that are located across the globe often access destinations (local government websites or other restricted entities) that allow access only if the traffic's source IP address is local to the country from where the traffic originates. When the users access these destinations through Zscaler, the client's source IP address reaching the destination is replaced with a Zscaler IP address, which leads to traffic being blocked. This occurs when Zscaler does not host a service location in the origin country and the traffic is routed to the geographically closest Zscaler service location outside the country.
+
+As a solution, Zscaler offers the Dedicated Geolocalized IP (dedicated GeoIP) service that provides you with an egress source IP address that is both dedicated to your organization and mapped to countries of your choice. This enables organizations to maintain full security inspection while ensuring their traffic arrives at the destination with an organization-specific IP address with their correct geographic origin.
+
+For example, let's consider a user in Morocco, where a Zscaler service location is not present, accessing a local government website that allows access only to the local source IP address of the origin country. The traffic is forwarded to the geographically nearest Zscaler service locations located in France. However, by using the geolocalized IP feature, the traffic egresses with a source IP address dedicated to the organization and geographically mapped to the origin country (Morocco), allowing the user to access the local content.
+
+The geolocalized IP feature does not work if the traffic origin country and the destination country are different. For example, when a user in Germany wants to access content in Morocco with an IP address that is dedicated to their tenant and local to Morocco, the traffic is dropped. In such scenarios, Zscaler recommends deploying the Virtual Service Edges for Internet & SaaS, or Private Service Edges for Internet & SaaS, or leveraging Source IP Anchoring with App Connectors deployed in the country of interest.
+
+You can also use the [Geolocalization IP](https://help.zscaler.com/zia/understanding-geolocalization-ip) (GeoIP) feature that assigns a GeoIP address to the user's traffic. However, these GeoIP addresses are shared between multiple organizations and are not dedicated to a specific organization.
+
+The following is a comparison table between the Dedicated IP, Geolocalization IP, and Geolocalized IP features:
+
+| Feature | Dedicated IP | Geolocalization IP (GeoIP) | Geolocalized IP (Dedicated GeoIP) |
+| --- | --- | --- | --- |
+| **Unique Source IP address** | Yes | No IPs are shared among Zscaler customers. | Yes |
+| **IP addresses mapped to the country in the geolocation DBs** | No IPs are local to the city or country of Zscaler service location. | Yes | Yes |
+| **Number of IP addresses** | Two IPs assigned per SKU (one pair of IPs assigned per quantity of SKU). | NA IPs are shared among Zscaler customers. | Two pairs of IPs assigned per country chosen by the customer. |
+| **Paid license/SKU** | Yes. To learn more, contact your Zscaler Account team. | Only a licensing option is available to all Zscaler customers. Contact Zscaler Support to enable the feature. | Yes. Requires two quantities of the SKU for each country of choice. This is to ensure redundancy within and across service locations. |
+| **Forwarding method** | Dedicated IP | GeoIP | GeoIP |
+| **Forwarding gateway** | User-defined or default gateway | Automatic. No user configuration needed. | Automatic. No user configuration needed. |
+
+## Traffic Forwarding
+
+The dedicated GeoIP feature leverages Forwarding policies to steer traffic processed by Internet & SaaS to the destination servers, ensuring that the traffic is secure and that the egress source IP address is dedicated to the organization and mapped to the source country. Use the [GeoIP forwarding method](https://help.zscaler.com/zia/configuring-forwarding-policy) to forward traffic via the dedicated GeoIP address as the egress source IP address.
+
+The following steps are the primary process of using a dedicated GeoIP address to forward traffic:
+
+1. Contact the Zscaler Account team to enable the dedicated GeoIP feature for your Internet & SaaS tenant.
+2. After you are subscribed, Zscaler assigns two pairs of dedicated GeoIPs to your tenant in the Zscaler Admin Console.
+3. Configure GeoIP Forwarding policies and specify all the criteria to be met before forwarding the traffic. The criteria include location, users, network service, applications, source IPs, destination, etc. If you choose no criteria, all the traffic egresses with GeoIP addresses based on the source country.
+4. The forwarding gateway configuration is not required. If Zscaler detects a dedicated GeoIP address assigned to the location, the Zscaler service automatically forwards the traffic with a dedicated GeoIP address mapped to the country as the source IP address of the traffic. If you are not subscribed to the dedicated geolocalized IP addresses, Zscaler automatically forwards the traffic using a shared GeoIP address mapped to the country from where the traffic originates.
+
+Zscaler recommends testing destination reachability with the GeoIP forwarding rule (shared IP addresses) before subscribing to the Dedicated GeoIP feature. The dedicated GeoIP addresses assigned to your tenant come from the same IP pools as the [GeoIP](https://help.zscaler.com/zia/understanding-geolocalization-ip) feature. Destinations might not allowlist every dedicated GeoIP address, even if they are mapped to the target country in the [Zscaler Geofeed list](https://config.zscaler.com/downloads/geofeed.csv).
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/understanding-dlp-engines","lastmod":"2026-11-12T01:34Z","nid":"1401611"} -->
+## Understanding DLP Engines
+
+- Source: https://help.zscaler.com/zia/understanding-dlp-engines
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Dictionaries & Engines > Understanding DLP Engines
+- Last modified: 2026-11-12T01:34Z
+- Summary: Information on Data Loss Prevention (DLP) engines, including how to build expressions and how to configure the match count for DLP dictionaries in an engine.
+
+A [Data Loss Prevention (DLP) engine](https://help.zscaler.com/zia/about-dlp-engines) is a collection of one or more DLP dictionaries. The Zscaler service provides predefined DLP engines and supports custom DLP engines:
+
+- Predefined DLP Engines: The Zscaler service provides 5 predefined engines (HIPAA, GLBA, PCI, Offensive Language, and Self-Harm & Cyberbullying). These engines contain default DLP dictionaries. For example, the PCI engine contains the Credit Cards and Social Security Number dictionaries. You can also edit predefined engines. To learn more, see [Editing DLP Engines](https://help.zscaler.com/zia/editing-dlp-engines). The Self-Harm & Cyberbullying engine is intended for use by K-12 educators. If you’re an educator, contact your Zscaler Account team to enable this feature.
+- Custom DLP Engines: You can create custom DLP engines to detect content that is relevant to your organization on the DLP Engines page or through the cloud service API. You can create a maximum of 512 custom DLP engines. To learn more, see [Adding Custom DLP Engines](https://help.zscaler.com/zia/adding-custom-dlp-engine) and [Understanding Cloud Service and Sandbox Submission APIs.](https://help.zscaler.com/zia/about-api)
+- If you use a parent dictionary to configure the engine, you have the option to select a subdictionary, as well. If the parent dictionary doesn't have patterns or phrases defined (i.e., it is being used simply as a container for subdictionaries), then you must select a subdictionary from the drop-down menu. See image. When you use parent and subdictionaries as part of an engine, the Zscaler service evaluates them separately (i.e., parent and subdictionaries can match independently of one another). To learn more about configuring parent and subdictionaries, see [Adding Custom DLP Dictionaries](https://help.zscaler.com/zia/adding-custom-dlp-dictionaries).
+
+## Building Expressions for DLP Engines
+
+When configuring a predefined or custom DLP engine, you can combine DLP dictionaries with operators to create a logical expression. The operators include All (AND), Any (OR), Exclude (AND NOT), and Sum. The Sum operator allows you to specify the sum total of matches that trigger a group of dictionaries specified in the DLP engine.
+
+See image.
+
+To build a DLP engine expression, create subexpressions with operators and dictionaries. Subexpressions determine the logic for how the engine’s dictionaries must trigger in order for the engine to trigger. You can use the Sum operator as part of a subexpression; however, you cannot add a subexpression to an expression or subexpression that uses the Sum operator.
+
+See image.
+
+For example, the following expressions use the same dictionaries. However, because the subexpressions are applied differently, the logic for each expression is different.
+
+- `((ABA Bank Routing Numbers > 0) AND (Credit Cards > 0)) OR (Financial Statements > 0)`
+- `(ABA Bank Routing Numbers > 0) AND ((Credit Cards > 0) OR (Financial Statements > 0))`
+
+The following expression uses subdictionaries, which appear in brackets within the expression:
+
+`((Parent Container (Canada) [Canadian Driver License] > 0) AND ((Parent Container (Canada) [Canadian Passport Pattern] > 0)))`
+
+## Configuring the Match Count
+
+Depending on the operator and the dictionary you select, you must also configure the match count value for a dictionary or group of dictionaries when adding them to a DLP engine. The match count is the threshold that triggers a dictionary or group of dictionaries.
+
+See image.
+
+The dictionary or dictionaries trigger only if they find more matches than the number specified. For example:
+
+- If you use the Sum operator in your expression with 3 dictionaries, and you enter a match count of 6, then the policy triggers only if there are 7 or more matches across the 3 dictionaries.
+- Similarly, if you use any of the other operators (All, Any, or Exclude) with a dictionary that requires a match count, and you enter a match count of 6, the dictionary triggers only upon finding 7 or more matches in that dictionary. If you select multiple dictionaries with individual match counts, the dictionary is triggered only when the threshold is reached for an individual dictionary.
+
+You can add a dictionary to multiple engines and specify a different match count value each time you add a dictionary to an engine. For example, consider that you want to create a DLP policy rule to block all file uploads containing 5 or more instances of personally identifiable information (PII), and another policy rule to send an email notification whenever a file upload contains at least one instance of PII. In this scenario, you can:
+
+- For your block policy rule, create one DLP engine with PII dictionaries that each have a match count value of 4. You must also ensure that this rule’s order number is before the notification policy rule.
+- For your notification policy rule, create a second DLP engine with PII dictionaries that each have a match count value of 0.
+
+To modify the Confidence Score Threshold of a predefined dictionary, you must configure this setting in the dictionary itself. To learn more, see [Configuring the Confidence Score Threshold](https://help.zscaler.com/zia/editing-predefined-dlp-dictionaries#confidence).
+
+[Image: The DLP Engine expression builder using a parent and subdictionary]
+
+[Image: The DLP Engine expression builder using logical operators for creating an expression]
+
+[Image: The DLP Engine expression builder using a sum operator]
+
+[Image: Subexpressions for the DLP Engine]
+
+[Image: The Match Count for the DLP Dictionary in the DLP Engine]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/understanding-edm-index-templates","lastmod":"2026-11-22T06:03Z","nid":"1468391"} -->
+## Understanding Exact Data Match Index Templates
+
+- Source: https://help.zscaler.com/zia/understanding-edm-index-templates
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Exact Data Match > Understanding Exact Data Match Index Templates
+- Last modified: 2026-11-22T06:03Z
+- Summary: Information about Exact Data Match (EDM) templates and how they are configured, evaluated, and reported as part of your Data Loss Prevention (DLP) policy.
+
+When creating an [Exact Data Match (EDM)](https://help.zscaler.com/zia/about-exact-data-match) index template, you must define your tokens (i.e., criteria) for your data records, and specify at least one primary field. The primary field is a unique key that your DLP policy rules are based on. It is a required field that must be unique based on your data records.
+
+You can configure EDM to function without primary or secondary fields. To learn more, see [Configuring DLP Advanced Settings](https://help.zscaler.com/zia/configuring-dlp-advanced-settings).
+
+The primary field can include any recognized standard format with variable lengths (e.g., credit card numbers) or any custom formats with fixed lengths (e.g., alphabetical values). To learn more, see [Creating an Exact Data Match Template](https://help.zscaler.com/zia/creating-exact-data-match-template).
+
+To learn more about creating and using EDM templates, see:
+
+- Evaluating Your Data and DLP Policies
+- Identifying Primary Fields Within Your EDM Index Template
+- Evaluating Your Data Records With Your EDM Index Template
+- Understanding EDM Template Processing
+- Understanding EDM Reporting
+
+Zscaler recommends considering the following before creating an EDM index template:
+
+- Review the DLP policy you want to create and the data you want to protect.
+- As you review the DLP policy, consider the data that must be included in your EDM index template.
+- Try to create a template where your data records need to be indexed once, and avoid the need to re-index whenever possible.
+- Review your data records to avoid potential duplication.
+
+Let's use the following example:
+
+You're a bank with an employee database, and you want to protect your employees' personally identifiable information (PII), as well as their company credit card information.
+
+Your database records contain the following data fields: First Name (Fname), Last Name (Lname), Social Security Number (SSN), Credit Card Number (CCN), Mobile Phone Number, Postal Code, Street Address, and so on.
+
+The DLP dictionaries or engines you need to create within the Zscaler Admin Console, which can then be used in your DLP policies, must cover a series of field combinations to adequately protect your employees' information. So, based on your records in this example, any of the following data field combinations could be used to create a DLP dictionary:
+
+- SSN, Fname, Lname
+- CCN, Fname, Lname
+- SSN, CCN, Lname
+- SSN, CCN, Fname, Lname
+
+However, the EDM index template you create using the Index Tool must allow the dictionary to cover the field combination you require. You can do this by selecting a primary field based on the data field combination you need.
+
+Using the example described in the previous section, specifying a primary field allows you to create a single EDM index template to protect your employees' information, where:
+
+- All the data field combinations you require for an employee PII DLP dictionary and associated policies are covered.
+- All the data field combinations you require for a credit card DLP dictionary and associated policies are covered whenever a company credit card is issued to an employee.
+- Your employee data records only need to be indexed once.
+
+So, using the Index Tool, you would create an EDM index template that includes the following fields:
+
+- SSN
+- CCN
+- Fname
+- Lname
+
+To create the employee PII DLP dictionary you require, you'd select SSN as a primary field. However, in order to create the company-issued employee credit card DLP dictionary using the same template, you also need to select CCN as a secondary primary field. The other included fields (i.e., Fname, Lname) are applied as Secondary Fields for both dictionaries.
+
+Finally, in this example, BankNum is not a required data field for the DLP policies we want to create later, so it is not included within the template.
+
+See image.
+
+When you create the PII-specific DLP dictionary within the Zscaler Admin Console, it needs to cover a data field combination that includes: SSN with Fname and LNname. So you would select **Exact Data Match** as your **Dictionary Type**, and add the following definition based on the EDM index template you created:
+
+- Employee PII Definition
+  - **SSN** selected as the **Primary Field**
+  - **Fname** and **Lname** selected as the **Secondary Fields**
+  - **All Fields** selected for **Secondary Match On**
+
+See image.
+
+The Zscaler service assumes an AND Boolean operation between the **Primary Field** and the **Secondary Fields**. Also, for **Secondary Match On**, "Any" (i.e., **At Least 1 Field**, **At Least 2 Fields**) assumes an OR operation, while "All" (i.e., **All Fields**) assumes an AND operation.
+
+In other words, the definition above is evaluated by the Zscaler service as: "SSN AND (Fname AND Lname)."
+
+Because CCN is included as your secondary primary field within the EDM index template, you can use the same template for your company credit card-specific DLP dictionary. In this example, it needs to cover the data field combination that includes: CCN with Fname or Lname. So, you can add the following definition without having to re-index your employees' data records:
+
+- Company-Issued Employee CCN Definition See image.
+  - **CCN** selected as the **Primary Field**
+  - **Fname** and **Lname** selected as the **Secondary Fields**
+  - **At Least 1 Field** selected for **Secondary Match On**
+
+In other words, the definition above is evaluated by the Zscaler service as: "CCN AND (Fname OR Lname)."
+
+Using these two DLP dictionaries, the service can then evaluate the following data field combinations when they are added to a DLP engine, which is used to create your DLP policy rules:
+
+- SSN AND (Fname AND Lname)
+- CCN AND (Fname OR Lname)
+
+To learn more, see [About DLP Engines](https://help.zscaler.com/zia/about-dlp-engines).
+
+When the Zscaler service evaluates your data records, it only evaluates strings with three characters or more. The service ignores any blank cells (i.e., the service does not consider blank cells to be implicit matches).
+
+For example, you need a PII-specific DLP dictionary that includes SSN with First Name, Last Name, and Date of Birth (DD MM YYYY). First, you create an EDM index template with the following CSV file:
+
+| SSN | First Name | Last Name | Date of Birth |
+| --- | --- | --- | --- |
+| 123-45-6789 | John | Smith |  |
+| 234-56-7891 | Mary |  | 01 01 1990 |
+| 354-67-8912 |  | Brown | 02 02 1985 |
+
+You then create a dictionary with the following definition based on your EDM index template:
+
+- Employee PII Definition See image.
+  - **SSN**selected as the **Primary Field**
+  - **Fname** and **Lname** selected as the **Secondary Fields**
+  - **At Least 1 Field** selected for **Secondary Match On**
+
+With this definition, the match occurs when the primary field and at least one secondary field are present. However, if the secondary field is blank, then the match doesn't occur.
+
+If an employee uploads a file containing the SSN "123456789" and First Name "John," the match occurs. If the employee uploads a file containing the SSN "345678912" instead, the match doesn't occur because no secondary fields were matched. In this example, the only available secondary field was "Brown" and it was not present in the document.
+
+You decide to increase the number of secondary fields for your definition:
+
+- Employee PII Definition See image.
+  - **SSN** selected as the **Primary Field**
+  - **Fname**, **Lname**, and **File Number** selected as the **Secondary Fields**
+  - **At Least 2 Fields** selected for **Secondary Match On**
+
+With this definition, the match occurs when the primary field and at least two secondary fields are present. However, if at least one of the secondary fields is blank, then the match doesn't occur.
+
+If an employee uploads a file containing the SSN “234567891,” the First Name “Mary,” and the Date of Birth “01 01 1990,” then the match occurs. If the employee uploads a file containing the SSN “123456789” and the First Name “John” instead, the match doesn’t occur, because the Last Name isn’t present and the Date of Birth is blank.
+
+When you click the Submit button during the creation of an EDM template in the Index Tool, the Zscaler service processes the EDM template to ensure that the template was created properly. The processing by the Zscaler service checks for any issues related to the EDM template such as data errors, primary field duplication errors, and communication errors. If the Zscaler service does not find any issues, then a status of **Completed** is displayed for the EDM template in the Index Tool and the template is available for use in the Zscaler Admin Console. If the Zscaler service does find issues, then an error status is displayed for the EDM template in the Index Tool.
+
+You can view the process details for an EDM template on the Template Details page. This page is accessed by selecting an EDM template row in the Index Tool. The Template Details page displays different information depending on whether the EDM Template process was completed successfully or if there were errors during the process. For completed EDM templates, the following information is displayed on the page:
+
+- Template Detail
+- Template Definition
+
+For EDM templates in error, some or all of the following information is displayed on the page:
+
+- Type
+- Cause
+- Recommended Action
+- Log Detail
+- Template Detail
+- Template Definition
+
+This information provides insight on how to correct an EDM template that is in error.
+
+#### Examples of Primary Duplicate Keys Being Exceeded for EDM Templates
+
+The following examples illustrate how primary duplicate keys can be exceeded across one or multiple EDM templates. All the examples use the 512 duplicate key limit for an individual EDM template and the 2,048 duplicate key limit across multiple EDM templates.
+
+- Example of Duplicate Primary Keys Being Exceeded with One EDM Template
+- Example of Duplicate Primary Keys Being Exceeded Across Multiple EDM Templates Using a Single Field
+- Example of Duplicate Primary Keys Being Exceeded Across Multiple EDM Templates Using More Than One Field
+
+In this example, the duplicates occur within one EDM template.
+
+| Template Name | Fields in Template |  |  |  |
+| --- | --- | --- | --- | --- |
+| EDM Template 1 | SSN (Primary Key) 600 Duplicates | CCN (Primary Key) No Duplicates | Fname No Duplicates | Lname No Duplicates |
+
+For this example, after EDM Template 1 is processed, it receives an error status in the Index Tool with *Too many primary key duplicates* as the error type. This template contains 600 duplicates, which exceeds the 512 duplicate limit for an individual EDM template.
+
+In this example, the duplicates are the same for one type of field across multiple EDM templates. The same SSN is duplicated across all the EDM templates.
+
+| Template Name | Fields in Template |  |  |  |
+| --- | --- | --- | --- | --- |
+| EDM Template 1 | SSN (Primary Key) 400 Duplicates | CCN (Primary Key) No Duplicates | Fname No Duplicates | Lname No Duplicates |
+| EDM Template 2 | SSN (Primary Key) 300 Duplicates | CCN (Primary Key) No Duplicates | Fname No Duplicates | Lname No Duplicates |
+| EDM Template 3 | SSN (Primary Key) 400 Duplicates | CCN (Primary Key) No Duplicates | Fname No Duplicates | Lname No Duplicates |
+| EDM Template 4 | SSN (Primary Key) 300 Duplicates | CCN (Primary Key) No Duplicates | Fname No Duplicates | Lname No Duplicates |
+| EDM Template 5 | SSN (Primary Key) 400 Duplicates | CCN (Primary Key) No Duplicates | Fname No Duplicates | Lname No Duplicates |
+| EDM Template 6 | SSN (Primary Key) 300 Duplicates | CCN (Primary Key) No Duplicates | Fname No Duplicates | Lname No Duplicates |
+
+For this example, after the EDM templates are processed, EDM Template 1 through EDM Template 5 receive a completed status in the Index Tool. Each of these templates does not exceed the 512 primary duplicate limit for an individual EDM template and the combined number of primary duplicates across your organization is 1,800, which is below the 2,048 duplicate key limit across multiple EDM templates.
+
+EDM Template 6 receives an error status in the Index Tool with a *primary key limit* error type and an EDM Indexing Failed Schemas notification is displayed on the Notification pane of the Zscaler Admin Console listing this template name. This template does not exceed the 512 primary duplicate limit for an individual template, but with the addition of this template, the 2,048 primary duplicate key limit across multiple EDM templates has been exceeded for your organization. There were 1,800 duplicates after EDM Template 5 was processed, but now with the addition of EDM Template 6 of 300, that would make 2,100 duplicates.
+
+To correct the primary duplicate error that occurred in EDM Template 6, you need to analyze not only that template but all the other templates that preceded it to identify how to correct and rectify the primary duplicate error.
+
+In this example, the duplicates are the same for different types of fields across multiple EDM templates. The same number is duplicated across SSN, Account Number, Gambler Number, and Patient ID.
+
+| Template Name | Fields in Template |  |  |  |
+| --- | --- | --- | --- | --- |
+| EDM Template 1 | SSN (Primary Key) 400 Duplicates | CCN (Primary Key) No Duplicates | Fname No Duplicates | Lname No Duplicates |
+| EDM Template 2 | Account Number (Primary Key) 300 Duplicates | CCN (Primary Key) No Duplicates | Fname No Duplicates | Lname No Duplicates |
+| EDM Template 3 | SSN (Primary Key) 400 Duplicates | CCN (Primary Key) No Duplicates | Fname No Duplicates | Lname No Duplicates |
+| EDM Template 4 | Gambler Number (Primary Key) 300 Duplicates | CCN (Primary Key) No Duplicates | Fname No Duplicates | Lname No Duplicates |
+| EDM Template 5 | SSN (Primary Key) 400 Duplicates | CCN (Primary Key) No Duplicates | Fname No Duplicates | Lname No Duplicates |
+| EDM Template 6 | Patient ID (Primary Key) 300 Duplicates | CCN (Primary Key) No Duplicates | Fname No Duplicates | Lname No Duplicates |
+
+For this example, after the EDM templates are processed, EDM Template 1 through EDM Template 5 receive a completed status in the Index Tool. Each of these templates does not exceed the 512 primary duplicate limit for an individual EDM template and the combined number of primary duplicates across your organization is 1,800, which is below the 2,048 duplicate key limit across multiple EDM templates.
+
+EDM Template 6 receives an error status in the Index Tool with a *primary key limit* error type and an EDM Indexing Failed Schemas notification is displayed on the Notification pane of the Zscaler Admin Console listing this template name. This template does not exceed the 512 primary duplicate limit for an individual template, but with the addition of this template, the 2,048 primary duplicate key limit across multiple EDM templates has been exceeded for your organization. There were 1,800 duplicates after EDM Template 5 was processed, but now with the addition of EDM Template 6 of 300, that would make 2,100 duplicates.
+
+To correct the primary duplicate error that occurred in EDM Template 6, you would need to analyze not only that template but all thecriteria other templates that preceded it to identify how to correct and rectify the primary duplicate error.
+
+[Image: Defining an Exact Data Match dictionary type for employee PII CCN criteria on the Add DLP Dictionary page]
+
+[Image: Defining an Exact Data Match dictionary type for employee PII SSN criteria on the Add DLP Dictionary Page]
+
+[Image: Defining an Exact Data Match dictionary type for employee PII SSN criteria on the Add DLP Dictionary Page]
+
+For reporting purposes, the Zscaler service provides a total `matchCount`, as well as the `triggers` that help determine that count. Total `matchCount` logic is based on the number of unique sets of matches found in the content. The logic also applies to multiple templates used in the same dictionary.
+
+- Example 1
+- Example 2
+- Example 3
+- Example 4
+- Example 5
+
+Use the following CSV file for the following example:
+
+```
+AlphaNum1, AlphaNum2, AlphaNum3
+aaa, 111, abc
+bbb, 222, cde
+aaa, 444, 111
+```
+
+Dictionary logic:
+
+- `AlphaNum1`: The primary field.
+- `AlphaNum2`and `AlphaNum3`: The secondary field.
+- Primary field AND any 1 out of 2 secondary field matches needed.
+
+Upload Text:
+
+```
+aaa, 111
+```
+
+Dictionary matches rows:
+
+```
+aaa
+,
+111
+, abc
+aaa
+, 444,
+111
+```
+
+`matchCount` is 1 because the upload text has 1 unique match (`aaa, 111`).
+
+Using the same CSV file, index, and dictionary as the previous example:
+
+```
+AlphaNum1, AlphaNum2, AlphaNum3
+aaa, 111, abc
+bbb, 222, cde
+aaa, 444, 111
+```
+
+Dictionary logic:
+
+- `AlphaNum1`: The primary field.
+- `AlphaNum2`and `AlphaNum3`: The secondary fields.
+- Primary field AND any 1 out of 2 secondary field matches needed.
+
+Upload Text:
+
+```
+aaa, 111, abc
+```
+
+Dictionary matches rows:
+
+```
+aaa, 111
+,
+abc
+aaa
+, 444,
+111
+```
+
+`matchCount` = 1 because the upload text has 1 unique match (`aaa, 111, abc`).
+
+Use the following CSV file for the following example:
+
+```
+LASTNAME, SSN, ACCOUNT NUMBER, ZIP CODE
+DOE,111222333,123456789000, 95132
+DOE,111222444,123456789000, 95134
+DOE,111222555,123456789000, 95135
+```
+
+Dictionary logic:
+
+- 2 out of 4 field matches needed.
+
+Upload text:
+
+```
+DOE 123456789000
+```
+
+Dictionary matches rows:
+
+```
+DOE
+,111222333,
+123456789000
+, 95132
+DOE
+,111222444,
+123456789000
+, 95134
+DOE
+,111222555,
+123456789000
+, 95135
+```
+
+MatchCount = 1 because the upload text has 1 unique match (`DOE``,``123456789000`).
+
+Use the following CSV file for the following example:
+
+```
+ssn, FirstName, LastName
+123, abc, xyz
+123, xyz, abc
+```
+
+Dictionary logic:
+
+- Dictionary A: Match primary AND match all secondary fields.
+- Dictionary B: Match primary AND match any one secondary field.
+
+Upload Text 1:
+
+```
+123, abc
+```
+
+Dictionary matches:
+
+Dictionary B, `matchCount`= 1.
+
+Upload Text 2:
+
+```
+123, xyz
+```
+
+Dictionary matches:
+
+Dictionary B, `matchCount`= 1.
+
+Upload Text 3:
+
+```
+123, abc, xyz
+```
+
+Dictionary matches:
+
+Dictionary A, `matchCount` = 1 AND dictionary B, `matchCount`= 1.
+
+Upload Text 4:
+
+```
+123, abc, xyz
+123, abc
+123, xyz
+```
+
+Dictionary matches rows:
+
+```
+ssn, FirstName, LastName
+123, abc, xyz
+123, xyz, abc
+```
+
+Dictionary A, `matchCount` = 1 AND dictionary B, `matchCount`= 1.
+
+For the following example, see how the logic applies to multiple templates in the same dictionary.
+
+CSV1 file to index:
+
+```
+AlphaNum1, AlphaNum2, AlphaNum3
+aaa, 111, abc
+bbb, 222, cde
+aaa, 444, 111
+```
+
+CSV2 file to index:
+
+```
+AlphaNum1, AlphaNum2
+111, abc
+bbb, 222
+```
+
+Dictionary logic:
+
+- Template 1
+  - `AlphaNum1`: The primary field.
+  - `AlphaNum2`and `AlphaNum3`: The secondary fields.
+- Template 2:
+  - `AlphaNum1`: The primary field.
+  - `AlphaNum2`: The secondary field.
+
+Dictionary:
+
+- Template 1
+  - `AlphaNum1`: The primary field.
+  - `AlphaNum2` and `AlphaNum3`: The secondary fields.
+  - 1 out of 2 matches needed.
+- Template 2
+  - `AlphaNum1`: The primary field.
+  - `AlphaNum2`: The secondary field.
+  - All matches needed.
+
+Upload Text:
+
+```
+aaa, 111, abc
+```
+
+Dictionary 1 matches rows:
+
+```
+aaa, 111, abc
+aaa
+, <444>,
+111
+```
+
+- Template A, `matchCount` = 1 because the upload text has 1 unique match (`aaa, 111, abc`),
+- Template B, `matchCount` = 1 because the upload text has 1 unique match (`111, abc`).
+
+[Image: Zscaler Index Tool on EDM Index Template field selection page]
+
+[Image: Defining an Exact Data Match dictionary type for employee PII SSN criteria on the Add DLP Dictionary page]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/understanding-end-user-reports","lastmod":"2026-05-27T03:00Z","nid":"1533607"} -->
+## Understanding End User Reports
+
+- Source: https://help.zscaler.com/zia/understanding-end-user-reports
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > Understanding End User Reports
+- Last modified: 2026-05-27T03:00Z
+- Summary: This article provides information about where the End User Report configuration and how to view the generated report after the endpoint data scan is run.
+
+The Endpoint Data Scan feature is designed to help users identify sensitive files stored locally and to highlight instances of improperly stored sensitive data on their local devices. To encourage secure data storage practices, reduce security risks, and promote a culture of compliance throughout the organization, end users can receive daily reports and actionable guidance regarding any sensitive files found. Admins can configure the message to guide the user and provide best practices for storing sensitive files on their endpoints. This allows end users to clean up or secure sensitive information and take an active role in protecting organizational data.
+
+## Configuring End User Reports
+
+While configuring End User Reports, admins can do the following:
+
+- Exclude scanning based on entities, files, or folders. This allows admins to avoid scanning user profiles based on user groups, departments, or individual endpoints, as well as excluding system directories, temporary folders, or specific files that do not contain business data.
+- Enable an End User Report to show users which files on their devices were stored and classified as sensitive. A file is considered sensitive if it contains at least one of the DLP Engines or AI & ML Categories. They can customize the message, set a schedule, and include guidelines or best practices on how end users should handle or relocate sensitive files.
+
+End User Reports are hidden by default. Admins can configure End User Reports from Analytics > Endpoint Data Scan > Configurations. End User Reports can be enabled and configured to appear only if a specified file count threshold (ranging from 1 to 100,000, with a default of 10) is met. Admins can define specific days (default Monday to Friday) and hours (default 09:00 to 17:00) for report display. They can choose whether to expose sensitive data categories like Dictionaries, DLP Engines, and AI & ML Categories, all of which are disabled by default. A customizable message can also be displayed to end users, with a default option provided. To learn more, see [Configuring Endpoint Data Scan, Endpoint Settings, and Channels](https://help.zscaler.com/zia/configuring-endpoint-data-scan-endpoint-settings).
+
+See image.
+
+## Viewing End User Reports
+
+After the Endpoint Data Scan is completed, the end user receives a notification with the number of sensitive files found locally. End users can click View Filesto see a full list of locally stored sensitive files and open them directly from the report to easily locate, move, or delete them according to best practices.
+
+See image.
+
+End users can also access the latest report using the Context menu by right-clicking the desktop > Zscaler > Open Data Scan Report. End users can filter the report based on date, file type, or file content.
+
+End users can view the following information in the report:
+
+- **Number of sensitive files found**: Displays the list of detected sensitive files along with a graphical representation showing last week's progress.
+- **Customized message:**The customized message is available in the Attention Required section of the report.
+- **File Name**
+- **File Path**
+- **File Size**
+- **DLP Engines**: Displays the DLP engine details, if configured by the admin.
+- **AI & ML Categories:** Displays the AI & ML categories, if configured by admin.
+- **Access Time**
+- **SHA 256**
+
+See image.
+
+[Image: End User Reports shows the number of sensitive files detected, DLP engines, AI & ML categories etc.]
+
+[Image: Notification Message showing the customized message and the View Files button, which users can click to view the sensitive files identified on their device.]
+
+[Image: The Configuration Page allows the admin to configure the End User Report.]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/understanding-endpoint-policy-enforcement","lastmod":"2026-07-09T12:30Z","nid":"1463201"} -->
+## Understanding Endpoint Policy Enforcement
+
+- Source: https://help.zscaler.com/zia/understanding-endpoint-policy-enforcement
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Endpoint Data Loss Prevention > Understanding Endpoint Policy Enforcement
+- Last modified: 2026-07-09T12:30Z
+- Summary: Information on how the Zscaler Endpoint Data Loss Prevention (DLP) uses rules to inspect and enforce policies on the activities that end users take with sensitive data on endpoints.
+
+Zscaler Endpoint Data Loss Prevention (DLP) uses DLP engines consisting of rules and exception rules to inspect and enforce policies that monitor activities that users take on endpoints. Your Endpoint DLP policy can monitor activities across multiple channels (i.e., printing, saving to removable storage, uploading to personal cloud accounts, or saving to network shares) that involve sensitive data on endpoints.
+
+At a high level, Endpoint DLP monitors activity and enforces policy in the following ways:
+
+- At startup, Endpoint DLP runs inventory and classification scans on an endpoint to identify and categorize data. Classification scans always run after inventory scans. Each time the Endpoint DLP policy changes, an inventory and classification scan runs on the endpoint.
+- When a user performs a monitored activity that involves sensitive data, the rule engine evaluates all rules. If multiple rules match, the rule engine selects the rule with the most restrictive action and the highest rule order.
+- Before executing the matching rule, however, the rule engine looks for exception rules, which inherit rule order from parent rules. The engine evaluates exception rules according to rule order and selects the first matching exception rule, which then takes the place of the parent rule.
+
+To learn more, see [Step-by-Step Configuration Guide for Zscaler Endpoint DLP](https://help.zscaler.com/zia/step-by-step-endpoint-dlp).
+
+## Endpoint Policy Enforcement Examples
+
+Knowing how the Zscaler service applies your policies in different scenarios helps you understand why certain policies do or do not trigger based on end-user activity. It also ensures that your organization's data is secured as expected. Consider the following policy enforcement examples:
+
+### Example 1 (Rules)
+
+Consider an Endpoint DLP policy that consists of the following rules:
+
+| **Rule ID** | **Rule Order** | Channel | Description | User/Group | Action | Severity | **Email Notification** |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| R1 | 1 | Removable Storage | Request user confirmation when copying files that contain Payment Card Industry (PCI) data | Any | Confirm | Low | Yes |
+| R2 | 2 | Removable Storage | Block copying of source code | Engineering | Block | Medium | No |
+| R3 | 3 | Removable Storage | Block copying of HIPAA information | Any | Block | High | No |
+
+#### Rules Scenario 1
+
+An end user in the Engineering department copies a ZIP file that includes files with PCI data, source code, and HIPAA information. Endpoint DLP determines the following:
+
+- All three rules match, but R2 and R3 have the most restrictive action.
+- R2 has a higher rule order, so the service executes that rule, with a severity of Medium and no email notification.
+- R1 and R3 are logged as having matched.
+
+#### Rules Scenario 2
+
+An end user in the HR department copies a ZIP file that includes files with PCI data, source code, and HIPAA information. Endpoint DLP determines the following:
+
+- R1 and R3 match, but R3 has the most restrictive action.
+- The service executes R3, with a severity of High and no email notification.
+- R1 is logged as having matched.
+
+### Example 2 (Exception Rules)
+
+Now, consider the following exception rules associated with the same Endpoint DLP rules:
+
+| **Rule ID** | **Rule Order** | Channel | Description | User/Group | Action | Severity | **Email Notification** |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| R1 | 1 | Removable Storage | Request user confirmation when copying files that contain Payment Card Industry (PCI) data | Any | Confirm | Low | Yes |
+| *R1.1* | 1.1 | Removable Storage | Block if contains data marked *Confidential* | Any | Block | High | Yes |
+| *R1.2* | 1.2 | Removable Storage | Exclude VP of Finance and CFO | VP Finance, CFO | Allow | Info | No |
+| R2 | 2 | Removable Storage | Block copying of source code | Engineering | Block | Medium | No |
+| *R2.1* | 2.1 | Removable Storage | Request user confirmation if Director or VP | Director or VP | Confirm | Medium | No |
+| R3 | 3 | Removable Storage | Block copying of HIPAA information | Any | Block | High | No |
+
+#### Exception Rules Scenario 1
+
+The Director of Engineering copies a ZIP file that includes files with PCI data, source code, and HIPAA information. Endpoint DLP determines the following:
+
+- All three rules match, but R1 and R2 have exception rules.
+- R1.1 does not match (ZIP does not contain files marked *Confidential*).
+- R1.2 does not match (user is not a VP or CEO).
+- R2.1 matches (user is Director of Engineering), so R2.1 replaces R2.
+- The matched rules are R1, R2.1, and R3; however, R3 has the most restrictive action, so the engine executes R3. The incident has a severity of High and does not trigger an email notification.
+- Rules R1 and R2.1 are logged as having matched.
+
+#### Exception Rules Scenario 2
+
+The Chief Financial Officer (CFO) copies a ZIP file that includes files with PCI data, source code, and HIPAA information. Endpoint DLP determines the following:
+
+- R1 and R3 match.
+- R1 has exception rules.
+- R1.1 does not match (ZIP does not contain files marked *Confidential*).
+- R1.2 matches (user is CFO), so R1.2 replaces R1.
+- The matched rules are R1.2 and R3; however, R3 has the most restrictive action, so the engine executes R3. The incident has a severity of High and does not trigger an email notification.
+- Rule R1.2 is logged as having matched.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/understanding-exact-data-matching","lastmod":"2026-11-02T07:46Z","nid":"1547094"} -->
+## Understanding Exact Data Matching
+
+- Source: https://help.zscaler.com/zia/understanding-exact-data-matching
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > Sensitive Information > Understanding Exact Data Matching
+- Last modified: 2026-11-02T07:46Z
+- Summary: This article describes the working of the Exact Data Matching in Endpoint Data Scan.
+
+Exact Data Matching (EDM) is an advanced data loss prevention (DLP) technique that finds specific data values that are important to the organization and need to be protected rather than finding general data patterns or formats only. For example, an organization can detect the exact match of a customer's credit card number, rather than detecting only the pattern, to enhance detection accuracy and reduce false positives.
+
+Using [Exact Data Match (EDM) index templates](https://help.zscaler.com/zia/creating-exact-data-match-template) allows the Zscaler service to identify a record from a structured data source that matches predefined criteria. In either case, identifying and correlating multiple tokens that contribute to a particular record, to identify ownership of that data, is crucial. To learn more, see [Understanding Exact Data Match Index Templates](https://help.zscaler.com/zia/understanding-edm-index-templates) and [About Exact Data Match](https://help.zscaler.com/zia/about-exact-data-match).
+
+The following is the EDM workflow:
+
+1. Use the Index Tool and Configure EDM: Create EDM entries using the [Index Tool](https://help.zscaler.com/zia/about-index-tool). Follow the same process as inline web DLP, as the rule evaluation for endpoint EDM occurs in the cloud. Define a dictionary with the EDM type, add it to a DLP engine, and select it within your Endpoint DLP rules. To learn more, see[Creating an Exact Data Match Template](https://help.zscaler.com/zia/creating-exact-data-match-template).
+2. Configure EDM on the Endpoint Data Scan page:
+  1. Authorize Users to Run the Optimizer Tool: Go to Data Security > Endpoint DLP > Endpoint Data Scan > Sensitive Information > Exact Data Match (EDM) > Settings and assign user permissions to run the EDM Optimizer. To learn more, see [About Endpoint Data Scan Sensitive Information: Exact Data Match](https://help.zscaler.com/zia/about-endpoint-data-scan-sensitive-information-exact-data-match).
+  2. Enable EDM Settings: On the Endpoint Settings page (Data Security > Endpoint DLP > Endpoint Data Scan > Configuration > Endpoint Settings), enable Continuous Classification and EDM settings, then activate the policy. To learn more, see [Configuring Endpoint Settings](https://help.zscaler.com/zia/configuring-endpoint-data-scan-endpoint-settings-channels).
+3. Create the Prefilter Criteria on the Endpoint Using the EDM Optimizer:
+  1. Launch EDM Optimizer: On an endpoint used by an authorized user, right-click the CSV file used for indexing and select Zscaler> EDM Optimizer. See image. You must use the exact same CSV file that was uploaded to the Index Tool.
+  2. Select Columns and Define Column Types: Select at least three columns to serve as the prefiltering criteria. Designate each column as either a Dictionary (for named entities) or a Regular Expression (for pattern-based data like IDs). Using Regular Expressions improves performance when data, such as a Customer ID, follows a predictable pattern.
+  3. Validate and Create EDM**:** Click **Create Exact Data Matching**. The tool validates that the selected column types match at least 90% of the CSV data to ensure accuracy. See image. If the match rate is below 90%, then you must fine-tune the regular expression, switch to a dictionary type, or select different columns. The tool generates the local prefiltering criteria file after validation.
+4. Activation and Distribution:
+  1. Activate the Prefilter File: After the EDM file is created via the optimizer, the admin must [activate](https://help.zscaler.com/zia/activating-device-control-policy-rules-configuration-indexed-documents-changes) the newly created EDM. See image.
+  2. Distribute to Endpoints: After the EDM is activated, the EDM prefilter criteria are automatically pushed to all managed endpoints.
+5. Inspection and Enforcement:
+  1. Continuous Classification: As part of the continuous classification scan, Endpoint DLP evaluates the prefilter criteria. If a file matches these criteria, then it is flagged as an EDM candidate.
+  2. Cloud Inspection: Flagged candidate files are sent to the cloud for full EDM inspection. After the cloud confirms a match, the classification result is stored locally on the endpoint.
+  3. Policy Enforcement: The endpoint uses the stored classification to enforce DLP policies across supported channels (i.e., removable storage, network shares, personal cloud storage, application file access and printing). Enforcement works even when the device is offline.
+
+Limitations include:
+
+- EDM is not supported for Clipboard.
+- Printing is only supported on Windows when using Microsoft Office or Adobe Reader.
+
+[Image: Launch the EDM Optimizer from the Context Menu]
+
+[Image: Create Exact Data Match by setting the columns in the EDM Optimizer]
+
+[Image: Activate the EDM file in the Activation Status tab]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/understanding-extranet-application-support","lastmod":"2026-12-09T09:43Z","nid":"1508696"} -->
+## Understanding Extranet Application Support
+
+- Source: https://help.zscaler.com/zia/understanding-extranet-application-support
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Extranet > Understanding Extranet Application Support
+- Last modified: 2026-12-09T09:43Z
+- Summary: Information on Extranet Application Support and how it is implemented for the Zscaler service.
+
+Zscaler Extranet Application Support leverages both Internet & SaaS (ZIA) and Private Access (ZPA) to provide organizations with a secure way to access resources that are not secured with the Zscaler service. It also allows your business partners to access applications secured with the Zscaler service on your organization's network. This is typically accomplished by building site-to-site VPN tunnels that present several challenges including:
+
+- Preventing lateral threat movement.
+- Limiting access to authorized apps.
+- Multiple solutions are needed for on-premises and remote employees.
+- Organizations looking to access resources from multiple partners face additional organizational and financial difficulty.
+
+Zscaler Extranet Application Support enables bidirectional resource access between your organization and a partner through secure [IPSec tunnels](https://help.zscaler.com/zia/understanding-ipsec-vpns) without requiring partners to install any additional hardware or software.
+
+Extranets are created on the [Extranet page](https://help.zscaler.com/zia/about-extranet) in the Zscaler Admin Console and then assigned to [locations](https://help.zscaler.com/zia/about-locations). Each extranet has traffic selectors and DNS servers specified for it. A traffic selector is an IPSec traffic-steering rule for forwarding traffic between tunnels. Each traffic selector can contain multiple IP address ranges and uses the industry standard IKEv2 protocol. You can select specific traffic selectors and DNS servers when assigning an extranet to a location or use defaults that are designated during configuration.
+
+Extranet Application Support does not support NULL encryption for IPSec IKE Phase 2 configuration. Zscaler recommends using the AES-GCM-based encryption algorithm instead.
+
+The Zscaler service facilitates the creation and management of extranets, and Private Access manages user access to extranet resources. Extranet resources can be designated in Private Access when configuring [server groups](https://help.zscaler.com/zpa/configuring-server-groups) and [application segments](https://help.zscaler.com/zpa/configuring-application-segments). You can [configure access policies](https://help.zscaler.com/zpa/configuring-access-policies) to manage extranet applications.
+
+## Traffic Flow for Extranet Application Support
+
+This is the typical traffic flow for users accessing extranet resources:
+
+1. A user with Zscaler Client Connector initiates their connection to an extranet application. User eligibility is checked by a Public Service Edge for Private Access.
+2. After the user is authorized, the Public Service Edge for Private Access sends a request to a Public Service Edge for Internet & SaaS which forwards the request through an IPSec tunnel to the extranet partner's IPSec gateway.
+3. The request is forwarded to the designated DNS server and then sent through the right tunnel to the partner service location based on the designated traffic selector.
+4. After DNS resolution, the application payload is sent by the Public Service Edge for Internet & SaaS back to the Public Service Edge for Private Access.
+5. Private Access forwards the application payload to the Zscaler Client Connector user.
+
+[Image: Extranet organization to partner traffic flow]
+
+This is the typical traffic flow for partners accessing resources on your organization's network:
+
+1. The partner user initiates a DNS resolution request over the IPSec tunnel.
+2. If the DNS request is valid, the Public Service Edge for Internet & SaaS sends an ephemeral DNS response back to the partner user.
+3. The partner user's traffic is forwarded to the Zero Trust Exchange (ZTE) through the IPSec tunnel.
+4. The partner user's traffic is inspected by Internet & SaaS policies and validated by the Private Access access policy.
+5. The application is delivered to the partner from your organization's service location through the App Connector, ZTE, and IPSec tunnel.
+
+[Image: Extranet partner to organization traffic flow]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/understanding-firewall-capabilities","lastmod":"2026-12-02T06:15Z","nid":"1402371"} -->
+## Understanding Firewall Capabilities
+
+- Source: https://help.zscaler.com/zia/understanding-firewall-capabilities
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Firewall > Understanding Firewall Capabilities
+- Last modified: 2026-12-02T06:15Z
+- Summary: Information on Zscaler's Firewall capabilities and policies.
+
+The Zscaler cloud provides integrated cloud-based next-generation firewall capabilities that allow granular control over your organization's outbound TCP, UDP, and ICMP traffic.
+
+Zscaler works with multiple firewall partners, and [provides a separate deployment guide for each partner](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-firewall-technology-partner-deployment-guides).
+
+You can configure the following Firewall policies:
+
+- [Firewall Filtering Policy](https://help.zscaler.com/zia/about-firewall-control): Add rules to allow or block specified types of traffic from your network to the internet. You can also specify how the sessions are logged.
+- [NAT Control Policy](https://help.zscaler.com/zia/about-nat-control): Add rules to perform destination NAT. You can redirect traffic to specific IP addresses or ports.
+- [DNS Control Policy](https://help.zscaler.com/zia/about-dns-control): Add rules to allow or block DNS requests, redirect requests to a different DNS server, or redirect DNS responses by substituting the IP address in a DNS response with a preconfigured IP address.
+- [IPS Control Policy](https://help.zscaler.com/zia/about-ips-control): Add rules to control and protect your traffic from intrusion over all ports and protocols using signature-based detection.
+
+[Configuring Firewall policies](https://help.zscaler.com/zia/configuring-firewall-policies) requires configuring the 4 policies in the preceding list as applicable and [enabling the firewall](https://help.zscaler.com/zia/enabling-firewall-locations) for your locations. You might also need to enable [IPv6 configuration](https://help.zscaler.com/zia/understanding-ipv6-support), create [source](https://help.zscaler.com/zia/how-do-i-configure-source-ip-groups) and [destination IP](https://help.zscaler.com/zia/how-do-i-configure-destination-ip-groups) groups, modify [network services](https://help.zscaler.com/zia/about-network-services), create [network application groups](https://help.zscaler.com/zia/about-network-application-groups), and configure [custom ports](https://help.zscaler.com/zia/configuring-custom-ports).
+
+Configuring a Firewall policy also requires the following:
+
+- An organization must forward its IP traffic from a known location.
+- If your organization wants to apply Firewall policies at the user level, user authentication and surrogate IP must be enabled. Otherwise, the Zscaler Firewall service applies organization and location policies.
+
+## Standard and Advanced Firewall
+
+The following table lists the features and functionalities offered by Standard and Advanced Firewall:
+
+| Features and Functionalities | Standard Firewall | Advanced Firewall |
+| --- | --- | --- |
+| Firewall policies based on the following criteria: [Network and Application Services](https://help.zscaler.com/zia/about-network-services): Manage your traffic based on network services and application services that are designated to use specific IP addresses, ports, and protocols (5-tuple firewall).; **FQDN Filtering**:Control your network traffic based on fully qualified domain names (FQDN) and wildcard FQDN*.; [Location Awareness](https://help.zscaler.com/zia/about-locations): Enforce policies on internet traffic from known locations (locations configured in the Zscaler Admin Console), sublocations, and remote users.; **User Awareness**: Define granular policies based on [users](https://help.zscaler.com/zia/about-users), [groups](https://help.zscaler.com/zia/about-groups), and [departments](https://help.zscaler.com/zia/about-departments).; [Application Awareness](https://help.zscaler.com/zia/about-network-applications): Identify and control traffic that belongs to network applications using deep packet inspection (DPI). | Supported with limitations: User Awareness and Application Awareness criteria are notsupported; Only 10 Firewall Filtering rules are allowed | Supported |
+| [Destination NAT](https://help.zscaler.com/zia/about-nat-control): Create rules to redirect your traffic to specific IP addresses and ports within a network using destination NAT. | Supported | Supported |
+| [FTP Traffic Control](https://help.zscaler.com/zia/understanding-ftp-control): Use configuration settings to manage native FTP traffic and FTP over HTTP traffic. Configure policies to allow access to specific FTP sites. | Supported | Supported |
+| [DNS Security and Control](https://help.zscaler.com/zia/about-dns-control): Define granular DNS filtering policies to control DNS attributes, requests, and responses. Optimize DNS resolution using Zscaler Trusted DNS Resolver hosted in Zscaler service locations. | Supported (only 64 rules are allowed) | Supported |
+| [DNS Tunnel and DNS Application Control](https://help.zscaler.com/zia/detecting-and-controlling-dns-tunnels): Secure your DNS traffic from DNS tunneling, malicious domains, malware, and phishing attacks. Control DNS applications including web pages, social networking sites, search engines, and network services at the DNS level. | N/A | Supported |
+| [IPS Control](https://help.zscaler.com/zia/about-ips-control): Use signature-based IPS to monitor your traffic in real time and protect your network against identified threats over all ports and protocols. In addition to the signatures managed by Zscaler, create and deploy custom IPS signature rules to identify unique threats that are specific to your organization's requirements and threat landscape. | N/A | Supported |
+| [Non-Standard Traffic Redirection](https://help.zscaler.com/zia/about-advanced-settings#auto-proxy-forwarding): Identify outbound HTTP, HTTPS, FTP, DNS, RTSP, and PPTP traffic that is destined for non-standard ports and redirect the traffic to the web proxy (secure web gateway) for full web visibility and security. | N/A | Supported |
+| **Firewall & IPS Dashboards, Insights, and Logs**:Analyze your traffic information using customizable dashboards, interactive charts, and real-time logs. | Supported. Limitations in logging in Standard Firewall include full logging for each blocked flow but aggregated logging every 15 minutes for allowed flows. | Supported |
+| **DNS Dashboards, Insights, and Logs**: Analyze your traffic information using customizable dashboards, interactive charts, and real-time logs. | Supported. Limitations in logging: DNS tunnel and DNS application information are not populated in DNS logs. | Supported |
+| **Miscellaneous**: Forwarding Control policy (including Source IP Anchoring) | Supported with limitations: Users, groups, departments, custom application service groups, or device groups criteria are not supported in the Forwarding Control policy. | Supported |
+
+*Wildcard FQDN support for non-web traffic requires an Internet & SaaS (ZIA) edition that includes parsing of DNS traffic via DNS Control/Security. This capability is available across all new Internet & SaaS editions (2023 editions) and earlier Internet & SaaS editions with Advanced Firewall. Wildcard FQDN match against web traffic (HTTP and TLS/SNI) can function without the need for parsing DNS packets.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/understanding-ftp-control","lastmod":"2026-11-09T11:00Z","nid":"1398756"} -->
+## Understanding FTP Control
+
+- Source: https://help.zscaler.com/zia/understanding-ftp-control
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Firewall > FTP Control > Understanding FTP Control
+- Last modified: 2026-11-09T11:00Z
+- Summary: Information about FTP Control supported by Internet & SaaS (ZIA) that provides additional control over your FTP traffic.
+
+[Watch a video about FTP Control Policy.](https://fast.wistia.net/embed/iframe/slkgryvr00)
+
+By default, the Zscaler service doesn't allow users from a location to upload or download files from FTP sites that use FTP over HTTP. Only native FTP traffic is allowed. With FTP Control, Zscaler provides access control for native FTP and FTP over HTTP traffic. This can be particularly useful if you are using a Zscaler Client Connector or PAC-based deployment, as they only support FTP over HTTP traffic. FTP Control also extracts files and runs a security scan.
+
+There are multiple levels of FTP Control:
+
+- You can configure the FTP Control policy to allow access to specific FTP sites.
+- If you have [Malware Protection](https://help.zscaler.com/zia/about-malware-protection), you can scan FTP over HTTP traffic and native FTP traffic in real time. To learn more, see [Configuring the FTP Control Policy](https://help.zscaler.com/zia/configuring-ftp-control-policy).
+- If you have [Data Loss Prevention (DLP)](https://help.zscaler.com/zia/configuring-policy-using-zscaler-dlp-engines#protocols), [Sandbox](https://help.zscaler.com/zia/how-do-i-add-rules-sandbox-policy#protocols), [File Type Control](https://help.zscaler.com/zia/configuring-file-type-control-policy), [URL Filtering](https://help.zscaler.com/zia/configuring-url-filtering-policy), and [Bandwidth Control](https://help.zscaler.com/zia/adding-rules-bandwidth-control-policy), you can configure those policies based on protocols (e.g., FTP over HTTP and native FTP).
+- Complete FTP logging in [Firewall Insights](https://help.zscaler.com/zia/about-insights).
+
+Using FTP Control, you can manage your organization's FTP traffic by monitoring users' access to FTP servers using FTP (only passive FTP), FTPS, and FTP over HTTPS protocol. You can inspect your users' FTP traffic, including passive FTP, FTPS, and FTP over HTTPS traffic, and protect the traffic against malicious software using the Malware Protection policy.
+
+The FTP Control policy applies to traffic from the known locations of an organization. However, if a remote user uses a dedicated port, then the service supports FTP over HTTP for them. When they use a dedicated port, if their browser connects to FTP sites and downloads files, the service is able to scan the content for viruses and spyware.
+
+URL Filtering policy rules take precedence over the FTP Control policy. For example, if you have a URL Filtering Policy rule that blocks access to gambling sites, the Zscaler service blocks users who try to transfer files from `ftp://ftp.site.com`. Also, user-, department-, or group-level URL filtering rules blocking access to specific sites are not enforced for FTP sites because FTP does not support cookies. Only rules applied to all users are enforced. For example, if you have a catch-all URL filtering rule that blocks access to gambling sites, users trying to FTP to `ftp://ftp.site.com` would be blocked. To learn how the FTP policy fits into the overall order of policy enforcement, see [Understanding Policy Enforcement](https://help.zscaler.com/zia/understanding-policy-enforcement).
+
+The service supports only passive FTP. If the destination server does not support passive FTP, the service generates an alert message to this effect in the end user's browser. The service also supports FTPS (FTP over TLS) in passive mode. You can either set up implicit or explicit FTPS. To use explicit FTPS, set a proxy in the FTP client.
+
+To learn how to configure FTP Control settings, see [Configuring the FTP Control Policy](https://help.zscaler.com/zia/configuring-ftp-control-policy).
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/understanding-generic-routing-encapsulation-gre","lastmod":"2026-05-24T22:34Z","nid":"1399106"} -->
+## Understanding Generic Routing Encapsulation (GRE)
+
+- Source: https://help.zscaler.com/zia/understanding-generic-routing-encapsulation-gre
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > GRE > Understanding Generic Routing Encapsulation (GRE)
+- Last modified: 2026-05-24T22:34Z
+- Summary: Information on Generic Routing Encapsulation (GRE) tunnel and its benefits, traffic forwarding recommendations, and bandwidth supported by Zscaler for GRE tunnels.
+
+## GRE Tunnel Overview
+
+A Generic Routing Encapsulation (GRE) tunnel is ideal for forwarding internet-bound traffic from your corporate network to the Zscaler service. GRE is a tunneling protocol for encapsulating packets inside a transport protocol. A GRE-capable router encapsulates a payload packet inside a GRE packet. It further encapsulates the GRE packet in a transport protocol, such as IP, as shown in the following diagram.
+
+[Image: Diagram showing GRE tunneling]
+
+A GRE tunnel functions like a VPN but without encryption; it transports packets from one endpoint to another through the public network.
+
+GRE tunnels typically use keepalive packets to determine if a tunnel is up. The GRE tunnel source creates the keepalive request and response packets that are encapsulated and sent together to the tunnel destination. When the tunnel destination receives an encapsulated packet, it just decapsulates the original packet and sends the inner response packet back to the originating peer. To learn more, refer to [RFC 2784 Generic Routing Encapsulation (GRE)](https://tools.ietf.org/html/rfc2784).
+
+## Benefits of Using GRE Tunnel
+
+If your corporate router supports GRE and its egress port has a static IP address, Zscaler recommends that you configure a GRE tunnel to forward internet traffic from your corporate network to the Zscaler service. It provides the following benefits:
+
+- Supports internet traffic
+- Supports failover if the primary Public Service Edge for Internet & SaaS (ZIA) becomes unavailable
+- Requires minimal overhead
+- Requires no configuration on computers or laptops
+- Does not allow the users on your corporate network to bypass the service
+- Provides internal IP address information to Zscaler which can be used for enforcing policies and source IP logging
+
+## Best Practices for Traffic Forwarding Using GRE Tunnels
+
+Zscaler recommends the following traffic forwarding rules for organizations that use the Zscaler service:
+
+- Use a combination of GRE tunneling, [PAC files](https://help.zscaler.com/zia/understanding-pac-file), [Surrogate IP](https://help.zscaler.com/zia/about-surrogate-ip), and [Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/what-is-zscaler-client-connector)to forward traffic to the Zscaler service.
+- Configure two GRE tunnels from an internal router behind the firewall to provide visibility into internal IP addresses, which can be used for enforcing security policies and source-IP logging. To learn more, see [GRE Deployment Scenarios](https://help.zscaler.com/zia/gre-deployment-scenarios).
+- Deploy mechanisms such as IP SLA to monitor tunnel health and enable fast failover for your organization.
+- Install a PAC file for each user to ensure coverage outside the corporate network.
+
+To learn more about traffic forwarding and best practices, see [Best Practices for Traffic Forwarding.](https://help.zscaler.com/zia/best-practices-traffic-forwarding)
+
+## Supported Bandwidth for GRE Tunnels
+
+Zscaler supports a maximum bandwidth of 1 Gbps for each GRE tunnel if the internal tunnel endpoint IP addresses are not source network address translated (NATed). If the internal tunnel endpoint IP addresses are source NATed, then Zscaler can only support up to 250 Mbps of traffic for each tunnel. This is because the Zscaler service uses the internal IP addresses of the GRE tunnel to load-balance GRE traffic over multiple servers. If the internal source IP address is the same for all traffic across multiple GRE tunnels, then the load-balancer cannot be effective in balancing the traffic across different nodes, resulting in lesser throughput for each tunnel.
+
+If your organization wants to forward more than 1 Gbps of traffic, Zscaler recommends configuring more GRE tunnels with different public source IP addresses. For example, if your organization forwards 2 Gbps of traffic, you can configure two primary GRE tunnels and two backup GRE tunnels. If your organization forwards 3 Gbps of traffic, you can configure three primary GRE tunnels and three backup GRE tunnels. To learn more, see [Configuring GRE Tunnels](https://help.zscaler.com/zia/configuring-gre-tunnels).
+
+Zscaler set the bandwidth limit to 1 Gbps because a significant part of the internet infrastructure uses network links that are 1 Gbps. Multilink technologies such as Link Aggregation Control Protocol (LACP) still rely on aggregating multiple 1 Gbps interfaces, so having more than 1 Gbps of traffic from a single source IP address results in a bottleneck.
+
+GRE tunnels configured on Virtual Service Edges are dynamically established with no internal IP addresses, similar to unnumbered GRE tunnels. To learn more, see [About Virtual Service Edges for Internet & SaaS](https://help.zscaler.com/zia/about-virtual-service-edges-internet-saas)and [Forwarding Traffic to Virtual Service Edges for Internet & SaaS](https://help.zscaler.com/zia/forwarding-traffic-virtual-service-edges-internet-saas).
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/understanding-geolocalization-ip","lastmod":"2026-12-02T06:15Z","nid":"1499521"} -->
+## Understanding Geolocalization IP
+
+- Source: https://help.zscaler.com/zia/understanding-geolocalization-ip
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Forwarding Control > Geolocalization IP > Understanding Geolocalization IP
+- Last modified: 2026-12-02T06:15Z
+- Summary: Information on using the Zscaler Geolocalization IP in the Forwarding Control policy.
+
+For users in a country not serviced by Zscaler Point-of-Presence (PoP), the Geolocalization IP (GeoIP) feature can be used to access local content or destinations that restrict access based on the source IP address. However, you must consult with your compliance or legal team to ensure the configuration complies with applicable local laws.
+
+Organizations that are located across the globe often access destinations (local government websites or other restricted entities) that allow access only if the source IP address of the traffic is local to the country from where the traffic originates. When the users access these destinations through Zscaler, the client's source IP address reaching the destination is replaced with a Zscaler IP address. This leads to traffic being blocked if the Zscaler IP address is not native to the country.
+
+When Zscaler does not host a service location in a country and a user from that country accesses a local destination with source IP address-based access restrictions, the traffic is routed to the geographically closest Zscaler service location outside the country. As the egress source IP address is not local to the country from where the traffic originates, the user is either denied access to the destination or the results displayed are not localized to the user's location.
+
+To avoid bypassing security checks when traffic is routed to Zscaler service locations outside the country, Zscaler offers a cloud-based service that allows organizations to forward their traffic via the egress source IP address (GeoIP address) mapped to the country from where the traffic originates for countries that Zscaler does not host a service location in. This ensures that the user is able to access specific destinations which have source IP address-based restrictions, and localized content is displayed if the destination renders content based on the country of the originating request.
+
+Additionally, Zscaler also offers a dedicated geolocalized IP, a feature that provides you with an egress source IP address that is both dedicated to your organization and mapped to countries of your choice. This enables users to access destinations with a dedicated geo-source IP address local to the country of the originating request. To learn more, see [Understanding Dedicated Geolocalized IP](https://help.zscaler.com/zia/understanding-dedicated-geolocalized-ip).
+
+The following steps are the primary process of using a GeoIP address to forward traffic:
+
+1. If not already available on your Internet & SaaS (ZIA) tenant, [contact Zscaler Support](https://help.zscaler.com/contact-support) to enable GeoIP for your Internet & SaaS tenant.
+2. After the feature is enabled, Zscaler enables GeoIP as a traffic forwarding method in the Zscaler Admin Console.
+3. Configure GeoIP forwarding policies and specify all the criteria to be met before forwarding the traffic. The criteria include location, users, network service, applications, source IPs, destination, etc. If you choose no criteria, all the traffic egresses with GeoIP addresses based on the source country.
+4. The forwarding gateway configuration is not required. Zscaler automatically forwards the traffic with a source IP address mapped to the country from where the traffic originates.
+
+The GeoIP feature leverages forwarding policies to steer traffic processed by Internet & SaaS to the destination servers, ensuring that the traffic is secure and that the egress source IP address is mapped to the source country. The Zscaler service determines the country that the user is in based on the user's source IP. You can configure granular policies in the Zscaler Admin Console to forward traffic using the GeoIP addresses to destinations that require an IP address native to the country of traffic's origin for access. To learn more about forwarding traffic via GeoIP, see [Configuring Forwarding Control Policy](https://help.zscaler.com/zia/configuring-forwarding-control-policy).
+
+For example, a GeoIP forwarding rule is applied to the traffic of a user located in Czechia, so the traffic is forwarded towards the destination with a Czechian source IP address. If the user moves to Serbia, then the traffic is forwarded to the destination with a Serbian local source IP address. The Zscaler service recognizes that the user is in Czechia or Serbia based on their source IP address. If the user is in a country which hosts a Zscaler service location, the traffic is serviced by the local service location and egresses with a country-local source IP address, and the GeoIP rule does not apply.
+
+When the GeoIP forwarding rule is triggered, Zscaler egresses the traffic with a local source IP address. In some cases, destination websites might not honor the source IP for country mapping to determine the location of the user and provide access. In such scenarios, you could deploy [App Connectors](https://help.zscaler.com/zpa/about-connectors) in the region for [Source IP Anchoring](https://help.zscaler.com/zia/understanding-source-ip-anchoring) with local IP addresses or deploy the Virtual Service Edges for Internet & SaaS or Private Service Edges for Internet & SaaS in the region for local IP addresses.
+
+## Supported Countries
+
+The following table lists the currently supported countries for the GeoIP feature:
+
+This table includes pagination. Use the Search function in the table to find your desired country.
+
+| Country Name | Region |
+| --- | --- |
+| Albania | Europe |
+| Algeria | Africa |
+| American Samoa | Americas |
+| Armenia | Middle East |
+| Aruba | Africa |
+| Azerbaijan | Europe |
+| Bahamas | Americas |
+| Bahrain | Middle East |
+| Bangladesh | APJ |
+| Belarus | Europe |
+| Benin | Africa |
+| Bolivia | Americas |
+| Bosnia and Herzegovina | Europe |
+| Bulgaria | Europe |
+| Burkina Faso | Africa |
+| Cambodia | APJ |
+| Cameroon | Africa |
+| Costa Rica | Americas |
+| Croatia | Europe |
+| Cyprus | Europe |
+| Czechia | Europe |
+| Djibouti | Africa |
+| Dominican Republic | Americas |
+| Ecuador | Americas |
+| Egypt | Africa |
+| El Salvador | Americas |
+| Equatorial Guinea | Africa |
+| Estonia | Europe |
+| Ethiopia | Africa |
+| Fiji | APJ |
+| French Guiana | Americas |
+| French Polynesia | Oceania |
+| Gabon | Africa |
+| Georgia | Europe |
+| Ghana | Africa |
+| Greece | Europe |
+| Guadeloupe | Americas |
+| Guam | APJ |
+| Guatemala | Americas |
+| Guinea | Africa |
+| Honduras | Americas |
+| Hungary | Europe |
+| Indonesia | APJ |
+| Ireland | Europe |
+| Jamaica | Americas |
+| Jersey | Europe |
+| Jordan | Middle East |
+| Kazakhstan | APJ |
+| Kenya | Africa |
+| Kuwait | Middle East |
+| Kyrgyzstan | Middle East |
+| Laayoune | Africa |
+| Latvia | Europe |
+| Lebanon | Middle East |
+| Liberia | Africa |
+| Libya | Africa |
+| Lithuania | Europe |
+| Luxembourg | Europe |
+| Madagascar | Africa |
+| Malawi | Africa |
+| Maldives | Africa |
+| Mali | Africa |
+| Malta | Europe |
+| Mauritania | Africa |
+| Mauritius | APJ |
+| Moldova | Europe |
+| Monaco | Europe |
+| Mongolia | APJ |
+| Montenegro | Africa |
+| Morocco | Africa |
+| Mozambique | Africa |
+| Myanmar | APJ |
+| Namibia | Africa |
+| Nepal | APJ |
+| New Caledonia | APJ |
+| Nicaragua | Americas |
+| Niger | Africa |
+| Oman | Middle East |
+| Pakistan | APJ |
+| Panama | Americas |
+| Papua New Guinea | Africa |
+| Paraguay | Americas |
+| Peru | Americas |
+| Philippines | APJ |
+| Puerto Rico | Americas |
+| Qatar | Middle East |
+| Republic of Côte d'Ivoire | Africa |
+| Romania | Europe |
+| Russia | Europe |
+| Rwanda | Africa |
+| Saint Martin | Americas |
+| Samoa | APJ |
+| Senegal | Africa |
+| Serbia | Europe |
+| Sierra Leone | Africa |
+| Slovakia | Europe |
+| Slovenia | Europe |
+| Somalia | Africa |
+| South Sudan | Africa |
+| Sri Lanka | APJ |
+| Sudan | Africa |
+| Suriname | Africa |
+| Tajikistan | APJ |
+| Tanzania | Africa |
+| Thailand | APJ |
+| Togo | Africa |
+| Trinidad and Tobago | Americas |
+| Tunisia | Africa |
+| Turkey | Europe |
+| Turkmenistan | APJ |
+| Uganda | Africa |
+| Ukraine | Europe |
+| Uruguay | Americas |
+| Uzbekistan | Europe |
+| Venezuela | Americas |
+| Vietnam | APJ |
+| Yemen | Africa |
+| Zambia | Africa |
+| Zimbabwe | Africa |
+
+## Benefits of GeoIP Address
+
+The following are a few benefits of using a GeoIP address:
+
+- Eliminates the need for organizations to maintain PAC files to bypass the Zscaler service to access certain destinations.
+- Eliminates the need to deploy on-premises infrastructure to provide a local source IP address.
+- Applies uniform Zscaler security policies throughout the organization's traffic irrespective of the user's location.
+- Provides you with the ability to granularly control the egress source IP address based on specified forwarding policy criteria.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/understanding-global-public-service-edges-internet-saas","lastmod":"2026-10-12T21:06Z","nid":"1400866"} -->
+## Understanding Global Public Service Edges for Internet & SaaS
+
+- Source: https://help.zscaler.com/zia/understanding-global-public-service-edges-internet-saas
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Service Edges > Public Service Edge > Understanding Global Public Service Edges for Internet & SaaS
+- Last modified: 2026-10-12T21:06Z
+- Summary: Information on Global Public Service Edges for Internet & SaaS (ZIA).
+
+Zscaler has configured several Global, or Ghost, Public Service Edges for Internet & SaaS (ZIA) across its clouds. The addresses of these Public Service Edges do not listen for traffic but are dummy addresses that all Public Service Edges know about. They can be useful when working in no default route environments. To learn more, see [Implementing Zscaler in No Default Route Environments](https://help.zscaler.com/zia/implementing-zscaler-no-default-route-environments).
+
+You can use the following as Global Public Service Edge IP addresses:
+
+- 185.46.212.88
+- 185.46.212.89
+- 185.46.212.90
+- 185.46.212.91
+- 185.46.212.92
+- 185.46.212.93
+- 185.46.212.97
+- 185.46.212.98
+
+## No Default Route Example
+
+In order to send packets to a Global Public Service Edge (185.46.212.88), a user's traffic with PAC configured first resolves their PAC server address to http://pac.<Zscaler Cloud Name>.net/<your organization's domain>/No-Default-Route. Because the user is coming from a Public Service Edge IP via a tunnel, the PAC server returns the Zscaler Global IP.
+
+You can find the <Zscaler Cloud Name> in the [Account Settings](https://help.zscaler.com/unified/customizing-your-account-settings) menu. To learn more about Zscaler cloud names, see [Understanding Zscaler Cloud Names.](https://help.zscaler.com/unified/understanding-zscaler-cloud-names) ​​​​​​
+
+[Image: Diagram showing flow for using Service Edges for Internet & SaaS in no default route environments]
+
+Use PAC files to direct the corporate user traffic to the Global Public Service Edge IP address.
+
+Ensure that you route the traffic destined to the Global Public Service Edge IP address through a GRE or an IPSec tunnel.
+
+[Image: Diagram of using Global Service Edges for Internet & SaaS with no default route environments with DNAT]
+
+If the user is outside the corporate network and is coming from a non-Zscaler Public Service Edge IP and non-customer public IP, then the PAC file uses the "${GATEWAY_FX}" variable instead.
+
+[Image: Diagram showing how to use Global Service Edges for Internet & SaaS in no default route environments as a remote user]
+
+In the above solution, each of the customer location configurations remains the same, providing a simple method of deploying configuration without differences between locations. This minimizes configuration and deployment complexity. In addition, a single PAC can accommodate both internal and external scenarios.
+
+You can also detect whether the user is present on premises (by resolving an internal domain) and then return the Global Public Service Edge IP. A sample PAC file is given below:
+
+```
+var egressip = "${SRCIP}";
+/*Assuming HQ source IP is 172.16.1.1*/
+if (shExpMatch(egressip,"172.16.1.1")) {
+/* User is in the HQ*/
+return "PROXY 185.46.212.88:80;  PROXY ${COUNTRY_GATEWAY_FX}:80; PROXY ${COUNTRY_SECONDARY_GATEWAY_FX}:80   ";
+}
+return "PROXY ${COUNTRY_GATEWAY_FX}:80; PROXY ${COUNTRY_SECONDARY_GATEWAY_FX}:80";
+```
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/understanding-icap-communication-between-zscaler-and-dlp-servers","lastmod":"2026-10-08T21:06Z","nid":"1400106"} -->
+## Understanding ICAP Communication Between Zscaler and DLP Servers
+
+- Source: https://help.zscaler.com/zia/understanding-icap-communication-between-zscaler-and-dlp-servers
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Incident Receiver > Understanding ICAP Communication Between Zscaler and DLP Servers
+- Last modified: 2026-10-08T21:06Z
+- Summary: How to enable ICAP communication between Zscaler and an organization's Data Loss Prevention (DLP) server by configuring for enabling secure or unencrypted ICAP.
+
+When you configure Data Loss Prevention (DLP) policy rules in the Zscaler Admin Console, you can specify whether you want the Zscaler service to send information about policy violations via ICAP to your organization's on-premises or cloud-based DLP server. Your organization can then use the information sent to follow standard data loss prevention or remediation workflows.
+
+When the Zscaler service sends information to your DLP server, it does not do so from a Public Service Edge for Internet & SaaS (ZIA) on the cloud that initially inspects your users' transaction. If a Service Edge finds that a transaction violates a DLP policy rule and further, the rule specifies that the service sends violation information to the organization's DLP server, that Service Edge forwards the transaction information to another Service Edge. The second Service Edge is on a different cloud that the service uses for sending communications to your DLP servers.
+
+The second Service Edge actually sends the following information about the transaction to your organization's DLP server:
+
+- Client IP and username via ICAP X-headers.
+- A copy of the HTTP POST request that contains the file that violated the DLP policy, or if the content is from HTTP Forms data, a copy of the content that violated the DLP policy. The host URL to which the user was attempting to send content would also be included here.
+
+You must configure your organization's firewall to allow communications from the second Service Edge. Further, to protect your organization's data, Zscaler recommends that you have the Service Edge send the preceding information in encrypted form via secure ICAP. However, because most DLP servers can only read unencrypted information, Zscaler recommends installing an open-source application called the stunnel application on your DLP server. After installation, the stunnel application and the Service Edge can establish an SSL communication, and the Service Edge can send transaction information in encrypted form to the DLP server. The stunnel application then decrypts the transaction information for the DLP server.
+
+Zscaler recommends that you use secure ICAP, however, you can use unencrypted ICAP if your organization requires it. The same process would apply, with the following exceptions:
+
+- The second Service Edge does not encrypt the transaction information it sends to your DLP server.
+- You do not need to install the stunnel application. The DLP server can accept the information from the Service Edge as is.
+
+Configuration requirements differ depending on whether you're using secure ICAP or unencrypted ICAP. Select the appropriate configuration option for your organization.
+
+- [Enabling Secure ICAP](https://help.zscaler.com/zia/how-do-i-configure-secure-icap)
+- [Enabling Unencrypted ICAP](https://help.zscaler.com/zia/how-do-i-configure-unencrypted-icap)
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/understanding-identity-provider-criteria","lastmod":"2026-07-01T21:06Z","nid":"1534286"} -->
+## Understanding Identity Provider Criteria
+
+- Source: https://help.zscaler.com/zia/understanding-identity-provider-criteria
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > SAML & SCIM > Understanding Identity Provider Criteria
+- Last modified: 2026-07-01T21:06Z
+- Summary: Information on identity provider (IdP) criteria and how the Zscaler service determines which IdP to use based on the connection method and which IdP to use if you've configured multiple IdPs.
+
+The Zscaler service redirects users to different [identity providers](https://help.zscaler.com/zia/about-identity-providers) (IdPs) based on the configured criteria. When [adding an IdP](https://help.zscaler.com/zia/adding-identity-providers), the only required criteria for the IdP configuration are the user authentication domains. You must assign at least one authentication domain to a non-default IdP; otherwise, you can't enable it. This restriction doesn't apply to the default IdP. The default IdP is automatically assigned to all domains that aren't associated with an IdP. If a new user attempts to authenticate, the Zscaler service checks the user's domain, and then redirects the user to the appropriate IdP for authentication.
+
+Optionally, you can assign known locations to an IdP. This allows you to map IdPs to specific office locations in your organization. For example, you can assign all locations in Europe to a European AD FS server, but then assign all US locations to a US AD FS server. When a location is assigned to an IdP, location-based policies are enforced even when users are not authenticated. Users are not required to enter a username and domain when they are redirected to a location-mapped or default IdP. Any locations that aren't assigned to a specific IdP are automatically mapped to the default IdP.
+
+The following diagram illustrates how the Zscaler service decides which IdP to use based on the user's connection method:
+
+[Image: Flow chart illustrating how the Zscaler service decides which IdP to use based on the unauthenticated user's connection method]
+
+## Understanding the Default IdP
+
+You can set only one IdP as your organization's default IdP. The default IdP serves as the catchall IdP if you haven't mapped a location or domain to an IdP. For example, you can assign a location or domain to any configured IdP. However, if a location or domain isn't assigned to a specific IdP, it's automatically assigned to the default one. This ensures that there is at least one IdP responsible for authenticating all users in your organization.
+
+The following diagram illustrates how the Zscaler service handles user authentication if you've configured multiple IdPs:
+
+[Image: Flow chart illustrating how the Zscaler service handles user authentication if there are multiple IdPs configured]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/understanding-ipsec-vpns","lastmod":"2026-07-16T05:42Z","nid":"1399021"} -->
+## Understanding IPSec VPNs
+
+- Source: https://help.zscaler.com/zia/understanding-ipsec-vpns
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > IPSec > Understanding IPSec VPNs
+- Last modified: 2026-07-16T05:42Z
+- Summary: Information on Internet Security Protocols (IPSec) for Virtual Private Networks (VPNs) and the Zscaler-supported IPSec VPN parameters.
+
+Internet Protocol Security (IPSec) is a suite of protocols that provides network-layer security to a Virtual Private Network (VPN). A VPN is a virtual network connection that provides a secure communication path between two peers on a public network. The peers can be two hosts, a remote host and a network gateway, or the gateways of two networks, such as the gateway of your corporate network and a Public Service Edge for Internet & SaaS (ZIA).
+
+IPSec provides the following types of protection:
+
+- Confidentiality: Ensures that data cannot be read by unauthorized parties.
+- Integrity: Verifies that data was not modified during transit.
+- Authentication: Verifies the identity of the peers.
+
+IPSec provides several options for applying each type of protection. The peers in the IPSec VPN use a negotiation process called Internet Key Exchange (IKE) to define the security mechanisms they use to protect their communications. There are two versions of IKE: Internet Key Exchange Version 1 (IKEv1) and Internet Key Exchange Version 2 (IKEv2).
+
+Zscaler recommends using IKEv2 because it is a newer standard and is widely deployed. It is faster than IKEv1 and provides better security and supports newer encryption algorithms.
+
+## Supported IPSec VPN Parameters
+
+The following IPSec VPN parameters for IKEv2 and IKEv1 are supported:
+
+- IKEv2 Supported Parameters
+- IKEv1 Supported Parameters
+
+## Zscaler Interoperability List
+
+Zscaler has verified the following vendors' products for establishing VPN tunnels using IKEv2:
+
+| Vendor | Series/OS |
+| --- | --- |
+| Cisco | ASA |
+| Cisco | ISR |
+| Juniper | SRX |
+| Juniper | SSG |
+| FortiGate | FortiOS |
+| Palo Alto Networks | PAN-OS |
+| SonicWall | TZ |
+
+## About the IPSec Security Components
+
+The following are the types of protection that IPSec provides and their corresponding algorithms:
+
+- Ensures Confidentiality
+- Verifies Packet Integrity
+- Authenticates Peers
+
+## About IPSec Components
+
+The following is general information about the different IPSec components:
+
+- IPSec Protocols
+- IKE
+- NAT-Traversal
+- Dead Peer Detection
+
+## Configuring an IPSec VPN Tunnel
+
+When configuring an IPSec VPN tunnel, the local ID of the peer device on the client side can be a private IP address if the [VPN credential](https://help.zscaler.com/zia/adding-vpn-credentials) configured in the Zscaler Admin Console is a fully qualified domain name (FQDN). Otherwise, the local ID should be a public IP address. The public IP address is provisioned as a [static IP address](https://help.zscaler.com/zia/about-static-ip), which is then used to add a VPN credential to the Zscaler Admin Console. If the local ID is a private IP address and a public IP address is configured in the Zscaler Admin Console, then the negotiation fails.
+
+To learn more about configuring an IPSec VPN tunnel with the Zscaler service and to see a list of configuration guides, see [Configuring an IPSec VPN Tunnel](https://help.zscaler.com/zia/configuring-ipsec-vpn-tunnel).
+
+Zscaler supports NAT-Traversal if the device initiating the IPSec VPN is behind another firewall or router performing NAT. Zscaler recommends disabling Perfect Forward Secrecy (PFS) for Phase 2. This option enables each Child or IPSec SA to generate a new shared secret in a Diffie-Hellman exchange. For better security, Zscaler recommends AES-GCM, which requires you to purchase a separate subscription. Zscaler also recommends using AES-GCM ciphers.
+
+- For Phase 1, if you use SHA-384 or SHA-512 data integrity, you must use Diffie-Hellman group 14. If you use 3DES encryption, you must use Diffie-Hellman group 2 and SHA-1 or SHA-256 for data integrity.
+- For Phase 2, Zscaler recommends using AES-GCM-based ciphers if you have purchased a separate subscription. If you do not have a separate subscription, Zscaler recommends using NULL encryption.
+
+The following table shows the supported IPSec VPN parameters for IKEv2. Zscaler recommends using the bolded parameters in blue.
+
+| IKEv2 Supported Parameters |  |  |
+| --- | --- | --- |
+| **Components** | **Phase 1** | **Phase 2** |
+| Confidentiality | **AES-256** AES-192 AES-128 3DES | **AES-256-GCM** **AES-192-GCM** **AES-128-GCM** NULL AES-256 AES-192 AES-128 |
+| Integrity | SHA-512 SHA-384 **SHA-256** **SHA-1** | MD5 SHA-512 SHA-384 **SHA-256** **SHA-1** |
+| Authentication | Pre-Shared Key (PSK) | N/A |
+| Protocol | N/A | AH ESP |
+| Encapsulation Mode | N/A | Tunnel Mode |
+| Key Exchange Method | Diffie-Hellman | Diffie-Hellman |
+| Diffie-Hellman Group | **2** 5 14 19 (ECP256) 20 (ECP384) 21 (ECP521) | 2 5 **14** 19 (ECP256) 20 (ECP384) 21 (ECP521) |
+| Total Child SAs Supported | N/A | 8 |
+| SA Lifetime | 24 Hours | 8 Hours |
+| SA Lifebytes | Unlimited | Unlimited |
+| NAT-Traversal | **Enabled** Disabled | N/A |
+| NAT Keepalive Interval | 20 Seconds | N/A |
+| Dead Peer Detection (DPD) | **Enabled** Disabled | N/A |
+| DPD Timeout Interval | 20 Seconds | N/A |
+| DPD Maximum Retries | 5 | N/A |
+| Perfect Forward Secrecy (PFS) | N/A | Enabled **Disabled** |
+| Maximum Transmission Unit (MTU) | N/A | [Your Optimal MTU](https://help.zscaler.com/zia/determining-the-optimal-mtu-for-gre-or-ipsec-tunnels) 1400 Bytes |
+| Maximum Segment Size (MSS) | N/A | 1360 Bytes |
+| VPN Type | N/A | Route-Based VPN Policy-Based VPN |
+
+New tenants cannot establish IKEv1 IPSec VPN tunnels from a [vendor product](https://help.zscaler.com/zia/understanding-ipsec-vpns#zscaler-interoperability-list) to forward traffic to Internet & SaaS. To enable IKEv1 support for new tenants, contact Zscaler Support.
+
+If you use a pre-shared key (PSK) for authentication and an FQDN for the peer, you must use Aggressive mode. If you use a PSK for authentication and a static IP address for the peer, you must use the Main mode. For better security, Zscaler recommends AES-GCM, which requires you to purchase a separate subscription. Zscaler also recommends using AES-GCM ciphers.
+
+The following table shows the supported IPSec VPN parameters for IKEv1. Zscaler recommends using the bolded parameters in blue.
+
+| IKEv1 Supported Parameters |  |  |
+| --- | --- | --- |
+| **Components** | **Phase 1** | **Phase 2** |
+| IKE Mode | Main Aggressive | Quick |
+| Confidentiality | AES-256 AES-192 **AES-128** 3DES | **AES-256-GCM** **AES-192-GCM** **AES-128-GCM** NULL AES-256 AES-192 AES-128 |
+| Integrity | SHA-1 | MD5 **SHA-1** |
+| Authentication | **Pre-Shared Key (PSK)** RSA Digital Signature External Authentication with PSK External Authentication with RSA | N/A |
+| Protocol | N/A | AH ESP |
+| Encapsulation Mode | N/A | Tunnel Mode |
+| Key Exchange Method | Diffie-Hellman | Diffie-Hellman |
+| Diffie-Hellman Group | 2 | 14 |
+| Total IPSec SAs Supported | N/A | 8 |
+| SA Lifetime | 24 Hours | 8 Hours |
+| SA Lifebytes | Unlimited | Unlimited |
+| NAT-Traversal | **Enabled** Disabled | N/A |
+| NAT Keepalive Interval | 20 Seconds | N/A |
+| Dead Peer Detection (DPD) | **Enabled** Disabled | N/A |
+| DPD Timeout Interval | 20 Seconds | N/A |
+| DPD Maximum Retries | 5 | N/A |
+| Perfect Forward Secrecy (PFS) | N/A | Enabled **Disabled** |
+| Maximum Transmission Unit (MTU) | N/A | [Your Optimal MTU](https://help.zscaler.com/zia/determining-the-optimal-mtu-for-gre-or-ipsec-tunnels) 1400 Bytes |
+| Maximum Segment Size (MSS) | N/A | 1360 Bytes |
+| VPN Type | N/A | Route-Based VPN Policy-Based VPN |
+
+IPSec uses algorithms such as the Advanced Encryption Standard (AES) to encrypt IP packets. These algorithms use symmetric key cryptography to provide encryption.
+
+In this type of cryptography, the peers use the same key to encrypt and decrypt packets. When peer A sends a packet to peer B, it first encrypts the data by dividing it into blocks and then uses the key and data blocks to perform multiple rounds of cryptographic operations. When peer B receives the packet, it uses the same key and performs the same operations in reverse order to decrypt the data.
+
+AES has a large block size and key length and uses a 128-bit block size and keys of 128, 192, and 256 bits.
+
+IPSec provides authentication and integrity protection through a hash message authentication code (HMAC) algorithm, such as Message Digest Algorithm-5 (MD5) or Secure Hash Algorithm (SHA). This type of algorithm generates a hash, or message digest, from the message and a key known to both peers. When peer A sends a message to peer B, it generates the hash and adds it to the packet it sends to peer B. When peer B receives the packet, it uses the shared key to generate the hash and verifies the authenticity and integrity of the packet when the two hashes match.
+
+SHA-1 and SHA-2 are generally considered more secure than MD5 because they generate a larger hash. MD5 generates a 128-bit hash, SHA-1 generates a 160-bit hash, and SHA-2 is a set of four algorithms whose names refer to the size of the hashes they produce, i.e., SHA-224, SHA-256, SHA-384, and SHA-512.
+
+IPSec peers can use the *Pre-Shared Keys (PSK)* method to authenticate each other. The Pre-Shared Key authentication uses a key that the peers agree on beforehand. The key, also known as a secret, is a text string similar to a password. Peer A uses the pre-shared key and additional data to generate a hash value. Peer B uses the same key and additional data to generate a hash value. Peer B authenticates peer A when the two hash values match. Zscaler supports PSKs for IKEv1 and IKEv2.
+
+Zscaler does not support Extended Sequence Number (ESN) based proposals during IPSec tunnel negotiations.
+
+IPSec has two main protocols: Authentication Header (AH) and Encapsulating Security Payload (ESP). The IPSec peers determine which protocol they use to encode the data packets in Phase 2 of the IKE negotiations. The selected protocol then uses the algorithms and authentication method defined in the IPSec SA to encode the data packets.
+
+AH provides authentication and integrity protection through a keyed hash algorithm as described in [Verifies Packet Integrity](https://help.zscaler.com/zia/about-ipsec-vpns#verifies-packet-integrity). ESP encrypts IP packets as described in [Ensures Confidentiality](https://help.zscaler.com/zia/about-ipsec-vpns#ensures-confidentiality)*.* The earlier version of ESP did not provide authentication and integrity protection, so most IPSec implementations used AH and ESP. But since the current version of ESP can also use a keyed hash algorithm to verify the authenticity and integrity of packets, most IPSec implementations use ESP, but not necessarily AH.
+
+ESP can operate in either of two modes: transport mode or tunnel mode.
+
+[Image: A diagram showing how packets are encoded in ESP Transport Mode and ESP Tunnel Mode.]
+
+As shown in the diagram, ESP adds a header, a trailer, and if authentication is used, an authentication section at the end. The ESP header contains a Security Parameter Index (SPI) value, which is a unique identifier, and a sequence number. The ESP trailer contains fields such as additional bytes for padding and the padding length.
+
+In transport mode, ESP encrypts the data payload and ESP trailer. It uses the original IP header with the original source and destination IP addresses. In implementations that involve communications from or to a gateway, the source and/or destination IP addresses need to be changed to the gateway IP addresses. Since the transport mode does not alter the IP header, this mode is used specifically for host-to-host communications.
+
+In tunnel mode, ESP encapsulates the entire packet, including the original IP header. It adds a new IP header that lists the IPSec peers as the source and destination of the packet. ESP tunnel mode is used in VPNs that include at least one gateway because the gateway address can be specified as the source and/or destination in the new IP header.
+
+IKE is an IPSec protocol that establishes and maintains Security Associations (SAs) to protect peer communication and performs mutual authentication. There are two versions of IKE:
+
+- IKEv2
+- IKEv1
+
+During the IKE negotiations, the peers agree on the Diffie-Hellman group number that they use to generate the shared key. Diffie-Hellman is a method for peers to generate a shared key securely without having to exchange shared secrets in the first place. Diffie-Hellman specifies group numbers that correspond to a key length and an encryption generator type. To learn more, refer to [RFC 2631 Diffie-Hellman Key Agreement Method](https://tools.ietf.org/html/rfc2631).
+
+Zscaler recommends using IKEv2 because it's faster and simpler than IKEv1 and fixes IKEv1 vulnerabilities.
+
+IKEv2 is a fast, less complicated control protocol for negotiating IPSec VPN tunnels. IKEv2 improves on IKEv1 and simplifies the SA negotiation process. IKEv2 has two initial exchanges and two later exchanges.
+
+#### The Initial Exchanges
+
+The two initial IKEv2 exchanges are IKE_SA_INIT and IKE_AUTH. The initial exchanges are equivalent to the IKEv1 Phase 1 exchange.
+
+- IKE_SA_INIT
+- IKE_AUTH
+
+#### The Later Exchanges
+
+The two later IKEv2 exchanges are CREATE_CHILD_SA and INFORMATIONAL.
+
+- CREATE_CHILD_SA
+- INFORMATIONAL
+
+To learn more about IKEv2, refer to [RFC 7296 Internet Key Exchange Protocol Version 2 (IKEv2)](https://tools.ietf.org/html/rfc7296).
+
+In the IKE_SA_INIT exchange, the peers negotiate cryptographic algorithms for the IKE SA, exchange nonces, and exchange Diffie-Hellman keys. They negotiate the following IKE SA parameters:
+
+- encryption algorithm
+- hash function
+- authentication method
+- Diffie-Hellman group
+- pseudo-random function
+
+The initiator sends a list of supported IKE SA proposals, its Diffie-Hellman value, and its nonce. The responder then chooses an IKE SA proposal, sends a Diffie-Hellman value to complete the Diffie-Hellman exchange, and sends its nonce. If the IKE_SA_INIT exchange is successful, the peers can independently generate the IKE SA key information. This key information is used in later exchanges to authenticate the peers, authenticate or encrypt IKE SA messages, and establish the first Child SA.
+
+Unlike IKEv1, the peers can choose their authentication method; IKE SA lifetime and IKE SA lifesize.
+
+This exchange has one request-response pair and isn't encrypted. After the peers establish a secure connection, all other exchanges are encrypted.
+
+[Image: The IKE_SA_INIT exchange]
+
+In the IKE_AUTH exchange, the peers authenticate the messages in the IKE_SA_INIT exchange, exchange their identities and certificates, and create the first Child SA.
+
+To activate the IKE SA, the initiator sends an IKE_AUTH request with its identity and the authentication information defined in the IKE_SA_INIT exchange. It also includes the SA proposals and traffic selectors for the first Child SA. The initiator doesn't send the Diffie-Hellman key information or nonce in the request. The peers use the key information and nonce defined in the IKE_SA_INIT exchange for the first Child SA. If a signature-based authentication method is used, they can exchange certificates. The responder then sends its identity information, authenticates the initiator, and activates the first Child SA. This exchange has one encrypted request-response pair.
+
+[Image: The IKE_AUTH exchange]
+
+The CREATE_CHILD_SA exchange is used to create new Child SAs or rekey IKE SAs and Child SAs. The peers negotiate the following SA parameters:
+
+- encryption algorithm
+- hash function
+- encapsulation mode
+- protocol
+- Diffie-Hellman group
+
+The initiator sends the SA proposals, traffic selectors, and nonce in the request. When creating new Child SAs, the initiator optionally can include a Diffie-Hellman value. The responder then activates the Child SA and completes the Diffie-Hellman exchange. Using the Diffie-Hellman exchange provides perfect forward secrecy (PFS) for the Child SA and ensures the Child SA and IKE SA are derived independently. The CREATE_CHILD_SA exchange has one encrypted request-response pair and is equivalent to the IKEv1 Phase 2 exchange (Quick mode). It repeats for every rekey or new SA.
+
+[Image: The CREATE_CHILD_SA exchange]
+
+In the INFORMATIONAL exchange, peers can share control messages regarding errors or notifications of specific events during the operation of an IKE SA. The messages in an INFORMATIONAL can include any of the following payloads:
+
+- **Notification Payload**: Carries error or status information regarding the SAs.
+- **Delete Payload**: Informs the peer that the initiator deleted one or more of its SAs. The responder must delete the SAs and send a response message with the deleted payloads.
+- **Configuration Payload**: Negotiates configuration data between peers.
+
+The INFORMATIONAL exchange message can include any combination of the preceding payloads. The responder must reply with a response, or the initiator assumes that the message was lost and retransmits it. The response can also be an empty message with no payload. This is a common method for a peer to check the other peer's liveliness. This exchange has one encrypted request-response pair.
+
+[Image: The INFORMATIONAL exchange]
+
+IKEv1 has two phases: Phase 1 and Phase 2. In Phase 1, the peers negotiate the security parameters used to communicate for Phase 2. This first set of parameters is referred to as the ISAKMP SA. The ISAKMP SA is bidirectional, so only one SA is established for both directions of traffic. In Phase 2, the peers negotiate the parameters used to protect the actual exchange of IP packets. The second set of parameters is referred to as the IPSec SA. The IPSec SA is uni-directional, so one SA is established for each connection. To learn more, see the following:
+
+- IKEv1 Phase 1
+- IKEv1 Phase 2
+
+IKEv1 Phase 1 can operate in either the main mode or the aggressive mode. In the main mode, there are three pairs of message exchanges (i.e., six messages total), and in the aggressive mode, there are three message exchanges.
+
+- Main Mode
+- Aggressive Mode
+
+1. In the first pair of messages, the peers negotiate the following:
+  - encryption algorithm
+  - hash algorithm
+  - authentication method
+  - The Diffie-Hellman group that the peers use to generate a shared key.
+  - The SA lifetime, that is the time period that an SA is valid. Peers must establish a new SA when it expires.
+2. In the second pair of messages, the peers exchange the Diffie-Hellman keys.
+3. In the third pair of messages, the two peers authenticate each other.
+
+[Image: A network diagram of main mode in IKE Phase 1.]
+
+Because the Main mode uses the IP address as part of the exchange for identification, it cannot be used in a configuration where the IP address of the peer may change.
+
+1. In the first message, peer A sends the security parameters, its Diffie-Hellman key, a pseudo-random number, and its IKE identity to peer B.
+2. In the second message, peer B confirms the security parameters, and sends its Diffie-Hellman key, a pseudo-random number, its IKE identity, and authentication parameters.
+3. In the third message, peer A sends its authentication parameters.
+
+[Image: A network diagram of aggressive mode in IKE Phase 1.]
+
+Aggressive Mode is useful when the IP address of the remote device is not known beforehand.
+
+For Phase 1, Zscaler supports AES-128 for the encryption algorithm and SHA-1 or MD5 for the authentication algorithm. Zscaler recommends using AES-128 with SHA-1.
+
+IKEv1 Phase 2 establishes an SA for each direction of traffic. It operates only in Quick mode, which uses three messages. The negotiations in Phase 2 are protected by IKE SA.
+
+The Phase 2 negotiations are similar to those in Phase 1, wherein the peers negotiate security parameters that include the encryption and keyed hashed algorithms, and authentication method. Additionally, in this phase, the peers negotiate the IPSec protocol to be applied to the IP packets. They determine whether to use AH, ESP and AH, or ESP. As stated earlier, most VPNs today use ESP.
+
+After IPSec SA is established, the peers then exchange the IP packets using the security parameters defined in IPSec SA.
+
+For Phase 2, Zscaler supports NULL or AES for the encryption algorithm and SHA-1 or MD5 for the authentication algorithm. Zscaler recommends using AES-GCM-based ciphers if you have purchased a separate subscription.
+
+Network Address Translation Traversal (NAT-Traversal) provides a method for passing IPSec traffic between two peers when one peer is behind a NAT device. When NAT-Traversal is enabled, the peers detect if there is a NAT device between them and verify that they both support NAT-Traversal during the IKE Phase 1 negotiations.
+
+After both peers determine that they support NAT-Traversal, and it is required, they encapsulate the IPSec packets. The new IP header retains the data from the original IPSec packet, except that the protocol changes to User Datagram Protocol (UDP). In the UDP header, the source port is set to 4500 and the destination port is that of the IPSec peer. Therefore, the NAT device processes the encapsulated packet as a UDP packet. The IPSec peer then removes the UDP header and processes the packets as an IPSec packet.
+
+[Image: A diagram showing how IPSec packets are encapsulated in NAT-T.]
+
+NAT-T is integrated into IKEv2 but is an optional extension to IKEv1. To learn more about NAT-T, refer to [RFC 3947 Negotiation of NAT-Traversal in the IKE](https://tools.ietf.org/html/rfc3947).
+
+Dead Peer Detection (DPD) is a more scalable method used to detect if an IKE peer is online. In this method, Zscaler expects the peers to do explicit periodic liveliness checks to confirm that the DPD flow is continuous, if it is supported on the devices. If the periodic liveliness check is not supported (i.e., only on-demand check is supported), you must ensure to allowlist the Zscaler IP address so that DPD initiated by Zscaler is not blocked, and a response is received. If there is no response, Zscaler cleans up the connection. DPD decreases the number of messages needed to determine whether a peer is alive. Each peer defines its own DPD interval, which is implementation-specific. Zscaler recommends a minimum of 10-second to a maximum of 20-second DPD intervals with at least 3 retries. To learn more, refer to [RFC 3706 A Traffic-Based Method of Detecting Dead Internet Key Exchange (IKE) Peers](https://tools.ietf.org/html/rfc3706).
+
+Zscaler does not consider the ongoing flow of traffic between two peers as proof of the liveliness of a peer.
+
+The DPD behavior is the same for the IKEv1 and the IKEv2 protocols. DPD is integrated into IKEv2 but is an optional extension to IKEv1.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/understanding-ipv6-support","lastmod":"2026-12-02T06:15Z","nid":"1404786"} -->
+## Understanding IPv6 Support
+
+- Source: https://help.zscaler.com/zia/understanding-ipv6-support
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > IPv6 > Understanding IPv6 Support
+- Last modified: 2026-12-02T06:15Z
+- Summary: Information on how to configure the Zscaler Admin Console to support security policies for IPv6 traffic.
+
+IPv6 support is in limited availability. To learn more, contact Zscaler Support.
+
+As Internet Protocol version 6 (IPv6) gradually replaces its predecessor Internet Protocol version 4 (IPv4), enterprises and service providers are migrating their internal networks to IPv6 to overcome IPv4 exhaustion and other IPv4 shortcomings, such as performance, scalability, security, and more. Mobile internet access has accelerated the depletion of IPv4 address space, leading service providers to deploy IPv6-only addresses to mobile devices.
+
+IPv6 support is extended by Zscaler based on the [traffic forwarding method](https://help.zscaler.com/zia/choosing-traffic-forwarding-methods) and also whether the client device is inside a [location](https://help.zscaler.com/zia/about-locations).
+
+- **For clients inside a location:** Forward IPv6 traffic inside an IPv4 tunnel to Service Edges for Internet & SaaS (ZIA) using a [GRE tunnel](https://help.zscaler.com/zia/about-generic-routing-encapsulation-gre) or [IPSec tunnel](https://help.zscaler.com/zia/about-ipsec-vpns). Both web and non-web traffic can be forwarded using these tunneling methods.
+- **For clients outside a location (web requests only):**
+  - Forward web traffic from IPv6 clients to Service Edges using [PAC files](https://help.zscaler.com/zia/about-pac-file) via a self-hosted or ISP-provided NAT64 gateway.
+  - Forward web traffic from IPv6 clients to Service Edges directly using [Zscaler Client Connector](https://help.zscaler.com/client-connector/what-is-zscaler-client-connector) Z-Tunnel 1.0.
+- **For clients outside a location (web and non-web requests)**: Forward all traffic from IPv6 clients to Service Edges directly using Zscaler Client Connector Z-Tunnel 2.0.
+
+To forward IPv6 traffic directly to the destination via Zscaler Client Connector Z-Tunnel 1.0 and Z-Tunnel 2.0, ensure that you have enabled the [Enable IPv6 Resolution for Zscaler Domains](https://help.zscaler.com/zscaler-client-connector/about-platform-settings) field in the Zscaler Admin Console. Otherwise, an ISP-provided NAT64 gateway is required for using Zscaler Client Connector. To learn more, see the prerequisites section of this article.
+
+Zscaler highly recommends using Zscaler Client Connector as your preferred forwarding method for IPv6 traffic whenever feasible.
+
+## Recommendations
+
+The following recommendations are best practices for forwarding IPv6 traffic:
+
+- When forwarding your organization's Z-Tunnel 1.0 and Z-Tunnel 2.0 IPv6 traffic to Zscaler's service locations without an intermediate NAT64 service, you must ensure that the traffic is forwarded only to IPv6-enabled service locations. If you use an intermediate NAT64 service to forward traffic to Zscaler, check if a Zscaler service location is IPv6-enabled. Go to the [Zscaler config page](https://config.zscaler.com/) and verify that the service location has an IPv6 virtual IP address associated with it.
+  - IPv6-enabled Zscaler service locations
+- When using Zscaler Client Connector without an intermediate NAT64 service, you must forward your users' IPv6 traffic only to service locations in the IPv6-enabled subcloud managed by Zscaler. To learn how to do this, see [Configuring IPv6 Settings](https://help.zscaler.com/zia/configuring-ipv6-settings#client-connector).
+- Zscaler's My IP Address service is [ipv6.zscaler.com](https://ipv6.zscaler.com/).
+
+The following link provides the list of IPv6-enabled Zscaler service locations:
+
+[https://config.zscaler.com/zscaler.net/cenr](https://config.zscaler.com/zscaler.net/cenr)
+
+## Prerequisites
+
+To configure IPv6, the following prerequisites must be met:
+
+- This feature requires Zscaler Client Connector version 4.8 or later for Windows and Zscaler Client Connector version 4.7 or later for macOS.
+- Allowlist the IPv6 addresses for the Zscaler infrastructure for your on-premises firewalls. For information specific to Zscaler's service locations, see [Cloud Enforcement Node Ranges](https://config.zscaler.com/zscaler.net/cenr).
+- Ensure **Enable IPv6 Resolution for Zscaler Domains** is enabled on the **Platform Settings** page of the Zscaler Admin Console. Then select **Packet Filter Based** for **Tunnel Driver Type** when configuring forward profiles. To learn more, see [Enabling IPv6 Resolution for Zscaler Domains](https://help.zscaler.com/zscaler-client-connector/enabling-ipv6-resolution-zscaler-domains), [About Platform Settings](https://help.zscaler.com/client-connector/about-platform-settings), and [Configuring Forwarding Profiles for Zscaler Client Connector](https://help.zscaler.com/client-connector/configuring-forwarding-profiles-zscaler-client-connector#windows-driver-selection).
+- Allow IPv6 traffic to pass through on-premises firewalls to the following domains: The <cloudname> is the name of your Zscaler cloud. To learn more, see[config.zscaler.com](https://config.zscaler.com/zscaler.net/cenr).
+  - gateway6.<cloudname>.net
+  - secondary.gateway6.<cloudname>.net
+  - pac6.<cloudname>.net
+  - login6.<cloudname>.net
+  - logout6.<cloudname>.net
+  - speedtest6.zscaler.com
+  - any6.broker.<cloudname>.net
+  - mobile6.<cloudname>.net
+- Configure your SAML identity provider (IdP) **Reply URL (Assertion Consumer Service URL)**field for the following IPv6 authentication hosts: To learn more, see [SAML & SCIM Configuration Guide for Microsoft Entra ID](https://help.zscaler.com/zia/saml-scim-configuration-guide-microsoft-entra-id).
+  - https://login6.<cloudname>.net/sfc_sso
+  - https://logout6.<cloudname>.net/sfc_sso (if applicable)
+- Disable **Drop IPv6 Packets**for the [forwarding profile](https://help.zscaler.com/client-connector/about-forwarding-profiles) to prevent Zscaler Client Connector from dropping IPv6 addresses.
+
+## Explaining IPv6 Traffic Configuration
+
+The following sections explain how IPv6 traffic is forwarded and processed by the Zscaler service, the configuration workflow, and logging:
+
+- Forwarding IPv6 Traffic from Clients Inside a Location
+- Forwarding IPv6 Traffic from Clients Outside a Location
+- Processing of IPv6 Traffic
+- IPv6 Configuration Workflow
+- Logging for IPv6 Traffic
+
+You can forward your organization's IPv6 traffic from a location to the Zscaler service and enforce security policies on IPv6 traffic. Although Zscaler's cloud infrastructure can handle IPv6 traffic, the outer packets arriving in a tunnel at the Service Edges must be IPv4 packets. Therefore, to apply policies on your organization’s IPv6 traffic, the Zscaler service requires you to forward the IPv6 traffic inside IPv4 tunnels to the Service Edges. You can establish an IPv4 tunnel between your organization’s network from a specific location and the Service Edges using one of the following traffic forwarding methods:
+
+- [Generic Routing Encapsulation (GRE) Tunnel](https://help.zscaler.com/zia/about-generic-routing-encapsulation-gre)
+- [IPSec Tunnel](https://help.zscaler.com/zia/about-ipsec-vpns)
+
+In addition to enforcing security policies on IPv6 traffic, the Zscaler service also provides customized DNS64/NAT64 mechanisms to establish connections between IPv6 clients and IPv4 destinations (IPv4-only or dual-stack destinations).
+
+With this IPv6 support for clients inside a location, the Zscaler service supports the following use cases:
+
+- IPv6 Client Accessing an IPv4-Only/Dual-Stack Destination
+- IPv6 Client Accessing an IPv6-Only Destination
+- IPv4 Client Accessing an IPv6-Only Destination
+
+The IPv6 traffic from a client inside a location with IPv4 internet access is forwarded to the Service Edge inside an IPv4 tunnel. The Zscaler service establishes an IPv4 connection with an IPv4-only/dual-stack destination using the DNS64/NAT64 mechanism.
+
+[Image: Flow of IPv6 traffic from organization's location to IPv4 destinations through GRE/IPSec Tunnel]
+
+The IPv6 traffic from a client inside a location with IPv4 internet access is forwarded to Service Edge inside an IPv4 tunnel. The Zscaler service establishes an IPv6 connection with the destination.
+
+[Image: Flow of IPv6 traffic from organization's location to IPv6 destinations through GRE/IPSec Tunnel]
+
+The Zscaler service establishes an IPv6 connection with the destination.
+
+Clients from unknown locations (remote users) can use Zscaler Client Connector or PAC files to forward their traffic to Service Edges. To forward IPv6 traffic from unknown locations:
+
+- PAC file users must use a self-hosted or ISP-provided NAT64 gateway to forward IPv6 traffic to Service Edges.
+- Zscaler Client Connector users must enable the [Enable IPv6 Resolution for Zscaler Domains](https://help.zscaler.com/zscaler-client-connector/enabling-ipv6-resolution-zscaler-domains)field in the Zscaler Admin Console. Otherwise, a NAT64/DNS64 service is needed.
+
+With this IPv6 support for clients outside a location, the Zscaler service supports the following use cases:
+
+- IPv6 Client Accessing an IPv4-Only/Dual-Stack Destination
+- IPv6 Client Accessing an IPv6-Only Destination
+
+The IPv6 traffic from a client outside a location is forwarded to the Service Edge using Zscaler Client Connector or PAC file to an IPv4-Only/Dual-Stack destination.
+
+- **PAC Files**: The Zscaler service establishes an IPv4 connection with the destination using the regular DNS resolution for PAC files web traffic. See image.
+- **Z-Tunnel 1.0**: The Zscaler service establishes an IPv4 connection with the destination using the regular DNS resolution for Z-Tunnel 1.0 web traffic. See image.
+- **Z-Tunnel 2.0**: The Zscaler service establishes an IPv4 connection with the destination using the DNS64/NAT64 mechanism for Z-Tunnel 2.0 web traffic. For non-web traffic, an IPv4 connection is established if the destination IPv6 contains a NAT64 prefix recognized by Zscaler. Otherwise, an IPv6 connection is established. See image.
+
+To forward IPv6 traffic via Z-Tunnel 1.0 and Z-Tunnel 2.0 to the Zscaler service, you must enable the **Enable IPv6 Resolution for Zscaler Domains** field in the Zscaler Admin Console. Otherwise, an ISP-provided NAT64 gateway is required.
+
+[Image: Flow of IPv6 traffic from remote location to IPv4 destinations through PAC files]
+
+[Image: Flow of IPv6 traffic from remote location to IPv4 destinations through Z-Tunnel 1.0]
+
+[Image: Flow of IPv6 traffic from remote location to IPv4 destinations through Z-Tunnel 2.0]
+
+The IPv6 traffic from a client outside a location is forwarded to the Service Edge using Zscaler Client Connector or PAC file to an IPv6-Only destination.
+
+- **PAC Files**: The Zscaler service establishes an IPv6 connection with the destination using the DNS64/NAT64 mechanism for PAC files web traffic. See image.
+- **Z-Tunnel 1.0**: The Zscaler service establishes an IPv6 connection with the destination directly for Z-Tunnel 1.0 web traffic. See image.
+- **Z-Tunnel 2.0**: The Zscaler service establishes an IPv6 connection with the destination directly for Z-Tunnel 2.0 web and non-web traffic. See image.
+
+To forward IPv6 traffic via Z-Tunnel 1.0 and Z-Tunnel 2.0 to the Zscaler service, you must enable the **Enable IPv6 Resolution for Zscaler Domains** field in the Zscaler Admin Console. Otherwise, an ISP-provided NAT64 gateway is required.
+
+[Image: Flow of IPv6 traffic from remote location to IPv6 destinations through PAC files]
+
+[Image: Flow of IPv6 traffic from remote location to IPv6 destinations through Z-Tunnel 1.0]
+
+[Image: Flow of IPv6 traffic from remote location to IPv6 destinations through Z-Tunnel 2.0]
+
+The Zscaler service prefers an IPv4 connection whenever possible, and an IPv6 connection is established for IPv6-only destinations. The preference for IPv4 connections (via NAT64) has the following advantages:
+
+- Better utilization of existing IPv4 infrastructure
+- Applying rich-security policies on IPv6 traffic
+- Accessing IPv4 services from the IPv6 network
+
+The following sections explain how the traffic forwarded from IPv6 clients using different proxy modes is handled by the Zscaler service:
+
+- Processing of Explicit Proxy-Traffic from IPv6 Clients
+- Processing of Transparent Proxy-Traffic from IPv6 Clients
+
+When web traffic from IPv6 clients arrives at a Service Edge in [explicit proxy mode](https://help.zscaler.com/zia/what-proxy-mode) via Zscaler Client Connector over Z-Tunnel 1.0 or using PAC files, the Zscaler service establishes an IPv4 or IPv6 connection to the destination based on how the server can be reached, as described in the following bullet points:
+
+- If the destination is reachable only via IPv4, then the Zscaler service establishes an IPv4 connection.
+- If the destination is reachable via IPv4 or IPv6, then the Zscaler service establishes an IPv4 connection.
+- If the destination is reachable only via IPv6, then the Zscaler service establishes an IPv6 connection.
+
+When traffic from IPv6 clients arrives at a Service Edge in [transparent proxy mode](https://help.zscaler.com/zia/what-proxy-mode) using an IPv4 tunnel (GRE or IPSec) or via Zscaler Client Connector (Z-Tunnel 2.0 only), the Zscaler service establishes an IPv4 or IPv6 connection to the destination based on how the server can be reached, as described in the following bullet points:
+
+- If the destination IPv6 address has a prefix match with [NAT64 prefixes](https://help.zscaler.com/zia/about-nat64-prefixes) supported by the organization, then the IPv4 address is extracted from the destination IPv6 address and an IPv4 connection is established.
+- If the destination IPv6 address is a regular IPv6 address, an IPv6 connection is established.
+
+For establishing an IPv4 connection with the destination, the Zscaler service employs the NAT64/DNS64 mechanism to translate IPv6 packets of the inbound traffic to IPv4 packets. This translation depends on the following parameters:
+
+- Type of traffic (DNS queries or non-DNS traffic)
+- The prefix used in the inbound IPv6 packets
+- DNS64/NAT64 prefix configurations in the Zscaler Admin Console
+
+For DNS queries, the Zscaler service tries to resolve the domain name for an A record. If an A record is not available, an AAAA record is synthesized using DNS64 and an IPv4 connection is established using NAT64. If an A record is not available, an AAAA record is used to establish an IPv6 connection.
+
+- DNS Responses for IPv4 and IPv6 Client Configurations
+
+The Zscaler service uses the well-known prefix and its default NAT64 and DNS64 prefixes for the DNS64/NAT64 mechanism and organizations do *not* require any additional configuration. However, organizations can configure their network-specific NAT64/DNS64 prefixes in the Zscaler Admin Console. To learn more, see [About NAT64 Prefixes](https://help.zscaler.com/zia/about-nat64-prefixes) and [About the DNS64 Prefix](https://help.zscaler.com/zia/about-dns64-prefix).
+
+This table shows the expected types of DNS responses with different client configurations:
+
+| Client | Destination | DNS A Response | DNS AAAA Response |
+| --- | --- | --- | --- |
+| IPv4 + IPv6 | IPv4 + IPv6 | Yes | Empty |
+| IPv4 + IPv6 | IPv4 | Yes | Empty |
+| IPv4 + IPv6 | IPv6 | Empty | Native IPv6 |
+| IPv6 | IPv4 + IPv6 | IPv4 | Native IPv6 |
+| IPv6 | IPv4 | IPv4 | DNS64 |
+| IPv6 | IPv6 | Empty | Native IPv6 |
+| IPv6 (CGNAT) | IPv4 + IPv6 | IPv4 | DNS64 |
+| IPv6 (CGNAT) | IPv4 | IPv4 | DNS64 |
+| IPv6 (CGNAT) | IPv6 | Empty | Native IPv6 |
+
+To enable IPv6 support for your organization and obtain access to IPv6 configurations and settings, contact Zscaler Support.
+
+To allow the Zscaler service to handle your organization’s IPv6 traffic, you need to enable IPv6 support for your organization under Infrastructure > Internet & SaaS > IPv6 Configuration. Enabling IPv6 support for your organization allows you to route your users’ IPv6 traffic to the Zscaler cloud using one of the supported forwarding methods.
+
+- **GRE/IPSec**: To allow and process IPv6 traffic that is tunneled using GRE or IPSec within an outer IPv4 tunnel, you need to enable IPv6 support for the locations from where the traffic originates. If IPv6 support is not enabled for a location, the IPv6 traffic arriving at the location is dropped. To learn more, see [Configuring Locations](https://help.zscaler.com/zia/configuring-locations).
+- **Zscaler Client Connector**: If you are using Zscaler Client Connector set up with Z-Tunnel 1.0 and Z-Tunnel 2.0 to forward your IPv6 traffic, you need to configure the Zscaler Client Connector application appropriately. To learn more, see the [Zscaler Client Connector documentation](https://help.zscaler.com/client-connector).
+
+After enabling IPv6 support, you can optionally configure your network-specific NAT64 and DNS64 prefixes under Infrastructure > Internet & SaaS > IPv6 Configuration. To learn more, see [Configuring IPv6 Settings](https://help.zscaler.com/zia/configuring-ipv6-settings).
+
+The Zscaler service allows you to configure and enforce limited policies on IPv6 server-bound connections. You can configure these policies in the following ways:
+
+- Using Locations or Location Groups
+- Using URL Categories
+- Using IP Address Groups
+
+You can configure policies based on [Locations](https://help.zscaler.com/zia/about-locations) or [Location Groups](https://help.zscaler.com/zia/about-location-groups) criteria to be enforced on all IPv6 traffic that originates from those locations. When a sublocation is added to a location with the IPv6 option enabled, the Zscaler service automatically creates a new **Other6** sublocation that identifies all the IPv6 addresses in that location. Using**Other6** as the location criteria, you can define policies for all the IPv6 traffic that originates from that location. To learn more, see [Understanding Sublocations](https://help.zscaler.com/zia/understanding-sublocations).
+
+The Locations and Location Groups criteria are supported in various web and firewall policies.
+
+You can configure policies based on URL Categories to be enforced on traffic bound to specific IPv6 sites or destinations. The Zscaler service allows you to add individual domains or IP addresses to URL categories, which can then be used in policies to control the traffic bound to those IPv6 destinations. To learn more, see [Configuring Custom URL Categories](https://help.zscaler.com/zia/adding-custom-url-categories).
+
+The URL Categories criterion is supported in various web and firewall policies.
+
+You can configure policies based on Source or Destination IP Address Groups to be enforced on traffic originating from or destined to any IPv6 device. The Zscaler service provides predefined source and destination IPv6 address groups, All IPv6, which encompasses all IPv6 source or destination addresses. Using All IPv6 as the source or destination group criteria, you can define policies for all traffic originating from or destined to an IPv6 device. To learn more, see About [Source](https://help.zscaler.com/zia/about-source-ip-groups) or [Destination IP Address Groups](https://help.zscaler.com/zia/about-destination-groups).
+
+The Source and Destination IPv6 Address Groups criteria are supported in various web and firewall policies.
+
+The Zscaler service records and displays logs for your IPv6 traffic on the respective Insights Logs page:
+
+- Web Insights Logs: [Filters](https://help.zscaler.com/zia/web-insights-logs-filters) and [Columns](https://help.zscaler.com/zia/web-insights-logs-columns)
+- Firewall Insights Logs: [Filters](https://help.zscaler.com/zia/firewall-insights-logs-filters) and [Columns](https://help.zscaler.com/zia/firewall-insights-logs-columns)
+- DNS Insights Logs: [Filters](https://help.zscaler.com/zia/dns-insights-logs-filters) and [Columns](https://help.zscaler.com/zia/dns-insights-logs-columns)
+
+In addition, the [Nanolog Streaming Service (NSS)](https://help.zscaler.com/zia/about-nanolog-streaming-service) allows you to stream your logs in real time from the [Zscaler Nanolog](https://help.zscaler.com/zia/about-zscaler-cloud-architecture) to your security information and event management (SIEM) system. To learn more, see [About NSS Feeds](https://help.zscaler.com/zia/about-nss-feeds).
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/understanding-jwt-authentication","lastmod":"2026-06-02T05:29Z","nid":"1530875"} -->
+## Understanding JWT Authentication
+
+- Source: https://help.zscaler.com/zia/understanding-jwt-authentication
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > JWT Authentication > Understanding JWT Authentication
+- Last modified: 2026-06-02T05:29Z
+- Summary: Information on using JSON Web Token (JWT) authentication for Internet & SaaS.
+
+Zscaler supports JSON Web Token (JWT) authentication for cloud workloads. JWTs generated for cloud workloads are authenticated by token validators configured with the Authentication Service.
+
+JWT authentication can be enabled when [configuring locations](https://help.zscaler.com/zia/configuring-locations). You can also bypass JWT authentication on the [Advanced Settings page](https://help.zscaler.com/zia/configuring-advanced-settings). Token validators are configured with the Authentication Service.
+
+Sessions that include JWT authentication are logged in the [Insights Logs](https://help.zscaler.com/zia/about-insights-logs) with the user ID from the JWT.
+
+JWT authentication is not enabled by default. To access this feature, submit a provisioning ticket to [Zscaler Support](https://help.zscaler.com/submit-ticket-links).
+
+## How JWT Authentication Works with Zscaler
+
+The following diagram provides an overview of the JWT authentication flow with Zscaler:
+
+1. The workload requests a JWT from the token provider.
+2. After the workload receives the JWT, the workload sends a request along with the JWT through Zscaler Cloud & Branch Connector or GRE and IPSec tunnels.
+3. The Zscaler service checks the JWT against the token validators configured through the Authentication Service and authenticates it if the token is validated.
+4. The traffic proceeds to its destination and a 200 OK verification code is sent back to the client and Zscaler service.
+
+[Image: Traffic flow for JWT authentication]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/understanding-kerberos-authentication","lastmod":"2026-11-13T20:06Z","nid":"1399556"} -->
+## Understanding Kerberos Authentication
+
+- Source: https://help.zscaler.com/zia/understanding-kerberos-authentication
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > Kerberos Authentication > Understanding Kerberos Authentication
+- Last modified: 2026-11-13T20:06Z
+- Summary: Information on using Kerberos authentication, an industry standard secure protocol, and how it works with the Zscaler service.
+
+Zscaler supports authentication using Kerberos, an industry standard secure protocol. Unlike the other supported authentication mechanisms, Kerberos doesn't use cookies for authentication. It is a ticket-based authentication protocol that is widely used to authenticate users to network services. To learn more about the Kerberos protocol, see [RFC 4120 The Kerberos Network Authentication Service (V5)](https://tools.ietf.org/html/rfc4120).
+
+## How Kerberos Authentication Works With Zscaler
+
+The Zscaler service uses Kerberos cross-realm authentication, enabling clients from your organization’s domain to authenticate themselves to the Public Service Edges for Internet & SaaS (ZIA) in the Zscaler domain. Your organization and the Zscaler domain establish a one-way trust relationship based on a shared password, eliminating the need to upload and manage keytab files or to join the Public Service Edges to your domain.
+
+The following diagram shows a simplified view of the authentication process after the trust relationship is established. Review the following:
+
+- In the organization's domain, the Kerberos Key Distribution Center (KDC) is integrated in the domain controller on the Windows server.
+- In the Zscaler domain, the Central Authority (CA) hosts the KDC.
+- The user is logged in to the corporate domain.
+- The user's browser uses the default Kerberos PAC file to identify the primary Public Service Edge.
+
+[Image: An illustration showing the relationship between the organizational realm and the Zscaler realm]
+
+1. The user's browser sends the request to the Public Service Edge (HTTPS requests are also sent as HTTP CONNECT method requests to the Public Service Edge). If the Public Service Edge doesn't find a Zscaler cookie for the domain in the HTTP request, it issues a 407 Negotiate challenge.
+2. Because the user has already logged into the domain, the user has a session ticket for the domain controller. Using this session ticket, the client sends the domain controller an authentication request for the Zscaler service. The domain controller issues a cross-realm ticket. See image.
+3. The client sends the cross-realm ticket to Zscaler KDC, which issues a ticket for the Public Service Edge.
+4. The client sends the HTTP request with the proxy authorization header and ticket, which contains the client information. The Public Service Edge decrypts the ticket, and after verifying the username, sends the request to the website.
+
+As shown in the diagram, users authenticate themselves only once when they log in to the corporate domain. They don't need to log in separately to the Zscaler service. Additionally, the Zscaler service is able to identify users through the proxy authorization header. This allows the service to then apply user, group, and department policies on FTP and HTTPS transactions without decrypting them.
+
+## Kerberos Authentication Overview
+
+You can review the features, benefits, requirements, and limitations for your organization:
+
+- Features
+- Benefits
+- Requirements
+- Limitations
+
+Before deploying Kerberos, see [Kerberos Deployment Guidelines](https://help.zscaler.com/zia/kerberos-deployment-guidelines). To deploy Kerberos, see [Deploying Kerberos](https://help.zscaler.com/zia/how-do-i-deploy-kerberos).
+
+Using Kerberos to authenticate users provides the following benefits:
+
+- It enables the Zscaler service to authenticate users when they use applications that do not support cookies, such as Office 365 and Windows Metro apps.
+- It enables transparent Single Sign-On (SSO) authentication for users. Users authenticate themselves once, when they log in to their corporate domain. They do not need to explicitly authenticate to the Zscaler service, because authentication occurs transparently with Kerberos.
+- The service can enforce granular user, group, and department policies on proxied FTP transactions as well as HTTPS transactions, without having to decrypt the HTTPS transactions.
+- Your organization doesn't need to configure its firewall to allow incoming connections from Public Service Edges.
+- Kerberos is a secure, open standard protocol that most operating systems support, including Windows 11, macOS, Linux, and FreeBSD. Additionally, most browsers support Kerberos authentication, including Microsoft Edge and Google Chrome.
+
+The Zscaler Kerberos implementation provides the following features:
+
+- It is simple to configure and manage. Your organization and the Zscaler service establish a one-way trust that is based on a shared password, eliminating the need to upload and manage keytab files or to join the Public Service Edges to your domain.
+- It offers various deployment options. Your organization can use Kerberos as its sole authentication method or combine it with another method, such as SAML or LDAP. To learn more, see [Kerberos Deployment Guidelines](https://help.zscaler.com/zia/kerberos-deployment-guidelines#Kerberos-Deployment-Options).
+- It can be used to authenticate road warriors as well. DirectAccess is required (to learn more, see [Kerberos Deployment Guidelines](https://help.zscaler.com/zia/kerberos-deployment-guidelines#Kerberos-Deployment-Options)).
+
+The Zscaler service doesn't support Kerberos on Windows XP, Apple iOS, or Android devices.
+
+To use Kerberos as an authentication mechanism, your organization must do the following:
+
+- Provision users on the Zscaler service. Kerberos is an authentication mechanism. It is not a provisioning method, like [SAML](https://help.zscaler.com/zia/configuring-saml) or [LDAP synchronization](https://help.zscaler.com/zia/configuring-zscaler-service-synchronize-data). Users must be provisioned on the Zscaler service before they can use Kerberos for authentication. For supported provisioning methods, see [About Provisioning and Authentication Methods](https://help.zscaler.com/zia/choosing-provisioning-and-authentication-methods).
+- Use a [PAC file](https://help.zscaler.com/zia/how-do-i-use-default-pac-files-forward-traffic-zia) to forward traffic to the Zscaler service.
+
+The service supports Kerberos authentication only for traffic forwarded in explicit mode. It doesn't support Kerberos for traffic forwarded in transparent mode, which is traffic forwarded through a [GRE](https://help.zscaler.com/zia/configuring-gre-tunnels) or [IPSec](https://help.zscaler.com/zia/how-do-i-configure-ipsec-vpn-tunnels) tunnel and the browser isn't configured to use a PAC file to forward traffic. To learn more, see [Using the Default Zscaler Kerberos PAC File](https://help.zscaler.com/zia/using-default-zscaler-kerberos-pac-file).
+
+- Ensure that the DNS server on site can resolve the Zscaler service host names (Zscaler PAC servers; Central Authority, which hosts the Zscaler Key Distribution Center (KDC); and Public Service Edges). If this isn't possible from the location, then your organization must conditionally forward Zscaler cloud domain resolution to the Zscaler DNS servers.
+- Ensure that your firewall allows connections to port 88/8800 to enable Kerberos authentication.
+- Ensure that the domain suffix of either the client or server, in the Kerberos ticket obtained from your organization's domain controller, is a registered domain in the Zscaler account. In the example below, the domain suffix is SAFEMARCH.COM. To see the Kerberos tickets, open Windows PowerShell and run the command klist. See image.
+
+Additionally, the following are required in a Windows environment:
+
+- A domain controller that runs Windows Server 2008 or higher
+- Client devices must run Windows Vista or higher
+- Client devices must be joined to the domain
+
+[Image: Authentication request for Kerberos authentication on Windows]
+
+[Image: The klist command and the Kerberos ticket in Windows PowerShell]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/understanding-ldap-user-synchronization","lastmod":"2026-08-20T11:38Z","nid":"1399606"} -->
+## Understanding LDAP User Synchronization
+
+- Source: https://help.zscaler.com/zia/understanding-ldap-user-synchronization
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > Active Directory & LDAP > Understanding LDAP User Synchronization
+- Last modified: 2026-08-20T11:38Z
+- Summary: Information on what happens when you use the Zscaler service to synchronize users from an Active Directory server.
+
+When you configure the Zscaler service to synchronize user information from the directory server to the Zscaler database, it uses Lightweight Directory Access Protocol (LDAP) to synchronize user, group, and department information. To learn more about LDAP, refer to [RFC 2251 Lightweight Directory Access Protocol (v3)](https://tools.ietf.org/html/rfc2251). The Zscaler service performs an LDAP search based on the configured customer's directory parameters and imports users who have a user or email attribute and who are part of the domain that is configured for the account.
+
+The Zscaler service synchronizes data as follows:
+
+- It adds users, groups and departments that are in the directory server, but not in the service. It can synchronize up to 128 groups per user.
+- It deletes users, groups and departments that are in the service, but not in the directory server.
+
+Zscaler does not delete but deactivates users. It invalidates the authentication cookies of the users that were deleted and they are no longer allowed to authenticate.
+
+- It modifies its data to match what's in the directory, if there's a discrepancy between the information that's in the service and in the directory server.
+
+If your organization cannot allow the Zscaler service to connect directly to your internal directory servers or if you want to bypass any firewall constraints on your network, your organization can install an on-site [Zscaler Authentication Bridge (ZAB)](https://help.zscaler.com/zia/about-zscaler-authentication-bridge). The ZAB, which is typically located in your DMZ, is an appliance that communicates with your internal directory servers. The Zscaler service communicates only with the ZAB, which then queries your organization's directory server. To learn more about obtaining a ZAB, contact your Zscaler representative.
+
+The Zscaler service by default performs an LDAP query to the directory server to authenticate users whose data was synchronized with a directory server (described in the next section.) You can configure the service to use another authentication method, as described in [Choosing Provisioning and Authentication Methods](https://help.zscaler.com/zia/choosing-provisioning-and-authentication-methods).
+
+## Authenticating Synchronized Users
+
+The Zscaler service by default performs an LDAP query to the directory server to authenticate users whose data was synchronized from a directory server. It performs an LDAP Bind to the directory server to validate a user’s password and authenticate a user. Therefore, passwords are always stored and maintained on your directory server. They are never synchronized.
+
+Zscaler highly recommends the option to use secure LDAP, to ensure the privacy of the LDAP communications between the service and your directory server, as shown in the diagram when a user logs in to the Zscaler service:
+
+1. A synchronized user logs in to the Zscaler service.
+2. The Zscaler Central Authority (CA) searches for the user in the Zscaler database by the login attribute and email address specified by the user.
+3. If the CA finds the user, it displays the password request form.
+4. When the user submits the password request form, the CA retrieves the Distinguished Name and tries to perform an LDAP Bind to the directory server using the Distinguished Name and password of the user.
+5. If the LDAP Bind succeeds, user authentication is successful.
+
+[Image: LDAP User Synchronization]
+
+To learn more, see [Synchronizing User Data with an Active Directory or OpenLDAP](https://help.zscaler.com/zia/synchronizing-user-data-active-directory-openldap).
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/understanding-microsoft-365","lastmod":"2026-12-02T06:15Z","nid":"1399291"} -->
+## Understanding Microsoft 365
+
+- Source: https://help.zscaler.com/zia/understanding-microsoft-365
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Cloud Apps > Office 365 > Understanding Microsoft 365
+- Last modified: 2026-12-02T06:15Z
+- Summary: Information on Microsoft 365 and how Zscaler simplifies your network architecture to use your current network to proxy Office 365 traffic.
+
+Zscaler enables direct-to-cloud access for internet-based cloud applications, like Microsoft 365. This is achieved by enabling organizations to send traffic directly to application servers over the internet, instead of backhauling traffic over costly MPLS circuits. Zscaler simplifies your Microsoft 365 deployment by taking advantage of our global direct-to-cloud network, which will improve user experience and application performance for your organization. To learn more, see [Configuring Source IP Anchoring for Microsoft 365 Conditional Access](https://help.zscaler.com/zia/source-ip-anchoring-configuration-guide-microsoft-365-conditional-access).
+
+The Zscaler service complies with Microsoft 365 connectivity principles:
+
+- Differentiate Traffic: Identify and differentiate Microsoft 365 traffic using Microsoft-published endpoints data.
+- Egress Connections: Egress Microsoft 365 data connections as close to the user as practical with matching DNS resolution.
+- Optimize Route Length: Avoid network hairpins and optimize connectivity directly to the nearest entry point into Microsoft’s network.
+- Assess Network Security: Assess inspecting traffic with proxies and traffic inspection devices.
+
+In general, for cloud-based applications going direct-to-cloud, having local internet breakouts for your branch office locations is key. Because Microsoft Office 365 is a trusted enterprise cloud application, Zscaler can securely connect users to our cloud service. Zscaler's direct peering relationship with Microsoft allows us to extend our secure connectivity to Microsoft 365, using their principles and recommendations.
+
+## Understanding Microsoft Office 365 Applications
+
+Deploying Microsoft 365 using the traditional appliance model has certain challenges, but the Zscaler service has solutions to help alleviate these issues:
+
+| Apps | Appliance Model Challenges | Zscaler Service Solutions |
+| --- | --- | --- |
+| Exchange Online | Latency due to distance/operations; Outlook requires around 5 to 20 TCP connections per user; Designed for transient rather than persistent connections | Directing peering with Microsoft 365 backbone network; Unlimited persistent connections without worrying about scale |
+| Skype for Business; Microsoft Teams | Traditional proxies do not handle UDP traffic; Additional persistent connections by client; Media traffic can add high load | Identify and automate IP/FQDN ports and protocols related to Skype and Microsoft Teams; Bandwidth management controls |
+| SharePoint Online; OneDrive for Business | Additional persistent connections by client; Large amount of data movement; Same IP address used for all connections | TCP optimizations to support higher window sizes for faster file uploads and downloads |
+
+## Managing Microsoft 365 Authentication and Directory Services
+
+User authentication is required to implement group and user policies and to leverage the Microsoft 365 application usage and reporting capabilities of the Zscaler service. Zscaler supports authentication using:
+
+- Microsoft Active Directory Domain Services (AD)
+- Microsoft Azure Active Directory (Azure AD) for SAML-based Single Sign-On (SSO)
+- Microsoft Active Directory Federation Services (ADFS) for SAML-based SSO
+
+Zscaler supports authentication with an organization’s AD infrastructure using various methods, including AD synchronization, SAML-based SSO using ADFS, and Kerberos.
+
+With Microsoft 365, mail servers and other collaboration services are located in service locations managed by Microsoft. Deploying ADFS along with Directory Synchronization (DirSync) is necessary to enable login to Microsoft 365. This allows Microsoft 365 to read and understand user/groups/departments and other directory objects from your organization’s on-premises AD. Microsoft Office 365 uses Azure AD in the cloud, which is capable of syncing with an on-premises AD. Therefore, your organization does not need to replace its on-premises AD to use Microsoft 365. To learn more, refer to the [Microsoft Technical documentation](https://docs.microsoft.com/en-us/office365/enterprise/deploy-office-365-directory-synchronization-dirsync-in-microsoft-azure).
+
+## Managing Microsoft 365 Content Inspection and Security
+
+Microsoft 365 applications rely on tunnel protocols like MAPI/RPC over HTTPS (Outlook) and on non-web protocols like RTMP, SIP (Lync), and Autodiscover (for all Office apps) for data transfers. To be in compliance with Microsoft's connectivity principles and recommendations, you can enable the [Microsoft-Recommended One Click Office 365 Configuration](https://help.zscaler.com/zia/understanding-microsoft-one-click-options) for all Microsoft 365 application URLs.
+
+If your organization has a requirement to inspect Microsoft 365 web apps, such as SharePoint, Yammer, and Office online, which run within a web browser, then content inspection and [SSL Inspection](https://help.zscaler.com/zia/understanding-ssltls-inspection) can be enabled using the [Office 365 One Click Configuration](https://help.zscaler.com/zia/understanding-microsoft-one-click-options) option, where you can choose individual cloud applications. However, Zscaler strongly recommends using the [Microsoft-Recommended One Click Office 365 Configuration](https://help.zscaler.com/zia/understanding-microsoft-one-click-options) for better performance.
+
+In addition, you can also use Zscaler's [Advanced Threat Protection](https://help.zscaler.com/zia/configuring-advanced-threat-protection-policy) (ATP), [File Type Control](https://help.zscaler.com/zia/about-file-type-control), [Data Loss Prevention (DLP)](https://help.zscaler.com/zia/about-data-loss-prevention), and [Sandbox](https://help.zscaler.com/zia/about-sandbox) to report any suspicious files and detect potential malware in your traffic.
+
+### Managing Bandwidth Control
+
+Deploying a local internet breakout for Microsoft 365 takes the load off backhauled MPLS networks. It also makes sense to use the same internet breakout for general internet-bound traffic. However, you must ensure that the general browsing traffic doesn’t saturate the internet link and cause congestion for Microsoft 365 traffic. Zscaler provides granular bandwidth controls to define guaranteed bandwidth for applications and constrain recreational traffic (e.g., streaming media traffic, social media traffic) when internet links are saturated. To define a bandwidth management policy for Microsoft 365, Zscaler recommends that you add Office 365 to a bandwidth class and then define the appropriate bandwidth rule for that class. To learn more, see [Adding Rules to the Bandwidth Control Policy](https://help.zscaler.com/zia/adding-rules-bandwidth-control-policy) and [About Bandwidth Classes](https://help.zscaler.com/zia/about-bandwidth-classes). If you plan to deploy the OneDrive sync app and want to estimate the bandwidth users will need for syncing, refer to the [Microsoft Technical documentation](https://docs.microsoft.com/en-us/onedrive/network-utilization-planning#create-a-windows-qos-policy-for-the-onedrive-sync-client).
 <!-- /ZS-ARTICLE -->

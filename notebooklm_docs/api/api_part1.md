@@ -1,7 +1,7 @@
 # Zscaler Help — API / SDK (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-14 18:01 UTC
+Generated: 2026-12-21 09:35 UTC
 Articles in this file: 88
 
 ---
@@ -8503,13 +8503,13 @@ Get all configured Branch Connector groups.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/browser-control-policy","lastmod":"2026-07-17T07:06Z","nid":"1529818"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/browser-control-policy","lastmod":"2026-12-15T22:23Z","nid":"1529818"} -->
 ## Secure Browsing
 
 - Source: https://help.zscaler.com/legacy-apis/browser-control-policy
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZIA API > API Developer & Reference Guide > Reference Guide > Secure Browsing
-- Last modified: 2026-07-17T07:06Z
+- Last modified: 2026-12-15T22:23Z
 
 API Reference Guide for the ZIA Cloud Service and Sandbox Submission APIs
 
@@ -10812,13 +10812,13 @@ Gets all configured Cloud Connector groups for the specified customer.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/cloud-nanolog-streaming-service-nss","lastmod":"2026-12-13T06:06Z","nid":"1510451"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/cloud-nanolog-streaming-service-nss","lastmod":"2026-12-20T06:06Z","nid":"1510451"} -->
 ## Cloud Nanolog Streaming Service (NSS)
 
 - Source: https://help.zscaler.com/legacy-apis/cloud-nanolog-streaming-service-nss
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZIA API > API Developer & Reference Guide > Reference Guide > Cloud Nanolog Streaming Service (NSS)
-- Last modified: 2026-12-13T06:06Z
+- Last modified: 2026-12-20T06:06Z
 
 API Reference Guide for the ZIA Cloud Service and Sandbox Submission APIs
 

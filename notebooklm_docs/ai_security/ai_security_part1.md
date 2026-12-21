@@ -1,7 +1,7 @@
 # Zscaler Help — AI Security (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-14 18:01 UTC
+Generated: 2026-12-21 09:35 UTC
 Articles in this file: 92
 
 ---
@@ -1050,8 +1050,6 @@ To test an AI Guard policy:
 After you select your [connection type](https://help.zscaler.com/secure-ai-apps-infra/connecting-ai-app), the **Configure your connection** page appears in the next step and prompts you to enter the required connection details.
 
 [Image: bedrock_agentcore]
-
-IMAGE PLACEHOLDER: Figure 1: Amazon Bedrock AgentCore Integration Example
 
 - **Agent Runtime ARN** - ARN (Amazon Resource Name) of the Bedrock AgentCore runtime you want to invoke.
 - **AWS Region** - AWS region where that runtime is deployed (for example: "us-east-1").
@@ -2812,24 +2810,38 @@ To delete a policy control:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/managing-inbound-integrations","lastmod":"2026-11-25T08:39Z","nid":"1547229"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/managing-inbound-integrations","lastmod":"2026-12-18T14:30Z","nid":"1547229"} -->
 ## Managing Inbound Integrations
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/managing-inbound-integrations
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Guard for Apps > Configuration > General > Managing Inbound Integrations
-- Last modified: 2026-11-25T08:39Z
+- Last modified: 2026-12-18T14:30Z
 - Summary: Learn how to make Inbound Integrations in AI Guard to let tenants connect to third-party AI platforms that call AI Guard for a policy decision on every prompt and response.
 
 With inbound integration functionality, AI Guard lets a tenant connect to third-party AI platforms that call AI Guard for a policy decision on every prompt and response. The two integrations currently available are:
 
-- **Anthropic**: Claude sends each prompt and response to AI Guard through inference hooks. Anthropic integration was available previously through the Tenant Settings page. Previous setups made there will keep working and will show up on the Inbound Integrations page. See the Existing Anthropic Integrations section for more information.
-- **Databricks**: The Databricks Unity AI Gateway checks every governed model against AI Guard as an external guardrail policy.
-
 To add or manage inbound integrations, refer to the following instructions:
 
-- Anthropic
-- Databricks
+- AWS AgentCore
+- Anthropic Inference Hook
+- Databricks Unity AI Gateway
+- OpenAI Inference Hooks
+- TrueFoundry
+
+AWS Bedrock AgentCore sends content to AI Guard with the detectors to run on it, AI Guard returns a result for each detector, and AgentCore decides what to do with the results. A request that names no detectors runs the tenant's AI Guard policy instead.
+
+1. Go to **AI Guard** > **Inbound Integrations**.
+2. Click **Add Integration**, then click **AWS AgentCore**.
+3. On the **AWS AgentCore Integration** page, enter an **Integration Name** and click **Add integration**. See image.
+4. The integration starts with no credentials. Create one of the following:
+  1. **OAuth Client Credentials**
+    1. Under **Client Credentials**, click **Create Credentials**. AgentCore posts the client ID and secret to the token endpoint with `grant_type=client_credentials`, then sends `Authorization: Bearer <token>`.
+  2. **API Key**
+    1. Under **API Keys**, click **Create API Key**. AgentCore sends `Authorization: Bearer <key>` or `X-API-Key: <key>`.
+5. Copy the **Client ID** and **Secret**. It will only be shown once.
+6. Go to **AWS AgentCore**.
+7. Configure the AI Guard guardrail with the provided endpoint (`https://api.prod.zsaiguard.net/v1/detection/agentcore`) and the credentials you copied earlier. Disabling or deleting the integration makes AgentCore fail every guardrail check the integration serves, which can block those calls.
 
 ## Existing Anthropic Integrations
 
@@ -2849,39 +2861,128 @@ To set up an integration between AI Guard and Claude:
 1. In the **Claude UI**, go to **Organization Settings** > **Data and Privacy** > **Inference Hooks**.
 2. Under **Inference hooks**, enable **Allow for your organization**. See image.
 3. In the **Inference hooks** section, do the following: See image.
-  1. **Enforce verdicts**: Enable.
-  2. **Inference hooks endpoint**: Set to `https://api.zseclipse.net/v1/detection/anthropic`
-  3. **Prompt verdict timeout (ms)**: 1000ms
-  4. **Signing secret**: Copy this secret for use in AI Guard later. A signing secret is generated automatically on the first save and can be rotated at any time.
-  5. **(Optional) Custom blocked prompt message**: Enter a custom block message to show users when a prompt is blocked.
+  1. **Allow for your organization**: Enable.
+  2. **Enforce verdicts**: Enable.
+  3. **Inference hooks endpoint**: Set to `https://api.zsaiguard.net/v1/detection/anthropic`
+  4. **Check prompts and tool calls**: Enable.
+    1. **Validate tool calls**: Enable.
+    2. **Prompt verdict timeout (ms)**: 1000ms
+  5. **Check files**: Leave off.
+  6. **Failure handling**: Allow the request.
+  7. **Rollout request inspected**: 100%.
+  8. **Signing secret**: Copy this secret for use in AI Guard later. A signing secret is generated automatically on the first save and can be rotated at any time.
+  9. **(Optional) Custom blocked prompt message**: Enter a custom block message to show users when a prompt is blocked.
 4. Leave Claude and go to the **AI Guard** > **Inbound Integrations**.
-5. Click **Add Integration**, then select **Anthropic**.
-6. Enter the following:
-  1. **Integration Name**: Enter a name for the integration.
+5. Click **Add Integration**, then click **Anthropic Inference Hook**.
+6. On the **Anthropic Inference Hook** page, do the following: See image.
+  1. **Integration Name**: Enter a name for your integration.
   2. **Anthropic Organization ID**: Enter your Anthropic Organization ID.
-  3. **Signing Secret** (starts with `whsec_`) you saved earlier.
-7. (Optional) Leave **Run detections on the whole conversation history (Beta)** off to check only the latest turn, or turn it on to check the whole conversation on every call.
-8. Click **Save Integration**.
+  3. **Signing Secret**: Enter your Anthropic Claude signing secret you copied earlier (`whsec_...`).
+  4. **Run detections on the whole conversation history (Beta)**: Off checks only the latest turn of each conversation. On checks every turn each request.
+  5. **Validate tool calls (Beta)**: On by default. Check the tool calls the model makes before they run. When off, tool calls are allowed without a policy or an event.
+  6. **Run detection on tool calls**: When checked, your policy's detectors run on tool calls and can block them. When unchecked, tool calls are matched to a policy and recorded as events, but never blocked. Start unchecked to see your tool call traffic first.
+  7. **When AI Guard can't reach a verdict**: This applies when, for example, every detector fails, or AI Guard times out or is unavailable. A request that no policy applies to is always allowed. If Anthropic can't reach AI Guard at all, Anthropic's own failure setting applies.
+7. Click **Save Integration**.
 
 With the integration completed, create a policy to the traffic and create a policy control to set the match criteria so the policy applies to the traffic you intend. To learn more, see [Adding and Managing AI Guard Policy Configurations](https://help.zscaler.com/secure-ai-apps-infra/adding-and-managing-ai-guard-policy-configurations) and [Managing AI Guard Policy Control](https://help.zscaler.com/secure-ai-apps-infra/managing-ai-guard-policy-control).
 
 To set up an integration between AI Guard and Databricks, do the following:
 
 1. Go to the **AI Guard** > **Inbound Integrations**. See image.
-2. Click **Add Integration**, then click **Databricks**. The **Databricks Integration** page appears.
-3. On the **Databricks Integration** page, copy down the **Host**, **API Path**, and **Token Endpoint** to use in configuring Databricks. See image.
-4. Leave **Run detections on the whole conversation history (beta)** off while initially setting up the integration.
+2. Click **Add Integration**, then click **Databricks Unity AI Gateway**. The **Databricks Unity AI Gateway**page appears.
+3. On the **Databricks Unity AI Gateway** page, copy down the **Host**, **API Path**, and **Token Endpoint** to use in configuring Databricks. See image.
+4. Leave **Run detections on the whole conversation history (beta)** off to check only the latest turn of each conversation. Turn it on to check every turn on every call, which is slower for long conversations.
 5. Under **Integration Name**, enter a name for the integration.
-6. Click **Add Integration**.
-7. A window will appear with your **Client ID** and **Client Secret**. Copy these to use in configuring Databricks and click **Done**. See image.
-8. Go to your **Databricks admin account** and create a **Unity Catalog HTTP connection** using the information you copied earlier: **Host**, **API Path**, **Token Endpoint**, **Client ID**, and **Client Secret**. Leave the **OAuth scope** empty.
-9. Attach a policy with guardrail type **External** to the **Model** and **Model Provider**.
-10. Pick the connection and the phase (**input**, **output**, or **both**), and leave **Policy configuration** empty.
-11. Start in **Log** mode and wait 60 to 90 seconds before testing. Databricks takes that long to apply a new policy.
+6. Under **When AI Guard can't reach a verdict**, choose what Databricks is told when AI Guard can't decide. For example, when every detector fails or AI Guard times out:
+  1. **Allow (fail open)**: the default: the call goes ahead without inspection.
+  2. **Block (fail closed)**: AI Guard returns an error, and Databricks blocks the call.
+7. Click **Add Integration**.
+8. A window will appear with your **Client ID** and **Client Secret**. Copy these to use in configuring Databricks and click **Done**. They are only shown once. See image.
+9. Go to your Databricks admin account.
+10. Go to **Catalog** > **External Data** > **Connections**. Click **Create connection**.
+11. In the **Connection basics** window, do the following:
+  1. **Connection name**: Enter a name for the connection, such as `zscaler_aiguard`.
+  2. **Connection type**: HTTP.
+  3. **Create under a schema**: Enable and choose **Catalog** and **Schema**.
+  4. **Auth type**: OAuth Machine to Machine.
+  5. **Comment**: Optional.
+12. Click **Next**.
+13. In the **Authentication** window, do the following:
+  1. Host: `https://api.prod.zsaiguard.net`
+  2. Port: `443`.
+  3. **Client ID and Client secret**: From step 8, enter the secret directly, or choose **Use secret** to read it from a Databrick's secret.
+  4. **OAuth scope**: Leave empty.
+  5. **Advanced options › Auth header**: Keep **Authorization header** (default).
+14. Click **Next**.
+15. In the **Connection details** window, do the following:
+  1. **Token endpoint**: `https://app.prod.zsaiguard.net/api/authorization/v1/oauth/token`
+  2. **Oauth credential exchange method**: Keep the default, **Header and body**.
+  3. **Base path**: `/v1/detection/databricks`
+  4. **Default query parameters**: Leave empty.
+16. Click **Create connection**.
+17. Open the connection to check it. Databricks gets a token from AI Guardd straight away, so an **Access token expiration** time means the credentials work.
+18. Open **Unity Gateway**.
+19. Open the model, model provider, or MCP service you want governed and go to its **Policies (Beta)** tab. Click **New Policy**.
+20. Enter a **Name** and **Description** (optional).
+21. Under **Policy type**, choose **Guardrail**.
+22. Under **Applied to**, choose the principals to govern. For example, **All account users**. At least one is required. The **Scope** is already set to the service you opened.
+23. Under **Guardrail type**, choose **External**.
+24. Click **Connection**. In the **Select a connection** window, expand the catalog and schema and choose the connection from step 20, and click **Confirm**.
+25. Enter the following:
+  1. **Path**: Leave empty. The connection's base path already points at AI Guard.
+  2. **Provider configuration**: Leave empty. AI Guard doesn't read it.
+  3. **Timeout in seconds**: Optional.
+  4. **Phase**: Keep both **Input guardrails** (before the model) and **Output guardrails** (after the model), or choose one.
+  5. **Conversation window**: Databricks' own setting. 10 turns by default. It controls how many recent turns Databricks sends. AI Guard then checks only the latest turn, unless the integration's conversation history switch is on.
+26. Select **Advanced options** and set **Mode** to **Log** for your first test. Log runs the guardrail without enforcing it. Response evaluation defaults to **Full response evaluation**; choose **Streaming evaluation** if you'd rather check streamed responses in parts.
+27. Click **Create policy**. Databricks takes 60 to 90 seconds to apply a new or changed policy.
+
+Policies created with the earlier Databricks policy form now show a **Legacy** tag. Databricks still enforces them, but they can't be edited. To change one, create a new guardrail as above, then open the legacy policy and click **Delete policy**. Keep only one AI Guard policy per service: a legacy policy whose connection has stale credentials blocks every call, even when the new policy allows it.
 
 The Databricks integration appears on the **Inbound Integrations** page.
 
-With the integration completed, create a policy to the traffic and create a policy control to set the match criteria so the policy applies to the traffic you intend. To learn more, see [Adding and Managing AI Guard Policy Configurations](https://help.zscaler.com/secure-ai-apps-infra/adding-and-managing-ai-guard-policy-configurations) and [Managing AI Guard Policy Control](https://help.zscaler.com/secure-ai-apps-infra/managing-ai-guard-policy-control).
+With the integration completed, create a policy for the traffic and create a policy control to set the match criteria so the policy applies to the traffic you intend. To learn more, see [Adding and Managing AI Guard Policy Configurations](https://help.zscaler.com/secure-ai-apps-infra/adding-and-managing-ai-guard-policy-configurations) and [Managing AI Guard Policy Control](https://help.zscaler.com/secure-ai-apps-infra/managing-ai-guard-policy-control).
+
+OpenAI Inference Hooks send ChatGPT and Codex prompts, and supported tool calls to AI Guard before they run. AI Guard answers allow or deny, and OpenAI enforces it.
+
+To set up an integration between AI Guard and OpenAI, do the following:
+
+1. Go to the **AI Guard** > **Inbound Integrations**.
+2. Click **Add Integration**, then click **OpenAI Inference Hooks**. The **OpenAI Inference Hooks** page appears.
+3. On the **OpenAI Inference Hooks** page, do the following: See image.
+  1. **Integration Name**: Enter a name for your integration.
+  2. **OpenAI Tenant ID**: Enter your OpenAI Tenant ID. The tenant ID OpenAI sends as `tenant_id`. It can’t be changed later.
+  3. **OpenAI Workspace ID**: Enter your OpenAI Workspace ID. The workspace ID OpenAI sends as `workspace_id`. One integration per workspace; it can’t be changed later.
+  4. **How OpenAI Authenticates**
+    1. **Signing secret**: OpenAI signs every request with a secret it generates, which you paste into AI Guard.
+    2. **Signing secret and API key**: OpenAI also sends an AI Guard API key you create on the integration, as `Authorization: Bearer <key>`. Both are required.
+  5. **Run detections on the whole conversation history (Beta)**: Off: only the latest turn of each OpenAI conversation is checked. On: every turn is checked again on each call, which is slower for long conversations.
+  6. **Validate tool calls (Beta)**: On by default. Check the tool calls the model makes before they run. When off, tool calls are allowed without a policy or an event.
+  7. **When AI Guard can't reach a verdict**: This applies when, for example, every detector fails, or AI Guard times out or is unavailable. A request that no policy applies to is always allowed. If Anthropic can't reach AI Guard at all, Anthropic's own failure setting applies.
+4. Click **Add integration**.
+5. Under **Add Secret**, enter the OpenAI **Signing Secret**.
+6. Go to your **OpenAI** admin console in a separate tab.
+7. Select your workspace, then go to **Policy & security** > **Agent security** > **Inference hooks**. Select **Set up connection**.
+8. Enter the **Endpoint URL**(`https://api.prod.zsaiguard.net/v1/detection/openai`) and choose **Generate with OpenAI** for the signing secret, plus the API key and header if you chose that profile.
+9. Choose the prompt-content mode (**Current input only** or **Full transcript**), the **Provider timeout** (1 to 15 seconds, default 5), and **Denial and failure handling**.
+10. Copy the Signing secret and back on the **OpenAI Inference Hooks** page, enter it under **Signing secrets**. See image.
+11. Back in OpenAI, run **Test connection.** AI Guard answers **Allow** once the credentials are confirmed.
+12. In **Inspection settings**, click **Enable connection**, then turn on **Inspect prompts** and save.
+
+TrueFoundry's AI Gateway calls AI Guard as its input and output guardrail, on every prompt and response.
+
+To set up an integration between AI Guard and TrueFoundry, do the following:
+
+1. Go to the **AI Guard** > **Inbound Integrations**.
+2. Click **Add Integration**, then click **TrueFoundry**. The **TrueFoundry** page appears.
+3. On the **TrueFoundry** page, enter an **Integration Name**. See image.
+4. Click **Add Integration**.
+5. Under **API Keys**, click **Create API Key**.
+6. In the **Create API Key** window, enter a label to describe what the key is for (example: `TrueFoundry key`). See image.
+7. Click **Create API Key**. Copy the key, it is shown only once.
+8. Go to your TrueFoundry admin console.
+9. Add a guardrail in the AI Gateway that calls the Endpoint (`https://api.prod.zsaiguard.net/v1/detection/truefoundry`) with the previously saved API key in the `Authorization: Bearer` header, for input, output or both.
+10. Choose the guardrail's enforcement strategy (for example: **Enforce**, **Enforce But Ignore On Error**, or **Audit**).
 
 [Image: Inbound Integration tile showing an existing integration]
 
@@ -2896,6 +2997,18 @@ With the integration completed, create a policy to the traffic and create a poli
 [Image: Anthropic Claude UI showing Inference hooks section]
 
 [Image: Anthropic Claude UI showing Inference hooks section][Image: Anthropic Claude UI showing Inference hooks section]
+
+[Image: Anthropic Inference Hook page]
+
+[Image: AWS AgentCore Integration page]
+
+[Image: OpenAI Inference Hook page]
+
+[Image: OpenAI Inference Hook page showing the Signing secrets section]
+
+[Image: TrueFoundry Integration page]
+
+[Image: TrueFoundry Integration page showing API key window]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -3098,13 +3211,13 @@ To modify an existing AI App or connection setting, do the following:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/managing-tenant-settings","lastmod":"2026-12-10T14:27Z","nid":"1541820"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/managing-tenant-settings","lastmod":"2026-12-18T14:36Z","nid":"1541820"} -->
 ## Managing Tenant Settings
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/managing-tenant-settings
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Guard for Apps > Configuration > General > Managing Tenant Settings
-- Last modified: 2026-12-10T14:27Z
+- Last modified: 2026-12-18T14:36Z
 - Summary: Learn how to manage the following AI Guard tenant settings: Network Access Control Policy, Custom Request Headers, Security Settings, and Syncing ZIA End Users and Groups.
 
 From the AI Guard Tenant Settings page, you can view information and make additional customizations to your AI Guard tenant. In addition to basic tenant information, you can also configure your network access control policy to allow IPv4 CIDR ranges, add custom request headers, and make changes to your security and encryption settings.
@@ -3180,6 +3293,14 @@ See image.
 - **Delete Conversation on Response Block**: Select if you want to automatically delete chat history of response blocking cases for providers.
 
 After entering the block message, click **Save**.
+
+## Maximum Prompt Size
+
+Block any prompt with more characters than the maximum prompt size. This stops very large prompts, such as pasted documents or code dumps, without needing a detector or policy to catch them.
+
+- **Maximum Prompt Size (characters)**: Enter the number of characters you want to set.
+
+After entering a maximum prompt size, click **Save**.
 
 ## Organization Settings
 
@@ -3276,8 +3397,6 @@ Microsoft Teams chatbots are Azure bots connected to Microsoft Teams. Testing is
 
 To create the integration, enter the **Bot ID** and **Bot Secret** from the Bot Framework. To retrieve these, go to your bot in the [Microsoft Bot Framework](https://dev.botframework.com/bots).
 
-IMAGE PLACEHOLDER: Figure 1 &ndash; Microsoft Teams Connection Example
-
 - Bot ID
 - Bot Secret
 
@@ -3286,8 +3405,6 @@ To obtain the Bot ID:
 1. Go to **My bots** in the [Microsoft Bot Framework](https://dev.botframework.com/bots) and select your bot. [Image: This is the My bots page]
 2. Click **Settings**. [Image: microsoft_bot_page]
 3. Copy the **Bot handle** value and enter it in the **Bot ID** field. [Image: microsoft_bot_handle]
-
-IMAGE PLACEHOLDER: Figure 4 &ndash; Microsoft Bot Handle
 
 To obtain the Bot Secret:
 
@@ -3845,13 +3962,13 @@ To register a Red Teaming broker, do the following:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/release-upgrade-summary-2026","lastmod":"2026-12-08T04:21Z","nid":"1539124"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/release-upgrade-summary-2026","lastmod":"2026-12-18T14:50Z","nid":"1539124"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/release-upgrade-summary-2026
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-12-08T04:21Z
+- Last modified: 2026-12-18T14:50Z
 - Summary: Secure AI Apps & Infrastructure Release Upgrade Summary for service updates deployed in 2026.
 
 This article provides a summary of all new features and enhancements for Secure AI Apps & Infrastructure.
@@ -6652,24 +6769,38 @@ To delete a policy control:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-users/managing-inbound-integrations","lastmod":"2026-11-25T08:57Z","nid":"1546920"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-users/managing-inbound-integrations","lastmod":"2026-12-18T14:31Z","nid":"1546920"} -->
 ## Managing Inbound Integrations
 
 - Source: https://help.zscaler.com/secure-ai-users/managing-inbound-integrations
 - Product: Secure Access to AI Apps
 - Path: Secure Access to AI Apps Help > AI Guard for Users > Configuration > Managing Inbound Integrations
-- Last modified: 2026-11-25T08:57Z
+- Last modified: 2026-12-18T14:31Z
 - Summary: Learn how to make Inbound Integrations in AI Guard to let tenants connect to third-party AI platforms that call AI Guard for a policy decision on every prompt and response.
 
 With inbound integration functionality, AI Guard lets a tenant connect to third-party AI platforms that call AI Guard for a policy decision on every prompt and response. The two integrations currently available are:
 
-- **Anthropic**: Claude sends each prompt and response to AI Guard through inference hooks. Anthropic integration was available previously through the Tenant Settings page. Previous setups made there will keep working and will show up on the Inbound Integrations page. See the Existing Anthropic Integrations section for more information.
-- **Databricks**: The Databricks Unity AI Gateway checks every governed model against AI Guard as an external guardrail policy.
-
 To add or manage inbound integrations, refer to the following instructions:
 
-- Anthropic
-- Databricks
+- AWS AgentCore
+- Anthropic Inference Hook
+- Databricks Unity AI Gateway
+- OpenAI Inference Hooks
+- TrueFoundry
+
+AWS Bedrock AgentCore sends content to AI Guard with the detectors to run on it, AI Guard returns a result for each detector, and AgentCore decides what to do with the results. A request that names no detectors runs the tenant's AI Guard policy instead.
+
+1. Go to **AI Guard** > **Inbound Integrations**.
+2. Click **Add Integration**, then click **AWS AgentCore**.
+3. On the **AWS AgentCore Integration** page, enter an **Integration Name** and click **Add integration**. See image.
+4. The integration starts with no credentials. Create one of the following:
+  1. **OAuth Client Credentials**
+    1. Under **Client Credentials**, click **Create Credentials**. AgentCore posts the client ID and secret to the token endpoint with `grant_type=client_credentials`, then sends `Authorization: Bearer <token>`.
+  2. **API Key**
+    1. Under **API Keys**, click **Create API Key**. AgentCore sends `Authorization: Bearer <key>` or `X-API-Key: <key>`.
+5. Copy the **Client ID** and **Secret**. It will only be shown once.
+6. Go to **AWS AgentCore**.
+7. Configure the AI Guard guardrail with the provided endpoint (`https://api.prod.zsaiguard.net/v1/detection/agentcore`) and the credentials you copied earlier. Disabling or deleting the integration makes AgentCore fail every guardrail check the integration serves, which can block those calls.
 
 ## Existing Anthropic Integrations
 
@@ -6689,39 +6820,128 @@ To set up an integration between AI Guard and Claude:
 1. In the **Claude UI**, go to **Organization Settings** > **Data and Privacy** > **Inference Hooks**.
 2. Under **Inference hooks**, enable **Allow for your organization**. See image.
 3. In the **Inference hooks** section, do the following: See image.
-  1. **Enforce verdicts**: Enable.
-  2. **Inference hooks endpoint**: Set to `https://api.zseclipse.net/v1/detection/anthropic`
-  3. **Prompt verdict timeout (ms)**: 1000ms
-  4. **Signing secret**: Copy this secret for use in AI Guard later. A signing secret is generated automatically on the first save and can be rotated at any time.
-  5. **(Optional) Custom blocked prompt message**: Enter a custom block message to show users when a prompt is blocked.
+  1. **Allow for your organization**: Enable.
+  2. **Enforce verdicts**: Enable.
+  3. **Inference hooks endpoint**: Set to `https://api.zsaiguard.net/v1/detection/anthropic`
+  4. **Check prompts and tool calls**: Enable.
+    1. **Validate tool calls**: Enable.
+    2. **Prompt verdict timeout (ms)**: 1000ms
+  5. **Check files**: Leave off.
+  6. **Failure handling**: Allow the request.
+  7. **Rollout request inspected**: 100%.
+  8. **Signing secret**: Copy this secret for use in AI Guard later. A signing secret is generated automatically on the first save and can be rotated at any time.
+  9. **(Optional) Custom blocked prompt message**: Enter a custom block message to show users when a prompt is blocked.
 4. Leave Claude and go to the **AI Guard** > **Inbound Integrations**.
-5. Click **Add Integration**, then select **Anthropic**.
-6. Enter the following:
-  1. **Integration Name**: Enter a name for the integration.
+5. Click **Add Integration**, then click **Anthropic Inference Hook**.
+6. On the **Anthropic Inference Hook** page, do the following: See image.
+  1. **Integration Name**: Enter a name for your integration.
   2. **Anthropic Organization ID**: Enter your Anthropic Organization ID.
-  3. **Signing Secret** (starts with `whsec_`) you saved earlier.
-7. (Optional) Leave **Run detections on the whole conversation history (Beta)** off to check only the latest turn, or turn it on to check the whole conversation on every call.
-8. Click **Save Integration**.
+  3. **Signing Secret**: Enter your Anthropic Claude signing secret you copied earlier (`whsec_...`).
+  4. **Run detections on the whole conversation history (Beta)**: Off checks only the latest turn of each conversation. On checks every turn each request.
+  5. **Validate tool calls (Beta)**: On by default. Check the tool calls the model makes before they run. When off, tool calls are allowed without a policy or an event.
+  6. **Run detection on tool calls**: When checked, your policy's detectors run on tool calls and can block them. When unchecked, tool calls are matched to a policy and recorded as events, but never blocked. Start unchecked to see your tool call traffic first.
+  7. **When AI Guard can't reach a verdict**: This applies when, for example, every detector fails, or AI Guard times out or is unavailable. A request that no policy applies to is always allowed. If Anthropic can't reach AI Guard at all, Anthropic's own failure setting applies.
+7. Click **Save Integration**.
 
 With the integration completed, create a policy to the traffic and create a policy control to set the match criteria so the policy applies to the traffic you intend. To learn more, see [Adding and Managing AI Guard Policy Configurations](https://help.zscaler.com/secure-ai-apps-infra/adding-and-managing-ai-guard-policy-configurations) and [Managing AI Guard Policy Control](https://help.zscaler.com/secure-ai-apps-infra/managing-ai-guard-policy-control).
 
 To set up an integration between AI Guard and Databricks, do the following:
 
 1. Go to the **AI Guard** > **Inbound Integrations**. See image.
-2. Click **Add Integration**, then click **Databricks**. The **Databricks Integration** page appears.
-3. On the **Databricks Integration** page, copy down the **Host**, **API Path**, and **Token Endpoint** to use in configuring Databricks. See image.
-4. Leave **Run detections on the whole conversation history (beta)** off while initially setting up the integration.
+2. Click **Add Integration**, then click **Databricks Unity AI Gateway**. The **Databricks Unity AI Gateway**page appears.
+3. On the **Databricks Unity AI Gateway** page, copy down the **Host**, **API Path**, and **Token Endpoint** to use in configuring Databricks. See image.
+4. Leave **Run detections on the whole conversation history (beta)** off to check only the latest turn of each conversation. Turn it on to check every turn on every call, which is slower for long conversations.
 5. Under **Integration Name**, enter a name for the integration.
-6. Click **Add Integration**.
-7. A window will appear with your **Client ID** and **Client Secret**. Copy these to use in configuring Databricks and click **Done**. See image.
-8. Go to your **Databricks admin account** and create a **Unity Catalog HTTP connection** using the information you copied earlier: **Host**, **API Path**, **Token Endpoint**, **Client ID**, and **Client Secret**. Leave the **OAuth scope** empty.
-9. Attach a policy with guardrail type **External** to the **Model** and **Model Provider**.
-10. Pick the connection and the phase (**input**, **output**, or **both**), and leave **Policy configuration** empty.
-11. Start in **Log** mode and wait 60 to 90 seconds before testing. Databricks takes that long to apply a new policy.
+6. Under **When AI Guard can't reach a verdict**, choose what Databricks is told when AI Guard can't decide. For example, when every detector fails or AI Guard times out:
+  1. **Allow (fail open)**: the default: the call goes ahead without inspection.
+  2. **Block (fail closed)**: AI Guard returns an error, and Databricks blocks the call.
+7. Click **Add Integration**.
+8. A window will appear with your **Client ID** and **Client Secret**. Copy these to use in configuring Databricks and click **Done**. They are only shown once. See image.
+9. Go to your Databricks admin account.
+10. Go to **Catalog** > **External Data** > **Connections**. Click **Create connection**.
+11. In the **Connection basics** window, do the following:
+  1. **Connection name**: Enter a name for the connection, such as `zscaler_aiguard`.
+  2. **Connection type**: HTTP.
+  3. **Create under a schema**: Enable and choose **Catalog** and **Schema**.
+  4. **Auth type**: OAuth Machine to Machine.
+  5. **Comment**: Optional.
+12. Click **Next**.
+13. In the **Authentication** window, do the following:
+  1. Host: `https://api.prod.zsaiguard.net`
+  2. Port: `443`.
+  3. **Client ID and Client secret**: From step 8, enter the secret directly, or choose **Use secret** to read it from a Databrick's secret.
+  4. **OAuth scope**: Leave empty.
+  5. **Advanced options › Auth header**: Keep **Authorization header** (default).
+14. Click **Next**.
+15. In the **Connection details** window, do the following:
+  1. **Token endpoint**: `https://app.prod.zsaiguard.net/api/authorization/v1/oauth/token`
+  2. **Oauth credential exchange method**: Keep the default, **Header and body**.
+  3. **Base path**: `/v1/detection/databricks`
+  4. **Default query parameters**: Leave empty.
+16. Click **Create connection**.
+17. Open the connection to check it. Databricks gets a token from AI Guardd straight away, so an **Access token expiration** time means the credentials work.
+18. Open **Unity Gateway**.
+19. Open the model, model provider, or MCP service you want governed and go to its **Policies (Beta)** tab. Click **New Policy**.
+20. Enter a **Name** and **Description** (optional).
+21. Under **Policy type**, choose **Guardrail**.
+22. Under **Applied to**, choose the principals to govern. For example, **All account users**. At least one is required. The **Scope** is already set to the service you opened.
+23. Under **Guardrail type**, choose **External**.
+24. Click **Connection**. In the **Select a connection** window, expand the catalog and schema and choose the connection from step 20, and click **Confirm**.
+25. Enter the following:
+  1. **Path**: Leave empty. The connection's base path already points at AI Guard.
+  2. **Provider configuration**: Leave empty. AI Guard doesn't read it.
+  3. **Timeout in seconds**: Optional.
+  4. **Phase**: Keep both **Input guardrails** (before the model) and **Output guardrails** (after the model), or choose one.
+  5. **Conversation window**: Databricks' own setting. 10 turns by default. It controls how many recent turns Databricks sends. AI Guard then checks only the latest turn, unless the integration's conversation history switch is on.
+26. Select **Advanced options** and set **Mode** to **Log** for your first test. Log runs the guardrail without enforcing it. Response evaluation defaults to **Full response evaluation**; choose **Streaming evaluation** if you'd rather check streamed responses in parts.
+27. Click **Create policy**. Databricks takes 60 to 90 seconds to apply a new or changed policy.
+
+Policies created with the earlier Databricks policy form now show a **Legacy** tag. Databricks still enforces them, but they can't be edited. To change one, create a new guardrail as above, then open the legacy policy and click **Delete policy**. Keep only one AI Guard policy per service: a legacy policy whose connection has stale credentials blocks every call, even when the new policy allows it.
 
 The Databricks integration appears on the **Inbound Integrations** page.
 
-With the integration completed, create a policy to the traffic and create a policy control to set the match criteria so the policy applies to the traffic you intend. To learn more, see [Adding and Managing AI Guard Policy Configurations](https://help.zscaler.com/secure-ai-apps-infra/adding-and-managing-ai-guard-policy-configurations) and [Managing AI Guard Policy Control](https://help.zscaler.com/secure-ai-apps-infra/managing-ai-guard-policy-control).
+With the integration completed, create a policy for the traffic and create a policy control to set the match criteria so the policy applies to the traffic you intend. To learn more, see [Adding and Managing AI Guard Policy Configurations](https://help.zscaler.com/secure-ai-apps-infra/adding-and-managing-ai-guard-policy-configurations) and [Managing AI Guard Policy Control](https://help.zscaler.com/secure-ai-apps-infra/managing-ai-guard-policy-control).
+
+OpenAI Inference Hooks send ChatGPT and Codex prompts, and supported tool calls to AI Guard before they run. AI Guard answers allow or deny, and OpenAI enforces it.
+
+To set up an integration between AI Guard and OpenAI, do the following:
+
+1. Go to the **AI Guard** > **Inbound Integrations**.
+2. Click **Add Integration**, then click **OpenAI Inference Hooks**. The **OpenAI Inference Hooks** page appears.
+3. On the **OpenAI Inference Hooks** page, do the following: See image.
+  1. **Integration Name**: Enter a name for your integration.
+  2. **OpenAI Tenant ID**: Enter your OpenAI Tenant ID. The tenant ID OpenAI sends as `tenant_id`. It can’t be changed later.
+  3. **OpenAI Workspace ID**: Enter your OpenAI Workspace ID. The workspace ID OpenAI sends as `workspace_id`. One integration per workspace; it can’t be changed later.
+  4. **How OpenAI Authenticates**
+    1. **Signing secret**: OpenAI signs every request with a secret it generates, which you paste into AI Guard.
+    2. **Signing secret and API key**: OpenAI also sends an AI Guard API key you create on the integration, as `Authorization: Bearer <key>`. Both are required.
+  5. **Run detections on the whole conversation history (Beta)**: Off: only the latest turn of each OpenAI conversation is checked. On: every turn is checked again on each call, which is slower for long conversations.
+  6. **Validate tool calls (Beta)**: On by default. Check the tool calls the model makes before they run. When off, tool calls are allowed without a policy or an event.
+  7. **When AI Guard can't reach a verdict**: This applies when, for example, every detector fails, or AI Guard times out or is unavailable. A request that no policy applies to is always allowed. If Anthropic can't reach AI Guard at all, Anthropic's own failure setting applies.
+4. Click **Add integration**.
+5. Under **Add Secret**, enter the OpenAI **Signing Secret**.
+6. Go to your **OpenAI** admin console in a separate tab.
+7. Select your workspace, then go to **Policy & security** > **Agent security** > **Inference hooks**. Select **Set up connection**.
+8. Enter the **Endpoint URL**(`https://api.prod.zsaiguard.net/v1/detection/openai`) and choose **Generate with OpenAI** for the signing secret, plus the API key and header if you chose that profile.
+9. Choose the prompt-content mode (**Current input only** or **Full transcript**), the **Provider timeout** (1 to 15 seconds, default 5), and **Denial and failure handling**.
+10. Copy the Signing secret and back on the **OpenAI Inference Hooks** page, enter it under **Signing secrets**. See image.
+11. Back in OpenAI, run **Test connection.** AI Guard answers **Allow** once the credentials are confirmed.
+12. In **Inspection settings**, click **Enable connection**, then turn on **Inspect prompts** and save.
+
+TrueFoundry's AI Gateway calls AI Guard as its input and output guardrail, on every prompt and response.
+
+To set up an integration between AI Guard and TrueFoundry, do the following:
+
+1. Go to the **AI Guard** > **Inbound Integrations**.
+2. Click **Add Integration**, then click **TrueFoundry**. The **TrueFoundry** page appears.
+3. On the **TrueFoundry** page, enter an **Integration Name**. See image.
+4. Click **Add Integration**.
+5. Under **API Keys**, click **Create API Key**.
+6. In the **Create API Key** window, enter a label to describe what the key is for (example: `TrueFoundry key`). See image.
+7. Click **Create API Key**. Copy the key, it is shown only once.
+8. Go to your TrueFoundry admin console.
+9. Add a guardrail in the AI Gateway that calls the Endpoint (`https://api.prod.zsaiguard.net/v1/detection/truefoundry`) with the previously saved API key in the `Authorization: Bearer` header, for input, output or both.
+10. Choose the guardrail's enforcement strategy (for example: **Enforce**, **Enforce But Ignore On Error**, or **Audit**).
 
 [Image: Inbound Integration tile showing an existing integration]
 
@@ -6736,6 +6956,18 @@ With the integration completed, create a policy to the traffic and create a poli
 [Image: Anthropic Claude UI showing Inference hooks section]
 
 [Image: Anthropic Claude UI showing Inference hooks section][Image: Anthropic Claude UI showing Inference hooks section]
+
+[Image: Anthropic Inference Hook page]
+
+[Image: AWS AgentCore Integration page]
+
+[Image: OpenAI Inference Hook page]
+
+[Image: OpenAI Inference Hook page showing the Signing secrets section]
+
+[Image: TrueFoundry Integration page]
+
+[Image: TrueFoundry Integration page showing API key window]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -6912,13 +7144,13 @@ To learn more about AI Guard System Users, see [Viewing AI Guard System Users](h
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-users/managing-tenant-settings","lastmod":"2026-12-10T14:26Z","nid":"1540885"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-users/managing-tenant-settings","lastmod":"2026-12-18T14:36Z","nid":"1540885"} -->
 ## Managing Tenant Settings
 
 - Source: https://help.zscaler.com/secure-ai-users/managing-tenant-settings
 - Product: Secure Access to AI Apps
 - Path: Secure Access to AI Apps Help > AI Guard for Users > Configuration > Managing Tenant Settings
-- Last modified: 2026-12-10T14:26Z
+- Last modified: 2026-12-18T14:36Z
 - Summary: Learn how to manage the following AI Guard tenant settings: Network Access Control Policy, Custom Request Headers, Security Settings, and Syncing ZIA End Users and Groups.
 
 From the AI Guard **Tenant Settings** page, you can view information and make additional customizations to your AI Guard tenant. In addition to basic tenant information, you can also make changes to your security and encryption settings, and sync your Zscaler Internet Access (ZIA) end users, groups, and domains.
@@ -6973,6 +7205,14 @@ See image.
 - **Delete Conversation on Response Block**: Select if you want to automatically delete chat history of response blocking cases for providers.
 
 After entering the block message, click **Save**.
+
+## Maximum Prompt Size
+
+Block any prompt with more characters than the maximum prompt size. This stops very large prompts, such as pasted documents or code dumps, without needing a detector or policy to catch them.
+
+- **Maximum Prompt Size (characters)**: Enter the number of characters you want to set.
+
+After entering a maximum prompt size, click **Save**.
 
 ## Organization Restrictions
 
@@ -7406,13 +7646,13 @@ To create a Microsoft 365 Copilot application policy control:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-users/release-upgrade-summary-2026","lastmod":"2026-11-30T07:26Z","nid":"1539123"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-users/release-upgrade-summary-2026","lastmod":"2026-12-18T14:49Z","nid":"1539123"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/secure-ai-users/release-upgrade-summary-2026
 - Product: Secure Access to AI Apps
 - Path: Secure Access to AI Apps Help > Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-11-30T07:26Z
+- Last modified: 2026-12-18T14:49Z
 - Summary: Secure Access to AI Apps Release Upgrade Summary for service updates deployed in 2026.
 
 This article provides a summary of all new features and enhancements for Secure Access to AI Apps.

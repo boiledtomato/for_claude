@@ -1,8 +1,8 @@
 # Zscaler Help — ZPA — Private Access (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-14 18:01 UTC
-Articles in this file: 161
+Generated: 2026-12-21 09:35 UTC
+Articles in this file: 162
 
 ---
 
@@ -1006,13 +1006,13 @@ You can't edit or delete the default AppProtection profile.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/about-audit-logs","lastmod":"2026-12-02T20:06Z","nid":"1484121"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/about-audit-logs","lastmod":"2026-12-18T16:35Z","nid":"1484121"} -->
 ## About Audit Logs
 
 - Source: https://help.zscaler.com/zpa/about-audit-logs
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Administration > About Audit Logs
-- Last modified: 2026-12-02T20:06Z
+- Last modified: 2026-12-18T16:35Z
 - Summary: Information on audit logs, including policy and configuration change logs, in the Zscaler Admin Console.
 
 Zscaler records session information for every admin who signs in to the Zscaler Admin Console. The audit log displays an admin's sign-in and sign-out attempts, actions, request ID, etc., including any configuration changes they completed during their session. Audit logs are stored for up to 6 months.
@@ -1024,15 +1024,15 @@ Audit logs provide the following benefits and enable you to:
 
 The Zscaler Admin Console no longer has the Health Check setting for [application segments](https://help.zscaler.com/zpa/configuring-application-segments#tab1), but healthCheckType can still appear in the audit logs.
 
-## About the Private Access Page
+## About the Audit Logs Page
 
-On the Private Access page (Data Explorer> Audit Logs > Private Access), you can do the following:
+On the Audit Logs page (Data Explorer > Audit Logs > Private Access), you can do the following:
 
-1. Filter the admin audit log records. To filter the table by this information, select the appropriate option from the drop-down menu (e.g., **Resource Type**) or enter the proper value in the field (e.g., **Resource Name**), and click **Apply**. By default, the **Time Range**filter is set to **6 Months**. If one or more values are selected for the **Admin ID** or **Client ID** filters, only the logs related to either **Admin ID** or **Client ID** are shown in the table. For example, if you are filtering by **Client ID**, only client IDs are shown in the table even if **All** is selected for **Admin ID**. To learn more, see [Using Tables](https://help.zscaler.com/unified/using-tables#filter). For Managed Security Service Provider (MSSP) partners accessing the Zscaler Admin Console, if an admin views a child account for your organization, any configuration changes made appear in the Audit Logs page of the child account. However, the logs for the [Authentication resource type](https://help.zscaler.com/zpa/about-audit-logs#resourceType) are displayed within the Audit Logs page of the parent account. To learn more, see [Signing In to the Zscaler Admin Console](https://help.zscaler.com/unified/signing-zscaler-admin-console). The audit logs of the child account are captured when a parent account makes any changes in the child account. As soon as the parent account switches to the child account, a logging event is captured in the logs of the child account. Similarly, if a parent account makes any changes (e.g., to the child account configuration or policies), the logging events are captured in the child account.
-2. Download the admin audit log records as a CSV file. Only admins with the Private Access Administrator role can download audit logs. The CSV file only includes audit log records for the time range and filters specified. Make sure that your filters are properly applied before clicking **Download**. The time displayed is based on the time you choose for your account setting in the Zscaler Admin Console, but the exported CSV file (`audit.csv`) always lists the timestamp in UTC. Also, the **Post-Configuration Change** **Value**column within the CSV file uses a dollar sign ($) to separate the content within a cell. See image.
+1. Filter the audit logs. Select an option from the drop-down menu (e.g., **Resource Type**), or enter a value in the field (e.g., **Resource Name**), and click **Apply**. By default, the **Time Range**filter is set to **6 Months**. If one or more values are selected for the **Admin ID** or **Client ID** filters, only the logs related to either **Admin ID** or **Client ID** are shown in the table. For example, if you filter by **Client ID**, only client IDs are shown in the table even if **All** is selected for **Admin ID**. To learn more, see [Using Tables](https://help.zscaler.com/unified/using-tables#filter). For managed security service provider (MSSP) partners accessing the Zscaler Admin Console, if an admin views a child account for your organization, any configuration changes made appear on the Audit Logs page of the child account. However, the logs for the [Authentication resource type](https://help.zscaler.com/zpa/about-audit-logs#resourceType) are displayed on the Audit Logs page of the parent account. To learn more, see [Signing In to the Zscaler Admin Console](https://help.zscaler.com/unified/signing-zscaler-admin-console). The audit logs of the child account are captured when a parent account makes any changes in the child account. As soon as the parent account switches to the child account, a logging event is captured in the logs of the child account. Similarly, if a parent account makes any changes (e.g., to the child account configuration or policies), the logging events are captured in the child account.
+2. Download the admin audit log records as a CSV file. Only admins with the Private Access Administrator role can download audit logs. The CSV file only includes audit log records for the time range and filters specified. Make sure that your filters are properly applied before clicking the **Download**icon. The time displayed is based on the time you configured in [your account](https://help.zscaler.com/unified/customizing-your-account-settings) in the Zscaler Admin Console, but the exported CSV file (`audit.csv`) always lists the timestamp in UTC. Also, the **Post-Configuration Change** **Value**column within the CSV file uses a dollar sign ($) to separate the content within a cell. See image.
 3. [Modify the columns displayed in the table](https://help.zscaler.com/unified/using-tables).
 4. View a list of session information for every admin that signs into the Zscaler Admin Console. For each admin audit log record, you can see:
-  - **Timestamp**: The date and time of the admin's action. The time displayed is based on the time you choose for [your account setting](https://help.zscaler.com/unified/customizing-your-account-settings) in the Zscaler Admin Console.
+  - **Timestamp**: The date and time of the admin's action. The time displayed is based on the time you configured in [your account](https://help.zscaler.com/unified/customizing-your-account-settings) in the Zscaler Admin Console.
   - **Admin ID**: The admin's sign-in ID (or username).
   - **Client ID**: The API key's client ID that made changes via the API.
   - **Action**: The action performed by the admin or via the API.
@@ -1040,7 +1040,7 @@ On the Private Access page (Data Explorer> Audit Logs > Private Access), you can
     - Learn more about the pre- and post-configuration changes for each action.
   - **Resource Type**: The location within the Zscaler Admin Console or via the API where the action was performed. For **Timestamp**, **Admin ID**, **Action**, and **Resource Type**, you can search for a specific text string, or click **Clear**to remove any selections for the filters.
     - View a list of all potential Resource Types.
-  - **Transaction** **ID**: The unique identifier that binds multiple related API requests to assist in troubleshooting API request issues. Transaction IDs are created by the OneAPI framework. To learn more, see [OneAPI Authentication](https://help.zscaler.com/zidentity/integration/oneapi-authentication) in Authentication Service. The **Transaction ID** column is only visible if Authentication Service is enabled for your organization.
+  - **Transaction** **ID**: The unique identifier that binds multiple related API requests to assist in troubleshooting API request issues. Transaction IDs are created by the OneAPI framework. To learn more, see [OneAPI Authentication](https://help.zscaler.com/authentication-service/oneapi-authentication). The **Transaction ID** column is only visible if Authentication Service is enabled for your organization.
   - **Resource Name**: The object name within a **Resource Type** (e.g., a policy name). Click the **Copy** icon to copy the name to your clipboard.
   - **Request ID**: The ID associated with the configuration change related to the action performed. Click the **Copy** icon to copy the ID to your clipboard.
 5. Display more rows or a different page of the table.
@@ -1131,14 +1131,6 @@ On the Private Access page (Data Explorer> Audit Logs > Private Access), you can
 - Location
 - Log Receiver
 - Log Zone (Indicates the log store location for a region. This is only specified during organization account creation and is never modified.)
-- Network Connector
-- Network Connector Group
-- Network Connector Group to Network Connector Association
-- Network Connector Provisioning Key
-- Network Connector Version
-- Network Probe Session
-- Network Probe Session Entity
-- Network Segment
 - Machine
 - Machine Group
 - Machine Group to Machine Association
@@ -1151,7 +1143,7 @@ On the Private Access page (Data Explorer> Audit Logs > Private Access), you can
 - Microsegmentation Managed Recommended Resource Group
 - Microsegmentation Managed Resource Group
 - Microsegmentation Namespace
-- Microsegementation Policy Rule
+- Microsegmentation Policy Rule
 - Microsegmentation Provisioning Key
 - Microsegmentation Recommended Resource Tag
 - Microsegmentation Resource
@@ -1160,6 +1152,14 @@ On the Private Access page (Data Explorer> Audit Logs > Private Access), you can
 - Microsegmentation Tag Value
 - Microsegmentation Unmanaged Recommended Resource Group
 - Microsegmentation Unmanaged Resource Group
+- Network Connector
+- Network Connector Group
+- Network Connector Group to Network Connector Association
+- Network Connector Provisioning Key
+- Network Connector Version
+- Network Probe Session
+- Network Probe Session Entity
+- Network Segment
 - Notification
 - Notifications
 - Policy
@@ -1189,7 +1189,7 @@ On the Private Access page (Data Explorer> Audit Logs > Private Access), you can
 - Privileged Console
 - Privileged Credential Pool
 - Privileged Credential Pool Mapping
-- Priivleged Credential Pool to Rule Mapping
+- Privileged Credential Pool to Rule Mapping
 - Privileged Credential State
 - Privileged Credentials
 - Privileged Files
@@ -1236,7 +1236,7 @@ Within the **Action**column, click the **Configuration Change** ([Image: Configu
 
 For policy configuration changes, if any criteria (e.g., SAML Attribute, Application Segments, Segment Groups, etc.) is set to **Any**, Private Access records the action, but the configuration change details do not explicitly display **Any**for the changed criteria. For example, when an admin creates a server and a server group within the Zscaler Admin Console, that server must be associated with a server group, and that server group must be associated with an App Connector group. So, both **Server Group to Server Association** and **Server Group to App Connector Group Association** are displayed under Resource Type.
 
-Click the **Configuration Change** icon to view **Create**, **Update**, and **Delete**changes. TheAction, as well as any **Resource Type** associations made during that action, are logged.
+Click the **Configuration Change** icon to view Create, Update, and Delete changes. TheAction, as well as any **Resource Type** associations made during that action, is logged.
 
 [Image: Post-Configuration Change Value with Dollar Sign Shown as Text Separator]
 <!-- /ZS-ARTICLE -->
@@ -2173,13 +2173,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/about-consoles-policy","lastmod":"2026-12-01T20:06Z","nid":"1524711"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/about-consoles-policy","lastmod":"2026-12-15T11:38Z","nid":"1524711"} -->
 ## About Consoles Policy
 
 - Source: https://help.zscaler.com/zpa/about-consoles-policy
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Privileged Remote Access Management > Privileged Remote Access Policy > About Consoles Policy
-- Last modified: 2026-12-01T20:06Z
+- Last modified: 2026-12-15T11:38Z
 - Summary: Information on console policy rules, which enable you to upload, inspect, and download files from a privileged console. There is also information on the Consoles Policy page within the Zscaler Admin Console.
 
 Consoles policy rules allow you to designate privileged consoles with the ability to upload or download Internet & SaaS (ZIA) Sandbox files. After you have completed the [integration settings](https://help.zscaler.com/zpa/about-integrations) for Internet & SaaS, you can then inspect files that are being uploaded. Consoles policies also allow you to use the [Clipboard functions (copy and paste)](https://help.zscaler.com/zpa/copying-and-pasting-clipboard), [record privileged sessions, and configure live privileged sessions (join, share, control, and monitor)](https://help.zscaler.com/zpa/accessing-privileged-sessions).
@@ -2198,24 +2198,19 @@ To learn more about PRA, see [Understanding Privileged Remote Access](https://he
 
 On the Consoles Policy page (Zero Trust Browser > Privileged Remote Access > Consoles Policy), you can do the following:
 
-1. View a list of applied filters available from the current and previous user sessions. Applied filters must be saved to the user session first before they can be viewed. Use the drop-down menu to select the applied filters to view. To learn more, see [Using Tables](https://help.zscaler.com/unified/using-tables).
-2. Hide the filters on the page by clicking **Hide Filters**. Click **Show Filters** to display the filters.
-3. Refresh the Consoles Policy page to reflect the most current information.
-4. Filter the information that appears in the table. By default, no filters are applied. You can also save applied filters to your preferences so that they're visible in future user sessions. To learn more, see [Using Tables](https://help.zscaler.com/unified/using-tables).
-5. [Add a new consoles policy rule.](https://help.zscaler.com/zpa//configuring-privileged-capabilities-policies)
-6. Expand all the displayed rows in the table to see more information about each policy rule.
-7. View a list of all consoles policy rules that were configured. For each rule, you can see:
+1. [Add a new consoles policy rule](https://help.zscaler.com/zpa//configuring-privileged-capabilities-policies).
+2. Filter the information that appears in the table. By default, no filters are applied. You can also save applied filters to your preferences so that they're visible in future user sessions. Click **Clear** to display the filters. To learn more, see [Using Tables](https://help.zscaler.com/unified/using-tables).
+3. Search the table for an existing console policy.
+4. Expand all the displayed rows in the table to see more information about each policy rule.
+5. [Modify the columns displayed in the table](https://help.zscaler.com/unified/using-tables).
+6. View a list of all consoles policy rules that were configured. For each rule, you can see:
   - **Rule Order**: The [policy evaluation order](https://help.zscaler.com/zpa/about-access-and-application-group-policies#PolicyEvalOrder) number for the rule. Private Access (ZPA) applies policy rules based on the order they are listed here. Change the rule order by clicking on the number and manually entering a new value.
   - **Name**: The name of the rule. The description is also displayed if available.
   - **Console Configuration**: The console configuration options you have set for that specific policy rule: **Clipboard Copy**, **Clipboard Paste**, **Download**, **Inspect Upload,** **Join Sessions**, **Record Sessions**, **Share Sessions Control**, **Share Sessions Monitor**, and **Upload**.
-8. Copy an existing consoles policy rule's criteria, and use it to create a new rule.
-9. [Edit an existing consoles policy rule.](https://help.zscaler.com/zpa/editing-consoles-policies)
-10. Delete a consoles policy rule.
-11. [Modify the columns displayed in the table.](https://help.zscaler.com/unified/using-tables)
-12. Display more rows or a different page of the table.
-13. Depending on your Privileged Remote Access (PRA) subscriptions, you see the following privileged policy options:
-  - [Portals Policy](https://help.zscaler.com/zpa/about-portals-policy)
-  - [Privileged Credentials Policy](https://help.zscaler.com/zpa/about-privileged-credentials-policy)
+7. Copy an existing consoles policy rule's criteria, and use it to create a new rule.
+8. [Edit an existing consoles policy rule](https://help.zscaler.com/zpa/editing-consoles-policies).
+9. Delete a consoles policy rule.
+10. Display more rows or a different page of the table.
 
 [Image: Consoles Policy page within the ZPA Admin Portal]
 <!-- /ZS-ARTICLE -->
@@ -3057,6 +3052,52 @@ On the IP Bindings page (Private Access > Resources > IP Bindings), you can do t
 
 ---
 
+<!-- ZS-ARTICLE {"url":"/zpa/about-ip-ranges","lastmod":"2026-12-18T15:17Z","nid":"1485591"} -->
+## About IP Ranges
+
+- Source: https://help.zscaler.com/zpa/about-ip-ranges
+- Product: Private Access (ZPA)
+- Path: Private Access (ZPA) Help > Administration > Peer-to-Peer Connectivity > About IP Ranges
+- Last modified: 2026-12-18T15:17Z
+- Summary: Information on IP address ranges and the IP Ranges page within the Zscaler Admin Console.
+
+Client Connector IP assignment controls the Zscaler virtual IP addresses assigned to clients during connectivity to the Zero Trust Exchange (ZTE). These IP addresses do not appear in the Zscaler Client Connector interface list, but are unique IP addresses within each Zscaler Client Connector. These virtual IP addresses are used for [server-to-client connectivity](https://help.zscaler.com/zpa/understanding-server-client-connectivity) and [client-to-client connectivity](https://help.zscaler.com/zpa/configuring-client-client-connectivity) where applications cannot use FQDNs to connect. For server-to-client connectivity, these IP address ranges must be non-overlapping and routed to the Zscaler Branch Connector or Zscaler Cloud Connector as the next hop router.
+
+Client Connector IP assignment provides the following benefits and enables you to:
+
+- Assign Zscaler virtual IP addresses to Zscaler Client Connector.
+- Complete the first step to configure a server-to-client connection.
+
+To configure server-to-client connectivity, you must configure an IP address range and create [application segments](https://help.zscaler.com/zpa/configuring-defined-application-segments) with the Zscaler virtual IP address of the client that is creating the IP-based connection. To learn more, see [Configuring Server-to-Client Connectivity](https://help.zscaler.com/zpa/configuring-server-client-connectivity).
+
+## About the IP Ranges Page
+
+On the IP Ranges page (Private Access > Resources > IP Ranges), you can do the following:
+
+1. [Add an IP address range](https://help.zscaler.com/zpa/adding-ip-ranges).
+2. Filter the IP address range information that appears in the table. By default, no filters are applied. To learn more, see [Using Tables](https://help.zscaler.com/unified/using-tables#filter).
+3. Refresh the IP Ranges page to reflect the most current information.
+4. [Modify the columns displayed in the table](https://help.zscaler.com/unified/using-tables).
+5. View a list of all IP address ranges that are configured for your organization. For each IP address range, you can see:
+  - **Name**: The unique name of the IP address range. You can click the **Sort**icon ([Image: Viewing the IP Ranges Page]) to sort the column in ascending or descending order. Click the name to [view details](https://help.zscaler.com/zpa/viewing-ip-range-details) of the IP address range.
+  - **IP Range or IP Subnet**: The IP address ranges or IP address subnets of the client or destination device.
+  - **Location Details**: The location that is bound to the IP address range in the following format: City, State, Country.
+  - **Total IPs**: The total number of IP addresses in the range.
+  - **Used IPs**: The total number of IP addresses currently used.
+  - **Status**: The status of the IP address range (**Enabled**or **Disabled**). You can click the **Sort** icon to sort the column in ascending or descending order.
+6. Duplicate an IP address range. Clicking the **Duplicate** icon opens the **Add**page with duplicate details of the IP address range.
+7. [Edit an IP address range](https://help.zscaler.com/zpa/editing-ip-ranges).
+8. Delete an IP address range.
+9. Enable a previously disabled IP address range. Enabling a disabled IP address range opens the **Enable IP Range**window. Click **Enable** to proceed.
+10. Display more rows or a different page of the table.
+
+[Image: Viewing the IP Ranges page]
+
+IP address ranges must be non-overlapping. Zscaler recommends that IP address ranges are broad enough to cover your endpoints based on geolocation criteria. Otherwise, the IP address from another available IP address range is assigned.
+<!-- /ZS-ARTICLE -->
+
+---
+
 <!-- ZS-ARTICLE {"url":"/zpa/about-log-connector-groups","lastmod":"2026-09-15T11:54Z","nid":"1545501"} -->
 ## About Log Connector Groups
 
@@ -3329,13 +3370,13 @@ On the Machine Keys page (Administration > Private Access Authentication > Machi
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/about-microtenants","lastmod":"2026-12-02T10:58Z","nid":"1485681"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/about-microtenants","lastmod":"2026-12-18T16:42Z","nid":"1485681"} -->
 ## About Microtenants
 
 - Source: https://help.zscaler.com/zpa/about-microtenants
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Administration > Delegated Tenant Administration > About Microtenants
-- Last modified: 2026-12-02T10:58Z
+- Last modified: 2026-12-18T16:42Z
 - Summary: Information on managing Microtenants in the Zscaler Admin Console.
 
 Contact Zscaler Support to enable this feature for your organization.
@@ -3359,7 +3400,7 @@ To configure a Microtenant, App Connectors and Private Service Edges for Private
 
 ## Limitations
 
-Zscaler recommends you consider the following before configuring a Microtenant:
+Zscaler recommends that you consider the following before configuring a Microtenant:
 
 - App Profile Configuration
 
@@ -3395,7 +3436,7 @@ The Microtenants feature is not supported when [disaster recovery is enabled](ht
 
 [Image: Diagram showing the disaster recovery limitation]
 
-When in Disaster Recovery Mode, Private Service Edges for Private Access and App Connectors mapped within a default or custom Microtenant provide traffic to only applications designated for disaster recovery. To learn more, see [Understanding Disaster Recovery](https://help.zscaler.com/zpa/understanding-disaster-recovery#drlimits).
+When in Disaster Recovery Mode, Private Service Edges and App Connectors mapped within a default or custom Microtenant provide traffic to only applications designated for disaster recovery. To learn more, see [Understanding Disaster Recovery](https://help.zscaler.com/zpa/understanding-disaster-recovery#drlimits).
 
 - Features Supported Only for a Default Microtenant but Not Supported for a Standard Microtenant
 
@@ -3421,10 +3462,10 @@ Feature permissions vary for users within the Default Microtenant, for users wit
 
 ## About the Microtenants Page
 
-On the Private App Microtenants page (Private Access > B2B Exchange > Microtenants), you can do the following:
+On the Microtenants page (Private Access > B2B Exchange > Microtenants), you can do the following:
 
 1. [Add a new Microtenant](https://help.zscaler.com/zpa/configuring-microtenants).
-2. Filter the information that appears in the table. By default, no filters are applied. You can also save applied filters to your preferences so that they're visible in future user sessions. To learn more, see [Using Tables](https://help.zscaler.com/unified/using-tables#filter).
+2. Filter the information that appears in the table. By default, no filters are applied. To learn more, see [Using Tables](https://help.zscaler.com/unified/using-tables#filter).
 3. [Modify the columns displayed in the table](https://help.zscaler.com/unified/using-tables).
 4. View a list of all Microtenants. For each Microtenant, you can see:
   - **Priority**: The evaluation order number for the Microtenant. Private Access applies Microtenants based on the order they are listed (i.e., top to bottom), and assigns the first match as the most relevant Microtenant. Click the number and manually enter a new value to change the Microtenant order. Click the **Confirm**icon, and then click **Confirm** to save the new priority. By default, newly created Microtenants are prioritized last in the table. Users that belong to multiple Microtenants are assigned a Microtenant in the table based on the highest evaluation order. Updating the priority order impacts user access to applications and applied policies, as users can be reassigned to new Microtenants. It can also affect user access to inherited application segments with access policies defined at the Microtenant level.
@@ -3432,12 +3473,12 @@ On the Private App Microtenants page (Private Access > B2B Exchange > Microtenan
   - **Description**: The description of the Microtenant.
   - **Authentication Domain**: The authentication domain used to authenticate the admins to the Microtenant.
   - **Status**: The status of the Microtenant.
-  - **Privileged Approvals**: The privileged approval for the Microtenant. Enable to allow approval-based access even if no **Authentication Domain** is selected. The Emergency Access and Emergency Access Users pages are not visible for Microtenants with **Privileged Approvals** disabled. This field is **Disabled** by default. The **Privileged Approvals** option is only supported for applications that have **Privileged Remote Access** enabled. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments).
-5. [Edit the configuration of a Microtenant](https://help.zscaler.com/zpa/editing-microtenants). Users mapped to Microtenants that are using Private Service Edges reauthenticate when the Microtenant is disabled.
+  - **Privileged Approvals**: The [privileged approval](https://help.zscaler.com/zpa/about-privileged-approvals) for the Microtenant. You can edit the Microtenant to enable this setting to allow approval-based access even if no **Authentication Domain** is selected. The Emergency Access and Emergency Access Users pages are not visible for Microtenants with **Privileged Approvals** disabled. This field is **Disabled** by default. The **Privileged Approvals** option is only supported for applications that have **Privileged Remote Access** enabled. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments).
+5. [Edit a Microtenant](https://help.zscaler.com/zpa/editing-microtenants). Users mapped to Microtenants that are using Private Service Edges reauthenticate when the Microtenant is disabled.
 6. Delete a Microtenant. Deleting a Microtenant deletes all log receivers that the Microtenant is associated with.
 7. Display more rows or a different page of the table.
 
-[Image: Viewing the [[variable:microtenants]] page]
+[Image: Viewing the Microtenants page]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -3899,23 +3940,23 @@ On the Portals Policy page (Zero Trust Browser > Privileged Remote Access > Port
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/about-private-access-roles","lastmod":"2026-12-10T08:15Z","nid":"1483996"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/about-private-access-roles","lastmod":"2026-12-18T16:23Z","nid":"1483996"} -->
 ## About Private Access Roles
 
 - Source: https://help.zscaler.com/zpa/about-private-access-roles
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Administration > Admins and Roles > About Private Access Roles
-- Last modified: 2026-12-10T08:15Z
+- Last modified: 2026-12-18T16:23Z
 - Summary: Information on role management, including predefined and custom roles, within the Zscaler Admin Console.
 
 You can create admin roles with specific access and permissions for Private Access (ZPA) in the Zscaler Admin Console.
 
-For each admin, you can choose from one of the following predefined roles:
+For each admin, you can choose from one of the following predefined roles when assigning an [administrative entitlement](https://help.zscaler.com/authentication-service/about-administrative-entitlements) to users or user groups via Authentication Service:
 
-- **ZPA Administrator**: An admin with this role has read, add, edit, and delete privileges in the Zscaler Admin Console. The default admin account uses this role.
+- **ZPA Admin Only**: An admin with this role has read, add, edit, and delete privileges in the Zscaler Admin Console. The default admin account uses this role.
 - **ZPA Read Only Administrator**: An admin with this role only has read privileges in the Zscaler Admin Console.
 
-If you are an admin that has ZPA Administrator privileges, you can also create a [custom admin role](https://help.zscaler.com/zpa/configuring-administrator-roles) for your organization. You can only manage and add custom admin roles with an equal or lower level of privileges than your own. Zscaler recommends that you add roles before adding admins, because you must select a role for each admin that you create.
+If you are an admin that has ZPA Admin Only privileges, you can also create a [custom admin role](https://help.zscaler.com/zpa/configuring-administrator-roles) for your organization. You can only manage and add custom admin roles with an equal or lower level of privileges than your own. Zscaler recommends that you add roles before adding admins, because you must select a role for each admin that you create.
 
 Roles provide the following benefits and enable you to:
 
@@ -3923,7 +3964,7 @@ Roles provide the following benefits and enable you to:
 - Provide admins access to specific features in the Zscaler Admin Console based on assigned roles.
 - Manage the predefined or custom role privileges for your organization.
 
-If admin A has ZPA Administrator privileges and performs the following operations on admin B (another user with ZPA Administrator privileges), then all active sessions are revoked for admin B:
+If admin A has ZPA Admin Only privileges and performs the following operations on admin B (another user with ZPA Admin Only privileges), then all active sessions are revoked for admin B:
 
 - Change the password.
 - Disable an admin.
@@ -3931,14 +3972,14 @@ If admin A has ZPA Administrator privileges and performs the following operation
 - Delete an admin.
 - Edit an admin's role.
 
-If an admin with ZPA Administrator privileges performs the following operations on themselves, all active sessions excluding the current one are revoked:
+If an admin with ZPA Admin Only privileges performs the following operations on themselves, all active sessions excluding the current one are revoked:
 
 - Change the password.
 - Edit an admin’s role.
 
-If an admin with ZPA Administrator privileges enables Force Password Reset on themselves, then all active sessions, including the current ones, are revoked.
+If an admin with ZPA Admin Only privileges enables Force Password Reset on themselves, then all active sessions, including the current ones, are revoked.
 
-Deleting admins with ZPA Administrator or ZPA Read Only Administrator role privileges is not supported for admins with custom roles (i.e., roles with access to specific Private Access features). An admin with a custom role that has fewer privileges cannot delete an admin with a custom role that has greater privileges.
+Deleting admins with ZPA Admin Only or ZPA Read Only Administrator role privileges is not supported for admins with custom roles (i.e., roles with access to specific Private Access features). An admin with a custom role that has fewer privileges cannot delete an admin with a custom role that has greater privileges.
 
 ## About the Private Access Page
 
@@ -4201,13 +4242,13 @@ On the Private Clouds page (Infrastructure > Business Continuity > Private Cloud
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/about-private-service-edge-groups","lastmod":"2026-11-11T16:28Z","nid":"1484471"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/about-private-service-edge-groups","lastmod":"2026-12-16T13:36Z","nid":"1484471"} -->
 ## About Private Service Edge Groups
 
 - Source: https://help.zscaler.com/zpa/about-private-service-edge-groups
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Private Service Edge Management > Private Service Edge Groups > About Private Service Edge Groups
-- Last modified: 2026-11-11T16:28Z
+- Last modified: 2026-12-16T13:36Z
 - Summary: Information on Private Service Edge for Private Access (ZPA) groups and the Private Service Edge Groups page in the Zscaler Admin Console.
 
 Zscaler recommends deploying Private Service Edges for Private Access (ZPA) in groups for high availability and horizontal scaling. You can create new Private Service Edge groups whenever you [add a new Private Service Edge](https://help.zscaler.com/zpa/configuring-service-edges) using a new provisioning key. Every Private Service Edge belongs to a specific Private Service Edge group.
@@ -4228,13 +4269,13 @@ Private Service Edge groups provide the following benefits and enable you to:
 On the Private Service Edge Groups page (Private Access > Private Infrastructure > Private Service Edge Groups), you can do the following:
 
 1. Select a [version profile](https://help.zscaler.com/zpa/configuring-version-profile) for the Private Service Edge group.
-2. Add a Private Service Edge group.
+2. [Add a Private Service Edge group](https://help.zscaler.com/zpa/configuring-private-service-edge-groups).
 3. Filter the information that appears in the table. By default, no filters are applied. To learn more, see [Using Tables](https://help.zscaler.com/unified/using-tables).
 4. Refresh the Private Service Edge Groups page to reflect the most current information.
 5. [Modify the columns displayed in the table](https://help.zscaler.com/unified/using-tables).
 6. View a list of all Private Service Edge groups that are configured for your organization. For each Private Service Edge group, you can see:
-  - **Name**: The name of the Private Service Edge group. Click the name to view details for this group. View details for each deployed Private Service Edge group.
-  - **Private Service Edge Count**: The number of Private Service Edges assigned to this group.
+  - **Name**: The name of the Private Service Edge group. Click the name to view details for the group. View details for each deployed Private Service Edge group.
+  - **Private Service Edge Count**: The number of Private Service Edges assigned to the group.
   - **Status**: Whether the Private Service Edge group is enabled or disabled.
   - **Version Profile**: The version profile of the Private Service Edge group.
   - **Next Periodic Software Update**: The date and time of the next periodic software update for all of the Private Service Edges within the group.
@@ -4250,11 +4291,11 @@ On the **Details**tab, you can view:
 - **Name**: The name of the Private Service Edge group.
 - **Description:** A description of the Private Service Edge group if available.
 - **Status**: Whether the Private Service Edge group is enabled or disabled.
-- **Enrollment Certificate**: The certificate the Private Service Edge uses for enrollment.
-- **Persist Local Version Profile**: Indicates whether the [version profile](https://help.zscaler.com/zpa/configuring-version-profile) set at the customer level is enabled for this Private Service Edge group.
+- **Enrollment Certificate**: The certificate the Private Service Edge group uses for enrollment.
+- **Persist Local Version Profile**: Whether the [version profile](https://help.zscaler.com/zpa/configuring-version-profile) set at the customer level is enabled for the Private Service Edge group.
 - **Location:** The location where the Private Service Edge group, which the Private Service Edge belongs to, is set up.
 - **Location Coordinates:** The latitude and longitude of the Private Service Edge group location.
-- **Publicly Accessible:** Indicates that the Private Service Edge group with specific [trusted networks](https://help.zscaler.com/zscaler-client-connector/about-trusted-networks) mapping is also available publicly for all users outside of these trusted networks. It is important to ensure the Private Service Edge is reachable over a public IP address if you need remote users to be able to connect to it.
+- **Accessible Outside of Trusted Networks:** Whether the Private Service Edge group accepts connections from users outside of the Zscaler Client Connector trusted networks configured for your organization. It is important to ensure that the Private Service Edge is reachable over a public IP address if you need remote users to be able to connect to it.
 - **Trusted Networks:** Your organization's [trusted networks](https://help.zscaler.com/zscaler-client-connector/about-trusted-networks) that are mapped to the Private Service Edge group. This is used to prioritize Private Service Edges matching the given [trusted network](https://help.zscaler.com/zscaler-client-connector/about-trusted-networks) when users connect from those trusted networks. To learn more, see [About Trusted Networks](https://help.zscaler.com/zscaler-client-connector/about-trusted-networks). Trusted networks are available for Zscaler Client Connectors only. Trusted networks are not supported with Cloud & Branch Connectors.
 - **Public Service Edge Proximity Override**: Indicates whether to allow this Private Service Edge group within a specified distance from the user to be prioritized over a closer Public Service Edge for Private Access.
 - **Disaster Recovery**: Indicates the Private Service Edge group is [enabled for disaster recovery](https://help.zscaler.com/zpa/understanding-disaster-recovery).
@@ -4752,16 +4793,16 @@ On the Privileged Applications page (Zero Trust Browser > Privileged Remote Acce
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/about-privileged-remote-access-pra-file-transfer-system","lastmod":"2026-10-23T09:20Z","nid":"1508956"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/about-privileged-remote-access-pra-file-transfer-system","lastmod":"2026-12-15T09:30Z","nid":"1508956"} -->
 ## About the Privileged Remote Access (PRA) File Transfer System
 
 - Source: https://help.zscaler.com/zpa/about-privileged-remote-access-pra-file-transfer-system
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Privileged Remote Access Management > Privileged Portals > About the Privileged Remote Access (PRA) File Transfer System
-- Last modified: 2026-10-23T09:20Z
+- Last modified: 2026-12-15T09:30Z
 - Summary: Information about how to manage inspected and uninspected files that have been uploaded in a privileged console for Privileged Remote Access (PRA).
 
-If a user has the PRA File Transfer System feature enabled, they can click on the[PRA File Transfer System icon on the PRA Portal page](https://help.zscaler.com/zpa/accessing-privileged-remote-access-portal). The user can manage and view uploaded files on the My Files and Uninspected Files tabs. The admin must also [configure a portals policy](https://help.zscaler.com/zpa/configuring-portals-policies) to enable the following actions: deleting a file, accessing uninspected files, uploading an inspected file (via [DI scan](https://help.zscaler.com/zia/sandbox-submission-api#zscsb/discan-post) or Sandbox). The visibility of the files displayed on the Uninspected Files page are dependent on the user's permissions. You can view the analytics of the uploaded inspected files on the [Files page](https://help.zscaler.com/zpa/accessing-privileged-remote-access-files) (Data Explorer > Privileged Remote Access > Files).
+If the Privileged Remote Access (PRA) File Transfer System feature is enabled, a user can click the [PRA File Transfer System icon on the PRA Portal page](https://help.zscaler.com/zpa/accessing-privileged-remote-access-portal), where they can manage and view uploaded files on the My Files and Uninspected Files tabs. The admin must also [configure a portals policy](https://help.zscaler.com/zpa/configuring-portals-policies) to enable the following actions: deleting a file, accessing uninspected files, and uploading an inspected file (via [DI scan](https://help.zscaler.com/zia/sandbox-submission-api#zscsb/discan-post) or Sandbox). The visibility of the files displayed on the Uninspected Files page are dependent on the user's permissions. You can view the analytics of the uploaded inspected files on the [Files](https://help.zscaler.com/zpa/accessing-privileged-remote-access-files) page (Data Explorer > Privileged Remote Access > Files).
 
 The PRA File Transfer System provides the following benefits and enables you to:
 
@@ -4787,16 +4828,16 @@ The characters & and + cannot be used in the filter search field.
 1. Click the **Actions**drop-down menu to delete multiple selected files.
 2. View storage used and your storage limit.
 3. Refresh the My Files page to reflect the most current information.
-4. [Upload a file.](https://help.zscaler.com/zpa/uploading-and-transferring-files-pra-file-system)
+4. [Upload a file](https://help.zscaler.com/zpa/uploading-and-transferring-files-pra-file-system).
 
 You can upload up to 10 files for each privileged portal.
 
 1. View a list of the uploaded files. For each file, you can see:
   - **File Name**: The name of the uninspected file. Only the following characters can be used when naming a file: & $ , _ - ! @ ( ) [ ]= ' ~ ;
-  - **Size**: The size of the file. You can upload a file with a maximum limit of up to 1 GB.
+  - **Size**: The size of the file. With the Sandbox License, you can upload up to 50 MB. With the PRA Standard License, you can upload up to 20 MB for deep scan files and 100 MB for uninspected files. With the PRA Advance License, you can upload up to 400 MB for deep scan files and 1 GB for uninspected files. Contact your Zscaler Account team for license information. If the My Files feature for PRA is disabled, the maximum upload size is 50 MB. This setup is not recommended. Contact Zscaler Support to enable the My Files feature.
   - **Last Updated**: The date and time that the file was most recently updated.
   - **Detected File Type**: The file type detected during inspection.
-  - **Status**: Displays one of the following inspection status types for the ZIA Integration inspection process:
+  - **Status**: Displays one of the following status types for the Internet & SaaS (ZIA) integration inspection process:
     - **Uploading**: The file is uploading.
     - **Pending**: The file is pending inspection.
     - **Uninspected**: The file was not inspected. The uninspected file is added to the **Uninspected Files** page.
@@ -4804,13 +4845,13 @@ You can upload up to 10 files for each privileged portal.
     - **Error**: There was an error during the upload of the file.
     - **Malicious**: The file was found to be malicious during inspection.
 
-The status of the uploading process can be tracked in the bottom right window. If you click **Cancel**, a window appears to confirm the cancellation. If you cancel a file upload, the file won't appear on the **My Files** page.
+The status of the uploading process can be tracked in the bottom-right window. If you click **Cancel**, a window appears to confirm the cancellation. If you cancel a file upload, the file won't appear on the **My Files** page.
 
 See image.
 
-1. Download a file. When the download is complete, it appears in the top-right of your browser, and you can view the download in your system's Downloads folder.
+1. Download a file. When the download is complete, it appears in the top right of your browser, and you can view the download in your system's Downloads folder.
 2. Delete a file. A confirmation window appears before the file is deleted. You can't delete the file if it is being uploaded or if it contains malicious content.
-3. [Modify the columns displayed in the table.](https://help.zscaler.com/unified/using-tables)
+3. [Modify the columns displayed in the table](https://help.zscaler.com/unified/using-tables).
 4. Go to the Uninspected Files page to view a list of uninspected files.
 
 [Image: The My Files page in the PRA File Transfer System section of a PRA privileged portal]
@@ -4819,7 +4860,7 @@ See image.
 
 On the Uninspected Files page (PRA Portal > My Files icon > Uninspected Files), you can do the following:
 
-1. Select the **Home Page** icon to go to the PRA Portal Home page.
+1. Click the **Home Page** icon to go to the PRA Portal Home page.
 2. Click the **My Files** icon to go to the My Files page.
 3. Click the **My Approvals** icon to go to the My Approvals page.
 4. Click the **My Desktops** icon to go to the My Desktops page.
@@ -4831,11 +4872,11 @@ The characters & and + cannot be used in the filter search field.
 1. Refresh the Uninspected Files page to reflect the most current information.
 2. View a list of all the uninspected files. For each file, you can see:
   - **File Name**: The name of the uninspected file.
-  - **Size**: The size of the file. You can upload a file with a maximum limit of up to 1 GB.
+  - **Size**: The size of the file. With the Sandbox License, you can upload up to 50 MB. With the PRA Standard License, you can upload up to 100 MB for uninspected files. With the PRA Advance License, you can upload up to 1 GB for uninspected files. Contact your Zscaler Account team for license information. If the My Files feature for PRA is disabled, the maximum upload size is 50 MB. This setup is not recommended. Contact Zscaler Support to enable the My Files feature.
   - **Last Updated**: The date and time that the file was most recently updated.
   - **User**: The email of the user that uploaded the file.
-3. Download the uninspected files.
-4. [Modify the columns displayed in the table.](https://help.zscaler.com/unified/using-tables)
+3. Download the uninspected file.
+4. [Modify the columns displayed in the table](https://help.zscaler.com/unified/using-tables).
 5. Go to the My Files page to manage files that have been uploaded and inspected.
 
 [Image: The Uninspected Files page in the PRA File Transfer System section of a PRA privileged portal]
@@ -4892,13 +4933,13 @@ By default, the UI only displays the first 100 rules. Alternatively, you can scr
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/about-saml-attributes","lastmod":"2026-11-30T15:57Z","nid":"1483641"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/about-saml-attributes","lastmod":"2026-12-14T20:06Z","nid":"1483641"} -->
 ## About SAML Attributes
 
 - Source: https://help.zscaler.com/zpa/about-saml-attributes
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Authentication > SAML Attributes > About SAML Attributes
-- Last modified: 2026-11-30T15:57Z
+- Last modified: 2026-12-14T20:06Z
 - Summary: Information on Security Assertion Markup Language (SAML) attributes, including supported configuration options, and the SAML Attributes page within the Zscaler Admin Console.
 
 You must configure SAML attributes to use them when defining policy rule criteria. For example, if you want to define users for your policies using email addresses, you must configure the users' email address SAML attribute in the Zscaler Admin Console. You can configure SAML attributes using one of the following methods:
@@ -4938,13 +4979,13 @@ On the SAML Attributes page (Administration > Private Access Authentication > SA
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/about-scim","lastmod":"2026-11-30T16:36Z","nid":"1484426"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/about-scim","lastmod":"2026-12-14T20:06Z","nid":"1484426"} -->
 ## About SCIM
 
 - Source: https://help.zscaler.com/zpa/about-scim
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Authentication > Identity Management > About SCIM
-- Last modified: 2026-11-30T16:36Z
+- Last modified: 2026-12-14T20:06Z
 - Summary: Information on System for Cross-domain Identity Management (SCIM), including supported configuration options, and the SCIM Attributes page within the Zscaler Admin Console.
 
 System for Cross-domain Identity Management (SCIM) is a standard protocol for automating the exchange of identity information. Enabling SCIM allows the Zero Trust Exchange (ZTE) to quickly remove users from Private Access (ZPA) when a user is disabled or deleted in your user directory and to enforce policies based on SCIM attributes and SCIM groups. To learn more, see [Deleting Users in SCIM](https://help.zscaler.com/zpa/deleting-users-scim).
@@ -5017,13 +5058,13 @@ The following table includes the supported SCIM attributes and their values:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/about-scim-groups","lastmod":"2026-11-30T16:48Z","nid":"1485781"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/about-scim-groups","lastmod":"2026-12-14T20:06Z","nid":"1485781"} -->
 ## About SCIM Groups
 
 - Source: https://help.zscaler.com/zpa/about-scim-groups
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Authentication > Identity Management > About SCIM Groups
-- Last modified: 2026-11-30T16:48Z
+- Last modified: 2026-12-14T20:06Z
 - Summary: Information on System for Cross-domain Identity Management (SCIM) and the SCIM Groups page within the Zscaler Admin Console.
 
 SCIM groups are attributes configured in your identity provider (IdP) that get pulled into Private Access (ZPA) when SCIM is enabled. This information is presented on the SCIM Groups page.
@@ -5110,13 +5151,13 @@ On the SCIM Sync Logs page (Administration > Private Access Authentication > SCI
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/about-scim-users","lastmod":"2026-12-02T13:32Z","nid":"1484436"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/about-scim-users","lastmod":"2026-12-16T20:06Z","nid":"1484436"} -->
 ## About SCIM Users
 
 - Source: https://help.zscaler.com/zpa/about-scim-users
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Authentication > Identity Management > About SCIM Users
-- Last modified: 2026-12-02T13:32Z
+- Last modified: 2026-12-16T20:06Z
 - Summary: Information on System for Cross-domain Identity Management (SCIM) and the SCIM Users page within the Zscaler Admin Console.
 
 SCIM users are attributes configured in your identity provider (IdP) that get pulled into Private Access when SCIM is enabled. This information is presented on the SCIM Users page.
@@ -5655,13 +5696,13 @@ Jane reauthenticates and can access BudgetApp again. With this reauthentication,
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/about-usage-insights","lastmod":"2026-12-04T08:58Z","nid":"1519181"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/about-usage-insights","lastmod":"2026-12-18T08:08Z","nid":"1519181"} -->
 ## About Usage Insights
 
 - Source: https://help.zscaler.com/zpa/about-usage-insights
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Dashboard & Diagnostics > Applications & Users Monitoring > Applications & Users Insights > About Usage Insights
-- Last modified: 2026-12-04T08:58Z
+- Last modified: 2026-12-18T08:08Z
 - Summary: Overview information about Usage Insights in the Zscaler Admin Console.
 
 The Usage page provides actionable insights into an organization's usage patterns between users and applications. To provide more granular details, you can categorize the collected data based on application segments, segment groups, or user groups to review similarities across your organization.
@@ -5685,6 +5726,7 @@ On the Usage page (Data Explorer > Private Access > Usage), you can do the follo
 6. Go to the [Where are my apps being served from?](https://help.zscaler.com/zpa/viewing-where-your-apps-are-served) page to view hosting providers and analytical details of the App Connectors that have been serving your applications for the last quarter.
 7. Go to the [User Behavior Anomalies](https://help.zscaler.com/zpa/viewing-user-behavior-anomalies) page to view outlier user usage and user behavior anomalies.
 8. Go to the [Business Continuity Insights](https://help.zscaler.com/zpa/viewing-business-continuity-insights) page to view how Business Continuity helps keep your workforce productive, secure, and seamlessly connected, regardless of any disruption.
+9. Go to the [Federation Usage](https://help.zscaler.com/zpa/viewing-federation-usage) page to view federated users and federated applications accessed across your Business-to-Business (B2B) Federation partners.
 
 [Image: Usage page within the Zscaler Admin Console]
 <!-- /ZS-ARTICLE -->
@@ -6781,10 +6823,9 @@ See image.
 
 To configure settings for diagnostics pages in the Zscaler Admin Console:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer**>**Private Access**>**Private Diagnostics**.
-2. Click the **Settings** icon. The **Settings** drawer opens.
-3. In the **Settings** drawer, select the default filter operator (i.e., **Equals** or **Contains**) from thedrop-down menu. The **Default Filter Operator** is set to **Equals** by default. See image.
-4. Click **Save** to apply your changes. The selected filter operator is saved for future sessions.
+1. Click the **Settings** icon. The **Settings** drawer opens.
+2. In the **Settings** drawer, select the default filter operator (i.e., **Equals** or **Contains**) from thedrop-down menu. The **Default Filter Operator** is set to **Equals** by default. See image.
+3. Click **Save** to apply your changes. The selected filter operator is saved for future sessions.
 
 [Image: Viewing the Settings drawer in the diagnostics pages]
 
@@ -7294,10 +7335,9 @@ See image.
 
 To configure settings for diagnostics pages in the Zscaler Admin Console:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer> Private Access > Private Diagnostics**.
-2. Click the **Settings** icon. The **Settings** drawer appears.
-3. In the **Settings** drawer, select the default filter operator (i.e., **Equals** or **Contains**) from thedrop-down menu. The **Default Filter Operator** is set to **Equals** by default. See image.
-4. Click **Save** to apply your changes. The selected filter operator is saved for future sessions.
+1. Click the **Settings** icon. The **Settings** drawer opens.
+2. In the **Settings** drawer, select the default filter operator (i.e., **Equals** or **Contains**) from thedrop-down menu. The **Default Filter Operator** is set to **Equals** by default. See image.
+3. Click **Save** to apply your changes. The selected filter operator is saved for future sessions.
 
 [Image: Viewing the Settings drawer in the diagnostics pages]
 
@@ -8910,16 +8950,18 @@ Some of the following filter options only appear with specific Protocol Discover
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/accessing-user-activity-diagnostics","lastmod":"2026-09-24T06:20Z","nid":"1483771"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/accessing-user-activity-diagnostics","lastmod":"2026-12-17T08:16Z","nid":"1483771"} -->
 ## Accessing User Activity Diagnostics
 
 - Source: https://help.zscaler.com/zpa/accessing-user-activity-diagnostics
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Dashboard & Diagnostics > Applications & Users Monitoring > Accessing User Activity Diagnostics
-- Last modified: 2026-09-24T06:20Z
-- Summary: Information about User Activity diagnostics and user event data, accessible within the Zscaler Admin Console.
+- Last modified: 2026-12-17T08:16Z
+- Summary: Information about User Activity diagnostics and user event data in the Zscaler Admin Console.
 
 You can view and filter user activity log data and trend data for past events.
+
+## Viewing User Activity Diagnostics
 
 To view diagnostics for user activity:
 
@@ -8928,25 +8970,15 @@ To view diagnostics for user activity:
 
 By default, the detailed activity for all users is displayed for events that occurred in the last 24 hours. You can do the following:
 
-- Click the **Calendar**drop-down menu to select a preset range or specify a custom start and end date. If you use **Custom Range**, the start date must be within the last 14 days.
-- Click the **Time Zone** icon to change the time zone.
+- Click the **Calendar**drop-down menu to select a preset range or specify a custom start and end date. If you use **Custom Range**, the start date must be within the last 14 days. Zscaler retains logs for rolling periods of up to 6 months depending on your subscription. To learn more, see [ZPA Customer Logs and Data](https://help.zscaler.com/customer-logs-fair-use/zpa-customer-logs-and-data). You can also view your logs or stream logs in real time using the [Log Streaming Service (LSS)](https://help.zscaler.com/zpa/about-log-streaming). Data in the [dashboard](https://help.zscaler.com/zpa/dashboard-diagnostics) might be more recent than the data presented within Diagnostics for the same time range. When you use **Custom Range**, you can search for data within the past 6 months of the current date. The data retrieved begins from the moment of feature enablement. When the date range exceeds 14 days: This feature and its procedures are in limited availability. To learn more, contact Zscaler Support.
+  - Not all the log fields are populated.
+  - Metrics including aggregates and trends are not available.
 - Click the **Refresh**icon to refresh the diagnostics page.
 - Click the **Settings**icon to configure the diagnostics settings.
 
-Zscaler retains logs for rolling periods of up to 6 months depending on your subscription. To learn more, see [ZPA Customer Logs and Data](https://help.zscaler.com/customer-logs-fair-use/zpa-customer-logs-and-data). You can also view your logs or stream logs in real time using the [Log Streaming Service (LSS)](https://help.zscaler.com/zpa/about-log-streaming). Data in the [dashboard](https://help.zscaler.com/zpa/dashboard-diagnostics) might be more recent than the data presented within Diagnostics for the same time range.
-
-When you use **Custom Range**, you can search for data within the past 6 months of the current date. The data retrieved begins from the moment of feature enablement.
-
-When the date range exceeds 14 days:
-
-- Not all the log fields are populated.
-- Metrics including aggregates and trends are not available.
-
-This feature and its procedures are in limited availability. To learn more, contact Zscaler Support.
-
 See image.
 
-By default, the log activity for all users is displayed. To see trend chart information, click the **Trends**tab. To learn more, see Viewing Trends.
+By default, the log activity for all users is displayed. To see trend information, click the **Trends**tab. To learn more, see Viewing Trends.
 
 See image.
 
@@ -8954,7 +8986,7 @@ See image.
 
 Log activity is automatically displayed after selecting the User Activity log type.
 
-By default, the table displays the **Total** number of application requests made by users. You can change this by choosing one of the following filters:
+By default, the table displays the total number of application requests made by users. You can change this by choosing one of the following filters:
 
 - **Errors**: The total number of application access errors.
 - **Access Policy Blocks**: The total number of application requests blocked by an access policy rule.
@@ -8968,10 +9000,9 @@ See image.
 
 To configure settings for diagnostics pages in the Zscaler Admin Console:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer**>**Private Access**>**Private Diagnostics**.
-2. Click the **Settings** icon. The **Settings** drawer opens.
-3. In the **Settings** drawer, select the default filter operator (i.e., **Equals** or **Contains**) from thedrop-down menu. The **Default Filter Operator** is set to **Equals** by default. See image.
-4. Click **Save** to apply your changes. The selected filter operator is saved for future sessions.
+1. Click the **Settings** icon. The **Settings** drawer opens.
+2. In the **Settings** drawer, select the default filter operator (i.e., **Equals** or **Contains**) from thedrop-down menu. The **Default Filter Operator** is set to **Equals** by default. See image.
+3. Click **Save** to apply your changes. The selected filter operator is saved for future sessions.
 
 [Image: Viewing the Settings drawer in the diagnostics pages]
 
@@ -8987,7 +9018,7 @@ To configure filters using the query builder:
 
 Filters using the **Contains**operator allow a maximum of 7 entries. All filters using operators that require text input must use a semicolon (;) to separate multiple entries (e.g., 137; 138; 139). When configuring multiple text entries and using the **Less Than** operator, the results show transactions starting from the largest entry provided. When configuring multiple text entries and using the **Greater Than** operator, the results show transactions starting from the smallest entry provided.
 
-1. Select the fields from the drop-down menu or enter the values required for the filter. The field or value required is determined by the filter you are configuring.
+1. Select the fields from the drop-down menu, or enter the values required for the filter. The field or value required is determined by the filter you are configuring.
 
 See image.
 
@@ -9036,7 +9067,7 @@ On the User Activity page, you can apply filters using the query builder to focu
   - **Username**: See requests for a particular username. This is the NameID in the SAML assertion from the IdP and not the username entered in Zscaler Client Connector. You can select up to 5 usernames for this filter option.
   - **ZIA Inspection**: See logs by Internet & SaaS (ZIA) Inspection transaction type.
 2. Select an operator from the drop-down menu (e.g., **Contains**, **Ends With**, **Equals**, **Not Equals**, **Starts With**). The operators available are determined by the filter you are configuring.
-3. Select the fields from the drop-down menu or enter in the values required for the filter. The field or value required is determined by the filter you are configuring.
+3. Select the fields from the drop-down menu, or enter in the values required for the filter. The field or value required is determined by the filter you are configuring.
 4. Click **Apply**.
 
 The following trend charts available are:
@@ -9048,11 +9079,11 @@ The following trend charts available are:
 - Policy Blocks Trend
 - Reauth Blocks Trend
 
-By default, all trend charts are displayed. Deselect a chart to remove it from the page.
+By default, all trend charts are displayed. Click the **Charts Selected** drop-down menu to change which charts are displayed.
 
 See image.
 
-You can move over the chart to view the values along different points in time and to see how the values changed. Select a portion of the chart to drill down further into the data displayed. Click **Zoom Out** to return the chart to its original view.
+You can hover over the chart to view the values along different points in time and see how the values changed. Click and drag a portion of the chart to drill down further into the data displayed. Click **Zoom Out** to return the chart to its original view.
 
 See image.
 
@@ -9064,59 +9095,62 @@ See image.
 
 [Image: Applying the App Connector: Session Type filter]
 
-- **Access Type: Client to Client**: See requests for whether the domain being accessed by the Zscaler Client Connector allows client-to-client communication or not.
-- **App Connector: IP Address:**See requests by App Connector IP address.
-- **App Connector Name**: See requests by App Connector name as configured in the Zscaler Admin Console.
-- **App Connector: Port**: See requests by App Connector port.
-- **App Connector: Session Type**: See requests by App Connector session type.
-- **Adaptive Access: User Profiles**: See requests based on the user profiles from the [Adaptive Access Engine](https://help.zscaler.com/unified/understanding-adaptive-access-engine).
-- **Adaptive Access: Device Profiles**: See requests based on the device profiles from the [Adaptive Access Engine](https://help.zscaler.com/unified/understanding-adaptive-access-engine).
-- **Application: Domain**: See requests for a specific application. Enter the FQDN or IP address of the application.
-- **Application: Double Encryption**: See requests that have [Double Encryption](https://help.zscaler.com/zpa/understanding-double-encryption) enabled or disabled for the application.
-- **Application: Duration**: See requests for a specific duration.
-- **Application: Protocol**: See requests for connections using a specific protocol.
-- **Application: Segment Name**: See requests by application segment name as configured in the Zscaler Admin Console.
-- **Application: Server IP Address**: See requests by application server IP address.
-- **Application: Server Port**: See requests for connections using a specific port.
-- **B2B Federation Transaction ID**: See requests by the host and guest partner B2B Federation transaction ID. The transaction ID is a unique and common attribute shared with both the host and guest partner for every connection and is used for troubleshooting.
-- **Connection Type**: See requests by the connection type (i.e., **ZPA**, **ZDX**, **Web Probe Cacheless**, **HTTP Web Probe**, or **HTTPS Web Probe**). By default, the Connection Type is set to**ZPA**.
-- **Connection: Connection ID**: See requests by the ID associated with the application request.
-- **Connection: Setup Time**: See requests based on the latency in milliseconds (ms) for the App Connector to set up the connection to the application server.
-- **Connection: Status**: See requests with **Open**, **Active**, or **Closed**connections.
-- **Connection: Status Code**: See requests that resulted in a specific status code. To learn more, see [Understanding Private Access Session Status Codes](https://help.zscaler.com/zpa/understanding-private-access-session-status-codes).
+- **Access Type: Client to Client**: See logs for whether the domain being accessed by the Zscaler Client Connector allows client-to-client communication or not.
+- **App Connector: IP Address:**See logs by App Connector IP address.
+- **App Connector Name**: See logs by App Connector name as configured in the Zscaler Admin Console.
+- **App Connector: Port**: See logs by App Connector port.
+- **App Connector: Session Type**: See logs by App Connector session type.
+- **Adaptive Access: User Profiles**: See logs based on the user profiles from the [Adaptive Access Engine](https://help.zscaler.com/unified/understanding-adaptive-access-engine).
+- **Adaptive Access: Device Profiles**: See logs based on the device profiles from the [Adaptive Access Engine](https://help.zscaler.com/unified/understanding-adaptive-access-engine).
+- **Adaptive Traffic Steering**: See logs to use [Adaptive Traffic Steering](https://help.zscaler.com/zpa/understanding-adaptive-traffic-steering) to avoid service interruptions.
+- **Adaptive Traffic Steering Proxy Count**: See the number of proxy hops used by Adaptive Traffic Steering to reroute traffic.
+- **Adaptive Traffic Steering Transaction Logs**: See the number of alternative routes used.
+- **Application: Domain**: See logs for a specific application. Enter the FQDN or IP address of the application.
+- **Application: Double Encryption**: See logs that have [Double Encryption](https://help.zscaler.com/zpa/understanding-double-encryption) enabled or disabled for the application.
+- **Application: Duration**: See logs for a specific duration.
+- **Application: Protocol**: See logs for connections using a specific protocol.
+- **Application: Segment Name**: See logs by application segment name as configured in the Zscaler Admin Console.
+- **Application: Server IP Address**: See logs by application server IP address.
+- **Application: Server Port**: See logs for connections using a specific port.
+- **B2B Federation Transaction ID**: See logs by the host and guest partner B2B Federation transaction ID. The transaction ID is a unique and common attribute shared with both the host and guest partner for every connection and is used for troubleshooting.
+- **Connection Type**: See logs by the connection type (i.e., **ZPA**, **ZDX**, **Web Probe Cacheless**, **HTTP Web Probe**, or **HTTPS Web Probe**). By default, the Connection Type is set to**ZPA**.
+- **Connection: Connection ID**: See logs by the ID associated with the application request.
+- **Connection: Setup Time**: See logs based on the latency in milliseconds (ms) for the App Connector to set up the connection to the application server.
+- **Connection: Status**: See logs with **Open**, **Active**, or **Closed**connections.
+- **Connection: Status Code**: See logs that resulted in a specific status code. To learn more, see [Understanding Private Access Session Status Codes](https://help.zscaler.com/zpa/understanding-private-access-session-status-codes).
 - **Control Service Edge: Name (Public/Private)**: See requests by the control Public Service Edge or Private Service Edge.
-- **Dispatcher ID**: See requests based on the dispatcher ID.
-- **Extranet Location:**See requests based on the locations and location groups that can connect to an application at a partner's site using an IPSec tunnel. To learn more, see [About Extranet](https://help.zscaler.com/zia/about-extranet).
-- **Extranet Resource:**See requests based on the partner's resource name that can access applications at the partner's site.
-- **Federated By**: See requests that are federated by your tenant (i.e., **My Tenant**) or requests that are federated by your partner (i.e., **Partner**). If **Partner** is selected as the value for the **Federated By** filter, then the **Partner**filter and a valid value for that filter must be applied.
+- **Dispatcher ID**: See logs based on the dispatcher ID.
+- **Extranet Location:**See logs based on the locations and location groups that can connect to an application at a partner's site using an IPSec tunnel. To learn more, see [About Extranet](https://help.zscaler.com/zia/about-extranet).
+- **Extranet Resource:**See logs based on the partner's resource name that can access applications at the partner's site.
+- **Federated By**: See logs that are federated by your tenant (i.e., **My Tenant**) or requests that are federated by your partner (i.e., **Partner**). If **Partner** is selected as the value for the **Federated By** filter, then the **Partner**filter and a valid value for that filter must be applied.
 - **Hop based transaction logs**: See logs by the number of hops that occurred. Typically, hops occur when the connection goes from Zscaler Client Connector to a Public Service Edge, and then to another Public Service Edge managed by Zscaler.
 - **From a Microtenant**: See logs by the Microtenant (i.e., within the current Microtenant or within the shared Microtenants).
 - **Inspection Status**: See the status of inspection tunnel connections.
-- **Machine Tunnel**: See requests by machine tunnel.
-- **Partner**: See requests by the federated partner. The **Partner**filter can only be applied with the **Federated** **By**filter and a valid value for that filter.
-- **Path Decision Result Code**: See requests by the specific App Connector path decision result code. To learn more, contact Zscaler Support.
-- **Policy: Access Policy Name**: See requests that triggered a specific access policy.
-- **Policy**: **AppProtection Policy Name**: See requests by the policy name configured in an AppProtection policy.
-- **Policy: IdP Name**: See requests from users authenticated by the Identity Provider (IdP) name as configured in the Zscaler Admin Console.
-- **Policy: Timeout Policy Name**: See requests that triggered a specific timeout policy.
-- **Privileged: Session Recording**: See requests by availability status for privileged session recordings (i.e., **Started** or **Available**).
-- **Service Edge: Name (Public/Private)**: See requests with connections through a specific Public Service Edge or Private Service Edge.
+- **Machine Tunnel**: See logs by machine tunnel.
+- **Partner**: See logs by the federated partner. The **Partner**filter can only be applied with the **Federated** **By**filter and a valid value for that filter.
+- **Path Decision Result Code**: See logs based on a specific App Connector path decision result code. To learn more, contact Zscaler Support.
+- **Policy: Access Policy Name**: See logs that triggered a specific access policy.
+- **Policy**: **AppProtection Policy Name**: See logs by the policy name configured in an AppProtection policy.
+- **Policy: IdP Name**: See logs from users authenticated by the Identity Provider (IdP) name as configured in the Zscaler Admin Console.
+- **Policy: Timeout Policy Name**: See logs that triggered a specific timeout policy.
+- **Privileged: Session Recording**: See logs by availability status for privileged session recordings (i.e., **Started** or **Available**).
+- **Service Edge: Name (Public/Private)**: See logs with connections through a specific Public Service Edge or Private Service Edge.
 - **Service Edge: Rx From Client**: See the number of bytes received by a Public Service Edge or Private Service Edge from a client.
 - **Service Edge: Rx From App Connector**: See the number of bytes received by a Public Service Edge or Private Service Edge from an App Connector.
 - **Service Edge: Tx To Client**: See the number of bytes transmitted by a Public Service Edge or Private Service Edge to a client.
 - **Service Edge: Tx To App Connector**: See the number of bytes transmitted by a Public Service Edge or Private Service Edge to an App Connector.
 - **Service Edge: Type**: See logs by the Service Edge type (i.e., **Public** or **Private**).
-- **Source IP Address**: See logs by the IP address of the Branch Connector, Cloud Connector, or Service Edge for Internet & SaaS.
-- **User: Client Type**: See requests by the client type the user's device is connecting from (i.e., **Branch Connector**, **Zscaler Client Connector**, **Client Connector Partner**, **Web Browser**, **Web Browser Unauthenticated**, or **ZIA Public Service Edge**).
+- **Source IP Address**: See logs based on the IP address of the Branch Connector, Cloud Connector, or Service Edge for Internet & SaaS.
+- **User: Client Type**: See logs based on the client type the user's device is connecting from (i.e., **Branch Connector**, **Zscaler Client Connector**, **Client Connector Partner**, **Web Browser**, **Web Browser Unauthenticated**, or **ZIA Public Service Edge**).
 - **User: Platform**: See logs based on the device platform (i.e., **Windows**, **Linux**, **macOS**, **iOS**, or **Android**).
-- **User: System Public IP**: See requests from a specific system IP.
-- **Username**: See requests for a particular username. This is the NameID in the SAML assertion from the IdP and not the username entered in Zscaler Client Connector. You can select up to 5 usernames for this filter option. For users that are accessing applications using Browser Access through an unauthenticated HTTP preflight OPTIONS request, the username appears as **ZPA BA Unauthenticated**. To learn more, see [Configuring Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments#BrowserAccess_NewAppSeg).
+- **User: System Public IP**: See logs from a specific system IP.
+- **Username**: See logs for a particular username. This is the NameID in the SAML assertion from the IdP and not the username entered in Zscaler Client Connector. You can select up to 5 usernames for this filter option. For users that are accessing applications using Browser Access through an unauthenticated HTTP preflight OPTIONS request, the username appears as **ZPA BA Unauthenticated**. To learn more, see [Configuring Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments#BrowserAccess_NewAppSeg).
 
 If you are using the [Log Streaming Service (LSS)](https://help.zscaler.com/zpa/about-log-streaming), be aware that the ZPA LSS Client user represents the LSS service, not an actual user. By default, diagnostic information for the ZPA LSS Client is captured but not displayed. You must explicitly select this from the **User** field to display its log information. Also, each log receiver is displayed as an application to reflect the data coming in from the service. To learn more, including how to stop the LSS service from streaming ZPA LSS Client logs, see [Configuring a Log Receiver](https://help.zscaler.com/zpa/configuring-log-receiver#Step2).
 
 - **ZIA Inspection**: See requests based on whether ZIA Inspection is enabled.
 
-The **Connection**column sorts requests by the connection date and start time in descending order. You can click the arrow icon to sort the requests in ascending order. The time displayed is based on the time you choose for [your account setting](https://help.zscaler.com/unified/customizing-your-account-settings) in the Zscaler Admin Console.
+The Connection column sorts requests by the connection date and start time in descending order. You can click the arrow icon to sort the requests in ascending order. The time displayed is based on the time configured in [your account](https://help.zscaler.com/unified/customizing-your-account-settings) in the Zscaler Admin Console.
 
 - **Start Time**: The time the connection started.
 - **End Time**: The time the connection ended.
@@ -9142,8 +9176,8 @@ If there is a hop in the connection, a hop icon appears.
 [Image: User activity connection with a hop]
 
 - **Connection Status Log**: View, download, and copy the raw JSON for the request:
-  - Click the **View Log**icon to display the **Raw JSON** for the request within the Zscaler Admin Console.
-  - Click the **Download**icon to download the raw JSON for the request to a text (.txt) file.
+  - Click the **View Log**icon to display the raw JSON for the request in the Zscaler Admin Console.
+  - Click the **Download**icon to download the raw JSON for the request as a TXT file.
   - Click the **Copy**icon to copy the raw JSON text for the request to your clipboard.
 
 [Image: Hop Connection ID logs on the User Activity Diagnostics page]
@@ -9173,8 +9207,8 @@ If you are using the [Log Streaming Service (LSS)](https://help.zscaler.com/zpa/
   - **IdP Name**: The name of the IdP as configured in the Zscaler Admin Console.
   - **IdP ID**: The ID associated with the IdP. You can click the **Copy**icon to copy the ID to your clipboard.
   - **SAML Attributes**or **Session Attributes**: View, download, and copy the SAML attributes for the user:
-    - Click the **View Log**icon to display the **SAML Attributes** for the user within the Zscaler Admin Console.
-    - Click the **Download**icon to download the SAML attributes statement for the user to a text (.txt) file.
+    - Click the **View Log**icon to display the SAML attributes for the user in the Zscaler Admin Console.
+    - Click the **Download**icon to download the SAML attributes statement for the user as a TXT file.
     - Click the **Copy**icon to copy the SAML attribute statement for the user to your clipboard.
 
 If you are subscribed to Authentication Service for users, the **SAML Attributes** field is replaced with **Session Attributes**. The user attributes are populated from Authentication Service and are used for defining various sign-on policies. To learn more, see [What Is Authentication Service?](https://help.zscaler.com/authentication-service/what-authentication-service)
@@ -9214,8 +9248,8 @@ As part of setting up the TLS session, Zscaler hosted Service Edge directs the u
 - **RX From App Connector**: See the number of bytes received by a Public Service Edge or Private Service Edge from an App Connector.
 - **TX To Client**: See the number of bytes transmitted by a Public Service Edge or Private Service Edge to a client.
 - **TX To Private Service Edge**: See the number of bytes transmitted by a Public Service Edge to a Private Service Edge.
-- **RX From Public Service Edge**: See the number of bytes received by a Private Service Edge from a Public Service Edge.
-- **TX To Public Service Edge**: See the number of bytes transmitted by a Private Service Edge to a Public Service Edge.
+- **RX From Public Service Edge**: See the number of bytes received by a Private Service Edge from a Public Service Edge. This field is only available if Adaptive Traffic Steering was used to reroute traffic.
+- **TX To Public Service Edge**: See the number of bytes transmitted by a Private Service Edge to a Public Service Edge. This field is only available if Adaptive Traffic Steering was used to reroute traffic.
 
 - App Connector details:
   - **Name**: The name of the App Connector used to connect the application to the user. You can click the name to open the [Edit App Connector](https://help.zscaler.com/zpa/editing-deployed-connector) window.
@@ -9257,7 +9291,7 @@ See image.
 
 [Image: Query builder tools]
 
-The Transaction Trend chart shows the number of transactions that occurred in the selected time range. By default, the chart shows the following transaction types, which you can deselect to narrow the focus of the chart:
+This chart shows the number of transactions that occurred in the selected time range. By default, the chart shows the following transaction types, which you can deselect to narrow the focus of the chart:
 
 - Total Transactions
 - Error Transactions
@@ -9270,25 +9304,27 @@ Click **View Logs** to view the logs based on the date specified in the Transact
 
 [Image: Transaction Trends Chart for User Activity in the Diagnostic page on the Zscaler Admin Console]
 
-Click **Show Error Codes** to see the top errors for the selected time range. A list of errors appears below the chart. Hover over an error to see the total transactions in relation to the number of errors. You can drill down further to analyze by **Applications** or **App Connectors**. You can also view the logs filtered by the error and, if selected, by applications and App Connectors.
+Click **Show Error Codes** to see the top errors for the selected time range. A list of errors appears below the chart. Hover over an error to see the total transactions in relation to the number of errors. You can drill down further to analyze by Applications or App Connectors. You can also view the logs filtered by the error and, if selected, by applications and App Connectors.
 
 [Image: Top Errors of Transaction Trends Chart for User Activity in the Diagnostic page on the Zscaler Admin Console]
 
-The Unique Users Trend chart shows the number of unique users in the selected time range.
+This chart shows the number of unique users in the selected time range.
 
 [Image: Unique Users Trends Chart for User Activity in the Diagnostic page on the Zscaler Admin Console]
 
-The Total Data Transferred Trend chart shows the total data received within the selected time range.
+This chart shows the total data received within the selected time range.
 
 [Image: Total Data Transferred Trend Chart for User Activity in the Diagnostic page on the Zscaler Admin Console]
 
-The Unique Domains Trend chart shows the number of unique domains accessed by users in the selected time range.
+This chart shows the number of unique domains accessed by users in the selected time range.
 
 [Image: Unique Domains Trends Chart for User Activity in the Diagnostic page on the Zscaler Admin Console]
 
-The Policy Blocks Trend chart shows the number of policy blocks experienced by users in the selected time range.
+This chart shows the number of policy blocks experienced by users in the selected time range.
 
-The Reauth Blocks Trend chart shows the number of reauthorization blocks that occurred in the selected time range.
+[Image: Policy Blocks trend chart in the Zscaler Admin Console]
+
+This chart shows the number of reauthorization blocks that occurred in the selected time range.
 
 [Image: Reauth Blocks Trends Chart for User Activity in the Diagnostic page on the Zscaler Admin Console]
 
@@ -9634,10 +9670,9 @@ See image.
 
 To configure settings for diagnostics pages in the Zscaler Admin Console:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer> Private Access > Private Diagnostics**.
-2. Click the **Settings** icon. The **Settings** drawer appears.
-3. In the **Settings** drawer, select the default filter operator (i.e., **Equals** or **Contains**) from thedrop-down menu. The **Default Filter Operator** is set to **Equals** by default. See image.
-4. Click **Save** to apply your changes. The selected filter operator is saved for future sessions.
+1. Click the **Settings** icon. The **Settings** drawer opens.
+2. In the **Settings** drawer, select the default filter operator (i.e., **Equals** or **Contains**) from thedrop-down menu. The **Default Filter Operator** is set to **Equals** by default. See image.
+3. Click **Save** to apply your changes. The selected filter operator is saved for future sessions.
 
 [Image: Viewing the Settings drawer in the diagnostics pages]
 
@@ -9861,13 +9896,13 @@ The **DNS Search Domains** window appears.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/adding-ip-ranges","lastmod":"2026-11-30T14:05Z","nid":"1485601"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/adding-ip-ranges","lastmod":"2026-12-14T20:06Z","nid":"1485601"} -->
 ## Adding IP Ranges
 
 - Source: https://help.zscaler.com/zpa/adding-ip-ranges
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Administration > Peer-to-Peer Connectivity > Adding IP Ranges
-- Last modified: 2026-11-30T14:05Z
+- Last modified: 2026-12-14T20:06Z
 - Summary: How to configure IP ranges in the Zscaler Admin Console.
 
 Configuring an [IP range](https://help.zscaler.com/zpa/about-client-connector-ip-assignment) allows an admin to create a virtual IP address range that is assigned to Zscaler Client Connector. The virtual IP address range is considered the Zscaler IP address, and is used for [server-to-client connectivity](https://help.zscaler.com/zpa/understanding-server-client-connectivity) based on IP address.
@@ -9928,42 +9963,6 @@ See image.
 [Image: Choosing an Existing Provisioning Key in the Add Private Cloud Controller Page]
 
 [Image: Reviewing the Documentation on the Add Private Cloud Controller Page]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/adding-service-edges-existing-service-edge-group","lastmod":"2026-09-21T14:38Z","nid":"1484496"} -->
-## Adding Private Service Edges to an Existing Private Service Edge Group
-
-- Source: https://help.zscaler.com/zpa/adding-service-edges-existing-service-edge-group
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Private Service Edge Management > Private Service Edge Groups > Adding Private Service Edges to an Existing Private Service Edge Group
-- Last modified: 2026-09-21T14:38Z
-- Summary: How to add a Private Service Edge for Private Access (ZPA) to an existing Private Service Edge group within the Zscaler Admin Console.
-
-To add a Private Service Edge for Private Access (ZPA) to an existing Private Service Edge group:
-
-1. Go to **Private Access**>**Private Infrastructure**>**Private Service Edges**.
-2. Click **Add**. The **Private Service Edges** > **Add**page appears.
-3. In the **Choose Key** tab:
-  1. Select **Choose an existing provisioning key**.
-  2. Select an existing provisioning key from the drop-down menu. Ensure that the key you select is associated with the appropriate Private Service Edge group. You can click **Clear Selection** to remove any selections.
-
-See image.
-
-1. Click **Next**.
-2. In the **Deploy Private Service Edge** tab:
-  1. **Copy Provisioning Key**: Copy the Private Service Edge provisioning key. You will need to enter this key when you deploy the Private Service Edge to a platform.
-  2. **Choose Platform**: Select the platform you want to deploy your Private Service Edge on and follow the instructions that appear below. To learn more, see the [Private Service Edge Deployment Guides for Supported Platforms](https://help.zscaler.com/zpa/private-service-edge-management/private-service-edge-deployment-guides-supported-platforms).
-
-See image.
-
-1. Deploy your Private Service Edge on the chosen platform.
-2. Click **Done**.
-
-[Image: Choose a key for a Private Service Edge group]
-
-[Image: Select a platform for the Private Service Edge]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -10192,7 +10191,7 @@ Using the [PassMark Software Pty Ltd](https://www.cpubenchmark.net/cpu_list.php)
 
 To learn more, see the [App Connector Deployment Guide](https://help.zscaler.com/zpa/app-connector-management/app-connector-deployment-guides-supported-platforms) for your platform.
 
-- Disk Space: 64 GB (thin provisioned) for all deployment platforms
+- Disk Space: 80 GB (thin provisioned) for all deployment platforms
 - Network Card: 1 NIC (minimum)
 
 For VMware platform deployment, the default configuration to allow the host to dynamically allocate VM resources is not recommended. Configure the VM setting to reserve the following memory and CPU allocations:
@@ -10243,7 +10242,7 @@ Throughput numbers are aggregate (i.e., total inbound and outbound). The followi
 - App Connectors communicate over the provided (default) gateway, which is most likely your ISP WAN broadband connection.
 - Using double encryption affects throughput. However, the effect varies based on the number of applications that are enabled for double encryption.
 
-If you have a 1 Gbps connection (aggregate) in your data center, you can use the throughput guidelines in the following table to make sure that you have enough App Connectors to support the connection and room for failover (N+1). For example, with a 1 Gbps connection, you would need to deploy 2 to 3 App Connectors if your applications are not using double encryption, but 4 to 6 App Connectors if they are. To learn more, see [Understanding Double Encryption](https://help.zscaler.com/zpa/understanding-double-encryption).
+If you have a 1 Gbps connection (aggregate) in your service location, you can use the throughput guidelines in the following table to make sure that you have enough App Connectors to support the connection and room for failover (N+1). For example, with a 1 Gbps connection, you would need to deploy 2 to 3 App Connectors if your applications are not using double encryption, but 4 to 6 App Connectors if they are. To learn more, see [Understanding Double Encryption](https://help.zscaler.com/zpa/understanding-double-encryption).
 
 The following throughput guidelines apply based upon the recommended App Connector specifications:
 
@@ -10255,7 +10254,7 @@ The following throughput guidelines apply based upon the recommended App Connect
 | 75% | 312.5 Mbps |
 | 100% | 250 Mbps |
 
-It is possible to increase App Connector throughput up to 1 Gbps per App Connector by running the App Connector on hardware with more memory and CPUs along with increased network link speed. If you have a 10 Gbps connection (aggregate) in your data center, and you want to increase the App Connector throughput up to 1 Gbps per App Connector, you can increase the underlying VM spec as follows:
+It is possible to increase App Connector throughput up to 1 Gbps per App Connector by running the App Connector on hardware with more memory and CPUs along with increased network link speed. If you have a 10 Gbps connection (aggregate) in your service location, and you want to increase the App Connector throughput up to 1 Gbps per App Connector, you can increase the underlying VM spec as follows:
 
 - 8 vCPU cores for virtual machines or 4 CPU cores for physical machines
 - 8 GB RAM
@@ -10299,11 +10298,11 @@ Private Access provides Security Technical Implementation Guide (STIG) VM images
 
 Because vulnerabilities are regularly found in core open-source components such as DNS resolvers and the Linux Kernel, Zscaler recommends either patching or using new Zscaler-distributed VM images on a regular basis, or protecting App Connectors using firewall policies. Additionally, if you've installed the App Connector as a package, Zscaler recommends that you take similar precautions.
 
-Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the data center. It is possible to deploy an App Connector in such an environment as long as the App Connector is able to reach all Zscaler data centers containing Public Service Edges for Private Access. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
+Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the service location. It is possible to deploy an App Connector in such an environment as long as the App Connector is able to reach all Zscaler service locations containing Public Service Edges for Private Access. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
 
 ## Firewall Requirements and Interoperability Guidelines
 
-All Zscaler data centers containing Public Service Edges for Private Access must be allowed. A partial firewall configuration can result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
+All Zscaler service locations containing Public Service Edges for Private Access must be allowed. A partial firewall configuration can result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
 
 Because the service enforces TLS certificate pinning for both client and server certificates, all forms of inline or man-in-the-middle TLS interception or inspection must be disabled. App Connectors do not function if the TLS certificates presented by the Public Service Edges or Private Service Edges do not cryptographically verify against Zscaler-trusted public keys.
 
@@ -10710,7 +10709,7 @@ To create a firewall rule:
   4. **Action on match**: Select whether the action permits (**Allow**) or blocks (**Deny**) the connection.
   5. **Targets**: Select the targets to which the firewall rule applies from the drop-down menu (**All instances in the network**, **Specific target tags**, or **Specified service account**).
   6. **Source filter**: Select a source filter range (**IPv4 ranges**, **IPv6 ranges**, or **Source tags**). Enter the IP address range in the **Source filter ranges** text box that appears after selecting a source filter range using the network IP/subnet format. An example IPv4 range is `0.0.0.0/0`.
-  7. **Protocols and ports**: Select **Specified protocols and ports** and specify the protocol (**TCP**, **UDP**, **Other**) and ports. The Private Cloud Controller must have ingress and egress traffic directions on TCP port 22 for SSH, and egress traffic directions on TCP port 443 to reach Private Access.
+  7. **Protocols and ports**: Select **Specified protocols and ports** and specify the protocol (**TCP**, **UDP**, **Other**) and ports. The software component must have ingress and egress traffic directions on TCP port 22 for SSH, and egress traffic directions on TCP port 443 to reach Private Access.
 7. Click **Create**.
 
 If necessary, egress traffic directions can be restricted to Private Access hosts and ports. For details regarding required IP addresses, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
@@ -11817,13 +11816,13 @@ $ sudo systemctl restart zpa-connector
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/app-connector-deployment-guide-microsoft-azure-local","lastmod":"2026-11-06T12:42Z","nid":"1547241"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/app-connector-deployment-guide-microsoft-azure-local","lastmod":"2026-12-17T06:06Z","nid":"1547241"} -->
 ## App Connector Deployment Guide for Microsoft Azure Local
 
 - Source: https://help.zscaler.com/zpa/app-connector-deployment-guide-microsoft-azure-local
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > App Connector Management > App Connector Deployment Guides for Supported Platforms > App Connector Deployment Guide for Microsoft Azure Local
-- Last modified: 2026-11-06T12:42Z
+- Last modified: 2026-12-17T06:06Z
 - Summary: How to deploy an App Connector on Microsoft Azure Local, including platform prerequisites and recommendations as well as post-deployment verification checks.
 
 This deployment guide provides information on prerequisites, how to deploy an App Connector on Microsoft Azure Local, and post-deployment verification checks. For general information regarding App Connector deployment for Private Access (ZPA), see [About Deploying App Connectors](https://help.zscaler.com/zpa/about-deploying-connectors).
@@ -14176,6 +14175,408 @@ For example, if the `<ADFS Server Name>``is adfs.demo1.safemarch.com, you would 
 
 ---
 
+<!-- ZS-ARTICLE {"url":"/zpa/configuration-guide-microsoft-entra-id","lastmod":"2026-12-17T10:24Z","nid":"1483896"} -->
+## Configuration Guide for Microsoft Entra ID
+
+- Source: https://help.zscaler.com/zpa/configuration-guide-microsoft-entra-id
+- Product: Private Access (ZPA)
+- Path: Private Access (ZPA) Help > Authentication > IdP Configuration Guides > Configuration Guide for Microsoft Entra ID
+- Last modified: 2026-12-17T10:24Z
+- Summary: How to configure Microsoft Entra ID as your identity provider (IdP) for Zscaler Private Access (ZPA).
+
+This guide provides information on how to set up Microsoft Entra ID as a IdP for Private Access (ZPA).
+
+Zscaler and Microsoft are technology partners. To learn more about integrating Zscaler and Microsoft Entra ID, see the [Zscaler and Microsoft Entra ID Passwordless Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-microsoft-entra-ID-passwordless-deployment-guide).
+
+## Prerequisites
+
+Ensure that you have the following:
+
+- A premium Entra ID subscription, or an Entra ID subscription that has used less than 10 gallery Single Sign-On (SSO) applications with the license.
+- An existing directory in Entra ID.
+- A Private Access account with an administrator role that allows you to add an IdP Configuration.
+
+## Configuring Entra ID for SSO
+
+The reference to private.zscaler.com in this article might differ depending on your organization’s assigned cloud. To learn more, see [Customizing Your Account Settings](https://help.zscaler.com/unified/customizing-your-account-settings).
+
+To configure Entra ID as the IdP for Private Access user and admin SSO:
+
+1. Log in to the [Azure portal](http://portal.azure.com/) and go to **Azure Active Directory** > **Enterprise applications** from the left navigation pane. See image.
+2. Click **New application**. See image.
+3. Under **Add from the gallery**, search for `Zscaler Private Access`. Choose one of the following:
+  - For Private Access user SSO in the IdP configuration, click the **Zscaler Private Access (ZPA)** application.
+  - For Private Access admin SSO in the IdP configuration, click the **Zscaler Private Access Administrator** application.
+
+The following images in this procedure use the **Zscaler Private Access (ZPA)**application as an example.
+
+See image.
+
+1. Click **Add**. See image.
+
+You are redirected to the Zscaler application's **Overview** page.
+
+1. Click **Single sign-on**, then **SAML**. See image.
+
+The **Set up Single Sign-on with SAML - Preview** page appears.
+
+1. For **Basic SAML Configuration**, click **Edit** and complete the following fields:
+  1. For **Identifier (Entity ID)** enter the **Service Provider Entity ID** that is provided for you when you [configure a new IdP configuration](https://help.zscaler.com/zpa/configuring-idp-single-sign) in Zscaler Admin Console. This ID is specific to your IdP.
+  2. For **Reply URL (Assertion Customer Service URL)** enter the **Service Provider URL** that is provided for you when you configured a new IdP configuration in Zscaler Admin Console. This URL is specific to your IdP.
+  3. For **Sign on URL**: View the step for Private Access user SSO configuration.; Vew the step for Private Access admin SSO configuration.
+  4. Click **Save**.
+
+After saving, you will be prompted to test the configuration. Do not test the configuration at this time.
+
+1. Leave **User Attributes & Claims** as default and skip to the next step.
+2. Under **SAML Signing Certificate**, for **Federation Metadata XML**, click the **Download** link to obtain the metadata file. You will need to upload this IdP metadata information to the Zscaler Admin Console later to complete the configuration.
+
+See image.
+
+1. Leave **Set up Zscaler Private Access** (for Private Access user SSO) or **Set up Zscaler Private Access Administrator** (for Private Access admin SSO) as default, and skip to the next step.
+
+Do not test the configuration at this time.
+
+1. In order for Entra ID users to authenticate through Private Access, you must assign these users to the Private Access application. In the application, click **Users and Groups** then **Add user**. See image.
+2. Search for the user you want to assign to the Private Access application.
+3. Select the checkbox next to the username, then click **Select**. See image.
+4. In the **Add Assignment** panel, click **Assign**. See image.
+5. If you are configuring Entra ID for user SSO and want to use [SCIM](https://help.zscaler.com/zpa/about-scim), proceed to the [SCIM Configuration Guide for Microsoft Entra ID](https://help.zscaler.com/zpa/scim-configuration-guide-microsoft-entra-id).
+6. If you are configuring Entra ID for user SSO, proceed to the Using Roles for Group Mapping procedure, then [complete the IdP configuration](https://help.zscaler.com/zpa/configuring-idp-single-sign). If you are configuring the Entra ID for admin SSO, you can go directly to the Zscaler Admin Console to complete the IdP configuration.
+
+### Using Roles for Group Mapping
+
+The following procedure applies to IdP configurations for Private Access user SSO only.
+
+If all of the following criteria are met, then group mapping is not required:
+
+- User-friendly group names are only sent to Entra ID using Entra ID Connect. For example, groups from an on-premise active directory show up in Entra ID when Entra ID Connect syncs the group information.
+- Entra ID Connect is on version 1.2.7.0 or greater.
+
+To configure group mapping in Entra ID, you must customize the role claim type in the SAML response token in order to push groups to Private Access. To learn more about configuring role claims, see the [Microsoft product documentation](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-enterprise-app-role-management).
+
+- 1. Adding Roles in the Private Access Application.
+- 2. Assigning Roles to Groups.
+- 3. Importing the memberOf Attribute.
+
+After configuring your IdP, be sure to [verify the configuration](https://help.zscaler.com/zpa/configuring-idp-single-sign).
+
+If you are verifying your Private Access admin SSO configuration, you can also go to [myapps.microsoft.com](http://myapps.microsoft.com/). From your Dashboard, click on the Zscaler Private Accessapp to initiate admin SSO.
+
+You must add a role for each group you've created. If possible, ensure that the role name and group name are the same.
+
+To add a role in the Private Access application:
+
+1. Go to [Microsoft Graph Explorer](https://developer.microsoft.com/en-us/graph/graph-explorer).
+2. Sign in using your Azure credentials to run the Graph Explorer against your tenant. See image.
+3. Under **Authentication**, click **modify permissions**.
+
+See image.
+
+The **Modify Permissions** window appears.
+
+1. Select the following permissions from the list, then click **Modify Permissions**:
+  - **Directory.AccessAsUser.All**
+  - **Directory.Read.All**
+  - **Directory.ReadWrite.All**
+
+See image.
+
+1. Choose **beta** for the version. See image.
+2. Enter the following query to retrieve the list of `servicePrincipals` from your tenant:
+
+```
+https://graph.microsoft.com/beta/servicePrincipals
+```
+
+1. Click **Run Query**. See image.
+2. Under **Response Preview**, search for the following service principal.
+
+```
+"appDisplayName": "Zscaler Private Access (ZPA)"
+```
+
+The following is a part of the response preview for the Private Access application. Its `id` is highlighted in green.
+
+```
+{
+     "id": "
+c7195233-3226-4121-b436-b8e755bab66c
+",
+     "deletedDateTime": null,
+     "accountEnabled": true,
+     "addIns": [],
+     "appDisplayName": "Zscaler Private Access (ZPA)",
+```
+
+1. Use the `id` to enter the following query:
+
+```
+https://graph.microsoft.com/beta/servicePrincipals/
+<"id" of ZPA application>
+```
+
+In this example, it's `https://graph.microsoft.com/beta/servicePrincipals/c7195233-3226-4121-b436-b8e755bab66c`.
+
+1. Click **Run Query**. See image.
+
+You will get a response preview similar to the following. The `appRoles` property is highlighted in green.
+
+```
+{
+    "@odata.context": "https://graph.microsoft.com/beta/$metadata#servicePrincipals/$entity",
+    "id": "c7195233-3226-4121-b436-b8e755bab66c",
+    "deletedDateTime": null,
+    "accountEnabled": true,
+    "addIns": [],
+    "appDisplayName": "Zscaler Private Access (ZPA)",
+    "appId": "6a59ce75-7dd0-4033-a651-8053a9884f88",
+    "appOwnerOrganizationId": "6f7ada54-20ef-4a88-810b-a1c4179e8da9",
+    "appRoleAssignmentRequired": false,
+"appRoles": [
+        {
+            "allowedMemberTypes": [
+                "User"
+            ],
+            "description": "msiam_access",
+            "displayName": "msiam_access",
+            "id": "8866de6e-6d1e-4990-b534-2927284b7c14",
+            "isEnabled": true,
+            "origin": "Application",
+            "value": null
+        }
+    ],
+```
+
+1. Copy the entire `appRoles` property and paste it in the **Request Body**. See image.
+2. Add roles in the same JSON format. Each role must:
+  - Be in the same format as the `msiam_access` role
+  - Have a unique `id` (e.g.,`"id": "82811e87-6f98-4510-95e5-9cbe849acfad"`). You can use a Globally Unique Identifier (GUID) generator.
+  - Have `ServicePrincipal` as the `origin` (e.g., `"origin": "ServicePrincipal"`)
+  - Have a unique `value` (e.g., `"value": "Engineer"`)
+
+In the following request body example, the `Engineer` and `Quality_Assurance` roles are being added:
+
+```
+{    "appRoles": [
+        {
+            "allowedMemberTypes": [
+                "User"
+            ],
+            "description": "
+msiam_access
+",
+            "displayName": "
+msiam_access
+",
+            "id": "
+8866de6e-6d1e-4990-b534-2927284b7c14
+",
+            "isEnabled": true,
+            "origin": "
+Application
+",
+            "value": null
+        },
+        {
+            "allowedMemberTypes": [
+                "User"
+            ],
+            "description": "
+Engineer
+",
+            "displayName": "
+Engineer
+",
+            "id": "
+8866de6e-6d1e-4990-b534-2927284b7c15
+",
+            "isEnabled": true,
+            "origin": "
+ServicePrincipal
+",
+            "value": "
+Engineer
+"
+        },
+        {
+            "allowedMemberTypes": [
+                "User"
+            ],
+            "description": "
+Quality_Assurance
+",
+            "displayName": "
+Quality_Assurance
+",
+            "id": "
+8866de6e-6d1e-4990-b534-2927284b7c16
+",
+            "isEnabled": true,
+            "origin": "
+ServicePrincipal
+",
+            "value": "
+Quality_Assurance
+"
+        }
+    ],
+}
+```
+
+1. Choose **PATCH**. See image.
+2. Click **Run Query**. If your request body patched successfully, you'll see a success status code. See image.
+3. To see if the roles were added, under **History** on the left navigation pane, choose the query with the `"id"` of the Private Access application. In this example, it's `https://graph.microsoft.com/beta/servicePrincipals/c7195233-3226-4121-b436-b8e755bab66c`. See image.
+4. Under **Response Preview**, scroll down to the `appRoles` property, and you'll see the added roles. In this example, within the section highlighted in green, the added roles are `Quality_ Assurance` and `Engineer`:
+
+```
+{
+    "@odata.context": "https://graph.microsoft.com/beta/$metadata#servicePrincipals/$entity",
+    "id": "c7195233-3226-4121-b436-b8e755bab66c",
+    "deletedDateTime": null,
+    "accountEnabled": true,
+    "addIns": [],
+    "appDisplayName": "Zscaler Private Access (ZPA)",
+    "appId": "6a59ce75-7dd0-4033-a651-8053a9884f88",
+    "appOwnerOrganizationId": "6f7ada54-20ef-4a88-810b-a1c4179e8da9",
+    "appRoleAssignmentRequired": false,
+"appRoles": [
+        {
+            "allowedMemberTypes": [
+                "User"
+            ],
+            "description": "msiam_access",
+            "displayName": "msiam_access",
+            "id": "8866de6e-6d1e-4990-b534-2927284b7c14",
+            "isEnabled": true,
+            "origin": "Application",
+            "value": null
+        },
+        {
+            "allowedMemberTypes": [
+                "User"
+            ],
+            "description": "Quality_Assurance",
+            "displayName": "Quality_Assurance",
+            "id": "8866de6e-6d1e-4990-b534-2927284b7c16",
+            "isEnabled": true,
+            "origin": "ServicePrincipal",
+            "value": "Quality_Assurance"
+        },
+        {
+            "allowedMemberTypes": [
+                "User"
+            ],
+            "description": "Engineer",
+            "displayName": "Engineer",
+            "id": "8866de6e-6d1e-4990-b534-2927284b7c15",
+            "isEnabled": true,
+            "origin": "ServicePrincipal",
+            "value": "Engineer"
+        }
+    ],
+"displayName": "Zscaler Private Access (ZPA)",
+    "errorUrl": null,
+    "homepage": "https://samlsp.private.zscaler.com/auth/sso?metadata=zscalerprivateaccess|ISV9.2|primary|z",
+    "keyCredentials": [
+```
+
+You need the roles you added in order to complete step f of the [Assigning Roles to Groups](https://help.zscaler.com/zpa/configuration-example-microsoft-azure-ad#AssigningRoles2Groups_userSSO) procedure.
+
+Assign roles to the groups in the Private Access application. Each group must be paired with its own role (i.e., 1:1 mapping ratio between groups and roles).
+
+To assign a role to a group:
+
+1. Log in to the [Azure portal](http://portal.azure.com/) and go to **Azure Active Directory** > **Enterprise applications** from the left navigation pane. See image.
+2. Click **All applications**, then click the **Zscaler Private Access (ZPA)**application you added for the [Adding Roles in the Private Access Application](https://help.zscaler.com/zpa/configuration-example-microsoft-azure-ad#AddingRoles4ZPAApp_userSSO) procedure. See image.
+3. Click **Users and groups**, then click **Add user**. See image.
+4. In the **Add Assignment** panel that appears, select **Users and groups**. See image.
+5. Select the group you want to assign a role to (e.g., the **Engineer** group), then click **Select**. See image.
+6. Click **Select Role**, then choose the role you added for the [Adding Roles in the Private Access Application](https://help.zscaler.com/zpa/configuration-example-microsoft-azure-ad#AddingRoles4ZPAApp_userSSO) procedure (e.g., the **Engineer** role). See image.
+7. Click **Select**.
+8. In the **Add Assignment** panel, click **Assign**. See image.
+
+Repeat this procedure for each role you added for the [Adding Roles in the Private Access Application](https://help.zscaler.com/zpa/configuration-example-microsoft-azure-ad#AddingRoles4ZPAApp_userSSO) procedure.
+
+You must import the `memberOf` attribute to Private Access. Ensure that you have already added the attribute in Azure.
+
+To import the `memberOf` attribute to Private Access:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**> **Private Access** **Authentication**> **IdP Configuration**.
+2. On the **IdP Configuration** page, click the name of the IdP with the user SSO configuration for Azure AD. The **IdP Configuration Details** drawer opens.
+3. In the **IdP Configuration Details**drawer, click **Import**. [Image: IdP Configuration page with Import SAML Attributes link]
+
+If Private Access was correctly configured, the link redirects you to the SSO login page.
+
+1. Sign in using your Azure AD credentials. The Private Access authentication service automatically imports the `memberOf` attribute.
+
+[Image: Import SAML Attributes page in Zscaler Admin Console]
+
+1. Click**Save**.
+
+[Image: Azure Active Directory > Enterprise applications menu option within Microsoft Azure Portal]
+
+[Image: Azure Active Directory > Enterprise applications menu option within Microsoft Azure Portal]
+
+[Image: Enterprise applications page with New application option within Microsoft Azure Portal]
+
+[Image: Zscaler Private Access application in gallery search results within the Microsoft Azure Portal]
+
+[Image: Add app panel within the Microsoft Azure Portal]
+
+[Image: Single sign-on panel within the Microsoft Azure Portal]
+
+1. Enter the same URL you used for the **Reply URL (Assertion Customer Service URL)** field from step 6b.
+
+[Image: User SSO SAML Configuration in Microsoft Azure AD with matching Sign on URL and Reply URL]
+
+1. Leave the **Sign on URL** field blank.
+
+[Image: Admin SSO SAML Configuration in Microsoft Azure AD with blank Sign on URL]
+
+[Image: SAML Signing Certificate information within the Microsoft Azure Portal]
+
+[Image: Users and groups > Add User panel within the Microsoft Azure Portal]
+
+[Image: Add Assignment > Users and groups panel within the Microsoft Azure Portal]
+
+[Image: Add Assignment panel within the Microsoft Azure Portal]
+
+[Image: Sign in with Microsoft button within Microsoft Graph Explorer]
+
+[Image: API version menu within Microsoft Graph Explorer]
+
+[Image: API version menu within Microsoft Graph Explorer]
+
+[Image: Run Query button within Microsoft Graph Explorer]
+
+[Image: Request Body section within Microsoft Graph Explorer]
+
+[Image: API method menu within Microsoft Graph Explorer]
+
+[Image: Success Status Code example within Microsoft Graph Explorer]
+
+[Image: History section within Microsoft Graph Explorer]
+
+[Image: Enterprise applications > All applications within the Microsoft Azure Portal]
+
+[Image: Users and groups > Add user within the Microsoft Azure Portal]
+
+[Image: Add Assignment panel within the Microsoft Azure Portal]
+
+[Image: Add Assignment > Users and groups panel within the Microsoft Azure Portal]
+
+[Image: Add Assignment > Users and groups panel within the Microsoft Azure Portal]
+
+[Image: Add Assignment panel within the Microsoft Azure Portal]
+
+[Image: Authentication with modify permissions within the Microsoft Graph Explorer]
+
+[Image: Modify Permissions window within the Microsoft Graph Explorer]
+<!-- /ZS-ARTICLE -->
+
+---
+
 <!-- ZS-ARTICLE {"url":"/zpa/configuration-guide-okta","lastmod":"2026-12-04T20:06Z","nid":"1483681"} -->
 ## Configuration Guide for Okta
 
@@ -14643,13 +15044,13 @@ Private Access requires an application to be defined as a wildcard with *any* po
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-access-policies","lastmod":"2026-12-07T07:58Z","nid":"1483501"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-access-policies","lastmod":"2026-12-16T14:08Z","nid":"1483501"} -->
 ## Configuring Access Policies
 
 - Source: https://help.zscaler.com/zpa/configuring-access-policies
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Policies > Access Policy > Configuring Access Policies
-- Last modified: 2026-12-07T07:58Z
+- Last modified: 2026-12-16T14:08Z
 - Summary: How to configure an access policy rule within the Zscaler Admin Console.
 
 Access policy rules enable you to implement role-based access control. For a complete list of ranges and limitations for access policy rules, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations).
@@ -14661,11 +15062,11 @@ To configure an access policy rule:
 3. In the**Add Rule**page:
   - **Name**: Enter an access policy name. The name cannot contain special characters, except for periods (.), hyphens (-), and underscores ( _ ).
   - **Description**:(Optional) Enter a description.
-  - For **Action**: The Boolean logic used between **Criteria** is always displayed. For example, when a user requests access to an application, the policy rule is evaluated to check if an application segment OR its segment group are present AND whether any of the SAML attributes are applicable to the user making the request before it grants or denies access. You can always view the **Rule Action** and **Criteria** as well as the applied Boolean logic on the [Access Policy page](https://help.zscaler.com/zpa/about-accesspolicy).
+  - For **Action**: The Boolean logic used between **Criteria** is always displayed. For example, when a user requests access to an application, the policy rule is evaluated to check if an application segment OR its segment group are present AND whether any of the SAML attributes are applicable to the user making the request before it grants or denies access. You can always view the **Rule Action** and **Criteria** as well as the applied Boolean logic on the [Access Policy page](https://help.zscaler.com/zpa/about-access-policy).
     1. For **Action**, select one of the following options: By default, Private Access (ZPA) blocks access to [applications](https://help.zscaler.com/zpa/about-applications) and [segment groups](https://help.zscaler.com/zpa/about-segment-groups) for users until you configure policy rules that explicitly allow access. So, you only need to configure policy rules to allow access for specific circumstances or to require approval. For example, if you want to allow access to all applications in your organization for most users but block access for some users, you can configure one policy rule that blocks access for those specific users while another rule allows access to all other users. Private Access uses a first-match principle when evaluating policies, so for this scenario, you must list the block rule before the allow rule. To learn more, see [Policy Evaluation Order](https://help.zscaler.com/zpa/about-access-and-application-group-policies#policy-evaluation-order). For more on use cases that call for policy rules that block access, see [Access Policy Configuration Examples](https://help.zscaler.com/zpa/policy-configuration-examples).
       1. **Allow Access**: Allows access to applications.
       2. **Block Access**: Blocks access to applications.
-      3. **Conditional Access**: Allows access to sensitive resources for step-up authentication, and is only an option if you are subscribed to Authentication Service. Step-up authentication enforces stronger authentication and only provides access to applications when the authentication matches the additional authentication levels. The **Allow with Privileged Approval**checkbox is only an option if you have Privileged Remote Access (PRA) and is primarily targeted for PRA-enabled application segments. Contact Zscaler Support for more information. Click the **Step-Up Authentication Level**checkbox to select an authentication level from the drop-down menu. The authentication levels must be configured in the Zscaler Admin Console. If a user is not at the defined authentication level, they are prompted to reinforce their authentication level. If the authentication level matches, then the user can access their resources. If you try to access an application that requires additional authentication, Zscaler Client Connector displays a pop-up notification prompting you to verify your access. To learn more, see [Configuring Privileged Approvals](https://help.zscaler.com/zpa/configuring-privileged-approvals), [Verifying Access to Applications](https://help.zscaler.com/zscaler-client-connector/verifying-access-applications), and [Understanding Step-Up Authentication](https://help.zscaler.com/zidentity/understanding-step-up-authentication).
+      3. **Conditional Access**: Allows access to sensitive resources for step-up authentication, and is only an option if you are subscribed to Authentication Service. Step-up authentication enforces stronger authentication and only provides access to applications when the authentication matches the additional authentication levels. The **Allow with Privileged Approval**checkbox is only an option if you have Privileged Remote Access (PRA) and is primarily targeted for PRA-enabled application segments. Contact Zscaler Support for more information. Click the **Step-Up Authentication Level**checkbox to select an authentication level from the drop-down menu. The authentication levels must be configured in the Zscaler Admin Console. If a user is not at the defined authentication level, they are prompted to reinforce their authentication level. If the authentication level matches, then the user can access their resources. If you try to access an application that requires additional authentication, Zscaler Client Connector displays a pop-up notification prompting you to verify your access. To learn more, see [Configuring Privileged Approvals](https://help.zscaler.com/zpa/configuring-privileged-approvals), [Verifying Access to Applications](https://help.zscaler.com/zscaler-client-connector/verifying-access-applications), and [Understanding Step-Up Authentication](https://help.zscaler.com/authentication-service/understanding-step-up-authentication).
     2. For **Details**:
       1. **Rule Name**: Enter a global rule name. The name cannot contain special characters, except for periods (.), hyphens (-), and underscores ( _ ).
       2. **Add Description**: (Optional) Enter a description.
@@ -14673,7 +15074,7 @@ To configure an access policy rule:
     3. For **Traffic Steering**, under**App Connector Selection Method**: Select **All App Connector groups and Extranet Resources for the application** or **Specific App Connector groups, Server groups, or Extranet Resources for the application**. **Extranet Resources** appears in these options if your organization has the Extranet Application Support feature enabled.
       - **Connector Type**: If you select **Specific App Connector groups, Server groups, or Extranet Resources for the application**, choose a connector option:
         - Select**App Connector**,and then choose which **App Connector Groups**, **Server Groups**, or a mixture of both you want the access policy to use. The maximum limit of selected **App Connector Groups** is 48. If **All App Connector groups for the application** is selected and there are more than 48 configured for your organization, then only 48 **App Connector Groups** are used. This limit applies to newly created or edited policy rules after March 4, 2024.
-        - Select **Extranet**, and then choose an **Extranet Resource** you want the access policy to use. There is a maximum of 10 location groups and 50 locations per policy for extranet. Additionally, some features in application segments are not available for extranet. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-application-segments).
+        - Select **Extranet**, and then choose an **Extranet Resource** you want the access policy to use. There is a maximum of 10 location groups and 50 locations per policy for extranet. Additionally, some features in application segments are not available for extranet. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments).
     4. For **Criteria**, click **Add Criteria** to add any of the available criteria types. View the criteria.
 4. Click **Add Rule**.
 
@@ -14708,8 +15109,8 @@ The drop-down menu only displays criteria that are not already in use by the rul
 
 Choose the application segments and segment groups to which this rule applies:
 
-- **Application Segments**: Choose the [application segments](https://help.zscaler.com/zpa/listpgm1/about-applications), and click **Done**. You can search for a specific application segment, click **Select All** to apply all applications segments, or click the **Delete** icon to the right to remove selections. The [application segments you've configured](https://help.zscaler.com/zpa/listpgm1/configuring-application-segments) appear in the menu. There is no limit to the number you can select. If you added multiple application segments to the policy rule, an OR Boolean operator is used between them. There are limits to the number of application segments applied to a rule. For a complete list of ranges and limitations for Access Policy rules, see [Ranges & Limitations](https://help.zscaler.com/zpa/listpgm1/ranges-limitations#Policies).
-- **Segment Groups**: Choose the [segment groups](https://help.zscaler.com/zpa/listpgm1/about-segment-groups), and click **Done**. You can search for a specific segment group, click **Select All** to apply all segment groups, or click the **Delete** icon to the right to remove selections. The [segment groups you've configured](https://help.zscaler.com/zpa/listpgm1/configuring-segment-groups) appear in the menu. There is no limit to the number you can select. If you added multiple segment groups to the policy rule, an OR Boolean is used operator between them.
+- **Application Segments**: Choose the [application segments](https://help.zscaler.com/zpa/about-applications), and click **Done**. You can search for a specific application segment, click **Select All** to apply all applications segments, or click the **Delete** icon to the right to remove selections. The [application segments you've configured](https://help.zscaler.com/zpa/configuring-defined-application-segments) appear in the menu. There is no limit to the number you can select. If you added multiple application segments to the policy rule, an OR Boolean operator is used between them. There are limits to the number of application segments applied to a rule. For a complete list of ranges and limitations for Access Policy rules, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#private-applications).
+- **Segment Groups**: Choose the [segment groups](https://help.zscaler.com/zpa/about-segment-groups), and click **Done**. You can search for a specific segment group, click **Select All** to apply all segment groups, or click the **Delete** icon to the right to remove selections. The [segment groups you've configured](https://help.zscaler.com/zpa/configuring-segment-groups) appear in the menu. There is no limit to the number you can select. If you added multiple segment groups to the policy rule, an OR Boolean is used operator between them.
 
 To use External IAM IdP, select the IdP from the drop-down menu. You can search for a specific IAM IdP, click **Select All** to apply the IdPs listed, click **Remove All** to remove all selections, or click the **Delete**icon to the right of a selected IdP to remove it from your list. There is no limit to the number you can select. Click **Cancel**to exit the drop-down menu.
 
@@ -14755,10 +15156,11 @@ Choose the client types to which the rule applies, and click **Done**. You can s
 - **Cloud Browser**: To learn more, see [Understanding Cloud Browser](https://help.zscaler.com/zero-trust-browser/understanding-cloud-browser).
 - **Cloud Connector**: To learn more, see [About Cloud Connectors](https://help.zscaler.com/zpa/listpgm1/about-cloud-connectors).
 - **Branch Connector**: To learn more, see [About Branch Connectors](https://help.zscaler.com/zpa/listpgm1/about-branch-connectors).
+- **Extranet**: To learn more, see [About Extranet](https://help.zscaler.com/zia/about-extranet). The extranet client supports up to 4,000 applications and 4,000 application segments. Client forwarding policies must be used to forward applications to the extranet client. If the configured applications or application segments exceed these limits, Zscaler evaluates only the first 4,000 applications and 4,000 application segments for the extranet client.
 - **Machine Tunnel**: To learn more, see [About Machine Tunnels](https://help.zscaler.com/zscaler-client-connector/about-machine-tunnels). Access policies can be configured with posture profile criteria for the client type machine tunnel if your end user device has Zscaler Client Connector version 3.9 or later installed.
-- **Web Browser**: To learn more, see [About Browser Access](https://help.zscaler.com/zpa/listpgm1/about-BrowserAccess).
-- **Zero Trust Browser**: To learn more, see [Understanding Enterprise Browser](https://help.zscaler.com/zero-trust-browser/understanding-enterprise-browser) and [Forwarding Traffic to Internet & SaaS and Private Access from Zero Trust Browser](https://help.zscaler.com/zero-trust-browser/forwarding-traffic-internet-saas-and-private-access-zero-trust-browser).
+- **Web Browser**: To learn more, see [About Browser Access](https://help.zscaler.com/zpa/about-browser-access).
 - **Zero Trust Browser Extension**: To learn more, see [Understanding Browser Extension](https://help.zscaler.com/zero-trust-browser/understanding-browser-extension) and [Forwarding Traffic to Internet & SaaS and Private Access from Zero Trust Browser](https://help.zscaler.com/zero-trust-browser/forwarding-traffic-internet-saas-and-private-access-zero-trust-browser).
+- **Zero Trust Enterprise Browser**: To learn more, see [Understanding Enterprise Browser](https://help.zscaler.com/zero-trust-browser/understanding-enterprise-browser) and [Forwarding Traffic to Internet & SaaS and Private Access from Zero Trust Browser](https://help.zscaler.com/zero-trust-browser/forwarding-traffic-internet-saas-and-private-access-zero-trust-browser).
 - **ZIA Service Edge**: To learn more, see [Understanding Source IP Anchoring](https://help.zscaler.com/zia/about-source-ip-anchoring).
 
 If you added multiple client types to the policy rule, an OR Boolean operator is used between them.
@@ -14767,7 +15169,7 @@ Rules using the **Web Browser** or Internet & SaaS**Service Edge** client types 
 
 The Cloud Connector Group criteria type cannot be configured with the SAML and SCIM Attributes or Adaptive Access Profiles criteria.
 
-Choose the Cloud Connector groups to which the policy applies, and click **Done**. You can search for a specific Cloud Connector group, click **Select All** to apply all Cloud Connector groups, or click the **Delete** icon to the right to remove selections. The [Cloud Connector groups you've configured](https://help.zscaler.com/zpa/listpgm1/about-cloud-connector-groups) appear in the menu. There is no limit to the number you can select.
+Choose the Cloud Connector groups to which the policy applies, and click **Done**. You can search for a specific Cloud Connector group, click **Select All** to apply all Cloud Connector groups, or click the **Delete** icon to the right to remove selections. The [Cloud Connector groups you've configured](https://help.zscaler.com/zpa/about-cloud-connector-groups) appear in the menu. There is no limit to the number you can select.
 
 If you've added multiple Cloud Connector groups to the policy rule, an AND Boolean operator is used between them.
 
@@ -14843,13 +15245,13 @@ Select one or more risk scores and click **Save**. Click **Select All** to apply
 
 To use SAML or SCIM Criteria:
 
-1. Click **Select IdP** and choose the identity provider (IdP) configuration you want to include in the policy rule. The IdP must be configured for **User** SSO. To learn more, see [Configuring an IdP for Single Sign-On](https://help.zscaler.com/zpa/listpgm1/about-idp/new#IdP_BothSSO). If you need to include multiple IdPs in the policy rule, click **Select IdP** again.
+1. Click **Select IdP** and choose the identity provider (IdP) configuration you want to include in the policy rule. The IdP must be configured for **User** SSO. To learn more, see [Configuring an IdP for Single Sign-On](https://help.zscaler.com/zpa/configuring-idp-single-sign). If you need to include multiple IdPs in the policy rule, click **Select IdP** again.
 2. Click **Add SAML Attributes**, **Add SCIM User Attributes,** or **Add SCIM Group Attributes** to add the criteria to which this rule applies: These criteria appear under **SAML and SCIM Attributes** > **<IdP Name>**, where **<IdP Name>** is the name of the IdP configuration you selected in step a. See image.
   - SAML Attributes or Session Attributes
   - SCIM Attributes or User Attributes
   - SCIM Groups
 
-To process SAML and SCIM criteria in a rule, you must enable the **SAML Attributes for Policy** setting for SAML and the **SCIM Attributes and Groups for Policy** setting for SCIM when configuring an IdP. To learn more, see [Configuring an IdP for Single Sign-On](https://help.zscaler.com/zpa/listpgm1/configuring-idp-single-sign).
+To process SAML and SCIM criteria in a rule, you must enable the **SAML Attributes for Policy** setting for SAML and the **SCIM Attributes and Groups for Policy** setting for SCIM when configuring an IdP. To learn more, see [Configuring an IdP for Single Sign-On](https://help.zscaler.com/zpa/configuring-idp-single-sign).
 
 If you added multiple attributes or groups to the policy rule, Private Access uses an OR Boolean operator between them by default. For example, if you selected **First Name** and **Last Name**, the policy rule is only applied to users with the specified **First Name** OR **Last Name** for that IdP. However, you can toggle this to an AND operator by clicking on it.
 
@@ -14869,11 +15271,11 @@ If you selected multiple IdPs for the policy rule, Private Access uses an OR Boo
 
 See image.
 
-If your [IdP configuration for SSO](https://help.zscaler.com/zpa/about-idp/new#IdP_BothSSO) includes SAML attributes or SCIM attributes from multiple IdPs, Zscaler recommends that you do not use the AND Boolean operator between policy rules.
+If your [IdP configuration for SSO](https://help.zscaler.com/zpa/configuring-idp-single-sign) includes SAML attributes or SCIM attributes from multiple IdPs, Zscaler recommends that you do not use the AND Boolean operator between policy rules.
 
 By default, the policy rule for **SAML Attributes** is set to **Any SAML Attribute**. Keep this if you want to apply the rule action to any user (i.e., the rule applies to all users, groups, departments, etc.).
 
-Alternatively, choose a specific [SAML attribute](https://help.zscaler.com/zpa/about-samlattributes) from the drop-down menu if you want to apply the rule action to specific users, groups, departments, etc.:
+Alternatively, choose a specific [SAML attribute](https://help.zscaler.com/zpa/about-saml-attributes) from the drop-down menu if you want to apply the rule action to specific users, groups, departments, etc.:
 
 1. You can search for a specific attribute, select a listed attribute, or click the **Delete** icon to the right to remove selections.
 2. After you make a selection, enter the SAML attribute value (i.e., the users to whom the rule applies) in the text field that appears.

@@ -1,7 +1,7 @@
 # Zscaler Help — Zscaler Deception (part 2)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-14 18:01 UTC
+Generated: 2026-12-21 09:35 UTC
 Articles in this file: 30
 
 ---
@@ -655,13 +655,13 @@ Strategy Builder allows you to deploy different types of decoys in your environm
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/deception/understanding-zscaler-deception-architecture","lastmod":"2026-09-18T03:01Z","nid":"1545655"} -->
+<!-- ZS-ARTICLE {"url":"/deception/understanding-zscaler-deception-architecture","lastmod":"2026-12-18T06:20Z","nid":"1545655"} -->
 ## Understanding the Zscaler Deception Architecture
 
 - Source: https://help.zscaler.com/deception/understanding-zscaler-deception-architecture
 - Product: Deception
 - Path: Deception Help > Getting Started > Understanding the Zscaler Deception Architecture
-- Last modified: 2026-09-18T03:01Z
+- Last modified: 2026-12-18T06:20Z
 - Summary: Information on the Zscaler Deception architecture and key components.
 
 Zscaler Deception is a threat-detection solution built on the Zero Trust architecture, which is designed for seamless integration with the Zscaler service and other parts of your security environment. Deception is cloud-delivered and scalable, and requires minimal on-premises computing.
@@ -672,10 +672,10 @@ The Deception standalone architecture includes the following key components:
 
 [Image: Zscaler Deception standalone architecture]
 
-- Zscaler Deception Admin Portal: A cloud-hosted user interface (UI) hosted by Zscaler. It serves as the central point of management and analysis for the Deception service. Decoy Connector and software agents connect to it. You can use the portal to create and deploy decoys across assets in your environment. The portal also provides a powerful dashboard for deep analysis and orchestration of events.
-- Decoy Connector: Lightweight virtual appliances that are hosted in your environment and can create decoy applications within multiple trunked virtual local area networks (VLANs) of your network. Decoy Connectors can be used as a secure relay for integration between the Deception Admin Portal and applications, such as Active Directory (AD), security information and event management (SIEM), firewalls, etc. in your network.
-- Landmine: Software agent installed on endpoints, such as desktops or laptops on your network. These agents deploy decoy credentials, files, processes, and lures to other decoys at your endpoints.
-- Cloud Decoys: Configure and deploy decoys designed to resemble legitimate resources and assets within public cloud platforms. Depending on the type and configuration of the decoy, adversaries can attempt to access, interact with, or carry out malicious operations against these cloud decoys. Such actions are classified as attacks and automatically logged. You can view and analyze the details of these attacks through the Deception dashboard.
+- **Zscaler Deception Admin Portal**: A cloud-hosted user interface (UI) hosted by Zscaler. It serves as the central point of management and analysis for the Deception service. Decoy Connector and software agents connect to it. You can use the portal to create and deploy decoys across assets in your environment. The portal also provides a powerful dashboard for deep analysis and orchestration of events.
+- **Decoy Connector**: Lightweight virtual appliances that are hosted in your environment and can create decoy applications within multiple trunked virtual local area networks (VLANs) of your network. Decoy Connectors can be used as a secure relay for integration between the Deception Admin Portal and applications, such as Active Directory (AD), security information and event management (SIEM), firewalls, etc. in your network.
+- **Landmine**: Software agent installed on endpoints, such as desktops or laptops on your network. These agents deploy decoy credentials, files, processes, and lures to other decoys at your endpoints.
+- **Cloud Decoys**: Configure and deploy decoys designed to resemble legitimate resources and assets within public cloud platforms. Depending on the type and configuration of the decoy, adversaries can attempt to access, interact with, or carry out malicious operations against these cloud decoys. Such actions are classified as attacks and automatically logged. You can view and analyze the details of these attacks through the Deception dashboard.
 
 When an adversary probes for vulnerabilities and breaks into your network, the decoys look like real assets. The moment the adversary interacts with a decoy, the decoy detects the threat and relays all the information to the Deception Admin Portal.
 
@@ -684,24 +684,24 @@ The Deception Admin Portal uses the ThreatParse engine, which is a proprietary t
 Based on the type and severity of the actions that the adversary performs, the Deception Admin Portal performs the following actions:
 
 - Automates actions using built-in integrations.
-- Sends high-fidelity alerts to specific personnel via phone, text messages, and emails.
+- Sends high-fidelity alerts via email and SIEM integrations.
 - Forwards the events to other security tools, such as a firewall or an EDR to automatically isolate the affected asset.
 
-## Deception Integrated with ZPA
+## Deception Integrated with Private Access
 
-Deception integrated with Zscaler Private Access (ZPA) leverages the Zero Trust Network Access (ZTNA) solution that allows you to create decoy applications that look like they exist within your organization's environment, but leverage ZPA's technology to redirect adversaries to the Deception cloud.
+Deception integrated with Private Access (ZPA) leverages the Zero Trust Network Access (ZTNA) solution that allows you to create decoy applications that look like they exist within your organization's environment, but leverage Private Access's technology to redirect adversaries to the Deception cloud.
 
-Decoys that make use of ZPA provide better visibility, intelligence, and containment capabilities than their non-ZPA counterparts.
+Decoys that make use of Private Access provide better visibility, intelligence, and containment capabilities than their non-Private Access counterparts.
 
-[Image: Zscaler Deception integrated with ZPA architecture]
+[Image: Zscaler Deception integrated with Private Access architecture]
 
-Deception uses the ZPA service to deploy decoys in a dedicated Deception cloud. The Landmine agent deploys decoy credentials, files, processes, and lures to other decoys at your endpoints. These lures direct adversaries away from your legitimate assets and towards decoy applications.
+Deception uses the Private Access service to deploy decoys in a dedicated Deception cloud. The Landmine agent deploys decoy credentials, files, processes, and lures to other decoys at your endpoints. These lures direct adversaries away from your legitimate assets and towards decoy applications.
 
 You don't have to install any additional Decoy Connectors or make any changes to your network configurations to add deception to your environment.
 
-When an adversary breaks into your network and interacts with a decoy, Deception leverages Zero Trust access policies to block traffic from the adversary to the legitimate applications and contains the adversary to one system. Deception builds a complete picture of the adversary using the user and device identity information from the ZPA service.
+When an adversary breaks into your network and interacts with a decoy, Deception leverages Zero Trust access policies to block traffic from the adversary to the legitimate applications and contains the adversary to one system. Deception builds a complete picture of the adversary using the user and device identity information from the Private Access service.
 
-To learn more about ZPA architecture, see [Understanding the ZPA Cloud Architecture](https://help.zscaler.com/zpa/understanding-zpa-cloud-architecture).
+To learn more about Private Access architecture, see [Understanding the Private Access Cloud Architecture](https://help.zscaler.com/zpa/understanding-private-access-architecture).
 <!-- /ZS-ARTICLE -->
 
 ---

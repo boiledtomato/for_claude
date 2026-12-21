@@ -1,7 +1,7 @@
 # Zscaler Help — Unified Platform / Admin / Logs (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-14 18:01 UTC
+Generated: 2026-12-21 09:35 UTC
 Articles in this file: 255
 
 ---
@@ -181,13 +181,13 @@ On the API Clients and AI Agents page (Administration > API > API Clients), you 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/about-attributes","lastmod":"2026-12-01T20:06Z","nid":"1499296"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/about-attributes","lastmod":"2026-12-16T04:38Z","nid":"1499296"} -->
 ## About Attributes
 
 - Source: https://help.zscaler.com/authentication-service/about-attributes
 - Product: Authentication Service
 - Path: Authentication Service Help > Administration > Attributes > About Attributes
-- Last modified: 2026-12-01T20:06Z
+- Last modified: 2026-12-16T04:38Z
 - Summary: Information about the user and session attributes available in Authentication Service.
 
 Authentication Service (formerly ZIdentity) supports user attributes and session attributes that are necessary to configure SAML-based single sign-on (SSO) access for users. For both these attributes, Authentication Service allows you to define custom attributes in addition to the default system-defined attributes.
@@ -214,23 +214,22 @@ The following table lists the system-defined attributes in each category:
 On the Attributes page (Administration > Authentication > Attributes), you can do the following:
 
 1. Search for an attribute.
-2. Reset the page to the default view.
-3. Import a CSV file that contains a list of user attributes.
-4. [Add a user attribute](https://help.zscaler.com/zidentity/adding-user-attributes).
-5. Modify the columns displayed in the table.
-6. Delete multiple user attributes. This option is visible only when you select more than one user attribute.
-7. View a list of system-defined and user-defined user and session attributes. By default, the **User Attribute** tab is selected. For each user attribute, you can see:
+2. View a list of system-defined and user-defined user and session attributes. By default, the **User Attribute** tab is selected. For each user attribute, you can see:
   - **Display Name**: The name that is visible throughout Authentication Service.
   - **Attribute Name**: The name of the attribute with proper syntax.
   - **Data Type**: The data type (**String**, **Integer**, **Boolean**, etc.) of the attribute.
   - **Required**: Whether the user attribute is a mandatory requirement.
   - **Origin**: Whether the attribute is system-defined or user-defined. You cannot edit or delete a system-defined attribute.
-8. Select attributes to perform bulk deletion. Select more than one user attribute to view the **Delete**option.
+3. Delete multiple user attributes. This option is visible only when you select more than one user attribute.
+4. [View and add the session attributes](https://help.zscaler.com/authentication-service/adding-session-attributes). Session attribute can only be used when the user is [authenticated by an IdP](https://help.zscaler.com/authentication-service/about-external-identity-providers).; Select the required session attribute in the IdP configuration to make sure that they are passed to Zscaler services (e.g., Internet & SaaS, Private Access) during authentication.
+5. Reset the page to the default view.
+6. Import a CSV file that contains a list of user attributes.
+7. [Add a user attribute](https://help.zscaler.com/zidentity/adding-user-attributes).
+8. [Modify the columns displayed in the table](https://help.zscaler.com/unified/using-tables).
 9. Edit a user-defined attribute.
 10. Delete a user-defined attribute.
-11. Click the **Session Attribute** tab to view session attribute details and [add a session attribute](https://help.zscaler.com/zidentity/adding-session-attributes). Session attribute can only be used when the user is authenticated by an IdP.; Select the required session attribute in the IdP configuration to make sure that they are passed to Zscaler services (e.g., Internet & SaaS, Private Access) during authentication.
 
-[Image: Attributes page]
+[Image: View the user attributes and session attributes]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -407,13 +406,13 @@ On the Dashboard page (Administration > Authentication > Overview), you can do t
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/about-authorization-grants","lastmod":"2026-11-05T20:20Z","nid":"1547215"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/about-authorization-grants","lastmod":"2026-12-16T06:06Z","nid":"1547215"} -->
 ## About Authorization Grants
 
 - Source: https://help.zscaler.com/authentication-service/about-authorization-grants
 - Product: Authentication Service
 - Path: Authentication Service Help > OneAPI Authentication > About Authorization Grants
-- Last modified: 2026-11-05T20:20Z
+- Last modified: 2026-12-16T06:06Z
 - Summary: Information about authorization grants in the Zscaler Admin Console.
 
 An authorization grant represents a user's authorization for an API client or AI agent to access [Zscaler API resources](https://automate.zscaler.com/docs/api-reference-and-guides/guides/UnderstandingOneAPI) on their behalf. Using the Authorization Code grant type, the client obtains an access token based on the user's authorization and selected administrative roles.
@@ -768,18 +767,16 @@ On the Log Streaming page (Data Explorer > Log Streaming > Authentication Servic
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/about-service-entitlements","lastmod":"2026-12-01T20:06Z","nid":"1499241"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/about-service-entitlements","lastmod":"2026-12-16T21:05Z","nid":"1499241"} -->
 ## About Service Entitlements
 
 - Source: https://help.zscaler.com/authentication-service/about-service-entitlements
 - Product: Authentication Service
 - Path: Authentication Service Help > Administration > Entitlements > About Service Entitlements
-- Last modified: 2026-12-01T20:06Z
+- Last modified: 2026-12-16T21:05Z
 - Summary: Information about the subscribed Zscaler services, users and user groups in the Zscaler Admin Console.
 
-The Service Entitlements page shows the list of Zscaler services that your organization is subscribed to. You can assign end users to these Zscaler services.
-
-This page is available only if your organization is provisioned with Authentication Service for end users.
+The Service Entitlements page shows the list of Zscaler services like Internet & SaaS, Private Access, Digital Experience (ZDX), Deception that your organization is subscribed to. You can assign end users to these Zscaler services.
 
 Service Entitlements provide the following benefits and enable you to:
 
@@ -791,12 +788,12 @@ Service Entitlements provide the following benefits and enable you to:
 
 On the Service Entitlements page (Administration > Subscription > End User Entitlements), you can do the following:
 
-1. View a list of subscribed Zscaler services. For each service, you can view:
+1. View a list of subscribed Zscaler services. For each service, you can view: These services no longer appear under Administration > Client Connector Entitlement, but the option to [configure a machine tunnel](https://help.zscaler.com/zscaler-client-connector/configuring-private-access-machine-tunnel-all) is under Client Connector Entitlement.
   - **Name**: The name of the Zscaler service.
   - **Cloud Name**: The Zscaler cloud name.
   - **Organization Name**: The name of your organization.
-2. Modify the columns displayed in the table.
-3. Select a service to view or [assign users and user groups](https://help.zscaler.com/zidentity/assigning-entitlements-users-and-user-groups#service-entitlements) to that service.
+2. Select a service to view or [assign users and user groups](https://help.zscaler.com/zidentity/assigning-entitlements-users-and-user-groups#service-entitlements) to that service.
+3. [Modify the columns displayed in the table](https://help.zscaler.com/unified/using-tables).
 
 [Image: Service Entitlements page]
 <!-- /ZS-ARTICLE -->
@@ -891,13 +888,13 @@ On the Token Validators page (Administration > Authentication > Token Validators
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/about-user-groups","lastmod":"2026-10-07T21:06Z","nid":"1499111"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/about-user-groups","lastmod":"2026-12-16T19:36Z","nid":"1499111"} -->
 ## About User Groups
 
 - Source: https://help.zscaler.com/authentication-service/about-user-groups
 - Product: Authentication Service
 - Path: Authentication Service Help > Administration > User Groups > About User Groups
-- Last modified: 2026-10-07T21:06Z
+- Last modified: 2026-12-16T19:36Z
 - Summary: Information on the User Groups page and its features in Authentication Service.
 
 Group is a logical entity that includes several users. Creating user groups helps in assigning multiple users to the Zscaler services quickly. You can create user groups to categorize users for various services and assign these user groups to administrative entitlements, service entitlements, admin roles, etc. You can create custom groups and use the predefined groups for a set of users.
@@ -923,34 +920,34 @@ A user can be part of up to 1,000 groups. You must have similar limits on the re
 
 On the User Groups page (Administration > Authentication > User Groups), you can do the following:
 
-1. Click the **Filter**icon to display the search options. You can search for a group by group name or username.
-2. Reset the page to the default view.
-3. [Import new user group, or modify existing user group, using a CSV file](https://help.zscaler.com/zidentity/importing-group-details-csv-file).
-4. [Add a user group](https://help.zscaler.com/zidentity/adding-user-groups).
-5. Modify the columns displayed in the table.
-6. Bulk delete user groups. This option is visible only when you select more than one user group.
-7. View a list of configured user groups. For each user group, you can see:
-  - **Name**: The name of the user group.
+1. Search for users or groups.
+2. [Import new user group, or modify existing user group, using a CSV file](https://help.zscaler.com/zidentity/importing-group-details-csv-file).
+3. [Add a user group](https://help.zscaler.com/zidentity/adding-user-groups).
+4. [Modify the columns displayed in the table](https://help.zscaler.com/unified/using-tables).
+5. View a list of configured user groups. For each user group, you can see:
+  - **Name**: The name of the user group. Click to view the group details, update the group information, assing users, or delete a group. See image.
   - **Users**: The number of users in a group.
   - **Description**: A short description about the user group.
-8. Select groups to perform bulk deletions. Select more than one user group to view the **Delete**option.
-9. Edit or delete a group. You cannot edit or delete predefined groups.
-10. View the predefined group details. Click the **Users**tab to view a list of users in a group. See image.
+6. Select multiple groups to delete them simultaneously. See image.
+7. Edit the group details.
+8. Delete a group. You cannot edit or delete predefined groups.
 
-[Image: User Groups page with annotations on the different buttons and fields used to add, edit, and search for user groups]
+[Image: View the list of user groups]
 
-[Image: Viewing Predefined Group Details]
+[Image: View the group information]
+
+[Image: Select multiple groups to delete them]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/about-users","lastmod":"2026-11-18T19:47Z","nid":"1499096"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/about-users","lastmod":"2026-12-16T20:18Z","nid":"1499096"} -->
 ## About Users
 
 - Source: https://help.zscaler.com/authentication-service/about-users
 - Product: Authentication Service
 - Path: Authentication Service Help > Administration > Users > About Users
-- Last modified: 2026-11-18T19:47Z
+- Last modified: 2026-12-16T20:18Z
 - Summary: Information on the Users page and its features in Authentication Service.
 
 You can add users to Authentication Service by creating them [locally within Authentication Service](https://help.zscaler.com/zidentity/adding-users) or via an [external identity provider (IdP) provider](https://help.zscaler.com/zidentity/about-external-identity-providers). In addition, you can assign them [admin entitlements](https://help.zscaler.com/zidentity/about-administrative-entitlements) to make them administrators for a Zscaler service (e.g., Internet & SaaS (ZIA), Private Access (ZPA)) or you can assign them [service entitlements](https://help.zscaler.com/zidentity/about-service-entitlements) so they are able to authenticate to a Zscaler service as an end user.
@@ -968,23 +965,23 @@ Managing users provides the following benefits and enables you to:
 
 On the Users page (Administration > Authentication > Users), you can do the following:
 
-1. Click the **Filter**icon to display the search options. You can search for a user by username or group name.
-2. Reset the page to the default view.
-3. [Import new users, or modify existing users, using a CSV file](https://help.zscaler.com/zidentity/importing-user-details-csv-file).
-4. [Add a user](https://help.zscaler.com/zidentity/adding-users).
-5. Modify the columns displayed in the table.
-6. Reset the password for multiple users. This option is visible only when you select more than one user.
-7. Perform a bulk action on the users, like activate, deactivate, or delete them. This option is visible only when you select more than one user.
-8. View a list of configured users. For each user, you can see:
+1. Search for users and groups.
+2. [Import new users, or modify existing users, using a CSV file](https://help.zscaler.com/zidentity/importing-user-details-csv-file).
+3. [Add a user](https://help.zscaler.com/zidentity/adding-users).
+4. [Modify the columns displayed in the table](https://help.zscaler.com/unified/using-tables).
+5. View a list of configured users. For each user, you can see:
   - **Name**: The user's display name, which is visible throughout the Zscaler Admin Console.
   - **Login ID**: The user's login ID.
   - **Groups**: The number of groups that a user is assigned to.
   - **Status**: The status of the user (**Active**or **Inactive**).
-9. Select users to perform bulk operations on them. You must select more than one user to view the bulk actions.
-10. Edit or delete the user details.
-11. Click the icon and activate or deactivate the user.
+6. Select multiple users to either reset their password, activate, deactivate, or delete users. See image.
+7. Edit the user details.
+8. Delete a user.
+9. Activate or deactivate a user.
 
-[Image: Users page annotated with various options]
+[Image: View the list of users]
+
+[Image: Select multiple users to perform bulk action]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -6550,13 +6547,13 @@ This article provides a summary of all new features and enhancements for Authent
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/release-upgrade-summary-2026","lastmod":"2026-12-04T07:25Z","nid":"1534313"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/release-upgrade-summary-2026","lastmod":"2026-12-15T15:20Z","nid":"1534313"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/authentication-service/release-upgrade-summary-2026
 - Product: Authentication Service
 - Path: Authentication Service Help > Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-12-04T07:25Z
+- Last modified: 2026-12-15T15:20Z
 - Summary: Authentication Service Release Upgrade Summary for service updates deployed in 2026.
 
 This article provides a summary of all new features and enhancements for Authentication Service.
@@ -11623,13 +11620,13 @@ The usage of ZDX is expected to be in accordance with the [Acceptable Use Policy
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/logs-fair-use/zdx-logs","lastmod":"2026-11-19T10:05Z","nid":"1390936"} -->
+<!-- ZS-ARTICLE {"url":"/logs-fair-use/zdx-logs","lastmod":"2026-12-14T11:51Z","nid":"1390936"} -->
 ## ZDX Logs
 
 - Source: https://help.zscaler.com/logs-fair-use/zdx-logs
 - Product: Logs & Fair Use
 - Path: Logs & Fair Use > Logs & Data > ZDX Logs
-- Last modified: 2026-11-19T10:05Z
+- Last modified: 2026-12-14T11:51Z
 - Summary: Information about Digital Experience (ZDX) logs.
 
 In order to provide the Digital Experience (ZDX) service, Zscaler has the right to process, use, reproduce, store, modify, and display the information from logs as defined in this article.
@@ -11640,7 +11637,7 @@ In order to provide the Digital Experience (ZDX) service, Zscaler has the right 
 
 ###### ZDX Diagnostics Mode
 
-- **Description:** ZDX supports Diagnostics mode to enable remote live diagnostics and troubleshooting by an administrator.
+- **Description:** ZDX supports Diagnostics mode to enable remote live diagnostics and troubleshooting by an admin.
 - **Data Collected:** Diagnostics might result in the capture and storage of packet capture files, as well as additional telemetry about user devices, including software process level information of the devices (i.e., ZDX Deep Tracing data).
 - **Retention:** Zscaler retains the ZDX Diagnostics reports on a rolling period of at least two weeks or two days during your subscription term, depending on your subscription. When the subscription term ends or expires, the ZDX Diagnostics reports and Diagnostics data are deleted by Zscaler according to applicable retention cycles.
 
@@ -11649,7 +11646,7 @@ In order to provide the Digital Experience (ZDX) service, Zscaler has the right 
 - **ZAgent:**Certain ZDX features operate through the ZAgent service, which may use one or more sub-agents. For information about supported services and logs, see [ZAgent Logs](https://help.zscaler.com/logs-fair-use/zagent-logs).
 - **ZDX Managed Monitoring:** Logs are retained by Zscaler for a period of 30 days.
 - **ZDX Network Intelligence:** Aggregated logs are retained by Zscaler for a period of one year.
-- **ZDX Remediation:** ZDX Remediation allows for the execution of remote scripts on user devices. Enabling this feature allows the collection of script output and device telemetry data. All script results and telemetry collected through this feature are retained by Zscaler for 180 days. Authorized users can delete script results at any time via the ZDX Admin Portal.
+- **ZDX Remediation:** ZDX Remediation allows for the execution of remote scripts on user devices. Enabling this feature allows the collection of script output and device telemetry data. All script results and telemetry collected through this feature are retained by Zscaler for 180 days. Authorized users can delete script results at any time via the Zscaler Admin Console.
 - **ZDX Snapshot:** The ZDX Snapshot feature captures the current state of a UI page, and provides a URL that admins can share with ZDX users or other admins for view-only access. ZDX Snapshots are retained by Zscaler for 90 days.
 - **Zero Trust Exchange Agentic Operations:** Zero Trust Exchange Agentic Operations logs may include operational or audit data associated with supported ZDX and Analytics API MCP tool invocations.
 <!-- /ZS-ARTICLE -->
@@ -11792,13 +11789,13 @@ The usage of ZIA is expected to be in accordance with the [Acceptable Use Policy
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/logs-fair-use/zia-logs","lastmod":"2026-11-19T09:57Z","nid":"1391021"} -->
+<!-- ZS-ARTICLE {"url":"/logs-fair-use/zia-logs","lastmod":"2026-12-14T11:56Z","nid":"1391021"} -->
 ## ZIA Logs
 
 - Source: https://help.zscaler.com/logs-fair-use/zia-logs
 - Product: Logs & Fair Use
 - Path: Logs & Fair Use > Logs & Data > ZIA Logs
-- Last modified: 2026-11-19T09:57Z
+- Last modified: 2026-12-14T11:56Z
 - Summary: Information about Zscaler Internet Access (ZIA) logs.
 
 In order to provide the Zscaler Internet Access (ZIA) service, Zscaler has the right to process, use, reproduce, store, modify, and display the information from logs as defined in this article.
@@ -11811,7 +11808,7 @@ In order to provide the Zscaler Internet Access (ZIA) service, Zscaler has the r
 
 - **Data Loss Prevention (DLP):** The Data Loss Prevention (DLP) service (for any channel such as Inline, Endpoint, Email, API CASB, or Private Applications), logs also capture metadata for certain end user activities, such as copying to removable storage, copying to network shares, printing, sharing a file, and uploading a document. For the Email DLP service, logs include the senders, recipients, and subjects of emails.
 - **Nanolog Streaming Service (NSS):** Nanolog Streaming Service (NSS) allows you to stream the logs in real-time within your premises. Using NSS, these logs can also be sent to multiple systems, allowing the retention of the logs for any period.
-- **Gen AI Security:** Gen AI Security logs will also include classifications of end user prompts to generative AI applications. By default, end user prompts to supported generative AI applications are not captured in logs. They are captured in the logs only if your administrator enables this feature via the toggle in the Admin Portal.
+- **Gen AI Security:** Gen AI Security logs will also include classifications of end user prompts to generative AI applications. By default, end user prompts to supported generative AI applications are not captured in logs. They are captured in the logs only if your admin enables this feature via the toggle in the Zscaler Admin Console.
 - **IoT Advanced Security:** For the IoT Advanced Security service, unauthenticated, non-user-identifying web logs that are associated with the customer at the org level will be retained by Zscaler for a rolling period of three months during the term of subscription. When the subscription term ends or expires, these logs are deleted by Zscaler after the three month retention cycle. For the IoT Advanced Security service, the logs will be stored in the United States.
 - **Endpoint Context:** Endpoint Context service logs also capture telemetry about user devices. This telemetry may include software process level information of the device.
 - **Zero Trust Exchange Agentic Operations:** Zero Trust Exchange Agentic Operations logs may include operational or audit data associated with supported ZIA and Analytics API MCP tool invocations.
@@ -11892,22 +11889,23 @@ The usage of ZPA is expected to be in accordance with the [Acceptable Use Policy
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/logs-fair-use/zpa-logs","lastmod":"2026-11-19T10:03Z","nid":"1390951"} -->
+<!-- ZS-ARTICLE {"url":"/logs-fair-use/zpa-logs","lastmod":"2026-12-15T09:35Z","nid":"1390951"} -->
 ## ZPA Logs
 
 - Source: https://help.zscaler.com/logs-fair-use/zpa-logs
 - Product: Logs & Fair Use
 - Path: Logs & Fair Use > Logs & Data > ZPA Logs
-- Last modified: 2026-11-19T10:03Z
+- Last modified: 2026-12-15T09:35Z
 - Summary: Information about Zscaler Private Access (ZPA) logs.
 
 In order to access the Zscaler Private Access (ZPA) service, Zscaler has the right to process, use, reproduce, store, modify, and display the information from logs. For ZPA, *logs* are defined as follows:
 
 - **User Logs:** Activity logs of authorized users who access your internal applications through ZPA. These logs capture end-user requests to Applications or information related to an end user's availability and connection to ZPA. To learn more, see [User Activity Log Fields](https://help.zscaler.com/zpa/user-activity-log-fields) and [User Status Log Fields](https://help.zscaler.com/zpa/user-status-log-fields).
-- **App Connector Logs:** Activity logs of the App Connector, which allow authorized users access to your internal applications through ZPA. These logs capture information on an App Connector's availability and connection to ZPA. To learn more, see [App Connector Status Log Fields](https://help.zscaler.com/zpa/connector-status-log-fields).
+- **App Connector and Private Service Edge Logs:** Activity logs of the App Connector and Private Service Edge, which allow authorized users access to your internal applications through ZPA. These logs capture information on an App Connector's or Private Service Edge's availability, operational health, and connection to ZPA. To learn more, see [App Connector Status Log Fields](https://help.zscaler.com/zpa/understanding-app-connector-status-log-fields) and [Private Service Edge Status Log Fields](https://help.zscaler.com/zpa/understanding-private-service-edge-status-log-fields).
+- **Appliance Status Logs:** Status logs of ZPA appliances that run App Connector and [variable:private-service-edge]] instances. These logs capture information on the appliance's availability, operational health, and connection to ZPA. These logs also capture the appliance’s network addresses and location (i.e., IP addresses, latitude and longitude, and country).
 - **AppProtection Logs:** Activity logs relating to the inspection of traffic destined to or from internal applications through ZPA.
 - **API Discovery Logs:** Activity logs (derived from AppProtection Logs) that capture information about discovered APIs within your environment and associated users of those APIs.
-- **Audit Logs:** Activity logs of configuration changes you made via the ZPA Admin Portal. To learn more, see [About Audit Logs](https://help.zscaler.com/zpa/about-audit-logs) and [Audit Log Fields](https://help.zscaler.com/zpa/about-audit-log-fields).
+- **Audit Logs:** Activity logs of configuration changes you made via the Zscaler Admin Console. To learn more, see [About Audit Logs](https://help.zscaler.com/zpa/about-audit-logs) and [Audit Log Fields](https://help.zscaler.com/zpa/about-audit-log-fields).
 - **Privileged Session Recordings:** Screen recordings of RDP, SSH, VNC systems by users accessed in Privileged Remote Access (PRA) configured with the Record Session Privileged Capability. To learn more, see [About Consoles Policy](https://help.zscaler.com/zpa/about-consoles-policy) and Viewing Recordings in [Accessing Privileged Sessions](https://help.zscaler.com/zpa/accessing-privileged-sessions).
 - **Privileged Session Files:** Files uploaded by users within PRA configured with a Portal Policy. To learn more, see [About Portals Policy](https://help.zscaler.com/zpa/about-portals-policy).
 - **Zscaler Microsegmentation Agent Logs:** Agent logs that include information such as hostname, operating system name, operating system version, network addresses, cloud environment details (i.e., Cloud Name, Cloud Account ID, Cloud Region, VPC/VNET details, Cloud Subnet details, user defined tags in cloud), traffic connection information and host resource telemetry (i.e., CPU, memory, file descriptor utilization).
@@ -11915,7 +11913,7 @@ In order to access the Zscaler Private Access (ZPA) service, Zscaler has the rig
 
 Logs do not include your internal system logs.
 
-Zscaler retains User Activity, User Status, AppProtection, and App Connector log information for a rolling period of at least 14 days during the subscription term. Zscaler retains audit log information for a rolling period of six months during the subscription term. If you subscribe to the Extended Retention feature, Zscaler retains User Activity, User Status, Inspection, and App Connector log information for a rolling period of six months during the subscription term. When the subscription term ends or expires, the logs are deleted by Zscaler according to the applicable retention cycles. You can also view your logs or stream logs in real-time using the [Log Streaming Service (LSS)](https://help.zscaler.com/zpa/about-log-streaming-service).
+Zscaler retains User Activity, User Status, AppProtection, App Connector, Private Service Edge, and Appliance Status log information for a rolling period of at least 14 days during the subscription term. Zscaler retains audit log information for a rolling period of six months during the subscription term. If you subscribe to the Extended Retention feature, Zscaler retains User Activity, User Status, Inspection, App Connector, Private Service Edge, and Appliance Status log information for a rolling period of six months during the subscription term. When the subscription term ends or expires, the logs are deleted by Zscaler according to the applicable retention cycles. You can also view your logs or stream logs in real-time using the [Log Streaming Service (LSS)](https://help.zscaler.com/zpa/about-log-streaming-service).
 
 During the deployment process, you can choose to have the logs stored in either the United States or the European Union.
 

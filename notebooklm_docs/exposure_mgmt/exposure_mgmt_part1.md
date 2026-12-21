@@ -1,7 +1,7 @@
 # Zscaler Help — Risk & Exposure Management (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-14 18:01 UTC
+Generated: 2026-12-21 09:35 UTC
 Articles in this file: 192
 
 ---
@@ -1122,13 +1122,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/aem/release-upgrade-summary-2025","lastmod":"2026-11-25T06:27Z","nid":"1532347"} -->
+<!-- ZS-ARTICLE {"url":"/aem/release-upgrade-summary-2025","lastmod":"2026-12-19T07:45Z","nid":"1532347"} -->
 ## Release Upgrade Summary (2025)
 
 - Source: https://help.zscaler.com/aem/release-upgrade-summary-2025
 - Product: Asset Exposure Management (AEM)
 - Path: Asset Exposure Management (AEM) Help > 	Release Notes > Release Upgrade Summary (2025)
-- Last modified: 2026-11-25T06:27Z
+- Last modified: 2026-12-19T07:45Z
 - Summary: Asset Exposure Management Release Upgrade Summary for service updates deployed in 2025.
 
 This article provides a summary of all new features and enhancements for Asset Exposure Management.

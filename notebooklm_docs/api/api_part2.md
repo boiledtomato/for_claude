@@ -1,7 +1,7 @@
 # Zscaler Help — API / SDK (part 2)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-14 18:01 UTC
+Generated: 2026-12-21 09:35 UTC
 Articles in this file: 92
 
 ---
@@ -7813,13 +7813,13 @@ Gets a list of all locations for the specified customer.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/data-loss-prevention","lastmod":"2026-10-16T07:06Z","nid":"1402466"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/data-loss-prevention","lastmod":"2026-12-17T09:00Z","nid":"1402466"} -->
 ## Data Loss Prevention
 
 - Source: https://help.zscaler.com/legacy-apis/data-loss-prevention
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZIA API > API Developer & Reference Guide > Reference Guide > Data Loss Prevention
-- Last modified: 2026-10-16T07:06Z
+- Last modified: 2026-12-17T09:00Z
 
 API Reference Guide for the ZIA Cloud Service and Sandbox Submission APIs
 
@@ -11199,13 +11199,13 @@ Retrieves the notification enablement status for user confirmation notification
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/endpoint-data-loss-prevention-dlp-policy","lastmod":"2026-08-23T07:06Z","nid":"1541608"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/endpoint-data-loss-prevention-dlp-policy","lastmod":"2026-12-17T08:08Z","nid":"1541608"} -->
 ## Endpoint Data Loss Prevention (DLP) Policy
 
 - Source: https://help.zscaler.com/legacy-apis/endpoint-data-loss-prevention-dlp-policy
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZIA API > API Developer & Reference Guide > Reference Guide > Endpoint Data Loss Prevention (DLP) Policy
-- Last modified: 2026-08-23T07:06Z
+- Last modified: 2026-12-17T08:08Z
 
 API Reference Guide for the ZIA Cloud Service and Sandbox Submission APIs
 
@@ -12018,6 +12018,26 @@ Adds a new endpoint application tag group. To learn more, see [Adding Resource T
 | Name | In | Required | Type | Description |
 | --- | --- | --- | --- | --- |
 | `body` | body | no | EndpointDlpResourceGroup |  |
+
+**Responses:**
+
+| Code | Description |
+| --- | --- |
+| 200 | Successful Operation |
+
+### `GET /endPointApplicationGroups/{id}`
+
+Retrieves information about the endpoint application tag with the specified ID.
+
+**Note**: The `/endPointApplicationGroups` endpoints are exclusive to API operations related to Application File Access and Clipboard channels. For operations related to other channels, use the `/endPointDlpResourceGroups` endpoints with appropriate resources.
+
+- Operation ID: `EndPointApplicationGroupResource_getEndpointApplicationGroupByID`
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+| --- | --- | --- | --- | --- |
+| `id` | path | yes | object | System-generated ID for the endpoint application tag |
 
 **Responses:**
 
