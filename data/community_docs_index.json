@@ -1,6 +1,6 @@
 {
  "fetch_mode": "prerender",
- "generated_at": "2026-12-14T19:56:26Z",
+ "generated_at": "2026-12-21T11:05:50Z",
  "posts": {
   "https://community.zscaler.com/s/Articles/aSmPJ000009yj3V0AQ/exciting-news-new-content-types-now-available-on-zenith-community": {
    "category": "platform",
@@ -5518,6 +5518,13 @@
    "title": "Last Edited: 9h ago",
    "type": "zenith_blog__c"
   },
+  "https://community.zscaler.com/s/Blogs/aSnPJ0000000kVt0AI/lets-talk-realworld-ai-security-why-we-expanded-the-learning-path": {
+   "category": "api",
+   "hash": "7557f06d0f9c5238",
+   "lastmod": "2026-12-18T16:05:23.000Z",
+   "title": "Last Edited: 10h ago",
+   "type": "zenith_blog__c"
+  },
   "https://community.zscaler.com/s/Guides/aSoPJ0000000E6D0AU/welcome-to-zscaler-cellular": {
    "category": "branch",
    "hash": "9996a74faa971bcb",
@@ -8180,16 +8187,16 @@
   },
   "https://community.zscaler.com/s/Guides/aSoPJ0000006QEL0A2/redeploying-dlp-index-tool-on-zscaleros42": {
    "category": "zia",
-   "hash": "9b2c2ad1beef3b83",
-   "lastmod": "2026-06-30T19:09:41.000Z",
+   "hash": "74ce44a2223fdc9a",
+   "lastmod": "2026-12-16T12:35:29.000Z",
    "title": "Redeploying DLP Index Tool on ZscalerOS42",
    "type": "zenith_guide__c"
   },
   "https://community.zscaler.com/s/Guides/aSoPJ0000006QHZ0A2/redeploying-dlp-incident-receiver-on-zscaleros42": {
    "category": "zia",
-   "hash": "2e507f7c8c8c3b72",
-   "lastmod": "2026-07-01T18:04:01.000Z",
-   "title": "Redeploying DLP Incident Receiver on ZscalerOS42",
+   "hash": "b77e038cff2040e6",
+   "lastmod": "2026-12-16T12:35:28.000Z",
+   "title": "Last Edited: 07/01/2026",
    "type": "zenith_guide__c"
   },
   "https://community.zscaler.com/s/Guides/aSoPJ0000006QpR0AU/redeploying-authentication-bridge-on-zscaleros42": {
@@ -8470,6 +8477,13 @@
    "hash": "8e377c346436d67d",
    "lastmod": "2026-12-04T12:07:07.000Z",
    "title": "How to Configure an IDM Dictionary and Engine for Endpoint DLP",
+   "type": "zenith_guide__c"
+  },
+  "https://community.zscaler.com/s/Guides/aSoPJ00000079cr0AA/how-to-collect-simultaneous-packet-captures-from-zcc-and-an-app-connector": {
+   "category": "zcc",
+   "hash": "26bca0ecf3de33be",
+   "lastmod": "2026-12-16T16:56:13.000Z",
+   "title": "How to Collect Simultaneous Packet Captures from ZCC and an App Connector",
    "type": "zenith_guide__c"
   },
   "https://community.zscaler.com/s/question/0D54u00009eviNaCAI/unusual-ip-connections-from-zscalertunnel-process": {
@@ -25568,8 +25582,8 @@
   },
   "https://community.zscaler.com/s/question/0D5PJ00000cEWWN0A4/zdta-exam-prep-help-needed": {
    "category": "zia",
-   "hash": "0ed4fe4cebddd367",
-   "lastmod": "2026-09-18T02:01:05.000Z",
+   "hash": "62486310d10f8cf1",
+   "lastmod": "2026-12-15T04:00:24.000Z",
    "title": "ZDTA Exam Prep - Help Needed",
    "type": "question"
   },
@@ -26933,8 +26947,8 @@
   },
   "https://community.zscaler.com/s/question/0D5PJ00000vxh7E0AQ/zdte-practice-exam": {
    "category": "platform",
-   "hash": "f4cb27bd6fd999d1",
-   "lastmod": "2026-06-30T18:57:43.000Z",
+   "hash": "1eb85526f0895540",
+   "lastmod": "2026-12-15T04:00:24.000Z",
    "title": "ZDTE Practice Exam",
    "type": "question"
   },
@@ -27388,8 +27402,8 @@
   },
   "https://community.zscaler.com/s/question/0D5PJ000017BUY20AO/not-able-to-login-for-the-certification-program": {
    "category": "platform",
-   "hash": "aeda216f3144701d",
-   "lastmod": "2026-12-02T20:19:42.000Z",
+   "hash": "b95821b938ae43cb",
+   "lastmod": "2026-12-16T17:41:18.000Z",
    "title": "Not able to login for the certification program",
    "type": "question"
   },
@@ -27423,16 +27437,23 @@
   },
   "https://community.zscaler.com/s/question/0D5PJ000017pkme0AA/zcc-v5001320": {
    "category": "zcc",
-   "hash": "f08b3987ed300871",
-   "lastmod": "2026-12-09T15:02:51.000Z",
+   "hash": "9c85305ac0d51302",
+   "lastmod": "2026-12-18T23:46:14.000Z",
    "title": "ZCC V5.0.0.1320",
    "type": "question"
   },
   "https://community.zscaler.com/s/question/0D5PJ000017y4Na0AI/zero-trust-branch-licensing": {
    "category": "platform",
-   "hash": "f30da96c6352bc0d",
-   "lastmod": "2026-12-11T16:10:30.000Z",
+   "hash": "cae8145ddebbe0eb",
+   "lastmod": "2026-12-15T15:28:13.000Z",
    "title": "Zero Trust branch licensing",
+   "type": "question"
+  },
+  "https://community.zscaler.com/s/question/0D5PJ000018JW2Y0AW/gen-ai-prompt-logs-empty-since-end-of-october": {
+   "category": "zia",
+   "hash": "7a77ea525fa6218b",
+   "lastmod": "2026-12-18T04:01:14.000Z",
+   "title": "Gen AI prompt logs empty since end of October",
    "type": "question"
   }
  },

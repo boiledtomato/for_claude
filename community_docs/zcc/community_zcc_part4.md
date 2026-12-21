@@ -1,10 +1,598 @@
 # Zscaler Zenith Community — ZCC — Zscaler Client Connector (part 4)
 
 Source: https://community.zscaler.com
-Generated: 2026-12-14 19:56 UTC
-Posts in this file: 64
+Generated: 2026-12-21 11:05 UTC
+Posts in this file: 66
 
 > これはユーザー投稿のコミュニティフォーラムの内容であり、Zscaler の公式ドキュメントではない。
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000Watzo0AB/zscaler-cloud-name-retention-for-zcc-cleint","lastmod":"2025-04-28T05:13:11.000Z","id":"0D5PJ00000Watzo0AB"} -->
+## Zscaler cloud  name retention for ZCC cleint
+
+- Source: https://community.zscaler.com/s/question/0D5PJ00000Watzo0AB/zscaler-cloud-name-retention-for-zcc-cleint
+- Type: Q&A
+- Last activity: 2025-04-28T05:13:11.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+ZPA - Authentication
+
+avshch
+
+(Customer) asked a question.
+
+April 24, 2025 at 10:16 PM
+
+Zscaler cloud  name retention for ZCC cleint
+
+Hi All,
+
+We have the following issue with ZCC
+
+A user have to provide Zscaler cloud name every time after a user logs out from ZCC client. Is there a way to retain Zscaler Cloud name for ZCC client?
+
+Thanks,
+
+ZPA - Authentication
+
+3 answers
+
+328 views
+
+Danielo
+
+(Partner)
+
+a year ago
+
+Hi,
+
+what do you mean by "Zscaler Cloud name"?
+
+Does he need to specify "
+
+zscaler.net
+
+",
+
+zscalertwo.net
+
+", etc.?
+
+How have you deployed the ZCC?
+
+I am not sure but I'm thinking that it might be related to how you have specified the cloud when installing the ZCC:
+
+https://help.zscaler.com/zscaler-client-connector/customizing-zscaler-client-connector-install-options-exe
+
+2 likes
+
+Osho_Dwivedi
+
+(Employee)
+
+a year ago
+
+This occurs due to the reason that you have the same domain provisioned on two different zscaler clouds, hence to send the user to the correct IDP associated with the tenant we pop this up.
+
+As Danielo mentioned above, this can be solved by installing the ZCC with Cloudname switch, the recommendation is to have both CLOUDNAME and USERDOMAIN atleast pushed as a part of the ZCC package.
+
+Depending on which device management tool and platform you deploy ZCC to user's machine from, you can refer to deployment options
+
+here
+
+2 likes
+
+Jainil_G
+
+(Employee)
+
+a year ago
+
+Hello @Alex Shchukin​ A recently published article highlights both options: pre-configuring ZCC to automatically connect to the intended cloud as highlighted in the above post
+
+OR
+
+addressing what to do if the cloud information is incorrect.
+
+How to Remove Unused Zscaler Clouds from ZCC Login Options -
+
+https://community.zscaler.com/s/question/0D5PJ00000V6Op20AF/how-to-remove-unused-zscaler-clouds-from-zcc-login-options
+
+BR
+
+Jainil_G
+
+If a
+
+post
+
+solves your
+
+question
+
+please use the '
+
+Select as Best
+
+option
+
+1 like
+
+Log In to Answer
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+5/27/2022
+
+at
+
+03:55 PM
+
+ZPA Authentication Timeout
+
+ZPA - Authentication
+
+katlyn.gallo
+
+8 Views
+
+0 Likes
+
+4 Comments
+
+12/18/2021
+
+at
+
+04:06 AM
+
+ZPA Authentication timers
+
+ZPA - Authentication
+
+xavi1
+
+3 Views
+
+0 Likes
+
+4 Comments
+
+10/1/2020
+
+at
+
+02:18 PM
+
+Accessing AWS Workspaces
+
+ZPA - Authentication
+
+Gordon Wright
+
+4,342
+
+4342 Views
+
+0 Likes
+
+5 Comments
+
+8/22/2024
+
+at
+
+08:03 PM
+
+ZPA device authentication
+
+ZPA - Authentication
+
+avshch
+
+680
+
+680 Views
+
+0 Likes
+
+3 Comments
+
+1/28/2025
+
+at
+
+07:02 AM
+
+PSE can't connect to APC
+
+ZPA - Authentication
+
+Vinod
+
+270
+
+270 Views
+
+0 Likes
+
+2 Comments
+
+See More >>
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Zscaler cloud  name retention for ZCC cleint
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000XRoe40AD/t64-libs-version-selected-instead-of-required-by-linux-connector-installer","lastmod":"2025-05-21T10:56:26.000Z","id":"0D5PJ00000XRoe40AD"} -->
+## t64 libs version selected instead of required by Linux connector installer
+
+- Source: https://community.zscaler.com/s/question/0D5PJ00000XRoe40AD/t64-libs-version-selected-instead-of-required-by-linux-connector-installer
+- Type: Q&A
+- Last activity: 2025-05-21T10:56:26.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Client Connector
+
+peter_misovic_dsm
+
+(Customer) asked a question.
+
+Edited May 13, 2025 at 5:38 AM
+
+t64 libs version selected instead of required by Linux connector installer
+
+Hello, I have downloaded Linux Zscaler client installer (as run file:
+
+Zscaler-linux-1.5.1.27-installer.run
+
+).
+
+I run installer following the process described here https://help.zscaler.com/zscaler-client-connector/customizing-zscaler-client-connector-install-options-linux.
+
+Installation process is done for 99%, when I get following
+
+error
+
+: "
+
+libglib2.0-0, libqt5dbus5, libqt5core5a, libqt5gui5, libqt5opengl5, libqt5widgets5, libpcap0.8 Failed installation due to missing dependency : , libglib2.0-0, libqt5dbus5, libqt5core5a, libqt5gui5, libqt5opengl5, libqt5widgets5, libpcap0.8"
+
+If I execute installation of ZScaler dependencies (as descibed in link posted above) or I run "
+
+apt-get install
+
+" for all those libraries I can clearly see in output I have *t64 libs versions of libraries already installed - apt output:
+
+Note, selecting 'libglib2.0-0t64' instead of 'libglib2.0-0', Note, selecting 'libqt5core5t64' instead of 'libqt5core5a', Note, selecting 'libqt5sql5t64' instead of 'libqt5sql5', Note, selecting 'libpcap0.8t64' instead of 'libpcap0.8' etc
+
+I have
+
+Ubuntu 24.04.2 LTS
+
+(noble), here is
+
+uname -a
+
+command output: 6.11.0-25-generic #25~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Apr 15 17:20:50 UTC 2 x86_64 x86_64 x86_64 GNU/Linux.
+
+Could you please help me somehow?
+
+Thanks & regards,
+
+Peter
+
+Client Connector
+
+4 answers
+
+900 views
+
+Top Rated Answers
+
+Ramesh Mani
+
+(Partner)
+
+a year ago
+
+Look at this guide for supported versions,
+
+https://help.zscaler.com/eos-eol/supported-versions
+
+Selected as Best
+
+All Answers
+
+Ramesh Mani
+
+(Partner)
+
+a year ago
+
+Look at this guide for supported versions,
+
+https://help.zscaler.com/eos-eol/supported-versions
+
+Selected as Best
+
+peter_misovic_dsm
+
+(Customer)
+
+a year ago
+
+Great, I asked for 3.7.1 and it does work, thanks!
+
+Ramesh Mani
+
+(Partner)
+
+a year ago
+
+Great News,
+
+If a
+
+post
+
+solves your
+
+question;
+
+please use the '
+
+Select as Best
+
+option.
+
+1 like
+
+peter_misovic_dsm
+
+(Customer)
+
+a year ago
+
+Done.
+
+Log In to Answer
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+7/7/2020
+
+at
+
+04:05 AM
+
+Z-App -8 Network Error when users log in on Windows 10
+
+Client Connector
+
+cburge97
+
+2,886
+
+2886 Views
+
+0 Likes
+
+11
+
+11 Comments
+
+7/3/2020
+
+at
+
+11:55 AM
+
+ZAPP intune deployment
+
+Client Connector
+
+Mk001
+
+1,379
+
+1379 Views
+
+0 Likes
+
+4 Comments
+
+1/28/2021
+
+at
+
+03:42 PM
+
+Compare ezAgent and ZCC - when to use which?
+
+Client Connector
+
+hukel
+
+704
+
+704 Views
+
+0 Likes
+
+2 Comments
+
+8/18/2020
+
+at
+
+12:15 PM
+
+MacOS Zscaler App Log Location
+
+Client Connector
+
+brad
+
+3,575
+
+3575 Views
+
+0 Likes
+
+1 Comment
+
+3/7/2022
+
+at
+
+03:41 PM
+
+Can a User with multiple devices use them simultaneously whilst logged in using that same single account
+
+Client Connector
+
+michael.makombe
+
+4 Views
+
+0 Likes
+
+12
+
+12 Comments
+
+See More >>
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+t64 libs version selected instead of required by Linux connector installer
+<!-- /ZS-POST -->
 
 ---
 
@@ -15709,12 +16297,12 @@ Idea for support portal
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000017pkme0AA/zcc-v5001320","lastmod":"2026-12-09T15:02:51.000Z","id":"0D5PJ000017pkme0AA"} -->
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000017pkme0AA/zcc-v5001320","lastmod":"2026-12-18T23:46:14.000Z","id":"0D5PJ000017pkme0AA"} -->
 ## ZCC V5.0.0.1320
 
 - Source: https://community.zscaler.com/s/question/0D5PJ000017pkme0AA/zcc-v5001320
 - Type: Q&A
-- Last activity: 2026-12-09T15:02:51.000Z
+- Last activity: 2026-12-18T23:46:14.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 Client Connector

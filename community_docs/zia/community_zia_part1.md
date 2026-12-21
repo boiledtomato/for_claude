@@ -1,7 +1,7 @@
 # Zscaler Zenith Community — ZIA — Internet & SaaS (part 1)
 
 Source: https://community.zscaler.com
-Generated: 2026-12-14 19:56 UTC
+Generated: 2026-12-21 11:05 UTC
 Posts in this file: 355
 
 > これはユーザー投稿のコミュニティフォーラムの内容であり、Zscaler の公式ドキュメントではない。
@@ -13103,12 +13103,12 @@ Guide Details
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/Guides/aSoPJ0000006QEL0A2/redeploying-dlp-index-tool-on-zscaleros42","lastmod":"2026-06-30T19:09:41.000Z","id":"aSoPJ0000006QEL0A2"} -->
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Guides/aSoPJ0000006QEL0A2/redeploying-dlp-index-tool-on-zscaleros42","lastmod":"2026-12-16T12:35:29.000Z","id":"aSoPJ0000006QEL0A2"} -->
 ## Redeploying DLP Index Tool on ZscalerOS42
 
 - Source: https://community.zscaler.com/s/Guides/aSoPJ0000006QEL0A2/redeploying-dlp-index-tool-on-zscaleros42
 - Type: Guide
-- Last activity: 2026-06-30T19:09:41.000Z
+- Last activity: 2026-12-16T12:35:29.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 Guide Details
@@ -13236,12 +13236,12 @@ Guide Details
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/Guides/aSoPJ0000006QHZ0A2/redeploying-dlp-incident-receiver-on-zscaleros42","lastmod":"2026-07-01T18:04:01.000Z","id":"aSoPJ0000006QHZ0A2"} -->
-## Redeploying DLP Incident Receiver on ZscalerOS42
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Guides/aSoPJ0000006QHZ0A2/redeploying-dlp-incident-receiver-on-zscaleros42","lastmod":"2026-12-16T12:35:28.000Z","id":"aSoPJ0000006QHZ0A2"} -->
+## Last Edited: 07/01/2026
 
 - Source: https://community.zscaler.com/s/Guides/aSoPJ0000006QHZ0A2/redeploying-dlp-incident-receiver-on-zscaleros42
 - Type: Guide
-- Last activity: 2026-07-01T18:04:01.000Z
+- Last activity: 2026-12-16T12:35:28.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 Guide Details
@@ -13252,7 +13252,9 @@ Andres Garcia
 
 (Employee) posted a Guide
 
-Edited July 1, 2026 at 6:04 PM
+Created: 06/29/2026
+
+Last Edited: 07/01/2026
 
 Redeploying DLP Incident Receiver on ZscalerOS42
 

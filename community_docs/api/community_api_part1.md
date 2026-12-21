@@ -1,8 +1,8 @@
 # Zscaler Zenith Community — API / 自動化 (part 1)
 
 Source: https://community.zscaler.com
-Generated: 2026-12-14 19:56 UTC
-Posts in this file: 77
+Generated: 2026-12-21 11:05 UTC
+Posts in this file: 78
 
 > これはユーザー投稿のコミュニティフォーラムの内容であり、Zscaler の公式ドキュメントではない。
 
@@ -1612,6 +1612,167 @@ What is the primary SecOps challenge (e.g., alert fatigue, machine-speed threats
 How critical is a proctored, hands-on practical exam component to validate real-world operational ability?
 
 Submissions close on November 9, 2026. We appreciate your insights as we develop the next generation of Zscaler certifications!
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Blog Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Blogs/aSnPJ0000000kVt0AI/lets-talk-realworld-ai-security-why-we-expanded-the-learning-path","lastmod":"2026-12-18T16:05:23.000Z","id":"aSnPJ0000000kVt0AI"} -->
+## Last Edited: 10h ago
+
+- Source: https://community.zscaler.com/s/Blogs/aSnPJ0000000kVt0AI/lets-talk-realworld-ai-security-why-we-expanded-the-learning-path
+- Type: Blog
+- Last activity: 2026-12-18T16:05:23.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Blog Details
+
+Training Portfolio
+
+Alejandro Knudsen
+
+(Employee) posted a Blog
+
+Created: 12/18/2026
+
+Last Edited: 10h ago
+
+Let’s Talk Real-World AI Security: Why We Expanded the Learning Path
+
+Hey Zenith Community,
+
+When we first introduced
+
+Fundamentals of AI (EDU-110)
+
+and
+
+Fundamentals of AI Security (EDU-111)
+
+earlier this year, our goal was simple: give everyone a clear, vendor-neutral understanding of machine learning architectures and the emergent threat landscape.
+
+From the feedback we received—especially following our first live sessions at the Public Sector Summit and Zenith Live—one thing became crystal clear:
+
+Understanding the theory of AI risks is critical, but security teams are desperate for hands-on, operational tools to defend against them today.
+
+Every practitioner is facing the same real-world dilemmas:
+
+“How do we get visibility into the 50+ shadow AI tools our developers and marketers are testing?”
+
+“How do we stop an employee from accidentally pasting customer PII or proprietary code into a public model prompt without crippling their workflow?”
+
+“How do we protect production LLM APIs and local endpoint models from adversarial prompt injection?”
+
+To help you answer those questions, our team at the Zscaler Cyber Academy—partnering closely with Michael Schofield, Zoltan Kovacs, Blanco Lam, and engineering teams across Product Management—has officially released our newest lineup of advanced courses on the AI Security Learning Path!
+
+How the Learning Path Has Evolved
+
+With this latest release, the AI Security Learning Path has grown from a foundational pilot into a full, 8-course operational curriculum:
+
+Foundations You Know:
+
+Fundamentals of AI (EDU-110) and Fundamentals of AI Security (EDU-111) remain your universal vendor-neutral baseline, covering ML pipelines, prompt injection mechanics, and data poisoning.
+
+NEW • Platform Integration:
+
+In Introduction to AI Security Platform (EDU-112), we translate concepts into real architecture. You’ll spend 2 hours in hands-on mitigation labs configuring live Zero Trust policies.
+
+NEW • Operational Capabilities:
+
+We’ve launched specialized modules tackling specific enterprise attack surfaces:
+
+AI Asset Management (EDU-214): Uncover shadow AI and establish continuous asset governance.
+
+Secure Access to AI Apps (EDU-215): Implement real-time prompt inspection and dynamic DLP controls.
+
+Runtime Protection for AI Apps and Infrastructure (EDU-216) & AI Red Teaming and Model Hardening (EDU-217): Deploy runtime protection for production AI workloads and practice automated red teaming to harden prompt boundaries against jailbreaks.
+
+Endpoint AI Security (EDU-219): Secure client-side models, host telemetry, and endpoint execution boundaries.
+
+Each of these new capability courses includes a standardized 10-question evaluation check so you can validate your technical proficiency.
+
+What We’re Building Next
+
+We’re keeping our foot on the gas. On the horizon, look out for Zscaler AI Gateway (EDU-218) in Q3, 4-hour immersive instructor-led workshops combining live instruction with SDC virtual labs, and the upcoming Zscaler AI Security Associate Certificate (targeted for Q3 ’27).
+
+Let’s Open the Floor: What’s Your AI Reality?
+
+This curriculum is built for you, and we want to ensure it reflects the challenges you’re dealing with on the ground.
+
+Explore the newly expanded AI Security Learning Path on the LMS
+
+Once you’ve had a chance to check out the new courses, join the conversation below:
+
+What is the #1 AI security challenge keeping your team up at night right now? (Is it shadow AI discovery, data leakage via prompts, runtime API security, or endpoint SLMs?)
+
+If you already finished Fundamentals of AI (EDU-110) and Fundamentals of AI Security (EDU-111), which newly added course are you diving into first?
+
+What specific hands-on lab scenario would you like to see us build into future workshops?
+
+Drop your thoughts, questions, and feedback in the comments. Let’s build the future of secure AI together!
 
 Associated Tags
 

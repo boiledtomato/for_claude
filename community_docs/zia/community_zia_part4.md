@@ -1,8 +1,8 @@
 # Zscaler Zenith Community — ZIA — Internet & SaaS (part 4)
 
 Source: https://community.zscaler.com
-Generated: 2026-12-14 19:56 UTC
-Posts in this file: 183
+Generated: 2026-12-21 11:05 UTC
+Posts in this file: 184
 
 > これはユーザー投稿のコミュニティフォーラムの内容であり、Zscaler の公式ドキュメントではない。
 
@@ -25429,19 +25429,19 @@ E911 and zScaler
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000cEWWN0A4/zdta-exam-prep-help-needed","lastmod":"2026-09-18T02:01:05.000Z","id":"0D5PJ00000cEWWN0A4"} -->
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000cEWWN0A4/zdta-exam-prep-help-needed","lastmod":"2026-12-15T04:00:24.000Z","id":"0D5PJ00000cEWWN0A4"} -->
 ## ZDTA Exam Prep - Help Needed
 
 - Source: https://community.zscaler.com/s/question/0D5PJ00000cEWWN0A4/zdta-exam-prep-help-needed
 - Type: Q&A
-- Last activity: 2026-09-18T02:01:05.000Z
+- Last activity: 2026-12-15T04:00:24.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 Certification
 
 stephanieculver
 
-(Customer) asked a question.
+(Prospect) asked a question
 
 August 1, 2025 at 5:04 AM
 
@@ -25469,15 +25469,11 @@ I’m serious about preparing effectively, so any guidance, whether it’s about
 
 Certification
 
-2 answers
-
-1.2K views
-
 Ramesh Mani
 
 (Partner)
 
-a year ago
+1y ago
 
 You will have a blueprint for ZTDA certification when you enroll it. That will help you to see the exact quantification for each topic within Zscaler ZTDA Syllabus
 
@@ -25485,13 +25481,9 @@ Jerry P. Gurrea
 
 (Customer)
 
-9 months ago
+1y ago
 
 I passed it last year and eLearning help me a lot. Answer all those quizzes until you are 100% confident. Doing the eLabs is a good memory retaining tool but best of all is your access to ZPA, ZIA and ZDX and understanding how all components work.
-
-1 like
-
-Log In to Answer
 
 Associated Tags
 
@@ -25519,9 +25511,9 @@ Certification
 
 User16739629112679781823
 
-1,247
+1,446
 
-1247 Views
+1446 Views
 
 0 Likes
 
@@ -42365,4 +42357,235 @@ FAQ
 Copyright 2008-2026 Zscaler
 
 SSM Agent in AWS
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000018JW2Y0AW/gen-ai-prompt-logs-empty-since-end-of-october","lastmod":"2026-12-18T04:01:14.000Z","id":"0D5PJ000018JW2Y0AW"} -->
+## Gen AI prompt logs empty since end of October
+
+- Source: https://community.zscaler.com/s/question/0D5PJ000018JW2Y0AW/gen-ai-prompt-logs-empty-since-end-of-october
+- Type: Q&A
+- Last activity: 2026-12-18T04:01:14.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+ZIA - SSL Inspection
+
+Mohan M
+
+(Partner) asked a question
+
+December 17, 2026 at 2:58 PM
+
+Gen AI prompt logs empty since end of October
+
+Hi all,
+
+We have the
+
+Platform bundle licence
+
+with the
+
+Gen AI Security add-ons for data classification and prompt classification
+
+Prompt visibility worked as expected at first. We could see the prompts users submitted across all Gen AI applications.
+
+Since
+
+late October
+
+, however, the prompt logs have been
+
+empty
+
+, even though Gen AI traffic is still being seen. TAC has confirmed this is a
+
+known issue (ESR-3233, Prompt Inspection Visibility)
+
+, but they can't give an estimated time to resolution yet.
+
+Is anyone else seeing the same behaviour? It would help to know:
+
+whether you've seen the same issue since around the same time;
+
+whether you've found a workaround or partial fix;
+
+whether you've had any update or timeline from Zscaler on ESR-3233.
+
+Thanks in advance.
+
+ZIA - SSL Inspection
+
+cdobol
+
+(Customer)
+
+7h ago
+
+I have seen this behavior with Microsoft Copilot, but not others.  I worked with Zscaler and the Copilot prompt capture is resolved as of now.   Which GenAI site is not capturing prompts for you?
+
+Associated Tags
+
+ssl
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+11/29/2021
+
+at
+
+07:54 PM
+
+Youtube Restricted Mode Bypass Safe Search
+
+ZIA - SSL Inspection
+
+JonM
+
+8 Views
+
+1 Like
+
+5 Comments
+
+11/24/2021
+
+at
+
+06:09 AM
+
+Reflection time of SSL inspection exclusion settings
+
+ZIA - SSL Inspection
+
+Nyajima
+
+4 Views
+
+0 Likes
+
+1 Comment
+
+4/26/2024
+
+at
+
+02:39 PM
+
+End User Notifcation - Submit To Security Cloud option
+
+ZIA - SSL Inspection
+
+citrus3118
+
+458
+
+458 Views
+
+0 Likes
+
+1 Comment
+
+8/21/2024
+
+at
+
+08:06 PM
+
+StackHawk with Zscaler SSL Inspection
+
+ZIA - SSL Inspection
+
+User16182582818315999266
+
+737
+
+737 Views
+
+0 Likes
+
+4 Comments
+
+3/10/2025
+
+at
+
+12:22 AM
+
+Reputation Block policy
+
+ZIA - SSL Inspection
+
+JM
+
+589
+
+589 Views
+
+0 Likes
+
+2 Comments
+
+See More >>
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Gen AI prompt logs empty since end of October
 <!-- /ZS-POST -->

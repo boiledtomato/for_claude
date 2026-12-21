@@ -1,7 +1,7 @@
 # Zscaler Zenith Community — Platform / 認証 / 管理 / ログ (part 2)
 
 Source: https://community.zscaler.com
-Generated: 2026-12-14 19:56 UTC
+Generated: 2026-12-21 11:05 UTC
 Posts in this file: 143
 
 > これはユーザー投稿のコミュニティフォーラムの内容であり、Zscaler の公式ドキュメントではない。
@@ -21437,37 +21437,33 @@ Logging into remote domain-joined laptop after Windows password change
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000vxh7E0AQ/zdte-practice-exam","lastmod":"2026-06-30T18:57:43.000Z","id":"0D5PJ00000vxh7E0AQ"} -->
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000vxh7E0AQ/zdte-practice-exam","lastmod":"2026-12-15T04:00:24.000Z","id":"0D5PJ00000vxh7E0AQ"} -->
 ## ZDTE Practice Exam
 
 - Source: https://community.zscaler.com/s/question/0D5PJ00000vxh7E0AQ/zdte-practice-exam
 - Type: Q&A
-- Last activity: 2026-06-30T18:57:43.000Z
+- Last activity: 2026-12-15T04:00:24.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 Certification
 
 JohnBuxbaum
 
-(Customer) asked a question.
+(Prospect) asked a question
 
 June 4, 2026 at 11:39 PM
 
 ZDTE Practice Exam
 
-Has anyone who has taken the new ZDTE exam also used the Practice Exam? Is the practice exam truly indicative to the type of questions/format of the new exam? I would 'assume' so but you know how that goes
+Has anyone who has taken the new ZDTE exam also used the Practice Exam?  Is the practice exam truly indicative to the type of questions/format of the new exam? I would 'assume' so but you know how that goes
 
 Certification
-
-3 answers
-
-596 views
 
 User16884610075752258444
 
 (Customer)
 
-2 months ago
+6 months ago
 
 Hello John,
 
@@ -21475,25 +21471,21 @@ i passed exam in april 10th2026 i recommed u this website
 
 https://www.freecram.com/
 
-1 like
-
 GreatGazoo
 
 (Customer)
 
-23 days ago
+5 months ago
 
 You would think Zscaler would do a better job for learning their product, right?
 
 JohnBuxbaum
 
-(Customer)
+(Prospect)
 
-23 days ago
+5 months ago
 
 They have done an excellent job of improving the training and especially the test. I took the first public version of the ZDTE test and it was lacking. The latest version was on target.
-
-Log In to Answer
 
 Associated Tags
 
@@ -21521,9 +21513,9 @@ Certification
 
 User16739629112679781823
 
-1,209
+1,418
 
-1209 Views
+1418 Views
 
 0 Likes
 
@@ -24761,12 +24753,12 @@ ZAB for user provisioning and Hosted DB for authentication
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000017BUY20AO/not-able-to-login-for-the-certification-program","lastmod":"2026-12-02T20:19:42.000Z","id":"0D5PJ000017BUY20AO"} -->
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000017BUY20AO/not-able-to-login-for-the-certification-program","lastmod":"2026-12-16T17:41:18.000Z","id":"0D5PJ000017BUY20AO"} -->
 ## Not able to login for the certification program
 
 - Source: https://community.zscaler.com/s/question/0D5PJ000017BUY20AO/not-able-to-login-for-the-certification-program
 - Type: Q&A
-- Last activity: 2026-12-02T20:19:42.000Z
+- Last activity: 2026-12-16T17:41:18.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 Certification
@@ -24775,13 +24767,35 @@ sankthakare
 
 (Partner) asked a question
 
-18h ago
+November 27, 2026 at 2:29 PM
 
 Not able to login for the certification program
 
 Im not able to login for the certification program. Im getting SSO error while accesing the certification portal.
 
 Certification
+
+Chris Henson
+
+(Employee)
+
+11 days ago
+
+Hi - You can definitely try an 'incognito' browser session - I've seen that fix this issue Alternatively, if you are talking about our portal
+
+https://zscaleracademyhub.zscaler.com/
+
+you can email
+
+training@zscaler.com
+
+and
+
+certification@zscaler.com
+
+for help
+
+with gratitude, Chris
 
 Associated Tags
 
@@ -24809,9 +24823,9 @@ Certification
 
 User16739629112679781823
 
-1,389
+1,424
 
-1389 Views
+1424 Views
 
 0 Likes
 
@@ -24872,12 +24886,12 @@ Not able to login for the certification program
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000017y4Na0AI/zero-trust-branch-licensing","lastmod":"2026-12-11T16:10:30.000Z","id":"0D5PJ000017y4Na0AI"} -->
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000017y4Na0AI/zero-trust-branch-licensing","lastmod":"2026-12-15T15:28:13.000Z","id":"0D5PJ000017y4Na0AI"} -->
 ## Zero Trust branch licensing
 
 - Source: https://community.zscaler.com/s/question/0D5PJ000017y4Na0AI/zero-trust-branch-licensing
 - Type: Q&A
-- Last activity: 2026-12-11T16:10:30.000Z
+- Last activity: 2026-12-15T15:28:13.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 ZPA - Authentication
