@@ -1,16 +1,16 @@
 {
-  "last_updated": "2026-12-20T19:18:24.035849+00:00",
+  "last_updated": "2026-12-21T22:34:59.189265+00:00",
   "total": 150,
   "records": {
     "google.com": {
-      "urlCat": "Web Search",
+      "urlCat": "Computer and Internet Info",
       "cloudApp": "Google Search",
       "cloudAppCat": "Web Search",
       "risk": "low",
       "action": "allow",
       "source": "virustotal",
-      "rawCategory": "search engines and portals",
-      "updated": "2026-12-16T07:19:15.985333+00:00"
+      "rawCategory": "information technology",
+      "updated": "2026-12-21T22:27:14.525962+00:00"
     },
     "google.co.jp": {
       "urlCat": "Web Search",
@@ -60,7 +60,7 @@
       "action": "allow",
       "source": "virustotal",
       "rawCategory": "search engines and portals",
-      "updated": "2026-12-16T07:19:16.229169+00:00"
+      "updated": "2026-12-21T22:27:14.804065+00:00"
     },
     "baidu.com": {
       "urlCat": "Web Search",
@@ -109,8 +109,8 @@
       "risk": "low",
       "action": "allow",
       "source": "virustotal",
-      "rawCategory": "personal network storage and backup",
-      "updated": "2026-12-16T07:19:16.504039+00:00"
+      "rawCategory": "File Sharing/Storage, Productivity Applications (alphaMountain.ai)",
+      "updated": "2026-12-21T22:27:15.189021+00:00"
     },
     "sheets.google.com": {
       "urlCat": "Miscellaneous",
@@ -160,7 +160,7 @@
       "action": "allow",
       "source": "virustotal",
       "rawCategory": "collaboration - office",
-      "updated": "2026-12-16T07:19:16.686862+00:00"
+      "updated": "2026-12-21T22:27:15.713166+00:00"
     },
     "microsoft.com": {
       "urlCat": "Miscellaneous",
@@ -210,7 +210,7 @@
       "action": "allow",
       "source": "virustotal",
       "rawCategory": "collaboration - office",
-      "updated": "2026-12-16T07:20:22.050082+00:00"
+      "updated": "2026-12-21T22:28:21.019979+00:00"
     },
     "skype.com": {
       "urlCat": "Miscellaneous",
@@ -260,7 +260,7 @@
       "action": "allow",
       "source": "virustotal",
       "rawCategory": "web collaboration",
-      "updated": "2026-12-16T07:20:22.373425+00:00"
+      "updated": "2026-12-21T22:28:21.293524+00:00"
     },
     "gotomeeting.com": {
       "urlCat": "Miscellaneous",
@@ -310,7 +310,7 @@
       "action": "caution",
       "source": "virustotal",
       "rawCategory": "text and media messaging",
-      "updated": "2026-12-16T07:20:22.688591+00:00"
+      "updated": "2026-12-21T22:28:21.523783+00:00"
     },
     "line.me": {
       "urlCat": "Online Shopping",
@@ -359,8 +359,8 @@
       "risk": "low",
       "action": "allow",
       "source": "virustotal",
-      "rawCategory": "",
-      "updated": "2026-12-16T07:20:23.143188+00:00"
+      "rawCategory": "social web - twitter",
+      "updated": "2026-12-21T22:28:21.762469+00:00"
     },
     "x.com": {
       "urlCat": "Miscellaneous",
@@ -410,7 +410,7 @@
       "action": "caution",
       "source": "virustotal",
       "rawCategory": "social networking",
-      "updated": "2026-12-16T07:21:28.410071+00:00"
+      "updated": "2026-12-21T22:29:27.046687+00:00"
     },
     "reddit.com": {
       "urlCat": "Miscellaneous",
@@ -460,7 +460,7 @@
       "action": "allow",
       "source": "virustotal",
       "rawCategory": "social web - youtube",
-      "updated": "2026-12-16T07:21:28.611080+00:00"
+      "updated": "2026-12-21T22:29:27.298469+00:00"
     },
     "netflix.com": {
       "urlCat": "Streaming Media",
@@ -509,8 +509,8 @@
       "risk": "medium",
       "action": "caution",
       "source": "virustotal",
-      "rawCategory": "streaming media",
-      "updated": "2026-12-16T07:21:28.843120+00:00"
+      "rawCategory": "internet radio and tv",
+      "updated": "2026-12-21T22:29:27.569214+00:00"
     },
     "vimeo.com": {
       "urlCat": "Miscellaneous",
@@ -560,7 +560,7 @@
       "action": "allow",
       "source": "virustotal",
       "rawCategory": "personal network storage and backup",
-      "updated": "2026-12-16T07:21:29.132547+00:00"
+      "updated": "2026-12-21T22:29:27.883256+00:00"
     },
     "box.com": {
       "urlCat": "Miscellaneous",
@@ -610,7 +610,7 @@
       "action": "allow",
       "source": "virustotal",
       "rawCategory": "shopping",
-      "updated": "2026-12-16T07:22:34.335618+00:00"
+      "updated": "2026-12-21T22:30:33.218585+00:00"
     },
     "amazon.co.jp": {
       "urlCat": "Online Shopping",
@@ -653,14 +653,14 @@
       "updated": "2026-12-20T19:13:59.380207+00:00"
     },
     "mercari.com": {
-      "urlCat": "Miscellaneous",
+      "urlCat": "Online Shopping",
       "cloudApp": "Mercari",
       "cloudAppCat": "E-commerce",
       "risk": "low",
       "action": "allow",
       "source": "virustotal",
-      "rawCategory": "",
-      "updated": "2026-12-16T07:22:34.639505+00:00"
+      "rawCategory": "shopping",
+      "updated": "2026-12-21T22:30:33.526594+00:00"
     },
     "alibaba.com": {
       "urlCat": "Online Shopping",
@@ -710,7 +710,7 @@
       "action": "allow",
       "source": "virustotal",
       "rawCategory": "news and media",
-      "updated": "2026-12-16T07:22:34.865775+00:00"
+      "updated": "2026-12-21T22:30:33.805382+00:00"
     },
     "nytimes.com": {
       "urlCat": "News and Media",
@@ -753,14 +753,14 @@
       "updated": "2026-12-20T19:14:00.062220+00:00"
     },
     "nikkei.com": {
-      "urlCat": "Miscellaneous",
+      "urlCat": "News and Media",
       "cloudApp": "日本経済新聞",
       "cloudAppCat": "News",
       "risk": "low",
       "action": "allow",
       "source": "virustotal",
-      "rawCategory": "",
-      "updated": "2026-12-16T07:22:35.212600+00:00"
+      "rawCategory": "news and media",
+      "updated": "2026-12-21T22:30:34.068862+00:00"
     },
     "asahi.com": {
       "urlCat": "Miscellaneous",
@@ -803,14 +803,14 @@
       "updated": "2026-12-20T19:14:00.291321+00:00"
     },
     "nhk.jp": {
-      "urlCat": "Miscellaneous",
+      "urlCat": "News and Media",
       "cloudApp": "NHK",
       "cloudAppCat": "News",
       "risk": "low",
       "action": "allow",
       "source": "virustotal",
-      "rawCategory": "",
-      "updated": "2026-12-16T07:23:40.439279+00:00"
+      "rawCategory": "news and media",
+      "updated": "2026-12-21T22:31:39.809715+00:00"
     },
     "itmedia.co.jp": {
       "urlCat": "Computer and Internet Info",
@@ -860,7 +860,7 @@
       "action": "allow",
       "source": "virustotal",
       "rawCategory": "cryptocurrency",
-      "updated": "2026-12-16T07:23:40.675285+00:00"
+      "updated": "2026-12-21T22:31:40.046051+00:00"
     },
     "binance.com": {
       "urlCat": "Miscellaneous",
@@ -910,7 +910,7 @@
       "action": "allow",
       "source": "virustotal",
       "rawCategory": "information technology",
-      "updated": "2026-12-16T07:23:40.983282+00:00"
+      "updated": "2026-12-21T22:31:40.898035+00:00"
     },
     "bitbucket.org": {
       "urlCat": "Miscellaneous",
@@ -960,7 +960,7 @@
       "action": "allow",
       "source": "virustotal",
       "rawCategory": "information technology",
-      "updated": "2026-12-16T07:23:41.234948+00:00"
+      "updated": "2026-12-21T22:31:41.178430+00:00"
     },
     "vercel.com": {
       "urlCat": "Computer and Internet Info",
@@ -1010,7 +1010,7 @@
       "action": "allow",
       "source": "virustotal",
       "rawCategory": "web collaboration",
-      "updated": "2026-12-16T07:24:46.481995+00:00"
+      "updated": "2026-12-21T22:32:46.429572+00:00"
     },
     "canva.com": {
       "urlCat": "Business and Economy",
@@ -1053,14 +1053,14 @@
       "updated": "2026-12-20T19:16:11.485746+00:00"
     },
     "servicenow.com": {
-      "urlCat": "Computer and Internet Info",
+      "urlCat": "Miscellaneous",
       "cloudApp": "ServiceNow",
       "cloudAppCat": "ITSM/Project Management",
       "risk": "low",
       "action": "allow",
       "source": "virustotal",
-      "rawCategory": "information technology",
-      "updated": "2026-12-16T07:24:46.848672+00:00"
+      "rawCategory": "",
+      "updated": "2026-12-21T22:32:46.698582+00:00"
     },
     "workday.com": {
       "urlCat": "Business and Economy",
@@ -1103,14 +1103,14 @@
       "updated": "2026-12-20T19:16:11.899840+00:00"
     },
     "jira.com": {
-      "urlCat": "Miscellaneous",
+      "urlCat": "Computer and Internet Info",
       "cloudApp": "Jira",
       "cloudAppCat": "ITSM/Project Management",
       "risk": "low",
       "action": "allow",
       "source": "virustotal",
-      "rawCategory": "",
-      "updated": "2026-12-16T07:24:47.142713+00:00"
+      "rawCategory": "information technology",
+      "updated": "2026-12-21T22:32:47.085310+00:00"
     },
     "trello.com": {
       "urlCat": "Miscellaneous",
@@ -1160,7 +1160,7 @@
       "action": "allow",
       "source": "virustotal",
       "rawCategory": "generative ai - text and code",
-      "updated": "2026-12-16T07:24:47.386096+00:00"
+      "updated": "2026-12-21T22:32:47.340782+00:00"
     },
     "chatgpt.com": {
       "urlCat": "Miscellaneous",
@@ -1210,7 +1210,7 @@
       "action": "allow",
       "source": "virustotal",
       "rawCategory": "business and economy",
-      "updated": "2026-12-16T07:25:52.599242+00:00"
+      "updated": "2026-12-21T22:33:52.656730+00:00"
     },
     "zscalerone.net": {
       "urlCat": "Miscellaneous",
@@ -1260,7 +1260,7 @@
       "action": "allow",
       "source": "virustotal",
       "rawCategory": "hosted business applications",
-      "updated": "2026-12-16T07:25:52.828079+00:00"
+      "updated": "2026-12-21T22:33:52.989604+00:00"
     },
     "steampowered.com": {
       "urlCat": "Games",
@@ -1310,7 +1310,7 @@
       "action": "caution",
       "source": "virustotal",
       "rawCategory": "games",
-      "updated": "2026-12-16T07:25:53.050540+00:00"
+      "updated": "2026-12-21T22:33:53.232545+00:00"
     },
     "nintendo.com": {
       "urlCat": "Games",
@@ -1360,7 +1360,7 @@
       "action": "allow",
       "source": "virustotal",
       "rawCategory": "educational institutions",
-      "updated": "2026-12-16T07:25:53.326468+00:00"
+      "updated": "2026-12-21T22:33:53.598399+00:00"
     },
     "wikipedia.org": {
       "urlCat": "Education",
@@ -1410,7 +1410,7 @@
       "action": "allow",
       "source": "virustotal",
       "rawCategory": "travel",
-      "updated": "2026-12-16T07:26:58.585718+00:00"
+      "updated": "2026-12-21T22:34:58.924585+00:00"
     },
     "tripadvisor.com": {
       "urlCat": "Travel",
@@ -1460,7 +1460,7 @@
       "action": "allow",
       "source": "virustotal",
       "rawCategory": "news and media",
-      "updated": "2026-12-16T07:26:58.840108+00:00"
+      "updated": "2026-12-21T22:34:59.189176+00:00"
     },
     "substack.com": {
       "urlCat": "Business and Economy",
