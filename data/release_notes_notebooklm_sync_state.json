@@ -231,7 +231,13 @@
    "rel": "2026-12-18/Zscaler_release_20261212-20261218.md",
    "sha256": "8cfdfbefd2d2c43c1c910f9486ef529abfbe4376ffc05af7cbd592971edfa784",
    "source_id": "eea9b9d5-643a-4a18-941b-3382abff0586"
+  },
+  "Zscaler_release_20261219-20261225.md": {
+   "added_at": "2026-12-25T02:54:19Z",
+   "rel": "2026-12-25/Zscaler_release_20261219-20261225.md",
+   "sha256": "128784c92266a107c343b0f54b31c7d7562890057fbe0da61ed85ab101684eaf",
+   "source_id": "2ed829ea-1ed1-41c6-ab24-94073340eaa3"
   }
  },
- "synced_at": "2026-12-18T01:56:50Z"
+ "synced_at": "2026-12-25T02:54:19Z"
 }
