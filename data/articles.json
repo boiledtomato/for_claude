@@ -1,5 +1,16 @@
 {
-  "last_updated": "2026-12-24T04:30:28Z",
-  "total": 0,
-  "articles": []
+  "last_updated": "2026-12-25T04:09:28Z",
+  "total": 1,
+  "articles": [
+    {
+      "id": "7aaba85543a350f3",
+      "title": "Cybercriminals find new ways to weaponize AI in Android malware",
+      "url": "https://www.helpnetsecurity.com/2026/12/24/zscaler-ai-powered-android-malware-report/",
+      "summary": "Cybercriminals are integrating AI into Android malware, extending its use beyond code generation to malware distribution and control of infected devices, according to Zscaler’s ThreatLabz 2026 Mobile Report. Nearly 22 million Android malware transactions were blocked through the company&#8217;s cloud infrastructure between September 2025 and August 2026. From fixed instructions to AI-driven action",
+      "date": "2026-12-24T06:00:09Z",
+      "source": "Help Net Security",
+      "category": "industry_news",
+      "tags": []
+    }
+  ]
 }
