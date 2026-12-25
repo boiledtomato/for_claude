@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-24T20:38:26.643791+00:00",
+  "last_updated": "2026-12-25T20:35:56.360676+00:00",
   "total": 150,
   "records": {
     "google.com": {
@@ -50,7 +50,7 @@
       "action": "allow",
       "source": "virustotal",
       "rawCategory": "search engines and portals",
-      "updated": "2026-12-20T19:10:41.178073+00:00"
+      "updated": "2026-12-25T20:28:11.403855+00:00"
     },
     "duckduckgo.com": {
       "urlCat": "Web Search",
@@ -100,7 +100,7 @@
       "action": "allow",
       "source": "virustotal",
       "rawCategory": "personal network storage and backup",
-      "updated": "2026-12-20T19:10:41.421514+00:00"
+      "updated": "2026-12-25T20:28:11.608887+00:00"
     },
     "docs.google.com": {
       "urlCat": "Miscellaneous",
@@ -150,7 +150,7 @@
       "action": "allow",
       "source": "virustotal",
       "rawCategory": "hosted business applications",
-      "updated": "2026-12-20T19:10:41.679225+00:00"
+      "updated": "2026-12-25T20:28:11.992085+00:00"
     },
     "office.com": {
       "urlCat": "Miscellaneous",
@@ -200,7 +200,7 @@
       "action": "allow",
       "source": "virustotal",
       "rawCategory": "",
-      "updated": "2026-12-20T19:10:41.911867+00:00"
+      "updated": "2026-12-25T20:28:12.257428+00:00"
     },
     "teams.microsoft.com": {
       "urlCat": "Miscellaneous",
@@ -250,7 +250,7 @@
       "action": "allow",
       "source": "virustotal",
       "rawCategory": "web collaboration",
-      "updated": "2026-12-20T19:11:47.109803+00:00"
+      "updated": "2026-12-25T20:29:17.556335+00:00"
     },
     "webex.com": {
       "urlCat": "Miscellaneous",
@@ -293,14 +293,14 @@
       "updated": "2026-12-24T20:31:50.136752+00:00"
     },
     "telegram.org": {
-      "urlCat": "Miscellaneous",
+      "urlCat": "Instant Messaging",
       "cloudApp": "Telegram",
       "cloudAppCat": "Communication",
       "risk": "low",
       "action": "allow",
       "source": "virustotal",
-      "rawCategory": "",
-      "updated": "2026-12-20T19:11:47.331597+00:00"
+      "rawCategory": "instant messaging",
+      "updated": "2026-12-25T20:29:17.794698+00:00"
     },
     "signal.org": {
       "urlCat": "Miscellaneous",
@@ -350,7 +350,7 @@
       "action": "caution",
       "source": "virustotal",
       "rawCategory": "social networking",
-      "updated": "2026-12-20T19:11:47.679936+00:00"
+      "updated": "2026-12-25T20:29:18.077896+00:00"
     },
     "twitter.com": {
       "urlCat": "Miscellaneous",
@@ -400,7 +400,7 @@
       "action": "allow",
       "source": "virustotal",
       "rawCategory": "text and media messaging",
-      "updated": "2026-12-20T19:11:47.915091+00:00"
+      "updated": "2026-12-25T20:29:18.559114+00:00"
     },
     "pinterest.com": {
       "urlCat": "Social Networking",
@@ -450,7 +450,7 @@
       "action": "caution",
       "source": "virustotal",
       "rawCategory": "social networking",
-      "updated": "2026-12-20T19:12:53.214869+00:00"
+      "updated": "2026-12-25T20:30:23.922564+00:00"
     },
     "youtube.com": {
       "urlCat": "Miscellaneous",
@@ -500,7 +500,7 @@
       "action": "caution",
       "source": "virustotal",
       "rawCategory": "streaming media",
-      "updated": "2026-12-20T19:12:53.477261+00:00"
+      "updated": "2026-12-25T20:30:24.168731+00:00"
     },
     "twitch.tv": {
       "urlCat": "Streaming Media",
@@ -543,14 +543,14 @@
       "updated": "2026-12-24T20:32:56.387615+00:00"
     },
     "abema.tv": {
-      "urlCat": "Streaming Media",
+      "urlCat": "Miscellaneous",
       "cloudApp": "ABEMA",
       "cloudAppCat": "Video Streaming",
-      "risk": "medium",
-      "action": "caution",
+      "risk": "low",
+      "action": "allow",
       "source": "virustotal",
-      "rawCategory": "streaming media",
-      "updated": "2026-12-20T19:12:53.781276+00:00"
+      "rawCategory": "",
+      "updated": "2026-12-25T20:30:24.594135+00:00"
     },
     "dropbox.com": {
       "urlCat": "Miscellaneous",
@@ -599,8 +599,8 @@
       "risk": "low",
       "action": "allow",
       "source": "virustotal",
-      "rawCategory": "",
-      "updated": "2026-12-20T19:12:53.993087+00:00"
+      "rawCategory": "personal network storage and backup",
+      "updated": "2026-12-25T20:30:24.834384+00:00"
     },
     "amazon.com": {
       "urlCat": "Online Shopping",
@@ -643,14 +643,14 @@
       "updated": "2026-12-24T20:34:01.900815+00:00"
     },
     "rakuten.co.jp": {
-      "urlCat": "Online Shopping",
+      "urlCat": "Miscellaneous",
       "cloudApp": "楽天市場",
       "cloudAppCat": "E-commerce",
       "risk": "low",
       "action": "allow",
       "source": "virustotal",
-      "rawCategory": "shopping",
-      "updated": "2026-12-20T19:13:59.380207+00:00"
+      "rawCategory": "",
+      "updated": "2026-12-25T20:31:30.071695+00:00"
     },
     "mercari.com": {
       "urlCat": "Online Shopping",
@@ -700,7 +700,7 @@
       "action": "allow",
       "source": "virustotal",
       "rawCategory": "news and media",
-      "updated": "2026-12-20T19:13:59.840469+00:00"
+      "updated": "2026-12-25T20:31:30.356514+00:00"
     },
     "reuters.com": {
       "urlCat": "News and Media",
@@ -743,14 +743,14 @@
       "updated": "2026-12-24T20:34:02.635616+00:00"
     },
     "wired.com": {
-      "urlCat": "News and Media",
+      "urlCat": "Miscellaneous",
       "cloudApp": "WIRED",
       "cloudAppCat": "News",
       "risk": "low",
       "action": "allow",
       "source": "virustotal",
-      "rawCategory": "news and media",
-      "updated": "2026-12-20T19:14:00.062220+00:00"
+      "rawCategory": "",
+      "updated": "2026-12-25T20:31:30.719546+00:00"
     },
     "nikkei.com": {
       "urlCat": "News and Media",
@@ -800,7 +800,7 @@
       "action": "allow",
       "source": "virustotal",
       "rawCategory": "",
-      "updated": "2026-12-20T19:14:00.291321+00:00"
+      "updated": "2026-12-25T20:31:31.386957+00:00"
     },
     "nhk.jp": {
       "urlCat": "News and Media",
@@ -850,7 +850,7 @@
       "action": "allow",
       "source": "virustotal",
       "rawCategory": "financial data and services",
-      "updated": "2026-12-20T19:15:05.485163+00:00"
+      "updated": "2026-12-25T20:32:36.644978+00:00"
     },
     "coinbase.com": {
       "urlCat": "Finance",
@@ -900,7 +900,7 @@
       "action": "allow",
       "source": "virustotal",
       "rawCategory": "information technology",
-      "updated": "2026-12-20T19:15:05.824482+00:00"
+      "updated": "2026-12-25T20:32:36.916797+00:00"
     },
     "gitlab.com": {
       "urlCat": "Computer and Internet Info",
@@ -950,7 +950,7 @@
       "action": "allow",
       "source": "virustotal",
       "rawCategory": "information technology",
-      "updated": "2026-12-20T19:15:06.044395+00:00"
+      "updated": "2026-12-25T20:32:37.590674+00:00"
     },
     "cloudflare.com": {
       "urlCat": "Computer and Internet Info",
@@ -1000,7 +1000,7 @@
       "action": "allow",
       "source": "virustotal",
       "rawCategory": "information technology",
-      "updated": "2026-12-20T19:15:06.264600+00:00"
+      "updated": "2026-12-25T20:32:37.826412+00:00"
     },
     "figma.com": {
       "urlCat": "Miscellaneous",
@@ -1050,7 +1050,7 @@
       "action": "allow",
       "source": "virustotal",
       "rawCategory": "",
-      "updated": "2026-12-20T19:16:11.485746+00:00"
+      "updated": "2026-12-25T20:33:43.356601+00:00"
     },
     "servicenow.com": {
       "urlCat": "Miscellaneous",
@@ -1100,7 +1100,7 @@
       "action": "allow",
       "source": "virustotal",
       "rawCategory": "hosted business applications",
-      "updated": "2026-12-20T19:16:11.899840+00:00"
+      "updated": "2026-12-25T20:33:43.624417+00:00"
     },
     "jira.com": {
       "urlCat": "Computer and Internet Info",
@@ -1150,7 +1150,7 @@
       "action": "allow",
       "source": "virustotal",
       "rawCategory": "generative ai - text and code",
-      "updated": "2026-12-20T19:16:12.145111+00:00"
+      "updated": "2026-12-25T20:33:43.950881+00:00"
     },
     "openai.com": {
       "urlCat": "Miscellaneous",
@@ -1196,11 +1196,11 @@
       "urlCat": "Miscellaneous",
       "cloudApp": "Hugging Face",
       "cloudAppCat": "AI/ML Services",
-      "risk": "medium",
-      "action": "caution",
+      "risk": "low",
+      "action": "allow",
       "source": "virustotal",
-      "rawCategory": "generative ai - text and code",
-      "updated": "2026-12-20T19:16:12.459751+00:00"
+      "rawCategory": "",
+      "updated": "2026-12-25T20:33:44.412338+00:00"
     },
     "zscaler.com": {
       "urlCat": "Business and Economy",
@@ -1250,7 +1250,7 @@
       "action": "allow",
       "source": "virustotal",
       "rawCategory": "information technology",
-      "updated": "2026-12-20T19:17:17.800944+00:00"
+      "updated": "2026-12-25T20:34:49.783198+00:00"
     },
     "okta.com": {
       "urlCat": "Business and Economy",
@@ -1300,7 +1300,7 @@
       "action": "caution",
       "source": "virustotal",
       "rawCategory": "games",
-      "updated": "2026-12-20T19:17:17.999251+00:00"
+      "updated": "2026-12-25T20:34:50.062965+00:00"
     },
     "xbox.com": {
       "urlCat": "Games",
@@ -1350,7 +1350,7 @@
       "action": "allow",
       "source": "virustotal",
       "rawCategory": "",
-      "updated": "2026-12-20T19:17:18.356537+00:00"
+      "updated": "2026-12-25T20:34:50.481156+00:00"
     },
     "khanacademy.org": {
       "urlCat": "Education",
@@ -1400,7 +1400,7 @@
       "action": "allow",
       "source": "virustotal",
       "rawCategory": "travel",
-      "updated": "2026-12-20T19:17:18.566734+00:00"
+      "updated": "2026-12-25T20:34:50.747867+00:00"
     },
     "airbnb.com": {
       "urlCat": "Travel",
@@ -1450,7 +1450,7 @@
       "action": "allow",
       "source": "virustotal",
       "rawCategory": "information technology",
-      "updated": "2026-12-20T19:18:23.781150+00:00"
+      "updated": "2026-12-25T20:35:56.013644+00:00"
     },
     "medium.com": {
       "urlCat": "News and Media",
@@ -1500,7 +1500,7 @@
       "action": "allow",
       "source": "virustotal",
       "rawCategory": "",
-      "updated": "2026-12-20T19:18:24.035760+00:00"
+      "updated": "2026-12-25T20:35:56.360591+00:00"
     }
   }
 }
