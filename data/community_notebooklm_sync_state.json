@@ -49,26 +49,26 @@
   "community_zcc_part1.md": {
    "added_at": "2026-10-05T10:51:09Z",
    "rel": "zcc/community_zcc_part1.md",
-   "sha256": "48116fbaa9a33c7afac746f60a0f22562e3038d509b33c09d8a58ae1fdd50ee0",
-   "source_id": "fc8d0c76-2d40-4833-b844-d2b10aea4ae8"
+   "sha256": "713f10a2fa9ff4126ff0c1dbac03457b57ccaa712bbcdab2b3b1010f9b497a3b",
+   "source_id": "02b7f997-007c-43e1-a7d3-6c70f121b5d7"
   },
   "community_zcc_part2.md": {
    "added_at": "2026-10-05T10:51:42Z",
    "rel": "zcc/community_zcc_part2.md",
-   "sha256": "795cffbb0ccae4d3f102a32b61c38063193b48196ff947d1f22b8f3ee45c7559",
-   "source_id": "c7691a45-9a4e-44eb-b54b-c89238989fa0"
+   "sha256": "702436026a789c9449c26a2bbb3782773a39cab89b3ef4167056451e148c9f02",
+   "source_id": "8341a6a9-8d4b-4f47-9f8b-1b634bab4703"
   },
   "community_zcc_part3.md": {
    "added_at": "2026-10-05T10:52:15Z",
    "rel": "zcc/community_zcc_part3.md",
-   "sha256": "2ab51957a015b52855a67f85fd7a671b4c82b85bb63f2c9a96d2a0e13120ca3c",
-   "source_id": "15c5a324-e686-478d-baed-42351bc561c2"
+   "sha256": "0bd028f951508eb187b11f13fb139c5e31f82cb0398b76fc3f46214d9b281c4d",
+   "source_id": "83d3af9e-c433-40c2-b8ca-0de766106a98"
   },
   "community_zcc_part4.md": {
    "added_at": "2026-10-05T10:52:29Z",
    "rel": "zcc/community_zcc_part4.md",
-   "sha256": "7e2c0d675da8352bbb6ead96d5a64a032aeae2011bafa2e15d88dc2126519880",
-   "source_id": "4c392fd2-4855-4988-852b-e29915356e8d"
+   "sha256": "4bdf1181d6822da814cd930480833410dadad809212d7529263882ab61cd9ca1",
+   "source_id": "2e305e1a-c337-4e27-b73e-e258eb5b1584"
   },
   "community_zdx_part1.md": {
    "added_at": "2026-10-12T11:20:54Z",
@@ -103,15 +103,15 @@
   "community_zpa_part1.md": {
    "added_at": "2026-10-19T09:23:07Z",
    "rel": "zpa/community_zpa_part1.md",
-   "sha256": "de75847399611af68b7d2e66576c6595faf90c13e24b8851740058183378c448",
-   "source_id": "740b26ca-cedf-4750-9762-3e82b0055cb0"
+   "sha256": "88703bb920a7a2c1e9796d8b47fcbbfc2891ddab457974b6a3b0318a2b2f2297",
+   "source_id": "a6123d13-4599-4701-9726-86cb45af962f"
   },
   "community_zpa_part2.md": {
    "added_at": "2026-12-14T20:01:44Z",
    "rel": "zpa/community_zpa_part2.md",
-   "sha256": "f21e98610b62c0a73d5853b1256c2cfdc6fa661d3042e33d8f4b7abee93b9671",
-   "source_id": "894d2d5c-ad05-4f27-9cfd-0b82453aa472"
+   "sha256": "0f0c323659f915bbc7e478a206af39c91cb579be136049ecffe8c4b1508789ec",
+   "source_id": "ee1d4ca8-b163-4d88-b9a6-0bc03784ebed"
   }
  },
- "synced_at": "2026-12-21T11:10:20Z"
+ "synced_at": "2026-12-28T12:20:06Z"
 }
