@@ -1,7 +1,7 @@
 # Zscaler Help — Deployment / Operations / Terms (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-21 09:35 UTC
+Generated: 2026-12-28 10:19 UTC
 Articles in this file: 95
 
 ---
@@ -880,16 +880,16 @@ You acknowledge and agree that it is your responsibility to remove any and all d
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/product-usage-terms/hardware-usage-terms-policy","lastmod":"2026-12-04T08:44Z","nid":"1539906"} -->
+<!-- ZS-ARTICLE {"url":"/product-usage-terms/hardware-usage-terms-policy","lastmod":"2026-12-23T07:54Z","nid":"1539906"} -->
 ## Hardware Usage Terms
 
 - Source: https://help.zscaler.com/product-usage-terms/hardware-usage-terms-policy
 - Product: Product Usage Terms & Policies
 - Path: Product Usage Terms & Policies > Hardware Usage Terms > Hardware Usage Terms
-- Last modified: 2026-12-04T08:44Z
+- Last modified: 2026-12-23T07:54Z
 - Summary: Information about Zscaler Hardware Usage Terms.
 
-If your Order includes Hardware, the following terms apply. For product-specific requirements, refer to the applicable Product-Specific Hardware Terms below.
+If your Order includes Hardware, the following terms apply. These terms do not apply to Zscaler SIMs, which are provided as part of the Zscaler Cellular subscription and governed by the applicable Documentation for Zscaler Cellular. For product-specific requirements, refer to the applicable Product-Specific Hardware Terms below.
 
 ###### 1. Ownership and Use Rights
 
@@ -13407,13 +13407,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-incident-group-mappings","lastmod":"2026-12-20T06:06Z","nid":"1418161"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-incident-group-mappings","lastmod":"2026-12-27T06:06Z","nid":"1418161"} -->
 ## Managing Incident Group Mappings
 
 - Source: https://help.zscaler.com/workflow-automation/managing-incident-group-mappings
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Incident Management > Managing Incident Group Mappings
-- Last modified: 2026-12-20T06:06Z
+- Last modified: 2026-12-27T06:06Z
 - Summary: How to manage incident group mappings in Workflow Automation.
 
 An incident group mapping specifies the incidents that are associated with the incident group. Only admins with full access to Workflow Automation can map the incident groups. Incident groups are mapped to one or more of the attributes available in an incident transaction. These mappings can be simple or more complex to meet your requirements. After incident groups are configured, admins with full access can then assign these incident groups to the admins with restricted access who will be responsible for them. They do these assignments in the Zscaler Admin Console, on the Admin Assignment page. To learn more, see [Managing Admin Assignments](https://help.zscaler.com/workflow-automation/managing-admin-assignments).

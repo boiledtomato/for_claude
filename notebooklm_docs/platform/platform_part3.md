@@ -1,7 +1,7 @@
 # Zscaler Help — Unified Platform / Admin / Logs (part 3)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-21 09:35 UTC
+Generated: 2026-12-28 10:19 UTC
 Articles in this file: 54
 
 ---
@@ -1261,13 +1261,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/using-filters","lastmod":"2026-10-27T21:06Z","nid":"1545251"} -->
+<!-- ZS-ARTICLE {"url":"/unified/using-filters","lastmod":"2026-12-22T03:41Z","nid":"1545251"} -->
 ## Using Filters
 
 - Source: https://help.zscaler.com/unified/using-filters
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Agentic Security Operations Platform Admin Portal Access & Navigation > Using Filters
-- Last modified: 2026-10-27T21:06Z
+- Last modified: 2026-12-22T03:41Z
 - Summary: How to use filters to adjust the displayed data by the relevant scope.
 
 You can use filters to adjust and refine the data displayed across the Agentic Security Operations Platform (Agentic SecOps Platform), from dashboards and reports to entity pages (e.g., [Tickets](https://help.zscaler.com/uvm/about-tickets), [Assets](https://help.zscaler.com/aem/about-assets-aem)). By applying filters, you can focus on specific information relevant to your current task, such as reviewing vulnerabilities on a particular asset, addressing critical policy violations, or identifying high-priority tickets discovered in the last week. This helps security teams efficiently prioritize their workload and focus on the most critical risks in their environment.
@@ -1289,6 +1289,25 @@ To add a filter:
   - Condition
 
 Applying filters adjusts the displayed data to what is included in the filter's scope. This resets when you leave the page. Your applied filters can be saved as a set view. To learn more, see [Creating & Managing Saved Views](https://help.zscaler.com/unified/creating-managing-saved-views).
+
+### Understanding Unresolvable Filters
+
+A filter is unresolvable when its field has no defined [relation](https://help.zscaler.com/unified/adding-and-managing-entities-and-fields#view-entity-relationships) to the [main entity](https://help.zscaler.com/unified/understanding-entity-types) of the data being filtered (e.g., a [report](https://help.zscaler.com/unified/creating-reports#configure-data), [dashboard widget](https://help.zscaler.com/unified/configuring-custom-dashboards#data-tab), or entity page). When a filter can't be applied, the affected data display or filter values don't load and an error message is displayed, and [exports](https://help.zscaler.com/unified/managing-reports) of the affected data fail.
+
+You might encounter an unresolvable filter in the following scenarios:
+
+- A global or contextual filter can't be applied to the data used by a data display (e.g., dashboard widget) or another active filter. For example:
+  - The Finding ID filter can apply to a widget displaying findings data, but not to another widget whose main entity has no defined relation to the Finding ID field (e.g., a widget displaying incident data). See image.
+  - The Finding Is Fixable and Finding Last Seen filters are incompatible with the Alert Sub Type filter because those finding fields have no defined relation to the alert data. See image.
+- [Content permissions](https://help.zscaler.com/unified/creating-managing-content-permissions) can't be applied to the data used by a data display or filter. Content permissions function as filters, since they limit the data you can access, so the same relation requirement applies. For example, a content permission based on a business unit or project field can't be applied to Global Vulnerability data, because global vulnerabilities are publicly disclosed records that aren't specific to your organization and have no defined relation to business unit or project fields. See image.
+
+To resolve the issue:
+
+- Remove or replace the incompatible filter.
+- If you need the filter, change the main entity of the data display (e.g., dashboard widget or report) to an entity that has a relation to the filter's field.
+- For content permission issues, contact an admin who can update the conditions in your content permissions.
+
+If you need help determining which main entity to use, or if a filter is unresolvable for data it should apply to, contact Zscaler Support or your Zscaler Account team.
 
 ## Filtering Repeated Fields
 
@@ -1393,6 +1412,12 @@ Examples:
 [Image: Adding a date selection for filters]
 
 [Image: Adding a condition for a filter]
+
+[Image: Viewing a dashboard widget with an unresolvable Finding ID filter]
+
+[Image: Unresolvable Ticket ID filter]
+
+[Image: Incompatible Filters]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -3494,16 +3519,16 @@ On the **Tenants**tab, you can do the following:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/viewing-zscaler-security-operations-platform-status-board","lastmod":"2026-10-27T21:06Z","nid":"1545258"} -->
+<!-- ZS-ARTICLE {"url":"/unified/viewing-zscaler-security-operations-platform-status-board","lastmod":"2026-12-22T08:53Z","nid":"1545258"} -->
 ## Viewing the Agentic Security Operations Platform Status Board
 
 - Source: https://help.zscaler.com/unified/viewing-zscaler-security-operations-platform-status-board
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Agentic Security Operations Platform Admin Portal Access & Navigation > Viewing the Agentic Security Operations Platform Status Board
-- Last modified: 2026-10-27T21:06Z
+- Last modified: 2026-12-22T08:53Z
 - Summary: How to view information in the Agentic Security Operations Platform (Agentic SecOps Platform) status board.
 
-To view the Agentic Security Operations Platform (Agentic SecOps Platform) status board, refer to the [status page](https://avalorstatus.statuspage.io/). The status board presents historic and current incidents.
+To view the Agentic Security Operations Platform (Agentic SecOps Platform) status board, refer to the [status page](https://trust.zscaler.com/app.avalor.io/cloud-status). The status board presents historic and current incidents.
 
 On the status board, you can perform the following actions:
 

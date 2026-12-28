@@ -1,7 +1,7 @@
 # Zscaler Help — ZPA — Private Access (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-21 09:35 UTC
+Generated: 2026-12-28 10:19 UTC
 Articles in this file: 162
 
 ---
@@ -1374,18 +1374,18 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/about-backup-and-restore","lastmod":"2026-12-09T13:21Z","nid":"1485846"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/about-backup-and-restore","lastmod":"2026-12-23T12:48Z","nid":"1485846"} -->
 ## About Backup and Restore
 
 - Source: https://help.zscaler.com/zpa/about-backup-and-restore
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Administration > Backup & Restore > About Backup and Restore
-- Last modified: 2026-12-09T13:21Z
+- Last modified: 2026-12-23T12:48Z
 - Summary: Information on the backup and restore feature used to create backups of application segments, policies, and configuration settings, as well as information regarding the Backup and Restore page within the Zscaler Admin Console.
 
 This feature and its procedures are in limited availability. To learn more, contact Zscaler Support.
 
-You can create a backup of application segments, policies, and configuration settings, and restore them using a backup. A backup represents the date and time when a backup was created and allows you to restore application segments, policies, and configurations saved at that time. Backups can be automated using schedules or created manually on demand in the Zscaler Admin Console.
+You can create a backup of application segments, policies, and configuration settings. A backup represents the date and time when a backup was created and allows you to restore application segments, policies, and configurations saved at that time. Backups can be automated using schedules or created manually in the Zscaler Admin Console. Backups expire after 10 days.
 
 When you restore application segments, policies, and configuration settings from a backup, it overwrites all your current application segments, policies, and configuration settings, including all the rules and their components. If your current configuration has a component that is not present in the backup, that component is removed when the backup is applied. Therefore, ensure that you review the policies and configurations saved in a backup before restoring them. To learn more, see [Viewing Restore Activities and Restore Reports](https://help.zscaler.com/zpa/viewing-restore-activities-and-restore-reports).
 
@@ -1393,7 +1393,7 @@ Backup and Restore features provide the following benefits and enable you to:
 
 - Create backups to secure your application segments, policies, and configuration settings, and restore them in the event of policy failure, misconfiguration, or undesired outcomes.
 - Schedule automated backups to create backups periodically without manual intervention.
-- Ensure compliance with your organization's Business Continuity Plans and Disaster Recovery Plans.
+- Ensure compliance with your organization's Business Continuity plans and disaster recovery plans.
 
 The service backs up the following policies and configuration settings:
 
@@ -1405,37 +1405,31 @@ The service backs up the following policies and configuration settings:
 You can back up and restore policies and configuration settings in the following scenarios:
 
 - You want to modify your existing configuration, but do not want to commit the change without first having a backup in case the new configuration does not function as intended.
-- You want to schedule backups to ensure the creation of backups periodically without any manual intervention, which helps comply with Business Continuity Plans and Disaster Recovery Plans of your organization.
+- You want to schedule backups to ensure the creation of backups periodically without any manual intervention, which helps comply with Business Continuity plans and disaster recovery plans of your organization.
 
 An organization can have up to 10 backups, including manual and scheduled backups. You can designate one of the backups as the golden backup that allows you to restore the corresponding policies and configurations at any point in time. The golden backup cannot be deleted.
 
 If the number of backups reaches a limit of 10, you cannot add a new backup manually without deleting an existing one. However, during scheduled automatic backups, the oldest backup is removed to create the new one when the limit is exceeded. If the oldest backup is a golden backup, then the next oldest backup is deleted.
 
-Backups expire after 10 days. The following icons are displayed next to the **Backup** **Name**depending on the expiration of the restore point:
-
-- If the backup has expired, the **Restore**action is disabled.
-- If the backup has less than 3 days before expiration, a yellow **Caution**icon ([Image: Caution icon]) is displayed.
-
 ## About the Backup and Restore - Private Access Page
 
-The ability to create, restore, edit, or schedule a backup is not supported if your tenant has Privileged Remote Access (PRA). These actions appear grayed-out on this page. Contact Zscaler Support to disable PRA for your tenant.
+The ability to create, restore, edit, or schedule a backup is not supported if your tenant has Privileged Remote Access (PRA), AppProtection, and Zscaler-managed certificates. These actions appear grayed out on this page. Contact Zscaler Support to disable these features for your tenant.
 
 On the Backup and Restore - Private Access page (Administration > Back Up and Restore > Private Access), you can do the following:
 
-1. [Create a scheduled backup configuration](https://help.zscaler.com/zpa/creating-scheduled-backup-configurations).
-2. [Add a backup manually](https://help.zscaler.com/zpa/adding-backups-manually).
+1. [Create a scheduled backup](https://help.zscaler.com/zpa/creating-scheduled-backup).
+2. [Add a backup](https://help.zscaler.com/zpa/adding-backups-manually).
 3. Filter the information that appears in the table. By default, no filters are applied. To learn more, see [Using Tables](https://help.zscaler.com/unified/using-tables).
-4. Refresh the Private Applications page to reflect the most current information.
+4. Refresh the Backup and Restore - Private Access page to reflect the most current information.
 5. [Modify the columns displayed in the table](https://help.zscaler.com/unified/using-tables).
-6. View a list of all backups that were configured for your organization. For each backup, you can see: A backup with the **Flag** icon ([Image: Golden Restore Point icon]) next to it represents a golden backup, which is the last known good backup of policies and configuration settings. There can be only one golden backup at any given point in time. If a golden backup has a failed status, then it should not be marked as a golden backup. If a golden backup has a failed status, Zscaler recommends that you delete the backup and then select a new backup with a completed status as a golden backup.
-  - **Backup Name**: The name of the backup. Click the backup name to open the **Backup Details** drawer and view a list of restore activities applied to the selected backup by the admin, and view the restore reports for each individual backup. To learn more, see [Viewing Restore Activities and Restore Reports](https://help.zscaler.com/zpa/viewing-restore-activities-and-restore-reports).
+6. View a list of all backups that were configured for your organization. For each backup, you can see:
+  - **Backup Name**: The name of the backup. Click the backup name to open the **Backup Details** drawer and view a list of restore activities applied to the backup by the admin, and view the restore reports for each individual backup. To learn more, see [Viewing Backup Details and Restore Activities](https://help.zscaler.com/zpa/viewing-backup-details-and-restore-activities). If the backup has less than 3 days before expiration, a yellow **Caution**icon ([Image: Caution icon]) is displayed. A backup with the **Flag** icon ([Image: Golden Restore Point icon]) next to it represents a golden backup, which is the last known good backup of policies and configuration settings. There can be only one golden backup at any given point in time. If a golden backup has a Failed status, then it should not be marked as a golden backup. Zscaler recommends that you delete the backup and then select a new backup with a completed status as a golden backup.
   - **Created By**: The admin that created the backup.
   - **Creation Date**: The date and time that the backup was created.
   - **Expiration Date**: The expiration date for the backup.
-  - **Status**: The status of the backup. Statuses refresh automatically every minute.
-  - **Description**: The description of the backup, if available.
+  - **Status**: The status of the backup (e.g., **Completed**, **Failure**). Statuses refresh every minute.
 7. [Edit a backup](https://help.zscaler.com/zpa/editing-backups).
-8. [Restore stored policies and configurations from a backup](https://help.zscaler.com/zpa/restoring-policies-and-configurations-backup). You can restore policies and configurations from a backup a maximum of 10 times per day.
+8. [Restore stored policies and configurations from a backup](https://help.zscaler.com/zpa/restoring-policies-and-configurations-backup). If the backup has expired, the **Restore**action is disabled. You can restore policies and configurations from a backup a maximum of 10 times per day.
 9. [Delete a backup](https://help.zscaler.com/zpa/deleting-backups).
 10. Display more rows or a different page of the table.
 
@@ -1443,19 +1437,19 @@ On the Backup and Restore - Private Access page (Administration > Back Up and Re
 
 - Application segments
 - Browser Access
-- Client Hostname Validation
-- DNS Search Domains
+- Client hostname validation
+- DNS search domains
 - Segment groups
 - Servers
 - Server groups
 
 The following features are unavailable for the backup and restore service:
 
-- [AppProtection](https://help.zscaler.com/zpa/appprotection-private-application-traffic-formerly-inspection)
-- [Deception](https://help.zscaler.com/deception/what-zscaler-deception)-enabled applications, segment groups, servers, server groups, and access policies.
+- [AppProtection](https://help.zscaler.com/zpa/appprotection-private-application-traffic)
+- [Deception](https://help.zscaler.com/deception/what-zscaler-deception)-enabled applications, segment groups, servers, server groups, and access policies
 - [Extranet application support](https://help.zscaler.com/zia/about-extranet)
 - [Privileged Remote Access (PRA)](https://help.zscaler.com/zpa/privileged-remote-access-management)
-- Internet & SaaS-referenced server groups. Any server groups referenced in Internet & SaaS are unavailable.
+- Internet & SaaS (ZIA) referenced server groups. Any server groups referenced in Internet & SaaS are unavailable.
 - Zscaler-managed certificates and DNS. Browser Access applications, user portals, and PRA portals using these features are unavailable.
 
 - Browser Access certificates
@@ -1464,8 +1458,8 @@ The following features are unavailable for the backup and restore service:
 - Client forwarding policy
 - Timeout policy
 
-- Portal Links
-- User Portals
+- Portal links
+- User portals
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -3007,16 +3001,16 @@ On the IP Address Object page (Private Access > VPN (for Legacy Apps) > VPN Acce
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/about-ip-bindings","lastmod":"2026-09-23T11:12Z","nid":"1485596"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/about-ip-bindings","lastmod":"2026-12-23T12:34Z","nid":"1485596"} -->
 ## About IP Bindings
 
 - Source: https://help.zscaler.com/zpa/about-ip-bindings
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Administration > Peer-to-Peer Connectivity > About IP Bindings
-- Last modified: 2026-09-23T11:12Z
+- Last modified: 2026-12-23T12:34Z
 - Summary: Information on IP bindings and the IP Bindings page within the Zscaler Admin Console.
 
-IP bindings indicate that the Zscaler IP address is bound to the client's destination device via Zscaler Client Connector. [Zscaler IP addresses](https://help.zscaler.com/zpa/about-client-connector-ip-assignment) are virtual IP addresses that are bound to the client's destination device for use with [server-to-client connectivity](https://help.zscaler.com/zpa/understanding-server-client-connectivity) or client-to-client connectivity over IP.
+IP bindings indicate that a Zscaler IP address is bound to the client's destination device via Zscaler Client Connector. [Zscaler IP addresses](https://help.zscaler.com/zpa/about-ip-ranges) are virtual IP addresses that are bound to the client's destination device for use with [server-to-client connectivity](https://help.zscaler.com/zpa/understanding-server-client-connectivity) or client-to-client connectivity over an IP address.
 
 IP bindings provide the following benefits and enable you to:
 
@@ -3024,7 +3018,7 @@ IP bindings provide the following benefits and enable you to:
 - Trace client devices by Zscaler IP addresses used for either server-to-client or client-to-client connectivity based on IP address.
 - Use the Zscaler IP address to initiate IP-based connectivity from the tools on your internal server for server-initiated workflows.
 
-To configure server-to-client connectivity based on IP, you must configure a Zscaler IP address and create application segments with the Zscaler IP address of the client that is creating the IP-based connection. To learn more, see [Configuring Server-To-Client Connectivity](https://help.zscaler.com/zpa/configuring-server-client-connectivity).
+To configure server-to-client connectivity based on IP address, you must configure a Zscaler IP address and create application segments with the Zscaler IP address of the client that is creating the IP-based connection. To learn more, see [Configuring Server-to-Client Connectivity](https://help.zscaler.com/zpa/configuring-server-client-connectivity).
 
 ## About the IP Bindings Page
 
@@ -3036,16 +3030,16 @@ On the IP Bindings page (Private Access > Resources > IP Bindings), you can do t
 4. Download the IP bindings as a CSV file. You cannot download the IP bindings as a CSV if the total number of records exceeds the maximum allowed limit of one million configured CSV records. Zscaler recommends applying filters to reduce the CSV record count so that the number of records is below the configured limit.
 5. Filter the IP binding information that appears in the table. By default, no filters are applied. You can also save applied filters to your preferences so that they're visible in future user sessions. To learn more, see [Using Tables](https://help.zscaler.com/unified/using-tables#filter).
 6. View a list of all IP bindings that are configured for your organization. For each IP binding, you can see:
-  - **Zscaler IP**: The Zscaler virtual IP address of the client's destination device. You can also click the **Sort**icon ([Image: Reorder icon in the ZPA Admin Portal]) to sort the **Zscaler IP** column in ascending order. Click the icon again to sort the column in descending order.
+  - **Zscaler IP**: The Zscaler virtual IP address of the client's destination device. You can click the **Sort**icon ([Image: Reorder icon in the ZPA Admin Portal]) to sort the column in ascending or descending order.
   - **Range Name**: The name of the IP address ranges that are bound to the client's destination device.
   - **Range Location**: The location of the IP address ranges that are bound to the client's destination device.
-  - **Username**: The username authenticated on the IP address ranges that are bound to the client's destination device. You can also click the **Sort**icon to sort the **Username** column in ascending order. Click the icon again to sort the column in descending order.
-  - **Platform**: The operating system of Zscaler Client Connector. You can also click the **Sort**icon to sort the **Platform** column in ascending alphabetical order. Click the icon again to sort the column in descending alphabetical order.
+  - **Username**: The username authenticated on the IP address ranges that are bound to the client's destination device. You can click the **Sort**icon to sort the column in ascending or descending order.
+  - **Platform**: The operating system of Zscaler Client Connector. You can click the **Sort**icon to sort the column in ascending or descending order.
   - **Client Hostname**: The FQDN for the server-to-client connection to Zscaler Client Connector.
   - **Last Updated**: The date and time the IP binding was last updated.
-7. [Modify the columns displayed in the table.](https://help.zscaler.com/unified/using-tables)
+7. [Modify the columns displayed in the table](https://help.zscaler.com/unified/using-tables).
 8. Display more rows or a different page of the table.
-9. Go to the [IP Ranges](https://help.zscaler.com/zpa/about-client-connector-ip-assignment) page to add new IP address ranges or manage existing IP address ranges.
+9. Go to the [IP Ranges](https://help.zscaler.com/zpa/about-ip-ranges) page to add new IP address ranges or manage existing IP address ranges.
 
 [Image: Viewing the IP Bindings page]
 <!-- /ZS-ARTICLE -->
@@ -3276,13 +3270,13 @@ On the Log Receivers page (Data Explorer > Log Streaming > Log Receivers), you c
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/about-machine-groups","lastmod":"2026-12-08T10:56Z","nid":"1484671"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/about-machine-groups","lastmod":"2026-12-22T20:06Z","nid":"1484671"} -->
 ## About Machine Groups
 
 - Source: https://help.zscaler.com/zpa/about-machine-groups
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Authentication > Machine Authentication > About Machine Groups
-- Last modified: 2026-12-08T10:56Z
+- Last modified: 2026-12-22T20:06Z
 - Summary: Information on machine groups and the Machine Groups page within the Zscaler Admin Console.
 
 A machine group is a set of an organization's internal, local machines that need to connect to Private Access (ZPA). These local machines are internal directories, such as an Active Directory, that organizations want Private Access to connect to prior to logging in to Windows. You can manage machine groups in the Zscaler Admin Console.
@@ -3318,13 +3312,13 @@ Click **Add** to open the **Add Machine Group** drawer, and enter the following 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/about-machine-provisioning-keys","lastmod":"2026-12-08T11:52Z","nid":"1484686"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/about-machine-provisioning-keys","lastmod":"2026-12-22T20:06Z","nid":"1484686"} -->
 ## About Machine Provisioning Keys
 
 - Source: https://help.zscaler.com/zpa/about-machine-provisioning-keys
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Authentication > Machine Authentication > About Machine Provisioning Keys
-- Last modified: 2026-12-08T11:52Z
+- Last modified: 2026-12-22T20:06Z
 - Summary: Information on machine provision keys and the Machine Provisioning Keys page within the Zscaler Admin Console.
 
 The provisioning key is a text string that is generated when you [add a machine provisioning key](https://help.zscaler.com/zpa/configuring-machine-provisioning-keys) in the Zscaler Admin Console. You need to add the key to a [Zscaler Client Connector profile rule](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles#windows) for Windows or macOS. When added, the provisioning key functions like an ID to the machine, and it enables the Private Access cloud to verify the machine's authenticity prior to logging into Windows or macOS.
@@ -3940,23 +3934,16 @@ On the Portals Policy page (Zero Trust Browser > Privileged Remote Access > Port
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/about-private-access-roles","lastmod":"2026-12-18T16:23Z","nid":"1483996"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/about-private-access-roles","lastmod":"2026-12-22T16:05Z","nid":"1483996"} -->
 ## About Private Access Roles
 
 - Source: https://help.zscaler.com/zpa/about-private-access-roles
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Administration > Admins and Roles > About Private Access Roles
-- Last modified: 2026-12-18T16:23Z
+- Last modified: 2026-12-22T16:05Z
 - Summary: Information on role management, including predefined and custom roles, within the Zscaler Admin Console.
 
 You can create admin roles with specific access and permissions for Private Access (ZPA) in the Zscaler Admin Console.
-
-For each admin, you can choose from one of the following predefined roles when assigning an [administrative entitlement](https://help.zscaler.com/authentication-service/about-administrative-entitlements) to users or user groups via Authentication Service:
-
-- **ZPA Admin Only**: An admin with this role has read, add, edit, and delete privileges in the Zscaler Admin Console. The default admin account uses this role.
-- **ZPA Read Only Administrator**: An admin with this role only has read privileges in the Zscaler Admin Console.
-
-If you are an admin that has ZPA Admin Only privileges, you can also create a [custom admin role](https://help.zscaler.com/zpa/configuring-administrator-roles) for your organization. You can only manage and add custom admin roles with an equal or lower level of privileges than your own. Zscaler recommends that you add roles before adding admins, because you must select a role for each admin that you create.
 
 Roles provide the following benefits and enable you to:
 
@@ -3964,18 +3951,25 @@ Roles provide the following benefits and enable you to:
 - Provide admins access to specific features in the Zscaler Admin Console based on assigned roles.
 - Manage the predefined or custom role privileges for your organization.
 
-If admin A has ZPA Admin Only privileges and performs the following operations on admin B (another user with ZPA Admin Only privileges), then all active sessions are revoked for admin B:
+For each admin, you can choose from one of the following predefined roles when assigning an [administrative entitlement](https://help.zscaler.com/authentication-service/about-administrative-entitlements) to users or user groups via [Authentication Service](https://help.zscaler.com/authentication-service/what-authentication-service):
 
-- Change the password.
-- Disable an admin.
-- Enable Force Password Reset.
-- Delete an admin.
-- Edit an admin's role.
+- **ZPA Admin Only**: An admin with this role has read, add, edit, and delete privileges in the Zscaler Admin Console. The default admin account uses this role.
+- **ZPA Read Only Administrator**: An admin with this role only has read privileges in the Zscaler Admin Console.
 
-If an admin with ZPA Admin Only privileges performs the following operations on themselves, all active sessions excluding the current one are revoked:
+If you are an admin that has ZPA Admin Only privileges, you can also create a [custom admin role](https://help.zscaler.com/zpa/configuring-administrator-roles) for your organization. You can only manage and add custom admin roles with an equal or lower level of privileges than your own. Zscaler recommends that you add roles before adding admins, because you must select a role for each admin that you create.
 
-- Change the password.
-- Edit an admin’s role.
+Certain limitations apply for admins with active sessions. In the following example, both admin A and admin B have ZPA Admin Only privileges. All active sessions are revoked for admin B if admin A performs the following actions on admin B:
+
+- Changing the password.
+- Disabling an admin.
+- Enabling Force Password Reset.
+- Deleting an admin.
+- Editing an admin's role.
+
+All active sessions excluding the current one are revoked if an admin with ZPA Admin Only privileges performs the following actions on themselves:
+
+- Changing the password.
+- Editing an admin's role.
 
 If an admin with ZPA Admin Only privileges enables Force Password Reset on themselves, then all active sessions, including the current ones, are revoked.
 
@@ -4242,13 +4236,13 @@ On the Private Clouds page (Infrastructure > Business Continuity > Private Cloud
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/about-private-service-edge-groups","lastmod":"2026-12-16T13:36Z","nid":"1484471"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/about-private-service-edge-groups","lastmod":"2026-12-27T06:06Z","nid":"1484471"} -->
 ## About Private Service Edge Groups
 
 - Source: https://help.zscaler.com/zpa/about-private-service-edge-groups
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Private Service Edge Management > Private Service Edge Groups > About Private Service Edge Groups
-- Last modified: 2026-12-16T13:36Z
+- Last modified: 2026-12-27T06:06Z
 - Summary: Information on Private Service Edge for Private Access (ZPA) groups and the Private Service Edge Groups page in the Zscaler Admin Console.
 
 Zscaler recommends deploying Private Service Edges for Private Access (ZPA) in groups for high availability and horizontal scaling. You can create new Private Service Edge groups whenever you [add a new Private Service Edge](https://help.zscaler.com/zpa/configuring-service-edges) using a new provisioning key. Every Private Service Edge belongs to a specific Private Service Edge group.
@@ -5097,13 +5091,13 @@ On the SCIM Groups page (Administration > Private Access Authentication > SCIM G
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/about-scim-sync-logs","lastmod":"2026-12-07T21:02Z","nid":"1484946"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/about-scim-sync-logs","lastmod":"2026-12-22T20:06Z","nid":"1484946"} -->
 ## About SCIM Sync Logs
 
 - Source: https://help.zscaler.com/zpa/about-scim-sync-logs
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Authentication > Identity Management > About SCIM Sync Logs
-- Last modified: 2026-12-07T21:02Z
+- Last modified: 2026-12-22T20:06Z
 - Summary: Information on System for Cross-domain Identity Management (SCIM) Sync Logs page within the Zscaler Admin Console.
 
 SCIM Sync Logs are the audit of operations between the identity provider (IdP) and the SCIM service. Operations that change the state of the users and groups are presented on the SCIM Sync Logs page.
@@ -7189,10 +7183,9 @@ See image.
 
 To configure settings for diagnostics pages in the Zscaler Admin Console:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer> Private Access > Private Diagnostics**.
-2. Click the **Settings** icon. The **Settings** drawer appears.
-3. In the **Settings** drawer, select the default filter operator (i.e., **Equals** or **Contains**) from thedrop-down menu. The **Default Filter Operator** is set to **Equals** by default. See image.
-4. Click **Save** to apply your changes. The selected filter operator is saved for future sessions.
+1. Click the **Settings** icon. The **Settings** drawer opens.
+2. In the **Settings** drawer, select the default filter operator (i.e., **Equals** or **Contains**) from thedrop-down menu. The **Default Filter Operator** is set to **Equals** by default. See image.
+3. Click **Save** to apply your changes. The selected filter operator is saved for future sessions.
 
 [Image: Viewing the Settings drawer in the diagnostics pages]
 
@@ -8860,10 +8853,9 @@ See image.
 
 To configure settings for diagnostics pages in the Zscaler Admin Console:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer> Private Access > Private Diagnostics**.
-2. Click the **Settings** icon. The **Settings** drawer appears.
-3. In the **Settings** drawer, select the default filter operator (i.e., **Equals** or **Contains**) from thedrop-down menu. The **Default Filter Operator** is set to **Equals** by default. See image.
-4. Click **Save** to apply your changes. The selected filter operator is saved for future sessions.
+1. Click the **Settings** icon. The **Settings** drawer opens.
+2. In the **Settings** drawer, select the default filter operator (i.e., **Equals** or **Contains**) from thedrop-down menu. The **Default Filter Operator** is set to **Equals** by default. See image.
+3. Click **Save** to apply your changes. The selected filter operator is saved for future sessions.
 
 [Image: Viewing the Settings drawer in the diagnostics pages]
 
@@ -9809,13 +9801,13 @@ To add a new API key:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/adding-backups-manually","lastmod":"2026-11-30T10:02Z","nid":"1485851"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/adding-backups-manually","lastmod":"2026-12-23T12:51Z","nid":"1485851"} -->
 ## Adding Backups Manually
 
 - Source: https://help.zscaler.com/zpa/adding-backups-manually
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Administration > Backup & Restore > Adding Backups Manually
-- Last modified: 2026-11-30T10:02Z
+- Last modified: 2026-12-23T12:51Z
 - Summary: How to add backups manually for the backup and restore feature.
 
 You can back up and restore a set of policies and configuration settings, and save up to 10 backups. To learn more, see [About Backup and Restore](https://help.zscaler.com/zpa/about-backup-and-restore).
@@ -9825,16 +9817,16 @@ To add a backup:
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Back Up and Restore**>**Private Access**.
 2. Click **Add Backup**. The **Add Backup** drawer opens.
 3. In the **Add Backup** drawer: See image.
-  - **Name**: Enter a name to identify the backup.
+  - **Name**: Enter a name for the backup.
   - **Golden Backup**: Enable this option if you want to set the backup as the golden backup. A golden backup is the last known good backup of the policies and configuration settings. There can be only one golden backup at any given point in time.
   - **Description**: (Optional) Enter additional notes or information.
 4. Click **Save**.
 
 If the number of backups reaches a limit of 10, you cannot add a new backup manually without deleting an existing one.
 
-After a backup is created manually or automatically, you can view a list of backups applied to the particular restore point by the admin, or you can view the post-restore reports for each individual backup. To learn more, see [Viewing Restore Activities and Restore Reports](https://help.zscaler.com/zpa/viewing-restore-activities-and-restore-reports).
+After a backup is created manually or [automatically](https://help.zscaler.com/zpa/creating-scheduled-backup), you can view a list of backups applied to the particular restore point by the admin, or you can view the post-restore reports for each individual backup. To learn more, see [Viewing Restore Activities and Restore Reports](https://help.zscaler.com/zpa/viewing-restore-activities-and-restore-reports).
 
-[Image: Viewing the Add Backup window]
+[Image: The Add Backup drawer]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -9896,34 +9888,30 @@ The **DNS Search Domains** window appears.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/adding-ip-ranges","lastmod":"2026-12-14T20:06Z","nid":"1485601"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/adding-ip-ranges","lastmod":"2026-12-23T15:21Z","nid":"1485601"} -->
 ## Adding IP Ranges
 
 - Source: https://help.zscaler.com/zpa/adding-ip-ranges
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Administration > Peer-to-Peer Connectivity > Adding IP Ranges
-- Last modified: 2026-12-14T20:06Z
-- Summary: How to configure IP ranges in the Zscaler Admin Console.
+- Last modified: 2026-12-23T15:21Z
+- Summary: How to configure IP address ranges in the Zscaler Admin Console.
 
-Configuring an [IP range](https://help.zscaler.com/zpa/about-client-connector-ip-assignment) allows an admin to create a virtual IP address range that is assigned to Zscaler Client Connector. The virtual IP address range is considered the Zscaler IP address, and is used for [server-to-client connectivity](https://help.zscaler.com/zpa/understanding-server-client-connectivity) based on IP address.
+Configuring an [IP address range](https://help.zscaler.com/zpa/about-ip-ranges) allows an admin to create a virtual IP address range that is assigned to Zscaler Client Connector. The virtual IP address range is considered the Zscaler IP address, and is used for [server-to-client connectivity](https://help.zscaler.com/zpa/understanding-server-client-connectivity) based on IP address.
 
 To configure an IP address range:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Private Access**>**Resources**>**IP Ranges**.
 2. Click **Add**. The **Add**page appears.
-3. On the **Add**page:
-  1. **Name**: Enter the name of the IP address range.
+3. On the **Add**page: See image.
+  1. **Name**: Enter a name for the IP address range.
   2. **Status**: Select **Enabled** or **Disabled**. By default, **Enabled**is selected. Active IP addresses are unavailable to your users after you disable them.
-  3. **IP Range or IP Subnet**: Indicates if an IP address range or IP address subnet is used. By default, **IP Range** is selected. IPv6 IP address ranges and IPv6 IP address subsets are not supported. IP address ranges must be non-overlapping. Zscaler recommends that the IP address ranges used for server-to-client connectivity are broad enough to cover your endpoints based on geolocation criteria. Otherwise, the IP address from another available IP address range is assigned.
-    - **IP Range**: The beginning and ending IP address range used for server-to-client connectivity. This field is only visible if **IP Range** is selected for **IP Range or IP Subnet**. The beginning IP address range must be less than or equal to the ending IP address range.
-    - **IP Subnet**: The IP address subnet in Classless Inter-Domain Routing (CIDR) notation used for server-to-client connectivity. This field is only visible if **IP Subnet** is selected for **IP Range or IP Subnet**.
-  4. **Description**: Enter the description of the IP address range.
-  5. **IP Range Location**: Enter the location of the IP address range. The map displays the location you've entered, and if you click the location marker on the map, the **Latitude**, **Longitude**, **Country Code**, and **Location Details** fields are automatically populated.
-    - **Latitude**: Displays the latitude coordinate.
-    - **Longitude**: Displays the longitude coordinate.
-    - **Country Code**: Displays the country code for the location address.
-    - **Location Details**: Displays the location address.
-  6. **Send Location Hint to Client Connector**: (Optional) Select to enter a location hint. The location hint is sent along with a Zscaler IP address to Zscaler Client Connector if it is configured. When Virtual Service Edgeariable:zscaler-client-connector]] receives the location hint, Zscaler Client Connector creates a pseudo network adapter and applies the location hint to the name of the adapter for the [Microsoft Configuration Manager](https://help.zscaler.com/zpa/supporting-microsoft-sccm) location boundary. See image.
+  3. **IP Range or IP Subnet**: Select if an IP address range or IP address subnet is used. By default, **IP Range** is selected. IPv6 IP address ranges and IPv6 IP address subsets are not supported. IP address ranges must be non-overlapping. Zscaler recommends that the IP address ranges used for server-to-client connectivity are broad enough to cover your endpoints based on geolocation criteria. Otherwise, the IP address from another available IP address range is assigned.
+    - **IP Range**: Enter the beginning and ending IP address range used for server-to-client connectivity. The beginning IP address range must be less than or equal to the ending IP address range.
+    - **IP Subnet**: Enter the IP address subnet in Classless Inter-Domain Routing (CIDR) notation used for server-to-client connectivity.
+  4. **Description**: (Optional) Enter a description for the IP address range.
+  5. **IP Range Location**: Enter the location of the IP address range. The map displays the location you've entered, and the **Latitude**, **Longitude**, **Country Code**, and **Location Details** fields are automatically populated.
+  6. **Send Location Hint to Client Connector**: (Optional) Select to enter a location hint. The location hint is sent along with a Zscaler IP address to Zscaler Client Connector if it is configured. When Zscaler Client Connector receives the location hint, Zscaler Client Connector creates a pseudo network adapter and applies the location hint to the name of the adapter for the [Microsoft Configuration Manager](https://help.zscaler.com/zpa/supporting-microsoft-sccm) location boundary.
 4. Click **Save**.
 
 [Image: Add page in the Zscaler Admin Console]
@@ -10135,13 +10123,13 @@ The following table provides a list of Linux capabilities that the container use
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/app-connector-deployment-guide-google-cloud-platform","lastmod":"2026-09-30T16:22Z","nid":"1505701"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/app-connector-deployment-guide-google-cloud-platform","lastmod":"2026-12-23T10:19Z","nid":"1505701"} -->
 ## App Connector Deployment Guide for Google Cloud Platform
 
 - Source: https://help.zscaler.com/zpa/app-connector-deployment-guide-google-cloud-platform
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > App Connector Management > App Connector Deployment Guides for Supported Platforms > App Connector Deployment Guide for Google Cloud Platform
-- Last modified: 2026-09-30T16:22Z
+- Last modified: 2026-12-23T10:19Z
 - Summary: How to deploy an App Connector on Google Cloud Platform (GCP), including platform prerequisites and recommendations as well as post-deployment verification checks.
 
 This deployment guide provides information on prerequisites, how to deploy an App Connector on Google Cloud Platform (GCP), and post-deployment verification checks. For general information regarding App Connector deployment for Private Access (ZPA), see [About Deploying App Connectors](https://help.zscaler.com/zpa/about-deploying-connectors).
@@ -10674,7 +10662,7 @@ $ sudo systemctl restart zpa-connector
 1. In the software component's virtual serial console, a login prompt appears followed by an OAuth Token value, similar to the following example: `$ OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T`[Image: Example Oauth Enrollment Token]
 2. Copy the OAuth token that appears. Tokens are valid for 2 hours.
 3. In the Zscaler Admin Console, add the enrollment token for your software component:
-  - App Connector
+  - App Connector and App Scanner
   - Private Service Edge
   - Private Cloud Controller
   - Network Connector
@@ -11130,13 +11118,13 @@ The following table provides a list of Kubernetes App Connector Linux capabiliti
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/app-connector-deployment-guide-linux","lastmod":"2026-12-09T15:39Z","nid":"1484561"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/app-connector-deployment-guide-linux","lastmod":"2026-12-24T06:06Z","nid":"1484561"} -->
 ## App Connector Deployment Guide for Linux
 
 - Source: https://help.zscaler.com/zpa/app-connector-deployment-guide-linux
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > App Connector Management > App Connector Deployment Guides for Supported Platforms > App Connector Deployment Guide for Linux
-- Last modified: 2026-12-09T15:39Z
+- Last modified: 2026-12-24T06:06Z
 - Summary: How to deploy an App Connector on Red Hat Enterprise Linux. It includes platform prerequisites and recommendations as well as post-deployment verification checks.
 
 This deployment guide provides information on prerequisites, how to deploy an App Connector on Red Hat Enterprise Linux 9.x (and 8.x), and post-deployment verification checks. For general information regarding App Connector deployment for Private Access, see [About Deploying App Connectors](https://help.zscaler.com/zpa/about-deploying-connectors).
@@ -12031,7 +12019,7 @@ To deploy an App Connector on Azure Local:
 1. In the software component's virtual serial console, a login prompt appears followed by an OAuth Token value, similar to the following example: `$ OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T`[Image: Example Oauth Enrollment Token]
 2. Copy the OAuth token that appears. Tokens are valid for 2 hours.
 3. In the Zscaler Admin Console, add the enrollment token for your software component:
-  - App Connector
+  - App Connector and App Scanner
   - Private Service Edge
   - Private Cloud Controller
   - Network Connector

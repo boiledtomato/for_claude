@@ -1,7 +1,7 @@
 # Zscaler Help — Risk & Exposure Management (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-21 09:35 UTC
+Generated: 2026-12-28 10:19 UTC
 Articles in this file: 192
 
 ---
@@ -1136,13 +1136,13 @@ This article provides a summary of all new features and enhancements for Asset E
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/aem/release-upgrade-summary-2026","lastmod":"2026-11-18T11:40Z","nid":"1534298"} -->
+<!-- ZS-ARTICLE {"url":"/aem/release-upgrade-summary-2026","lastmod":"2026-12-22T03:34Z","nid":"1534298"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/aem/release-upgrade-summary-2026
 - Product: Asset Exposure Management (AEM)
 - Path: Asset Exposure Management (AEM) Help > 	Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-11-18T11:40Z
+- Last modified: 2026-12-22T03:34Z
 - Summary: Asset Exposure Management Release Upgrade Summary for commercial service updates deployed in 2026.
 
 This article provides a summary of all new features and enhancements for Asset Exposure Management.
@@ -3338,16 +3338,16 @@ On the Public AI-Overview page (Public AI > Overview), you can do the following:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/about-scan-settings","lastmod":"2026-12-02T11:59Z","nid":"1540171"} -->
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/about-scan-settings","lastmod":"2026-12-22T16:57Z","nid":"1540171"} -->
 ## About Scan Settings
 
 - Source: https://help.zscaler.com/ai-asset-mgmt/about-scan-settings
 - Product: AI Asset Management
 - Path: AI Asset Management Help > Administration > Scan Rules > About Scan Settings
-- Last modified: 2026-12-02T11:59Z
+- Last modified: 2026-12-22T16:57Z
 - Summary: Information about configuring the scan settings in the AI Security Admin Portal.
 
-AI Security regularly scans the cloud resources (data stores) such as cloud storage devices, databases, virtual machines. etc., within your cloud accounts and detects sensitive data and vulnerabilities. AI Security performs the scan by leveraging the [local scan orchestrator](https://help.zscaler.com/ai-asset-mgmt/understanding-orchestrator) that is deployed in your AWS, Azure, Google Cloud Platform (GCP), or On-Premises Data Centers account during the [onboarding process](https://help.zscaler.com/ai-asset-mgmt/about-cloud-accounts). The resources are scanned against a set of standard [security policies](https://help.zscaler.com/ai-asset-mgmt/about-ai-posture-policies) and a scan schedule. In the scan rules, you can select the resources you want to scan, the scan type, and set the scan frequency.
+AI Security regularly scans the cloud resources (data stores) such as cloud storage devices, databases, virtual machines. etc., within your cloud accounts and detects sensitive data and vulnerabilities. AI Security performs the scan by leveraging the [local scan orchestrator](https://help.zscaler.com/ai-asset-mgmt/understanding-orchestrator) that is deployed in your AWS, Azure, Google Cloud Platform (GCP), or On-Premises Service Locations account during the [onboarding process](https://help.zscaler.com/ai-asset-mgmt/about-cloud-accounts). The resources are scanned against a set of standard [security policies](https://help.zscaler.com/ai-asset-mgmt/about-ai-posture-policies) and a scan schedule. In the scan rules, you can select the resources you want to scan, the scan type, and set the scan frequency.
 
 The scan rule provides granular control over scan configurations. You can define custom scan types and schedules for individual data stores based on:
 
@@ -3431,7 +3431,7 @@ On the Scan Rule tab, you can do the following:
   - **Scan Rule**: Name of the scan rule. Click the scan rule name to view the following details.
     - Scan Rule Details
   - **Description**: Optional summary that explains the purpose of the scan rule.
-  - **Cloud**: The name of the cloud service (AWS, Azure, GCP, or On-Premises Data Centers).
+  - **Cloud**: The name of the cloud service (AWS, Azure, GCP, or On-Premises Service Locations).
   - **Resource Type**: The type of resource or data store (cloud storage, database, or virtual machine).
   - **Scan Scope**: Information on whether the scan rule is linked to any specific scan scope.
   - **Scan Status**: The scan status indicates the state of the scanning process. To learn more, see [Understanding Scan Status](https://help.zscaler.com/ai-asset-mgmt/understanding-scan-status).
@@ -3452,7 +3452,7 @@ For each scan rule configuration, you can view:
 - **Name**: Name of the scan rule.
 - **Description**: Optional summary that explains the purpose of the scan rule.
 - **Status**: The scan status indicates whether the scan is enabled or disabled.
-- **Cloud**: The name of the cloud service (AWS, Azure, GCP, or On-Premises Data Centers).
+- **Cloud**: The name of the cloud service (AWS, Azure, GCP, or On-Premises Service Locations).
 - **Resource Type**: The type of resource or data store (cloud storage, database, or virtual machine).
 - **Scan Scope**: Information on whether the scan rule is linked to any specific scan scope.
 - **Scan Type**: The method used to scan the resource.

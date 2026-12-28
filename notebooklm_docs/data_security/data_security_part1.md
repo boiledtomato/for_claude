@@ -1,7 +1,7 @@
 # Zscaler Help — Data Security — DSPM (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-21 09:35 UTC
+Generated: 2026-12-28 10:19 UTC
 Articles in this file: 177
 
 ---
@@ -652,7 +652,7 @@ On the Integrations page (Data Security > DSPM > DSPM Integrations), you can vie
 
 - Source: https://help.zscaler.com/dspm/about-evidence-settings
 - Product: Data Security Posture Management
-- Path: Data Security Posture Management Help > On-Premises Data Centers and Scanners > Evidence > About Evidence Settings
+- Path: Data Security Posture Management Help > On-Premises Service Locations and Scanners > Evidence > About Evidence Settings
 - Last modified: 2026-12-02T05:55Z
 - Summary: Information about evidence configuration for on-premises scanning in the Zscaler Admin Console.
 
@@ -2615,7 +2615,7 @@ After this process is complete, you can [configure the scan rules for the Databr
 
 - Source: https://help.zscaler.com/dspm/adding-evidence-rule
 - Product: Data Security Posture Management
-- Path: Data Security Posture Management Help > On-Premises Data Centers and Scanners > Evidence > Adding an Evidence Rule
+- Path: Data Security Posture Management Help > On-Premises Service Locations and Scanners > Evidence > Adding an Evidence Rule
 - Last modified: 2026-12-02T05:54Z
 - Summary: Information on how to add an evidence rule to define the samples of sensitive data storage discovered during on-premises scans.
 
@@ -10182,13 +10182,13 @@ The scan rule is enabled or disabled per its status.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/iam-roles-and-permissions-aws","lastmod":"2026-11-13T20:06Z","nid":"1486391"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/iam-roles-and-permissions-aws","lastmod":"2026-12-25T06:06Z","nid":"1486391"} -->
 ## IAM Roles and Permissions for AWS
 
 - Source: https://help.zscaler.com/dspm/iam-roles-and-permissions-aws
 - Product: Data Security Posture Management
 - Path: Data Security Posture Management Help > Cloud Accounts Onboarding > AWS Cloud Accounts > AWS Organization > IAM Roles and Permissions for AWS
-- Last modified: 2026-11-13T20:06Z
+- Last modified: 2026-12-25T06:06Z
 - Summary: Information about the roles created and permissions while onboarding AWS accounts.
 
 As part of the [onboarding](https://help.zscaler.com/dspm/onboarding-aws-organization) process, you need to deploy the DSPM templates that create roles and permissions in the AWS organization. These templates create multiple IAM roles with the required permissions to establish a trust relationship between DSPM, the [orchestrator account](https://help.zscaler.com/dspm/understanding-orchestrator), and target accounts. Each role has permissions for various services and actions such as resource discovery, CloudTrail log collection, etc.
@@ -10756,7 +10756,7 @@ The custom role is required to collect data from AI services. Assign this role t
 
 - Source: https://help.zscaler.com/dspm/initializing-premises-scanner-vm
 - Product: Data Security Posture Management
-- Path: Data Security Posture Management Help > On-Premises Data Centers and Scanners > On-Premises Scanners > Initializing the On-Premises Scanner VM
+- Path: Data Security Posture Management Help > On-Premises Service Locations and Scanners > On-Premises Scanners > Initializing the On-Premises Scanner VM
 - Last modified: 2026-09-17T01:55Z
 - Summary: Information about how to initialize the on-premises scanner virtual machine.
 
@@ -12104,7 +12104,7 @@ DSPM creates a bucket in the orchestrator project to upload the evidence data.
 
 - Source: https://help.zscaler.com/dspm/managing-evidence-rules
 - Product: Data Security Posture Management
-- Path: Data Security Posture Management Help > On-Premises Data Centers and Scanners > Evidence > Managing Evidence Rules
+- Path: Data Security Posture Management Help > On-Premises Service Locations and Scanners > Evidence > Managing Evidence Rules
 - Last modified: 2026-09-17T21:14Z
 - Summary: Information on how to edit, delete, enable, disable, or validate evidence rules.
 

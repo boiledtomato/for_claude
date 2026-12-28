@@ -1,7 +1,7 @@
 # Zscaler Help — AI Security (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-21 09:35 UTC
+Generated: 2026-12-28 10:19 UTC
 Articles in this file: 92
 
 ---
@@ -434,13 +434,13 @@ The following environment variables are required:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/about-test-runs","lastmod":"2026-06-18T12:01Z","nid":"1540210"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/about-test-runs","lastmod":"2026-12-22T09:36Z","nid":"1540210"} -->
 ## About Test Runs
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/about-test-runs
 - Product: Secure AI Apps & Infrastructure
 - Path: Secure AI Apps & Infrastructure Help > AI Red Teaming > Test Run > About Test Runs
-- Last modified: 2026-06-18T12:01Z
+- Last modified: 2026-12-22T09:36Z
 - Summary: Information about the Test Run views in the AI Security Admin Portal
 
 The Test Run View page displays details for a triggered test run and scheduled test runs.
@@ -858,13 +858,13 @@ To edit the credentials for an LLM provider:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/agentforce","lastmod":"2026-07-21T23:06Z","nid":"1541838"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/agentforce","lastmod":"2026-12-22T09:09Z","nid":"1541838"} -->
 ## Agentforce
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/agentforce
 - Product: Secure AI Apps & Infrastructure
-- Path: Secure AI Apps & Infrastructure Help > AI Red Teaming > Connect an Asset > Connections > Agentforce
-- Last modified: 2026-07-21T23:06Z
+- Path: Secure AI Apps & Infrastructure Help > AI Red Teaming > Connect an Asset > Connections > Platform > Agentforce
+- Last modified: 2026-12-22T09:09Z
 - Summary: Integration Setup information for Agentforce is provided in this article.
 
 After you select your [connection type](https://help.zscaler.com/secure-ai-apps-infra/connecting-ai-app), the **Configure your connection** page appears in the next step and prompts you to enter the required connection details as follows:
@@ -2399,13 +2399,13 @@ Public AI Apps are accessible over the public internet.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/copilot-studio","lastmod":"2026-12-02T12:11Z","nid":"1541104"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-apps-infra/copilot-studio","lastmod":"2026-12-22T09:04Z","nid":"1541104"} -->
 ## Copilot Studio
 
 - Source: https://help.zscaler.com/secure-ai-apps-infra/copilot-studio
 - Product: Secure AI Apps & Infrastructure
-- Path: Secure AI Apps & Infrastructure Help > AI Red Teaming > Connect an Asset > Connections > Copilot Studio
-- Last modified: 2026-12-02T12:11Z
+- Path: Secure AI Apps & Infrastructure Help > AI Red Teaming > Connect an Asset > Connections > Platform > Copilot Studio
+- Last modified: 2026-12-22T09:04Z
 - Summary: Integration Setup information for Copilot Studio is provided in this article.
 
 After you select your [connection type](https://help.zscaler.com/secure-ai-apps-infra/connecting-ai-app), the **Configure your connection** page appears in the next step and prompts you to enter the required connection details.
@@ -6769,13 +6769,13 @@ To delete a policy control:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-users/managing-inbound-integrations","lastmod":"2026-12-18T14:31Z","nid":"1546920"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-users/managing-inbound-integrations","lastmod":"2026-12-21T12:51Z","nid":"1546920"} -->
 ## Managing Inbound Integrations
 
 - Source: https://help.zscaler.com/secure-ai-users/managing-inbound-integrations
 - Product: Secure Access to AI Apps
 - Path: Secure Access to AI Apps Help > AI Guard for Users > Configuration > Managing Inbound Integrations
-- Last modified: 2026-12-18T14:31Z
+- Last modified: 2026-12-21T12:51Z
 - Summary: Learn how to make Inbound Integrations in AI Guard to let tenants connect to third-party AI platforms that call AI Guard for a policy decision on every prompt and response.
 
 With inbound integration functionality, AI Guard lets a tenant connect to third-party AI platforms that call AI Guard for a policy decision on every prompt and response. The two integrations currently available are:
@@ -7646,13 +7646,13 @@ To create a Microsoft 365 Copilot application policy control:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/secure-ai-users/release-upgrade-summary-2026","lastmod":"2026-12-18T14:49Z","nid":"1539123"} -->
+<!-- ZS-ARTICLE {"url":"/secure-ai-users/release-upgrade-summary-2026","lastmod":"2026-12-23T14:59Z","nid":"1539123"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/secure-ai-users/release-upgrade-summary-2026
 - Product: Secure Access to AI Apps
 - Path: Secure Access to AI Apps Help > Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-12-18T14:49Z
+- Last modified: 2026-12-23T14:59Z
 - Summary: Secure Access to AI Apps Release Upgrade Summary for service updates deployed in 2026.
 
 This article provides a summary of all new features and enhancements for Secure Access to AI Apps.

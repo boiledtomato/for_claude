@@ -1,7 +1,7 @@
 # Zscaler Help — API / SDK (part 2)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-21 09:35 UTC
+Generated: 2026-12-28 10:19 UTC
 Articles in this file: 92
 
 ---
@@ -9516,13 +9516,13 @@ Retrieves information about the registered device based on the device ID
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/dlp-incidents-workflow-automation-api","lastmod":"2026-12-11T08:15Z","nid":"1451946"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/dlp-incidents-workflow-automation-api","lastmod":"2026-12-21T21:52Z","nid":"1451946"} -->
 ## DLP Incidents
 
 - Source: https://help.zscaler.com/legacy-apis/dlp-incidents-workflow-automation-api
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > Workflow Automation API > API Developer & Reference Guide > Reference Guide > DLP Incidents
-- Last modified: 2026-12-11T08:15Z
+- Last modified: 2026-12-21T21:52Z
 
 Zscaler Workflow Automation - DLP Incident Management API.
 

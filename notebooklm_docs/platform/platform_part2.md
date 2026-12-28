@@ -1,8 +1,53 @@
 # Zscaler Help — Unified Platform / Admin / Logs (part 2)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-21 09:35 UTC
+Generated: 2026-12-28 10:19 UTC
 Articles in this file: 182
+
+---
+
+<!-- ZS-ARTICLE {"url":"/unified/aging-assets","lastmod":"2026-10-28T07:34Z","nid":"1545208"} -->
+## Aging Assets
+
+- Source: https://help.zscaler.com/unified/aging-assets
+- Product: Getting Started with Zscaler
+- Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Data Sources, Outegrations, & Data Management > Data Management > Data Retention Management > Aging Assets
+- Last modified: 2026-10-28T07:34Z
+- Summary: How to configure asset aging rules by time or by value.
+
+Asset aging in the Agentic Security Operations Platform (Agentic SecOps Platform) enables organizations to automatically transition outdated or irrelevant assets to an inactive state. This enhances asset inventory accuracy and significantly reduces noise for security teams, ultimately improving operational efficiency and risk prioritization. You can also age associated entities (e.g., an asset's findings) when the linked asset becomes inactive to ensure data consistency and minimize manual cleanup.
+
+Asset aging rules can be automated and configured using two primary criteria:
+
+- **Aging by time**: Age assets based on the number of days since they were last detected by integrated tools or systems (using the Asset Last Seen field).
+- **Aging by value**: Age assets based on updates from the source system indicating status changes or other relevant field data.
+
+Inactive assets remain available for historical reporting but can be excluded from primary dashboard views. This ensures cleaner, more relevant inventory data without deleting the asset from the platform.
+
+## Configuring Asset Aging Rules
+
+Asset aging includes a fallback rule that specifies a default value with no conditional logic. This ensures that there is always default aging logic in place, preventing potential data conflicts or loss. The fallback rule can be edited, but can't be removed or deleted.
+
+For access to asset aging, your assigned role must include the Read, Create, and Edit permissions under the Platform - Model Management resource. To learn more, see [Creating Custom Roles](https://help.zscaler.com/unified/creating-custom-roles) and [Managing User Roles](https://help.zscaler.com/unified/managing-user-roles#assign-role).
+
+To configure an asset aging rule:
+
+1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform), click **Configure**.
+2. In the left-side navigation, click **Asset Aging**. See image. [Image: Asset Aging page]
+3. Click **New Rule**. The **Create Aging Rule** drawer opens.
+4. In the **Create Aging Rule** drawer: See image. [Image: Create Aging Rule drawer]
+  1. **Name**: Enter a name for the rule.
+  2. **Category**: Select a rule category. Automatically age an asset when it has not been detected by the selected sources for a defined number of days. **Asset Population**: Define which assets the rule applies to.; **Aging Scenario**: Specify conditions, such as sources and duration. Use reliable sources to ensure assets are aged based on trustworthy detection data, and to avoid incorrectly aging active assets. When multiple sources are selected, they all must report the asset as unseen for the specified duration for the asset to age. Automatically age an asset when a specific value change is reported by a source system, such as status updates indicating inactivity. **Asset Population**: Define which assets the rule applies to.; **Aging Scenario**: Specify the condition based on changes in a relevant source field. Choose a reliable source to ensure assets are aged based on accurate status signals, and to avoid incorrectly aging active assets. While each individual condition can reference only one source, you can add multiple conditions within the same rule.
+    - Aging by time
+    - Aging by value
+  3. Click **Add**. Repeat the process to add as many rules as necessary.
+5. (Optional) From the **Affected Entities**drop-down menu, select related entities that should be automatically aged when their associated asset becomes inactive. For example, findings linked to an asset are automatically aged (i.e., set to Undetected) when the asset they are in becomes inactive. See image. [Image: Select entities that should be affected by asset aging] The Agentic SecOps Platform currently supports the aging of findings through asset aging rules. This process applies alongside the aging logic of findings defined in the [remediation detection settings](https://help.zscaler.com/unified/creating-data-sources#remediation-detection-settings) of a source's configuration. The aging of findings through asset aging and the aging of findings through remediation detection settings are evaluated independently, and satisfying either of the configured aging settings is sufficient to age the findings. If an asset is resurfaced, its previously aged findings are also resurfaced.
+6. Click **Save**.
+
+## Rule Order in Asset Aging
+
+The rules' order of appearance doesn't affect the order of their application. Each data point is evaluated against all rules, even if one rule has already been satisfied.
+<!-- /ZS-ARTICLE -->
 
 ---
 
@@ -8456,46 +8501,6 @@ From the drop-down menu, select a gateway. To learn more, see [Configuring the A
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/configuring-organization-profile","lastmod":"2026-12-05T06:06Z","nid":"1543380"} -->
-## Configuring the Organization Profile
-
-- Source: https://help.zscaler.com/unified/configuring-organization-profile
-- Product: Getting Started with Zscaler
-- Path: Getting Started with Zscaler > Getting Started with Experience Center > Unified Administration > Account Management > Configuring the Organization Profile
-- Last modified: 2026-12-05T06:06Z
-- Summary: How to configure the Organization profile page for your company in the Zscaler Admin Console.
-
-The Internet & SaaS service automatically creates a profile for your organization. On the Organization page (Administration > Administration > Organization), you can review and update company information.
-
-To configure your organization profile:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **Administration** > **Organization**.
-2. On the **General Information**tab, click **Edit** to review information and make updates as needed. The **Edit General Information** drawer opens.
-3. On the **Edit General Information** drawer: See image.
-  - **Company ID**: The service automatically assigns your organization a **Company ID**. You might be asked to provide this ID when requesting Zscaler Support. This field is not editable.
-  - **Name**: The service displays the organization name that you provided. This field is not editable. Your organization name appears in the login form that the service displays:
-    - When users authenticate to the Zscaler service.
-    - In the user notifications, when policy violations occur.
-  - **Domains**: The service displays the domains that you provided when your tenant was provisioned.
-  - **Address**and **Primary Time Zone**: Enter the address and primary time zone for your organization.The time zones listed are those within the geographic location of your primary address. The primary time zone is used when your organization synchronizes user, group, and department information from a directory server.
-  - **Company Logo**: Click **Upload** to upload a logo. The service supports JPG, GIF, and PNG image files of 10 KB size or smaller. Your company logo appears in the login form that the service displays:
-    - When users authenticate to the Zscaler service.
-    - In the user notifications, when policy violations occur.
-4. Click **Save**.
-5. Select the **Contacts**tab to review and update key contacts. Ensure that the key contacts are current so they can open Support tickets for your organization. The **Contacts** page appears.
-6. On the **Contacts** page: See image.
-  - **Technical Contacts:** The primary and secondary contacts listed here are authorized to open Support tickets with the Zscaler service.
-  - **Billing Contacts:** The primary and secondary contacts listed here are authorized to open Support tickets with the Zscaler service.
-  - **Business Contacts:** The service displays the primary contact information that you provided, and you can enter contact information for a secondary contact. You cannot edit the information for the primary contact.
-7. Click **Save** and [activate the change.](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console)
-
-[Image: Editing general organizational information in the Zscaler Admin Console]
-
-[Image: Editing contact information for your organization in the Zscaler Admin Console]
-<!-- /ZS-ARTICLE -->
-
----
-
 <!-- ZS-ARTICLE {"url":"/unified/configuring-pingfederate-sso","lastmod":"2026-11-04T13:13Z","nid":"1545234"} -->
 ## Configuring PingFederate SSO
 
@@ -13216,13 +13221,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/creating-managing-content-permissions","lastmod":"2026-11-04T13:18Z","nid":"1545212"} -->
+<!-- ZS-ARTICLE {"url":"/unified/creating-managing-content-permissions","lastmod":"2026-12-22T03:37Z","nid":"1545212"} -->
 ## Creating & Managing Content Permissions
 
 - Source: https://help.zscaler.com/unified/creating-managing-content-permissions
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Agentic Security Operations Platform Administration > Account Management > User Management > Creating & Managing Content Permissions
-- Last modified: 2026-11-04T13:18Z
+- Last modified: 2026-12-22T03:37Z
 - Summary: How to create and manage content permission sets in the Agentic Security Operations Platform (Agentic SecOps Platform).
 
 Admins can configure content permission sets using specific data attributes that can be assigned to users to specify the data they can access. While role permissions dictate the actions the user can perform (e.g., create a dashboard, merge tickets), content permissions limit the scope of data the user can view and is authorized to perform those actions on. For example, a user might be assigned a role allowing them to create reports, but limited by content permissions, they'll only see data relating to their team (e.g., the team responsible for all Linux assets). To learn more, see [Understanding System Roles](https://help.zscaler.com/unified/understanding-system-roles) and [Creating Custom Roles](https://help.zscaler.com/unified/creating-custom-roles).
@@ -13239,7 +13244,7 @@ To create a content permission set:
 4. In the **Create new permission set** drawer:
   1. **Name**: Enter a name for the permission set.
   2. **Type**: Select a category for the permission set.
-  3. Define filter conditions for the permission set. Conditions define the data included in the permission set (i.e., what data should be included in the user's access). See image.
+  3. Define filter conditions for the permission set. Conditions define the data included in the permission set (i.e., what data should be included in the user's access). See image. If a condition uses a field that has no defined relation to the data that a user tries to access, the condition is unresolvable for that data, and the data won't load for the user. Use a field that has a relation to the data, or contact your Zscaler Account team to define the required [relation](https://help.zscaler.com/unified/adding-and-managing-entities-and-fields#view-entity-relationships). To learn more, see [Using Filters](https://help.zscaler.com/unified/using-filters#unresolvable-filters).
     1. Select a field that the condition should be based on.
     2. Select an operator (e.g., **Equals**, **Contains**). Available operators vary depending on the selected field type.
     3. Enter the value that the rule should apply to. To apply content permissions to users without manually entering enter unique identifiers, you can add a user's email as a dynamic value.
@@ -13731,13 +13736,13 @@ To create a playbook from a JSON file:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/creating-reports","lastmod":"2026-11-27T06:06Z","nid":"1545190"} -->
+<!-- ZS-ARTICLE {"url":"/unified/creating-reports","lastmod":"2026-12-22T03:39Z","nid":"1545190"} -->
 ## Creating Reports
 
 - Source: https://help.zscaler.com/unified/creating-reports
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Agentic Security Operations Platform Analytics > Reports > Creating Reports
-- Last modified: 2026-11-27T06:06Z
+- Last modified: 2026-12-22T03:39Z
 - Summary: How to create and configure reports in the Agentic Security Operations Platform.
 
 Reports provide a structured way to analyze and present data in the Agentic Security Operations Platform (Agentic SecOps Platform). You can create reports focused on key entities such as users, tenants, identity findings, tickets, and assets, and customize them with relevant parameters, measurements, and dimensions to highlight specific trends or areas of concern. Reports can be processed manually or scheduled for automatic delivery, helping you track progress, support audits, and keep stakeholders informed.
@@ -13803,6 +13808,8 @@ You can add filters to your report to customize it to your needs. The available 
 2. Filter options change according to the filter type (e.g., string, number, or date). To learn more, see [Using Filters](https://help.zscaler.com/unified/using-filters).
 3. To remove a specific filter's values, click the filter field and click **Clear Selection**. See image.
 4. To remove all filters, click **Clear Filters**. See image.
+
+If the report displays an error indicating that a filter or content permission can't be applied, the filter is unresolvable, and the report's data won't load or export. To learn more, see [Using Filters](https://help.zscaler.com/unified/using-filters#unresolvable-filters).
 
 When configuring historical reports, select a filter evaluation time from the drop-down menu to specify how the filter applies. To learn more, see [Understanding Historical Data](https://help.zscaler.com/unified/understanding-historical-data).
 
@@ -13961,13 +13968,13 @@ If a source behaves unexpectedly, you can also review audit logs to track change
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/deploying-outegration-configurations","lastmod":"2026-12-20T06:06Z","nid":"1545218"} -->
+<!-- ZS-ARTICLE {"url":"/unified/deploying-outegration-configurations","lastmod":"2026-12-27T06:06Z","nid":"1545218"} -->
 ## Deploying Outegration Configurations
 
 - Source: https://help.zscaler.com/unified/deploying-outegration-configurations
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Data Sources, Outegrations, & Data Management > Outegration Configuration > Deploying Outegration Configurations
-- Last modified: 2026-12-20T06:06Z
+- Last modified: 2026-12-27T06:06Z
 - Summary: Information about deploying outegration configuration in the Agentic Security Operations Platform.
 
 The Agentic Security Operations Platform (Agentic SecOps Platform) enables you to send security findings, alerts, remediation tasks, and operational context to a wide array of external tools, including ticketing systems, work management platforms, cloud storage services, streaming platforms, and other third-party systems. Connecting these external destinations to your account establishes outbound workflows that move Agentic SecOps Platform data and actions into the systems where security, IT, and engineering teams already work.
@@ -14346,18 +14353,17 @@ Your grouping preferences can be saved as a set view. To learn more, see [Creati
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/integrating-crowdstrike-adaptive-access-engine","lastmod":"2026-11-12T19:51Z","nid":"1544668"} -->
+<!-- ZS-ARTICLE {"url":"/unified/integrating-crowdstrike-adaptive-access-engine","lastmod":"2026-12-23T22:43Z","nid":"1544668"} -->
 ## Integrating CrowdStrike with Adaptive Access Engine
 
 - Source: https://help.zscaler.com/unified/integrating-crowdstrike-adaptive-access-engine
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Experience Center > Adaptive Access Engine > Integrating CrowdStrike with Adaptive Access Engine
-- Last modified: 2026-11-12T19:51Z
+- Last modified: 2026-12-23T22:43Z
 - Summary: How to integrate CrowdStrike with the Adaptive Access Engine in the Experience Center.
 
 The Adaptive Access Engine receives user and device context signals from CrowdStrike, which are required to control user and device access to applications via Zscaler. You can integrate CrowdStrike with Adaptive Access Engine to establish a connection and automate the event response workflows using webhooks and API client configurations. CrowdStrike shares the following context signals with the Adaptive Access Engine: CrowdStrike Operating System (OS) Score, Zero Trust Assessment (ZTA) Score, ZTA Sensor Score, and Overall Score.
 
-This integration is in limited availability. Contact Zscaler Support for assistance. 
 CrowdStrike has deprecated the Incidents functionality, so the Adaptive Access integration to ingest CrowdStrike Incidents is defunct. Make sure to remove the Incidents configuration.
 
 ## Prerequisites
@@ -14551,18 +14557,16 @@ You need to manage permissions in the following services, to allow Adaptive Acce
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/integrating-okta-adaptive-access-engine","lastmod":"2026-11-12T19:51Z","nid":"1544669"} -->
+<!-- ZS-ARTICLE {"url":"/unified/integrating-okta-adaptive-access-engine","lastmod":"2026-12-23T22:36Z","nid":"1544669"} -->
 ## Integrating Okta with Adaptive Access Engine
 
 - Source: https://help.zscaler.com/unified/integrating-okta-adaptive-access-engine
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Experience Center > Adaptive Access Engine > Integrating Okta with Adaptive Access Engine
-- Last modified: 2026-11-12T19:51Z
+- Last modified: 2026-12-23T22:36Z
 - Summary: How to integrate Okta with Adaptive Access Engine in the Experience Center.
 
 The Adaptive Access Engine receives user-related context signals from Okta, which are required to control user access to applications via Zscaler. You can configure the Okta settings in the Experience Center and establish the connection between Okta and the Adaptive Access Engine. Okta shares the context signals (Credentials Change and Session Revoked) with the Adaptive Access Engine.
-
-This feature is in limited availability. Contact Zscaler Support for assistance.
 
 ## Prerequisites
 
@@ -14989,13 +14993,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/managing-custom-dashboards","lastmod":"2026-12-10T06:06Z","nid":"1545224"} -->
+<!-- ZS-ARTICLE {"url":"/unified/managing-custom-dashboards","lastmod":"2026-12-22T03:40Z","nid":"1545224"} -->
 ## Managing Custom Dashboards
 
 - Source: https://help.zscaler.com/unified/managing-custom-dashboards
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Agentic Security Operations Platform Analytics > Dashboards > Managing Custom Dashboards
-- Last modified: 2026-12-10T06:06Z
+- Last modified: 2026-12-22T03:40Z
 - Summary: How to manage existing dashboards, including editing the dashboard, pinning it to an app, and accessing pinned dashboards.
 
 You can view and manage the dashboards that you have access to.
@@ -15014,7 +15018,7 @@ To apply global filters to a dashboard widget:
 3. Choose one of the following options: Edit access depends on your permissions. The **Edit Dashboard** page appears.
   - Hover over the dashboard you want to edit, and click the **Edit**icon.
   - Select the checkbox next to the dashboard you want to edit, and click **Edit**at the top of the page.
-4. On the **Edit Dashboard** page, click**Add Filters**and apply the required filter conditions. To learn more, see [Using Filters](https://help.zscaler.com/unified/using-filters). See image. The filter only displays the entities used in the widget and the entities related to the widget. Only these entities can be used for filtering.; If the filter conditions do not apply to any widget on the dashboard, the dashboard displays a message indicating that filters cannot be applied.; If you delete a widget that has an entity used in a filter, that filter becomes inactive. You can remove the inactive filter or replace it with a filter for another widget.See image.
+4. On the **Edit Dashboard** page, click**Add Filters**and apply the required filter conditions. To learn more, see [Using Filters](https://help.zscaler.com/unified/using-filters). See image. The filter only displays the entities used in the widget and the entities related to the widget. Only these entities can be used for filtering.; If a widget displays an error indicating that a filter or content permission can't be applied, the filter is unresolvable, and the widget's data won't load. Widgets that the filter applies to aren't affected. To learn more, see [Using Filters](https://help.zscaler.com/unified/using-filters#unresolvable-filters).; If you delete a widget that has an entity used in a filter, that filter becomes inactive. You can remove the inactive filter or replace it with a filter for another widget.See image.
 
 To edit a dashboard widget:
 

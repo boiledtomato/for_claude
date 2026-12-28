@@ -1,7 +1,7 @@
 # Zscaler Help — Unified Platform / Admin / Logs (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-21 09:35 UTC
+Generated: 2026-12-28 10:19 UTC
 Articles in this file: 255
 
 ---
@@ -10763,13 +10763,13 @@ The search provides auto-complete suggestions as you enter text.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/step-step-configuration-guide-business-insights","lastmod":"2026-12-08T22:00Z","nid":"1548037"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/step-step-configuration-guide-business-insights","lastmod":"2026-12-23T20:06Z","nid":"1548037"} -->
 ## Step-by-Step Configuration Guide for Business Insights
 
 - Source: https://help.zscaler.com/business-insights/step-step-configuration-guide-business-insights
 - Product: Business Insights
 - Path: Business Insights Help > Step-by-Step Configuration Guide for Business Insights
-- Last modified: 2026-12-08T22:00Z
+- Last modified: 2026-12-23T20:06Z
 - Summary: This is a recommended chronological process that organizations should follow to be able to use the Business Insights service.
 
 This guide outlines the end-to-end configuration tasks required to deploy Business Insights in your organization.
@@ -12320,6 +12320,32 @@ For the Breach Predictor AI Assist feature, prompts and responses are stored by 
 Zscaler retains Breach Predictor logs for a rolling period of up to a year during your subscription term, depending on your subscription's SKU. When the subscription term ends or expires, the logs are deleted by Zscaler according to applicable retention cycles.
 
 During the deployment process, you can choose to have the logs stored in either the European Union or India.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/logs-fair-use/zscaler-business-continuity-licensing-and-fair-use","lastmod":"2026-12-23T09:30Z","nid":"1547895"} -->
+## Zscaler Business Continuity Cloud Licensing and Fair Use
+
+- Source: https://help.zscaler.com/logs-fair-use/zscaler-business-continuity-licensing-and-fair-use
+- Product: Logs & Fair Use
+- Path: Logs & Fair Use > Licensing & Fair Use > Zscaler Business Continuity Cloud Licensing and Fair Use
+- Last modified: 2026-12-23T09:30Z
+- Summary: Information about Zscaler Business Continuity Cloud Licensing and Fair Use.
+
+The Zscaler Business Continuity Cloud is a service that provides dedicated Zscaler Internet Access (ZIA) and Zscaler Private Access (ZPA) service capacity per customer in specific service locations. Business Continuity is designed to be utilized during a critical event, i.e., a *Business Continuity Event*, wherein the public cloud experiences severe cloud-wide or regional disruptions.
+
+Business Continuity is licensed according to the number of users and the amount of bandwidth purchased for the subscription term in an order. For Business Continuity, *bandwidth* is defined as the amount of data that is transmitted over a network connection to or from a service location. Bandwidth is calculated in Megabits per second (Mbps) using five-minute average samples. Zscaler calculates bandwidth based on the aggregate of Received (Rx) and Transmitted (Tx) Mbps. All five-minute samples from a location in a calendar month are sorted, and the 95th percentile value is taken (P95 Accounting Method).
+
+Ensure that you order the correct amount of bandwidth. If you require additional bandwidth, contact Zscaler Sales or your Channel Partner. Zscaler monitors and periodically reviews bandwidth usage to ensure license compliance.
+
+When calculating bandwidth consumption, in addition to internal tools, Zscaler may use reports from 3rd-party network and internet service providers.
+
+## Fair Use Policy
+
+The usage of Business Continuity Cloud is expected to be in accordance with the [Acceptable Use Policy](https://help.zscaler.com/product-usage-terms/acceptable-use-policy). During a Business Continuity Event, the entire provisioned ZIA and ZPA capacity is available. Outside a Business Continuity Event, limited traffic is allowed to ensure system readiness. Peak traffic bandwidth, measured via the P95 Accounting Method, must remain below 10% of provisioned ZIA and ZPA Service Capacity per location.
+
+Use of Business Continuity in excess of this Fair Use Policy may result in degraded performance. Zscaler will employ commercially reasonable efforts to align its capacity planning with your projected requirements. If additional capacity is needed during a subscription term, contact Zscaler Sales or your Channel Partner. Capacity increases are subject to Zscaler’s standard deployment schedules.
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -14065,20 +14091,20 @@ To update the background color:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/multi-tenant-portal/viewing-tenant-details","lastmod":"2026-12-02T10:14Z","nid":"1540742"} -->
+<!-- ZS-ARTICLE {"url":"/multi-tenant-portal/viewing-tenant-details","lastmod":"2026-12-23T23:49Z","nid":"1540742"} -->
 ## Viewing Tenant Details
 
 - Source: https://help.zscaler.com/multi-tenant-portal/viewing-tenant-details
 - Product: Multi-Tenant Portal
 - Path: Multi-Tenant Portal Help > Tenant Management > Viewing Tenant Details
-- Last modified: 2026-12-02T10:14Z
+- Last modified: 2026-12-23T23:49Z
 - Summary: Information on viewing the tenant account details of a customer in the Zscaler Multi-Tenant Portal for partners.
 
 The Tenant Details page shows the account and configuration details of a tenant. This information is view-only and cannot be modified within the Zscaler Multi-Tenant Portal for partners. If you want to make changes to your configurations, contact Zscaler Support.
 
 To view each tenant's account and configuration details:
 
-1. Go to **Tenants**.
+1. In the lleft-side naviagtion, go to **Tenants**.
 2. From the **Tenant Name** column, click the tenant name for which you want to open the **Tenant Details** page. See image.
 3. On the **Tenant Details** page, you can view the following information about your tenant's account: General Account Information; List of Subscriptions; Technical Information; Special Settings; Activation Details; Contact Information; Executive Insights
 
@@ -14087,7 +14113,7 @@ To view each tenant's account and configuration details:
 - The name of the tenant account.
 - **Organization ID:** The tenant organization ID.
 - The status of the tenant account.
-- **View On**: Hover over to access the ZIA Admin Portal of the tenant account. You can also access other admin portals (i.e., Digital Experience (ZDX), Zscaler Cloud Connector, etc.) if the tenant is provisioned on them.
+- **View On**: Hover over to access the Zscaler Admin Console of the tenant account. You can also access other admin portals (i.e., Digital Experience (ZDX), Zscaler Cloud Connector, etc.) if the tenant is provisioned on them.
 - **Primary Account Owner**: The owner of the tenant account.
 - **Geographical Region**: The geographical region of the tenant.
 - **Number of Employees**: The number of employees in the tenant organization.
@@ -14132,17 +14158,17 @@ See image.
 - **Block outbound suspected spam messages**: Indicates whether blocking outbound suspected spam messages is enabled or disabled.
 - **Apply location mapping to Global Auth Bypass Traffic**: If enabled, indicates that the Zscaler service marks traffic destined to Global Auth Bypass destinations as the Location.
 - **Disable Default Sandbox Rule**: If enabled, indicates that the default Sandbox rules are disabled.
-- **Enable Internal IP Features (Sublocations and Surrogate IP)**: If enabled, allows for additional internal IP features in the admin portals.
+- **Enable Internal IP Features (Sublocations and Surrogate IP)**: If enabled, it allows for additional internal IP features in the admin portals.
 - **Sandbox Unique Files Analyzed Daily Limit**: The daily file limit for sandbox analysis.
 - **Sandbox API File Submission Daily Limit**: The daily API file limit for sandbox analysis.
-- **Self-service GRE and IP Provisioning**: If enabled, allows the tenant to provision GRE or IP addresses in the ZIA Admin Portal.
-- **Self-provisioned IP Limit**: Indicates the self-provisioning IP limit in the ZIA Admin Portal. The limit is 100, 1,000, 10K, or 100K.
-- **Custom URL Category Limit**: Indicates the number of URL categories that can be configured in the ZIA Admin Portal. It can be either 56 or 256.
+- **Self-service GRE and IP Provisioning**: If enabled, allows the tenant to provision GRE or IP addresses in the Zscaler Admin Console.
+- **Self-provisioned IP Limit**: Indicates the self-provisioning IP limit in the Zscaler Admin Console. The limit is 100, 1,000, 10K, or 100K.
+- **Custom URL Category Limit**: Indicates the number of URL categories that can be configured in the Zscaler Admin Console. It can be either 56 or 256.
 - **Mobile Admin Service**: Indicates the mobile admin URL for a specific cloud, if configured.
 - **Service Location Exclusion**: If enabled, restricts customer data forwarding to all service locations within the country.
-- **Service Location for Traffic Forwarding**: When enabled, it shows the Traffic Forwarding Method option for Service Location Exclusion in the ZIA Admin Portal (Administration > Resources > Service Location Exclusion > Traffic Forwarding Method).
-- **ZPA Tenant**: Indicates if the Zscaler Private Access (ZPA) tenant ID is mapped to the ZIA tenant ID.
-- **Custom File Type Limit**: Indicates the number of custom file types that can be created for file type policies in the ZIA Admin Portal. It can either be 512, 1,024, or 2,048. The default value is blank.
+- **Service Location for Traffic Forwarding**: When enabled, it shows the **Traffic Forwarding Method** option for Service Location Exclusion in the Zscaler Admin Console. To learn more, see [Excluding a Service Location Based on Traffic Forwarding Method](https://help.zscaler.com/zia/excluding-data-center-based-traffic-forwarding-method).
+- **ZPA Tenant**: Indicates if the Private Access (ZPA) tenant ID is mapped to the ZIA tenant ID.
+- **Custom File Type Limit**: Indicates the number of custom file types that can be created for file type policies in the Zscaler Admin Console. It can either be 512, 1,024, or 2,048. The default value is blank.
 - **IPSec Certificate Common Name (CN)**: Click **View**to see all the IPSec certificate CNs and their descriptions.
 - **Static IP Addresses**: Click **View**to see the static IP addresses of the tenant.
 
@@ -14159,7 +14185,7 @@ See image.
 
 [Image: Tenant's technical information]
 
-- **Bypass Authentication for special user agent**: Indicates bypass of authentication for special users who have configured policies for unauthenticated traffic from the ZIA Admin Portal.
+- **Bypass Authentication for special user agent**: Indicates bypass of authentication for special users who have configured policies for unauthenticated traffic from the Zscaler Admin Console.
 - **Bypass Safe Browser Control**: Indicates bypass of Browser Control policies for the tenant.
 - **Nanolog cluster to forward logs from Virtual Service Edge**: This field shows where the tenant's Virtual Service Edge (Virtual ZEN (VZEN)) logs are directed and saved.
 - **NSS Subscriptions Multiplier**: This field shows the number of NSS for a tenant. For example, if set to 8, the customer can configure 8 different NSS of each type.
@@ -14177,35 +14203,35 @@ See image.
 - **EC API Key Status**: Indicates access to use the public EC API keys.
 - **EC API Key**: This field shows the EC API key used for accessing the public EC APIs, if generated.
 - **High Group Limit**: Indicates whether the user can belong to more than 100 groups. If enabled, the limit is up to 128.
-- **Scheduled Backup**: Indicates whether the user can automate configuration backups from the ZIA Admin Portal.
+- **Scheduled Backup**: Indicates whether the user can automate configuration backups from the Zscaler Admin Console.
 - **DLP Engine Expansion**: Indicates whether the DLP Engine Expansion is enabled or disabled.
 - **DLP Dictionary Expansion**: Indicates whether the DLP Dictionary Expansion is enabled or disabled.
-- **Evaluate all DLP Rules**: When enabled, it shows the **Evaluate All Rules** option in the ZIA Admin Portal (Administration > DLP Advanced Settings > Rule Evaluation).
-- **Custom EUN for DLP and Cloud App**: When enabled, it shows the End User Notification and Notification Template in the ZIA Admin Portal (Policy > Data Loss Prevention > Add DLP Rule > End User Notification > Notification Template), which allows the customer to link the Zscaler Client Connector notification template to the DLP rules.
+- **Evaluate all DLP Rules**: When enabled, it shows the **Evaluate All Rules** option in the Zscaler Admin Console (Administration > DLP Advanced Settings > Rule Evaluation).
+- **Custom EUN for DLP and Cloud App**: When enabled, it shows the End User Notification and Notification Template in the Zscaler Admin Console (Policy > Data Loss Prevention > Add DLP Rule > End User Notification > Notification Template), which allows the customer to link the Zscaler Client Connector notification template to the DLP rules.
 - **Enable Digest Authentication**: Indicates whether using a hash instead of a username or password for authenticating is enabled or disabled.
-- **Onboarding Public IaaS Apps (AWS, Azure & GCP)**: Indicates if the onboarding of public IaaS applications in the ZIA Admin Portal is enabled or disabled.
+- **Onboarding Public IaaS Apps (AWS, Azure & GCP)**: Indicates if the onboarding of public IaaS applications in the Zscaler Admin Console is enabled or disabled.
 - **Anomaly Report**: Indicates whether the tenant can generate the anomaly report.
 - **Custom IP Range**: Indicates if the support for IP ranges in custom URL categories is enabled or disabled.
 - **Cloud App Instances**: Indicates the number of cloud application instances a customer can create. A customer can create up to 512 cloud application instances.
 - **Keyword Type Identifier in Cloud App Instance Profile**: Indicates if the support for keyword type identifiers in the cloud application instance profile is enabled or disabled. A maximum of 1,024 keyword type identifiers per cloud application instance is allowed. The length of the identifier should not exceed 128 characters.
 - **IPv6**: If enabled, this allows seamless connectivity, efficient communication, and large address space to accommodate the increasing number of devices.
 - **Microsoft Information Protection (MIP) Labels**: When enabled, it retrieves Microsoft Information Protection (MIP) Labels from the MIP account.
-- **Custom Cloud App Support**: When enabled, it allows customers to configure their own applications in the ZIA Admin Portal. This cannot be disabled if any custom cloud applications have been added to a tenant.
-- **Custom Filehash**: When enabled, it allows customers to configure their own custom file blocklists based on MD5 hashes in the ZIA Admin Portal. Customers can block up to a maximum of 10K MD5 hashes.
-- **Zoom Tenancy Support:**When enabled, it shows the Zoom app option under **Tenant profile** in the ZIA Admin Portal.
-- **Adaptive access for User and Entity Behavior Analytics (UEBA)**: When enabled, this triggers Multi-Factor Authentication in the ZIA Admin Portal (Alerts > Alert Rules > Add Alert Rules).
-- **Real-Time Risk Score Updates:**When enabled, this shows the **Enable Real-Time Risk Score Updates** option in the ZIA Admin Portal (Administration > Advanced Settings).
-- **Remove HTTP Range Header:**When enabled, it provides support for custom categories for the Remove Range Headers feature under Administration > Cloud Configuration > Advanced Settings in the ZIA Admin Portal.
+- **Custom Cloud App Support**: When enabled, it allows customers to configure their own applications in the Zscaler Admin Console. This cannot be disabled if any custom cloud applications have been added to a tenant.
+- **Custom Filehash**: When enabled, it allows customers to configure their own custom file blocklists based on MD5 hashes in the Zscaler Admin Console. Customers can block up to a maximum of 10K MD5 hashes.
+- **Zoom Tenancy Support:**When enabled, it shows the Zoom app option under **Tenant profile** in the Zscaler Admin Console.
+- **Adaptive access for User and Entity Behavior Analytics (UEBA)**: When enabled, this triggers Multi-Factor Authentication in the Zscaler Admin Console (Alerts > Alert Rules > Add Alert Rules).
+- **Real-Time Risk Score Updates:**When enabled, this shows the **Enable Real-Time Risk Score Updates** option in the Zscaler Admin Console (Administration > Advanced Settings).
+- **Remove HTTP Range Header:**When enabled, it provides support for custom categories for the Remove Range Headers feature under Administration > Cloud Configuration > Advanced Settings in the Zscaler Admin Console.
 - **SaaS Security Collaborator Count**: When enabled, this knob specifies the number of users who can access certain files in a SaaS application.
-- **Authentication Service Admin:**When enabled, it allows admin access to the Authentication Service Admin Portal and the **Managed ZID** link becomes visible. By default, this option is disabled. Authentication Service is a unified identity service for Zscaler that centralizes and simplifies identity management, user authentication, and entitlement assignment for users to Zscaler services, such as Zscaler Internet Access (ZIA), Zscaler Private Access (ZPA), Multi-Tenant Portal for partners, etc. To learn more, see [Zscaler Authentication Service Help](https://help.zscaler.com/zslogin).
+- **Authentication Service Admin:**When enabled, it allows admin access to the Authentication Service Admin Portal and the **Managed ZID** link becomes visible. By default, this option is disabled. Authentication Service is a unified identity service for Zscaler that centralizes and simplifies identity management, user authentication, and entitlement assignment for users to Zscaler services, such as Internet & SaaS (ZIA), Private Access (ZPA), Multi-Tenant Portal for partners, etc. To learn more, see [Zscaler Authentication Service Help](https://help.zscaler.com/zslogin).
 - **Authentication Service User:**When enabled, it allows users to access the Authentication Service Admin Portal. By default, this option is disabled.
 - **Allow Admin Authentication Service:** When enabled, it allows admin access to the Authentication Service Admin Portal and the **Managed ZID** link becomes visible. By default, this option is disabled. Authentication Service is a unified identity service for Zscaler that centralizes and simplifies identity management, user authentication, and entitlement assignment for users to Zscaler services, such as ZIA, ZPA, Multi-Tenant Portal for partners, etc. To learn more, see [Zscaler Authentication Service Help](https://help.zscaler.com/zslogin).
 - **Allow User Authentication Service**: When enabled, it allows users to access to the Authentication Service Admin Portal. By default, this option is disabled.
-- **AND Functionality for URL Filtering Categories**: When enabled, it provides the support for the logical operation AND between the URL categories in a URL filtering rule in the ZIA Admin Portal. By default, this option is disabled. To learn more, see [Configuring the URL Filtering Policy](https://help.zscaler.com/zia/configuring-url-filtering-policy).
+- **AND Functionality for URL Filtering Categories**: When enabled, it provides the support for the logical operation AND between the URL categories in a URL filtering rule in the Zscaler Admin Console. By default, this option is disabled. To learn more, see [Configuring the URL Filtering Policy](https://help.zscaler.com/zia/configuring-url-filtering-policy).
 - **Schedule QBR**: This option generates the Quarterly Business Report (QBR) every quarter, if configured.
 - **Attack Surface Report**: Indicates whether the tenant can generate the attack surface report.
-- **ZIA Access Restrictions Feature**: Indicates whether the ZIA access restrictions feature is enabled or disabled for the tenant.
-- **JWT Auth for Workload**: When enabled, it provides support for JWT authentication for workload locations under Administration > Location Management in the ZIA Admin Portal. By default, this option is disabled.
+- **ZIA Access Restrictions Feature**: Indicates whether the Internet & SaaS access restrictions feature is enabled or disabled for the tenant.
+- **JWT Auth for Workload**: When enabled, it provides support for JWT authentication for workload locations under Administration > Location Management in the Zscaler Admin Console. By default, this option is disabled.
 
 See image.
 
@@ -14227,7 +14253,7 @@ See image.
 
 [Image: Tenant's email activation details]
 
-The primary and secondary contact details for Billing, Technical, or Business divisions, and if provisioned, you can view the contact information for ZDX, Zscaler Cloud Connector, Zscaler Deception, Zscaler Risk Analytics, Zscaler Business Intelligence (BI), and Zscaler Cloud Security Posture Management (ZCSPM).
+The primary and secondary contact details for Billing, Technical, or Business divisions, and if provisioned, you can view the contact information for Digital Experience, Zscaler Cloud Connector, Zscaler Deception, Zscaler Risk Analytics, Zscaler Business Intelligence (BI), and Zscaler Cloud Security Posture Management (ZCSPM).
 
 For each contact, you can see:
 
@@ -15635,49 +15661,4 @@ Add the following IP addresses associated with your instance's region to your fi
 | --- | --- |
 | **US** | 3.137.47.190/32 3.15.110.62/32 3.129.232.141/32 |
 | **EU** | The recommended IP addresses listed in [Zscaler Hub IP Addresses](https://config.zscaler.com/zscalertwo.net/hubs) |
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/unified/aging-assets","lastmod":"2026-10-28T07:34Z","nid":"1545208"} -->
-## Aging Assets
-
-- Source: https://help.zscaler.com/unified/aging-assets
-- Product: Getting Started with Zscaler
-- Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Data Sources, Outegrations, & Data Management > Data Management > Data Retention Management > Aging Assets
-- Last modified: 2026-10-28T07:34Z
-- Summary: How to configure asset aging rules by time or by value.
-
-Asset aging in the Agentic Security Operations Platform (Agentic SecOps Platform) enables organizations to automatically transition outdated or irrelevant assets to an inactive state. This enhances asset inventory accuracy and significantly reduces noise for security teams, ultimately improving operational efficiency and risk prioritization. You can also age associated entities (e.g., an asset's findings) when the linked asset becomes inactive to ensure data consistency and minimize manual cleanup.
-
-Asset aging rules can be automated and configured using two primary criteria:
-
-- **Aging by time**: Age assets based on the number of days since they were last detected by integrated tools or systems (using the Asset Last Seen field).
-- **Aging by value**: Age assets based on updates from the source system indicating status changes or other relevant field data.
-
-Inactive assets remain available for historical reporting but can be excluded from primary dashboard views. This ensures cleaner, more relevant inventory data without deleting the asset from the platform.
-
-## Configuring Asset Aging Rules
-
-Asset aging includes a fallback rule that specifies a default value with no conditional logic. This ensures that there is always default aging logic in place, preventing potential data conflicts or loss. The fallback rule can be edited, but can't be removed or deleted.
-
-For access to asset aging, your assigned role must include the Read, Create, and Edit permissions under the Platform - Model Management resource. To learn more, see [Creating Custom Roles](https://help.zscaler.com/unified/creating-custom-roles) and [Managing User Roles](https://help.zscaler.com/unified/managing-user-roles#assign-role).
-
-To configure an asset aging rule:
-
-1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform), click **Configure**.
-2. In the left-side navigation, click **Asset Aging**. See image. [Image: Asset Aging page]
-3. Click **New Rule**. The **Create Aging Rule** drawer opens.
-4. In the **Create Aging Rule** drawer: See image. [Image: Create Aging Rule drawer]
-  1. **Name**: Enter a name for the rule.
-  2. **Category**: Select a rule category. Automatically age an asset when it has not been detected by the selected sources for a defined number of days. **Asset Population**: Define which assets the rule applies to.; **Aging Scenario**: Specify conditions, such as sources and duration. Use reliable sources to ensure assets are aged based on trustworthy detection data, and to avoid incorrectly aging active assets. When multiple sources are selected, they all must report the asset as unseen for the specified duration for the asset to age. Automatically age an asset when a specific value change is reported by a source system, such as status updates indicating inactivity. **Asset Population**: Define which assets the rule applies to.; **Aging Scenario**: Specify the condition based on changes in a relevant source field. Choose a reliable source to ensure assets are aged based on accurate status signals, and to avoid incorrectly aging active assets. While each individual condition can reference only one source, you can add multiple conditions within the same rule.
-    - Aging by time
-    - Aging by value
-  3. Click **Add**. Repeat the process to add as many rules as necessary.
-5. (Optional) From the **Affected Entities**drop-down menu, select related entities that should be automatically aged when their associated asset becomes inactive. For example, findings linked to an asset are automatically aged (i.e., set to Undetected) when the asset they are in becomes inactive. See image. [Image: Select entities that should be affected by asset aging] The Agentic SecOps Platform currently supports the aging of findings through asset aging rules. This process applies alongside the aging logic of findings defined in the [remediation detection settings](https://help.zscaler.com/unified/creating-data-sources#remediation-detection-settings) of a source's configuration. The aging of findings through asset aging and the aging of findings through remediation detection settings are evaluated independently, and satisfying either of the configured aging settings is sufficient to age the findings. If an asset is resurfaced, its previously aged findings are also resurfaced.
-6. Click **Save**.
-
-## Rule Order in Asset Aging
-
-The rules' order of appearance doesn't affect the order of their application. Each data point is evaluated against all rules, even if one rule has already been satisfied.
 <!-- /ZS-ARTICLE -->

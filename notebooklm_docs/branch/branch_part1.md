@@ -1,8 +1,8 @@
 # Zscaler Help — Branch / Cellular / Cloud Connector (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-21 09:35 UTC
-Articles in this file: 191
+Generated: 2026-12-28 10:19 UTC
+Articles in this file: 192
 
 ---
 
@@ -160,13 +160,13 @@ On the Integrations page (Zero Trust Branch > Resources > Integrations), you can
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-branch/about-interfaces","lastmod":"2026-12-15T18:53Z","nid":"1548174"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-branch/about-interfaces","lastmod":"2026-12-23T07:46Z","nid":"1548174"} -->
 ## About Interfaces
 
 - Source: https://help.zscaler.com/zero-trust-branch/about-interfaces
 - Product: Zero Trust Branch
 - Path: Zero Trust Branch Help > Deployment Preparation > Sites > About Interfaces
-- Last modified: 2026-12-15T18:53Z
+- Last modified: 2026-12-23T07:46Z
 - Summary: About interfaces in Zero Trust Branch.
 
 Zero Trust Branch provides visibility into network interfaces associated with appliances at a site. You can view interface details, monitor connectivity, track network traffic, and check administrative status to identify potential network issues and troubleshoot connectivity.
@@ -200,10 +200,10 @@ On the Interfaces page (Zero Trust Branch > Deployments > Sites > [select a site
 9. Limit the number of records displayed per page. You can choose to display 5, 10, 25, or 100 entries per page.
 
 - **Desired MTU**: The maximum transmission unit (MTU). The maximum supported value is 9,000.
-- **Desired Speed**: The interface speed. The available options depend on the interface type: See image.
+- **Desired Speed**: The interface speed. The available options depend on the interface type:
   - GE: Auto (default), 100M, 1G.
   - XE: Auto (default), 100M, 1G, 10G.
-  - Desired Duplex: The duplex type (**Auto (default)**, **Half**, or **Full**) to communicate with legacy equipment.
+- **Desired**Duplex: The duplex type (**Auto (default)**, **Half**, or **Full**) to communicate with legacy equipment. See image.
 
 [Image: Configuring interface settings]
 
@@ -212,16 +212,16 @@ On the Interfaces page (Zero Trust Branch > Deployments > Sites > [select a site
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-branch/about-lldp","lastmod":"2026-12-15T18:33Z","nid":"1548173"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-branch/about-lldp","lastmod":"2026-12-23T07:47Z","nid":"1548173"} -->
 ## About LLDP
 
 - Source: https://help.zscaler.com/zero-trust-branch/about-lldp
 - Product: Zero Trust Branch
 - Path: Zero Trust Branch Help > Deployment Preparation > Sites > About LLDP
-- Last modified: 2026-12-15T18:33Z
+- Last modified: 2026-12-23T07:47Z
 - Summary: About LLDP in Zero Trust Branch.
 
-Link Layer Discovery Protocol (LLDP) is a vendor-neutral network discovery protocol that enables Zero Trust Branch appliances to exchange device and connectivity information with directly connected network devices. LLDP helps administrators understand the network topology at a site.
+Link Layer Discovery Protocol (LLDP) is a vendor-neutral network discovery protocol that enables Zero Trust Branch appliances to exchange device and connectivity information with directly connected network devices. LLDP helps admins understand the network topology at a site.
 
 - LLDP is supported on appliances running version 8.1.2 or later. It is enabled by default on LAN, high availability (HA), and management interfaces, and you can enable it manually on other interfaces as needed. You can manually enable it on other interfaces as needed. LLDP requires the out-of-band management interface to be configured.
 - To enable LLDP, you must configure the out-of-band management interface regardless of whether an in-band loopback interface is configured for management.
@@ -1050,77 +1050,79 @@ To reserve an IP address allocated to an already discovered asset:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-branch/configuring-network-mode-assets","lastmod":"2026-09-29T13:20Z","nid":"1532714"} -->
-## Configuring Airgap-Lite Mode for Assets
+<!-- ZS-ARTICLE {"url":"/zero-trust-branch/configuring-network-mode-assets","lastmod":"2026-12-22T14:48Z","nid":"1532714"} -->
+## Configuring Network Mode for Assets
 
 - Source: https://help.zscaler.com/zero-trust-branch/configuring-network-mode-assets
 - Product: Zero Trust Branch
-- Path: Zero Trust Branch Help > Zero Trust Device Segmentation > Configuring Airgap-Lite Mode for Assets
-- Last modified: 2026-09-29T13:20Z
-- Summary: How to configure Airgap-Lite mode for assets in the Zscaler Admin Console.
+- Path: Zero Trust Branch Help > Zero Trust Device Segmentation > Configuring Network Mode for Assets
+- Last modified: 2026-12-22T14:48Z
+- Summary: How to configure Network mode for assets in the Zscaler Admin Console.
 
-Zero Trust Branch offers three protection solutions for your assets that are designed to meet different requirements for varying environments. These solutions, Airgap, Airgap-Lite, and Airgap+, address varying levels of network isolation and functionality needs. Airgap-Lite mode allows devices to use the same subnet mask provided by the DHCP server.
+Zero Trust Branch offers three protection solutions for your assets that are designed to meet different requirements for varying environments. These solutions, Device, Network, and Micro-subnet, address varying levels of network isolation and functionality needs. Network mode allows devices to use the same subnet mask provided by the DHCP server.
 
-You can configure Airgap-Lite mode for assets in the following cases:
+You can configure Network mode for assets in the following cases:
 
 - Full isolation is not a strict requirement.
-- If the /32 subnet mask is not supported, you choose one of the following modes based on isolation requirements: To learn more, [Understanding Protection Solutions](https://help.zscaler.com/zero-trust-branch/understanding-protection-solutions).
-  - Airgap-Lite mode (if full isolation is not a requirement)
-  - Airgap Plus mode
+- If the /32 subnet mask is not supported, you choose one of the following modes based on isolation requirements:
+  - Network mode (if full isolation is not a requirement)
+  - Micro-subnet mode
 
-## Configuring Airgap-Lite Mode for Assets
+To learn more, see [Understanding Protection Solutions](https://help.zscaler.com/zero-trust-branch/understanding-protection-solutions).
 
-You can configure Airgap-Lite mode using one of the following methods:
+## Configuring Network Mode for Assets
+
+You can configure Network mode using one of the following methods:
 
 - Device Level
 - VLAN Level
 
-The device level configuration allows you to enable Airgap-Lite mode for each device independently. Use this method when you need to configure Airgap-Lite mode for specific devices that do not require full isolation.
+The device level configuration allows you to enable Network mode for each device independently. Use this method when you need to configure Network mode for specific devices that do not require full isolation.
 
-To configure Airgap-Lite mode:
+To configure Network mode:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Branch** > **Dashboard** > **Asset Intelligence**.
-2. Locate and select the device for which you want to configure **Airgap-Lite** mode, and click **Edit**. See image.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Branch > Dashboard > Asset Intelligence**.
+2. Locate and select the device for which you want to configure Network mode, and click **Edit**. See image.
 3. In the asset details drawer, go to the **Security**section on the **Properties**tab.
-4. Locate the **Protection**field and select **Airgap-Lite**from the drop-down menu. See image.
+4. Locate the **Segmentation Granularity** field and select **Network**from the drop-down menu. See image.
 5. Click **Apply**.
-6. Confirm that the **Airgapped**column for the device does not show a check mark. The absence of a check mark indicates that the device is running in **Airgap-Lite** mode. See image.
+6. Confirm that the **Segmentation**column indicates that the device is running in Network mode. See image.
 7. In the device terminal, run the following command for the DHCP lease release:
   - For Windows: `ipconfig /release`
   - For Linux: `dhclient -r`
-8. In the device terminal, run the following command to request a new IP address from the DHCP server: **Airgap-Lite**mode is applied at the device level.
+8. In the device terminal, run the following command to request a new IP address from the DHCP server: Network mode is applied at the device level.
   - For Windows: `ipconfig /renew`
   - For Linux: `dhclient`
 9. Repeat these steps for each device that you want to be part of the subnet.
 
-The VLAN level configuration allows you to enable Airgap-Lite mode for multiple devices simultaneously. Use this method when you need to configure Airgap-Lite mode for all devices within a VLAN.
+The VLAN level configuration allows you to enable Network mode for multiple devices simultaneously. Use this method when you need to configure Network mode for all devices within a VLAN.
 
-To configure Airgap-Lite mode:
+To configure Network mode:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Branch** > **Deployments** > **Sites**.
 2. Select the name of the site whose VLAN must be configured. See image.
 3. Click **VLANs**.
-4. On the **VLANs**tab, locate the VLAN whose devices must be configured with **Airgap-Lite** mode, click the **Gear**icon, and select **Edit**. See image.
-5. In the **Edit Airgap VLAN**drawer, go to the **Network**section, and select **ON (Airgap-Lite)**from the **DHCP Service**drop-down menu. See image.
+4. On the **VLANs**tab, locate the VLAN whose devices must be configured with Network mode, click the **Gear**icon, and select **Edit**. See image.
+5. In the **Edit VLAN**drawer, go to the **Network**section, enable **Use DHCP**, select **Network**in the **Segmentation**section, and enter a DHCP range. See image.
 6. Click **Save**.
 7. For each device in the VLAN, go to the device terminal and run the following command for the DHCP lease release:
   - For Windows: `ipconfig /release`
   - For Linux: `dhclient -r`
-8. For each device in the VLAN, go to the device terminal and run the following command to request a new IP address from the DHCP server: **Airgap-Lite** mode is applied to the devices in the VLAN.
+8. For each device in the VLAN, go to the device terminal and run the following command to request a new IP address from the DHCP server: Network mode is applied to the devices in the VLAN.
   - For Windows: `ipconfig /renew`
   - For Linux: `dhclient`
 
-[Image: Assets page showing an asset selection with the option to edit the asset]
+[Image: Assets page showing asset selected and Edit button enabled]
 
-[Image: Asset details drawer showing the Protection field]
+[Image: Asset details drawer showing the Segmentation Granularity field]
 
-[Image: Assets page showing Airgapped column]
+[Image: Assets page showing Segmentation column]
 
 [Image: Sites page showing a site]
 
-[Image: Site details page showing option to edit a VLAN]
+[Image: VLANs tab showing option to edit a VLAN]
 
-[Image: Edit Airgap VLAN drawer showing the DHCP Service field]
+[Image: Edit VLAN drawer showing network granularity and DHCP Range]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -1166,7 +1168,7 @@ See image.
 
 - Source: https://help.zscaler.com/zero-trust-branch/configuring-security-policies
 - Product: Zero Trust Branch
-- Path: Zero Trust Branch Help > Deployment Preparation > Firewall Policies > Configuring Security Policies
+- Path: Zero Trust Branch Help > Deployment Preparation > Security Policies > Configuring Security Policies
 - Last modified: 2026-11-12T04:50Z
 - Summary: How to configure a security policy in the Zero Trust Branch Admin Portal.
 
@@ -2579,23 +2581,23 @@ This excerpt shows the source IP for traffic flowing from Pod30 to Pod50:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-branch/creating-micro-subnets","lastmod":"2026-09-29T13:22Z","nid":"1538693"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-branch/creating-micro-subnets","lastmod":"2026-12-22T13:43Z","nid":"1538693"} -->
 ## Creating Micro-Subnets
 
 - Source: https://help.zscaler.com/zero-trust-branch/creating-micro-subnets
 - Product: Zero Trust Branch
 - Path: Zero Trust Branch Help > Zero Trust Device Segmentation > Micro-Subnets > Creating Micro-Subnets
-- Last modified: 2026-09-29T13:22Z
-- Summary: How to create micro-subnets using Airgap+ and Zero Trust Branch.
+- Last modified: 2026-12-22T13:43Z
+- Summary: How to create micro-subnets with Zero Trust Branch.
 
 Zero trust microsegmentation offers flexibility for per-device segmentation while continuing to reduce attack surfaces.
 
-Zero Trust Branch appliances are used to create highly granular subnetworks called [micro-subnets](https://help.zscaler.com/zero-trust-branch/understanding-micro-subnets) with small IP address ranges (e.g., /27 to /30) within existing virtual local area networks (VLANs) and add endpoints that require direct L2 connectivity to these micro-subnets. Devices within a micro-subnet communicate directly, while traffic between different micro-subnets or external destinations is routed through the Zero Trust Branch gateway for inspection and controlled by enforcing policies.
+Zero Trust Branch appliances are used to create highly granular subnetworks called [micro-subnets](https://help.zscaler.com/zero-trust-branch/understanding-micro-subnets) with small IP address ranges (e.g., /27 to /30) within existing virtual local area networks (VLANs) and add endpoints that require direct L2 connectivity to these micro-subnets. Appliances within a micro-subnet communicate directly, while traffic between different micro-subnets or external destinations is routed through the Zero Trust Branch gateway for inspection and controlled by enforcing policies.
 
 To configure micro-subnets, complete the following steps in the Zscaler Admin Console:
 
 - 1. Configure Zero Trust Branch as a DHCP server.
-- 2. Add VLAN and enable Airgap+.
+- 2. Edit the VLAN and enable micro-subnets.
 - 3. Update assets using a CSV file.
 - 4. Verify assets.
 - 5. Create a network object group.
@@ -2603,19 +2605,18 @@ To configure micro-subnets, complete the following steps in the Zscaler Admin Co
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Branch** > **Deployments** > **Sites**.
 2. On the **Sites** page, click the required site in the **Site Name** column. See image.
-3. Click the **Settings**tab and in the left-side panel, select **DHCP Service**. See image.
-4. For **DHCP Service**, select **DHCP Server** from the drop-down menu.
+3. Click the **Settings**tab and select **DHCP Profile (Default)**. See image.
+4. For **DHCP Mode**, select **Internal DHCP Server** from the drop-down menu.
 5. Click **Save**.
 
-1. Go to **Zero Trust Branch** > **Deployments** > **Sites**
+1. Go to **Zero Trust Branch** > **Deployments** > **Sites**.
 2. On the **Sites** page, click the required site in the **Site Name** column.
 3. Click the **VLANs** tab.
-4. For the required Airgap VLAN, click the **Gear** icon and select **Edit**. See image.
-5. In the**Edit Airgap VLAN** window: See image.
-  - **Enable Airgap+**: Enable and enter the following details in the fields that appear: While adding the VLAN to create a micro-subnet, the Airgap range cannot overlap with Airgap+. For example, 10.90.10.8 to 10.90.10.23 defines the range for /29 micro-subnets. 10.90.10.x/24 endpoints outside Airgap+ range are assigned with /32 IP addresses.
-    - **Netmask**: Select the subnet mask that must be used to determine the network scope for the asset in Airgap+ mode.
-    - **Airgap+ Range Start**: Enter the network address of the first micro-subnet.
-    - **Airgap+ Range End**: Enter the broadcast address of the last micro-subnet.
+4. For the required VLAN, click the **Gear** icon and select **Edit**. See image.
+5. In the**Edit VLAN** drawer: See image.
+  - **Use Micro-subnets**: Enable and enter the following details in the fields that appear: While adding the VLAN to create a micro-subnet, the **DHCP** **Range**cannot overlap with the **Micro-subnets Range**. For example, 10.90.10.8 to 10.90.10.23 defines the range for /29 micro-subnets. 10.90.10.x/24 endpoints outside the **Micro-subnets Range** are assigned with /32 IP addresses.
+    - **Micro-subnet Prefix**: Select the prefix used by the micro-subnet.
+    - **Micro-subnets Range**: Enter the starting and ending IP addresses for the micro-subnet. The first IP address is the micro-subnet's network address, and the last IP address is the micro-subnet's broadcast address.
 6. Click **Save**.
 
 This configuration creates the following two micro-subnets:
@@ -2625,49 +2626,49 @@ This configuration creates the following two micro-subnets:
 | micro-subnet-1 | 10.90.10.8 | 10.90.10.9 | 10.90.10.10; 10.90.10.11; 10.90.10.12; 10.90.10.13; 10.90.10.14 | 10.90.10.15 |
 | micro-subnet-2 | 10.90.10.16 | 10.90.10.17 | 10.90.10.18; 10.90.10.19; 10.90.10.20; 10.90.10.21; 10.90.10.22 | 10.90.10.23 |
 
-Airgap+ is suited for deployments where:
+The Micro-subnet solution is suited for deployments where:
 
 - Some endpoints cannot get a /32 mask.
-- The device IP address is flexible, because it must fit into the microsegments available for endpoints defined by the Airgap+ configuration.
+- Device IP addresses used in micro-subnets must be statically configured to match the micro-subnets' address space and thus must fit into the microsegments available for endpoints defined by the Micro-subnet solution configuration.
 
-If the device IP address is not flexible, use Airgap-Lite by changing the security protection at the asset level.
+If the device IP address is not flexible, use the Network solution by changing the security protection at the asset level.
 
-To change the security protection:
+To change the security protection to the Network solution:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Branch** > **Dashboard** > **Asset Intelligence**.
+1. Go to **Zero Trust Branch** > **Dashboard** > **Asset Intelligence**.
 2. On the **Assets** page, select the checkbox for the required **Device**, then click **Edit**.
-3. Select **Network** from the **Segmentation Granularity** drop-down menu.
-4. Click **Save**.
+3. From the**Segmentation** **Granularity** drop-down menu, select **Network**.
+4. Click **Apply**.
 
-1. Go to **Infrastructure** > **Connectors** > **Edge** > **Sites**.
+1. Go to **Zero Trust Branch** > **Deployments** > **Sites**.
 2. On the **Sites** page, click the required site in the **Site Name** column.
 3. Click the **VLANs** tab.
-4. For the required Airgap VLAN, click the **Gear** icon and select **Import Endpoints CSV**. See image.
-5. In the **Import Endpoints CSV** window, upload a CSV file. You can also download the template and use it to add the endpoints and then upload the CSV file. See image.
-6. Click **Validate** to verify the imported data and view the details. Note that the IP addresses for the Airgap+ endpoints (vlan10-dev3 and vlan10-dev4) are used from the CSV file. For the endpoints that are not part of the micro-subnet (vlan10-dev1 and vlan10-dev2), the IP address field is empty and the /32 IP address is assigned by the DHCP server.
+4. For the required VLAN, click the **Gear** icon and select **Import Endpoints CSV**. See image.
+5. In the **Import Endpoints CSV** drawer, upload a CSV file. You can also download the template and use it to add the endpoints and then upload the CSV file. See image.
+6. Click **Validate** to verify the imported data and view the details. Note that the IP addresses for the micro-subnet endpoints (vlan10-dev3 and vlan10-dev4) are used from the CSV file. For the endpoints that are not part of the micro-subnet (vlan10-dev1 and vlan10-dev2), the **Micro-subnets Range** field is empty and the /32 IP address is assigned by the DHCP server.
 7. Click **Submit**.
-8. In the confirmation window that appears, read the message and click **Confirm**. See image.
+8. When asked to confirm, read the message and click **Confirm**. See image.
 
-1. Go to **Infrastructure** > **Connectors** > **Edge** > **Assets**.
+1. Go to **Zero Trust Branch** > **Dashboard** > **Asset Intelligence**.
 2. On the **Assets** page, you can see that the assets in the micro-subnet (as per the imported CSV) are assigned with /29 IP addresses.
 
 To create a network type object group for devices in the micro-subnet:
 
 1. Go to **Zero Trust Branch** > **Resources** > **Objects**.
-2. On the **Objects** page, click **Add**, then select **Network** from the list. See image.
-3. In the **Add Network**window: See image.
+2. On the **Objects** page, click **Add**, then select **Networks** from the list. See image.
+3. In the **Add Networks**drawer: See image.
   - **Name**: Enter a name for the network.
   - Add a CIDR block or FQDN and click **+Add**.
   - **Member Groups**: Select the groups from the drop-down menu.
 4. Click **Add**.
 
-Create a firewall policy to restrict the Airgap+ endpoints' communication within the micro-subnets. To learn more, see [Understanding Firewall Policies](https://help.zscaler.com/zero-trust-branch/understanding-firewall-policies).
+Create a firewall policy to restrict the micro-subnet endpoints' communication within the micro-subnets. To learn more, see [Understanding Security Policies](https://help.zscaler.com/zero-trust-branch/understanding-security-policies).
 
-[Image: Click the Settings tab and select DHCP Service]
+[Image: DHCP Profile (Default) tab with Internal DHCP Server selected]
 
-[Image: Select the Edit option for the required Airgap VLAN]
+[Image: Select the Edit option for the required VLAN]
 
-[Image: Add the Airgap+ details]
+[Image: Add the micro-subnet details in the Edit VLAN drawer]
 
 [Image: Import the endpoints using a CSV file]
 
@@ -2675,7 +2676,7 @@ Create a firewall policy to restrict the Airgap+ endpoints' communication within
 
 [Image: Confirm that the CSV file can be uploaded]
 
-[Image: Add a network]
+[Image: Adding Networks as a user defined object  group]
 
 [Image: Add the network details]
 
@@ -4180,16 +4181,16 @@ To add appliances using a CSV file:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-branch/managing-forwarding-policies","lastmod":"2026-12-18T05:45Z","nid":"1532642"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-branch/managing-forwarding-policies","lastmod":"2026-12-23T08:01Z","nid":"1532642"} -->
 ## Managing Forwarding Policies
 
 - Source: https://help.zscaler.com/zero-trust-branch/managing-forwarding-policies
 - Product: Zero Trust Branch
 - Path: Zero Trust Branch Help > Deployment Preparation > Fowarding Policies > Managing Forwarding Policies
-- Last modified: 2026-12-18T05:45Z
+- Last modified: 2026-12-23T08:01Z
 - Summary: How to manage forwarding policies in the Zscaler Admin Console.
 
-You can view, edit, delete, or organize forwarding policies and configure routing settings when required.
+You can view, edit, delete, clone, or organize forwarding policies and configure routing settings when required.
 
 ## Editing a Policy
 
@@ -4520,13 +4521,13 @@ To review and configure the DNS servers:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-branch/managing-snmp-configurations","lastmod":"2026-10-15T13:54Z","nid":"1532443"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-branch/managing-snmp-configurations","lastmod":"2026-12-23T10:42Z","nid":"1532443"} -->
 ## Managing SNMP Configurations
 
 - Source: https://help.zscaler.com/zero-trust-branch/managing-snmp-configurations
 - Product: Zero Trust Branch
 - Path: Zero Trust Branch Help > Analytics & Monitoring > Managing SNMP Configurations
-- Last modified: 2026-10-15T13:54Z
+- Last modified: 2026-12-23T10:42Z
 - Summary: Managing SNMP Configurations in Zero Trust Branch.
 
 Zero Trust Branch supports the Simple Network Management Protocol (SNMP) standard for network monitoring and management. You can use the following standard management information bases (MIBs):
@@ -4566,6 +4567,7 @@ To configure SNMPv3, enable it and manage its configuration via SNMP profiles.
   1. On the **SNMP Profile Info** tab: See image.
     - **Profile name**: Enter a name for this profile.
     - **Profile description**: Enter a description for this profile.
+    - **VRF**: Choose a Virtual Routing and Forwarding (VRF) option from the drop-down menu (8.1.2+ appliances only).
   2. Click **Next.**
   3. On the **Security Group & View**tab, provide information about this profile's security level, the object identifiers (OIDs) you are monitoring, and the login information for this profile. OIDs are unique identifiers used to identify specific variables included in SNMP MIBs, such as device serial numbers, interface status, memory, temperature, and so on. See image.
     - In the **Security Group Details**section:
@@ -4583,16 +4585,9 @@ To configure SNMPv3, enable it and manage its configuration via SNMP profiles.
       - **Authentication Password**: Enter the password for this username.
       - **Privacy method**: If you selected `authPriv` as the security level, select the encryption algorithm, e.g., `aes` (Advanced Encryption Standard).
       - **Authpriv Password**: If you selected `authPriv` as the security level, select the password for this encryption method.
-  4. Click **Next.**
-  5. On the **Trap**tab, enter information about the SNMP trap for this profile. An SNMP trap is an asynchronous message sent from the device to the SNMP manager when a critical event happens, such as a link down, high CPU, power failure, and so on. See image.
-    - **Choose or create a new trap**: Select an existing trap from the drop-down menu or select **Create a new trap**.
-    - **Trap Name**: If creating a new trap, enter a name for the trap. If using an existing trap, the current name displays.
-    - **Receiving server IP address**: Enter the IP address at which the SNMP manager will receive SNMP traps.
-    - **Receiving server port**: Enter the UDP port where the SNMP manager is listening for SNMP traps. Typically, port 162 is used. Port 161 is used for queries from SNMP managers. Both ports must be enabled on the firewall.
-  6. Click **Next.**
 9. Click **Save configuration**.
 10. To apply a profile to a site, go to **Zero Trust Branch**> **Deployments**> **Sites** and click the name of the site you want in the **Site Name**column. See image.
-11. On the site details page, click the **Settings**tab, then click **SNMPv3**in the left-side navigation. Then select the SNMPv3 profile you want to use from the drop-down menu and click **Save**. See image.
+11. On the site details page, click the **Settings**left-hand navigation tab. In the **General**top navigation tab, select the SNMPv3 profile you want to use from the drop-down menu and click **Save**. See image.
 12. To verify the configuration, from the SNMP server, run the command `snmpwalk` for the IP address of the device to view the MIBs. See image.
 
 [Image: Accessing SNMP Configurations Settings on the Global Settings page]
@@ -4607,9 +4602,7 @@ To configure SNMPv3, enable it and manage its configuration via SNMP profiles.
 
 [Image: Adding and editing SNMP profiles on the SNMPv3 page]
 
-[Image: Accessing SNMP Configurations Settings on the Global settings page]
-
-[Image: Accessing SNMP Configurations Settings on the Global settings page]
+[Image: Edit SNMP Profile Info tab in SNMP Profile drawer]
 
 [Image: Accessing SNMP Configurations Settings on the Global settings page]
 
@@ -4707,13 +4700,13 @@ To delete a template:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-branch/managing-your-assets","lastmod":"2026-10-20T21:06Z","nid":"1509846"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-branch/managing-your-assets","lastmod":"2026-12-21T14:39Z","nid":"1509846"} -->
 ## Managing Your Assets
 
 - Source: https://help.zscaler.com/zero-trust-branch/managing-your-assets
 - Product: Zero Trust Branch
 - Path: Zero Trust Branch Help > Zero Trust Device Segmentation > Asset Management > Managing Your Assets
-- Last modified: 2026-10-20T21:06Z
+- Last modified: 2026-12-21T14:39Z
 - Summary: How to view and edit Zero Trust Branch assets.
 
 The Assets section provides admins with visibility into all endpoints connected to the network along with their health status.
@@ -4739,7 +4732,7 @@ To edit a device:
 
 1. View the assets in a list view (either all assets or for a specific type or category).
 2. Select the checkbox next to one or more devices and click **Edit**. See image.
-3. In the edit device drawer, make the desired changes and click **Apply**. If you are editing multiple devices, your changes affect all devices. See image. The **Protection**drop-down menu allows you to select among three different solutions: **Airgap**, **Airgap-Lite**, and **Airgap+**. To learn more, see [Understanding Protection Solutions](https://help.zscaler.com/zero-trust-branch/understanding-protection-solutions).
+3. In the edit device drawer, make the desired changes and click **Apply**. If you are editing multiple devices, your changes affect all devices. See image. The **Segmentation Granularity**drop-down menu allows you to select among three different solutions: **Device**, **Network**, and **Micro-subnet**. To learn more, see [Understanding Protection Solutions](https://help.zscaler.com/zero-trust-branch/understanding-protection-solutions).
 
 ## Quarantine a Device
 
@@ -4763,13 +4756,13 @@ See image.
 
 [Image: Viewing assets by type on the Assets page.]
 
-[Image: Viewing assets by category on the Assets page.]
+[Image: Viewing assets by category on the Assets page]
 
-[Image: Viewing a list of assets on the Assets page.]
+[Image: Viewing a list of assets on the Assets page]
 
 [Image: Editing an asset on the Assets page.]
 
-[Image: Edit device drawer on the Assets page.]
+[Image: Edit device drawer on the Assets page]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -4913,13 +4906,13 @@ If you are upgrading across multiple versions, review the release notes for all 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-branch/release-upgrade-summary-2026","lastmod":"2026-12-20T04:30Z","nid":"1534294"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-branch/release-upgrade-summary-2026","lastmod":"2026-12-24T00:30Z","nid":"1534294"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/zero-trust-branch/release-upgrade-summary-2026
 - Product: Zero Trust Branch
 - Path: Zero Trust Branch Help > Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-12-20T04:30Z
+- Last modified: 2026-12-24T00:30Z
 - Summary: Zero Trust Branch Release Upgrade Summary for service updates deployed in 2026.
 
 This article provides a summary of all new features and enhancements for Zero Trust Branch.
@@ -5810,29 +5803,29 @@ Zero Trust Branch provides built-in monitoring tools that give admins real-time 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-branch/understanding-micro-subnets","lastmod":"2026-09-29T13:21Z","nid":"1538698"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-branch/understanding-micro-subnets","lastmod":"2026-12-22T13:48Z","nid":"1538698"} -->
 ## Understanding Micro-Subnets
 
 - Source: https://help.zscaler.com/zero-trust-branch/understanding-micro-subnets
 - Product: Zero Trust Branch
 - Path: Zero Trust Branch Help > Zero Trust Device Segmentation > Micro-Subnets > Understanding Micro-Subnets
-- Last modified: 2026-09-29T13:21Z
+- Last modified: 2026-12-22T13:48Z
 - Summary: Information about micro-subnets and their key capabilities in Zero Trust Branch.
 
 Zero Trust Branch delivers true zero trust microsegmentation by assigning a /32 subnet mask to each endpoint, creating a "network of one" that isolates devices, blocks direct endpoint-to-endpoint communication, and reduces attack surfaces.
 
-Some [Purdue Level 2](https://www.zscaler.com/resources/security-terms-glossary/what-is-purdue-model-ics-security) and below endpoints require direct L2 connectivity (e.g., PLC controller to PLC controller). Certain legacy endpoints do not support /32 subnet masks or struggle to operate within "network of one" subnets. For these cases, Zero Trust Branch identifies and whitelists such endpoints in a special group called Airgap+, and continuously monitors those endpoints. Strict policies govern their interaction with endpoints isolated in the "network of one."
+Some [Purdue Level 2](https://www.zscaler.com/resources/security-terms-glossary/what-is-purdue-model-ics-security) and below endpoints require direct L2 connectivity (e.g., PLC controller to PLC controller). Certain legacy endpoints do not support /32 subnet masks or struggle to operate within "network of one" subnets. For these cases, Zero Trust Branch identifies and whitelists such endpoints in a special group called Micro-subnets, and continuously monitors those endpoints. Strict policies govern their interaction with endpoints isolated in the "network of one."
 
-Building on this, Airgap+ uses the Zero Trust Branch appliance to create micro-subnets that are highly granular subnetworks with small IP address ranges (e.g., /27 to /30). Devices within a micro-subnet communicate directly, while traffic crossing micro-subnet boundaries is inspected and controlled by policies enforced at the Zero Trust Branch appliance. This approach enhances security granularity, visibility, and control, enabling stronger east-west segmentation and minimizing lateral movement risks in complex environments.
+Building on this, you can use the Zero Trust Branch appliance to create micro-subnets that are highly granular subnetworks with small IP address ranges (e.g., /27 to /30). Devices within a micro-subnet communicate directly, while traffic crossing micro-subnet boundaries is inspected and controlled by policies enforced at the Zero Trust Branch appliance. This approach enhances security granularity, visibility, and control, enabling stronger east-west segmentation and minimizing lateral movement risks in complex environments.
 
 ## Key Features
 
 The following are some of the key capabilities of micro-subnets:
 
-- **Granular Micro-Subnets**: Supports subnet masks /27 through /30, ensuring granular logical segmentation. The micro-subnet has three reserved IP addresses. For example, a /29 subnet creates a segment of 8 IP addresses. Out of these 8 IP addresses, the first IP address is reserved for the network address, the second is reserved for the gateway, and the last is reserved for the broadcast address, leaving 5 IP addresses for endpoints. This level of segmentation intelligence is built into the Zero Trust Branch DHCP server. Airgap+ is supported only in DHCP server mode.
+- **Granular Micro-Subnets**: Supports subnet masks /27 through /30, ensuring granular logical segmentation. The micro-subnet has three reserved IP addresses. For example, a /29 subnet creates a segment of 8 IP addresses. Out of these 8 IP addresses, the first IP address is reserved for the network address, the second is reserved for the gateway, and the last is reserved for the broadcast address, leaving 5 IP addresses for endpoints. This level of segmentation intelligence is built into the Zero Trust Branch DHCP server. Micro-subnets are supported only in DHCP server mode.
 - **Direct Intra-Micro-Subnet Communication**: Devices within the same micro-subnet interact without routing overhead.
 - **Forced Policy Enforcement across Boundaries**: Any micro-subnet-to-micro-subnet or external traffic is always routed through the appliance.
-- **Zero Trust Branch DHCP Server**: Airgap+ uses the Zero Trust Branch DHCP server, as the micro-subnet allocation must be known to the server.
+- **Zero Trust Branch DHCP Server**: This uses the Zero Trust Branch DHCP server, as the micro-subnet allocation must be known to the server.
 
 ## Topology
 
@@ -5842,10 +5835,10 @@ The following diagram depicts the topology of a micro-subnet:
 
 | Device | MAC Address | IP Address | IP Address Allocation |
 | --- | --- | --- | --- |
-| vlan10-dev1 | bc:24:11:a1:24:fd | 10.90.10.3/32 | Airgap |
-| vlan10-dev2 | bc:24:11:21:fd:b4 | 10.90.10.5/32 | Airgap |
-| vlan10-dev3 | bc:24:11:11:d2:53 | 10.90.10.10/29 | Airgap+ |
-| vlan10-dev4 | bc:24:11:8b:d2:85 | 10.90.10.11/29 | Airgap+ |
+| vlan10-dev1 | bc:24:11:a1:24:fd | 10.90.10.3/32 | Device |
+| vlan10-dev2 | bc:24:11:21:fd:b4 | 10.90.10.5/32 | Device |
+| vlan10-dev3 | bc:24:11:11:d2:53 | 10.90.10.10/29 | Micro-subnet |
+| vlan10-dev4 | bc:24:11:8b:d2:85 | 10.90.10.11/29 | Micro-subnet |
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -5901,28 +5894,28 @@ Depending on your requirements, the private applications in branch environments 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-branch/understanding-protection-solutions","lastmod":"2026-09-29T13:21Z","nid":"1509976"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-branch/understanding-protection-solutions","lastmod":"2026-12-22T11:42Z","nid":"1509976"} -->
 ## Understanding Protection Solutions
 
 - Source: https://help.zscaler.com/zero-trust-branch/understanding-protection-solutions
 - Product: Zero Trust Branch
 - Path: Zero Trust Branch Help > Zero Trust Device Segmentation > Asset Management > Understanding Protection Solutions
-- Last modified: 2026-09-29T13:21Z
+- Last modified: 2026-12-22T11:42Z
 - Summary: Information about Zscaler Zero Trust Branch solutions.
 
-Zero Trust Branch offers several solutions tailored to meet the unique security and isolation requirements of highly sensitive or regulated organizations. The three solutions, Airgap, Airgap-Lite, and Airgap+, address varying levels of network isolation and functionality needs.
+Zero Trust Branch offers several solutions tailored to meet the unique security and isolation requirements of highly sensitive or regulated organizations. The three solutions, Device, Network, and Micro-subnet, address varying levels of network isolation and functionality needs.
 
-When you add or edit an asset, you can choose one of these solutions in the Protection drop-down menu. To learn more, see[Managing Your Assets](https://help.zscaler.com/zero-trust-branch/managing-your-assets).
+When you add or edit an asset, you can choose one of these solutions in the Segmentation Granularity drop-down menu. To learn more, see [Managing Your Assets](https://help.zscaler.com/zero-trust-branch/managing-your-assets).
 
-- **Airgap**
+- **Device**
   - Behavior: Assigns a /32 network mask to endpoints, giving each device its own unique IP address and enabling admins to enforce device-level isolation. Admins can use firewall policies to explicitly prevent direct communication between hosts and effectively create a secure "network of one."
   - Use Case: Ideal for environments that require complete isolation between endpoints, ensuring all traffic routes through the Zero Trust Branch appliance for inspection and enforcement.
-  - Challenge: Some systems might not support /32 masks due to hardware or software limitations. In such environments where the /32 subnet mask is not supported, the admins can choose Airgap+ or Airgap-Lite (if full isolation is not a strict requirement) mode.
-- **Airgap-Lite** To learn more, see [Configuring Airgap-Lite Mode for Assets](https://help.zscaler.com/zero-trust-branch/configuring-protection-mode-assets).
+  - Challenge: Some systems might not support /32 masks due to hardware or software limitations. In such environments where the /32 subnet mask is not supported, the admins can choose Micro-subnet or Network (if full isolation is not a strict requirement) mode.
+- **Network** To learn more, see [Configuring Network Mode for Assets](https://help.zscaler.com/zero-trust-branch/configuring-network-mode-assets).
   - Behavior: Uses the same subnet mask as the one the DHCP server provides, which simplifies integration in environments where endpoints need to communicate directly without routing all traffic through the gateway.
   - Use Case: Suitable for systems or networks where full isolation is not a strict requirement.
-  - Trade-Off: Reduces isolation as compared to Airgap.
-- **Airgap+**
+  - Trade-Off: Reduces isolation as compared to Device.
+- **Micro-subnet**
   - Behavior: Implements micro-subnets by supporting subnet masks between /27 and /30. Devices within the same micro-subnet can communicate directly without routing through the Zero Trust Branch appliance. Traffic between different micro-subnets or external destinations is routed through the gateway for inspection and enforcement.
   - Use Case: Provides a balance between complete isolation and full subnet communication, which is ideal for environments needing some level of local communication while still enforcing Zero Trust Branch policies for external traffic.
   - Trade-Off: Adds configuration and maintenance complexity as multiple subnets are managed.
@@ -7577,6 +7570,47 @@ On the Device Provisioning page (Infrastructure > Branch Connector > Device Prov
 
 ---
 
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-branch-configuration-templates-virtual-devices","lastmod":"2026-12-14T14:30Z","nid":"1420651"} -->
+## About Branch Configuration Templates for Virtual Devices
+
+- Source: https://help.zscaler.com/zero-trust-cloud/about-branch-configuration-templates-virtual-devices
+- Product: Zero Trust Cloud
+- Path: Zero Trust Cloud Help > Zscaler Branch Connector Management > About Branch Configuration Templates for Virtual Devices
+- Last modified: 2026-12-14T14:30Z
+- Summary: Information on branch configuration template for virtual devices on the Device Provisioning page in the Zscaler Admin Console.
+
+The Branch Connector configuration template is required for virtual machines (VMs). The configuration template provides configuration information for virtual branch devices, and the configuration URL is required for deploying virtual branch devices. The administrator provides the configuration URL to the virtual device.
+
+Branch Connector Configuration Templates provide the following benefits and enable you to:
+
+- Configure your Branch Connector instances.
+- Set up high availability deployment.
+
+## About the VM Provisioning Page
+
+On the VM Provisioning page (Infrastructure > Branch Connector > VM Provisioning), you can do the following:
+
+1. Search for a branch configuration template.
+2. Refresh the table.
+3. [Add a Branch Connector Configuration Template](https://help.zscaler.com/cloud-branch-connector/configuring-branch-provisioning-template).
+4. Modify the table and its columns.
+5. View a list of all branch configuration templates that are configured for your organization.
+  - **Template Name**: The name of the template.
+  - **Branch Type**: The hypervisor host (i.e., **Red Hat Linux**, **VMware ESXi**, or **Microsoft Hyper-V**).
+  - **Status**: The status of the deployment template (i.e., **Staged**, **Not Deployed**, or **Deployed**).
+  - **VM Size**: The size of the virtual machine.
+  - **Last Modified By**: The last admin to modify the template.
+  - **Last Modified On**: The date and time when the template was last modified.
+6. Click the arrow in the **Template Name** field to copy the branch configuration URL.
+7. Edit the branch configuration template. Branch configuration templates are editable before and after provisioning and deployment.
+8. Delete the branch configuration template.
+9. View the branch configuration template.
+
+[Image: The VM Provisioning page where Branch Connector configuration templates are configured in the Zscaler Admin Console]
+<!-- /ZS-ARTICLE -->
+
+---
+
 <!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-cloud-branch-connector-api-management","lastmod":"2026-12-14T12:56Z","nid":"1420801"} -->
 ## About Cloud & Branch Connector API Management
 
@@ -7671,13 +7705,13 @@ On the Overview tab of the Cloud Connector Groups page (Zero Trust Cloud > Cloud
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-cloud-nss-feeds","lastmod":"2026-12-07T15:24Z","nid":"1452731"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-cloud-nss-feeds","lastmod":"2026-12-21T20:06Z","nid":"1452731"} -->
 ## About Cloud NSS Feeds
 
 - Source: https://help.zscaler.com/zero-trust-cloud/about-cloud-nss-feeds
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Nanolog Streaming Service > NSS Feeds > About Cloud NSS Feeds
-- Last modified: 2026-12-07T15:24Z
+- Last modified: 2026-12-21T20:06Z
 - Summary: Information on the Cloud NSS Feeds page in the Zscaler Admin Console.
 
 Cloud NSS allows you to instantly stream logs from the Zscaler Cloud & Branch Connector Admin Portal directly into a compatible cloud-based security information and event management (SIEM) system without the need to deploy an NSS VM. To learn more, see [Understanding Nanolog Streaming Service](https://help.zscaler.com/zia/understanding-nanolog-streaming-service).
@@ -7808,7 +7842,7 @@ On the Destinations IP Groups page (Internet Access > Resources > IP & FQDN Grou
 
 - Source: https://help.zscaler.com/zero-trust-cloud/about-disaster-recovery-gateways
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Administration > Forwarding Methods > About Disaster Recovery Gateways
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Administration > Forwarding Methods > About Disaster Recovery Gateways
 - Last modified: 2026-12-02T07:10Z
 - Summary: Information on Disaster Recovery Gateways in the Zscaler Admin Console.
 
@@ -7850,13 +7884,13 @@ On the Disaster Recovery Gateway page (**Zero Trust Cloud** > **Gateways** > **D
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-dns-gateways","lastmod":"2026-12-18T04:39Z","nid":"1471251"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-dns-gateways","lastmod":"2026-12-23T03:22Z","nid":"1471251"} -->
 ## About DNS Gateways
 
 - Source: https://help.zscaler.com/zero-trust-cloud/about-dns-gateways
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Administration > Forwarding Methods > About DNS Gateways
-- Last modified: 2026-12-18T04:39Z
+- Last modified: 2026-12-23T03:22Z
 - Summary: Information on DNS gateways in the Zscaler Admin Console.
 
 DNS gateways provide the ability to redirect the DNS request received by the Cloud or Branch Connector to specific DNS servers.
@@ -7892,13 +7926,13 @@ On the DNS Gateway page (Zero Trust Cloud > Gateways > DNS Gateway), you can do 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-dns-policies","lastmod":"2026-12-08T13:46Z","nid":"1420511"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-dns-policies","lastmod":"2026-12-22T20:06Z","nid":"1420511"} -->
 ## About DNS Policies
 
 - Source: https://help.zscaler.com/zero-trust-cloud/about-dns-policies
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Forwarding > DNS Policies > About DNS Policies
-- Last modified: 2026-12-08T13:46Z
+- Last modified: 2026-12-22T20:06Z
 - Summary: Information on the Zscaler service's DNS Policies. Using the Zscaler Admin Console, you can define rules that control DNS requests and responses.
 
 DNS is a key part of the internet, offering the power of quickly translating between the human language of the URL and the computer language of the IP address. With DNS policies, you can define rules that control DNS requests and responses.
@@ -7942,11 +7976,11 @@ On the DNS Policies page (Zero Trust Cloud > Policy > DNS Forwarding), you can d
 
 - Source: https://help.zscaler.com/zero-trust-cloud/about-global-profiles
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Administration > Global Profiles > About Global Profiles
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Administration > Global Profiles > About Global Profiles
 - Last modified: 2026-11-05T11:59Z
 - Summary: Information on Global Profiles in the Zscaler Admin Console.
 
-A Global Profile is a centralized interface enabling you to manage configuration settings across Cloud Connector groups and Zero Trust Gateway instances , with Disaster Recovery (DR) settings as a service. The DR service allows you to determine how your Internet & SaaS (ZIA) instance fails over to a DR Gateway where you have deployed a Private Service Edge for Internet & SaaS cluster, Virtual Service Edge for Internet & SaaS, or Business Continuity Cloud (BCC) subcloud.
+A Global Profile is a centralized interface enabling you to manage configuration settings across Cloud Connector groups, with Disaster Recovery (DR) settings as a service. The DR service allows you to determine how your Internet & SaaS (ZIA) instance fails over to a DR Gateway where you have deployed a Private Service Edge for Internet & SaaS cluster, Virtual Service Edge for Internet & SaaS, or Business Continuity Cloud (BCC) subcloud.
 
 If you have BCC, the Zscaler service automatically sets up the DR Gateway. If you don't have a Zscaler Business Continuity Cloud (BCC), you must manually create a Private Service Edge for Internet & SaaS cluster or Virtual Service Edge for Internet & SaaS for your DR Gateway.
 
@@ -8131,13 +8165,13 @@ On the Insights pages, (from the [navigation menu](https://help.zscaler.com/unif
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-insights-logs","lastmod":"2026-12-10T21:38Z","nid":"1420541"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-insights-logs","lastmod":"2026-12-20T22:47Z","nid":"1420541"} -->
 ## About Insights Logs
 
 - Source: https://help.zscaler.com/zero-trust-cloud/about-insights-logs
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Analytics & Monitoring > Insights > Logs > About Insights Logs
-- Last modified: 2026-12-10T21:38Z
+- Last modified: 2026-12-20T22:47Z
 - Summary: Information on Cloud & Branch Connector's Insights Logs pages, the different types of logs you can view, and the different sections on the pages.
 
 The Zscaler service provides real-time log consolidation across the globe, so you can view every transaction performed by your users regardless of where they are in the world.
@@ -8146,7 +8180,7 @@ Logs are stored for 180 days in the Zscaler Nanolog servers. Zscaler also offers
 
 The Insights Logs pages provide the following benefits and enable you to:
 
-- View logs for each transaction processed by Zscaler.
+- View logs for each transaction processed by the Zscaler service.
 - Quickly access the desired logs with the help of multiple filters and operators when troubleshooting.
 
 You can view the following logs pages:
@@ -8157,23 +8191,23 @@ You can view the following logs pages:
 
 ## About the Insights Logs Pages
 
-From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer** > **Zero Trust Cloud** and choose the Insights page you want to view logs for. Choose the **Logs** tab, located at the top left corner of each Insights page.
+From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer** > **Zero Trust Cloud** and choose the Insights page you want to view logs for. Choose the **Logs** tab, located at the top-left corner of each Insights page.
 
-1. View the [Insights](https://help.zscaler.com/cloud-branch-connector/about-insights) tab.
+1. View the [Insights](https://help.zscaler.com/cloud-branch-connector/about-insights) or [Logs](https://help.zscaler.com/zero-trust-cloud/about-insights-logs)tab.
 2. Choose a predefined time frame, or select **Custom** to use the calendar and time menus to define your own time frame. In **Custom**, the end date can be up to 92 days after the start date.
-3. Select **Display** to view logs, or select **Download** to download logs. Logs are downloaded in the time zone set on the **My Profile** page.
-4. Choose how many records you want to see displayed on the page.
-5. Apply filters to narrow down the list or to find transactions, such as those associated with a specific user or URL. To view Insights Logs filters for specific traffic types, see:
-  - [Session Insights Logs: Filters](https://help.zscaler.com/cloud-branch-connector/session-insights-logs-filters)
-  - [DNS Insights Logs: Filters](https://help.zscaler.com/cloud-branch-connector/dns-insights-logs-filters)
-  - [Tunnel Insights Logs: Filters](https://help.zscaler.com/cloud-branch-connector/tunnel-insights-logs-filters)
-6. Click **Apply Filters** to activate your changes.
-7. Clear all filters. You are returned to the default Insights page.
-8. Customize your log view by selecting or deselecting which column fields you want to see. To view Insights Logs column fields for specific categories, see:
+3. Customize your log view by selecting or deselecting which column fields you want to see. To view Insights Logs column fields for specific categories, see:
   - [Session Insights Log: Columns](https://help.zscaler.com/cloud-branch-connector/session-insights-logs-columns)
   - [DNS Insights Logs: Columns](https://help.zscaler.com/cloud-branch-connector/dns-insights-logs-columns)
   - [Tunnel Insights Logs: Columns](https://help.zscaler.com/cloud-branch-connector/tunnel-insights-logs-columns)
-9. View the transactions in a log table. You can also sort certain columns by ascending or descending order.
+4. View the transactions in a log table. You can also sort certain columns by ascending or descending order.
+5. Select **Display** to view logs, or select **Download** to download logs. Logs are downloaded in the time zone set on the **My Profile** page.
+6. Choose how many records you want to see displayed on the page.
+7. Apply filters to narrow down the list or to find transactions, such as those associated with a specific user or URL. To view Insights Logs filters for specific traffic types, see:
+  - [Session Insights Logs: Filters](https://help.zscaler.com/cloud-branch-connector/session-insights-logs-filters)
+  - [DNS Insights Logs: Filters](https://help.zscaler.com/cloud-branch-connector/dns-insights-logs-filters)
+  - [Tunnel Insights Logs: Filters](https://help.zscaler.com/cloud-branch-connector/tunnel-insights-logs-filters)
+8. Click **Apply Filters** to activate your changes.
+9. Clear all filters. You are returned to the default Insights page.
 
 [Image: The Session Logs page]
 <!-- /ZS-ARTICLE -->
@@ -8337,7 +8371,7 @@ When you click the number in the **Sublocations** column, the **View Sublocation
 
 - Source: https://help.zscaler.com/zero-trust-cloud/about-log-and-control-forwarding
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Forwarding > Log and Control Forwarding > About Log and Control Forwarding
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Forwarding > Log and Control Forwarding > About Log and Control Forwarding
 - Last modified: 2026-11-01T23:52Z
 - Summary: Information on Log and Control Forwarding policy in the Zscaler Admin Console.
 
@@ -8610,7 +8644,7 @@ On the Network Services page (Internet Access > Resources > Network Services > S
 
 - Source: https://help.zscaler.com/zero-trust-cloud/about-nss-feeds
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Nanolog Streaming Service > NSS Feeds > About NSS Feeds
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Nanolog Streaming Service > NSS Feeds > About NSS Feeds
 - Last modified: 2026-11-01T23:52Z
 - Summary: Information on NSS feeds and the NSS feeds page on the Zscaler Admin Console.
 
@@ -8771,7 +8805,7 @@ On the Role Management page (Administration > Role Management > Branch and Cloud
 
 - Source: https://help.zscaler.com/zero-trust-cloud/about-source-ip-groups
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Administration > Firewall Filtering > About Source IP Groups
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Administration > Firewall Filtering > About Source IP Groups
 - Last modified: 2026-11-01T23:52Z
 - Summary: Information on the Source IP groups feature available in the Zscaler Admin Console.
 
@@ -8849,13 +8883,13 @@ On the Traffic Forwarding page (Zero Trust Cloud > Policy > Traffic Forwarding),
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-upgrade-manager","lastmod":"2026-12-09T15:30Z","nid":"1534347"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-upgrade-manager","lastmod":"2026-12-23T20:06Z","nid":"1534347"} -->
 ## About Upgrade Manager
 
 - Source: https://help.zscaler.com/zero-trust-cloud/about-upgrade-manager
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Administration > Cloud Connector Group Management > About Upgrade Manager
-- Last modified: 2026-12-09T15:30Z
+- Last modified: 2026-12-23T20:06Z
 - Summary: Information on Upgrade Manager in the Zscaler Admin Console.
 
 The upgrade manager allows you to view detailed information about your Cloud Connector group release channel.
@@ -9114,13 +9148,13 @@ On the VM Group page (Infrastructure > Branch Connector > VM Group), you can do 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-zero-trust-branch-devices","lastmod":"2026-12-11T14:35Z","nid":"1467021"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/about-zero-trust-branch-devices","lastmod":"2026-12-25T20:06Z","nid":"1467021"} -->
 ## About Zero Trust Branch Devices
 
 - Source: https://help.zscaler.com/zero-trust-cloud/about-zero-trust-branch-devices
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Branch Connector Management > About Zero Trust Branch Devices
-- Last modified: 2026-12-11T14:35Z
+- Last modified: 2026-12-25T20:06Z
 - Summary: Information on the Zero Trust Branch Devices page in the Zscaler Admin Console.
 
 Zero Trust Branch Devices are installed in your organization’s on-premises locations such as branches and service locations. They enable Zero Trust connectivity from any unauthenticated users, servers, or IoT/OT devices in any location or over any network. To learn more, see [Understanding Zero Trust Branch Devices](https://help.zscaler.com/cloud-branch-connector/understanding-zero-trust-branch-devices).
@@ -9151,96 +9185,83 @@ On the ZT Devices page (Infrastructure > Branch Connector > ZT Devices), you can
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/accessing-cloud-branch-connector-monitoring","lastmod":"2026-12-17T03:39Z","nid":"1420526"} -->
-## Accessing Cloud & Branch Connector Monitoring
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/accessing-branch-connector-monitoring","lastmod":"2026-12-21T07:12Z","nid":"1548272"} -->
+## Accessing Branch Connector Monitoring
 
-- Source: https://help.zscaler.com/zero-trust-cloud/accessing-cloud-branch-connector-monitoring
+- Source: https://help.zscaler.com/zero-trust-cloud/accessing-branch-connector-monitoring
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Analytics & Monitoring > Accessing Cloud & Branch Connector Monitoring
-- Last modified: 2026-12-17T03:39Z
-- Summary: Information on accessing Cloud & Branch Connector Monitoring in the Zscaler Admin Console.
+- Path: Zero Trust Cloud Help > Zscaler Branch Connector Management > Accessing Branch Connector Monitoring
+- Last modified: 2026-12-21T07:12Z
+- Summary: Information on accessing Branch Connector Monitoring in the Zscaler Admin Console.
 
-The Cloud & Branch Connector Monitoring pages provide information on the name, group, location, geolocation, and status of your Cloud and Branch Connector virtual machines (VMs) deployed in your cloud or branch accounts. You can use the **Refresh**icon to refresh the dashboard to view the most recent information. To view the Cloud Connector Monitoring page, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Cloud** > **Cloud Connector** > **Overview**. To view the Branch Connector Monitoring Page, go to **Infrastructure**> **Branch Connector** > **Branch Connector Monitoring**.
+The Branch Connector Monitoring page provide information on the name, group, location, geolocation, and status of your Branch Connector virtual machines (VMs) deployed in your branch accounts. You can use the **Refresh**icon to refresh the dashboard to view the most recent information. To view the Branch Connector Monitoring Page, go to **Infrastructure**> **Branch Connector** > **Branch Connector Monitoring**.
 
-## Accessing the Cloud & Branch Connector Monitoring Pages
+## Accessing the Branch Connector Monitoring Page
 
-On the Cloud & Branch Connector Monitoring page, you can view and configure location filtering, widgets, and the Cloud & Branch Connector Monitoring table.
+On the Branch Connector Monitoring page, you can view and configure location filtering, widgets, and the Branch Connector Monitoring table.
 
 ### Filtering
 
-You can filter Cloud Connectors by the following criteria:
-
-- **Cloud**: The cloud provider (i.e., Amazon Web Services (AWS), Microsoft Azure, or Google Cloud Platform (GCP))
-- **Region**: The region in your account
-- **Account ID**: The AWS account ID, the Azure subscription ID, or the GCP project name
-- **Auto Scaling**: The status of autoscaling (i.e., **Enabled**or **Disabled**)
-- **VPC/Vnet**: The VPC or VNet of the Cloud Connector
-- **Sub-Network**: The sub-network of the Cloud Connector
-- **Host ID**: The host ID of the Cloud Connector
-- **Location**: The location of the Cloud Connector
-- **Cloud Connector Groups**: The Cloud Connector groups
-- **Status**: The status of the Cloud Connector (i.e., **Active**, **Inactive**, or **Disabled**)
-
 You can filter Branch Connectors by the following criteria:
 
-- **Auto Scaling**: The status of autoscaling (i.e., **Enabled**or **Disabled**)
-- **Status**: The status of the Branch Connector (i.e., **Active**, **Inactive**, or **Disabled**)
 - **Branch Connector Locations**: The location of your Branch Connector
+- **Status**: The status of the Branch Connector (i.e., **Active**, **Inactive**, or **Disabled**)
+- **Auto Scaling**: The status of autoscaling (i.e., **Enabled**or **Disabled**)
 
 See image.
 
 ### Widgets
 
-The Cloud & Branch Connector Monitoring page provides the following widgets:
+The Branch Connector Monitoring page provides the following widgets:
 
 - Total Entitled
 - Deployed Devices
 - Geo View
 
-The Total Entitled chart displays the number of Cloud and Branch Connectors deployed over the filtered locations. The total entitled number is the number of Cloud Connectors or Branch Connectors you can deploy in your environments.
-
-Deployment statuses are:
-
-- **Deployed**: This shows the quota of Cloud Connectors or Branch Connectors from your entitlement that are deployed on your cloud or branch account.
-- **Ready to Deploy**: This shows the quota of remaining Cloud Connectors or Branch Connectors from your entitlement that can be deployed.
-
-You can hover over the chart to see the number of deployed and ready to deploy Cloud and Branch Connectors.
-
-See image.
-
-The Deployed Devices chart displays the number of Cloud and Branch Connectors that are active, inactive, or disabled according to your filters.
-
-Activity statuses are:
-
-- **Active**: All active Cloud and Branch Connectors that are deployed according to your filters.
-- **Inactive**: All inactive Cloud and Branch Connectors that are deployed according to your filters. When a Cloud Connector is inactive, it cannot contact the management plane of the Cloud Connector. In cases where the data plane is healthy, but the management plane is unhealthy, the Cloud Connector status is inactive. This status has no service impact, and the Cloud Connector still processes the data, but it occurs because the Zscaler service cannot establish the management plane connection.
-- **Disabled**: All disabled Cloud and Branch Connectors that are deployed according to your filters. Cloud Connectors are only disabled when they have been administratively disabled in the Zscaler Admin Console.
-
-You can hover over the chart to see the number of active, inactive, or disabled Cloud and Branch Connectors.
-
-See image.
-
-The **Geoview** provides the geographic locations of all Cloud and Branch Connectors deployed on your cloud or branch accounts. You can use the location filtering to filter particular Cloud and Branch Connectors based on your requirements. The map displays the number of Cloud and Branch Connectors deployed in different regions. You can click the cluster to view all the Cloud and Branch Connectors in a particular region along with their cloud provider type (i.e., AWS, Azure, GCP, VMware). You can also click any Cloud or Branch Connector to view more information such as Deployment Type, Group, Availability Zone, etc. If a Cloud or Branch Connector is inactive, the reason for the connector's inactive status is displayed.
-
-You can click and drag the map to view different regions. You can also zoom in and out of the map to better view regions of interest.
-
-See image.
-
-### Cloud & Branch Connector Monitoring Table
+### Branch Connector Monitoring Table
 
 The table displays:
 
-- **Name**: The name of the Cloud or Branch Connector
+- **Name**: The name of the Branch Connector
 - **Type**: The cloud provider type, hypervisor host, or hardware device
-- **Group**: The name of the group to which the Cloud or Branch Connector VM is assigned
-- **Location**: The location of the Cloud or Branch Connector Group
-- **Account ID**: The AWS account ID, the Azure subscription ID, or the GCP project name. This column only applies to Cloud Connector.
-- **Geo Location**: The physical location of the Cloud or Branch Connector when deployed
-- **Auto Scaling**: The status of auto scaling (i.e., **True** or **False**). This column only applies to Cloud Connector
-- **Status**: The status of the Cloud Connector (i.e., **Active** or **Inactive**)
-- **HA Status**: The high availability (HA) status of the Branch Connector. This column only applies to Branch Connector
+- **Group**: The name of the group to which the Branch Connector VM is assigned
+- **Location**: The location of the Branch Connector Group
+- **Account ID**: The AWS account ID, the Azure subscription ID, or the GCP project name
+- **Geo Location**: The physical location of the Branch Connector when deployed
+- **Auto Scaling**: The status of auto scaling (i.e., **Enabled**or **Disabled**)
+- **Status**: The status of the Branch Connector (i.e., **Active** or **Inactive**)
+- **HA Status**: The high availability (HA) status of the Branch Connector
 - **VM Size**: The size of the virtual machine (i.e., **Small** or **Medium**)
-- More information about the Cloud and Branch Connectors. Click the **View** icon to access the [Cloud Connector Details](https://help.zscaler.com/cloud-branch-connector/analyzing-cloud-connector-details) or [Branch Connector Details](https://help.zscaler.com/cloud-branch-connector/analyzing-branch-connector-details) page, where the general, management, and traffic forwarding information for the selected Cloud or Branch Connector is available.
+- More information about the Branch Connectors. Click the **View** icon to access the [Branch Connector Details](https://help.zscaler.com/cloud-branch-connector/analyzing-branch-connector-details) page, where the general, management, and traffic forwarding information for the selected Branch Connector is available.
+
+See image.
+
+The Total Entitled chart displays the number of Branch Connectors deployed over the filtered locations. The total entitled number is the number of Branch Connectors you can deploy in your environments.
+
+Deployment statuses are:
+
+- **Deployed**: This shows the quota of Branch Connectors from your entitlement that are deployed on your branch account.
+- **Ready to Deploy**: This shows the quota of remaining Branch Connectors from your entitlement that can be deployed.
+
+You can hover over the chart to see the number of deployed and ready to deploy Branch Connectors.
+
+See image.
+
+The Deployed Devices chart displays the number of Branch Connectors that are active, inactive, or disabled according to your filters.
+
+Activity statuses are:
+
+- **Active**: All active Branch Connectors that are deployed according to your filters.
+- **Inactive**: All inactive Branch Connectors that are deployed according to your filters.
+- **Disabled**: All disabled Branch Connectors that are deployed according to your filters.
+
+You can hover over the chart to see the number of active, inactive, or disabled Branch Connectors.
+
+See image.
+
+The **Geoview** provides the geographic locations of all Branch Connectors deployed on your branch accounts. You can use the location filtering to filter particular Branch Connectors based on your requirements. The map displays the number of Branch Connectors deployed in different regions. You can click the cluster to view all the Branch Connectors in a particular region along with their cloud provider type (i.e., AWS, Azure, GCP, VMware). You can also click any Branch Connector to view more information such as Deployment Type, Group, Availability Zone, etc. If a Branch Connector is inactive, the reason for the connector's inactive status is displayed.
+
+You can click and drag the map to view different regions. You can also zoom in and out of the map to better view regions of interest.
 
 See image.
 
@@ -9262,7 +9283,7 @@ See image.
 
 - Source: https://help.zscaler.com/zero-trust-cloud/adding-admin-roles
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Administration > Administrator & Role Management > Adding Admin Roles
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Administration > Administrator & Role Management > Adding Admin Roles
 - Last modified: 2026-11-01T23:52Z
 - Summary: How to add administrator roles in the Zscaler Admin Console.
 
@@ -9529,7 +9550,7 @@ To add an AWS gateway:
 
 - Source: https://help.zscaler.com/zero-trust-cloud/adding-cloud-nss-feeds
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Nanolog Streaming Service > NSS Feeds > Adding Cloud NSS Feeds > Adding Cloud NSS Feeds 
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Nanolog Streaming Service > NSS Feeds > Adding Cloud NSS Feeds > Adding Cloud NSS Feeds 
 - Last modified: 2026-11-01T23:53Z
 - Summary: How to add Cloud NSS feeds in the Zscaler Cloud & Branch Connector Admin Portal.
 
@@ -10107,7 +10128,7 @@ To configure a feed for Event logs:
 
 - Source: https://help.zscaler.com/zero-trust-cloud/adding-nss-feeds-metrics-logs
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Nanolog Streaming Service > NSS Feeds > Adding NSS Feeds > Adding NSS Feeds for Metrics Logs
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Nanolog Streaming Service > NSS Feeds > Adding NSS Feeds > Adding NSS Feeds for Metrics Logs
 - Last modified: 2026-12-03T20:06Z
 - Summary: Information on how to add NSS feeds for Metrics logs in the Zscaler Admin Console.
 
@@ -10510,7 +10531,7 @@ If you have disabled application visibility, demonstrated in Enable IdP-Initiate
 
 - Source: https://help.zscaler.com/zero-trust-cloud/admin-saml-configuration-guide-okta
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Administration > Administrator & Role Management > SAML for Admins > Admin SAML Configuration Guide for Okta
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Administration > Administrator & Role Management > SAML for Admins > Admin SAML Configuration Guide for Okta
 - Last modified: 2026-11-01T23:53Z
 - Summary: How to configure Okta as the identity provider for Zscaler Cloud & Branch Connector and use SAML single sign-on for administrators.
 
@@ -11160,13 +11181,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/analyzing-cloud-connector-details","lastmod":"2026-12-17T22:25Z","nid":"1420706"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/analyzing-cloud-connector-details","lastmod":"2026-12-23T03:00Z","nid":"1420706"} -->
 ## Analyzing Cloud Connector Details
 
 - Source: https://help.zscaler.com/zero-trust-cloud/analyzing-cloud-connector-details
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Analytics & Monitoring > Analyzing Cloud Connector Details
-- Last modified: 2026-12-17T22:25Z
+- Last modified: 2026-12-23T03:00Z
 - Summary: Information on the Cloud Connector Details page in the Zscaler Admin Console.
 
 The Cloud Connector details drawer provides general, forwarding, and management information for a selected Cloud Connector. You can access the Cloud Connector details drawer by clicking the **View** icon ([Image: View Icon in the Cloud & Branch Connector Monitoring Table]) in the [Cloud & Branch Connector Monitoring](https://help.zscaler.com/cloud-branch-connector/accessing-cloud-branch-connector-monitoring) table (from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Cloud** > **Cloud Connector** >**Overview**) for a selected Cloud Connector.
@@ -11678,7 +11699,7 @@ You can click and drag the map to view different regions. You can also zoom in a
 
 - Source: https://help.zscaler.com/zero-trust-cloud/configuring-advanced-settings-cloud-connector
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Deployment Management for Virtual Devices > Configuring Advanced Settings for Cloud Connector
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Deployment Management for Virtual Devices > Configuring Advanced Settings for Cloud Connector
 - Last modified: 2026-12-03T20:06Z
 - Summary: Information on how to configure advanced settings in the Zscaler Admin Console.
 
@@ -12282,13 +12303,13 @@ To use wildcard FQDN destination IP groups, design your network so that workload
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/configuring-dns-filtering-rule","lastmod":"2026-12-08T13:48Z","nid":"1420516"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/configuring-dns-filtering-rule","lastmod":"2026-12-22T20:06Z","nid":"1420516"} -->
 ## Configuring the DNS Filtering Rule
 
 - Source: https://help.zscaler.com/zero-trust-cloud/configuring-dns-filtering-rule
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Forwarding > DNS Policies > Configuring the DNS Filtering Rule
-- Last modified: 2026-12-08T13:48Z
+- Last modified: 2026-12-22T20:06Z
 - Summary: How to create a DNS filtering rule to control DNS requests and responses in the Zscaler Admin Console.
 
 Configuring a DNS Filtering rule provides you with greater control over how your DNS traffic is forwarded.
@@ -12327,13 +12348,13 @@ To configure a DNS Filtering rule:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/configuring-dns-gateway","lastmod":"2026-12-18T04:38Z","nid":"1471256"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/configuring-dns-gateway","lastmod":"2026-12-23T03:24Z","nid":"1471256"} -->
 ## Configuring a DNS Gateway
 
 - Source: https://help.zscaler.com/zero-trust-cloud/configuring-dns-gateway
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Administration > Forwarding Methods > Configuring a DNS Gateway
-- Last modified: 2026-12-18T04:38Z
+- Last modified: 2026-12-23T03:24Z
 - Summary: Information on how to configure DNS gateways in the Zscaler Admin Console.
 
 DNS gateways redirect the DNS request received by the Zscaler Cloud or Branch Connector to specific DNS servers. To learn more, see [About DNS Gateways](https://help.zscaler.com/cloud-branch-connector/about-dns-gateways).
@@ -12754,7 +12775,7 @@ To add a custom network service:
 
 - Source: https://help.zscaler.com/zero-trust-cloud/configuring-remote-access
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Troubleshooting > Configuring Remote Access
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Troubleshooting > Configuring Remote Access
 - Last modified: 2026-11-23T15:20Z
 - Summary: Information for admins requesting remote access and allowing Zscaler Support to log in to their Cloud or Branch Connector instance.
 

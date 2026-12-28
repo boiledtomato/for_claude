@@ -1,7 +1,7 @@
 # Zscaler Help — Zscaler Deception (part 2)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-21 09:35 UTC
+Generated: 2026-12-28 10:19 UTC
 Articles in this file: 30
 
 ---
@@ -655,13 +655,13 @@ Strategy Builder allows you to deploy different types of decoys in your environm
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/deception/understanding-zscaler-deception-architecture","lastmod":"2026-12-18T06:20Z","nid":"1545655"} -->
+<!-- ZS-ARTICLE {"url":"/deception/understanding-zscaler-deception-architecture","lastmod":"2026-12-20T19:30Z","nid":"1545655"} -->
 ## Understanding the Zscaler Deception Architecture
 
 - Source: https://help.zscaler.com/deception/understanding-zscaler-deception-architecture
 - Product: Deception
 - Path: Deception Help > Getting Started > Understanding the Zscaler Deception Architecture
-- Last modified: 2026-12-18T06:20Z
+- Last modified: 2026-12-20T19:30Z
 - Summary: Information on the Zscaler Deception architecture and key components.
 
 Zscaler Deception is a threat-detection solution built on the Zero Trust architecture, which is designed for seamless integration with the Zscaler service and other parts of your security environment. Deception is cloud-delivered and scalable, and requires minimal on-premises computing.
@@ -799,13 +799,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/deception/validating-strategy","lastmod":"2026-09-18T03:01Z","nid":"1545845"} -->
+<!-- ZS-ARTICLE {"url":"/deception/validating-strategy","lastmod":"2026-12-24T00:17Z","nid":"1545845"} -->
 ## Validating a Strategy
 
 - Source: https://help.zscaler.com/deception/validating-strategy
 - Product: Deception
 - Path: Deception Help > Miragemaker > Strategy Builder > Deception Strategy > Validating a Strategy
-- Last modified: 2026-09-18T03:01Z
+- Last modified: 2026-12-24T00:17Z
 - Summary: How to validate a Deception strategy.
 
 You can [create a strategy](https://help.zscaler.com/deception/creating-deception-strategy) with landmine policies and personalities. These landmine personalities have browser, session, and memory credential lures that place decoys such as Network, Active Directory (AD), Threat Intelligence (TI) as breadcrumbs on the endpoint to lure adversaries. You can validate the strategy to ensure that the corresponding Network, AD, and TI decoys are available for the configured landmine lures.

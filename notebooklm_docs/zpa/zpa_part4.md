@@ -1,7 +1,7 @@
 # Zscaler Help — ZPA — Private Access (part 4)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-21 09:35 UTC
+Generated: 2026-12-28 10:19 UTC
 Articles in this file: 74
 
 ---
@@ -118,13 +118,13 @@ The following table includes descriptions and supported field format specificati
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/understanding-software-updates-private-access","lastmod":"2026-10-29T15:29Z","nid":"1540994"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/understanding-software-updates-private-access","lastmod":"2026-12-22T09:41Z","nid":"1540994"} -->
 ## Understanding Software Updates in Private Access
 
 - Source: https://help.zscaler.com/zpa/understanding-software-updates-private-access
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Private Access Software Components > Private Access Software Component Updates > Understanding Software Updates in Private Access
-- Last modified: 2026-10-29T15:29Z
+- Last modified: 2026-12-22T09:41Z
 - Summary: Information on periodic software updates in the Zscaler Admin Console.
 
 When creating an [App Connector](https://help.zscaler.com/zpa/about-connector-groups), [Private Service Edge](https://help.zscaler.com/zpa/about-private-service-edge-groups), [Private Cloud Controller](https://help.zscaler.com/zpa/about-private-cloud-controller-groups), or [Network Connector](https://help.zscaler.com/zpa/about-network-connector-groups) group, you can specify a day and time when the software is updated to the latest version. When a new software version is available, a software component in the group is randomly chosen to update. While updating, the software component restarts and becomes temporarily unavailable. Any new application access is redirected to the other software components in the group. Software components refer to App Connectors, Private Service Edges for Private Access (ZPA), and Private Cloud Controllers.
@@ -535,7 +535,7 @@ The following table includes descriptions and supported field format specificati
 
 - Source: https://help.zscaler.com/zpa/understanding-zpa-appliances
 - Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > ZPA Appliance > Understanding ZPA Appliances
+- Path: Private Access (ZPA) Help > Private Access Appliances > Understanding ZPA Appliances
 - Last modified: 2026-12-02T06:40Z
 - Summary: Information on ZPA appliances for App Connector and Private Service Edge.
 
@@ -596,13 +596,13 @@ Zero trust network access (ZTNA), also known as the software-defined perimeter (
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/updating-host-os-and-software-packages","lastmod":"2026-12-10T15:18Z","nid":"1484916"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/updating-host-os-and-software-packages","lastmod":"2026-12-22T09:41Z","nid":"1484916"} -->
 ## Updating the Host OS and Software Packages
 
 - Source: https://help.zscaler.com/zpa/updating-host-os-and-software-packages
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Private Access Software Components > Private Access Software Component Updates > Updating the Host OS and Software Packages
-- Last modified: 2026-12-10T15:18Z
+- Last modified: 2026-12-22T09:41Z
 - Summary: How to upgrade the App Connector, Private Service Edge for Private Access (ZPA), Private Cloud Controller, and Network Connector host operating system (OS).
 
 Software components are licensed so that Zscaler can periodically update their software. However, updates to the host operating system (OS) and software packages are the organization's responsibility. Zscaler ensures that the virtual machine software is the latest version. Software components refer to App Connectors, Private Service Edges for Private Access (ZPA), Private Cloud Controllers, and Network Connectors. The software component is designed to be compatible with updates to the host OS. To learn more, see [Managing Deployed Software Components](https://help.zscaler.com/zpa/managing-deployed-software-components).
@@ -1826,10 +1826,9 @@ See image.
 
 To configure settings for diagnostics pages in the Zscaler Admin Console:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer**>**Private Access**>**Private Diagnostics**.
-2. Click the **Settings** icon. The **Settings** drawer opens.
-3. In the **Settings** drawer, select the default filter operator (i.e., **Equals** or **Contains**) from thedrop-down menu. The **Default Filter Operator** is set to **Equals** by default. See image.
-4. Click **Save** to apply your changes. The selected filter operator is saved for future sessions.
+1. Click the **Settings** icon. The **Settings** drawer opens.
+2. In the **Settings** drawer, select the default filter operator (i.e., **Equals** or **Contains**) from thedrop-down menu. The **Default Filter Operator** is set to **Equals** by default. See image.
+3. Click **Save** to apply your changes. The selected filter operator is saved for future sessions.
 
 [Image: Viewing the Settings drawer in the diagnostics pages]
 
@@ -2460,13 +2459,13 @@ For each widget, you can search by entering part or all of a Public Service Edge
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/viewing-application-and-user-group-relationships","lastmod":"2026-09-24T06:22Z","nid":"1530860"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/viewing-application-and-user-group-relationships","lastmod":"2026-12-21T09:26Z","nid":"1530860"} -->
 ## Viewing Application and User Group Relationships
 
 - Source: https://help.zscaler.com/zpa/viewing-application-and-user-group-relationships
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Dashboard & Diagnostics > Applications & Users Monitoring > Applications & Users Insights > Viewing Application and User Group Relationships
-- Last modified: 2026-09-24T06:22Z
+- Last modified: 2026-12-21T09:26Z
 - Summary: Information on the Application and User Group Relationships Report and its granular details.
 
 Application and User Group Relationships provides you with interactive and actionable insights on the usage of application segments and segment groups by user groups. To help you design better policy, you can gain insights into the relationships of the application and user groups to ensure [least privileged access](https://www.zscaler.com/resources/security-terms-glossary/what-is-least-privilege-access), a central tenet of Zscaler's Zero Trust Network Access (ZTNA).
@@ -3111,6 +3110,66 @@ To view attribute values:
 
 ---
 
+<!-- ZS-ARTICLE {"url":"/zpa/viewing-backup-details-and-restore-activities","lastmod":"2026-12-23T14:34Z","nid":"1485871"} -->
+## Viewing Backup Details and Restore Activities
+
+- Source: https://help.zscaler.com/zpa/viewing-backup-details-and-restore-activities
+- Product: Private Access (ZPA)
+- Path: Private Access (ZPA) Help > Administration > Backup & Restore > Viewing Backup Details and Restore Activities
+- Last modified: 2026-12-23T14:34Z
+- Summary: How to view the Backup Details drawer, the restore activities, and restore reports for the backup and restore feature in the Zscaler Admin Console.
+
+After a [backup](https://help.zscaler.com/zpa/about-backup-and-restore) is created [manually](https://help.zscaler.com/zpa/adding-backups-manually) or [automatically](https://help.zscaler.com/zpa/creating-scheduled-backup), you can view detailed information of a backup, a list of restore activities, or the post-restore reports for the particular backup.
+
+## Viewing Backup Details and Restore Activities for a Backup
+
+To view backup details or a list of restore activities for a particular backup:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Back Up and Restore**>**Private Access**.
+2. Click the name of a backup. The **Backup Details** drawer opens.
+3. In the **Backup Details** drawer, you can view the following: See image.
+  - **Actions:** Click to open the drop-down menu, and select **View Report** **and Restore** to view the post-restore reports of the selected backup**.**
+  - Under **Backup Details**:
+    - **Name**: The name of the backup.
+    - **Created By**: The admin that created the backup.
+    - **Creation Date**: The date and time that the backup was created.
+    - **Expiration Date**: The expiration date for the backup.
+    - **Status**: The status of the backup (e.g., **Completed**, **Failure**). Statuses refresh every minute.
+    - **Description**: The description of the backup, if available.
+    - **Golden** **Backup**: Indicates if the backup is a golden backup (i.e., **True**). The golden backup is the last known good backup of policies and configuration settings. There can be only one golden backup at any given point in time.
+  - Under **Restore Activities**:
+    - Click the **Refresh**icon ([Image: The Refresh Icon]) to refresh the table.
+    - Click the **Table Settings** icon ([Image: The Table Settings icon]) to [modify the columns displayed in the table](https://help.zscaler.com/unified/using-tables).
+    - Click the **Filter**icon ([Image: The Filter icon]) to show or hide the filters.
+    - View the list of restore activities. Filter the data in the table with your selections. For each restore activity, you can see:
+      - **Admin ID**: The admin ID of the admin who restored the backup.
+      - **Initiated At**: The time when the backup was restored.
+      - **Status**: The status of the restore (**Completed**, **Failure**, **In Progress**).
+    - Click the **View Report** **and Restore** icon ([Image: The View Report and Restore icon]) to view the post-restore reports of the selected backup. The **Restore Report** drawer opens.
+
+[Image: The Backup Details drawer]
+
+## Viewing the Post-Restore Reports for a Backup
+
+In the Restore Report drawer, you can view the post-restore report view of the backup if the configurations were modified, or you can [view the inconsistency reports before restoring a backup](https://help.zscaler.com/zpa/restoring-policies-and-configurations-backup).
+
+In the **Restore Report** drawer, you can view the following:
+
+- **Actions**: Click to open the drop-down menu, and select the following:
+  - **Restore**: Restore the policies and configurations from the backup.
+  - **Download**: Download the full report as a CSV file.
+- Filter the information that appears in the table.
+- Click **Collapse All**to collapse all configurations, or click **Expand All** to expand all configurations.
+- **Configuration**: The list of configurations for the backup. Any unchanged configurations are not listed in the table. Click the configuration to expand the view and see additional information.
+- **Status**: The status of the configurations after the backup is restored.
+
+See image.
+
+[Image: The Restore Report Drawer]
+<!-- /ZS-ARTICLE -->
+
+---
+
 <!-- ZS-ARTICLE {"url":"/zpa/viewing-bgp-peers-dashboard","lastmod":"2026-10-08T13:19Z","nid":"1534094"} -->
 ## Viewing the BGP Peers Dashboard
 
@@ -3426,13 +3485,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/viewing-configuration-graphs","lastmod":"2026-09-24T21:06Z","nid":"1516601"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/viewing-configuration-graphs","lastmod":"2026-12-22T09:39Z","nid":"1516601"} -->
 ## Viewing Configuration Graphs
 
 - Source: https://help.zscaler.com/zpa/viewing-configuration-graphs
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Private Access Software Components > Viewing Configuration Graphs
-- Last modified: 2026-09-24T21:06Z
+- Last modified: 2026-12-22T09:39Z
 - Summary: Information on how to view the configuration graphs in the Zscaler Admin Console.
 
 Configuration graphs are graphical representations of how configuration objects are connected to each other (e.g., how an application segment is connected to a server group and server groups). They are helpful in determining when and where you might need to fix configuration requisites to get them working together again.
@@ -3793,13 +3852,13 @@ To view the IdP configuration details:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/viewing-ip-range-details","lastmod":"2026-12-18T15:15Z","nid":"1547936"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/viewing-ip-range-details","lastmod":"2026-12-22T15:22Z","nid":"1547936"} -->
 ## Viewing IP Range Details
 
 - Source: https://help.zscaler.com/zpa/viewing-ip-range-details
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Administration > Peer-to-Peer Connectivity > Viewing IP Range Details
-- Last modified: 2026-12-18T15:15Z
+- Last modified: 2026-12-22T15:22Z
 - Summary: How to view virtual Zscaler IP address range details.
 
 You can view detailed information associated with a [Zscaler virtual IP address range](https://help.zscaler.com/zpa/about-client-connector-ip-assignment). You can also edit an IP address range.
@@ -3816,19 +3875,17 @@ To view the IP address range details:
   - **Total IPs**: The total number of IP addresses in the range.
   - **Used IPs**: The total number of IP addresses currently used.
   - **Status**: The status of the IP address range (i.e., **Enabled** or **Disabled**).
-
-In the top-right of the drawer, the **Actions**drop-down menu contains the **Edit** action to [edit the IP address range](https://help.zscaler.com/zpa/editing-ip-ranges).
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/viewing-machine-provisioning-key-details","lastmod":"2026-12-08T11:46Z","nid":"1548050"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/viewing-machine-provisioning-key-details","lastmod":"2026-12-22T20:06Z","nid":"1548050"} -->
 ## Viewing Machine Provisioning Key Details
 
 - Source: https://help.zscaler.com/zpa/viewing-machine-provisioning-key-details
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Authentication > Machine Authentication > Viewing Machine Provisioning Key Details
-- Last modified: 2026-12-08T11:46Z
+- Last modified: 2026-12-22T20:06Z
 - Summary: How to view machine provisioning key details.
 
 You can view detailed information about machine provisioning keys, and you can also edit a machine provisioning key.
@@ -4646,54 +4703,13 @@ To download and view the reports:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/viewing-restore-activities-and-restore-reports","lastmod":"2026-11-18T10:59Z","nid":"1485871"} -->
-## Viewing Restore Activities and Restore Reports
-
-- Source: https://help.zscaler.com/zpa/viewing-restore-activities-and-restore-reports
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Administration > Backup & Restore > Viewing Restore Activities and Restore Reports
-- Last modified: 2026-11-18T10:59Z
-- Summary: How to view restore activities and restore reports for the backup and restore feature in the Zscaler Admin Console.
-
-After a [backup](https://help.zscaler.com/zpa/about-backup-and-restore) is created [manually](https://help.zscaler.com/zpa/adding-backups-manually) or [automatically](https://help.zscaler.com/zpa/creating-scheduled-backup-configurations), you can view a list of restore activities, or you can view the post-restore reports for the particular backup.
-
-## Accessing a List of Restore Activities for a Backup
-
-To access a list of restore activities for a particular backup:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Back Up and Restore**>**Private Access**.
-2. In the table, locate the backup you want to view the restore activities and restore reports for, and click on the individual backup name in the **Backup Name** column. The **Restore Activities**drawer appears. See image.
-3. In the **Restore Activities** drawer, you can:
-  - Click the **Restore**icon () to open the **View Report and Restore** drawer. In the **View Report and Restore** drawer, you can [view the inconsistency reports before restoring a backup](https://help.zscaler.com/zpa/restoring-policies-and-configurations-backup).
-  - View the list of restore activities. Filter the data in the table with your selections, and then click **Apply**. For each restore activity, you can see:
-    - **Admin ID**: The admin ID of the admin who restored the backup.
-    - **Initiated At**: The time when the backup is restored.
-    - **Status**: The status of the restore (**Completed**, **Failure**, **In Progress**).
-  - Click the **View Restore Report** icon () to view the post-restore reports of the selected backup. The **Restore Report** drawer appears.
-
-[Image: Viewing the Restore Activities drawer]
-
-## Viewing the Post-Restore Reports for a Backup
-
-In the **Restore Report** drawer, you can view the post-restore report view of the backup if the configurations were modified. You can click **Collapse All** to collapse all configurations, click on an individual configuration to see more information, or click the **Download**icon to download the full report as a CSV file. In the **Restore Report** table, you can see:
-
-- **Configuration**: The list of configurations for the backup. Any unchanged configurations are not listed in the table.
-- **Status**: The status of the configurations after the backup is restored.
-
-See image.
-
-[Image: Viewing the Restore Reports drawer]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/viewing-scim-sync-log-details","lastmod":"2026-12-07T20:57Z","nid":"1548036"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/viewing-scim-sync-log-details","lastmod":"2026-12-22T20:06Z","nid":"1548036"} -->
 ## Viewing SCIM Sync Log Details
 
 - Source: https://help.zscaler.com/zpa/viewing-scim-sync-log-details
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Authentication > Identity Management > Viewing SCIM Sync Log Details
-- Last modified: 2026-12-07T20:57Z
+- Last modified: 2026-12-22T20:06Z
 - Summary: How to view SCIM sync log details.
 
 You can view details about the audit of operations between the identity provider (IdP) and the SCIM service using the [SCIM sync logs](https://help.zscaler.com/zpa/about-scim-sync-logs).

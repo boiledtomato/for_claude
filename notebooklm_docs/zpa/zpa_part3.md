@@ -1,7 +1,7 @@
 # Zscaler Help — ZPA — Private Access (part 3)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-21 09:35 UTC
+Generated: 2026-12-28 10:19 UTC
 Articles in this file: 104
 
 ---
@@ -1688,13 +1688,13 @@ The following platforms support Network Connector software packages. Where appli
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/networking-deployed-software-components","lastmod":"2026-10-14T11:58Z","nid":"1541000"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/networking-deployed-software-components","lastmod":"2026-12-23T07:28Z","nid":"1541000"} -->
 ## Networking Deployed Software Components
 
 - Source: https://help.zscaler.com/zpa/networking-deployed-software-components
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Private Access Software Components > Private Access Software Component Deployment & Management > Networking Deployed Software Components
-- Last modified: 2026-10-14T11:58Z
+- Last modified: 2026-12-23T07:28Z
 - Summary: How to configure the networking for App Connectors, Private Service Edges, Private Cloud Controllers, and Network Connectors after deployment, including configuring DHCP or static IP addressing, additional interfaces, DNS, etc.
 
 After you have deployed a software component on a supported platform, you can complete the following networking configurations. Software components refer to App Connectors, Private Service Edges, Private Cloud Controllers, and Network Connectors.
@@ -1938,13 +1938,13 @@ If you require further assistance after deployment, contact Zscaler Support.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/private-access-vm-password-requirements-stig-compliance","lastmod":"2026-09-24T21:06Z","nid":"1539857"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/private-access-vm-password-requirements-stig-compliance","lastmod":"2026-12-22T09:44Z","nid":"1539857"} -->
 ## Private Access VM Password Requirements for STIG Compliance
 
 - Source: https://help.zscaler.com/zpa/private-access-vm-password-requirements-stig-compliance
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Private Access Software Components > Private Access Software Component Deployment & Management > Private Access VM Password Requirements for STIG Compliance
-- Last modified: 2026-09-24T21:06Z
+- Last modified: 2026-12-22T09:44Z
 - Summary: Information about password compliance for Private Access (ZPA) virtual machines.
 
 For STIG compliance, your OS must enforce the following password rules for Private Access (ZPA) virtual machines (VMs):
@@ -5257,13 +5257,13 @@ If necessary, egress traffic directions can be restricted to Private Access host
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/private-service-edge-deployment-guide-linux","lastmod":"2026-12-09T15:33Z","nid":"1484566"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/private-service-edge-deployment-guide-linux","lastmod":"2026-12-23T06:06Z","nid":"1484566"} -->
 ## Private Service Edge Deployment Guide for Linux
 
 - Source: https://help.zscaler.com/zpa/private-service-edge-deployment-guide-linux
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Private Service Edge Management > Private Service Edge Deployment Guides for Supported Platforms > Private Service Edge Deployment Guide for Linux
-- Last modified: 2026-12-09T15:33Z
+- Last modified: 2026-12-23T06:06Z
 - Summary: How to deploy a Private Service Edge for Private Access (ZPA) on Red Hat Enterprise Linux. It includes platform prerequisites and recommendations as well as post-deployment verification checks.
 
 This deployment guide provides information on prerequisites, how to deploy a Private Service Edge for Private Access (ZPA) on Red Hat Enterprise Linux 9.x (and 8.x), and post-deployment verification checks.
@@ -5412,9 +5412,9 @@ To migrate from CentOS 7 to RHEL 9.x:
 
 Only RHEL 9.x repositories and RPMs are supported on RHEL 9.x.
 
-1. Add trusted networks and enable **Publicly Accessible** (if applicable) on the new Private Service Edge groups. [Image: Edit Private Service Edges group]
+1. Add trusted networks and enable **Accessible Outside of Trusted Networks** (if applicable) on the new Private Service Edge groups. [Image: Edit Private Service Edges group]
 2. (Optional) [Disable the Private Service Edge groups](https://help.zscaler.com/zpa/editing-service-edge-groups) 15 minutes prior to the regional off-hours maintenance window to allow connections to gradually drain down.
-3. During regional off hours, remove trusted networks and disable public access (if applicable) on CentOS 7 Private Service Edge groups.
+3. During regional off hours, remove trusted networks and disable **Accessible Outside of Trusted Networks** (if applicable) on CentOS 7 Private Service Edge groups.
 
 [Image: Set version profile]
 
@@ -6857,7 +6857,7 @@ Verify that the deployed Private Service Edge is [running and healthy](https://h
 1. In the software component's virtual serial console, a login prompt appears followed by an OAuth Token value, similar to the following example: `$ OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T`[Image: Example Oauth Enrollment Token]
 2. Copy the OAuth token that appears. Tokens are valid for 2 hours.
 3. In the Zscaler Admin Console, add the enrollment token for your software component:
-  - App Connector
+  - App Connector and App Scanner
   - Private Service Edge
   - Private Cloud Controller
   - Network Connector
@@ -6974,7 +6974,7 @@ Throughput numbers are aggregate (i.e., total inbound and outbound). Each Privat
 
 Zscaler recommends that you check your existing VPN solution's average and peak throughput when determining your sizing requirements. Be sure to only account for user or client VPN traffic and not any site-to-site tunnel traffic.
 
-For example, if you have a 1 Gbps aggregate (i.e., total inbound and outbound) connection in your data center, you can use the 500 Mbps throughput guideline to make sure you have enough Private Service Edges to support the connection and have room for failover (N+1). In this case, you would need to deploy 2 to 3 Private Service Edges to support the 1 Gbps connection.
+For example, if you have a 1 Gbps aggregate (i.e., total inbound and outbound) connection in your service location, you can use the 500 Mbps throughput guideline to make sure you have enough Private Service Edges to support the connection and have room for failover (N+1). In this case, you would need to deploy 2 to 3 Private Service Edges to support the 1 Gbps connection.
 
 The exact throughput can vary and depends on other network factors such as your internal network setup, latency, and whether you have double encryption, AppProtection, or ZDX enabled. Make sure that you have enough Private Service Edges to support the connection and room for failover (N+1).
 
@@ -7001,11 +7001,11 @@ Security Technical Implementation Guide (STIG) images are provided for AWS, GCP,
 
 Due to the fact that vulnerabilities are regularly found in core open-source components such as DNS resolvers and the Linux Kernel, Zscaler recommends either patching or using new Zscaler-distributed VM images on a regular basis, or protecting Private Service Edges using firewall policies. Additionally, if you've installed the Private Service Edge as a package, Zscaler recommends that you take similar precautions.
 
-Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the data center. It is possible to deploy a Private Service Edge in such an environment as long as the Private Service Edge is able to reach all Zscaler data centers containing Public Service Edges. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
+Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the service location. It is possible to deploy a Private Service Edge in such an environment as long as the Private Service Edge is able to reach all Zscaler service locations containing Public Service Edges. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
 
 ## Firewall Requirements and Interoperability Guidelines
 
-All of the Zscaler data centers containing Public Service Edges must be allowed. A partial firewall configuration will result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
+All of the Zscaler service locations containing Public Service Edges must be allowed. A partial firewall configuration will result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
 
 Because the service enforces TLS certificate pinning for both client and server certificates, all forms of inline or man-in-the-middle TLS interception or inspection must be disabled. Private Service Edge will not function if the TLS certificates presented by the Public Service Edges do not cryptographically verify against Zscaler-trusted public keys.
 
@@ -7390,7 +7390,7 @@ $ sudo systemctl restart zpa-connector
 1. In the software component's virtual serial console, a login prompt appears followed by an OAuth Token value, similar to the following example: `$ OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T`[Image: Example Oauth Enrollment Token]
 2. Copy the OAuth token that appears. Tokens are valid for 2 hours.
 3. In the Zscaler Admin Console, add the enrollment token for your software component:
-  - App Connector
+  - App Connector and App Scanner
   - Private Service Edge
   - Private Cloud Controller
   - Network Connector
@@ -7511,7 +7511,7 @@ Throughput numbers are aggregate (i.e., total inbound and outbound). Each Privat
 
 Zscaler recommends that you check your existing VPN solution's average and peak throughput when determining your sizing requirements. Be sure to only account for user or client VPN traffic and not any site-to-site tunnel traffic.
 
-For example, if you have a 1 Gbps aggregate (i.e., total inbound and outbound) connection in your data center, you can use the 500 Mbps throughput guideline to make sure you have enough Private Service Edges to support the connection and have room for failover (N+1). In this case, you would need to deploy 2 to 3 Private Service Edges to support the 1 Gbps connection.
+For example, if you have a 1 Gbps aggregate (i.e., total inbound and outbound) connection in your service location, you can use the 500 Mbps throughput guideline to make sure you have enough Private Service Edges to support the connection and have room for failover (N+1). In this case, you would need to deploy 2 to 3 Private Service Edges to support the 1 Gbps connection.
 
 The exact throughput can vary and depends on other network factors such as your internal network setup, latency, and whether you have double encryption, AppProtection, or ZDX enabled. Make sure that you have enough Private Service Edges to support the connection and room for failover (N+1).
 
@@ -7538,11 +7538,11 @@ Security Technical Implementation Guide (STIG) images are provided for AWS, GCP,
 
 Due to the fact that vulnerabilities are regularly found in core open-source components such as DNS resolvers and the Linux Kernel, Zscaler recommends either patching or using new Zscaler-distributed VM images on a regular basis, or protecting Private Service Edges using firewall policies. Additionally, if you've installed the Private Service Edge as a package, Zscaler recommends that you take similar precautions.
 
-Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the data center. It is possible to deploy a Private Service Edge in such an environment as long as the Private Service Edge is able to reach all Zscaler data centers containing Public Service Edges. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
+Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the service location. It is possible to deploy a Private Service Edge in such an environment as long as the Private Service Edge is able to reach all Zscaler service locations containing Public Service Edges. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
 
 ## Firewall Requirements and Interoperability Guidelines
 
-All of the Zscaler data centers containing Public Service Edges must be allowed. A partial firewall configuration will result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
+All of the Zscaler service locations containing Public Service Edges must be allowed. A partial firewall configuration will result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
 
 Because the service enforces TLS certificate pinning for both client and server certificates, all forms of inline or man-in-the-middle TLS interception or inspection must be disabled. Private Service Edge will not function if the TLS certificates presented by the Public Service Edges do not cryptographically verify against Zscaler-trusted public keys.
 
@@ -7693,7 +7693,7 @@ This article provides migration instructions to replace CentOS 7 instances with 
 
 To learn more about support for CentOS 7.x, see [End-of-Support for CentOS 7.x, RHEL 7.x, and Oracle Linux 7.x](https://help.zscaler.com/eos-eol/end-support-centos-7.x-rhel-7.x-and-oracle-linux-7.x).
 
-Note the following requirements for successfully migrating from CentOS 7 to RHEL 9.x:
+Review the following requirements for successfully migrating from CentOS 7 to RHEL 9.x:
 
 - Use a fresh install for all deployments.
 - The EL9 repository must be used with RHEL 9 base OS. Older platform binaries (EL7/EL8) are not supported.
@@ -7701,18 +7701,17 @@ Note the following requirements for successfully migrating from CentOS 7 to RHEL
 - Yum upgrades from EL7/EL8 to RHEL9 are not supported.
 - Requires ESXi version 7.0 Update 2 or newer, including ESXi 8.x. To learn more about ESXi support, see [End-of-Support for VMware vSphere Hypervisor (ESXi) Version 5.5](https://help.zscaler.com/eos-eol/end-support-vmware-vsphere-hypervisor-esxi-version-5.5).
 
-Use the following steps to migrate from CentOS 7 to RHEL 9.x:
+To migrate from CentOS 7 to RHEL 9.x:
 
-1. Use a current [provisioning key](https://help.zscaler.com/zpa/about-zpa-service-edge-provisioning-keys) or create a new [Private Service Edge group](https://help.zscaler.com/zpa/about-zpa-private-service-edge-groups) with a provisioning key for each location.
+1. Use a current [provisioning key](https://help.zscaler.com/zpa/about-service-edge-provisioning-keys) or create a new [Private Service Edge group](https://help.zscaler.com/zpa/about-zpa-private-service-edge-groups) with a provisioning key for each location.
 2. Verify that the [version profile](https://help.zscaler.com/zpa/configuring-version-profile) is set to **Default**, **Previous Default**, or **New Release**. See image.
-
-1. Follow the [step-by-step guide](https://help.zscaler.com/zpa/service-edge-deployment-guide-vmware) to deploy new VMs using the RHEL 9.x images and newly created provisioning keys. Ensure the yum repository is pointing to the new RHEL 9 link: `https://yum.zpagov.net/yum/el9`
+3. Follow the [step-by-step guide](https://help.zscaler.com/zpa/service-edge-deployment-guide-vmware) to deploy new VMs using the RHEL 9.x images and newly created provisioning keys. Ensure the yum repository is pointing to the new RHEL 9 link: `https://yum.zpagov.net/yum/el9`
 
 Only RHEL 9.x repositories and RPMs are supported on RHEL 9.x.
 
-1. Add trusted networks and enable **Publicly Accessible** (if applicable) on the new Private Service Edge groups. [Image: Edit Private Service Edges group]
+1. Add trusted networks and enable **Accessible Outside of Trusted Networks** (if applicable) on the new Private Service Edge groups. [Image: Edit Private Service Edges group]
 2. (Optional) [Disable the Private Service Edge groups](https://help.zscaler.com/zpa/editing-service-edge-groups) 15 minutes prior to the regional off-hours maintenance window to allow connections to gradually drain down.
-3. During regional off hours, remove trusted networks and disable public access (if applicable) on CentOS 7 Private Service Edge groups. [Image: Edit Private Service Edges group]
+3. During regional off hours, remove trusted networks and disable **Accessible Outside of Trusted Networks** (if applicable) on CentOS 7 Private Service Edge groups.
 
 [Image: Set version profile]
 
@@ -7989,7 +7988,7 @@ $ sudo systemctl start zpa-service-edge
 1. In the software component's virtual serial console, a login prompt appears followed by an OAuth Token value, similar to the following example: `$ OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T`[Image: Example Oauth Enrollment Token]
 2. Copy the OAuth token that appears. Tokens are valid for 2 hours.
 3. In the Zscaler Admin Console, add the enrollment token for your software component:
-  - App Connector
+  - App Connector and App Scanner
   - Private Service Edge
   - Private Cloud Controller
   - Network Connector
@@ -8952,13 +8951,13 @@ To learn more about Privileged Remote Access (PRA), see [Understanding Privilege
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/restoring-policies-and-configurations-backup","lastmod":"2026-12-17T14:28Z","nid":"1485786"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/restoring-policies-and-configurations-backup","lastmod":"2026-12-23T15:24Z","nid":"1485786"} -->
 ## Restoring Policies and Configurations from a Backup
 
 - Source: https://help.zscaler.com/zpa/restoring-policies-and-configurations-backup
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Administration > Backup & Restore > Restoring Policies and Configurations from a Backup
-- Last modified: 2026-12-17T14:28Z
+- Last modified: 2026-12-23T15:24Z
 - Summary: How to restore policies and configurations from a backup within the Zscaler Admin Console.
 
 When you restore policies and configuration settings from a backup, it overwrites all your current policies and configuration settings, including all the rules and their components. If your current configuration has a component that is not in the backup, then that component is removed when the backup is restored. Therefore, you should review the policies in the backup before restoring it.
@@ -8968,26 +8967,23 @@ If the backup was created before some of the additional features were introduced
 To restore policies and configurations from a backup:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Back Up and Restore**>**Private Access**.
-2. Locate the name of the backup that you want, and click the **Restore**icon ([Image: Viewing the Restore icon]).
-
-The **Pre-Restore Configuration**drawer opens.
-
-1. In the **Pre-Restore Configuration**drawer, you can view the following reports: See image.
-  - **Inconsistency Report**: Shows inconsistencies in application management and policy management if the backup is applied. You can click **Collapse All** to collapse all inconsistencies, or you can click on an individual inconsistency to see more information. Within the inconsistency report, you can do the following:
-    - Filter the information that appears in the table. By default, no filters are applied.
-    - Click the **Restore**icon to restore the policies and configurations from the backup. To learn more, see Inconsistencies in the Backup.
-    - Click the **Download**icon ([Image: Viewing the Download icon]) to download the inconsistency report as a CSV file.
-  - **Full Report**: Shows inconsistencies and modifications from the current backup in application management and policy management if the backup is applied.
-2. Click **Restore**to restore the policies and configurations from the backup.
-
-This action verifies certain conditions (e.g., ensuring that all provisioned static IP addresses in the backup are still associated with the current tenant, ensuring that the expiration timestamp for all certificates persisted in the backup, etc.) before applying the backup. After you click **Restore**, a banner appears at the top of the Backup and Restore page to indicate that the page is read-only for the duration of the backup creation, or for the duration that the restore is being applied. 
-See Image.
+2. Locate the name of the backup that you want, and click the **View Report and Restore**icon ([Image: The View Report and Restore icon]). The **Restore Report**drawer opens.
+3. In the **Restore Report**drawer, you can view the following: For both the **Inconsistency Report** and the **Full Report** tabs, you can:
+  - **Actions**: Click to open the drop-down menu, and select the following:
+    - **Restore**: Restore the policies and configurations from the backup. This action verifies certain conditions (e.g., ensuring that all provisioned static IP addresses in the backup are still associated with the current tenant, ensuring that the expiration timestamp for all certificates persisted in the backup, etc.) before applying the backup. After you click **Restore**, a banner appears at the top of the Backup and Restore page to indicate that the page is read only for the duration of the backup creation, or for the duration that the restore is being applied. To learn more, see Inconsistencies in the Backup.
+    - **Download**: Download the full report as a CSV file.
+  - **Inconsistency Report**: View inconsistencies in application management and policy management if the backup is applied. Within the Inconsistency Report drawer, you can view the following:
+    - **Configuration**: The list of configurations for the backup. Any unchanged configurations are not listed in the table. Click the configuration to expand the view and see additional information.
+    - **Status**: The status of the configurations after the backup is restored.
+  - **Full Report**: View inconsistencies and modifications from the current backup in application management and policy management if the backup is applied. See image.
+  - Filter the information that appears in the table. By default, no filters are applied.
+  - Click **Collapse All** to collapse all inconsistencies, or click **Expand All** to expand all inconsistencies.
 
 ## Pre-Restore Backup of a Configuration
 
 Before restoring a backup, a pre-restore backup of the existing configuration is automatically created. The pre-restore backup of the configuration can be used in case the backup that was restored has post-restore issues. The pre-restore backup of a configuration has the `Pre-Restore Configuration` naming convention. A pre-restore backup of a configuration appears within the table on the [Backup and Restore](https://help.zscaler.com/zpa/about-backup-and-restore) page. The timestamp is listed after the `Pre-Restore Configuration` text, and is in the `MM-DD-YYYY hh-mm-ss` format, where `MM` is month, `DD` is day, `YYYY` is year, `HH` is hours, `MM` is minutes, and `SS` is seconds. For example, after restoring a backup that was created on December 25, 2024, at 12:15 PM, the backup appears as `Pre-Restore Configuration 12-25-2024 12:15:00`.
 
-[Image: Viewing Reports within the Backup and Restore drawer]
+[Image: The Restore Report drawer]
 
 ## Inconsistencies in the Backup
 
@@ -8997,25 +8993,25 @@ The following table shows potential inconsistencies that can occur when a backup
 | --- | --- | --- | --- |
 | Application Management | Application Segment | An inconsistency occurs for an application segment when the restore is applied and the number of applications exceeds the maximum limit. To learn more, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#private-applications). | N/A |
 | Application Management | Application Segment | An inconsistency occurs for an application segment when the restore is applied and the application that has a server group which was deleted is restored. The server group in this case was added in the Default Microtenant after the backup was created, and then was used in a different application within a Microtenant. | N/A |
-| Application Management | Application Segment | An inconsistency occurs for an application segment when the restore is applied and the domain of two or more application segments have conflicting **Bypass**settings (i.e., **Use Client Forwarding Policy**, **Always**, or **On** **Corporate Network**). When two or more application segments contain the same domain, they must use the same **Bypass** settings. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments#define-clientconnector). | Ensure the **Bypass** settings are set to either **Use Client Forwarding Policy** or **On Corporate Network** for two or more application segments with the same domain. Additionally, ensure the existing application is present in other Microtenants. |
-| Application Management | Application Segment | An inconsistency occurs for an application segment when the restore is applied and the domain of two or more application segments have conflicting settings for **Double Encryption**. When two or more application segments contain the same domain, they must have **Double Encryption** set to the same value. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments#define-clientconnector). | Ensure that **Double Encryption** is set to the same value (i.e., **Enabled** or **Disabled**) for two or more application segments that contain the same domain. Additionally, ensure the existing application is present in other Microtenants. |
+| Application Management | Application Segment | An inconsistency occurs for an application segment when the restore is applied and the domain of two or more application segments have conflicting **Bypass**settings (i.e., **Use Client Forwarding Policy**, **Always**, or **On** **Corporate Network**). When two or more application segments contain the same domain, they must use the same **Bypass** settings. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments#define-clientconnector). | Ensure that the **Bypass** settings are set to either **Use Client Forwarding Policy** or **On Corporate Network** for two or more application segments with the same domain. Additionally, ensure that the existing application is present in other Microtenants. |
+| Application Management | Application Segment | An inconsistency occurs for an application segment when the restore is applied and the domain of two or more application segments have conflicting settings for **Double Encryption**. When two or more application segments contain the same domain, they must have **Double Encryption** set to the same value. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments#define-clientconnector). | Ensure that **Double Encryption** is set to the same value (i.e., **Enabled** or **Disabled**) for two or more application segments that contain the same domain. Additionally, ensure that the existing application is present in other Microtenants. |
 | Application Management | Application Segment | An inconsistency occurs for an application segment when the restore is applied and the TCP port range of an application overlaps with the port range of an existing application in a different Microtenant. | Update the TCP port range of an existing application segment in a different Microtenant to ensure that there is no overlapping port range for the same application. |
 | Application Management | Application Segment | An inconsistency occurs for an application segment when the restore is applied and the UDP port range of an application overlaps with the port range of an existing application in a different Microtenant. | Update the UDP port range of an existing application segment in a different Microtenant to ensure that there is no overlapping port range for the same application. |
 | Application Management | Application Segment | An inconsistency occurs for an application segment when the restore is applied and the domain of the application already exists as a FQDN in the [user portal](https://help.zscaler.com/zpa/configuring-user-portals) and exists as an application in the application segment, or the application already exists as a FQDN in the privileged portal and exists as an application in the application segment. | Update the user portal or the privileged portal to use a different FQDN. |
 | Application Management | Application Segment | An inconsistency occurs for an application segment when the restore is applied and the application segment references policies within a Microtenant. | Remove the application segment from the policies. |
 | Application Management | Application Segment | An inconsistency occurs for an application segment when the restore is applied and a duplicate DNS search domain exists for an application within a Microtenant. To learn more, see [Adding DNS Search Domains](https://help.zscaler.com/zpa/adding-dns-search-domains). | Remove the duplicate domain from the Microtenant. |
 | Application Management | Application Segment | An inconsistency occurs for an application segment when the restore is applied and Adaptive Traffic Steering is disabled. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments#define-cmnconfig). | Contact Zscaler Support to enable Adaptive Traffic Steering at the tenant level, and then proceed with the restore. |
-| Application Management | Browser Access Application Segment | An inconsistency occurs for a Browser Access application segment when a backup is applied in the following scenarios: The Browser Access FQDN is used in other tenants prior to applying the restore.; The wildcard domain exists for the given domain of the Browser Access application segment, or vice versa in a different Microtenant.; The web server certificate associated with the application segment is deleted. | To resolve the inconsistencies: Remove the Browser Access application from the other tenants.; Remove the wildcard domain of the Browser Access application from the other Microtenant.; N/A |
-| Application Management | Segment Group | An inconsistency occurs for a segment group when a backup is applied in the following scenario. The segment group is deleted but is linked with policies other than access policies, timeout policies, and client forwarding policies within the same Microtenant, or the segment group in the Default Microtenant is linked with any policies within another Microtenant. | Remove the segment group from the associated policies in the same Microtenant, or associate the segment group with the policies within a Microtenant. |
+| Application Management | Browser Access Application Segment | An inconsistency occurs for a Browser Access application segment when the restore is applied in the following scenarios: The Browser Access FQDN is used in other tenants prior to applying the restore.; The wildcard domain exists for the given domain of the Browser Access application segment, or vice versa in a different Microtenant.; The web server certificate associated with the application segment is deleted. | To resolve the inconsistencies: Remove the Browser Access application from the other tenants.; Remove the wildcard domain of the Browser Access application from the other Microtenant.; N/A |
+| Application Management | Segment Group | An inconsistency occurs for a segment group when the restore is applied in the following scenario. The segment group is deleted but is linked with policies other than access policies, timeout policies, and client forwarding policies within the same Microtenant, or the segment group in the Default Microtenant is linked with any policies within another Microtenant. | Remove the segment group from the associated policies in the same Microtenant, or associate the segment group with the policies within a Microtenant. |
 | Application Management | Server | An inconsistency occurs for a server if the server is linked to a server group that is referenced by Internet & SaaS (ZIA). | Remove the server from the server group that is referenced by Internet & SaaS. |
-| Application Management | Server Group | An inconsistency occurs for a server group when a backup is applied in the following scenarios: The server group doesn't have an App Connector group.; The server group is used in an application segment that is within a Microtenant. | To resolve the inconsistencies: N/A; Remove the server group referenced by the application segment that is within the Microtenant. |
-| Certificate Management | Certificates | An inconsistency occurs for a certificate in the following scenarios when a backup is applied: A Certficate Signing Request (CSR) exists with the same subject.; The certificate of the Browser Access application is referenced within a Microtenant.; The user portal within a Microtenant references the certificate. | To resolve the inconsistencies: Delete the certificate within the Microtenant.; Update the Browser Access application within the Microtenant so that it uses a different certificate.; Update the user portal within the Microtenant so that it uses a different certificate. |
-| Policy Management | Access Policy | An inconsistency occurs for an access policy in the following scenarios when a backup is applied: The application or segment group are no longer present.; The IdP is no longer present.; The Trusted Network is not present in the Zscaler Admin Console.; The Posture is not present in the Zscaler Admin Console.; The Location is no longer present.; The Branch Connector group is no longer present.; The Cloud Connector group is no longer present.; The SAML attribute name is no longer present.; The SCIM attribute name is no longer present.; The SCIM attribute value is no longer present due to the value being removed in the latest SCIM sync.; The risk score is no longer present.; The Machine group is no longer present.; The App Connector group or server group is deleted and no longer exists. Traffic fails if an App Connector group or server group is used in the policy and there are no App Connectors. | N/A |
-| Policy Management | Client Forwarding Policy | An inconsistency occurs for a client forwarding policy in the following scenarios when a backup is applied: The Trusted Network is not present in the Zscaler Admin Console.; The Posture is not present in the Zscaler Admin Console.; The Branch Connector group is not present.; The Cloud Connector group is not present.; The SAML attribute name is no longer present.; The SCIM attribute name is no longer present.; The SCIM attribute value is no longer present due to the value being removed in the latest SCIM sync. | N/A |
-| Policy Management | Timeout Policy | An inconsistency occurs for a timeout policy in the following scenarios when a backup is applied: The Trusted Network is not present in the Zscaler Admin Console.; The Posture is not present in the Zscaler Admin Console.; The Cloud Connector group is not present.; The SAML attribute name is no longer present.; The SCIM attribute name is no longer present.; The SCIM attribute value is no longer present due to the value being removed in the latest SCIM sync. | N/A |
-| Policy Management | Access Policy, Client Forwarding Policy, Timeout Policy | An inconsistency occurs for a policy when a backup is applied and the policy is using an application segment that is no longer shared to the policy. When the policy is deleted, the application segment becomes unshared from the Microtenant and the policy has an application segment that is no longer shared with it. | N/A |
+| Application Management | Server Group | An inconsistency occurs for a server group when the restore is applied in the following scenarios: The server group doesn't have an App Connector group.; The server group is used in an application segment that is within a Microtenant. | To resolve the inconsistencies: N/A; Remove the server group referenced by the application segment that is within the Microtenant. |
+| Certificate Management | Certificates | An inconsistency occurs for a certificate in the following scenarios when the restore is applied: A Certficate Signing Request (CSR) exists with the same subject.; The certificate of the Browser Access application is referenced within a Microtenant.; The user portal within a Microtenant references the certificate. | To resolve the inconsistencies: Delete the certificate within the Microtenant.; Update the Browser Access application within the Microtenant so that it uses a different certificate.; Update the user portal within the Microtenant so that it uses a different certificate. |
+| Policy Management | Access Policy | An inconsistency occurs for an access policy in the following scenarios when the restore is applied: The application or segment group are no longer present.; The IdP is no longer present.; The Trusted Network is not present in the Zscaler Admin Console.; The Posture is not present in the Zscaler Admin Console.; The Location is no longer present.; The Branch Connector group is no longer present.; The Cloud Connector group is no longer present.; The SAML attribute name is no longer present.; The SCIM attribute name is no longer present.; The SCIM attribute value is no longer present due to the value being removed in the latest SCIM sync.; The risk score is no longer present.; The Machine group is no longer present.; The App Connector group or server group is deleted and no longer exists. Traffic fails if an App Connector group or server group is used in the policy and there are no App Connectors. | N/A |
+| Policy Management | Client Forwarding Policy | An inconsistency occurs for a client forwarding policy in the following scenarios when the restore is applied: The Trusted Network is not present in the Zscaler Admin Console.; The Posture is not present in the Zscaler Admin Console.; The Branch Connector group is not present.; The Cloud Connector group is not present.; The SAML attribute name is no longer present.; The SCIM attribute name is no longer present.; The SCIM attribute value is no longer present due to the value being removed in the latest SCIM sync. | N/A |
+| Policy Management | Timeout Policy | An inconsistency occurs for a timeout policy in the following scenarios when the restore is applied: The Trusted Network is not present in the Zscaler Admin Console.; The Posture is not present in the Zscaler Admin Console.; The Cloud Connector group is not present.; The SAML attribute name is no longer present.; The SCIM attribute name is no longer present.; The SCIM attribute value is no longer present due to the value being removed in the latest SCIM sync. | N/A |
+| Policy Management | Access Policy, Client Forwarding Policy, Timeout Policy | An inconsistency occurs for a policy when the restore is applied and the policy is using an application segment that is no longer shared to the policy. When the policy is deleted, the application segment becomes unshared from the Microtenant and the policy has an application segment that is no longer shared with it. | N/A |
 | Policy Management | Access Policy, Client Forwarding Policy, Timeout Policy | An inconsistency occurs for an access policy, client forwarding policy, or timeout policy when the application is moved to another Microtenant. | Move the application back to the current Microtenant. |
-| User Portal | User Portals | An inconsistency occurs for user portals in the following scenarios when a backup is applied: The web server certificate associated to the user portal is deleted.; The portal URL has a domain that is conflicting with an application segment that is used by a Microtenant. | To resolve the inconsistencies: N/A; Update the user portal so that it uses another domain. |
+| User Portal | User Portals | An inconsistency occurs for user portals in the following scenarios when the restore is applied: The web server certificate associated to the user portal is deleted.; The portal URL has a domain that is conflicting with an application segment that is used by a Microtenant. | To resolve the inconsistencies: N/A; Update the user portal so that it uses another domain. |
 
 ## Restore Failures
 
@@ -9027,8 +9023,6 @@ The following table lists the reasons for why a restore can fail.
 | Backup and Restore | The restore failed due to the failed pre-restore backup. |
 | Policy Management | The restore failed because policy groups are disabled, or policy groups are now enabled, but were disabled at the time the backup was created. To learn more, see [About Access Policies for Policy Groups](https://help.zscaler.com/zpa/about-access-policies-policy-groups). |
 | N/A | The restore failed due to an unexpected exception. |
-
-[Image: Banner in the Backup and Restore page]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -9122,13 +9116,13 @@ The approval request is displayed as Rejected on the [My Approvals](https://help
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/scheduling-periodic-software-updates-private-access","lastmod":"2026-09-24T21:06Z","nid":"1541003"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/scheduling-periodic-software-updates-private-access","lastmod":"2026-12-22T09:41Z","nid":"1541003"} -->
 ## Scheduling Periodic Software Updates in Private Access
 
 - Source: https://help.zscaler.com/zpa/scheduling-periodic-software-updates-private-access
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Private Access Software Components > Private Access Software Component Updates > Scheduling Periodic Software Updates in Private Access
-- Last modified: 2026-09-24T21:06Z
+- Last modified: 2026-12-22T09:41Z
 - Summary: How to schedule a periodic software update for App Connectors, Private Service Edges for Private Access (ZPA), Private Cloud Controllers, and Network Connectors in the Zscaler Admin Console.
 
 You can schedule the date and time when a software component automatically updates to ensure that it doesn't interfere with operations. Software components refer to App Connectors, Private Service Edges for Private Access (ZPA), Private Cloud Controllers, and Network Connectors. Review the following sections to schedule a periodic software update:
@@ -9186,13 +9180,13 @@ To confirm that the update was scheduled, go to the [Network Connector Groups](h
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/scim-api-examples","lastmod":"2026-12-07T21:10Z","nid":"1485146"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/scim-api-examples","lastmod":"2026-12-22T20:06Z","nid":"1485146"} -->
 ## SCIM API Examples
 
 - Source: https://help.zscaler.com/zpa/scim-api-examples
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Authentication > Identity Management > SCIM API Examples
-- Last modified: 2026-12-07T21:10Z
+- Last modified: 2026-12-22T20:06Z
 - Summary: Information about Zscaler Private Access (ZPA) cloud service API using SCIM.
 
 Using SCIM operations allows you to fetch, create, update, and delete users and groups. To perform these operations, you must enable SCIM-based provisioning and have your SCIM Service Provider Endpoint and Bearer Token. You must provide the Bearer Token to authenticate the SCIM API calls. To learn more, see [Enabling SCIM for Identity Management](https://help.zscaler.com/zpa/enabling-scim-identity-management).
@@ -10509,13 +10503,13 @@ The following table includes descriptions of available fields you can use for th
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/scim-configuration-guide-microsoft-entra-id","lastmod":"2026-12-08T09:46Z","nid":"1484441"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/scim-configuration-guide-microsoft-entra-id","lastmod":"2026-12-22T20:06Z","nid":"1484441"} -->
 ## SCIM Configuration Guide for Microsoft Entra ID
 
 - Source: https://help.zscaler.com/zpa/scim-configuration-guide-microsoft-entra-id
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Authentication > Identity Management > SCIM Configuration Guides > SCIM Configuration Guide for Microsoft Entra ID
-- Last modified: 2026-12-08T09:46Z
+- Last modified: 2026-12-22T20:06Z
 - Summary: How to configure Microsoft Entra ID to use SCIM for Private Access.
 
 This guide provides information on how to set up Microsoft Entra ID to use SCIM in Private Access (ZPA). This configuration information is different from [setting up Entra ID](https://help.zscaler.com/zpa/configuration-guide-microsoft-entra-id) as an IdP for Private Access.
@@ -10567,13 +10561,13 @@ After SCIM is enabled, Zscaler checks if a user is present in the SCIM database.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/scim-configuration-guide-okta","lastmod":"2026-12-08T09:53Z","nid":"1484911"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/scim-configuration-guide-okta","lastmod":"2026-12-22T20:06Z","nid":"1484911"} -->
 ## SCIM Configuration Guide for Okta
 
 - Source: https://help.zscaler.com/zpa/scim-configuration-guide-okta
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Authentication > Identity Management > SCIM Configuration Guides > SCIM Configuration Guide for Okta
-- Last modified: 2026-12-08T09:53Z
+- Last modified: 2026-12-22T20:06Z
 - Summary: How to configure Okta to use SCIM for Zscaler Private Access (ZPA).
 
 This guide provides information on how to configure and install the Zscaler Private Access (ZPA) 2.0 app in Okta. Zscaler Private Access 2.0 enables you to use SAML as your method of authentication and SCIM as your method of provisioning.
@@ -12002,13 +11996,13 @@ If you require an increase in the number of App Connectors due to the tenant's m
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/troubleshooting-manager-software-os-updates","lastmod":"2026-09-24T21:06Z","nid":"1535379"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/troubleshooting-manager-software-os-updates","lastmod":"2026-12-22T09:44Z","nid":"1535379"} -->
 ## Troubleshooting Manager Software and OS Updates
 
 - Source: https://help.zscaler.com/zpa/troubleshooting-manager-software-os-updates
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Private Access Software Components > Troubleshooting Private Access Software Components > Troubleshooting Manager Software and OS Updates
-- Last modified: 2026-09-24T21:06Z
+- Last modified: 2026-12-22T09:44Z
 - Summary: How to troubleshoot issues with automatic upgrades of Manager software and operating system (OS) updates.
 
 This article provides steps to identify and resolve automated Manager software and operating system (OS) update failures, including how to locate issues in the Zscaler Admin Console and diagnose their root causes.
@@ -14785,13 +14779,13 @@ The applicability of the following log field format guidelines and recommendatio
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/understanding-manager-software","lastmod":"2026-11-25T13:57Z","nid":"1485136"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/understanding-manager-software","lastmod":"2026-12-22T09:24Z","nid":"1485136"} -->
 ## Understanding the Manager Software
 
 - Source: https://help.zscaler.com/zpa/understanding-manager-software
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Private Access Software Components > Understanding the Manager Software
-- Last modified: 2026-11-25T13:57Z
+- Last modified: 2026-12-22T09:24Z
 - Summary: Information about the Manager software regarding App Connectors, Private Service Edges for Private Access (ZPA), Private Cloud Controllers, and Network Connectors.
 
 This article provides information about the Manager software; details about the Manager version; details about the App Connector, Private Service Edge for Private Access (ZPA), Private Cloud Controller, and Network Connector software versions; and upgrades to all.
@@ -14914,13 +14908,13 @@ The following table includes descriptions and supported field format specificati
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/understanding-oauth-enrollment","lastmod":"2026-10-25T07:06Z","nid":"1541612"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/understanding-oauth-enrollment","lastmod":"2026-12-22T09:44Z","nid":"1541612"} -->
 ## Understanding OAuth Enrollment
 
 - Source: https://help.zscaler.com/zpa/understanding-oauth-enrollment
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Private Access Software Components > Private Access Software Component Deployment & Management > Understanding OAuth Enrollment
-- Last modified: 2026-10-25T07:06Z
+- Last modified: 2026-12-22T09:44Z
 - Summary: Information about enrolling App Connectors, Private Service Edges for Private Access (ZPA), Private Cloud Controllers, and Network Connectors using OAuth 2.0.
 
 You can enroll software components using either OAuth 2.0 tokens or provisioning keys on Private Access (ZPA) virtual machine (VM) images. Software components refer to App Connectors, Private Service Edges for Private Access, Private Cloud Controllers, and Network Connectors. Zscaler recommends using OAuth to enroll software components because it provides better security with enrollment tokens that expire after two hours and can't be reused, and ease of deployment.
@@ -15788,13 +15782,13 @@ To enforce RBAC for the ZPA API:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/understanding-scim-apis","lastmod":"2026-12-07T21:05Z","nid":"1485471"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/understanding-scim-apis","lastmod":"2026-12-22T20:06Z","nid":"1485471"} -->
 ## Understanding SCIM APIs
 
 - Source: https://help.zscaler.com/zpa/understanding-scim-apis
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Authentication > Identity Management > Understanding SCIM APIs
-- Last modified: 2026-12-07T21:05Z
+- Last modified: 2026-12-22T20:06Z
 - Summary: Information on System for Cross-domain Identity Management (SCIM) APIs, including supported operations and attribute mapping.
 
 The SCIM APIs allow you to use custom SCIM clients to make REST API calls to Zscaler. To learn more, see [About SCIM](https://help.zscaler.com/zpa/about-scim) and [SCIM API Examples](https://help.zscaler.com/zpa/scim-api-examples).

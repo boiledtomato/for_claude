@@ -1,7 +1,7 @@
 # Zscaler Help — ZDX — Digital Experience Monitoring (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-21 09:35 UTC
+Generated: 2026-12-28 10:19 UTC
 Articles in this file: 124
 
 ---
@@ -1951,13 +1951,13 @@ To configure a predefined application:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/configuring-probe","lastmod":"2026-11-25T20:06Z","nid":"1350846"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/configuring-probe","lastmod":"2026-12-27T06:06Z","nid":"1350846"} -->
 ## Configuring a Probe
 
 - Source: https://help.zscaler.com/zdx/configuring-probe
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Configuration > Probes > Configuring a Probe
-- Last modified: 2026-11-25T20:06Z
+- Last modified: 2026-12-27T06:06Z
 - Summary: How to add a probe for an application for ZDX.
 
 You can configure a probe by doing the following:
@@ -11312,13 +11312,13 @@ Click **Device Performance** to view Device Health metrics for the selected devi
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/viewing-quarterly-business-review-reports","lastmod":"2026-12-18T13:59Z","nid":"1458626"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/viewing-quarterly-business-review-reports","lastmod":"2026-12-21T08:52Z","nid":"1458626"} -->
 ## Viewing Quarterly Business Review Reports
 
 - Source: https://help.zscaler.com/zdx/viewing-quarterly-business-review-reports
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Viewing Quarterly Business Review Reports
-- Last modified: 2026-12-18T13:59Z
+- Last modified: 2026-12-21T08:52Z
 - Summary: Descriptions of individual sections within a ZDX Quarterly Business Review (QBR) report.
 
 Quarterly Business Review (QBR) reports provide extensive insight into emerging traffic trends and the types of threats that Zscaler is blocking to protect the network. The QBR reports for Digital Experience (ZDX) are available for download for ZDX admins of all subscription levels and if the admin has the appropriate [role permission to view QBRs](https://help.zscaler.com/zdx/adding-zdx-roles).
@@ -11354,7 +11354,7 @@ Each report provides the following information:
 - Alerts Overview
 - Wi-Fi Analysis
 - Device Analysis
-- Predefined Application Analytics
+- Application Analytics
 - License Comparison
 
 Shows a quarterly snapshot of your Application ZDX Score, Network Average Latency, and Users Monitored. To determine the score for an application, Zscaler identifies all the users that accessed the application for the calendar quarter, and then finds the lowest value each user experienced for the application. The average value is used to determine the application's ZDX Score for the quarterly snapshot.
@@ -11381,7 +11381,7 @@ Shows device counts for the quarter that reflect Wi-Fi connectivity versus wired
 
 Shows monthly device counts per operating systems, event names, and models across the organization.
 
-Shows a predefined application's analytics based on ZDX Scores, active users and devices, egress ISP, triggered alerts, and average DNS latency.
+Shows an application's analytics based on ZDX Scores, active users and devices, egress ISP, triggered alerts, and average DNS latency. The application is selected if it is a top 3 application based on the number of probes.
 
 Shows a matrix that delineates ZDX feature support for Standard, M365, Advanced, and Advanced Plus subscriptions.
 <!-- /ZS-ARTICLE -->
@@ -11894,13 +11894,13 @@ Configuring user domain settings does not manipulate the existing data in the Se
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/zdx-metrics","lastmod":"2026-11-12T16:38Z","nid":"1546817"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/zdx-metrics","lastmod":"2026-12-23T06:06Z","nid":"1546817"} -->
 ## ZDX Metrics
 
 - Source: https://help.zscaler.com/zdx/zdx-metrics
 - Product: Digital Experience (ZDX)
 - Path: Digital Experience (ZDX) Help > Dashboard & Analytics > ZDX Metrics
-- Last modified: 2026-11-12T16:38Z
+- Last modified: 2026-12-23T06:06Z
 - Summary: A list of Digital Experience (ZDX) metrics.
 
 Digital Experience (ZDX) collects or calculates the following metrics to monitor applications, devices, and users to compile analytical views.

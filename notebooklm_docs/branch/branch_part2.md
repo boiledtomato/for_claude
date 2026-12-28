@@ -1,7 +1,7 @@
 # Zscaler Help — Branch / Cellular / Cloud Connector (part 2)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-21 09:35 UTC
+Generated: 2026-12-28 10:19 UTC
 Articles in this file: 98
 
 ---
@@ -3165,13 +3165,13 @@ module.network.google_compute_subnetwork.service_subnet[0]
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/dns-insights-logs-columns","lastmod":"2026-12-15T23:16Z","nid":"1420671"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/dns-insights-logs-columns","lastmod":"2026-12-23T03:13Z","nid":"1420671"} -->
 ## DNS Insights Logs: Columns
 
 - Source: https://help.zscaler.com/zero-trust-cloud/dns-insights-logs-columns
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Analytics & Monitoring > Insights > Logs > DNS Insights Logs: Columns
-- Last modified: 2026-12-15T23:16Z
+- Last modified: 2026-12-23T03:13Z
 - Summary: Information on the different columns in the DNS Insights Logs page in the Zscaler Admin Console.
 
 You can customize your DNS logs by using column fields. To learn more about logs, see [About Insights Logs.](https://help.zscaler.com/cloud-branch-connector/about-insights-logs)
@@ -3215,14 +3215,14 @@ From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admi
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/dns-insights-logs-filters","lastmod":"2026-12-15T22:28Z","nid":"1420676"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/dns-insights-logs-filters","lastmod":"2026-12-23T03:16Z","nid":"1420676"} -->
 ## DNS Insights Logs: Filters
 
 - Source: https://help.zscaler.com/zero-trust-cloud/dns-insights-logs-filters
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Analytics & Monitoring > Insights > Logs > DNS Insights Logs: Filters
-- Last modified: 2026-12-15T22:28Z
-- Summary: Information on the different filters in the DNS Insights Logs page in the Zscaler Cloud & Branch Connector Admin Portal.
+- Last modified: 2026-12-23T03:16Z
+- Summary: Information on the different filters in the DNS Insights Logs page in the Zscaler Admin Console.
 
 Filters define the DNS traffic information that you view in your DNS Insights Logs. To learn more about logs, see [About Insights Logs](https://help.zscaler.com/cloud-branch-connector/about-insights-logs).
 
@@ -3301,13 +3301,13 @@ To download Zscaler Client Connector for VDI:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/editing-cloud-connectors","lastmod":"2026-12-09T15:34Z","nid":"1420856"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/editing-cloud-connectors","lastmod":"2026-12-23T20:06Z","nid":"1420856"} -->
 ## Editing Cloud Connectors
 
 - Source: https://help.zscaler.com/zero-trust-cloud/editing-cloud-connectors
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Administration > Cloud Connector Group Management > Editing Cloud Connectors
-- Last modified: 2026-12-09T15:34Z
+- Last modified: 2026-12-23T20:06Z
 - Summary: How to edit Cloud Connectors from the Cloud Connector Groups page in the Zscaler Admin Console.
 
 Modifying Zscaler Cloud Connectors and Cloud Connector groups is one of the tasks you can complete after deployment.
@@ -3724,7 +3724,7 @@ The following table provides information on how Zscaler Branch Connector handles
 
 - Source: https://help.zscaler.com/zero-trust-cloud/handling-dns-resolutions-zscaler-cloud-connector
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Deployment Management for Virtual Devices > Handling DNS Resolutions for Zscaler Cloud Connector
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Deployment Management for Virtual Devices > Handling DNS Resolutions for Zscaler Cloud Connector
 - Last modified: 2026-11-30T20:06Z
 - Summary: Information on how Zscaler Cloud Connector handles DNS resolution for various traffic forwarding methods.
 
@@ -4055,7 +4055,7 @@ To install the Zero Trust SD-WAN Device 800:
 
 - Source: https://help.zscaler.com/zero-trust-cloud/managing-cloud-branch-connector-upgrades
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Deployment Management for Virtual Devices > Managing Cloud & Branch Connector Upgrades
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Deployment Management for Virtual Devices > Managing Cloud & Branch Connector Upgrades
 - Last modified: 2026-12-01T20:06Z
 - Summary: Information on Zscaler Cloud & Branch Connector periodic software upgrades.
 
@@ -4179,7 +4179,7 @@ To modify the default DNS Control rule:
 
 - Source: https://help.zscaler.com/zero-trust-cloud/networking-flows-cloud-connector
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Deployment Management for Virtual Devices > Networking Flows for Cloud Connector
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Deployment Management for Virtual Devices > Networking Flows for Cloud Connector
 - Last modified: 2026-12-01T20:06Z
 - Summary: Information on Zscaler Cloud Connector networking flows via traffic forwarding and DNS forwarding.
 
@@ -5351,7 +5351,7 @@ This article provides a summary of all new features and enhancements for Zero Tr
 
 - Source: https://help.zscaler.com/zero-trust-cloud/rotating-zscaler-service-account-passwords
 - Product: Zero Trust Cloud
-- Path: Zero Trust Cloud Help > Deployment Management for Virtual Devices > Rotating Zscaler Service Account Passwords
+- Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Deployment Management for Virtual Devices > Rotating Zscaler Service Account Passwords
 - Last modified: 2026-12-01T20:06Z
 - Summary: Information about rotating passwords on Cloud & Branch Connector.
 
@@ -5390,13 +5390,13 @@ passwd zsroot
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/session-data-types-filters","lastmod":"2026-12-18T04:46Z","nid":"1420701"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/session-data-types-filters","lastmod":"2026-12-23T03:04Z","nid":"1420701"} -->
 ## Session Data Types and Filters
 
 - Source: https://help.zscaler.com/zero-trust-cloud/session-data-types-filters
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Analytics & Monitoring > Insights > Session Data Types and Filters
-- Last modified: 2026-12-18T04:46Z
+- Last modified: 2026-12-23T03:04Z
 - Summary: Information on Session data types to define Session traffic information in a dashboard and charts in Session Insights.
 
 There are two ways to view Session data types and filters to define Session traffic information. You can view them on a dashboard or when analyzing charts on an Insights page. To learn more about how to analyze your Insights traffic, see [Analyzing Traffic Using Insights](https://help.zscaler.com/cloud-branch-connector/analyzing-traffic-using-insights).
@@ -5444,31 +5444,26 @@ Using the following filters, you can further drill down into the session insight
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/session-insights-logs-columns","lastmod":"2026-12-10T22:36Z","nid":"1420691"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/session-insights-logs-columns","lastmod":"2026-12-23T03:06Z","nid":"1420691"} -->
 ## Session Insights Logs: Columns
 
 - Source: https://help.zscaler.com/zero-trust-cloud/session-insights-logs-columns
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Analytics & Monitoring > Insights > Logs > Session Insights Logs: Columns
-- Last modified: 2026-12-10T22:36Z
+- Last modified: 2026-12-23T03:06Z
 - Summary: Information on the different columns in the Session Insights Logs page in the Zscaler Admin Console.
 
 You can customize your Session logs by using column fields. To learn more about logs, see [About Insights Logs](https://help.zscaler.com/cloud-branch-connector/about-insights-logs).
 
-From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer** > **Zero Trust Cloud** > **Session Insights**. Choose the **Logs** tab, located in the top left corner of the page. You can view the following columns:
+From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer** > **Zero Trust Cloud** > **Session Insights**. Click the **Logs** tab, located in the top-left corner of the page. You can view the following columns:
 
 - **Application Segment**: The transactions associated with a specific application segment.
-- AWS Account ID:
+- **AWS Account ID**: The AWS account ID associated with your Cloud Connector
 - **AWS Availability Zone**: The availability zone where Cloud Connector for Amazon Web Services (AWS) is deployed.
 - **AWS Region**: The location of your AWS cloud account.
 - **Azure Availability Zone**: The availability zone where Cloud Connector for Azure is deployed.
 - **Azure Region**: The location of your Azure cloud account.
 - **Azure Subscription ID**: The Azure subscription ID associated with your Cloud Connector.
-- **Connector VM**: The Cloud Connector virtual machine.
-- **Connector Source IP**: The Cloud Connector source IP address.
-- **Connector Source Port**: The source port of the Cloud Connector that is used to connect to the forwarding gateway.
-- **Cloud Connector Name**: The name of the Cloud Connector.
-- **Connector Group**: The name of the Cloud Connector group.
 - **Client Destination IP**: The client destination IP address. For aggregated sessions, this is the client destination IP address of the last session in the aggregate.
 - **Client Destination Name**: The client destination FQDN for advanced firewall. For aggregated sessions, this is the client destination FQDN of the last session in the aggregate.
 - **Client Destination Port**: The client-side destination IP address. For aggregated sessions, this is the client's destination port of the last session in the aggregate.
@@ -5476,41 +5471,46 @@ From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admi
 - **Client Sent Bytes**: The number of bytes sent from the client to the server.
 - **Client Source IP**: The client source IP address. For aggregated sessions, this is the client source IP address of the last session in the aggregate.
 - **Client Source Port**: The client-side source port. For aggregated sessions, this is the client source port of the last session in the aggregate.
+- **Cloud Connector Name**: The name of the Cloud Connector.
+- **Connector Group**: The name of the Cloud Connector group.
+- **Connector Source IP**: The Cloud Connector source IP address.
+- **Connector Source Port**: The source port of the Cloud Connector that is used to connect to the forwarding gateway.
+- **Connector VM**: The Cloud Connector virtual machine.
 - **Country**: The country that corresponds to the server IP address.
 - **Endpoint / Interface**: The virtual private cloud (VPC) endpoint ID for AWS that connects to the Gateway Load Balancer.
 - **Event Time**: The date and time of the transaction.
 - **Forwarding Rule**: The forwarding policy list. If the client destination IP address entered is the service IP address of the Cloud or Branch Connector instance, the forwarding rule is logged as 0.
 - **Forwarding Type**: The type of traffic forwarding mechanism for this session.
-- **GCP Availability Zone**: The availability zone where Cloud Connector for GCP is deployed.
-- **GCP Project ID**: The GCP project ID associated with your Cloud Connector.
-- **GCP Region**: The location of your GCP cloud account.
 - **Gateway Destination IP**: The gateway destination IP address used for the Cloud or Branch Connector.
 - **Gateway Destination Port**: The destination port of the forwarding gateway.
 - **Gateway Name**: The name of the gateway.
+- **GCP Availability Zone**: The availability zone where Cloud Connector for GCP is deployed.
+- **GCP Project ID**: The GCP project ID associated with your Cloud Connector.
+- **GCP Region**: The location of your GCP cloud account.
 - **Location**: The name of the location from which the session was initiated.
 - **Network Service**: The network service associated with the session or aggregated sessions.
 - **Platform**: The hypervisor or the cloud platform associated with the session insights.
-- **Server IP**: The server side IP address.
-- **Server Port**: The server side port.
 - **Server Destination IP**: The server destination IP address. For aggregated sessions, this is the server destination IP address of the last session in the aggregate.
 - **Server Destination Port**: The server-side destination port. For aggregated sessions, this is the server destination port of the last session in the aggregate.
+- **Server IP**: The server-side IP address.
+- **Server NW Protocol**: The server-side network protocol.
+- **Server Port**: The server-side port.
 - **Server Received Bytes**: The number of bytes received by the server.
 - **Server Sent Bytes**: The number of bytes sent by the server.
 - **Server Source IP**: The server source IP address. For aggregated sessions, this is the server source IP address of the last session in the aggregate.
 - **Server Source Port**: The server-side source port. For aggregated sessions, this is the server source port of the last session in the aggregate.
-- **Server NW Protocol**: The server side network protocol.
 - **Session Duration**: The duration of the session in milliseconds. For aggregated sessions, this indicates the sum of individual session durations.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/session-insights-logs-filters","lastmod":"2026-12-10T22:59Z","nid":"1420696"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/session-insights-logs-filters","lastmod":"2026-12-23T03:11Z","nid":"1420696"} -->
 ## Session Insights Logs: Filters
 
 - Source: https://help.zscaler.com/zero-trust-cloud/session-insights-logs-filters
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Analytics & Monitoring > Insights > Logs > Session Insights Logs: Filters
-- Last modified: 2026-12-10T22:59Z
+- Last modified: 2026-12-23T03:11Z
 - Summary: Information on the different filters in the Session Insights Logs page in the Zscaler Admin Console.
 
 Filters define the traffic information that you view in your Session Insight logs. To learn more about logs, see [About Insights Logs](https://help.zscaler.com/cloud-branch-connector/about-insights-logs).
@@ -6972,13 +6972,13 @@ The following table lists Zscaler Client Connector for VDI Private Access data p
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/tunnel-data-types-filters","lastmod":"2026-12-10T08:20Z","nid":"1420661"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/tunnel-data-types-filters","lastmod":"2026-12-24T20:06Z","nid":"1420661"} -->
 ## Tunnel Data Types and Filters
 
 - Source: https://help.zscaler.com/zero-trust-cloud/tunnel-data-types-filters
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Analytics & Monitoring > Insights > Tunnel Data Types and Filters
-- Last modified: 2026-12-10T08:20Z
+- Last modified: 2026-12-24T20:06Z
 - Summary: Information on tunnel, location, and VPN credential data types to define traffic information in a dashboard or when analyzing charts in Tunnel Insights.
 
 You can use tunnel data types and filters to define the tunnel traffic information that you want to view when analyzing charts on an Insights page. To learn more about how to analyze your traffic insights, see [Analyzing Traffic Using Insights](https://help.zscaler.com/cloud-branch-connector/analyzing-traffic-using-insights).
@@ -7001,25 +7001,25 @@ The following are the tunnel data types and their filters:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/tunnel-insights-logs-columns","lastmod":"2026-12-10T23:12Z","nid":"1420681"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/tunnel-insights-logs-columns","lastmod":"2026-12-20T21:11Z","nid":"1420681"} -->
 ## Tunnel Insights Logs: Columns
 
 - Source: https://help.zscaler.com/zero-trust-cloud/tunnel-insights-logs-columns
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Analytics & Monitoring > Insights > Logs > Tunnel Insights Logs: Columns
-- Last modified: 2026-12-10T23:12Z
+- Last modified: 2026-12-20T21:11Z
 - Summary: Information on the different columns in the Tunnel Insights Logs page in the Zscaler Admin Console.
 
 You can customize your tunnel logs using the columns. To learn more about logs, see [About Insights Logs](https://help.zscaler.com/cloud-branch-connector/about-insights-logs).
 
-From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer** > **Zero Trust Cloud** > **Tunnel Insights**. Choose the **Logs**tab, located in the top left corner of the page. You can view the following Tunnel Logs columns:
+From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer** > **Zero Trust Cloud** > **Tunnel Insights**. Click the **Logs**tab, located in the top-left corner of the page. You can view the following Tunnel Logs columns:
 
 - **Authentication Algorithm**: The authentication algorithm used for IPSec Phase 1 and Phase 2.
 - **Authentication Type**: The method IPSec peers used to authenticate each other.
-- **Bytes Received**: The total bytes of data Zscaler received through the tunnel from the organization in the one-minute sample interval.
-- **Bytes Sent**: The total bytes of data Zscaler sent through the tunnel to the organization in the one-minute sample interval.
+- **Bytes Received**: The total bytes of data that the Zscaler service received through the tunnel from the organization in the one-minute sample interval.
+- **Bytes Sent**: The total bytes of data that the Zscaler service sent through the tunnel to the organization in the one-minute sample interval.
 - **Cipher**: The ciphers used for the control and data channel of the tunnel.
-- **Cipher Protocol**:The protocol that is used by the tunnel (i.e., TLS or DTLS).
+- **Cipher Protocol**: The protocol that the tunnel uses (i.e., TLS or DTLS).
 - **Cloud Connector Name**: The Cloud Connector name.
 - **Encryption Algorithm**: The encryption algorithm used to encrypt handshakes (IPSec Phase 1) and data (IPSec Phase 2).
 - **Event Reason**: The reason that the status change occurred for a tunnel.
@@ -7040,11 +7040,11 @@ From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admi
 - **P2 Policy Src IP - End**: The end source IP address specified in the IPSec Phase 2 policy proposal.
 - **P2 Policy Src IP - Start**: The start source IP address specified in the IPSec Phase 2 policy proposal.
 - **P2 Policy Src Port - Star**t: The start source port number specified in the IPSec Phase 2 policy proposal.
-- **Packets Received**: The total number of packets Zscaler received through the tunnel from the organization in the one-minute sample interval.
-- **Packets Sent**: The total number of packets Zscaler sent through the tunnel to the organization in the one-minute sample interval.
+- **Packets Received**: The total number of packets that the Zscaler service received through the tunnel from the organization in the one-minute sample interval.
+- **Packets Sent**: The total number of packets that the Zscaler service sent through the tunnel to the organization in the one-minute sample interval.
 - **Policy Direction**: The direction in which the IPSec Phase 2 policies (allowed subnets/ports/protocols) are proposed. The following directions appear under this column:
-  - Inbound: From the organization's IPSec gateway to Zscaler.
-  - Outbound: From Zscaler to the organization's IPSec gateway.
+  - Inbound: From the organization's IPSec gateway to the Zscaler service.
+  - Outbound: From the Zscaler service to the organization's IPSec gateway.
 - **Responder Cookie**: The responder's cookie value used during the IPSec IKE Phase 1 message exchange.
 - **Session ID**: A cryptographically generated random number that is unique per tunnel.
 - **Source Port**: The port number of the tunnel from which the tunnel is initiated.
@@ -7058,13 +7058,13 @@ From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admi
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/tunnel-insights-logs-filters","lastmod":"2026-12-02T07:12Z","nid":"1420686"} -->
+<!-- ZS-ARTICLE {"url":"/zero-trust-cloud/tunnel-insights-logs-filters","lastmod":"2026-12-23T03:17Z","nid":"1420686"} -->
 ## Tunnel Insights Logs: Filters
 
 - Source: https://help.zscaler.com/zero-trust-cloud/tunnel-insights-logs-filters
 - Product: Zero Trust Cloud
 - Path: Zero Trust Cloud Help > Zscaler Cloud Connector Management > Analytics & Monitoring > Insights > Logs > Tunnel Insights Logs: Filters
-- Last modified: 2026-12-02T07:12Z
+- Last modified: 2026-12-23T03:17Z
 - Summary: Information on the different filters in the Tunnel Insights logs page in the Zscaler Cloud & Branch Connector Admin Portal.
 
 Filters define the traffic information that you view in your Tunnel Insights logs. To learn more about logs, see [About Insights Logs](https://help.zscaler.com/cloud-branch-connector/about-insights-logs).

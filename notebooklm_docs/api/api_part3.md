@@ -1,7 +1,7 @@
 # Zscaler Help — API / SDK (part 3)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-12-21 09:35 UTC
+Generated: 2026-12-28 10:19 UTC
 Articles in this file: 98
 
 ---
@@ -10766,13 +10766,13 @@ Retrieves a paginated list of policy rules created by the partner for applicatio
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/policy-controller","lastmod":"2026-11-16T20:46Z","nid":"1547032"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/policy-controller","lastmod":"2026-12-27T06:06Z","nid":"1547032"} -->
 ## Policy Controller
 
 - Source: https://help.zscaler.com/legacy-apis/policy-controller
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > Zscaler Client Connector API > API Developer & Reference Guide > Reference Guide > Policy Controller
-- Last modified: 2026-11-16T20:46Z
+- Last modified: 2026-12-27T06:06Z
 
 Api Documentation
 
