@@ -1,8 +1,8 @@
 # Zscaler Zenith Community — ZCC — Zscaler Client Connector (part 4)
 
 Source: https://community.zscaler.com
-Generated: 2026-12-21 11:05 UTC
-Posts in this file: 66
+Generated: 2026-12-28 12:16 UTC
+Posts in this file: 67
 
 > これはユーザー投稿のコミュニティフォーラムの内容であり、Zscaler の公式ドキュメントではない。
 
@@ -16082,12 +16082,12 @@ ZCC for Mobile Devices - best practices and recommendations
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000017nbyC0AQ/idea-for-support-portal","lastmod":"2026-12-11T14:53:32.000Z","id":"0D5PJ000017nbyC0AQ"} -->
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000017nbyC0AQ/idea-for-support-portal","lastmod":"2026-12-21T16:45:05.000Z","id":"0D5PJ000017nbyC0AQ"} -->
 ## Idea for support portal
 
 - Source: https://community.zscaler.com/s/question/0D5PJ000017nbyC0AQ/idea-for-support-portal
 - Type: Q&A
-- Last activity: 2026-12-11T14:53:32.000Z
+- Last activity: 2026-12-21T16:45:05.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 Client Connector
@@ -16120,9 +16120,29 @@ Ben_Garrison
 
 (Employee)
 
-21h ago
+16 days ago
 
 If I am not mistaken I think ZDX can already do this before uploading the logs to support.
+
+mahantr
+
+(Employee)
+
+14 days ago
+
+Ben, can you share more details on this?
+
+kerry_knight_wwg
+
+(Customer)
+
+4 days ago
+
+My understanding...
+
+If you have ZDX Advanced Plus, there are some AI capabilities, that will try to identify issues based on probes you've defined. My original question is about a deeper dive into the client logs, also would allow for digging into sites you may not have probes for.
+
+Actual chat like functionaltiy, hopefully with a model with training on the internal Zscaler documentation for even better results. Take it to the next level.
 
 Associated Tags
 
@@ -16150,9 +16170,9 @@ Client Connector
 
 cburge97
 
-3,143
+3,190
 
-3143 Views
+3190 Views
 
 0 Likes
 
@@ -16172,9 +16192,9 @@ Client Connector
 
 Mk001
 
-1,565
+1,604
 
-1565 Views
+1604 Views
 
 0 Likes
 
@@ -16192,9 +16212,9 @@ Client Connector
 
 hukel
 
-870
+906
 
-870 Views
+906 Views
 
 0 Likes
 
@@ -16212,9 +16232,9 @@ Client Connector
 
 brad
 
-4,085
+4,154
 
-4085 Views
+4154 Views
 
 0 Likes
 
@@ -16297,12 +16317,12 @@ Idea for support portal
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000017pkme0AA/zcc-v5001320","lastmod":"2026-12-18T23:46:14.000Z","id":"0D5PJ000017pkme0AA"} -->
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000017pkme0AA/zcc-v5001320","lastmod":"2026-12-21T17:39:29.000Z","id":"0D5PJ000017pkme0AA"} -->
 ## ZCC V5.0.0.1320
 
 - Source: https://community.zscaler.com/s/question/0D5PJ000017pkme0AA/zcc-v5001320
 - Type: Q&A
-- Last activity: 2026-12-18T23:46:14.000Z
+- Last activity: 2026-12-21T17:39:29.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 Client Connector
@@ -16331,6 +16351,48 @@ TIA.
 
 Client Connector
 
+mreiche
+
+(Prospect)
+
+7 days ago
+
+We started getting getting "Broken pipe" on SCP after upgrading from 4.x to 5.x . This was from MacOS to aws ec2. Issue was remediated by rolling back to 4.x
+
+% scp lassen-4.4.11.zip x.x.x.x:/home/mreiche
+
+Authorized uses only. All activity may be monitored and reported.
+
+mreiche@x.x.x.x's password:
+
+lassen-4.4.11.zip                                                        0%  0  0.0KB/s --:-- ETARead from remote host x.x.x.x: Connection reset by peer
+
+client_loop: send disconnect: Broken pipe
+
+lost connection
+
+------ smaller files work fine
+
+% scp test.txt x.x.x.x:/home/mreiche
+
+Authorized uses only. All activity may be monitored and reported.
+
+mreiche@x.x.x.x's password:
+
+test.txt                                                            100% 29  1.0KB/s 00:00
+
+------- Oddly, after successfully copying the small file, copying the large file works.
+
+% scp lassen-4.4.11.zip x.x.x.x:/home/mreiche
+
+Authorized uses only. All activity may be monitored and reported.
+
+mreiche@x.x.x.x's password:
+
+lassen-4.4.11.zip                  100% 93MB 40.8MB/s 00:02
+
+scp lassen-4.4.11.zip x.x.x.x:/home/mreiche 0.12s user 0.38s system 7% cpu 6.544 tota
+
 Associated Tags
 
 No tags associated with this post!!
@@ -16357,9 +16419,9 @@ Client Connector
 
 cburge97
 
-3,143
+3,190
 
-3143 Views
+3190 Views
 
 0 Likes
 
@@ -16379,9 +16441,9 @@ Client Connector
 
 Mk001
 
-1,565
+1,604
 
-1565 Views
+1604 Views
 
 0 Likes
 
@@ -16399,9 +16461,9 @@ Client Connector
 
 hukel
 
-870
+906
 
-870 Views
+906 Views
 
 0 Likes
 
@@ -16419,9 +16481,9 @@ Client Connector
 
 brad
 
-4,085
+4,153
 
-4085 Views
+4153 Views
 
 0 Likes
 
@@ -16500,4 +16562,165 @@ FAQ
 Copyright 2008-2026 Zscaler
 
 ZCC V5.0.0.1320
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000018e7u20AA/app-segment-common-config-client-connector-can-receive-cname-what-does-it-do","lastmod":"2026-12-23T18:08:52.000Z","id":"0D5PJ000018e7u20AA"} -->
+## App Segment common config: Client Connector can receive CNAME, what does it do?
+
+- Source: https://community.zscaler.com/s/question/0D5PJ000018e7u20AA/app-segment-common-config-client-connector-can-receive-cname-what-does-it-do
+- Type: Q&A
+- Last activity: 2026-12-23T18:08:52.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+ZPA - Admin Portal
+
+ericnute
+
+(Prospect) asked a question
+
+December 23, 2026 at 6:08 PM
+
+App Segment common config: Client Connector can receive CNAME, what does it do?
+
+When creating/modifying an App Segment, there is an option that by default is enabled:
+
+Client Connector can receive CNAME
+
+In the documentation, the only information is:
+
+This setting is not applicable for Browser Access applications, and Private Access functions as if the option is disabled. If Zscaler Client Connector is on a macOS or an iOS device and the application needs to be accessed by CNAME, it is best to disable this setting.
+
+What does this setting change under the hood?
+
+If MacOS and iOS devices need/want the setting disabled, why is it enabled by default?
+
+ZPA - Admin Portal
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+7/5/2024
+
+at
+
+12:52 PM
+
+Agent version report
+
+ZPA - Admin Portal
+
+Chandram81
+
+526
+
+526 Views
+
+0 Likes
+
+3 Comments
+
+1/24/2025
+
+at
+
+11:09 AM
+
+App connector Enrollment issue
+
+ZPA - Admin Portal
+
+Vinod Ola
+
+542
+
+542 Views
+
+0 Likes
+
+3 Comments
+
+8/26/2025
+
+at
+
+09:00 AM
+
+Short name on ZPA on Macs don't work
+
+ZPA - Admin Portal
+
+Diode
+
+593
+
+593 Views
+
+0 Likes
+
+3 Comments
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+App Segment common config: Client Connector can receive CNAME, what does it do?
 <!-- /ZS-POST -->

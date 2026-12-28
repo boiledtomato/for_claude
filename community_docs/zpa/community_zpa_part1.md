@@ -1,7 +1,7 @@
 # Zscaler Zenith Community — ZPA — Private Access (part 1)
 
 Source: https://community.zscaler.com
-Generated: 2026-12-14 19:56 UTC
+Generated: 2026-12-28 12:16 UTC
 Posts in this file: 328
 
 > これはユーザー投稿のコミュニティフォーラムの内容であり、Zscaler の公式ドキュメントではない。
@@ -4397,6 +4397,127 @@ Access the SIPA-configured public application (e.g., by navigating to https://ip
 Confirm that the displayed public IP address is the consistent, anchored source IP provided by the ZPA App Connector, which should be distinct from the default ZIA egress IP. This confirms that traffic for the specified application is now being routed from ZIA, through ZPA, and out via the App Connector, providing the desired fixed source IP.
 
 For dynamic testing, you can also modify the ZPA SIPA Application Segment to include another public domain (e.g., ping.eu) and verify that accessing this new domain also results in the anchored IP.
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Blog Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Blogs/aSnPJ0000000kin0AA/edu100-workshop-available-sessions-lineup-skill-breakdown","lastmod":"2026-12-22T22:03:46.000Z","id":"aSnPJ0000000kin0AA"} -->
+## Last Edited: 4h ago
+
+- Source: https://community.zscaler.com/s/Blogs/aSnPJ0000000kin0AA/edu100-workshop-available-sessions-lineup-skill-breakdown
+- Type: Blog
+- Last activity: 2026-12-22T22:03:46.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Blog Details
+
+Training Portfolio
+
+Alejandro Knudsen
+
+(Employee) posted a Blog
+
+Created: 12/22/2026
+
+Last Edited: 4h ago
+
+EDU-100 Workshop: Available Sessions Lineup & Skill Breakdown
+
+If you are looking to build operational confidence and validate your skills across the Zscaler Zero Trust Exchange, the Introduction to Zscaler Zero Trust Exchange (EDU-100) Workshop sessions for December are officially open for registration.
+
+While theoretical knowledge is vital, day-one administrative momentum comes from knowing how components connect in live workflows. EDU-100 bridges that gap by pairing architectural instruction with hands-on practice in an active read-write tenant lab environment.
+
+What You Will Build in EDU-100
+
+The workshop focuses on establishing task-based competency across four core platform pillars:
+
+Zscaler Client Connector (ZCC): Endpoint forwarding and traffic steering fundamentals.
+
+Zscaler Internet Access (ZIA): Baseline cloud security policies and inspection workflows.
+
+Zscaler Private Access (ZPA): Zero Trust application segmentation and granular access rules.
+
+Zscaler Digital Experience (ZDX): End-to-end user monitoring and experience troubleshooting.
+
+Delivery Format
+
+Two Live Interactive Webinars: 4 hours each (8 hours total instruction).
+
+Active Read-Write Tenant Lab: Configure authentic platform policies, test connectivity, and troubleshoot rules in a live, pre-configured Zscaler tenant environment—no local infrastructure provisioning required.
+
+Reserve Your Seat
+
+Customers
+
+Partners
+
+Live workshop seats are limited to maintain an interactive environment with instructor Q&A.
+
+Have questions about the course flow or prerequisites? Drop a comment below!
 
 Associated Tags
 
@@ -67997,181 +68118,4 @@ FAQ
 Copyright 2008-2026 Zscaler
 
 Zscaler MCP Server keeps returning “Error executing tool”
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000015CD8d0AG/421124-deb-client-for-ubuntu-keeps-freezing-and-glitching","lastmod":"2026-10-26T12:01:28.000Z","id":"0D5PJ000015CD8d0AG"} -->
-## 4.2.1.124 DEB client for Ubuntu keeps Freezing and Glitching
-
-- Source: https://community.zscaler.com/s/question/0D5PJ000015CD8d0AG/421124-deb-client-for-ubuntu-keeps-freezing-and-glitching
-- Type: Q&A
-- Last activity: 2026-10-26T12:01:28.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-ZPA - Privileged Remote Access
-
-godevils89
-
-(Customer) asked a question
-
-19h ago
-
-4.2.1.124 DEB client for Ubuntu keeps Freezing and Glitching
-
-We are currently testing the Zscaler client on
-
-Ubuntu 22.04 and 24.04
-
-, and we are observing significant performance issues.
-
-Specifically, users experience frequent freezing and input glitching (lag/stuttering) while typing, moving the mouse, or performing general desktop activities. We recently tested with updated client versions, but the behavior persists. Everything is fine with ZScaler is exited. I wish I had more details...
-
-ZPA - Privileged Remote Access
-
-Associated Tags
-
-linux
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-6/6/2023
-
-at
-
-03:57 PM
-
-ZPA DNS TTL not honoured
-
-ZPA - Privileged Remote Access
-
-InfraBoy
-
-17
-
-17 Views
-
-3 Likes
-
-1 Comment
-
-9/20/2023
-
-at
-
-11:26 AM
-
-ZPA PSE Terraform Azure
-
-ZPA - Privileged Remote Access
-
-ozanogur
-
-463
-
-463 Views
-
-0 Likes
-
-3 Comments
-
-3/18/2025
-
-at
-
-02:39 AM
-
-Caution/Splash page for Users to accept when they are about to be recorded
-
-ZPA - Privileged Remote Access
-
-JM
-
-321
-
-321 Views
-
-0 Likes
-
-3 Comments
-
-8/18/2025
-
-at
-
-02:14 PM
-
-ZPA PRA question
-
-ZPA - Privileged Remote Access
-
-Diode
-
-533
-
-533 Views
-
-0 Likes
-
-2 Comments
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-4.2.1.124 DEB client for Ubuntu keeps Freezing and Glitching
 <!-- /ZS-POST -->

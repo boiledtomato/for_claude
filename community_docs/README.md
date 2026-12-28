@@ -1,8 +1,8 @@
 # Zenith Community — NotebookLM ソース
 
-生成: 2026-12-21 11:05 UTC  
+生成: 2026-12-28 12:16 UTC  
 取得モード: `prerender`  
-収録: 3,922 件 / 18 ファイル / 約 1,799,925 語
+収録: 3,924 件 / 18 ファイル / 約 1,800,884 語
 
 出典: <https://community.zscaler.com>
 
@@ -22,11 +22,11 @@
 | `zcc/community_zcc_part1.md` | ZCC — Zscaler Client Connector | 176,256 |
 | `zcc/community_zcc_part2.md` | ZCC — Zscaler Client Connector | 177,717 |
 | `zcc/community_zcc_part3.md` | ZCC — Zscaler Client Connector | 178,418 |
-| `zcc/community_zcc_part4.md` | ZCC — Zscaler Client Connector | 38,485 |
+| `zcc/community_zcc_part4.md` | ZCC — Zscaler Client Connector | 39,078 |
 | `zdx/community_zdx_part1.md` | ZDX — Digital Experience Monitoring | 16,935 |
 | `zia/community_zia_part1.md` | ZIA — Internet & SaaS | 172,408 |
 | `zia/community_zia_part2.md` | ZIA — Internet & SaaS | 178,325 |
 | `zia/community_zia_part3.md` | ZIA — Internet & SaaS | 177,690 |
 | `zia/community_zia_part4.md` | ZIA — Internet & SaaS | 102,584 |
-| `zpa/community_zpa_part1.md` | ZPA — Private Access | 173,676 |
-| `zpa/community_zpa_part2.md` | ZPA — Private Access | 735 |
+| `zpa/community_zpa_part1.md` | ZPA — Private Access | 173,708 |
+| `zpa/community_zpa_part2.md` | ZPA — Private Access | 1,069 |

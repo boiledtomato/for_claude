@@ -1,10 +1,187 @@
 # Zscaler Zenith Community — ZPA — Private Access (part 2)
 
 Source: https://community.zscaler.com
-Generated: 2026-12-14 19:56 UTC
-Posts in this file: 2
+Generated: 2026-12-28 12:16 UTC
+Posts in this file: 3
 
 > これはユーザー投稿のコミュニティフォーラムの内容であり、Zscaler の公式ドキュメントではない。
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000015CD8d0AG/421124-deb-client-for-ubuntu-keeps-freezing-and-glitching","lastmod":"2026-10-26T12:01:28.000Z","id":"0D5PJ000015CD8d0AG"} -->
+## 4.2.1.124 DEB client for Ubuntu keeps Freezing and Glitching
+
+- Source: https://community.zscaler.com/s/question/0D5PJ000015CD8d0AG/421124-deb-client-for-ubuntu-keeps-freezing-and-glitching
+- Type: Q&A
+- Last activity: 2026-10-26T12:01:28.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+ZPA - Privileged Remote Access
+
+godevils89
+
+(Customer) asked a question
+
+19h ago
+
+4.2.1.124 DEB client for Ubuntu keeps Freezing and Glitching
+
+We are currently testing the Zscaler client on
+
+Ubuntu 22.04 and 24.04
+
+, and we are observing significant performance issues.
+
+Specifically, users experience frequent freezing and input glitching (lag/stuttering) while typing, moving the mouse, or performing general desktop activities. We recently tested with updated client versions, but the behavior persists. Everything is fine with ZScaler is exited. I wish I had more details...
+
+ZPA - Privileged Remote Access
+
+Associated Tags
+
+linux
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+6/6/2023
+
+at
+
+03:57 PM
+
+ZPA DNS TTL not honoured
+
+ZPA - Privileged Remote Access
+
+InfraBoy
+
+17
+
+17 Views
+
+3 Likes
+
+1 Comment
+
+9/20/2023
+
+at
+
+11:26 AM
+
+ZPA PSE Terraform Azure
+
+ZPA - Privileged Remote Access
+
+ozanogur
+
+463
+
+463 Views
+
+0 Likes
+
+3 Comments
+
+3/18/2025
+
+at
+
+02:39 AM
+
+Caution/Splash page for Users to accept when they are about to be recorded
+
+ZPA - Privileged Remote Access
+
+JM
+
+321
+
+321 Views
+
+0 Likes
+
+3 Comments
+
+8/18/2025
+
+at
+
+02:14 PM
+
+ZPA PRA question
+
+ZPA - Privileged Remote Access
+
+Diode
+
+533
+
+533 Views
+
+0 Likes
+
+2 Comments
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+4.2.1.124 DEB client for Ubuntu keeps Freezing and Glitching
+<!-- /ZS-POST -->
 
 ---
 

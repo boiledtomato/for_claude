@@ -1,6 +1,6 @@
 {
  "fetch_mode": "prerender",
- "generated_at": "2026-12-21T11:05:50Z",
+ "generated_at": "2026-12-28T12:16:29Z",
  "posts": {
   "https://community.zscaler.com/s/Articles/aSmPJ000009yj3V0AQ/exciting-news-new-content-types-now-available-on-zenith-community": {
    "category": "platform",
@@ -5523,6 +5523,13 @@
    "hash": "7557f06d0f9c5238",
    "lastmod": "2026-12-18T16:05:23.000Z",
    "title": "Last Edited: 10h ago",
+   "type": "zenith_blog__c"
+  },
+  "https://community.zscaler.com/s/Blogs/aSnPJ0000000kin0AA/edu100-workshop-available-sessions-lineup-skill-breakdown": {
+   "category": "zpa",
+   "hash": "9c98bfcc12cd2903",
+   "lastmod": "2026-12-22T22:03:46.000Z",
+   "title": "Last Edited: 4h ago",
    "type": "zenith_blog__c"
   },
   "https://community.zscaler.com/s/Guides/aSoPJ0000000E6D0AU/welcome-to-zscaler-cellular": {
@@ -27430,15 +27437,15 @@
   },
   "https://community.zscaler.com/s/question/0D5PJ000017nbyC0AQ/idea-for-support-portal": {
    "category": "zcc",
-   "hash": "65209b24a840535e",
-   "lastmod": "2026-12-11T14:53:32.000Z",
+   "hash": "722795e84d7db8c9",
+   "lastmod": "2026-12-21T16:45:05.000Z",
    "title": "Idea for support portal",
    "type": "question"
   },
   "https://community.zscaler.com/s/question/0D5PJ000017pkme0AA/zcc-v5001320": {
    "category": "zcc",
-   "hash": "9c85305ac0d51302",
-   "lastmod": "2026-12-18T23:46:14.000Z",
+   "hash": "c9194121d0920f0e",
+   "lastmod": "2026-12-21T17:39:29.000Z",
    "title": "ZCC V5.0.0.1320",
    "type": "question"
   },
@@ -27454,6 +27461,13 @@
    "hash": "7a77ea525fa6218b",
    "lastmod": "2026-12-18T04:01:14.000Z",
    "title": "Gen AI prompt logs empty since end of October",
+   "type": "question"
+  },
+  "https://community.zscaler.com/s/question/0D5PJ000018e7u20AA/app-segment-common-config-client-connector-can-receive-cname-what-does-it-do": {
+   "category": "zcc",
+   "hash": "1254a1c583296f73",
+   "lastmod": "2026-12-23T18:08:52.000Z",
+   "title": "App Segment common config: Client Connector can receive CNAME, what does it do?",
    "type": "question"
   }
  },
