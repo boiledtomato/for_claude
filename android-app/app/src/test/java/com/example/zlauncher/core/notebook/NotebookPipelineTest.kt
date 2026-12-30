@@ -55,13 +55,25 @@ class NotebookPipelineTest {
         value.isNotBlank() && runCatching { java.time.Instant.parse(value) }.isSuccess
 
     @Test
-    fun `the notebooks the pipeline maintains come through by name`() {
-        val titles = stateFiles().mapNotNull {
-            NotebookPipeline.parseState(it.readText(), it.name)?.displayTitle
+    fun `the notebooks the pipeline maintains come through as rows`() {
+        // 固定するのは「どのファイルが行になるか」で、表示名そのものではない。
+        // displayTitle は notebook.title、つまり NotebookLM が返す値で、人が UI で
+        // 改名できる — 実際 Zscaler_help_docs は 2026-11 には
+        // Zscaler_help_documentaries になっていた。表示名で固定すると、Python 側が
+        // 健全でもここが落ちる。このテストが見張るべきなのは項目名の変更のほう。
+        val rows = stateFiles().associate { file ->
+            file.name to NotebookPipeline.parseState(file.readText(), file.name)
         }
-        // 実際に運用している 2 つ。消えていたらパイプラインか読み取りのどちらかが壊れている
-        assertTrue("Zscaler_help_docs が出てこない: $titles", titles.contains("Zscaler_help_docs"))
-        assertTrue("Zscaler_community が出てこない: $titles", titles.contains("Zscaler_community"))
+        listOf(
+            "notebooklm_sync_state.json",           // help ドキュメント
+            "community_notebooklm_sync_state.json", // Zenith Community
+        ).forEach { name ->
+            assertTrue("$name が公開されていない: ${rows.keys}", rows.containsKey(name))
+            val row = rows[name]
+            assertTrue("$name が行にならない（項目名が変わった可能性）", row != null)
+            assertTrue("$name: 題が空だと行が無名になる", row!!.displayTitle.isNotBlank())
+            assertTrue("$name: id が空だと開けない", row.id.isNotBlank())
+        }
     }
 
     @Test
