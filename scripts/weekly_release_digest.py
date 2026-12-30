@@ -8,7 +8,9 @@ help.zscaler.com の全サービスのリリースノート (Release Upgrade Sum
   - <service>.md   … 原文 (HTML→Markdown) をそのまままとめたもの
   - <service>.html … 日本語訳 (Claude API) + 要約 + 記事一覧
 
-を生成し、Gmail で自分宛てに送信する。
+を生成し、Gmail で自分宛てに送信する。あわせて api/v1/releases/ 以下に
+静的 JSON の API (週ファイル + 製品別 + JSON Feed) を書き出す。こちらは
+メタデータと抜粋だけで、本文は載せない (build_release_api.py の冒頭を参照)。
 
 データの取り方:
   リリースノートのページは SPA で、本文 HTML はほぼ空。記事は
@@ -58,6 +60,7 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_help_docs import html_to_md  # noqa: E402
+import build_release_api  # noqa: E402
 
 # ── 設定 ─────────────────────────────────────────────────────────────────────
 BASE_URL = "https://help.zscaler.com"
@@ -801,8 +804,10 @@ def build_services(collected, window: tuple[date, date], seen: set[str],
     return {s: services[s] for s in ordered}
 
 
-def backfill(start_from: date, until: date) -> int:
-    """start_from 以降の各週 (土〜金) の週次まとめ MD だけを作る。メール・既知記事の記録には触れない。
+def backfill(start_from: date, until: date, write_api: bool = True) -> int:
+    """start_from 以降の各週 (土〜金) の週次まとめ MD と API の週ファイルを作る。
+
+    メール・既知記事の記録には触れない。
 
     最初の週は start_from から始める (例: 4/1(水)〜4/3(金))。ページは1回だけ取得する。
     """
@@ -820,7 +825,7 @@ def backfill(start_from: date, until: date) -> int:
         print(f"[ERROR] {len(failures)} ページの取得に失敗したため中止します: {', '.join(failures)}")
         return 1
 
-    written = 0
+    written, api_written = 0, 0
     friday = first_friday
     while friday <= last_friday:
         window = (max(friday - timedelta(days=WINDOW_DAYS - 1), start_from), friday)
@@ -835,8 +840,17 @@ def backfill(start_from: date, until: date) -> int:
             print(f"[WRITE] {window[0]} 〜 {window[1]}: {total} 件 → {weekly_md_name(window)}")
         else:
             print(f"[SKIP] {window[0]} 〜 {window[1]}: 更新なし")
+        if write_api:
+            entries = build_release_api.collect_entries(services, window, deep_link=deep_link)
+            if entries and build_release_api.write_json(
+                    build_release_api.week_path(window),
+                    build_release_api.week_document(window, entries)):
+                api_written += 1
         friday += timedelta(days=7)
     print(f"[DONE] 週次まとめ {written} ファイル")
+    if write_api:
+        build_release_api.rebuild()
+        print(f"[API] 週ファイル {api_written} 件を書き出し、索引を組み直しました")
     return 0
 
 
@@ -846,14 +860,18 @@ def main() -> int:
     ap.add_argument("--no-email", action="store_true", help="メールを送らない")
     ap.add_argument("--no-save-state", action="store_true", help="既知記事の記録を更新しない")
     ap.add_argument("--no-late", action="store_true", help="遅れて掲載された記事を含めない")
+    ap.add_argument("--no-api", action="store_true", help="api/v1/releases/ を更新しない")
+    ap.add_argument("--api-full-text", action="store_true",
+                    help="API の週ファイルに本文 Markdown も入れる (公開しないこと)")
     ap.add_argument("--backfill-from", metavar="YYYY-MM-DD",
-                    help="この日から --end-date の週までの週次まとめ MD だけを作る "
+                    help="この日から --end-date の週までの週次まとめ MD と API の週ファイルを作る "
                          "(NotebookLM への過去分登録用。メールは送らず既知記事も更新しない)")
     args = ap.parse_args()
 
     if args.backfill_from:
         until = date.fromisoformat(args.end_date) if args.end_date else datetime.now(JST).date()
-        return backfill(date.fromisoformat(args.backfill_from), until)
+        return backfill(date.fromisoformat(args.backfill_from), until,
+                        write_api=not args.no_api)
 
     window = week_window(date.fromisoformat(args.end_date) if args.end_date else None)
     start, end = window
@@ -895,6 +913,16 @@ def main() -> int:
         weekly_path = out_dir / weekly_md_name(window)
         weekly_path.write_text(weekly_md, "utf-8")
         print(f"[WRITE] 週次まとめ → {weekly_path.name}")
+
+    if not args.no_api:
+        changed = build_release_api.publish(
+            services, window, deep_link=deep_link,
+            # 本文を入れるときは render_md と同じ経路を通す (相対リンクを絶対化する)
+            to_markdown=lambda h: html_to_md(absolutize(h)),
+            full_text=args.api_full_text)
+        print(f"[API] {len(changed)} ファイル更新")
+        for path in changed:
+            print(f"  [WRITE] {path}")
 
     body = render_email(services, window, pages, failures)
     (out_dir / "email.html").write_text(body, "utf-8")

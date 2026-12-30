@@ -5,7 +5,9 @@
   1. .github/workflows/*.yml が YAML として読め、トリガーと jobs を持つこと
   2. 各ステップの run: ブロックが bash として構文的に正しいこと
   3. scripts/*.py がコンパイルできること
-  4. data/*.json が JSON として読めること
+  4. data/*.json と api/**/*.json が JSON として読めること
+  5. 公開される api/ に本文 (body_markdown) が入っていないこと
+  6. scripts/test_*.py が通ること
 
 生成物 (notebooklm_docs/, community_docs/) の中身は見ない。数十MBあるうえ、
 内容の正しさはビルドスクリプト側の責務なので、ここで検証しても意味がない。
@@ -28,6 +30,7 @@ import yaml
 WORKFLOW_DIR = Path(".github/workflows")
 SCRIPTS_DIR = Path("scripts")
 DATA_DIR = Path("data")
+API_DIR = Path("api")
 
 # run: の中の ${{ ... }} は bash から見ると構文エラーになるので、
 # 構文チェックの前に無害な単語へ置き換える
@@ -117,7 +120,7 @@ def check_python() -> None:
 
 def check_json() -> None:
     print("\n== JSON の読み込み ==")
-    files = sorted(DATA_DIR.glob("*.json"))
+    files = sorted(DATA_DIR.glob("*.json")) + sorted(API_DIR.rglob("*.json"))
     if not files:
         print("  (対象なし)")
         return
@@ -131,11 +134,52 @@ def check_json() -> None:
             record(str(path), False, f"{type(e).__name__}: {e}")
 
 
+def check_api_payloads() -> None:
+    """公開される API に本文が混ざっていないこと。
+
+    api/ は GitHub Pages から配信される。本文を全文載せると、notebooklm_docs を
+    Pages から除外しているのと同じ著作権上の問題がこちらで起きる。
+    build_release_api.py の --full-text で作ったものを誤ってコミットしても、
+    何もエラーにはならないので、ここで止める。
+    """
+    print("\n== API の公開範囲 ==")
+    files = sorted(API_DIR.rglob("*.json"))
+    if not files:
+        print("  (対象なし)")
+        return
+    for path in files:
+        text = path.read_text(encoding="utf-8", errors="replace")
+        if '"body_markdown"' in text:
+            record(str(path), False, "本文 (body_markdown) が入っています — "
+                                     "--full-text の生成物はコミットしないこと")
+        else:
+            record(str(path), True)
+
+
+def check_unit_tests() -> None:
+    print("\n== 単体テスト ==")
+    if not sorted(SCRIPTS_DIR.glob("test_*.py")):
+        print("  (対象なし)")
+        return
+    proc = subprocess.run(
+        [sys.executable, "-m", "unittest", "discover", "-s", str(SCRIPTS_DIR), "-p", "test_*.py"],
+        capture_output=True, text=True,
+    )
+    # unittest は結果を stderr に書く
+    tail = (proc.stderr or proc.stdout).strip().splitlines()
+    record("scripts/test_*.py", proc.returncode == 0,
+           "\n".join(tail[-12:]) if proc.returncode != 0 else "")
+    for line in tail[-3:]:
+        print(f"    {line}")
+
+
 def main() -> int:
     parsed = check_workflows()
     check_run_blocks(parsed)
     check_python()
     check_json()
+    check_api_payloads()
+    check_unit_tests()
 
     print()
     if failures:

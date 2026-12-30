@@ -79,7 +79,7 @@ jobs:
           fi
           python scripts/weekly_release_digest.py "${args[@]}"
 
-      - name: Save seen articles state
+      - name: Save seen articles state and release API
         run: |
           # push が弾かれるのは他のワークフローが先に main を進めたときで、
           # 単に再試行しても通らない。origin/main に rebase してから試し、
@@ -102,10 +102,15 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/release_digest_seen.json
+          # api/ は Pages から配信される静的 API。既知記事の記録と同じ push に
+          # まとめる（別ステップで押すと、他のワークフローとの衝突が一回増える）
+          if [ -d api ]; then
+            git add api
+          fi
           if git diff --staged --quiet; then
             echo "No state changes to commit"
           else
-            git commit -m "chore: Zscaler 週次ダイジェストの既知記事を更新 $(TZ=Asia/Tokyo date '+%Y-%m-%d')"
+            git commit -m "chore: Zscaler 週次ダイジェストの既知記事と API を更新 $(TZ=Asia/Tokyo date '+%Y-%m-%d')"
             push_with_retry
           fi
 

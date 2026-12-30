@@ -25,8 +25,10 @@ for_claude/
 │   │   └── community-zscaler-chain.pem   # Intermediate cert the community site omits
 │   ├── sync_notebooklm.py            # Pushes the Markdown into a NotebookLM notebook
 │   ├── weekly_release_digest.py      # Weekly release-notes digest → Gmail
+│   ├── build_release_api.py          # Release notes → static JSON API (api/v1/releases/)
 │   ├── build_mslearn_docs.py         # learn.microsoft.com → NotebookLM Markdown builder
 │   ├── notify_mslearn_update.py      # Monthly MS Learn result mail (always sent)
+│   ├── test_release_api.py           # unittest for build_release_api.py
 │   └── validate_repo.py              # Static checks run by pr-checks.yml
 ├── data/
 │   ├── articles.json                 # Generated output — do not hand-edit
@@ -39,6 +41,12 @@ for_claude/
 │   ├── release_notes_notebooklm_sync_state.json  # Sync state for the release-notes notebook
 │   ├── mslearn_<docset>_index.json   # Per-page state for build_mslearn_docs.py
 │   └── mslearn_<docset>_notebooklm_sync_state.json  # Sync state per MS Learn notebook
+├── api/v1/releases/                  # Static release-notes API — published on Pages
+│   ├── README.md                     # The API contract
+│   ├── index.json                    # Discovery: weeks + products
+│   ├── feed.json                     # JSON Feed 1.1
+│   ├── weeks/<YYYY-MM-DD>.json       # One collection week (the storage)
+│   └── products/<product>.json       # Per-product rolling list (derived)
 ├── notebooklm_docs/                  # help.zscaler.com Markdown — not published
 │   ├── README.md                     # File list + word counts
 │   └── <category>/<category>_partN.md
@@ -459,6 +467,49 @@ digest to `ciderred1239@gmail.com` (override with the `NOTIFY_EMAIL_TO` secret).
   `release_digest_seen.json`, and aborts if any page fails to fetch, so a gap in the
   history cannot go unnoticed. Weeks with no updates produce no file.
 
+### `scripts/build_release_api.py`
+
+Publishes the structured release-note data the weekly digest already collects as a
+**static JSON API on GitHub Pages** (`api/v1/releases/`). Until this existed, the
+digest parsed every service's release notes into records — product, version, feature
+id, and the date each feature reached each cloud — mailed them, and kept only the entry
+ids in `release_digest_seen.json`; the structure itself was discarded. Zscaler offers
+nothing machine-readable, so a feed carrying *when a feature reached `zscalerthree.net`
+versus `zscaler.net`* does not otherwise exist.
+
+| | |
+|---|---|
+| Endpoints | `index.json` (discovery), `feed.json` (JSON Feed 1.1, 50 newest), `weeks/<YYYY-MM-DD>.json`, `products/<product>.json` (300 newest) |
+| Entry point | `publish(services, window, deep_link=…)`, called from `weekly_release_digest.py` |
+| Rebuild | `python scripts/build_release_api.py --rebuild` — no network |
+| Tests | `scripts/test_release_api.py` (29 cases), run by `validate_repo.py` |
+
+- **The week files are the storage.** `index.json`, `feed.json` and `products/*.json`
+  are all derived from `weeks/*.json`, the same way `notebooklm_docs/` part files are
+  both the deliverable and the store — so `--rebuild` works offline and there is no
+  second copy to drift. `--backfill-from` populates history through the same path.
+- **No body text is published, deliberately.** Entries carry a ≤300-char `summary` and
+  a deep link, never the release note itself. `notebooklm_docs/` is kept off Pages
+  because it reproduces Zscaler's copyrighted documentation in full; publishing bodies
+  here would be the same thing through a different door. `--full-text` exists for local
+  use and **its output must not be committed** — `validate_repo.py` fails the build if
+  any `api/**/*.json` contains `body_markdown`, because nothing else would notice.
+- **Weeks are named by their Friday, not an ISO week.** The collection window is
+  Saturday–Friday JST and does not line up with ISO weeks, so `2026-W52` would be a lie.
+- **The same feature reappears in later weeks** as it reaches more clouds, so
+  `merge_entries` keeps the record with the most `deployments` (ties → the later week).
+  Keeping the first one instead silently loses every cloud after the first.
+- **The owner is never hardcoded.** `feed.json`'s absolute URLs come from
+  `GITHUB_REPOSITORY` (`RELEASE_API_SITE_URL` overrides); with neither, the URL fields
+  are omitted rather than guessed, so a fork does not serve a feed pointing at someone
+  else's site.
+- **Unchanged files are not rewritten**, and `index.json`'s `generated` stamp does not
+  move on its own — a diff under `api/` always means a real change. The digest commits
+  `api/` in the *same* push as `release_digest_seen.json`, since a separate step would
+  add one more chance to collide with the other workflows.
+- `axis` is `cloud` for most products and `os` for ZCC, whose release notes are keyed by
+  operating system; it is read off the page's own `category_label`.
+
 ### `scripts/build_mslearn_docs.py` / `.github/workflows/mslearn-monthly.yml`
 
 Builds NotebookLM-ready Markdown from a Microsoft Learn **docset** (default `entra`,
@@ -513,11 +564,15 @@ minute:
 | Workflow YAML parses, has `on:` and `jobs:` | A malformed workflow that would silently never run |
 | `bash -n` on every `run:` block | Unbalanced `if`/`fi`, quotes, heredocs |
 | `py_compile` on `scripts/**/*.py` | Syntax errors |
-| `json.load` on `data/*.json` | A truncated or corrupt state file |
+| `json.load` on `data/*.json` and `api/**/*.json` | A truncated or corrupt state file |
+| No `body_markdown` in `api/**/*.json` | A `--full-text` API payload committed by mistake |
+| `python -m unittest` over `scripts/test_*.py` | A broken pure function (currently `build_release_api`) |
 
 `${{ … }}` expressions are substituted out before `bash -n`, since they are not valid
 shell. Generated directories (`notebooklm_docs/`, `community_docs/`) are deliberately
 not inspected — tens of MB, and their correctness belongs to the build scripts.
+`api/` *is* inspected: it is small, it is published, and the one thing that must never
+appear there (full article bodies) raises no error on its own.
 
 **This is a syntax gate, not a review.** It cannot tell whether a change is correct,
 only whether it parses. Requiring it for auto-merge means a PR can reach `main`
@@ -848,7 +903,9 @@ Commit bodies may be written in Japanese.
   Zscaler's copyrighted documentation, and `community_docs` reproduces user posts
   including author display names. Neither may be served publicly (nor may
   `mslearn_docs`, a full-text copy of Microsoft Learn). **Adding a new doc
-  directory means adding a matching `--exclude` to that `tar` command.**
+  directory means adding a matching `--exclude` to that `tar` command.** `api/` is the
+  one generated directory published on purpose, which is why it carries excerpts and
+  links only.
 - **Every workflow that commits must push through `push_with_retry`** — a bare
   `git push` (or a retry loop whose last command is `sleep`) exits 0 when the push was
   rejected, so the job would stay green while the commit was silently dropped.
