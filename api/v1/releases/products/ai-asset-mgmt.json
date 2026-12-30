@@ -1,0 +1,43 @@
+{
+ "api_version": "1.0",
+ "product": {
+  "id": "ai-asset-mgmt",
+  "name": "AI Asset Management"
+ },
+ "total": 1,
+ "returned": 1,
+ "last_deployed": "2026-10-16",
+ "entries": [
+  {
+   "id": "/ai-asset-mgmt/release-upgrade-summary-2026#1546864",
+   "entry_id": "1546864",
+   "product": "ai-asset-mgmt",
+   "product_name": "AI Asset Management",
+   "title": "AI Security Policies",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "AI Asset Management"
+   ],
+   "deployments": [
+    {
+     "target": "AI Asset Management",
+     "target_id": "12325",
+     "date": "2026-10-16"
+    }
+   ],
+   "first_deployed": "2026-10-16",
+   "last_deployed": "2026-10-16",
+   "late": true,
+   "url": "https://help.zscaler.com/ai-asset-mgmt/release-upgrade-summary-2026?applicable_category=AI Asset Management&deployment_date=2026-10-16&id=1546864",
+   "source_page": {
+    "path": "/ai-asset-mgmt/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The following new policies are available: AI Models MCP Servers Microsoft Foundry or Azure OpenAI Policy Title Model's country of origin is China Model's supply chain risk is greater than 80 Policy Title MCP server with critical risk level MCP server performs file deletion operations MCP server exp…"
+  }
+ ]
+}

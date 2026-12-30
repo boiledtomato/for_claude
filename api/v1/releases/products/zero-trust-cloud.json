@@ -1,0 +1,1553 @@
+{
+ "api_version": "1.0",
+ "product": {
+  "id": "zero-trust-cloud",
+  "name": "Zero Trust Cloud"
+ },
+ "total": 35,
+ "returned": 35,
+ "last_deployed": "2026-12-08",
+ "entries": [
+  {
+   "id": "/zero-trust-cloud/zscaler-client-connector-vdi-release-summary-2026#1548032",
+   "entry_id": "1548032",
+   "product": "zero-trust-cloud",
+   "product_name": "Zero Trust Cloud",
+   "title": "Zscaler Client Connector for VDI 1.7.0.22 Enhancements and Fixes",
+   "version": "1.7.0.22",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available: Zscaler Client Connector for VDI 1.7.0.22 for Windows",
+   "axis": "os",
+   "targets": [
+    "Windows"
+   ],
+   "deployments": [
+    {
+     "target": "Windows",
+     "target_id": "7726",
+     "date": "2026-12-08"
+    }
+   ],
+   "first_deployed": "2026-12-08",
+   "last_deployed": "2026-12-08",
+   "late": true,
+   "url": "https://help.zscaler.com/zero-trust-cloud/zscaler-client-connector-vdi-release-summary-2026?applicable_category=Windows&deployment_date=2026-12-08&id=1548032",
+   "source_page": {
+    "path": "/zero-trust-cloud/zscaler-client-connector-vdi-release-summary-2026",
+    "title": "Zscaler Client Connector for VDI Release Summary (2026)"
+   },
+   "summary": "Fixes an issue where stale alternate-SID cache entries caused incorrect session attribution (session 0) and Zscaler Client Connector for VDI launch failure on session re-login. Fixes repeated network filter driver errors that could interrupt traffic tunneling. Enhances data channel recovery and res…"
+  },
+  {
+   "id": "/zero-trust-cloud/release-upgrade-summary-2026#1547965",
+   "entry_id": "1547965",
+   "product": "zero-trust-cloud",
+   "product_name": "Zero Trust Cloud",
+   "title": "Supported Regions for Zscaler Zero Trust Gateways",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "connector.zscaler.net",
+    "connector.zscalerthree.net",
+    "connector.zscalertwo.net",
+    "connector.zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "connector.zscaler.net",
+     "target_id": "3241",
+     "date": "2026-11-11"
+    },
+    {
+     "target": "connector.zscloud.net",
+     "target_id": "3261",
+     "date": "2026-11-12"
+    },
+    {
+     "target": "connector.zscalerthree.net",
+     "target_id": "3256",
+     "date": "2026-11-16"
+    },
+    {
+     "target": "connector.zscalertwo.net",
+     "target_id": "3251",
+     "date": "2026-11-16"
+    }
+   ],
+   "first_deployed": "2026-11-11",
+   "last_deployed": "2026-11-16",
+   "late": true,
+   "url": "https://help.zscaler.com/zero-trust-cloud/release-upgrade-summary-2026?applicable_category=connector.zscalerthree.net&deployment_date=2026-11-16&id=1547965",
+   "source_page": {
+    "path": "/zero-trust-cloud/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Zscaler Zero Trust Gateways are available in the ap-northeast-1, ap-northeast-2, ap-northeast-3, ap-southeast-5, and il-central-1 Amazon Web Services (AWS) regions. To learn more, see Supported Regions for Zero Trust Gateways."
+  },
+  {
+   "id": "/zero-trust-cloud/release-upgrade-summary-2026#1546074",
+   "entry_id": "1546074",
+   "product": "zero-trust-cloud",
+   "product_name": "Zero Trust Cloud",
+   "title": "Enhancement to Amazon Web Services Instance Types",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "connector.zscaler.net",
+    "connector.zscalerthree.net",
+    "connector.zscalertwo.net",
+    "connector.zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "connector.zscaler.net",
+     "target_id": "3241",
+     "date": "2026-11-02"
+    },
+    {
+     "target": "connector.zscloud.net",
+     "target_id": "3261",
+     "date": "2026-11-02"
+    },
+    {
+     "target": "connector.zscalerthree.net",
+     "target_id": "3256",
+     "date": "2026-11-09"
+    },
+    {
+     "target": "connector.zscalertwo.net",
+     "target_id": "3251",
+     "date": "2026-11-09"
+    }
+   ],
+   "first_deployed": "2026-11-02",
+   "last_deployed": "2026-11-09",
+   "late": true,
+   "url": "https://help.zscaler.com/zero-trust-cloud/release-upgrade-summary-2026?applicable_category=connector.zscalerthree.net&deployment_date=2026-11-09&id=1546074",
+   "source_page": {
+    "path": "/zero-trust-cloud/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Zscaler Cloud Connector supports the enhanced Amazon Web Services (AWS) m7i.large and m7i-flex.large instance types. To learn more, see Deploying Zscaler Cloud Connector with Amazon Web Services."
+  },
+  {
+   "id": "/zero-trust-cloud/release-upgrade-summary-2026#1546688",
+   "entry_id": "1546688",
+   "product": "zero-trust-cloud",
+   "product_name": "Zero Trust Cloud",
+   "title": "Business Continuity Cloud and Disaster Recovery Gateway Support",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "connector.zscaler.net",
+    "connector.zscalerthree.net",
+    "connector.zscalertwo.net",
+    "connector.zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "connector.zscaler.net",
+     "target_id": "3241",
+     "date": "2026-11-02"
+    },
+    {
+     "target": "connector.zscloud.net",
+     "target_id": "3261",
+     "date": "2026-11-02"
+    },
+    {
+     "target": "connector.zscalerthree.net",
+     "target_id": "3256",
+     "date": "2026-11-09"
+    },
+    {
+     "target": "connector.zscalertwo.net",
+     "target_id": "3251",
+     "date": "2026-11-09"
+    }
+   ],
+   "first_deployed": "2026-11-02",
+   "last_deployed": "2026-11-09",
+   "late": true,
+   "url": "https://help.zscaler.com/zero-trust-cloud/release-upgrade-summary-2026?applicable_category=connector.zscalerthree.net&deployment_date=2026-11-09&id=1546688",
+   "source_page": {
+    "path": "/zero-trust-cloud/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Zscaler Cloud Connector supports Business Continuity Cloud and Disaster Recovery (DR) for Zscaler Internet & SaaS (ZIA) workloads. Disaster Recovery provides resilience against both control plane and data plane failures: Control Plane Resilience: Ensures continuity during control plane disruptions.…"
+  },
+  {
+   "id": "/zero-trust-cloud/zscaler-client-connector-vdi-release-summary-2026#1547105",
+   "entry_id": "1547105",
+   "product": "zero-trust-cloud",
+   "product_name": "Zero Trust Cloud",
+   "title": "Zscaler Client Connector for VDI 1.8.0.2 Enhancements and Fixes",
+   "version": "1.8.0.2",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability: Zscaler Client Connector for VDI 1.8.0.2 for Windows",
+   "axis": "os",
+   "targets": [
+    "Windows"
+   ],
+   "deployments": [
+    {
+     "target": "Windows",
+     "target_id": "7726",
+     "date": "2026-11-06"
+    }
+   ],
+   "first_deployed": "2026-11-06",
+   "last_deployed": "2026-11-06",
+   "late": true,
+   "url": "https://help.zscaler.com/zero-trust-cloud/zscaler-client-connector-vdi-release-summary-2026?applicable_category=Windows&deployment_date=2026-11-06&id=1547105",
+   "source_page": {
+    "path": "/zero-trust-cloud/zscaler-client-connector-vdi-release-summary-2026",
+    "title": "Zscaler Client Connector for VDI Release Summary (2026)"
+   },
+   "summary": "Enables Zscaler Endpoint Data Loss Prevention (DLP) capabilities by leveraging DLP policies in multi-user Zscaler Client Connector for VDI environments."
+  },
+  {
+   "id": "/zero-trust-cloud/release-upgrade-summary-2026#1543206",
+   "entry_id": "1543206",
+   "product": "zero-trust-cloud",
+   "product_name": "Zero Trust Cloud",
+   "title": "Support for VDI Provisioning Permission",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "connector.zscaler.net",
+    "connector.zscalerthree.net",
+    "connector.zscalertwo.net",
+    "connector.zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "connector.zscaler.net",
+     "target_id": "3241",
+     "date": "2026-09-18"
+    },
+    {
+     "target": "connector.zscloud.net",
+     "target_id": "3261",
+     "date": "2026-09-18"
+    },
+    {
+     "target": "connector.zscalerthree.net",
+     "target_id": "3256",
+     "date": "2026-09-25"
+    },
+    {
+     "target": "connector.zscalertwo.net",
+     "target_id": "3251",
+     "date": "2026-09-25"
+    }
+   ],
+   "first_deployed": "2026-09-18",
+   "last_deployed": "2026-09-25",
+   "late": true,
+   "url": "https://help.zscaler.com/zero-trust-cloud/release-upgrade-summary-2026?applicable_category=connector.zscalerthree.net&deployment_date=2026-09-25&id=1543206",
+   "source_page": {
+    "path": "/zero-trust-cloud/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Zscaler Cloud Connector supports the VDI Provisioning permission when adding admin roles. You can select Full, View Only, or None to apply permissions to an admin role. See image. To learn more, see Adding Admin Roles."
+  },
+  {
+   "id": "/zero-trust-cloud/release-upgrade-summary-2026#1542646",
+   "entry_id": "1542646",
+   "product": "zero-trust-cloud",
+   "product_name": "Zero Trust Cloud",
+   "title": "Update to Zscaler Cloud Connector Microsoft Azure Instance Type",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "connector.zscaler.net",
+    "connector.zscalerthree.net",
+    "connector.zscalertwo.net",
+    "connector.zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "connector.zscaler.net",
+     "target_id": "3241",
+     "date": "2026-09-23"
+    },
+    {
+     "target": "connector.zscalerthree.net",
+     "target_id": "3256",
+     "date": "2026-09-23"
+    },
+    {
+     "target": "connector.zscalertwo.net",
+     "target_id": "3251",
+     "date": "2026-09-23"
+    },
+    {
+     "target": "connector.zscloud.net",
+     "target_id": "3261",
+     "date": "2026-09-23"
+    }
+   ],
+   "first_deployed": "2026-09-23",
+   "last_deployed": "2026-09-23",
+   "late": true,
+   "url": "https://help.zscaler.com/zero-trust-cloud/release-upgrade-summary-2026?applicable_category=connector.zscloud.net&deployment_date=2026-09-23&id=1542646",
+   "source_page": {
+    "path": "/zero-trust-cloud/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The Microsoft Azure VM instance type for Zscaler Cloud Connector has been updated to Standard D2ds v5. To learn more, see Deploying Zscaler Cloud Connector with Microsoft Azure."
+  },
+  {
+   "id": "/zero-trust-cloud/release-upgrade-summary-2026#1545464",
+   "entry_id": "1545464",
+   "product": "zero-trust-cloud",
+   "product_name": "Zero Trust Cloud",
+   "title": "Unified RBAC for Cloud & Branch Connector",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "connector.zscaler.net",
+    "connector.zscalerthree.net",
+    "connector.zscalertwo.net",
+    "connector.zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "connector.zscaler.net",
+     "target_id": "3241",
+     "date": "2026-09-21"
+    },
+    {
+     "target": "connector.zscalerthree.net",
+     "target_id": "3256",
+     "date": "2026-09-21"
+    },
+    {
+     "target": "connector.zscalertwo.net",
+     "target_id": "3251",
+     "date": "2026-09-21"
+    },
+    {
+     "target": "connector.zscloud.net",
+     "target_id": "3261",
+     "date": "2026-09-21"
+    }
+   ],
+   "first_deployed": "2026-09-21",
+   "last_deployed": "2026-09-21",
+   "late": true,
+   "url": "https://help.zscaler.com/zero-trust-cloud/release-upgrade-summary-2026?applicable_category=connector.zscloud.net&deployment_date=2026-09-21&id=1545464",
+   "source_page": {
+    "path": "/zero-trust-cloud/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Cloud & Branch Connector supports Unified Role-Based Access Control (RBAC). Administrators can now view, create, and manage Cloud & Branch Connector roles centrally on the Role Management page (Administration > Role Management). See image. The existing Cloud & Branch Connector Role Management page…"
+  },
+  {
+   "id": "/zero-trust-cloud/zscaler-client-connector-vdi-release-summary-2026#1545435",
+   "entry_id": "1545435",
+   "product": "zero-trust-cloud",
+   "product_name": "Zero Trust Cloud",
+   "title": "Zscaler Client Connector for VDI 1.7.0.18 Enhancements and Fixes",
+   "version": "1.7.0.18",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available: Zscaler Client Connector for VDI 1.7.0.18 for Windows",
+   "axis": "os",
+   "targets": [
+    "Windows"
+   ],
+   "deployments": [
+    {
+     "target": "Windows",
+     "target_id": "7726",
+     "date": "2026-09-11"
+    }
+   ],
+   "first_deployed": "2026-09-11",
+   "last_deployed": "2026-09-11",
+   "late": true,
+   "url": "https://help.zscaler.com/zero-trust-cloud/zscaler-client-connector-vdi-release-summary-2026?applicable_category=Windows&deployment_date=2026-09-11&id=1545435",
+   "source_page": {
+    "path": "/zero-trust-cloud/zscaler-client-connector-vdi-release-summary-2026",
+    "title": "Zscaler Client Connector for VDI Release Summary (2026)"
+   },
+   "summary": "Improves stability and fixes a deadlock issue that caused sessionListMutex timeouts."
+  },
+  {
+   "id": "/zero-trust-cloud/release-upgrade-summary-2026#1539075",
+   "entry_id": "1539075",
+   "product": "zero-trust-cloud",
+   "product_name": "Zero Trust Cloud",
+   "title": "Cloud Connector Cleanup Frequency",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "connector.zscalerthree.net"
+   ],
+   "deployments": [
+    {
+     "target": "connector.zscalerthree.net",
+     "target_id": "3256",
+     "date": "2026-09-03"
+    }
+   ],
+   "first_deployed": "2026-09-03",
+   "last_deployed": "2026-09-03",
+   "late": true,
+   "url": "https://help.zscaler.com/zero-trust-cloud/release-upgrade-summary-2026?applicable_category=connector.zscalerthree.net&deployment_date=2026-09-03&id=1539075",
+   "source_page": {
+    "path": "/zero-trust-cloud/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The Cloud Connector Cleanup Activity page allows you to view inactive Cloud Connector groups that are scheduled for deletion. You can also view the deletion history of Cloud Connector groups and whether they were manually or automatically deleted. See image. To learn more, see About Cleanup Activit…"
+  },
+  {
+   "id": "/zero-trust-cloud/zscaler-client-connector-vdi-release-summary-2026#1543099",
+   "entry_id": "1543099",
+   "product": "zero-trust-cloud",
+   "product_name": "Zero Trust Cloud",
+   "title": "Zscaler Client Connector for VDI 1.7.0.17 Enhancements and Fixes",
+   "version": "1.7.0.17",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available: Zscaler Client Connector for VDI 1.7.0.17 for Windows",
+   "axis": "os",
+   "targets": [
+    "Windows"
+   ],
+   "deployments": [
+    {
+     "target": "Windows",
+     "target_id": "7726",
+     "date": "2026-08-27"
+    }
+   ],
+   "first_deployed": "2026-08-27",
+   "last_deployed": "2026-08-27",
+   "late": true,
+   "url": "https://help.zscaler.com/zero-trust-cloud/zscaler-client-connector-vdi-release-summary-2026?applicable_category=Windows&deployment_date=2026-08-27&id=1543099",
+   "source_page": {
+    "path": "/zero-trust-cloud/zscaler-client-connector-vdi-release-summary-2026",
+    "title": "Zscaler Client Connector for VDI Release Summary (2026)"
+   },
+   "summary": "Enhances initialization and shutdown resilience to prevent unexpected service terminations. Fixes an issue where traffic was not properly linked with user accounts in Private Access setups. Fixes multiple crash conditions to improve overall stability."
+  },
+  {
+   "id": "/zero-trust-cloud/release-upgrade-summary-2026#1541814",
+   "entry_id": "1541814",
+   "product": "zero-trust-cloud",
+   "product_name": "Zero Trust Cloud",
+   "title": "Zscaler Zero Trust Gateways in Google Cloud Platform",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "connector.zscaler.net",
+    "connector.zscalerthree.net",
+    "connector.zscalertwo.net",
+    "connector.zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "connector.zscaler.net",
+     "target_id": "3241",
+     "date": "2026-08-03"
+    },
+    {
+     "target": "connector.zscalerthree.net",
+     "target_id": "3256",
+     "date": "2026-08-03"
+    },
+    {
+     "target": "connector.zscalertwo.net",
+     "target_id": "3251",
+     "date": "2026-08-03"
+    },
+    {
+     "target": "connector.zscloud.net",
+     "target_id": "3261",
+     "date": "2026-08-03"
+    }
+   ],
+   "first_deployed": "2026-08-03",
+   "last_deployed": "2026-08-03",
+   "late": true,
+   "url": "https://help.zscaler.com/zero-trust-cloud/release-upgrade-summary-2026?applicable_category=connector.zscloud.net&deployment_date=2026-08-03&id=1541814",
+   "source_page": {
+    "path": "/zero-trust-cloud/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Zscaler has introduced a fully managed, cloud native SaaS security offering in Google Cloud Platform (GCP) that allows you to secure your workload traffic and eliminate the need to manage your security infrastructure in your GCP environment. It provides the same security controls for cloud-to-inter…"
+  },
+  {
+   "id": "/zero-trust-cloud/release-upgrade-summary-2026#1541177",
+   "entry_id": "1541177",
+   "product": "zero-trust-cloud",
+   "product_name": "Zero Trust Cloud",
+   "title": "L4 Ingress Support for Cloud & Branch Connector",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "connector.zscaler.net",
+    "connector.zscalerthree.net",
+    "connector.zscalertwo.net",
+    "connector.zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "connector.zscaler.net",
+     "target_id": "3241",
+     "date": "2026-07-06"
+    },
+    {
+     "target": "connector.zscloud.net",
+     "target_id": "3261",
+     "date": "2026-07-06"
+    },
+    {
+     "target": "connector.zscalerthree.net",
+     "target_id": "3256",
+     "date": "2026-07-13"
+    },
+    {
+     "target": "connector.zscalertwo.net",
+     "target_id": "3251",
+     "date": "2026-07-13"
+    }
+   ],
+   "first_deployed": "2026-07-06",
+   "last_deployed": "2026-07-13",
+   "late": true,
+   "url": "https://help.zscaler.com/zero-trust-cloud/release-upgrade-summary-2026?applicable_category=connector.zscalerthree.net&deployment_date=2026-07-13&id=1541177",
+   "source_page": {
+    "path": "/zero-trust-cloud/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Cloud & Branch Connector provides Source Network Address Translation (SNAT) and Destination Network Address Translation (DNAT) capabilities in AWS, Azure, and GCP. To learn more, see About Traffic Forwarding and Configuring Traffic Forwarding Rules. Cloud & Branch Connector supports Azure Gateway L…"
+  },
+  {
+   "id": "/zero-trust-cloud/release-upgrade-summary-2026#1543102",
+   "entry_id": "1543102",
+   "product": "zero-trust-cloud",
+   "product_name": "Zero Trust Cloud",
+   "title": "Endpoints for Zero Trust Gateways",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "connector.zscaler.net",
+    "connector.zscalerthree.net",
+    "connector.zscalertwo.net",
+    "connector.zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "connector.zscaler.net",
+     "target_id": "3241",
+     "date": "2026-07-06"
+    },
+    {
+     "target": "connector.zscloud.net",
+     "target_id": "3261",
+     "date": "2026-07-06"
+    },
+    {
+     "target": "connector.zscalerthree.net",
+     "target_id": "3256",
+     "date": "2026-07-13"
+    },
+    {
+     "target": "connector.zscalertwo.net",
+     "target_id": "3251",
+     "date": "2026-07-13"
+    }
+   ],
+   "first_deployed": "2026-07-06",
+   "last_deployed": "2026-07-13",
+   "late": true,
+   "url": "https://help.zscaler.com/zero-trust-cloud/release-upgrade-summary-2026?applicable_category=connector.zscalerthree.net&deployment_date=2026-07-13&id=1543102",
+   "source_page": {
+    "path": "/zero-trust-cloud/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "New endpoints are added to extend programmatic access to features and functionalities for Zero Trust Gateways (ZTGWs). The following endpoints allow you to create or update ZTGWs. You can also retrieve the ZTGWs, configuration status, number of ZTGWs per organization, list of events that occurred o…"
+  },
+  {
+   "id": "/zero-trust-cloud/release-upgrade-summary-2026#1540288",
+   "entry_id": "1540288",
+   "product": "zero-trust-cloud",
+   "product_name": "Zero Trust Cloud",
+   "title": "Amazon Web Services Support in Zscaler Client Connector for VDI",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "connector.zscaler.net",
+    "connector.zscalerthree.net",
+    "connector.zscalertwo.net",
+    "connector.zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "connector.zscaler.net",
+     "target_id": "3241",
+     "date": "2026-07-06"
+    },
+    {
+     "target": "connector.zscloud.net",
+     "target_id": "3261",
+     "date": "2026-07-06"
+    },
+    {
+     "target": "connector.zscalerthree.net",
+     "target_id": "3256",
+     "date": "2026-07-13"
+    },
+    {
+     "target": "connector.zscalertwo.net",
+     "target_id": "3251",
+     "date": "2026-07-13"
+    }
+   ],
+   "first_deployed": "2026-07-06",
+   "last_deployed": "2026-07-13",
+   "late": true,
+   "url": "https://help.zscaler.com/zero-trust-cloud/release-upgrade-summary-2026?applicable_category=connector.zscalerthree.net&deployment_date=2026-07-13&id=1540288",
+   "source_page": {
+    "path": "/zero-trust-cloud/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Support for Amazon Web Services (AWS), Citrix, and Windows servers in AWS using Zscaler Client Connector for VDI is available for Cloud Connector. To learn more, see What Is Zscaler Client Connector for VDI? and Customizing Zscaler Client Connector for VDI with Install Options for MSI."
+  },
+  {
+   "id": "/zero-trust-cloud/zscaler-client-connector-vdi-release-summary-2026#1540285",
+   "entry_id": "1540285",
+   "product": "zero-trust-cloud",
+   "product_name": "Zero Trust Cloud",
+   "title": "Zscaler Client Connector for VDI 1.7.0.14 Enhancements and Fixes",
+   "version": "1.7.0.14",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available: Zscaler Client Connector for VDI 1.7.0.14 for Windows",
+   "axis": "os",
+   "targets": [
+    "Windows"
+   ],
+   "deployments": [
+    {
+     "target": "Windows",
+     "target_id": "7726",
+     "date": "2026-06-01"
+    }
+   ],
+   "first_deployed": "2026-06-01",
+   "last_deployed": "2026-06-01",
+   "late": true,
+   "url": "https://help.zscaler.com/zero-trust-cloud/zscaler-client-connector-vdi-release-summary-2026?applicable_category=Windows&deployment_date=2026-06-01&id=1540285",
+   "source_page": {
+    "path": "/zero-trust-cloud/zscaler-client-connector-vdi-release-summary-2026",
+    "title": "Zscaler Client Connector for VDI Release Summary (2026)"
+   },
+   "summary": "Fixes multiple vulnerabilities that allowed for local privilege escalation. (CVSS v3.1 Base Score: 7.3 - High) Improves handling of non-default root CA certificates. (CVSS v3.1 Base Score: 8.9 - High) Fixes an authentication bypass issue for Zscaler Client Connector. (CVSS v3.1 Base Score: 7.5 - Hi…"
+  },
+  {
+   "id": "/zero-trust-cloud/release-upgrade-summary-2026#1539543",
+   "entry_id": "1539543",
+   "product": "zero-trust-cloud",
+   "product_name": "Zero Trust Cloud",
+   "title": "Supported Regions for Zscaler Zero Trust Gateways",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "connector.zscaler.net",
+    "connector.zscalerthree.net",
+    "connector.zscalertwo.net",
+    "connector.zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "connector.zscaler.net",
+     "target_id": "3241",
+     "date": "2026-05-29"
+    },
+    {
+     "target": "connector.zscalerthree.net",
+     "target_id": "3256",
+     "date": "2026-05-29"
+    },
+    {
+     "target": "connector.zscalertwo.net",
+     "target_id": "3251",
+     "date": "2026-05-29"
+    },
+    {
+     "target": "connector.zscloud.net",
+     "target_id": "3261",
+     "date": "2026-05-29"
+    }
+   ],
+   "first_deployed": "2026-05-29",
+   "last_deployed": "2026-05-29",
+   "late": true,
+   "url": "https://help.zscaler.com/zero-trust-cloud/release-upgrade-summary-2026?applicable_category=connector.zscloud.net&deployment_date=2026-05-29&id=1539543",
+   "source_page": {
+    "path": "/zero-trust-cloud/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Zscaler Zero Trust Gateways are available in the ap-south-2 and ap-southeast-4 Amazon Web Services (AWS) regions. To learn more, see Supported Regions for Zero Trust Gateways."
+  },
+  {
+   "id": "/zero-trust-cloud/release-upgrade-summary-2026#1533739",
+   "entry_id": "1533739",
+   "product": "zero-trust-cloud",
+   "product_name": "Zero Trust Cloud",
+   "title": "Endpoints for Scheduled Upgrade Enhancement",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "connector.zscaler.net",
+    "connector.zscalerthree.net",
+    "connector.zscalertwo.net",
+    "connector.zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "connector.zscaler.net",
+     "target_id": "3241",
+     "date": "2026-05-11"
+    },
+    {
+     "target": "connector.zscloud.net",
+     "target_id": "3261",
+     "date": "2026-05-11"
+    },
+    {
+     "target": "connector.zscalerthree.net",
+     "target_id": "3256",
+     "date": "2026-05-18"
+    },
+    {
+     "target": "connector.zscalertwo.net",
+     "target_id": "3251",
+     "date": "2026-05-18"
+    }
+   ],
+   "first_deployed": "2026-05-11",
+   "last_deployed": "2026-05-18",
+   "late": true,
+   "url": "https://help.zscaler.com/zero-trust-cloud/release-upgrade-summary-2026?applicable_category=connector.zscalerthree.net&deployment_date=2026-05-18&id=1533739",
+   "source_page": {
+    "path": "/zero-trust-cloud/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "New endpoints are added to extend programmatic access for managing Cloud & Branch Connector virtual machines (VMs). The following APIs allow you to update the release channel for VMs, update the status of VMs in bulk, and retrieve the release channel and scheduled upgrade metrics: PUT /ecgroup/rele…"
+  },
+  {
+   "id": "/zero-trust-cloud/release-upgrade-summary-2026#1532791",
+   "entry_id": "1532791",
+   "product": "zero-trust-cloud",
+   "product_name": "Zero Trust Cloud",
+   "title": "Cloud Connector Scheduled Upgrade Enhancements",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "connector.zscaler.net",
+    "connector.zscalerthree.net",
+    "connector.zscalertwo.net",
+    "connector.zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "connector.zscaler.net",
+     "target_id": "3241",
+     "date": "2026-05-11"
+    },
+    {
+     "target": "connector.zscloud.net",
+     "target_id": "3261",
+     "date": "2026-05-11"
+    },
+    {
+     "target": "connector.zscalerthree.net",
+     "target_id": "3256",
+     "date": "2026-05-18"
+    },
+    {
+     "target": "connector.zscalertwo.net",
+     "target_id": "3251",
+     "date": "2026-05-18"
+    }
+   ],
+   "first_deployed": "2026-05-11",
+   "last_deployed": "2026-05-18",
+   "late": true,
+   "url": "https://help.zscaler.com/zero-trust-cloud/release-upgrade-summary-2026?applicable_category=connector.zscalerthree.net&deployment_date=2026-05-18&id=1532791",
+   "source_page": {
+    "path": "/zero-trust-cloud/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Zscaler Cloud Connector supports enhanced upgrade capabilities by allowing you to select release channels. When upgrading your Cloud Connectors, you can choose between the stable, latest, or beta release channels. See image. To learn more, see About Upgrade Manager, Managing Cloud & Branch Connecto…"
+  },
+  {
+   "id": "/zero-trust-cloud/release-upgrade-summary-2026#1541791",
+   "entry_id": "1541791",
+   "product": "zero-trust-cloud",
+   "product_name": "Zero Trust Cloud",
+   "title": "Update to Zscaler Cloud Connector Microsoft Azure Virtual Machine in China",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "connector.zscaler.net",
+    "connector.zscalerthree.net",
+    "connector.zscalertwo.net",
+    "connector.zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "connector.zscaler.net",
+     "target_id": "3241",
+     "date": "2026-05-08"
+    },
+    {
+     "target": "connector.zscalerthree.net",
+     "target_id": "3256",
+     "date": "2026-05-08"
+    },
+    {
+     "target": "connector.zscalertwo.net",
+     "target_id": "3251",
+     "date": "2026-05-08"
+    },
+    {
+     "target": "connector.zscloud.net",
+     "target_id": "3261",
+     "date": "2026-05-08"
+    }
+   ],
+   "first_deployed": "2026-05-08",
+   "last_deployed": "2026-05-08",
+   "late": true,
+   "url": "https://help.zscaler.com/zero-trust-cloud/release-upgrade-summary-2026?applicable_category=connector.zscloud.net&deployment_date=2026-05-08&id=1541791",
+   "source_page": {
+    "path": "/zero-trust-cloud/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The Microsoft Azure VM image for Zscaler Cloud Connector in China has been updated to version 42.1.0. This image contains OS security fixes and certificate updates. Zscaler recommends that all new deployments utilize the latest image. To learn more, see Deploying Zscaler Cloud Connector with Micros…"
+  },
+  {
+   "id": "/zero-trust-cloud/release-upgrade-summary-2026#1538990",
+   "entry_id": "1538990",
+   "product": "zero-trust-cloud",
+   "product_name": "Zero Trust Cloud",
+   "title": "Update to Zscaler Cloud Connector Microsoft Azure Virtual Machine",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "connector.zscaler.net",
+    "connector.zscalerthree.net",
+    "connector.zscalertwo.net",
+    "connector.zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "connector.zscaler.net",
+     "target_id": "3241",
+     "date": "2026-03-26"
+    },
+    {
+     "target": "connector.zscalerthree.net",
+     "target_id": "3256",
+     "date": "2026-03-26"
+    },
+    {
+     "target": "connector.zscalertwo.net",
+     "target_id": "3251",
+     "date": "2026-03-26"
+    },
+    {
+     "target": "connector.zscloud.net",
+     "target_id": "3261",
+     "date": "2026-03-26"
+    }
+   ],
+   "first_deployed": "2026-03-26",
+   "last_deployed": "2026-03-26",
+   "late": true,
+   "url": "https://help.zscaler.com/zero-trust-cloud/release-upgrade-summary-2026?applicable_category=connector.zscloud.net&deployment_date=2026-03-26&id=1538990",
+   "source_page": {
+    "path": "/zero-trust-cloud/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The Microsoft Azure VM image for Zscaler Cloud Connector has been updated to version 42.1.0. This image contains OS security fixes and certificate updates. Zscaler recommends that all new deployments utilize the latest image. To learn more, see Deploying Zscaler Cloud Connector with Microsoft Azure…"
+  },
+  {
+   "id": "/zero-trust-cloud/release-upgrade-summary-2026#1538816",
+   "entry_id": "1538816",
+   "product": "zero-trust-cloud",
+   "product_name": "Zero Trust Cloud",
+   "title": "Update to Zscaler Cloud Connector Google Cloud Platform Virtual Machine",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "connector.zscaler.net",
+    "connector.zscalerthree.net",
+    "connector.zscalertwo.net",
+    "connector.zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "connector.zscaler.net",
+     "target_id": "3241",
+     "date": "2026-03-26"
+    },
+    {
+     "target": "connector.zscalerthree.net",
+     "target_id": "3256",
+     "date": "2026-03-26"
+    },
+    {
+     "target": "connector.zscalertwo.net",
+     "target_id": "3251",
+     "date": "2026-03-26"
+    },
+    {
+     "target": "connector.zscloud.net",
+     "target_id": "3261",
+     "date": "2026-03-26"
+    }
+   ],
+   "first_deployed": "2026-03-26",
+   "last_deployed": "2026-03-26",
+   "late": true,
+   "url": "https://help.zscaler.com/zero-trust-cloud/release-upgrade-summary-2026?applicable_category=connector.zscloud.net&deployment_date=2026-03-26&id=1538816",
+   "source_page": {
+    "path": "/zero-trust-cloud/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The Google Cloud Platform (GCP) VM image for Zscaler Cloud Connector has been updated to version zs-cc-ga-03092026. This image contains OS security fixes and certificate updates. Zscaler recommends that all new deployments utilize the latest image. Use the latest GCP Terraform scripts (v0.3.1) that…"
+  },
+  {
+   "id": "/zero-trust-cloud/release-upgrade-summary-2026#1538813",
+   "entry_id": "1538813",
+   "product": "zero-trust-cloud",
+   "product_name": "Zero Trust Cloud",
+   "title": "Update to Zscaler Cloud Connector Amazon Machine Image",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "connector.zscaler.net",
+    "connector.zscalerthree.net",
+    "connector.zscalertwo.net",
+    "connector.zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "connector.zscaler.net",
+     "target_id": "3241",
+     "date": "2026-03-26"
+    },
+    {
+     "target": "connector.zscalerthree.net",
+     "target_id": "3256",
+     "date": "2026-03-26"
+    },
+    {
+     "target": "connector.zscalertwo.net",
+     "target_id": "3251",
+     "date": "2026-03-26"
+    },
+    {
+     "target": "connector.zscloud.net",
+     "target_id": "3261",
+     "date": "2026-03-26"
+    }
+   ],
+   "first_deployed": "2026-03-26",
+   "last_deployed": "2026-03-26",
+   "late": true,
+   "url": "https://help.zscaler.com/zero-trust-cloud/release-upgrade-summary-2026?applicable_category=connector.zscloud.net&deployment_date=2026-03-26&id=1538813",
+   "source_page": {
+    "path": "/zero-trust-cloud/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The AMI for Zscaler Cloud Connector has been updated to version ZS42.1.0. This image contains OS security fixes and certificate updates. Zscaler recommends that all new deployments utilize the latest image. Ensure that you refresh all Infrastructure as Code (IaC) deployment templates to use the lat…"
+  },
+  {
+   "id": "/zero-trust-cloud/release-upgrade-summary-2026#1535053",
+   "entry_id": "1535053",
+   "product": "zero-trust-cloud",
+   "product_name": "Zero Trust Cloud",
+   "title": "Increased Number of Subscriptions per Azure Partner Integrations Account",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "connector.zscaler.net",
+    "connector.zscalerthree.net",
+    "connector.zscalertwo.net",
+    "connector.zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "connector.zscaler.net",
+     "target_id": "3241",
+     "date": "2026-03-06"
+    },
+    {
+     "target": "connector.zscloud.net",
+     "target_id": "3261",
+     "date": "2026-03-06"
+    },
+    {
+     "target": "connector.zscalerthree.net",
+     "target_id": "3256",
+     "date": "2026-03-13"
+    },
+    {
+     "target": "connector.zscalertwo.net",
+     "target_id": "3251",
+     "date": "2026-03-13"
+    }
+   ],
+   "first_deployed": "2026-03-06",
+   "last_deployed": "2026-03-13",
+   "late": true,
+   "url": "https://help.zscaler.com/zero-trust-cloud/release-upgrade-summary-2026?applicable_category=connector.zscalerthree.net&deployment_date=2026-03-13&id=1535053",
+   "source_page": {
+    "path": "/zero-trust-cloud/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The maximum number of subscriptions under a Cloud Connector Azure partner integrations account increased from 32 to 128. To learn more, see Ranges & Limitations and About Microsoft Azure Accounts."
+  },
+  {
+   "id": "/zero-trust-cloud/release-upgrade-summary-2026#1538655",
+   "entry_id": "1538655",
+   "product": "zero-trust-cloud",
+   "product_name": "Zero Trust Cloud",
+   "title": "Cloud & Branch Connector Monitoring Dashboard Enhancements",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "connector.zscaler.net",
+    "connector.zscalerthree.net",
+    "connector.zscalertwo.net",
+    "connector.zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "connector.zscaler.net",
+     "target_id": "3241",
+     "date": "2026-03-06"
+    },
+    {
+     "target": "connector.zscloud.net",
+     "target_id": "3261",
+     "date": "2026-03-06"
+    },
+    {
+     "target": "connector.zscalerthree.net",
+     "target_id": "3256",
+     "date": "2026-03-13"
+    },
+    {
+     "target": "connector.zscalertwo.net",
+     "target_id": "3251",
+     "date": "2026-03-13"
+    }
+   ],
+   "first_deployed": "2026-03-06",
+   "last_deployed": "2026-03-13",
+   "late": true,
+   "url": "https://help.zscaler.com/zero-trust-cloud/release-upgrade-summary-2026?applicable_category=connector.zscalerthree.net&deployment_date=2026-03-13&id=1538655",
+   "source_page": {
+    "path": "/zero-trust-cloud/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The Cloud & Branch Connector Monitoring page has improved data about your total entitled and deployed Cloud & Branch Connector devices. See image. To learn more, see Accessing Cloud & Branch Connector Monitoring, Analyzing Cloud Connector Details, and Analyzing Branch Connector Details."
+  },
+  {
+   "id": "/zero-trust-cloud/release-upgrade-summary-2026#1538437",
+   "entry_id": "1538437",
+   "product": "zero-trust-cloud",
+   "product_name": "Zero Trust Cloud",
+   "title": "Azure Endpoints for Partner Integrations",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "connector.zscaler.net",
+    "connector.zscalerthree.net",
+    "connector.zscalertwo.net",
+    "connector.zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "connector.zscaler.net",
+     "target_id": "3241",
+     "date": "2026-03-06"
+    },
+    {
+     "target": "connector.zscloud.net",
+     "target_id": "3261",
+     "date": "2026-03-06"
+    },
+    {
+     "target": "connector.zscalerthree.net",
+     "target_id": "3256",
+     "date": "2026-03-13"
+    },
+    {
+     "target": "connector.zscalertwo.net",
+     "target_id": "3251",
+     "date": "2026-03-13"
+    }
+   ],
+   "first_deployed": "2026-03-06",
+   "last_deployed": "2026-03-13",
+   "late": true,
+   "url": "https://help.zscaler.com/zero-trust-cloud/release-upgrade-summary-2026?applicable_category=connector.zscalerthree.net&deployment_date=2026-03-13&id=1538437",
+   "source_page": {
+    "path": "/zero-trust-cloud/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "New endpoints are added to extend programmatic access to features and functionalities for Azure accounts and groups. The following endpoints allow you to create, update, and delete Azure accounts and account groups. You can also retrieve the list of available Azure accounts, Cloud Connector groups…"
+  },
+  {
+   "id": "/zero-trust-cloud/zscaler-client-connector-vdi-release-summary-2026#1538798",
+   "entry_id": "1538798",
+   "product": "zero-trust-cloud",
+   "product_name": "Zero Trust Cloud",
+   "title": "Zscaler Client Connector for VDI 1.7.0.10 Enhancements and Fixes",
+   "version": "1.7.0.10",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available: Zscaler Client Connector for VDI 1.7.0.10 for Windows",
+   "axis": "os",
+   "targets": [
+    "Windows"
+   ],
+   "deployments": [
+    {
+     "target": "Windows",
+     "target_id": "7726",
+     "date": "2026-03-11"
+    }
+   ],
+   "first_deployed": "2026-03-11",
+   "last_deployed": "2026-03-11",
+   "late": true,
+   "url": "https://help.zscaler.com/zero-trust-cloud/zscaler-client-connector-vdi-release-summary-2026?applicable_category=Windows&deployment_date=2026-03-11&id=1538798",
+   "source_page": {
+    "path": "/zero-trust-cloud/zscaler-client-connector-vdi-release-summary-2026",
+    "title": "Zscaler Client Connector for VDI Release Summary (2026)"
+   },
+   "summary": "Fixes an issue where Zscaler Client Connector for VDI added stray characters to the username field, causing the application to not start on some machines."
+  },
+  {
+   "id": "/zero-trust-cloud/zscaler-client-connector-vdi-release-summary-2026#1538799",
+   "entry_id": "1538799",
+   "product": "zero-trust-cloud",
+   "product_name": "Zero Trust Cloud",
+   "title": "Zscaler Client Connector for VDI 1.6.0.8 Enhancements and Fixes",
+   "version": "1.6.0.8",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available: Zscaler Client Connector for VDI 1.6.0.8 for Windows",
+   "axis": "os",
+   "targets": [
+    "Windows"
+   ],
+   "deployments": [
+    {
+     "target": "Windows",
+     "target_id": "7726",
+     "date": "2026-03-11"
+    }
+   ],
+   "first_deployed": "2026-03-11",
+   "last_deployed": "2026-03-11",
+   "late": true,
+   "url": "https://help.zscaler.com/zero-trust-cloud/zscaler-client-connector-vdi-release-summary-2026?applicable_category=Windows&deployment_date=2026-03-11&id=1538799",
+   "source_page": {
+    "path": "/zero-trust-cloud/zscaler-client-connector-vdi-release-summary-2026",
+    "title": "Zscaler Client Connector for VDI Release Summary (2026)"
+   },
+   "summary": "Fixes an issue where Zscaler Client Connector for VDI failed to start due to a connection error. Fixes removeRule failure issues during data channel reconnection. Fixes a blue screen of death (BSOD) issue caused by the Windows Filtering Platform (WFP) driver. Adds the global virtual IP (VIP) addres…"
+  },
+  {
+   "id": "/zero-trust-cloud/release-upgrade-summary-2026#1534411",
+   "entry_id": "1534411",
+   "product": "zero-trust-cloud",
+   "product_name": "Zero Trust Cloud",
+   "title": "Zscaler Client Connector for VDI Username Visibility",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "connector.zscaler.net",
+    "connector.zscalerthree.net",
+    "connector.zscalertwo.net",
+    "connector.zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "connector.zscaler.net",
+     "target_id": "3241",
+     "date": "2026-02-09"
+    },
+    {
+     "target": "connector.zscloud.net",
+     "target_id": "3261",
+     "date": "2026-02-09"
+    },
+    {
+     "target": "connector.zscalerthree.net",
+     "target_id": "3256",
+     "date": "2026-02-17"
+    },
+    {
+     "target": "connector.zscalertwo.net",
+     "target_id": "3251",
+     "date": "2026-02-17"
+    }
+   ],
+   "first_deployed": "2026-02-09",
+   "last_deployed": "2026-02-17",
+   "late": true,
+   "url": "https://help.zscaler.com/zero-trust-cloud/release-upgrade-summary-2026?applicable_category=connector.zscalerthree.net&deployment_date=2026-02-17&id=1534411",
+   "source_page": {
+    "path": "/zero-trust-cloud/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "When logged in to multisession Virtual Desktop Infrastructure (VDI), you can view your username using the Zscaler Client Connector for VDI application. See image. To learn more, see What Is Zscaler Client Connector for VDI?"
+  },
+  {
+   "id": "/zero-trust-cloud/release-upgrade-summary-2026#1532603",
+   "entry_id": "1532603",
+   "product": "zero-trust-cloud",
+   "product_name": "Zero Trust Cloud",
+   "title": "ZPA Pattern Matching for Cloud Connector",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "connector.zscaler.net",
+    "connector.zscalerthree.net",
+    "connector.zscalertwo.net",
+    "connector.zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "connector.zscaler.net",
+     "target_id": "3241",
+     "date": "2026-02-09"
+    },
+    {
+     "target": "connector.zscloud.net",
+     "target_id": "3261",
+     "date": "2026-02-09"
+    },
+    {
+     "target": "connector.zscalerthree.net",
+     "target_id": "3256",
+     "date": "2026-02-17"
+    },
+    {
+     "target": "connector.zscalertwo.net",
+     "target_id": "3251",
+     "date": "2026-02-17"
+    }
+   ],
+   "first_deployed": "2026-02-09",
+   "last_deployed": "2026-02-17",
+   "late": true,
+   "url": "https://help.zscaler.com/zero-trust-cloud/release-upgrade-summary-2026?applicable_category=connector.zscalerthree.net&deployment_date=2026-02-17&id=1532603",
+   "source_page": {
+    "path": "/zero-trust-cloud/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Cloud Connector supports ZPA pattern matching. Admins can define applications with patterns within application segments. Pattern matching allows you to use the policy evaluation with hostname patterns instead of exact FQDNs. To learn more, see Using Pattern Matching for Application Segments."
+  },
+  {
+   "id": "/zero-trust-cloud/release-upgrade-summary-2026#1538422",
+   "entry_id": "1538422",
+   "product": "zero-trust-cloud",
+   "product_name": "Zero Trust Cloud",
+   "title": "Supported Regions for Zscaler Zero Trust Gateways",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "connector.zscaler.net",
+    "connector.zscalerthree.net",
+    "connector.zscalertwo.net",
+    "connector.zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "connector.zscalerthree.net",
+     "target_id": "3256",
+     "date": "2026-02-09"
+    },
+    {
+     "target": "connector.zscaler.net",
+     "target_id": "3241",
+     "date": "2026-02-13"
+    },
+    {
+     "target": "connector.zscalertwo.net",
+     "target_id": "3251",
+     "date": "2026-02-17"
+    },
+    {
+     "target": "connector.zscloud.net",
+     "target_id": "3261",
+     "date": "2026-02-17"
+    }
+   ],
+   "first_deployed": "2026-02-09",
+   "last_deployed": "2026-02-17",
+   "late": true,
+   "url": "https://help.zscaler.com/zero-trust-cloud/release-upgrade-summary-2026?applicable_category=connector.zscloud.net&deployment_date=2026-02-17&id=1538422",
+   "source_page": {
+    "path": "/zero-trust-cloud/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Zscaler Zero Trust Gateways are available in the me-south-1, eu-north-1, and eu-south-2 Amazon Web Services (AWS) regions. To learn more, see Analyzing Zero Trust Gateway Details."
+  },
+  {
+   "id": "/zero-trust-cloud/release-upgrade-summary-2026#1534412",
+   "entry_id": "1534412",
+   "product": "zero-trust-cloud",
+   "product_name": "Zero Trust Cloud",
+   "title": "Support for AWS Endpoint ID in Session Insights Logs",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "connector.zscaler.net",
+    "connector.zscalerthree.net",
+    "connector.zscalertwo.net",
+    "connector.zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "connector.zscaler.net",
+     "target_id": "3241",
+     "date": "2026-02-09"
+    },
+    {
+     "target": "connector.zscloud.net",
+     "target_id": "3261",
+     "date": "2026-02-09"
+    },
+    {
+     "target": "connector.zscalerthree.net",
+     "target_id": "3256",
+     "date": "2026-02-17"
+    },
+    {
+     "target": "connector.zscalertwo.net",
+     "target_id": "3251",
+     "date": "2026-02-17"
+    }
+   ],
+   "first_deployed": "2026-02-09",
+   "last_deployed": "2026-02-17",
+   "late": true,
+   "url": "https://help.zscaler.com/zero-trust-cloud/release-upgrade-summary-2026?applicable_category=connector.zscalerthree.net&deployment_date=2026-02-17&id=1534412",
+   "source_page": {
+    "path": "/zero-trust-cloud/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Zscaler Cloud Connector supports the Endpoint/Interface filter and column in the Session Insights Logs, which is the Amazon Web Services (AWS) virtual private cloud (VPC) endpoint ID that connects to the Gateway Load Balancer. To learn more, see Session Insights Logs: Columns and Session Insights L…"
+  },
+  {
+   "id": "/zero-trust-cloud/release-upgrade-summary-2026#1533735",
+   "entry_id": "1533735",
+   "product": "zero-trust-cloud",
+   "product_name": "Zero Trust Cloud",
+   "title": "Cloud Connector MIG Autoscaling with Google Cloud Platform",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "connector.zscaler.net",
+    "connector.zscalerthree.net",
+    "connector.zscalertwo.net",
+    "connector.zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "connector.zscaler.net",
+     "target_id": "3241",
+     "date": "2026-02-09"
+    },
+    {
+     "target": "connector.zscloud.net",
+     "target_id": "3261",
+     "date": "2026-02-09"
+    },
+    {
+     "target": "connector.zscalerthree.net",
+     "target_id": "3256",
+     "date": "2026-02-17"
+    },
+    {
+     "target": "connector.zscalertwo.net",
+     "target_id": "3251",
+     "date": "2026-02-17"
+    }
+   ],
+   "first_deployed": "2026-02-09",
+   "last_deployed": "2026-02-17",
+   "late": true,
+   "url": "https://help.zscaler.com/zero-trust-cloud/release-upgrade-summary-2026?applicable_category=connector.zscalerthree.net&deployment_date=2026-02-17&id=1533735",
+   "source_page": {
+    "path": "/zero-trust-cloud/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "A new version of the Zscaler Cloud Connector Google Cloud Platform (GCP) virtual machine (VM) is available. Version zs-cc-ga-02042026 supports a Managed Instance Group (MIG) with autoscaling deployment with GCP. In the Zscaler Cloud & Branch Connector Admin Portal, references to autoscaling also re…"
+  },
+  {
+   "id": "/zero-trust-cloud/zscaler-client-connector-vdi-release-summary-2026#1535166",
+   "entry_id": "1535166",
+   "product": "zero-trust-cloud",
+   "product_name": "Zero Trust Cloud",
+   "title": "Zscaler Client Connector for VDI 1.7.0.7 Enhancements and Fixes",
+   "version": "1.7.0.7",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available: Zscaler Client Connector for VDI 1.7.0.7 for Windows",
+   "axis": "os",
+   "targets": [
+    "Windows"
+   ],
+   "deployments": [
+    {
+     "target": "Windows",
+     "target_id": "7726",
+     "date": "2026-02-10"
+    }
+   ],
+   "first_deployed": "2026-02-10",
+   "last_deployed": "2026-02-10",
+   "late": true,
+   "url": "https://help.zscaler.com/zero-trust-cloud/zscaler-client-connector-vdi-release-summary-2026?applicable_category=Windows&deployment_date=2026-02-10&id=1535166",
+   "source_page": {
+    "path": "/zero-trust-cloud/zscaler-client-connector-vdi-release-summary-2026",
+    "title": "Zscaler Client Connector for VDI Release Summary (2026)"
+   },
+   "summary": "Fixes an issue that caused intermittent permission issues with WebView2."
+  },
+  {
+   "id": "/zero-trust-cloud/release-upgrade-summary-2026#1532586",
+   "entry_id": "1532586",
+   "product": "zero-trust-cloud",
+   "product_name": "Zero Trust Cloud",
+   "title": "Supported Regions for Zscaler Zero Trust Gateways",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "connector.zscalerthree.net",
+    "connector.zscalertwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "connector.zscalerthree.net",
+     "target_id": "3256",
+     "date": "2026-01-05"
+    },
+    {
+     "target": "connector.zscalertwo.net",
+     "target_id": "3251",
+     "date": "2026-01-05"
+    }
+   ],
+   "first_deployed": "2026-01-05",
+   "last_deployed": "2026-01-05",
+   "late": true,
+   "url": "https://help.zscaler.com/zero-trust-cloud/release-upgrade-summary-2026?applicable_category=connector.zscalerthree.net&deployment_date=2026-01-05&id=1532586",
+   "source_page": {
+    "path": "/zero-trust-cloud/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Zscaler Zero Trust Gateways support the new regions of sa-east-1, ca-central-1, eu-central-2, and eu-west-3. To learn more, see Analyzing Zero Trust Gateway Details and Adding a Zero Trust Gateway."
+  }
+ ]
+}

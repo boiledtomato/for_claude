@@ -1,0 +1,2491 @@
+{
+ "api_version": "1.0",
+ "product": {
+  "id": "zpa",
+  "name": "ZPA (Private Access)"
+ },
+ "total": 67,
+ "returned": 67,
+ "last_deployed": "2026-12-17",
+ "entries": [
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1546627",
+   "entry_id": "1546627",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Smart Card Authentication in Isolation",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-12-17"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-12-17"
+    }
+   ],
+   "first_deployed": "2026-12-17",
+   "last_deployed": "2026-12-17",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-12-17&id=1546627",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Zero Trust Browser provides the Authentication Bridge capability so that users can authenticate via smart card (YubiKey) to securely access web applications from managed or unmanaged devices during an isolation session. Using the Authentication Bridge requires deploying the Zero Trust Browser Exten…"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1547366",
+   "entry_id": "1547366",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Federation Usage Insights",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-12-17"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-12-17"
+    }
+   ],
+   "first_deployed": "2026-12-17",
+   "last_deployed": "2026-12-17",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-12-17&id=1547366",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "View or download federated users or federated applications accessed over a period of 12 months for your Business-to-Business (B2B) Federation partners. See image. To learn more, see Viewing Federation Usage."
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1542180",
+   "entry_id": "1542180",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Sticky Cache Settings",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-12-16"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-12-16"
+    }
+   ],
+   "first_deployed": "2026-12-16",
+   "last_deployed": "2026-12-16",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-12-16&id=1542180",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "You can configure how Private Access (ZPA) maintains sticky cache for application segments when directing traffic to App Connectors. Sticky cache settings let you control the primary identifier used for stickiness and how application destinations are grouped. These settings provide greater control…"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1548100",
+   "entry_id": "1548100",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Manager Software Updates",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-12-16"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-12-16"
+    }
+   ],
+   "first_deployed": "2026-12-16",
+   "last_deployed": "2026-12-16",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-12-16&id=1548100",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "A recommended update was released that includes updated App Connector and Private Service Edge for Private Access (ZPA) RPM packages for Red Hat Enterprise Linux 8.x and 9.x, and Private Cloud Controller and Network Connector RPM packages for Red Hat Enterprise Linux 9.x. You can download the Manag…"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1542209",
+   "entry_id": "1542209",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Support for User Behavior Anomaly Detections in Log Types",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-12-11"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-12-11"
+    }
+   ],
+   "first_deployed": "2026-12-11",
+   "last_deployed": "2026-12-11",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-12-11&id=1542209",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "You can forward User Behavior Anomaly detections and associated metadata to your SIEM via the Log Streaming Service (LSS). You can customize the log stream with an option to include high-level alerts, detailed metadata, or both. This enhancement provides you with the essential context needed to val…"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1547971",
+   "entry_id": "1547971",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Added Language for International Keyboard Support for Privileged Remote Access",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-12-10"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-12-10"
+    }
+   ],
+   "first_deployed": "2026-12-10",
+   "last_deployed": "2026-12-10",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-12-10&id=1547971",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Privileged Remote Access (PRA) has added support for Japanese language keyboards. You can change the keyboard language in the PRA Portal under Settings. See image. To learn more, see Accessing a Privileged Remote Access Portal."
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1540218",
+   "entry_id": "1540218",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Updated Limit for App Connectors per Tenant",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-12-08"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-12-08"
+    }
+   ],
+   "first_deployed": "2026-12-08",
+   "last_deployed": "2026-12-08",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-12-08&id=1540218",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The default number of App Connectors has been updated to 200 per tenant. To learn more, see Ranges & Limitations."
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1542195",
+   "entry_id": "1542195",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Script Session Command",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-12-07"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-12-07"
+    }
+   ],
+   "first_deployed": "2026-12-07",
+   "last_deployed": "2026-12-07",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-12-07&id=1542195",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Private Access (ZPA) has a Script session command for App Connectors that allows you to run scripts set up by Zscaler. This script provides efficiency with daily tasks without requiring a manual command set up with a virtual machine. To learn more, see Accessing and Viewing Support Information."
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1532455",
+   "entry_id": "1532455",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Enforce Policies Based on FQDN and Server IP Address in Application Segments",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-12-07"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-12-07"
+    }
+   ],
+   "first_deployed": "2026-12-07",
+   "last_deployed": "2026-12-07",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-12-07&id=1532455",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "When adding or editing an application segment, you can enable the FQDN-to-IP Policy Evaluation option that forces all Microtunnels (M-Tunnels) to undergo dual evaluation—first for the FQDN, and then for the resolved IP address. When the evaluation is complete, the most relevant policy is applied. I…"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1542978",
+   "entry_id": "1542978",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "VPN Service Edge Update",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-12-02"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-12-02"
+    }
+   ],
+   "first_deployed": "2026-12-02",
+   "last_deployed": "2026-12-02",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-12-02&id=1542978",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "This release of VPN Service Edge supports VPN (for Legacy Apps) in each Microtenant."
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1542713",
+   "entry_id": "1542713",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Microtenant Support for VPN (for Legacy Apps)",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-12-02"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-12-02"
+    }
+   ],
+   "first_deployed": "2026-12-02",
+   "last_deployed": "2026-12-02",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-12-02&id=1542713",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Role-based administration control via a Microtenant is supported for VPN (for Legacy Apps). Additionally, you can enable approval-based access without an authentication domain when adding a Microtenant. See image. Contact Zscaler Support to enable this feature for your organization. To learn more,…"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1546819",
+   "entry_id": "1546819",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Privileged Remote Access (PRA) Portal Timeout Enhancement",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-12-01"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-12-01"
+    }
+   ],
+   "first_deployed": "2026-12-01",
+   "last_deployed": "2026-12-01",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-12-01&id=1546819",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "You can configure portal idle timeout for user portals and privileged portals, including the idle timeout duration and when the timeout warning appears. Users can delay timeout up to three times. The maximum portal session duration is 7 days, regardless of whether the portal is in use or is idle. R…"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1546917",
+   "entry_id": "1546917",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Direct Traffic Forwarding to Private Access from Zero Trust Browser",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-11-30"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-11-30"
+    }
+   ],
+   "first_deployed": "2026-11-30",
+   "last_deployed": "2026-11-30",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-11-30&id=1546917",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Zero Trust Browser supports direct traffic forwarding to Private Access (ZPA) from the Enterprise Browser and Browser Extension, securing endpoints and closing security gaps in cases where traditional kernel agents cannot be deployed (e.g., unmanaged bring-your-own devices, contractors, and third-p…"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1542165",
+   "entry_id": "1542165",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Business Continuity Insights Planner",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-11-30"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-11-30"
+    }
+   ],
+   "first_deployed": "2026-11-30",
+   "last_deployed": "2026-11-30",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-11-30&id=1542165",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The Business Continuity Insights Planner is an infrastructure planning sizing tool for Private Cloud Controllers and Private Service Edges. The tool provides vCPU, RAM, storage, and instance count recommendations based on user load and throughput, and includes N+1 redundancy guidance to support res…"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1547382",
+   "entry_id": "1547382",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "KVM QCOW2 Image for App Connector",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-11-25"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-11-25"
+    }
+   ],
+   "first_deployed": "2026-11-25",
+   "last_deployed": "2026-11-25",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-11-25&id=1547382",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "A new Red Hat Enterprise Linux 9 App Connector image is available for KVM Quick Emulator Copy-On-Write v2 (QCOW2). To learn more, see App Connector Software by Platform."
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1547933",
+   "entry_id": "1547933",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Enhancements to AI-Powered Recommendations Filters",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-11-25"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-11-25"
+    }
+   ],
+   "first_deployed": "2026-11-25",
+   "last_deployed": "2026-11-25",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-11-25&id=1547933",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "You can filter recommendations on the AI Powered Recommendations page by Application Types, User Groups, Hosts, Observed User Name, ASR, # of Observed Users, # of Hosts, Name, Server Group, and Policy Rule. These options help you quickly target and prioritize specific application segment recommenda…"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1547397",
+   "entry_id": "1547397",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "VMware Image Available for App Scanner",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-11-24"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-11-24"
+    }
+   ],
+   "first_deployed": "2026-11-24",
+   "last_deployed": "2026-11-24",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-11-24&id=1547397",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "A new App Scanner image for Autonomous Application Shield is available for VMware. To learn more, see App Scanner Software by Platform."
+  },
+  {
+   "id": "/zpa/zpa-private-service-edge-release-summary-2026#1547135",
+   "entry_id": "1547135",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Private Service Edge Version 26.59.1",
+   "version": "26.59.1",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Private Service Edge 26.59.1",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2911",
+     "date": "2026-11-19"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7116",
+     "date": "2026-11-19"
+    }
+   ],
+   "first_deployed": "2026-11-19",
+   "last_deployed": "2026-11-19",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/zpa-private-service-edge-release-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-11-19&id=1547135",
+   "source_page": {
+    "path": "/zpa/zpa-private-service-edge-release-summary-2026",
+    "title": "ZPA Private Service Edge Release Summary (2026)"
+   },
+   "summary": "This Private Service Edge for Private Access (ZPA) version includes bug fixes, optimizations, and version enhancements. Bug fixes, optimizations, and version enhancements. Support for Application Scaling with Zero Trust Branch. To learn more, see Using Application Scaling. Support for secure access…"
+  },
+  {
+   "id": "/zpa/private-cloud-controller-release-summary-2026#1547137",
+   "entry_id": "1547137",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Private Cloud Controller Version 26.59.1",
+   "version": "26.59.1",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Private Cloud Controller 26.59.1",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2911",
+     "date": "2026-11-19"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7116",
+     "date": "2026-11-19"
+    }
+   ],
+   "first_deployed": "2026-11-19",
+   "last_deployed": "2026-11-19",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/private-cloud-controller-release-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-11-19&id=1547137",
+   "source_page": {
+    "path": "/zpa/private-cloud-controller-release-summary-2026",
+    "title": "Private Cloud Controller Release Summary (2026)"
+   },
+   "summary": "This release of Private Cloud Controller includes bug fixes, optimizations, and version enhancements. Bug fixes, optimizations, and version enhancements. Support for encrypted SAML assertion responses when configuring a new identity provider (IdP). To learn more, see About IdP Configuration. --> Yo…"
+  },
+  {
+   "id": "/zpa/network-connector-release-summary-2026#1547139",
+   "entry_id": "1547139",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Network Connector Version 26.59.1",
+   "version": "26.59.1",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Network Connector 26.59.1",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2911",
+     "date": "2026-11-19"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7116",
+     "date": "2026-11-19"
+    }
+   ],
+   "first_deployed": "2026-11-19",
+   "last_deployed": "2026-11-19",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/network-connector-release-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-11-19&id=1547139",
+   "source_page": {
+    "path": "/zpa/network-connector-release-summary-2026",
+    "title": "Network Connector Release Summary (2026)"
+   },
+   "summary": "This release of Network Connector includes bug fixes, optimizations, and version enhancements. Bug fixes, optimizations, and version enhancements. Support for changing the router ID in the Zscaler Admin Console from the default class E IP address. To learn more, see Configuring External Routers. --…"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1546912",
+   "entry_id": "1546912",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Canada Isolation Region Updated to Montreal",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-11-19"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-11-19"
+    }
+   ],
+   "first_deployed": "2026-11-19",
+   "last_deployed": "2026-11-19",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-11-19&id=1546912",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The Canada region, available when configuring Private Access (ZPA) isolation profiles, was updated to Montreal. See image. To learn more, see Creating Isolation Profiles for Private Access."
+  },
+  {
+   "id": "/zpa/app-connector-release-summary-2026#1547130",
+   "entry_id": "1547130",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "App Connector Version 26.59.2",
+   "version": "26.59.2",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: App Connector 26.59.2",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2911",
+     "date": "2026-11-19"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7116",
+     "date": "2026-11-19"
+    }
+   ],
+   "first_deployed": "2026-11-19",
+   "last_deployed": "2026-11-19",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/app-connector-release-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-11-19&id=1547130",
+   "source_page": {
+    "path": "/zpa/app-connector-release-summary-2026",
+    "title": "App Connector Release Summary (2026)"
+   },
+   "summary": "This App Connector version includes bug fixes, optimizations, and version enhancements. Bug fixes, optimizations, and version enhancements. Support for Zscaler Premium Connectivity, which routes Private Access (ZPA) connections from an App Connector in one region over an SLA-guaranteed backbone to…"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1541401",
+   "entry_id": "1541401",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Support for VPN (For Legacy Apps) Border Gateway Protocol Configuration",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-11-17"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-11-17"
+    }
+   ],
+   "first_deployed": "2026-11-17",
+   "last_deployed": "2026-11-17",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-11-17&id=1541401",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "You can configure enhanced Border Gateway Protocol (BGP) routing options including support for summary routes and the ability to advertise local network segments while BGP is enabled. These enhancements are designed to streamline network deployments and provide greater routing flexibility, especial…"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1534159",
+   "entry_id": "1534159",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "User Behavior Anomalies",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-11-16"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-11-16"
+    }
+   ],
+   "first_deployed": "2026-11-16",
+   "last_deployed": "2026-11-16",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-11-16&id=1534159",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "User behavior anomalies provide insight into unusual or suspicious user access patterns and behaviors so you can proactively defend against and reveal outliers. See image. To learn more, see Viewing User Behavior Anomalies and About Usage Insights."
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1546048",
+   "entry_id": "1546048",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Entitlement Orchestration for Private Applications",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-11-12"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-11-12"
+    }
+   ],
+   "first_deployed": "2026-11-12",
+   "last_deployed": "2026-11-12",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-11-12&id=1546048",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Private Access (ZPA) supports Entitlement Orchestration, enabling Just-in-Time (JIT) access to private applications. This workflow allows an external, customer-managed orchestration client or workflow to dynamically grant and revoke user access by calling Private Access APIs. By programmatically up…"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1541533",
+   "entry_id": "1541533",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Wildcard Support for Network Segments",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-11-09"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-11-09"
+    }
+   ],
+   "first_deployed": "2026-11-09",
+   "last_deployed": "2026-11-09",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-11-09&id=1541533",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "You can define Network segments in VPN (for Legacy Apps) using wildcard entries (e.g., *.domain.com). This streamlines configuration for environments with FQDNs. This feature is only supported on Zscaler Client Connector version 5.0 and later for Windows. See image. To learn more, see Configuring N…"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1547129",
+   "entry_id": "1547129",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Manager Software Updates",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-11-09"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-11-09"
+    }
+   ],
+   "first_deployed": "2026-11-09",
+   "last_deployed": "2026-11-09",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-11-09&id=1547129",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "A recommended update was released that includes updated App Connector and Private Service Edge for Private Access (ZPA) RPM packages for Red Hat Enterprise Linux 8.x and 9.x, and Private Cloud Controller and Network Connector RPM packages for Red Hat Enterprise Linux 9.x. You can download the Manag…"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1546676",
+   "entry_id": "1546676",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Enhancements for End User Isolation Experience",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-11-06"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-11-06"
+    }
+   ],
+   "first_deployed": "2026-11-06",
+   "last_deployed": "2026-11-06",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-11-06&id=1546676",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Enhancements have been made to several features of the end user isolation experience. Depending on your isolation profile settings, you can explore the following features and functionalities in the Zero Trust Mode menu during an isolated session: Clipboard: Use clipboard functions (e.g., copy and p…"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1546008",
+   "entry_id": "1546008",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Smaller Hardware Appliances for App Connectors",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-11-05"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-11-05"
+    }
+   ],
+   "first_deployed": "2026-11-05",
+   "last_deployed": "2026-11-05",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-11-05&id=1546008",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Smaller form factor ZPA appliances are available for App Connectors with 1G throughput. This hardware appliance can be rack mounted or wall mounted (available upon request). To learn more, see: Understanding ZPA Appliances ZPA Appliance Wall and Rack Mount Instruction Manual ZPA Appliance Physical…"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1546976",
+   "entry_id": "1546976",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Support for Nested Criteria, NOT Operators, and Bulk Actions in Global Rules and Policy Groups",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-11-02"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-11-02"
+    }
+   ],
+   "first_deployed": "2026-11-02",
+   "last_deployed": "2026-11-02",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-11-02&id=1546976",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Private Access (ZPA) added the following updates for global rules and policy groups to simplify the management of application access policies: Added support for building nested criteria sets when configuring rules with SAML or SCIM Attributes or Client Connector Posture Profiles. Added support for…"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1546761",
+   "entry_id": "1546761",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Autonomous Application Shield",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-11-02"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-11-02"
+    }
+   ],
+   "first_deployed": "2026-11-02",
+   "last_deployed": "2026-11-02",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-11-02&id=1546761",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The Autonomous Application Shield feature allows you to scan private applications for vulnerabilities that you can apply AppProtection controls to. You can schedule scans based on frequency and intensity. You can review the protection analytics and the scan specifics in the Zscaler Admin Console. T…"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1534180",
+   "entry_id": "1534180",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Hardware Security Module Support for Enrollment Certificates",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-10-30"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-10-30"
+    }
+   ],
+   "first_deployed": "2026-10-30",
+   "last_deployed": "2026-10-30",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-10-30&id=1534180",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "You can store both public and private keys for enrollment certificates and certificate signing requests (CSRs) in hardware security modules (HSMs) when generating an enrollment certificate or creating a CSR. See image. To learn more, see About Enrollment (CA) Certificates, Generating Zscaler-issued…"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1546975",
+   "entry_id": "1546975",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Enterprise Browser for Mobile",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-10-30"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-10-30"
+    }
+   ],
+   "first_deployed": "2026-10-30",
+   "last_deployed": "2026-10-30",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-10-30&id=1546975",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Enterprise Browser for Zero Trust Browser is available as a native mobile application for iOS, iPadOS, and Android. On a personal or corporate phone or tablet, the Enterprise Browser mobile app provides a governed workspace that enforces policy, prevents data loss, and protects users from everyday…"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1541206",
+   "entry_id": "1541206",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Share Applications with the Default Microtenant",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-10-27"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-10-27"
+    }
+   ],
+   "first_deployed": "2026-10-27",
+   "last_deployed": "2026-10-27",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-10-27&id=1541206",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "You can share applications that are defined within a Microtenant to the Default Microtenant. Applications that are shared with the Default Microtenant are not inherited by other Microtenants. See image. In addition, you can create privileged consoles from application segments shared across Microten…"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1546868",
+   "entry_id": "1546868",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Software Upgrade for Viewing Files in Isolation",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-10-21"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-10-21"
+    }
+   ],
+   "first_deployed": "2026-10-21",
+   "last_deployed": "2026-10-21",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-10-21&id=1546868",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The software used to render and view files in isolation was upgraded to Apryse WebViewer 12.1.1. To learn more, see Transferring and Viewing Files in Isolation."
+  },
+  {
+   "id": "/zpa/zpa-private-service-edge-release-summary-2026#1546068",
+   "entry_id": "1546068",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Private Service Edge Version 26.58.5",
+   "version": "26.58.5",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Private Service Edge 26.58.5",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2911",
+     "date": "2026-10-21"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7116",
+     "date": "2026-10-21"
+    }
+   ],
+   "first_deployed": "2026-10-21",
+   "last_deployed": "2026-10-21",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/zpa-private-service-edge-release-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-10-21&id=1546068",
+   "source_page": {
+    "path": "/zpa/zpa-private-service-edge-release-summary-2026",
+    "title": "ZPA Private Service Edge Release Summary (2026)"
+   },
+   "summary": "An update was released for Private Service Edge for Private Access (ZPA) that includes bug fixes, optimizations, and version enhancements. Support for encrypted SAML assertion responses when configuring a new identity provider (IdP). --> Your Private Service Edge will be updated based on your softw…"
+  },
+  {
+   "id": "/zpa/private-cloud-controller-release-summary-2026#1546069",
+   "entry_id": "1546069",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Private Cloud Controller Version 26.58.5",
+   "version": "26.58.5",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Private Cloud Controller 26.58.5",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2911",
+     "date": "2026-10-21"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7116",
+     "date": "2026-10-21"
+    }
+   ],
+   "first_deployed": "2026-10-21",
+   "last_deployed": "2026-10-21",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/private-cloud-controller-release-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-10-21&id=1546069",
+   "source_page": {
+    "path": "/zpa/private-cloud-controller-release-summary-2026",
+    "title": "Private Cloud Controller Release Summary (2026)"
+   },
+   "summary": "An update was released for Private Cloud Controller that includes bug fixes, optimizations, and version enhancements. Your Private Cloud Controllers will be updated based on your software update schedule as configured per Private Cloud Controller group. To learn more, see Understanding Software Upd…"
+  },
+  {
+   "id": "/zpa/network-connector-release-summary-2026#1546070",
+   "entry_id": "1546070",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Network Connector Version 26.58.5",
+   "version": "26.58.5",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Network Connector 26.58.5",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2911",
+     "date": "2026-10-21"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7116",
+     "date": "2026-10-21"
+    }
+   ],
+   "first_deployed": "2026-10-21",
+   "last_deployed": "2026-10-21",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/network-connector-release-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-10-21&id=1546070",
+   "source_page": {
+    "path": "/zpa/network-connector-release-summary-2026",
+    "title": "Network Connector Release Summary (2026)"
+   },
+   "summary": "An update was released for Network Connector that includes bug fixes, optimizations, and version enhancements. Your Network Connector will be updated based on your software update schedule as configured per Network Connector group. To learn more, see Understanding Software Updates in Private Access…"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1546056",
+   "entry_id": "1546056",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Manager Software Updates",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-10-21"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-10-21"
+    }
+   ],
+   "first_deployed": "2026-10-21",
+   "last_deployed": "2026-10-21",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-10-21&id=1546056",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "A recommended update was released that includes updated App Connector and Private Service Edge for Private Access (ZPA) RPM packages for Red Hat Enterprise Linux 8.x and 9.x, and Private Cloud Controller and Network Connector RPM packages for Red Hat Enterprise Linux 9.x. You can download the Manag…"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1546063",
+   "entry_id": "1546063",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "B2B Access Policy Timeout Resolved Issue",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-10-21"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-10-21"
+    }
+   ],
+   "first_deployed": "2026-10-21",
+   "last_deployed": "2026-10-21",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-10-21&id=1546063",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Resolved an issue where the default timeout access policy wasn't evaluated when Business-to-Business (B2B) host-based access policy authorization was disabled."
+  },
+  {
+   "id": "/zpa/app-connector-release-summary-2026#1546067",
+   "entry_id": "1546067",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "App Connector Version 26.58.5",
+   "version": "26.58.5",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: App Connector 26.58.5",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2911",
+     "date": "2026-10-21"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7116",
+     "date": "2026-10-21"
+    }
+   ],
+   "first_deployed": "2026-10-21",
+   "last_deployed": "2026-10-21",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/app-connector-release-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-10-21&id=1546067",
+   "source_page": {
+    "path": "/zpa/app-connector-release-summary-2026",
+    "title": "App Connector Release Summary (2026)"
+   },
+   "summary": "The modsecurity library was updated to version 3.0.15 to support AppProtection. To learn more, see About AppProtection Profiles. Your App Connectors will be updated based on your software update schedule as configured per App Connector group. To learn more, see Understanding Software Updates in Pri…"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1543109",
+   "entry_id": "1543109",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Hyper-V Image for Private Service Edge",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-10-19"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-10-19"
+    }
+   ],
+   "first_deployed": "2026-10-19",
+   "last_deployed": "2026-10-19",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-10-19&id=1543109",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "A new Red Hat Enterprise Linux 9 Private Service Edge image is available for Microsoft Hyper-V. To learn more, see Private Service Edge Deployment Guide for Microsoft Hyper-V and Private Service Edge Software by Platform."
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1543108",
+   "entry_id": "1543108",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Hyper-V Image for App Connector",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-10-19"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-10-19"
+    }
+   ],
+   "first_deployed": "2026-10-19",
+   "last_deployed": "2026-10-19",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-10-19&id=1543108",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "A new Red Hat Enterprise Linux 9 App Connector image is available for Microsoft Hyper-V. To learn more, see App Connector Deployment Guide for Microsoft Hyper-V and App Connector Software by Platform."
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1543033",
+   "entry_id": "1543033",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Azure Local Image for Private Service Edge",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-10-19"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-10-19"
+    }
+   ],
+   "first_deployed": "2026-10-19",
+   "last_deployed": "2026-10-19",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-10-19&id=1543033",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "A new Red Hat Enterprise Linux 9 Private Service Edge for Private Access (ZPA) image is available for Microsoft Azure Local. To learn more, see Private Service Edge Software by Platform."
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1543032",
+   "entry_id": "1543032",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Azure Local Image for App Connector",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-10-19"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-10-19"
+    }
+   ],
+   "first_deployed": "2026-10-19",
+   "last_deployed": "2026-10-19",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-10-19&id=1543032",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "A new Red Hat Enterprise Linux 9 App Connector image is available for Microsoft Azure Local. To learn more, see App Connector Software by Platform."
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1539863",
+   "entry_id": "1539863",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Business Continuity Support with Authentication Service",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-09-15"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-10-15"
+    }
+   ],
+   "first_deployed": "2026-09-15",
+   "last_deployed": "2026-10-15",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-10-15&id=1539863",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Business Continuity supports Authentication Service when the failover identity provider (IdP) is set to another IdP such as Okta, Microsoft Entra ID, etc. To learn more, see What Is Authentication Service? and Understanding Business Continuity."
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1548083",
+   "entry_id": "1548083",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Adaptive Traffic Steering Support During Brownouts",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-10-14"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-10-14"
+    }
+   ],
+   "first_deployed": "2026-10-14",
+   "last_deployed": "2026-10-14",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-10-14&id=1548083",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Adaptive Traffic Steering uses health scoring to detect connected but unhealthy paths during brownouts, which includes packet loss, congestion and latency, and routing instability. If Adaptive Traffic Steering detects a brownout that lasts for approximately three minutes, it switches to a repair pa…"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1546709",
+   "entry_id": "1546709",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Network Settings Configuration for Private Service Edges, Private Cloud Controllers, and Network Connectors",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-10-13"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-10-13"
+    }
+   ],
+   "first_deployed": "2026-10-13",
+   "last_deployed": "2026-10-13",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-10-13&id=1546709",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Network settings help improve administrative efficiency and support secure integration. You can configure settings to perform remote commands that enable SSH on the OS, and also update software settings across Private Access (ZPA) virtual machines, such as AWS, Azure, and GCP. See image. To learn m…"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1541726",
+   "entry_id": "1541726",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Get Network Interfaces Support for Private Service Edges and Private Cloud Controllers",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-10-13"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-10-13"
+    }
+   ],
+   "first_deployed": "2026-10-13",
+   "last_deployed": "2026-10-13",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-10-13&id=1541726",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Private Access (ZPA) supports the Get Network Interfaces command for Private Service Edge for Private Access and Private Cloud Controller to collect a list of network interfaces used by these software components for remote troubleshooting. See image. To learn more, see Accessing and Viewing Support…"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1540065",
+   "entry_id": "1540065",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Zero Trust Browser Client Type Support for Microtenants",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-10-09"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-10-09"
+    }
+   ],
+   "first_deployed": "2026-10-09",
+   "last_deployed": "2026-10-09",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-10-09&id=1540065",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Zero Trust Browser is supported as a client type for Microtenants. To learn more, see About Microtenants and What Is Zero Trust Browser?"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1546755",
+   "entry_id": "1546755",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Support for Adaptive Traffic Steering",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-10-09"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-10-09"
+    }
+   ],
+   "first_deployed": "2026-10-09",
+   "last_deployed": "2026-10-09",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-10-09&id=1546755",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "An update was released to support Adaptive Traffic Steering to help prioritize and redirect traffic for mission-critical applications at the Application segment level. To learn more, see Adaptive Traffic Steering."
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1546195",
+   "entry_id": "1546195",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Resource Group Filter Added to Microsegmentation Application Map",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-10-09"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-10-09"
+    }
+   ],
+   "first_deployed": "2026-10-09",
+   "last_deployed": "2026-10-09",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-10-09&id=1546195",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The Resource Group filter has been added to the Microsegmentation Application Map in the Zscaler Admin Console, enabling you to view data for a single resource group or all resource groups. See image. To learn more, see Viewing the Application Map."
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1546190",
+   "entry_id": "1546190",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Enhancements to ML Recommendations for Resource Groups in Microsegmentation",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-10-09"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-10-09"
+    }
+   ],
+   "first_deployed": "2026-10-09",
+   "last_deployed": "2026-10-09",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-10-09&id=1546190",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The following enhancements have been made to the machine learning (ML) Recommendations for Resource Groups page for Microsegmentation in the Zscaler Admin Console: ML-recommended resource groups are named based on the Dynamic Membership criteria (e.g., ML-RG-DEV-US-EAST-1). This replaces the previo…"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1546750",
+   "entry_id": "1546750",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Adaptive Traffic Steering",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-10-09"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-10-09"
+    }
+   ],
+   "first_deployed": "2026-10-09",
+   "last_deployed": "2026-10-09",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-10-09&id=1546750",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Adaptive Traffic Steering automatically redirects application traffic to healthier network paths when network degradation affects connectivity or performance. This helps maintain application availability and minimize service disruptions caused by network congestion, packet loss, increased latency,…"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1543208",
+   "entry_id": "1543208",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "ZPA API Support for Policy Groups",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-10-05"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-10-05"
+    }
+   ],
+   "first_deployed": "2026-10-05",
+   "last_deployed": "2026-10-05",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-10-05&id=1543208",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The Private Access (ZPA) API includes the following endpoints to extend programmatic access to various Private Access features and functionalities: Policy Groups Policy Group Rules Policy Group Sets After global rules and policy groups are enabled, the legacy access policy ZPA API calls are not sup…"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1538925",
+   "entry_id": "1538925",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Support for Business Continuity Updates",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-10-05"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-10-05"
+    }
+   ],
+   "first_deployed": "2026-10-05",
+   "last_deployed": "2026-10-05",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-10-05&id=1538925",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "An update was released to support a centralized analytics view on the Insights page that gives organizations complete visibility into the health and performance of their Business Continuity operations across their entire tenants. You can also download reports for evidence of firedrill execution to…"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1539569",
+   "entry_id": "1539569",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Business Continuity Insights",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-10-05"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-10-05"
+    }
+   ],
+   "first_deployed": "2026-10-05",
+   "last_deployed": "2026-10-05",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-10-05&id=1539569",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "A new Usage page is available in the Zscaler Admin Console to provide insights into Private Access (ZPA) Business Continuity configurations and Private Cloud Controller data. You can select a time range to view counts and trends for users, Private Service Edges, Private Cloud Controllers, and App C…"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1547030",
+   "entry_id": "1547030",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Zscaler DNS Record Generator Tool Support for ZPA Business Continuity Cloud",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-09-30"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-09-30"
+    }
+   ],
+   "first_deployed": "2026-09-30",
+   "last_deployed": "2026-09-30",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-09-30&id=1547030",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "You can generate signed and unsigned DNS TXT records with the Zscaler DNS Record Generator for ZPA Business Continuity Cloud. To learn more, see Understanding and Installing the Zscaler DNS Record Generator and Creating DNS TXT Records."
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1541740",
+   "entry_id": "1541740",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Support for VPN (For Legacy Apps) Notifications",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-09-30"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-09-30"
+    }
+   ],
+   "first_deployed": "2026-09-30",
+   "last_deployed": "2026-09-30",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-09-30&id=1541740",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "You can select VPN (for Legacy Apps) when adding a notification event. This allows you to receive targeted alerts for events related to legacy application VPNs, helping you monitor service health more effectively. See image. To learn more, see Configuring Notifications."
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1541695",
+   "entry_id": "1541695",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Notification Service Updates for VPN (for Legacy Apps)",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-09-30"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-09-30"
+    }
+   ],
+   "first_deployed": "2026-09-30",
+   "last_deployed": "2026-09-30",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-09-30&id=1541695",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The Notifications service supports Network Connector and VPN Service Edge notifications for the VPN (for Legacy Apps) category for the following Border Gateway Protocol (BGP) events: Established peers count dropped: Indicates when the total number of active, established BGP sessions falls below a s…"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1541414",
+   "entry_id": "1541414",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "VPN (for Legacy Apps) Diagnostics",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-09-25"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-09-25"
+    }
+   ],
+   "first_deployed": "2026-09-25",
+   "last_deployed": "2026-09-25",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-09-25&id=1541414",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "An update was released to support a Crypto Ping command for VPN Service Edge to help you troubleshoot connectivity issues. To learn more, see Crypto Ping Command for Troubleshooting VPN Sessions."
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1546089",
+   "entry_id": "1546089",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Crypto Ping Command for Troubleshooting VPN Sessions",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-09-25"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-09-25"
+    }
+   ],
+   "first_deployed": "2026-09-25",
+   "last_deployed": "2026-09-25",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-09-25&id=1546089",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "A new Crypto Ping command is available to enhance troubleshooting capabilities for VPN sessions. This diagnostic tool allows you to directly verify the health and connectivity of encrypted tunnels between the VPN Service Edge and Network Connector. See image. To learn more, see Configuring VPN Diag…"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1546759",
+   "entry_id": "1546759",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Updates to ZPA API",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-09-16"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-09-16"
+    }
+   ],
+   "first_deployed": "2026-09-16",
+   "last_deployed": "2026-09-16",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-09-16&id=1546759",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The Private Access (ZPA) API is accessible via OneAPI and via legacy API endpoints. The following new endpoints extend programmatic access to various ZPA features and functionalities: AI-Powered Recommendations Border Gateway Protocol (BGP) Configurations Business Continuity IP Address Objects Netw…"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1540126",
+   "entry_id": "1540126",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "VPN Service Edge Notification Support",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-06-24"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-06-24"
+    }
+   ],
+   "first_deployed": "2026-06-24",
+   "last_deployed": "2026-06-24",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-06-24&id=1540126",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The Notifications service supports VPN Service Edges for the following events: Usage Metrics: CPU Exceeded Limit Disk Space Exceeded Limit File Descriptors Exhausted Source Port Consumption Exhausted System Memory Exceeded Limit VPN (for Legacy Apps): BGP Established Peers Count Dropped BGP Network…"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1543196",
+   "entry_id": "1543196",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "VPN Service Edge Notification Events",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-06-24"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-06-24"
+    }
+   ],
+   "first_deployed": "2026-06-24",
+   "last_deployed": "2026-06-24",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-06-24&id=1543196",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "VPN Service Edge notification events are available for Usage Metrics (i.e., Memory, CPU, Disk Space) and VPN (for Legacy Apps) (BGP-related events) categories. To learn more, see VPN for Legacy Apps Notification Support. See image."
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1541354",
+   "entry_id": "1541354",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "VPN (For Legacy Apps) Diagnostics",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-06-24"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-06-24"
+    }
+   ],
+   "first_deployed": "2026-06-24",
+   "last_deployed": "2026-06-24",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-06-24&id=1541354",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "A new VPN (for Legacy Apps) event type related to redundancy-capable VPN Service Edge traffic was added. To learn more, see VPN Service Edge Notification Support."
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1541111",
+   "entry_id": "1541111",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Support for Filtering VPN Service Edge Events",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-06-24"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-06-24"
+    }
+   ],
+   "first_deployed": "2026-06-24",
+   "last_deployed": "2026-06-24",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-06-24&id=1541111",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Support for filtering VPN Service Edge events by name is available. See image. To learn more, see VPN Service Edge Notification Support."
+  }
+ ]
+}

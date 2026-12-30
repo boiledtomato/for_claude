@@ -1,0 +1,198 @@
+{
+ "api_version": "1.0",
+ "product": {
+  "id": "zdx",
+  "name": "ZDX (Digital Experience)"
+ },
+ "total": 6,
+ "returned": 6,
+ "last_deployed": "2026-12-01",
+ "entries": [
+  {
+   "id": "/zdx/release-upgrade-summary-2026#1547133",
+   "entry_id": "1547133",
+   "product": "zdx",
+   "product_name": "ZDX (Digital Experience)",
+   "title": "Auto-Deploy ZDX Wizard",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zdxcloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zdxcloud.net",
+     "target_id": "2606",
+     "date": "2026-12-01"
+    }
+   ],
+   "first_deployed": "2026-12-01",
+   "last_deployed": "2026-12-01",
+   "late": true,
+   "url": "https://help.zscaler.com/zdx/release-upgrade-summary-2026?applicable_category=zdxcloud.net&deployment_date=2026-12-01&id=1547133",
+   "source_page": {
+    "path": "/zdx/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "For first-time Digital Experience (ZDX) admins, you can deploy ZDX in a wizard to start monitoring applications and their Digital Experience if you: Have never deployed ZDX. Have ZDX Standard subscription. Access the Auto-Deploy ZDX Wizard in the Zscaler Admin Console from the following locations:…"
+  },
+  {
+   "id": "/zdx/release-upgrade-summary-2026#1543100",
+   "entry_id": "1543100",
+   "product": "zdx",
+   "product_name": "ZDX (Digital Experience)",
+   "title": "Remediation Settings Enhancement",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zdxcloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zdxcloud.net",
+     "target_id": "2606",
+     "date": "2026-11-30"
+    }
+   ],
+   "first_deployed": "2026-11-30",
+   "last_deployed": "2026-11-30",
+   "late": true,
+   "url": "https://help.zscaler.com/zdx/release-upgrade-summary-2026?applicable_category=zdxcloud.net&deployment_date=2026-11-30&id=1543100",
+   "source_page": {
+    "path": "/zdx/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Configure the Remediation Settings to check the PowerShell Execution Policy based on strictness level. See image. To learn more, see Configuring Remediation Settings."
+  },
+  {
+   "id": "/zdx/release-upgrade-summary-2026#1541033",
+   "entry_id": "1541033",
+   "product": "zdx",
+   "product_name": "ZDX (Digital Experience)",
+   "title": "Capabilities in the Device Details",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zdxcloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zdxcloud.net",
+     "target_id": "2606",
+     "date": "2026-11-18"
+    }
+   ],
+   "first_deployed": "2026-11-18",
+   "last_deployed": "2026-11-18",
+   "late": true,
+   "url": "https://help.zscaler.com/zdx/release-upgrade-summary-2026?applicable_category=zdxcloud.net&deployment_date=2026-11-18&id=1541033",
+   "source_page": {
+    "path": "/zdx/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "View the Zscaler Client Connector and ZDX Module versions for specific features on the Capabilities tab of the Device Details. See image. To learn more, see Evaluating User Details."
+  },
+  {
+   "id": "/zdx/release-upgrade-summary-2026#1547141",
+   "entry_id": "1547141",
+   "product": "zdx",
+   "product_name": "ZDX (Digital Experience)",
+   "title": "Additional Predefined Applications",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zdxcloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zdxcloud.net",
+     "target_id": "2606",
+     "date": "2026-11-18"
+    }
+   ],
+   "first_deployed": "2026-11-18",
+   "last_deployed": "2026-11-18",
+   "late": true,
+   "url": "https://help.zscaler.com/zdx/release-upgrade-summary-2026?applicable_category=zdxcloud.net&deployment_date=2026-11-18&id=1547141",
+   "source_page": {
+    "path": "/zdx/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The following applications are being added as Predefined Applications: ChatGPT Claude Google Docs Google Drive Gemini Gmail Google Account Google Meet Google Meet Lens Microsoft Copilot Network App Slack To learn more, see Predefined Applications for ZDX."
+  },
+  {
+   "id": "/zdx/release-upgrade-summary-2026#1542980",
+   "entry_id": "1542980",
+   "product": "zdx",
+   "product_name": "ZDX (Digital Experience)",
+   "title": "VIP Tag",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zdxcloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zdxcloud.net",
+     "target_id": "2606",
+     "date": "2026-10-19"
+    }
+   ],
+   "first_deployed": "2026-10-19",
+   "last_deployed": "2026-10-19",
+   "late": true,
+   "url": "https://help.zscaler.com/zdx/release-upgrade-summary-2026?applicable_category=zdxcloud.net&deployment_date=2026-10-19&id=1542980",
+   "source_page": {
+    "path": "/zdx/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Tag a user or user group as a Very Important Person (VIP) to organize and filter for high-impact users. See image. Filter for VIPs in dashboards or overviews to monitor their Digital Experience. See image. To learn more, see Tagging Users as VIP Users."
+  },
+  {
+   "id": "/zdx/release-upgrade-summary-2026#1546046",
+   "entry_id": "1546046",
+   "product": "zdx",
+   "product_name": "ZDX (Digital Experience)",
+   "title": "Real User Monitoring Enhancements",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zdxcloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zdxcloud.net",
+     "target_id": "2606",
+     "date": "2026-09-28"
+    }
+   ],
+   "first_deployed": "2026-09-28",
+   "last_deployed": "2026-09-28",
+   "late": true,
+   "url": "https://help.zscaler.com/zdx/release-upgrade-summary-2026?applicable_category=zdxcloud.net&deployment_date=2026-09-28&id=1546046",
+   "source_page": {
+    "path": "/zdx/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Real User Monitoring (RUM) includes the following enhancements: Support for Single-Page Applications (SPAs). See image. For the Waterfall Analysis page: View route changes and interactions in the User Page Load / Navigation / Interaction Summary (previously called User Page Load Time Summary). Addi…"
+  }
+ ]
+}

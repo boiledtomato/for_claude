@@ -1,0 +1,105 @@
+{
+ "api_version": "1.0",
+ "product": {
+  "id": "zero-trust-branch",
+  "name": "Zero Trust Branch"
+ },
+ "total": 3,
+ "returned": 3,
+ "last_deployed": "2026-12-03",
+ "entries": [
+  {
+   "id": "/zero-trust-branch/release-upgrade-summary-2026#1547383",
+   "entry_id": "1547383",
+   "product": "zero-trust-branch",
+   "product_name": "Zero Trust Branch",
+   "title": "Zero Trust Branch 8.3.0",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "goairgap.com"
+   ],
+   "deployments": [
+    {
+     "target": "goairgap.com",
+     "target_id": "10061",
+     "date": "2026-12-03"
+    }
+   ],
+   "first_deployed": "2026-12-03",
+   "last_deployed": "2026-12-03",
+   "late": true,
+   "url": "https://help.zscaler.com/zero-trust-branch/release-upgrade-summary-2026?applicable_category=goairgap.com&deployment_date=2026-12-03&id=1547383",
+   "source_page": {
+    "path": "/zero-trust-branch/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "New Features and Enhancements The following enhancements were added as part of the Zero Trust Branch 8.3.0 release: SD-WAN Policy-Based NAT Added support for policy-based NAT. For any forwarding policy using a WAN interface as the egress, admins can choose SNAT or No NAT, and configure the outgoing…"
+  },
+  {
+   "id": "/zero-trust-branch/release-upgrade-summary-2026#1547265",
+   "entry_id": "1547265",
+   "product": "zero-trust-branch",
+   "product_name": "Zero Trust Branch",
+   "title": "Zero Trust Branch 8.1.2-P2a",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "goairgap.com"
+   ],
+   "deployments": [
+    {
+     "target": "goairgap.com",
+     "target_id": "10061",
+     "date": "2026-11-13"
+    }
+   ],
+   "first_deployed": "2026-11-13",
+   "last_deployed": "2026-11-13",
+   "late": true,
+   "url": "https://help.zscaler.com/zero-trust-branch/release-upgrade-summary-2026?applicable_category=goairgap.com&deployment_date=2026-11-13&id=1547265",
+   "source_page": {
+    "path": "/zero-trust-branch/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "New Features and Enhancements The following enhancements were added as part of the Zero Trust Branch 8.1.2-P2a release: Optimized Load Balancing between Private Access Cloud and App Connectors Added more entropy information from Zero Trust Branch appliances, enabling Private Access (ZPA) cloud to s…"
+  },
+  {
+   "id": "/zero-trust-branch/release-upgrade-summary-2026#1547327",
+   "entry_id": "1547327",
+   "product": "zero-trust-branch",
+   "product_name": "Zero Trust Branch",
+   "title": "Zero Trust Branch 8.0.8-P5d",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "goairgap.com"
+   ],
+   "deployments": [
+    {
+     "target": "goairgap.com",
+     "target_id": "10061",
+     "date": "2026-11-11"
+    }
+   ],
+   "first_deployed": "2026-11-11",
+   "last_deployed": "2026-11-11",
+   "late": true,
+   "url": "https://help.zscaler.com/zero-trust-branch/release-upgrade-summary-2026?applicable_category=goairgap.com&deployment_date=2026-11-11&id=1547327",
+   "source_page": {
+    "path": "/zero-trust-branch/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Resolved Issues The following appliance issues were resolved as part of the Zero Trust Branch 8.0.8-P5d release: Fixed an issue where IPSec tunnels were deleted after a complete WAN outage where the network poller had previously crashed or restarted. Configuration retention of the last-known good I…"
+  }
+ ]
+}

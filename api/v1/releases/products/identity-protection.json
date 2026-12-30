@@ -1,0 +1,74 @@
+{
+ "api_version": "1.0",
+ "product": {
+  "id": "identity-protection",
+  "name": "Identity Protection"
+ },
+ "total": 2,
+ "returned": 2,
+ "last_deployed": "2026-11-02",
+ "entries": [
+  {
+   "id": "/identity-protection/release-upgrade-summary-2026#1541984",
+   "entry_id": "1541984",
+   "product": "identity-protection",
+   "product_name": "Identity Protection",
+   "title": "Playbooks",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "app.avalor.io"
+   ],
+   "deployments": [
+    {
+     "target": "app.avalor.io",
+     "target_id": "12352",
+     "date": "2026-11-02"
+    }
+   ],
+   "first_deployed": "2026-11-02",
+   "last_deployed": "2026-11-02",
+   "late": true,
+   "url": "https://help.zscaler.com/identity-protection/release-upgrade-summary-2026?applicable_category=app.avalor.io&deployment_date=2026-11-02&id=1541984",
+   "source_page": {
+    "path": "/identity-protection/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Identity Protection includes playbooks as part of its Security Orchestration, Automation, and Response (SOAR) capability. You can configure a sequence of automated remediation actions for entities such as users and identity findings, including enabling multi-factor authentication (MFA), clearing us…"
+  },
+  {
+   "id": "/identity-protection/release-upgrade-summary-2026#1543177",
+   "entry_id": "1543177",
+   "product": "identity-protection",
+   "product_name": "Identity Protection",
+   "title": "Automation Rules",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "app.avalor.io"
+   ],
+   "deployments": [
+    {
+     "target": "app.avalor.io",
+     "target_id": "12352",
+     "date": "2026-11-02"
+    }
+   ],
+   "first_deployed": "2026-11-02",
+   "last_deployed": "2026-11-02",
+   "late": true,
+   "url": "https://help.zscaler.com/identity-protection/release-upgrade-summary-2026?applicable_category=app.avalor.io&deployment_date=2026-11-02&id=1543177",
+   "source_page": {
+    "path": "/identity-protection/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Identity Protection includes automation rules as part of its Security Orchestration, Automation, and Response (SOAR) capability. Automation rules automatically trigger the appropriate playbook based on specific conditions, including event severity, entity types such as users and identity findings,…"
+  }
+ ]
+}

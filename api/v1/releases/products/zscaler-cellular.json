@@ -1,0 +1,43 @@
+{
+ "api_version": "1.0",
+ "product": {
+  "id": "zscaler-cellular",
+  "name": "Zscaler Cellular"
+ },
+ "total": 1,
+ "returned": 1,
+ "last_deployed": "2026-06-01",
+ "entries": [
+  {
+   "id": "/zscaler-cellular/release-upgrade-summary-2026#1547062",
+   "entry_id": "1547062",
+   "product": "zscaler-cellular",
+   "product_name": "Zscaler Cellular",
+   "title": "Zscaler Cellular API",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "admin.ztsim.com"
+   ],
+   "deployments": [
+    {
+     "target": "admin.ztsim.com",
+     "target_id": "10461",
+     "date": "2026-06-01"
+    }
+   ],
+   "first_deployed": "2026-06-01",
+   "last_deployed": "2026-06-01",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-cellular/release-upgrade-summary-2026?applicable_category=admin.ztsim.com&deployment_date=2026-06-01&id=1547062",
+   "source_page": {
+    "path": "/zscaler-cellular/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Zscaler Cellular supports the use of APIs that give you programmatic access to various Zscaler Cellular features and functionalities. The Zscaler Cellular API is accessible via OneAPI. The following API endpoints have been introduced to support Zscaler Cellular configurations: Anomaly Policies Audi…"
+  }
+ ]
+}

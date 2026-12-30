@@ -1,0 +1,688 @@
+{
+ "version": "https://jsonfeed.org/version/1.1",
+ "title": "Zscaler Release Notes",
+ "description": "Every Zscaler service's release notes, with the date each feature reached each cloud.",
+ "items": [
+  {
+   "id": "/uvm/release-upgrade-summary-2026#1548118",
+   "url": "https://help.zscaler.com/uvm/release-upgrade-summary-2026?applicable_category=app.avalor.io&deployment_date=2026-12-22&id=1548118",
+   "title": "[Unified Vulnerability Management] Enhancement to Filter Validation",
+   "content_text": "The Agentic Security Operations Platform validates that filters and content permissions can be applied to displayed data (e.g., a report, dashboard widget, or entity page). If a filter or content permission can't be applied, an error message is displayed that identifies the cause and indicates how…",
+   "tags": [
+    "Unified Vulnerability Management",
+    "available",
+    "app.avalor.io"
+   ],
+   "date_published": "2026-12-22T00:00:00Z"
+  },
+  {
+   "id": "/aem/release-upgrade-summary-2026#1548119",
+   "url": "https://help.zscaler.com/aem/release-upgrade-summary-2026?applicable_category=app.avalor.io&deployment_date=2026-12-22&id=1548119",
+   "title": "[Asset Exposure Management] Enhancement to Filter Validation",
+   "content_text": "The Agentic Security Operations Platform validates that filters and content permissions can be applied to displayed data (e.g., a report, dashboard widget, or entity page). If a filter or content permission can't be applied, an error message is displayed that identifies the cause and indicates how…",
+   "tags": [
+    "Asset Exposure Management",
+    "available",
+    "app.avalor.io"
+   ],
+   "date_published": "2026-12-22T00:00:00Z"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1548165",
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=macOS&deployment_date=2026-12-21&id=1548165",
+   "title": "[ZCC (Client Connector)] Zscaler Client Connector 5.0.0.1057 Enhancements and Fixes",
+   "content_text": "Updates status messages and notifications in Zscaler Client Connector in the Modern UI to make them clearer and more actionable. Fixes an issue where Zscaler Client Connector was not re-enabling Strict Enforcement after logging out of the app, requiring a device restart. Fixes an issue where Zscale…",
+   "tags": [
+    "ZCC (Client Connector)",
+    "available",
+    "macOS"
+   ],
+   "date_published": "2026-12-21T00:00:00Z"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1548167",
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=macOS&deployment_date=2026-12-21&id=1548167",
+   "title": "[ZCC (Client Connector)] Zscaler Client Connector 4.8.0.325 Enhancements and Fixes",
+   "content_text": "Fixes an issue where Zscaler Client Connector could become unresponsive and disconnect from Private Access when checking whether a device was domain-joined when route-based interception was enabled. Fixes an issue where retrieving the Digital Experience service status in the Zscaler Client Connecto…",
+   "tags": [
+    "ZCC (Client Connector)",
+    "available",
+    "macOS"
+   ],
+   "date_published": "2026-12-21T00:00:00Z"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1548168",
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=macOS&deployment_date=2026-12-21&id=1548168",
+   "title": "[ZCC (Client Connector)] Zscaler Client Connector 4.7.0.414 Enhancements and Fixes",
+   "content_text": "Fixes an issue where Zscaler Client Connector could become unresponsive and disconnect from Private Access when checking whether a device was domain-joined when route-based interception was enabled. Fixes an issue where retrieving the Digital Experience service status in the Zscaler Client Connecto…",
+   "tags": [
+    "ZCC (Client Connector)",
+    "available",
+    "macOS"
+   ],
+   "date_published": "2026-12-21T00:00:00Z"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1548169",
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=macOS&deployment_date=2026-12-21&id=1548169",
+   "title": "[ZCC (Client Connector)] Zscaler Client Connector 4.5.2.406 Enhancements and Fixes",
+   "content_text": "Fixes an issue where Zscaler Client Connector could become unresponsive and disconnect from Private Access when checking whether a device was domain-joined when route-based interception was enabled. Fixes an issue where retrieving the Digital Experience service status in the Zscaler Client Connecto…",
+   "tags": [
+    "ZCC (Client Connector)",
+    "available",
+    "macOS"
+   ],
+   "date_published": "2026-12-21T00:00:00Z"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1548166",
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=macOS&deployment_date=2026-12-21&id=1548166",
+   "title": "[ZCC (Client Connector)] Zscaler Client Connector 4.10.0.86 Enhancements and Fixes",
+   "content_text": "Fixes an issue where Zscaler Client Connector could become unresponsive and disconnect from Private Access when checking whether a device was domain-joined when route-based interception was enabled. Fixes an issue where retrieving the Digital Experience service status in the Zscaler Client Connecto…",
+   "tags": [
+    "ZCC (Client Connector)",
+    "available",
+    "macOS"
+   ],
+   "date_published": "2026-12-21T00:00:00Z"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1548198",
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Windows&deployment_date=2026-12-18&id=1548198",
+   "title": "[ZCC (Client Connector)] Zscaler Client Connector 5.0.0.1405 Enhancements and Fixes",
+   "content_text": "Supports automatic installation of the endpoint software used with Endpoint AI Security through Zscaler Client Connector for Authentication Service users. To learn more, contact your Zscaler Account team. Fixes an issue where Zscaler Client Connector sent repeated device update API requests to the…",
+   "tags": [
+    "ZCC (Client Connector)",
+    "available",
+    "Windows"
+   ],
+   "date_published": "2026-12-18T00:00:00Z"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1548237",
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Windows&deployment_date=2026-12-18&id=1548237",
+   "title": "[ZCC (Client Connector)] Zscaler Client Connector 4.9.0.586 Enhancements and Fixes",
+   "content_text": "Fixes an issue where Zscaler Client Connector sent repeated device update API requests to the Authentication Service for multiple VDI clones signed in with the same user account. Fixes an issue where, after users reauthenticated to Private Access while in Business Continuity mode, Zscaler Client Co…",
+   "tags": [
+    "ZCC (Client Connector)",
+    "available",
+    "Windows"
+   ],
+   "date_published": "2026-12-18T00:00:00Z"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1548238",
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Windows&deployment_date=2026-12-18&id=1548238",
+   "title": "[ZCC (Client Connector)] Zscaler Client Connector 4.8.0.367 Enhancements and Fixes",
+   "content_text": "Fixes an issue where Zscaler Client Connector sent repeated device update API requests to the Authentication Service for multiple VDI clones signed in with the same user account. Fixes an issue where, after users reauthenticated to Private Access while in Business Continuity mode, Zscaler Client Co…",
+   "tags": [
+    "ZCC (Client Connector)",
+    "available",
+    "Windows"
+   ],
+   "date_published": "2026-12-18T00:00:00Z"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1548239",
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Windows&deployment_date=2026-12-18&id=1548239",
+   "title": "[ZCC (Client Connector)] Zscaler Client Connector 4.7.0.412 Enhancements and Fixes",
+   "content_text": "Fixes an issue where Zscaler Client Connector sent repeated device update API requests to the Authentication Service for multiple VDI clones signed in with the same user account.",
+   "tags": [
+    "ZCC (Client Connector)",
+    "available",
+    "Windows"
+   ],
+   "date_published": "2026-12-18T00:00:00Z"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1548236",
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Windows&deployment_date=2026-12-18&id=1548236",
+   "title": "[ZCC (Client Connector)] Zscaler Client Connector 4.10.0.566 Enhancements and Fixes",
+   "content_text": "Supports automatic installation of the endpoint software used with Endpoint AI Security through Zscaler Client Connector for Authentication Service users. To learn more, contact your Zscaler Account team. Fixes an issue where Zscaler Client Connector sent repeated device update API requests to the…",
+   "tags": [
+    "ZCC (Client Connector)",
+    "available",
+    "Windows"
+   ],
+   "date_published": "2026-12-18T00:00:00Z"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1548261",
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscloud.net&deployment_date=2026-12-18&id=1548261",
+   "title": "[ZIA (Internet & SaaS)] PQC Readiness Visibility in Shadow IT Report",
+   "content_text": "The Shadow IT Report shows the Post-Quantum Cryptography (PQC) readiness of each application under the PQC Ready column. See image. To learn more, see About the Shadow IT Report.",
+   "tags": [
+    "ZIA (Internet & SaaS)",
+    "available",
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "date_published": "2026-12-18T00:00:00Z"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1546721",
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscalerthree.net&deployment_date=2026-12-18&id=1546721",
+   "title": "[ZIA (Internet & SaaS)] DLP and Malware Support for Claude",
+   "content_text": "You can create DLP and Malware Scanning policies for Claude under the Gen AI category. To onboard your Claude application, go to Data Security > DSPM > SaaS Application Tenants, then click Add and choose Claude as a tenant. See image. To create DLP policies, go to Data Security > DSPM > SaaS DLP >…",
+   "tags": [
+    "ZIA (Internet & SaaS)",
+    "available",
+    "zscaler.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "date_published": "2026-12-18T00:00:00Z"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1547830",
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscalerthree.net&deployment_date=2026-12-18&id=1547830",
+   "title": "[ZIA (Internet & SaaS)] Advanced SaaS Security Posture Management Support for Zoho",
+   "content_text": "You can configure Advanced SaaS Security Posture Management (SSPM) for Zoho tenants. Select the SSPM Scan checkbox when onboarding a tenant to enable the Advanced SSPM scan capability for the specific tenant. See image. The SSPM Scan checkbox is available only when you have Advanced SSPM enabled fo…",
+   "tags": [
+    "ZIA (Internet & SaaS)",
+    "available",
+    "zscaler.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "date_published": "2026-12-18T00:00:00Z"
+  },
+  {
+   "id": "/microsegmentation/release-upgrade-summary-2026#1547964",
+   "url": "https://help.zscaler.com/microsegmentation/release-upgrade-summary-2026?applicable_category=Microsegmentation&deployment_date=2026-12-18&id=1547964",
+   "title": "[Microsegmentation] Microsegmentation Agent Health Reporting",
+   "content_text": "Microsegmentation has added agent health reporting to the Agents page in the Zscaler Admin Console, enabling you to identify unhealthy agents and troubleshoot issues (e.g., a connection to the Agent Controller is down, or a subsystem is degraded). As part of the reporting, the following components…",
+   "tags": [
+    "Microsegmentation",
+    "available",
+    "Microsegmentation"
+   ],
+   "date_published": "2026-12-18T00:00:00Z"
+  },
+  {
+   "id": "/microsegmentation/release-upgrade-summary-2026#1547872",
+   "url": "https://help.zscaler.com/microsegmentation/release-upgrade-summary-2026?applicable_category=Microsegmentation&deployment_date=2026-12-18&id=1547872",
+   "title": "[Microsegmentation] ML Tag Recommendations for Clients",
+   "content_text": "Microsegmentation supports machine learning (ML) tag recommendations for clients, derived from the existing server-side recommendations. The ML Tag Recommendations page shows which applications from the Application Catalog have been detected running on resources (i.e., servers) and which resources…",
+   "tags": [
+    "Microsegmentation",
+    "available",
+    "Microsegmentation"
+   ],
+   "date_published": "2026-12-18T00:00:00Z"
+  },
+  {
+   "id": "/microsegmentation/release-upgrade-summary-2026#1547335",
+   "url": "https://help.zscaler.com/microsegmentation/release-upgrade-summary-2026?applicable_category=Microsegmentation&deployment_date=2026-12-18&id=1547335",
+   "title": "[Microsegmentation] Link-Local and Service Discovery Multicast Traffic Handling",
+   "content_text": "System resource groups in Microsegmentation have been updated to include IPv6 addresses. With this update, IPv6 traffic is subject to perimeter policy enforcement (i.e., Inbound Block, Outbound Block, and Internal Allow), reaching parity with IPv4 traffic. Additionally, the Microsegmentation agent…",
+   "tags": [
+    "Microsegmentation",
+    "available",
+    "Microsegmentation"
+   ],
+   "date_published": "2026-12-18T00:00:00Z"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1548072",
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=iOS&deployment_date=2026-12-17&id=1548072",
+   "title": "[ZCC (Client Connector)] Zscaler Client Connector 5.0.5 Enhancements and Fixes",
+   "content_text": "Fixes an issue that caused Microsoft Teams calls to drop when Private Access reconnected after sleep or wake because Zscaler Client Connector applied the tunnel network settings twice, briefly disrupting the tunnel.",
+   "tags": [
+    "ZCC (Client Connector)",
+    "available",
+    "iOS"
+   ],
+   "date_published": "2026-12-17T00:00:00Z"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1546627",
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-12-17&id=1546627",
+   "title": "[ZPA (Private Access)] Smart Card Authentication in Isolation",
+   "content_text": "Zero Trust Browser provides the Authentication Bridge capability so that users can authenticate via smart card (YubiKey) to securely access web applications from managed or unmanaged devices during an isolation session. Using the Authentication Bridge requires deploying the Zero Trust Browser Exten…",
+   "tags": [
+    "ZPA (Private Access)",
+    "available",
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "date_published": "2026-12-17T00:00:00Z"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1547366",
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-12-17&id=1547366",
+   "title": "[ZPA (Private Access)] Federation Usage Insights",
+   "content_text": "View or download federated users or federated applications accessed over a period of 12 months for your Business-to-Business (B2B) Federation partners. See image. To learn more, see Viewing Federation Usage.",
+   "tags": [
+    "ZPA (Private Access)",
+    "limited",
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "date_published": "2026-12-17T00:00:00Z"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1542180",
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-12-16&id=1542180",
+   "title": "[ZPA (Private Access)] Sticky Cache Settings",
+   "content_text": "You can configure how Private Access (ZPA) maintains sticky cache for application segments when directing traffic to App Connectors. Sticky cache settings let you control the primary identifier used for stickiness and how application destinations are grouped. These settings provide greater control…",
+   "tags": [
+    "ZPA (Private Access)",
+    "limited",
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "date_published": "2026-12-16T00:00:00Z"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1548100",
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-12-16&id=1548100",
+   "title": "[ZPA (Private Access)] Manager Software Updates",
+   "content_text": "A recommended update was released that includes updated App Connector and Private Service Edge for Private Access (ZPA) RPM packages for Red Hat Enterprise Linux 8.x and 9.x, and Private Cloud Controller and Network Connector RPM packages for Red Hat Enterprise Linux 9.x. You can download the Manag…",
+   "tags": [
+    "ZPA (Private Access)",
+    "available",
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "date_published": "2026-12-16T00:00:00Z"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1547977",
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscalerthree.net&deployment_date=2026-12-16&id=1547977",
+   "title": "[ZIA (Internet & SaaS)] Support for User Offboarding",
+   "content_text": "The User Offboarding feature helps reduce the risk of losing important documents or exposing sensitive information when an employee leaves the organization. It provides a structured process to manage shared access and transfer ownership of the departing employee’s documents. Currently, this feature…",
+   "tags": [
+    "ZIA (Internet & SaaS)",
+    "available",
+    "zscaler.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "date_published": "2026-12-16T00:00:00Z"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1542900",
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscloud.net&deployment_date=2026-12-16&id=1542900",
+   "title": "[ZIA (Internet & SaaS)] Support for Browser Extensions in Isolation for Internet & SaaS",
+   "content_text": "Zero Trust Browser supports the use of browser extensions, such as Okta Browser Plugin, 1Password, and Grammarly, during an isolation session. Administrators can enable browser extensions for users when configuring isolation profiles for Internet & SaaS (ZIA) in the Zscaler Admin Console. Admins ca…",
+   "tags": [
+    "ZIA (Internet & SaaS)",
+    "available",
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "date_published": "2026-12-16T00:00:00Z"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1547804",
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscalerthree.net&deployment_date=2026-12-16&id=1547804",
+   "title": "[ZIA (Internet & SaaS)] Password-Protected File Types in DLP Policies",
+   "content_text": "The Data Loss Prevention (DLP) policies for Inline, Email, and Data at Rest Scanning now support the Password-Protected/Encrypted criterion for file types. DLP Policies The Password-Protected/Encrypted criterion is applicable for the following file types: 7-Zip (.7z) RAR (.rar) ZIP (.zip) Zipx File…",
+   "tags": [
+    "ZIA (Internet & SaaS)",
+    "available",
+    "zscaler.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "date_published": "2026-12-16T00:00:00Z"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1547835",
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscalerthree.net&deployment_date=2026-12-16&id=1547835",
+   "title": "[ZIA (Internet & SaaS)] Metered API Labeling Support for Microsoft OneDrive and SharePoint",
+   "content_text": "You can override an existing lower-priority MIP label to a higher-priority MIP label or vice versa with the Metered APIs for Labeling support. To enable this, onboard your OneDrive and SharePoint tenants with the Metered APIs for Labeling option. See image. Further, create policies with the action,…",
+   "tags": [
+    "ZIA (Internet & SaaS)",
+    "available",
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "date_published": "2026-12-16T00:00:00Z"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1547831",
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscalerthree.net&deployment_date=2026-12-16&id=1547831",
+   "title": "[ZIA (Internet & SaaS)] Filter SaaS Security Insights Logs for Deleted Activity",
+   "content_text": "The Is Deleted filter is added to SaaS Security Insights Logs to help filter transactions associated with the Delete activity. See image. To learn more, see Understanding the Assets Report: Assets with Incidents, About the Activities Report, and About SaaS Security Insights Logs.",
+   "tags": [
+    "ZIA (Internet & SaaS)",
+    "available",
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "date_published": "2026-12-16T00:00:00Z"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1547799",
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscalerthree.net&deployment_date=2026-12-16&id=1547799",
+   "title": "[ZIA (Internet & SaaS)] Expanded File Type Support for File Type Control & Data Loss Prevention (DLP)",
+   "content_text": "The following predefined file types have been added to File Type Control and Data Loss Prevention (DLP) policies for Inline, Endpoint, Outbound Email, and Data at Rest Scanning: ABAP Behavior Definition Language (.abdl) ABAP Core Data Services (CDS) (.acds) ABAP Source Code (.abap) ASP.NET Web Sour…",
+   "tags": [
+    "ZIA (Internet & SaaS)",
+    "available",
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "date_published": "2026-12-16T00:00:00Z"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1547077",
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscalerthree.net&deployment_date=2026-12-16&id=1547077",
+   "title": "[ZIA (Internet & SaaS)] Enhancement to EUN Templates for End User Notifications",
+   "content_text": "Zscaler provides multiple language support for customized end user notification (EUN) messages. You can customize the Block and Caution notification messages that appear when an end user's activity triggers a Cloud App Control policy, URL Filtering rule, or File Type Control policy. English is the…",
+   "tags": [
+    "ZIA (Internet & SaaS)",
+    "available",
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "date_published": "2026-12-16T00:00:00Z"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1548096",
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscalerthree.net&deployment_date=2026-12-16&id=1548096",
+   "title": "[ZIA (Internet & SaaS)] Delivery Diagnostics and Alerting for Email DLP Insights & NSS",
+   "content_text": "Email DLP Insights is enhanced to provide monitoring and data about email error and failure events from the next-hop email gateway for Outbound Email DLP (e.g., Mimecast, Proofpoint). The following new filters and columns are added to the Email DLP Insights Logs to detect and alert for next-hop del…",
+   "tags": [
+    "ZIA (Internet & SaaS)",
+    "available",
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "date_published": "2026-12-16T00:00:00Z"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1548094",
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscloud.net&deployment_date=2026-12-16&id=1548094",
+   "title": "[ZIA (Internet & SaaS)] Bulk Update of Locations Using API",
+   "content_text": "Internet & SaaS (ZIA) API includes a new PATCH /locations/bulkUpdate endpoint that allows you to perform partial updates on up to 1,000 locations in a single request. It updates only the fields specified in the request for the specified location IDs, and all other fields remain unchanged. This endp…",
+   "tags": [
+    "ZIA (Internet & SaaS)",
+    "available",
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "date_published": "2026-12-16T00:00:00Z"
+  },
+  {
+   "id": "/secure-ai-apps-infra/release-upgrade-summary-2026#1548269",
+   "url": "https://help.zscaler.com/secure-ai-apps-infra/release-upgrade-summary-2026?applicable_category=Secure AI Apps & Infrastructure&deployment_date=2026-12-16&id=1548269",
+   "title": "[Secure AI Apps & Infrastructure] AI Guard for Apps 12/14/2026",
+   "content_text": "Maximum Prompt Size AI Guard now has the ability to block any prompt with more characters than the maximum prompt size. This stops very large prompts, such as pasted documents or code dumps, without needing a detector or policy to catch them. To learn more, see Managing Tenant Settings. Additional…",
+   "tags": [
+    "Secure AI Apps & Infrastructure",
+    "available",
+    "Secure AI Apps & Infrastructure"
+   ],
+   "date_published": "2026-12-16T00:00:00Z"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1548110",
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Linux&deployment_date=2026-12-15&id=1548110",
+   "title": "[ZCC (Client Connector)] Zscaler Client Connector 4.2.2.168 Enhancements and Fixes",
+   "content_text": "Updates Zscaler Client Connector to exclude compromised TLS intermediate certificates associated with digital certificate provider eMudhra when loading root certificates. To learn more, see the trust post. Fixes an issue that left Private Access stuck in a Connecting state after Linux devices woke…",
+   "tags": [
+    "ZCC (Client Connector)",
+    "available",
+    "Linux"
+   ],
+   "date_published": "2026-12-15T00:00:00Z"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1547903",
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscloud.net&deployment_date=2026-12-15&id=1547903",
+   "title": "[ZIA (Internet & SaaS)] Support for Custom File Types in Endpoint DLP",
+   "content_text": "You can now add user-defined file types (i.e., custom file types) when configuring the Endpoint Data Loss Prevention (DLP) policies. These custom file types are available under the User-Defined option in the File Type menu when adding or editing Endpoint DLP policies. See image. To learn more, see…",
+   "tags": [
+    "ZIA (Internet & SaaS)",
+    "available",
+    "zscaler.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "date_published": "2026-12-15T00:00:00Z"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1548114",
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Android&deployment_date=2026-12-14&id=1548114",
+   "title": "[ZCC (Client Connector)] Zscaler Client Connector 5.0.2.112 Enhancements and Fixes",
+   "content_text": "Fixes an issue that caused Zscaler Client Connector to display the error message Authentication issues blocking security services in Internet & SaaS after users updated to version 5.0.1.275 and signed in again. Fixes an issue that caused email apps on Samsung devices to stop syncing after upgrading…",
+   "tags": [
+    "ZCC (Client Connector)",
+    "available",
+    "Android"
+   ],
+   "date_published": "2026-12-14T00:00:00Z"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1548115",
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=ChromeOS&deployment_date=2026-12-14&id=1548115",
+   "title": "[ZCC (Client Connector)] Zscaler Client Connector 5.0.2.112 Enhancements and Fixes",
+   "content_text": "Fixes an issue that caused Zscaler Client Connector to display the error message Authentication issues blocking security services in Internet & SaaS after users updated to version 5.0.1.275 and signed in again. Fixes an issue that caused email apps on Samsung devices to stop syncing after upgrading…",
+   "tags": [
+    "ZCC (Client Connector)",
+    "available",
+    "ChromeOS"
+   ],
+   "date_published": "2026-12-14T00:00:00Z"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1547347",
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscloud.net&deployment_date=2026-12-14&id=1547347",
+   "title": "[ZIA (Internet & SaaS)] Virtual Service Edge Support for KVM",
+   "content_text": "Zscaler Virtual Service Edge support is extended to KVM-based hypervisors. You can deploy Virtual Service Edges on KVM, including Red Hat OpenShift and Proxmox VE in both cluster and standalone modes. As part of this update, you can download the KVM VM image from the Virtual Service Edges page. To…",
+   "tags": [
+    "ZIA (Internet & SaaS)",
+    "available",
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "date_published": "2026-12-14T00:00:00Z"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1548162",
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscloud.net&deployment_date=2026-12-14&id=1548162",
+   "title": "[ZIA (Internet & SaaS)] Support for AI Agent Skill Files in File Type Control Policy",
+   "content_text": "The Zscaler service now supports AI agent skill files (.md) in the Other Documents category when creating rules for the File Type Control policy. See image. To learn more, see About File Type Control.",
+   "tags": [
+    "ZIA (Internet & SaaS)",
+    "available",
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "date_published": "2026-12-14T00:00:00Z"
+  },
+  {
+   "id": "/zia/zscaler-endpoint-dlp-release-summary-2026#1548092",
+   "url": "https://help.zscaler.com/zia/zscaler-endpoint-dlp-release-summary-2026?applicable_category=Windows&deployment_date=2026-12-14&id=1548092",
+   "title": "[ZIA (Internet & SaaS)] Endpoint DLP 26.11.0.43 Windows Enhancements and Fixes",
+   "content_text": "Support in Endpoint DLP for VDI multisession environments, which means that the DLP policy is enforced in shared virtual desktop deployments with multiple active users on the same host. This functionality requires Zscaler Client Connector for VDI 1.8.0.2. Support for custom file types in Endpoint D…",
+   "tags": [
+    "ZIA (Internet & SaaS)",
+    "available",
+    "Windows"
+   ],
+   "date_published": "2026-12-14T00:00:00Z"
+  },
+  {
+   "id": "/zia/zscaler-endpoint-dlp-release-summary-2026#1548093",
+   "url": "https://help.zscaler.com/zia/zscaler-endpoint-dlp-release-summary-2026?applicable_category=macOS&deployment_date=2026-12-14&id=1548093",
+   "title": "[ZIA (Internet & SaaS)] Endpoint DLP 26.11.0.1607 macOS Enhancements and Fixes",
+   "content_text": "Support for custom file types in Endpoint DLP policies, enabling administrators to define and use organization-specific file type criteria. Support for OCR inspection of images embedded in Microsoft Office documents, enabling detection of sensitive text in screenshots, scanned content, and other im…",
+   "tags": [
+    "ZIA (Internet & SaaS)",
+    "available",
+    "macOS"
+   ],
+   "date_published": "2026-12-14T00:00:00Z"
+  },
+  {
+   "id": "/secure-ai-users/release-upgrade-summary-2026#1548195",
+   "url": "https://help.zscaler.com/secure-ai-users/release-upgrade-summary-2026?applicable_category=Secure Access to AI Apps&deployment_date=2026-12-14&id=1548195",
+   "title": "[Secure Access to AI Apps] Maximum Prompt Size",
+   "content_text": "AI Guard now has the ability to block any prompt with more characters than the maximum prompt size. This stops very large prompts, such as pasted documents or code dumps, without needing a detector or policy to catch them. To learn more, see Managing Tenant Settings.",
+   "tags": [
+    "Secure Access to AI Apps",
+    "available",
+    "Secure Access to AI Apps"
+   ],
+   "date_published": "2026-12-14T00:00:00Z"
+  },
+  {
+   "id": "/secure-ai-users/release-upgrade-summary-2026#1548308",
+   "url": "https://help.zscaler.com/secure-ai-users/release-upgrade-summary-2026?applicable_category=Secure Access to AI Apps&deployment_date=2026-12-14&id=1548308",
+   "title": "[Secure Access to AI Apps] Enhancements & Bug Fixes",
+   "content_text": "The following AI Guard endpoints have been updated: proxy.zseclipse.net has been updated to proxy.prod.zsaiguard.net api.zseclipse.net has been updated to api.prod.zsaiguard.net forward.zseclipse.net has been updated to forward.prod.zsaiguard.net The zseclipse endpoints still work, but Zscaler reco…",
+   "tags": [
+    "Secure Access to AI Apps",
+    "available",
+    "Secure Access to AI Apps"
+   ],
+   "date_published": "2026-12-14T00:00:00Z"
+  },
+  {
+   "id": "/secure-ai-users/release-upgrade-summary-2026#1548309",
+   "url": "https://help.zscaler.com/secure-ai-users/release-upgrade-summary-2026?applicable_category=Secure Access to AI Apps&deployment_date=2026-12-14&id=1548309",
+   "title": "[Secure Access to AI Apps] Additional Inbound Integrations",
+   "content_text": "In addition to the current Anthropic and Databricks inbound integration options, the following are now available: AWS Agentcore OpenAI Inference Hooks TrueFoundry To learn more, see Managing Inbound Integrations.",
+   "tags": [
+    "Secure Access to AI Apps",
+    "available",
+    "Secure Access to AI Apps"
+   ],
+   "date_published": "2026-12-14T00:00:00Z"
+  },
+  {
+   "id": "/zscaler-client-connector/release-upgrade-summary-2026#1547140",
+   "url": "https://help.zscaler.com/zscaler-client-connector/release-upgrade-summary-2026?applicable_category=mobile.zscaler.net&deployment_date=2026-12-11&id=1547140",
+   "title": "[ZCC (Client Connector)] Zscaler Client Connector Service 4.6.1",
+   "content_text": "Adds a limit to Trusted Network creation to allow a maximum of 1,000 Trusted Networks. To learn more, see Configuring Trusted Networks for Zscaler Client Connector. Updates the Registered Devices tab in the App Store to display a Migrated Registered Devices column with the number of end user device…",
+   "tags": [
+    "ZCC (Client Connector)",
+    "available",
+    "mobile.zscaler.net",
+    "mobile.zscalerone.net",
+    "mobile.zscalerthree.net",
+    "mobile.zscalertwo.net",
+    "mobile.zscloud.net"
+   ],
+   "date_published": "2026-12-11T00:00:00Z"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1542209",
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-12-11&id=1542209",
+   "title": "[ZPA (Private Access)] Support for User Behavior Anomaly Detections in Log Types",
+   "content_text": "You can forward User Behavior Anomaly detections and associated metadata to your SIEM via the Log Streaming Service (LSS). You can customize the log stream with an option to include high-level alerts, detailed metadata, or both. This enhancement provides you with the essential context needed to val…",
+   "tags": [
+    "ZPA (Private Access)",
+    "limited",
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "date_published": "2026-12-11T00:00:00Z"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1539536",
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscalerthree.net&deployment_date=2026-12-11&id=1539536",
+   "title": "[ZIA (Internet & SaaS)] Support for SSL/TLS Inspection on PQC KEM Algorithms",
+   "content_text": "Zscaler supports real-time inline inspection for Post-Quantum Cryptography (PQC) traffic. Zscaler's cloud-native solution ensures full visibility and threat protection for quantum-safe algorithms without performance impact. It supports hybrid PQC Key Encapsulation Mechanism (KEM) algorithms for ful…",
+   "tags": [
+    "ZIA (Internet & SaaS)",
+    "limited",
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net"
+   ],
+   "date_published": "2026-12-11T00:00:00Z"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1547050",
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscalerthree.net&deployment_date=2026-12-11&id=1547050",
+   "title": "[ZIA (Internet & SaaS)] Support for New Predefined DLP Dictionaries",
+   "content_text": "The following predefined Data Loss Prevention (DLP) dictionaries are supported for use in DLP policy rules: Argentina National Identity Document (DNI) Czech Republic Personal Identification Number Kenya Passport Number KRA Tax Registration PIN (Kenya) Latvia Personal Identification Number National…",
+   "tags": [
+    "ZIA (Internet & SaaS)",
+    "available",
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "date_published": "2026-12-11T00:00:00Z"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1541618",
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscalerthree.net&deployment_date=2026-12-11&id=1541618",
+   "title": "[ZIA (Internet & SaaS)] New Advanced Threat Protection Controls for MCP Servers and Agentic AI Communication",
+   "content_text": "You can now detect and block outbound requests when configuring Advanced Threat Protection policies in the Unauthorized Communication Protection section using the following fields: Rogue or Vulnerable MCP Servers Agentic AI Downloads To block MCP servers and the use of Agentic AI tools, go to Cyber…",
+   "tags": [
+    "ZIA (Internet & SaaS)",
+    "available",
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "date_published": "2026-12-11T00:00:00Z"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1547355",
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscloud.net&deployment_date=2026-12-11&id=1547355",
+   "title": "[ZIA (Internet & SaaS)] Google Cloud Platform Destinations for Advanced Traffic Capture",
+   "content_text": "With Zscaler Traffic Capture Advanced, you can configure Google Cloud Platform (GCP) destinations for the Traffic Capture policy. See image. To learn more, see Configuring Settings for the Traffic Capture Policy.",
+   "tags": [
+    "ZIA (Internet & SaaS)",
+    "available",
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "date_published": "2026-12-11T00:00:00Z"
+  }
+ ],
+ "home_page_url": "https://boiledtomato.github.io/for_claude/",
+ "feed_url": "https://boiledtomato.github.io/for_claude/api/v1/releases/feed.json"
+}

@@ -1,0 +1,1796 @@
+{
+ "api_version": "1.0",
+ "product": {
+  "id": "zscaler-client-connector",
+  "name": "ZCC (Client Connector)"
+ },
+ "total": 56,
+ "returned": 56,
+ "last_deployed": "2026-12-21",
+ "entries": [
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1548165",
+   "entry_id": "1548165",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 5.0.0.1057 Enhancements and Fixes",
+   "version": "5.0.0.1057",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 5.0.0.1057 for macOS",
+   "axis": "os",
+   "targets": [
+    "macOS"
+   ],
+   "deployments": [
+    {
+     "target": "macOS",
+     "target_id": "2896",
+     "date": "2026-12-21"
+    }
+   ],
+   "first_deployed": "2026-12-21",
+   "last_deployed": "2026-12-21",
+   "late": false,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=macOS&deployment_date=2026-12-21&id=1548165",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Updates status messages and notifications in Zscaler Client Connector in the Modern UI to make them clearer and more actionable. Fixes an issue where Zscaler Client Connector was not re-enabling Strict Enforcement after logging out of the app, requiring a device restart. Fixes an issue where Zscale…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1548167",
+   "entry_id": "1548167",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 4.8.0.325 Enhancements and Fixes",
+   "version": "4.8.0.325",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 4.8.0.325 for macOS",
+   "axis": "os",
+   "targets": [
+    "macOS"
+   ],
+   "deployments": [
+    {
+     "target": "macOS",
+     "target_id": "2896",
+     "date": "2026-12-21"
+    }
+   ],
+   "first_deployed": "2026-12-21",
+   "last_deployed": "2026-12-21",
+   "late": false,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=macOS&deployment_date=2026-12-21&id=1548167",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Fixes an issue where Zscaler Client Connector could become unresponsive and disconnect from Private Access when checking whether a device was domain-joined when route-based interception was enabled. Fixes an issue where retrieving the Digital Experience service status in the Zscaler Client Connecto…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1548168",
+   "entry_id": "1548168",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 4.7.0.414 Enhancements and Fixes",
+   "version": "4.7.0.414",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 4.7.0.414 for macOS",
+   "axis": "os",
+   "targets": [
+    "macOS"
+   ],
+   "deployments": [
+    {
+     "target": "macOS",
+     "target_id": "2896",
+     "date": "2026-12-21"
+    }
+   ],
+   "first_deployed": "2026-12-21",
+   "last_deployed": "2026-12-21",
+   "late": false,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=macOS&deployment_date=2026-12-21&id=1548168",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Fixes an issue where Zscaler Client Connector could become unresponsive and disconnect from Private Access when checking whether a device was domain-joined when route-based interception was enabled. Fixes an issue where retrieving the Digital Experience service status in the Zscaler Client Connecto…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1548169",
+   "entry_id": "1548169",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 4.5.2.406 Enhancements and Fixes",
+   "version": "4.5.2.406",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 4.5.2.406 for macOS",
+   "axis": "os",
+   "targets": [
+    "macOS"
+   ],
+   "deployments": [
+    {
+     "target": "macOS",
+     "target_id": "2896",
+     "date": "2026-12-21"
+    }
+   ],
+   "first_deployed": "2026-12-21",
+   "last_deployed": "2026-12-21",
+   "late": false,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=macOS&deployment_date=2026-12-21&id=1548169",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Fixes an issue where Zscaler Client Connector could become unresponsive and disconnect from Private Access when checking whether a device was domain-joined when route-based interception was enabled. Fixes an issue where retrieving the Digital Experience service status in the Zscaler Client Connecto…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1548166",
+   "entry_id": "1548166",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 4.10.0.86 Enhancements and Fixes",
+   "version": "4.10.0.86",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 4.10.0.86 for macOS",
+   "axis": "os",
+   "targets": [
+    "macOS"
+   ],
+   "deployments": [
+    {
+     "target": "macOS",
+     "target_id": "2896",
+     "date": "2026-12-21"
+    }
+   ],
+   "first_deployed": "2026-12-21",
+   "last_deployed": "2026-12-21",
+   "late": false,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=macOS&deployment_date=2026-12-21&id=1548166",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Fixes an issue where Zscaler Client Connector could become unresponsive and disconnect from Private Access when checking whether a device was domain-joined when route-based interception was enabled. Fixes an issue where retrieving the Digital Experience service status in the Zscaler Client Connecto…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1548198",
+   "entry_id": "1548198",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 5.0.0.1405 Enhancements and Fixes",
+   "version": "5.0.0.1405",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 5.0.0.1405 for Windows",
+   "axis": "os",
+   "targets": [
+    "Windows"
+   ],
+   "deployments": [
+    {
+     "target": "Windows",
+     "target_id": "2891",
+     "date": "2026-12-18"
+    }
+   ],
+   "first_deployed": "2026-12-18",
+   "last_deployed": "2026-12-18",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Windows&deployment_date=2026-12-18&id=1548198",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Supports automatic installation of the endpoint software used with Endpoint AI Security through Zscaler Client Connector for Authentication Service users. To learn more, contact your Zscaler Account team. Fixes an issue where Zscaler Client Connector sent repeated device update API requests to the…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1548237",
+   "entry_id": "1548237",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 4.9.0.586 Enhancements and Fixes",
+   "version": "4.9.0.586",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 4.9.0.586 for Windows",
+   "axis": "os",
+   "targets": [
+    "Windows"
+   ],
+   "deployments": [
+    {
+     "target": "Windows",
+     "target_id": "2891",
+     "date": "2026-12-18"
+    }
+   ],
+   "first_deployed": "2026-12-18",
+   "last_deployed": "2026-12-18",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Windows&deployment_date=2026-12-18&id=1548237",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Fixes an issue where Zscaler Client Connector sent repeated device update API requests to the Authentication Service for multiple VDI clones signed in with the same user account. Fixes an issue where, after users reauthenticated to Private Access while in Business Continuity mode, Zscaler Client Co…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1548238",
+   "entry_id": "1548238",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 4.8.0.367 Enhancements and Fixes",
+   "version": "4.8.0.367",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 4.8.0.367 for Windows",
+   "axis": "os",
+   "targets": [
+    "Windows"
+   ],
+   "deployments": [
+    {
+     "target": "Windows",
+     "target_id": "2891",
+     "date": "2026-12-18"
+    }
+   ],
+   "first_deployed": "2026-12-18",
+   "last_deployed": "2026-12-18",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Windows&deployment_date=2026-12-18&id=1548238",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Fixes an issue where Zscaler Client Connector sent repeated device update API requests to the Authentication Service for multiple VDI clones signed in with the same user account. Fixes an issue where, after users reauthenticated to Private Access while in Business Continuity mode, Zscaler Client Co…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1548239",
+   "entry_id": "1548239",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 4.7.0.412 Enhancements and Fixes",
+   "version": "4.7.0.412",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 4.7.0.412 for Windows",
+   "axis": "os",
+   "targets": [
+    "Windows"
+   ],
+   "deployments": [
+    {
+     "target": "Windows",
+     "target_id": "2891",
+     "date": "2026-12-18"
+    }
+   ],
+   "first_deployed": "2026-12-18",
+   "last_deployed": "2026-12-18",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Windows&deployment_date=2026-12-18&id=1548239",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Fixes an issue where Zscaler Client Connector sent repeated device update API requests to the Authentication Service for multiple VDI clones signed in with the same user account."
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1548236",
+   "entry_id": "1548236",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 4.10.0.566 Enhancements and Fixes",
+   "version": "4.10.0.566",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 4.10.0.566 for Windows",
+   "axis": "os",
+   "targets": [
+    "Windows"
+   ],
+   "deployments": [
+    {
+     "target": "Windows",
+     "target_id": "2891",
+     "date": "2026-12-18"
+    }
+   ],
+   "first_deployed": "2026-12-18",
+   "last_deployed": "2026-12-18",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Windows&deployment_date=2026-12-18&id=1548236",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Supports automatic installation of the endpoint software used with Endpoint AI Security through Zscaler Client Connector for Authentication Service users. To learn more, contact your Zscaler Account team. Fixes an issue where Zscaler Client Connector sent repeated device update API requests to the…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1548072",
+   "entry_id": "1548072",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 5.0.5 Enhancements and Fixes",
+   "version": "5.0.5",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 5.0.5 for iOS",
+   "axis": "os",
+   "targets": [
+    "iOS"
+   ],
+   "deployments": [
+    {
+     "target": "iOS",
+     "target_id": "2901",
+     "date": "2026-12-17"
+    }
+   ],
+   "first_deployed": "2026-12-17",
+   "last_deployed": "2026-12-17",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=iOS&deployment_date=2026-12-17&id=1548072",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Fixes an issue that caused Microsoft Teams calls to drop when Private Access reconnected after sleep or wake because Zscaler Client Connector applied the tunnel network settings twice, briefly disrupting the tunnel."
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1548110",
+   "entry_id": "1548110",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 4.2.2.168 Enhancements and Fixes",
+   "version": "4.2.2.168",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 4.2.2.168 for Linux",
+   "axis": "os",
+   "targets": [
+    "Linux"
+   ],
+   "deployments": [
+    {
+     "target": "Linux",
+     "target_id": "3336",
+     "date": "2026-12-15"
+    }
+   ],
+   "first_deployed": "2026-12-15",
+   "last_deployed": "2026-12-15",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Linux&deployment_date=2026-12-15&id=1548110",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Updates Zscaler Client Connector to exclude compromised TLS intermediate certificates associated with digital certificate provider eMudhra when loading root certificates. To learn more, see the trust post. Fixes an issue that left Private Access stuck in a Connecting state after Linux devices woke…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1548114",
+   "entry_id": "1548114",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 5.0.2.112 Enhancements and Fixes",
+   "version": "5.0.2.112",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 5.0.2.112 for Android",
+   "axis": "os",
+   "targets": [
+    "Android"
+   ],
+   "deployments": [
+    {
+     "target": "Android",
+     "target_id": "2906",
+     "date": "2026-12-14"
+    }
+   ],
+   "first_deployed": "2026-12-14",
+   "last_deployed": "2026-12-14",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Android&deployment_date=2026-12-14&id=1548114",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Fixes an issue that caused Zscaler Client Connector to display the error message Authentication issues blocking security services in Internet & SaaS after users updated to version 5.0.1.275 and signed in again. Fixes an issue that caused email apps on Samsung devices to stop syncing after upgrading…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1548115",
+   "entry_id": "1548115",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 5.0.2.112 Enhancements and Fixes",
+   "version": "5.0.2.112",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 5.0.2.112 for ChromeOS",
+   "axis": "os",
+   "targets": [
+    "ChromeOS"
+   ],
+   "deployments": [
+    {
+     "target": "ChromeOS",
+     "target_id": "4901",
+     "date": "2026-12-14"
+    }
+   ],
+   "first_deployed": "2026-12-14",
+   "last_deployed": "2026-12-14",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=ChromeOS&deployment_date=2026-12-14&id=1548115",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Fixes an issue that caused Zscaler Client Connector to display the error message Authentication issues blocking security services in Internet & SaaS after users updated to version 5.0.1.275 and signed in again. Fixes an issue that caused email apps on Samsung devices to stop syncing after upgrading…"
+  },
+  {
+   "id": "/zscaler-client-connector/release-upgrade-summary-2026#1547140",
+   "entry_id": "1547140",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector Service 4.6.1",
+   "version": "",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available",
+   "axis": "cloud",
+   "targets": [
+    "mobile.zscaler.net",
+    "mobile.zscalerone.net",
+    "mobile.zscalerthree.net",
+    "mobile.zscalertwo.net",
+    "mobile.zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "mobile.zscalerone.net",
+     "target_id": "2426",
+     "date": "2026-11-13"
+    },
+    {
+     "target": "mobile.zscloud.net",
+     "target_id": "2421",
+     "date": "2026-11-20"
+    },
+    {
+     "target": "mobile.zscalerthree.net",
+     "target_id": "2436",
+     "date": "2026-12-04"
+    },
+    {
+     "target": "mobile.zscalertwo.net",
+     "target_id": "2431",
+     "date": "2026-12-04"
+    },
+    {
+     "target": "mobile.zscaler.net",
+     "target_id": "2441",
+     "date": "2026-12-11"
+    }
+   ],
+   "first_deployed": "2026-11-13",
+   "last_deployed": "2026-12-11",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/release-upgrade-summary-2026?applicable_category=mobile.zscaler.net&deployment_date=2026-12-11&id=1547140",
+   "source_page": {
+    "path": "/zscaler-client-connector/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Adds a limit to Trusted Network creation to allow a maximum of 1,000 Trusted Networks. To learn more, see Configuring Trusted Networks for Zscaler Client Connector. Updates the Registered Devices tab in the App Store to display a Migrated Registered Devices column with the number of end user device…"
+  },
+  {
+   "id": "/zscaler-client-connector/zdx-module-release-summary-2026#1547896",
+   "entry_id": "1547896",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "ZDX Module 4.9.1.24 Enhancements and Fixes",
+   "version": "4.9.1.24",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: ZDX Module 4.9.1.24 for Windows",
+   "axis": "os",
+   "targets": [
+    "Windows"
+   ],
+   "deployments": [
+    {
+     "target": "Windows",
+     "target_id": "3356",
+     "date": "2026-12-09"
+    }
+   ],
+   "first_deployed": "2026-12-09",
+   "last_deployed": "2026-12-09",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/zdx-module-release-summary-2026?applicable_category=Windows&deployment_date=2026-12-09&id=1547896",
+   "source_page": {
+    "path": "/zscaler-client-connector/zdx-module-release-summary-2026",
+    "title": "ZDX Module Release Summary (2026)"
+   },
+   "summary": "Adds support for Unified Gateway, enabling Cloud Path visualization and hop-by-hop traceroute metrics. ZDX requires Zscaler Client Connector version 4.4 or higher to ensure compatibility with legacy modules. Upgrade to OpenSSL 3.x to improve security posture and add FIPS-140-3 support."
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1547942",
+   "entry_id": "1547942",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 5.0.4 Enhancements and Fixes",
+   "version": "5.0.4",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 5.0.4 for iOS",
+   "axis": "os",
+   "targets": [
+    "iOS"
+   ],
+   "deployments": [
+    {
+     "target": "iOS",
+     "target_id": "2901",
+     "date": "2026-12-02"
+    }
+   ],
+   "first_deployed": "2026-12-02",
+   "last_deployed": "2026-12-02",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=iOS&deployment_date=2026-12-02&id=1547942",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Fixes an issue that caused Zscaler Client Connector to crash on launch when unparsable characters were pushed through the app configuration using an MDM. Fixes an issue where Private Access posture results were delayed by 2–3 minutes after login, temporarily preventing posture-gated applications fr…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1547847",
+   "entry_id": "1547847",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 5.0.1.275 Enhancements and Fixes",
+   "version": "5.0.1.275",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 5.0.1.275 for Android",
+   "axis": "os",
+   "targets": [
+    "Android"
+   ],
+   "deployments": [
+    {
+     "target": "Android",
+     "target_id": "2906",
+     "date": "2026-12-01"
+    }
+   ],
+   "first_deployed": "2026-12-01",
+   "last_deployed": "2026-12-01",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Android&deployment_date=2026-12-01&id=1547847",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Adds the MDM-managed configuration parameter enableScreenCaptureProtection, which lets admins allow or block screen capture, recording, and sharing on Zscaler Client Connector sign-in screens. To learn more, see Supported Parameters for Zscaler Client Connector for Android and Android on ChromeOS.…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1547947",
+   "entry_id": "1547947",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 5.0.1.275 Enhancements and Fixes",
+   "version": "5.0.1.275",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 5.0.1.275 for ChromeOS",
+   "axis": "os",
+   "targets": [
+    "ChromeOS"
+   ],
+   "deployments": [
+    {
+     "target": "ChromeOS",
+     "target_id": "4901",
+     "date": "2026-12-01"
+    }
+   ],
+   "first_deployed": "2026-12-01",
+   "last_deployed": "2026-12-01",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=ChromeOS&deployment_date=2026-12-01&id=1547947",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Adds the MDM-managed configuration parameter enableScreenCaptureProtection, which lets admins allow or block screen capture, recording, and sharing on Zscaler Client Connector sign-in screens. To learn more, see Supported Parameters for Zscaler Client Connector for Android and Android on ChromeOS.…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1547401",
+   "entry_id": "1547401",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 5.0.0.1320 Enhancements and Fixes",
+   "version": "5.0.0.1320",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 5.0.0.1320 for Windows",
+   "axis": "os",
+   "targets": [
+    "Windows"
+   ],
+   "deployments": [
+    {
+     "target": "Windows",
+     "target_id": "2891",
+     "date": "2026-11-30"
+    }
+   ],
+   "first_deployed": "2026-11-30",
+   "last_deployed": "2026-11-30",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Windows&deployment_date=2026-11-30&id=1547401",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "This version of Zscaler Client Connector has a known issue where file uploads to Private Access applications might fail mid-transfer on slower networks. This issue has been corrected on Zscaler Client Connector version 5.0.0.1405. Updates Zscaler Client Connector to exclude two additional eMudhra r…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1547819",
+   "entry_id": "1547819",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 5.0.0.1018 Enhancements and Fixes",
+   "version": "5.0.0.1018",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 5.0.0.1018 for macOS",
+   "axis": "os",
+   "targets": [
+    "macOS"
+   ],
+   "deployments": [
+    {
+     "target": "macOS",
+     "target_id": "2896",
+     "date": "2026-11-30"
+    }
+   ],
+   "first_deployed": "2026-11-30",
+   "last_deployed": "2026-11-30",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=macOS&deployment_date=2026-11-30&id=1547819",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "This version of Zscaler Client Connector has a known issue where file uploads to Private Access applications might fail mid-transfer on slower networks. The issue will be corrected on an upcoming version. Updates Zscaler Client Connector to exclude two additional eMudhra root certificates from its…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1547845",
+   "entry_id": "1547845",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 5.0 Enhancements and Fixes",
+   "version": "5.0",
+   "kind": "release",
+   "status": "limited",
+   "status_label": "Release in Limited Availability: Client Connector 5.0 for Linux",
+   "axis": "os",
+   "targets": [
+    "Linux"
+   ],
+   "deployments": [
+    {
+     "target": "Linux",
+     "target_id": "3336",
+     "date": "2026-11-30"
+    }
+   ],
+   "first_deployed": "2026-11-30",
+   "last_deployed": "2026-11-30",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Linux&deployment_date=2026-11-30&id=1547845",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Updates POCO C++ Libraries to version 1.14. Updates OpenSSL to version 3.5.7. Modernizes Zscaler Client Connector to provide users with clear status and actionable, natural-language guidance, while keeping technical details within easy reach if they must engage Zscaler Support. Supports using a cus…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1547813",
+   "entry_id": "1547813",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 4.9.0.540 Enhancements and Fixes",
+   "version": "4.9.0.540",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 4.9.0.540 for Windows",
+   "axis": "os",
+   "targets": [
+    "Windows"
+   ],
+   "deployments": [
+    {
+     "target": "Windows",
+     "target_id": "2891",
+     "date": "2026-11-30"
+    }
+   ],
+   "first_deployed": "2026-11-30",
+   "last_deployed": "2026-11-30",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Windows&deployment_date=2026-11-30&id=1547813",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "This version of Zscaler Client Connector has a known issue where file uploads to Private Access applications might fail mid-transfer on slower networks. This issue has been corrected on Zscaler Client Connector version 4.9.0.586. Updates Zscaler Client Connector to exclude two additional eMudhra ro…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1547821",
+   "entry_id": "1547821",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 4.8.0.311 Enhancements and Fixes",
+   "version": "4.8.0.311",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 4.8.0.311 for macOS",
+   "axis": "os",
+   "targets": [
+    "macOS"
+   ],
+   "deployments": [
+    {
+     "target": "macOS",
+     "target_id": "2896",
+     "date": "2026-11-30"
+    }
+   ],
+   "first_deployed": "2026-11-30",
+   "last_deployed": "2026-11-30",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=macOS&deployment_date=2026-11-30&id=1547821",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Updates Zscaler Client Connector to exclude two additional eMudhra root certificates from its trusted certificate list. To learn more, see the trust post. Supports wildcard-based domain bypasses using VPN Gateway Bypass in App Profiles. Supports immediately restarting Zscaler Tunnel (Z-Tunnel) afte…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1547822",
+   "entry_id": "1547822",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 4.7.0.402 Enhancements and Fixes",
+   "version": "4.7.0.402",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 4.7.0.402 for macOS",
+   "axis": "os",
+   "targets": [
+    "macOS"
+   ],
+   "deployments": [
+    {
+     "target": "macOS",
+     "target_id": "2896",
+     "date": "2026-11-30"
+    }
+   ],
+   "first_deployed": "2026-11-30",
+   "last_deployed": "2026-11-30",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=macOS&deployment_date=2026-11-30&id=1547822",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Updates Zscaler Client Connector to exclude two additional eMudhra root certificates from its trusted certificate list. To learn more, see the trust post. Supports wildcard-based domain bypasses using VPN Gateway Bypass in App Profiles. Reverts support added in only Zscaler Client Connector version…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1547823",
+   "entry_id": "1547823",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 4.5.2.396 Enhancements and Fixes",
+   "version": "4.5.2.396",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 4.5.2.396 for macOS",
+   "axis": "os",
+   "targets": [
+    "macOS"
+   ],
+   "deployments": [
+    {
+     "target": "macOS",
+     "target_id": "2896",
+     "date": "2026-11-30"
+    }
+   ],
+   "first_deployed": "2026-11-30",
+   "last_deployed": "2026-11-30",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=macOS&deployment_date=2026-11-30&id=1547823",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Updates Zscaler Client Connector to exclude two additional eMudhra root certificates from its trusted certificate list. To learn more, see the trust post. Supports wildcard-based domain bypasses using VPN Gateway Bypass in App Profiles. Reverts support added in only Zscaler Client Connector version…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1547820",
+   "entry_id": "1547820",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 4.10.0.73 Enhancements and Fixes",
+   "version": "4.10.0.73",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 4.10.0.73 for macOS",
+   "axis": "os",
+   "targets": [
+    "macOS"
+   ],
+   "deployments": [
+    {
+     "target": "macOS",
+     "target_id": "2896",
+     "date": "2026-11-30"
+    }
+   ],
+   "first_deployed": "2026-11-30",
+   "last_deployed": "2026-11-30",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=macOS&deployment_date=2026-11-30&id=1547820",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Updates Zscaler Client Connector to exclude two additional eMudhra root certificates from its trusted certificate list. To learn more, see the trust post. Supports wildcard-based domain bypasses using VPN Gateway Bypass in App Profiles. Supports immediately restarting Zscaler Tunnel (Z-Tunnel) afte…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1547808",
+   "entry_id": "1547808",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 4.10.0.524 Enhancements and Fixes",
+   "version": "4.10.0.524",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 4.10.0.524 for Windows",
+   "axis": "os",
+   "targets": [
+    "Windows"
+   ],
+   "deployments": [
+    {
+     "target": "Windows",
+     "target_id": "2891",
+     "date": "2026-11-30"
+    }
+   ],
+   "first_deployed": "2026-11-30",
+   "last_deployed": "2026-11-30",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Windows&deployment_date=2026-11-30&id=1547808",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "This version of Zscaler Client Connector has a known issue where file uploads to Private Access applications might fail mid-transfer on slower networks. This issue has been corrected on Zscaler Client Connector version 4.10.0.566. Updates Zscaler Client Connector to exclude two additional eMudhra r…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1547814",
+   "entry_id": "1547814",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 4.8.0.353 Enhancements and Fixes",
+   "version": "4.8.0.353",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 4.8.0.353 for Windows",
+   "axis": "os",
+   "targets": [
+    "Windows"
+   ],
+   "deployments": [
+    {
+     "target": "Windows",
+     "target_id": "2891",
+     "date": "2026-11-25"
+    }
+   ],
+   "first_deployed": "2026-11-25",
+   "last_deployed": "2026-11-25",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Windows&deployment_date=2026-11-25&id=1547814",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "This version of Zscaler Client Connector has a known issue where file uploads to Private Access applications might fail mid-transfer on slower networks. This issue has been corrected on Zscaler Client Connector version 4.8.0.367. Updates Zscaler Client Connector to exclude two additional eMudhra ro…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1547816",
+   "entry_id": "1547816",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 4.7.0.409 Enhancements and Fixes",
+   "version": "4.7.0.409",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 4.7.0.409 for Windows",
+   "axis": "os",
+   "targets": [
+    "Windows"
+   ],
+   "deployments": [
+    {
+     "target": "Windows",
+     "target_id": "2891",
+     "date": "2026-11-25"
+    }
+   ],
+   "first_deployed": "2026-11-25",
+   "last_deployed": "2026-11-25",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Windows&deployment_date=2026-11-25&id=1547816",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Updates Zscaler Client Connector to exclude two additional eMudhra root certificates from its trusted certificate list. To learn more, see the trust post. Fixes an issue where Internet & SaaS Disaster Recovery didn’t activate when Zscaler Client Connector was connected to a VPN if another configure…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1547400",
+   "entry_id": "1547400",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 5.0.3 Enhancements and Fixes",
+   "version": "5.0.3",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 5.0.3 for iOS",
+   "axis": "os",
+   "targets": [
+    "iOS"
+   ],
+   "deployments": [
+    {
+     "target": "iOS",
+     "target_id": "2901",
+     "date": "2026-11-20"
+    }
+   ],
+   "first_deployed": "2026-11-20",
+   "last_deployed": "2026-11-20",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=iOS&deployment_date=2026-11-20&id=1547400",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Fixes an issue that caused Private Access reauthentication to fail in the redesigned Zscaler Client Connector UI when the identity provider returned a NameID without a domain. Fixes an issue that prevented users on Zscaler Client Connector version 5.0 and later from accessing Wi-Fi, even when Inter…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1547362",
+   "entry_id": "1547362",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 5.0.2 Enhancements and Fixes",
+   "version": "5.0.2",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 5.0.2 for iOS",
+   "axis": "os",
+   "targets": [
+    "iOS"
+   ],
+   "deployments": [
+    {
+     "target": "iOS",
+     "target_id": "2901",
+     "date": "2026-11-13"
+    }
+   ],
+   "first_deployed": "2026-11-13",
+   "last_deployed": "2026-11-13",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=iOS&deployment_date=2026-11-13&id=1547362",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Fixes an issue where Private Access search domains weren’t getting applied to Private Access DNS settings. Fixes an issue that caused TCP connections to time out after 20 seconds without data activity."
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1547360",
+   "entry_id": "1547360",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 5.0.1 Enhancements and Fixes",
+   "version": "5.0.1",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 5.0.1 for iOS",
+   "axis": "os",
+   "targets": [
+    "iOS"
+   ],
+   "deployments": [
+    {
+     "target": "iOS",
+     "target_id": "2901",
+     "date": "2026-11-13"
+    }
+   ],
+   "first_deployed": "2026-11-13",
+   "last_deployed": "2026-11-13",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=iOS&deployment_date=2026-11-13&id=1547360",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Fixes an issue where the Ownership posture type failed during login and reauthentication after upgrading to iOS version 5.0 with the modernized Zscaler Client Connector UI. To learn more, see the trust post."
+  },
+  {
+   "id": "/zscaler-client-connector/release-upgrade-summary-2026#1547059",
+   "entry_id": "1547059",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Endpoints for Policy Controller",
+   "version": "",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available",
+   "axis": "cloud",
+   "targets": [
+    "mobile.zscalerone.net"
+   ],
+   "deployments": [
+    {
+     "target": "mobile.zscalerone.net",
+     "target_id": "2426",
+     "date": "2026-11-13"
+    }
+   ],
+   "first_deployed": "2026-11-13",
+   "last_deployed": "2026-11-13",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/release-upgrade-summary-2026?applicable_category=mobile.zscalerone.net&deployment_date=2026-11-13&id=1547059",
+   "source_page": {
+    "path": "/zscaler-client-connector/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The new endpoints are added to the app profile which defines a policy, enabling you to manage these policies through APIs. The following endpoints interact with the object model and distinguish between independent resources and dependent sub-resources. Independent Resources: GET /public/v2/policies…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1546965",
+   "entry_id": "1546965",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 5.0 Enhancements and Fixes",
+   "version": "5.0",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 5.0 for iOS",
+   "axis": "os",
+   "targets": [
+    "iOS"
+   ],
+   "deployments": [
+    {
+     "target": "iOS",
+     "target_id": "2901",
+     "date": "2026-11-10"
+    }
+   ],
+   "first_deployed": "2026-11-10",
+   "last_deployed": "2026-11-10",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=iOS&deployment_date=2026-11-10&id=1546965",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Zscaler Client Connector version 5.0 for iOS includes a single, unified SDK, replacing the separate 4.3 and 3.8 SDKs used in earlier releases. Features that previously required the 4.3 SDK, such as Zscaler Tunnel (Z-Tunnel) 2.0 for Internet & SaaS, are now included in the standard release and no lo…"
+  },
+  {
+   "id": "/zscaler-client-connector/zdx-module-release-summary-2026#1546845",
+   "entry_id": "1546845",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "ZDX Module 5.0.0 Enhancements and Fixes",
+   "version": "5.0.0",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: ZDX Module 5.0.0 for iOS",
+   "axis": "os",
+   "targets": [
+    "iOS"
+   ],
+   "deployments": [
+    {
+     "target": "iOS",
+     "target_id": "5566",
+     "date": "2026-11-10"
+    }
+   ],
+   "first_deployed": "2026-11-10",
+   "last_deployed": "2026-11-10",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/zdx-module-release-summary-2026?applicable_category=iOS&deployment_date=2026-11-10&id=1546845",
+   "source_page": {
+    "path": "/zscaler-client-connector/zdx-module-release-summary-2026",
+    "title": "ZDX Module Release Summary (2026)"
+   },
+   "summary": "Adds support for ZDX Devices Events. Improvements were made to the Zscaler Client Connector application to simplify the UX. Adds fixes to improve battery optimization by stopping ZDX when a device is locked or a network is down, and also stopping probes when a device's battery is less than 15%."
+  },
+  {
+   "id": "/zscaler-client-connector/zdx-module-release-summary-2026#1545475",
+   "entry_id": "1545475",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "ZDX Module 4.9.0.51 Enhancements and Fixes",
+   "version": "4.9",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: ZDX Module 4.9 for Windows",
+   "axis": "os",
+   "targets": [
+    "Windows"
+   ],
+   "deployments": [
+    {
+     "target": "Windows",
+     "target_id": "3356",
+     "date": "2026-11-09"
+    }
+   ],
+   "first_deployed": "2026-11-09",
+   "last_deployed": "2026-11-09",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/zdx-module-release-summary-2026?applicable_category=Windows&deployment_date=2026-11-09&id=1545475",
+   "source_page": {
+    "path": "/zscaler-client-connector/zdx-module-release-summary-2026",
+    "title": "ZDX Module Release Summary (2026)"
+   },
+   "summary": "Adds Extranet Application Support to Zscaler Client Connector and Digital Experience (ZDX) Cloud Path. Adds support for admin to configure ZDX client routing preferences for direct connections to an external forward proxy. Adds support for a control in the Remediation Settings to check for the Wind…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1547209",
+   "entry_id": "1547209",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 5.0.0.344 Enhancements and Fixes",
+   "version": "5.0.0.344",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 5.0.0.344 for Android",
+   "axis": "os",
+   "targets": [
+    "Android"
+   ],
+   "deployments": [
+    {
+     "target": "Android",
+     "target_id": "2906",
+     "date": "2026-11-06"
+    }
+   ],
+   "first_deployed": "2026-11-06",
+   "last_deployed": "2026-11-06",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Android&deployment_date=2026-11-06&id=1547209",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Adds support for remotely configuring Zscaler Client Connector features, including administrator-set overrides, through mobile device management (MDM). Improves battery and CPU performance on Android devices by eliminating unnecessary background activity and pausing Digital Experience (ZDX) after 1…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1547210",
+   "entry_id": "1547210",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 5.0.0.344 Enhancements and Fixes",
+   "version": "5.0.0.344",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 5.0.0.344 for ChromeOS",
+   "axis": "os",
+   "targets": [
+    "ChromeOS"
+   ],
+   "deployments": [
+    {
+     "target": "ChromeOS",
+     "target_id": "4901",
+     "date": "2026-11-06"
+    }
+   ],
+   "first_deployed": "2026-11-06",
+   "last_deployed": "2026-11-06",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=ChromeOS&deployment_date=2026-11-06&id=1547210",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Adds support for remotely configuring Zscaler Client Connector features, including administrator-set overrides, through mobile device management (MDM). Improves battery and CPU performance on Android devices by eliminating unnecessary background activity and pausing Digital Experience (ZDX) after 1…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1547213",
+   "entry_id": "1547213",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 4.2.1.126 Enhancements and Fixes",
+   "version": "4.2.1.126",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 4.2.1.126 for Linux",
+   "axis": "os",
+   "targets": [
+    "Linux"
+   ],
+   "deployments": [
+    {
+     "target": "Linux",
+     "target_id": "3336",
+     "date": "2026-11-06"
+    }
+   ],
+   "first_deployed": "2026-11-06",
+   "last_deployed": "2026-11-06",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Linux&deployment_date=2026-11-06&id=1547213",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Updates Zscaler Client Connector to exclude compromised TLS intermediate certificates associated with digital certificate provider eMudhra when loading root certificates. To learn more, see the trust post."
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1547172",
+   "entry_id": "1547172",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 4.2.0.66 Enhancements and Fixes",
+   "version": "4.2.0.66",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 4.2.0.66 for Linux",
+   "axis": "os",
+   "targets": [
+    "Linux"
+   ],
+   "deployments": [
+    {
+     "target": "Linux",
+     "target_id": "3336",
+     "date": "2026-11-06"
+    }
+   ],
+   "first_deployed": "2026-11-06",
+   "last_deployed": "2026-11-06",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Linux&deployment_date=2026-11-06&id=1547172",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Updates Zscaler Client Connector to exclude compromised TLS intermediate certificates associated with digital certificate provider eMudhra when loading root certificates. To learn more, see the trust post."
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1547171",
+   "entry_id": "1547171",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 3.7.2.80 Enhancements and Fixes",
+   "version": "3.7.2.80",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 3.7.2.80 for Linux",
+   "axis": "os",
+   "targets": [
+    "Linux"
+   ],
+   "deployments": [
+    {
+     "target": "Linux",
+     "target_id": "3336",
+     "date": "2026-11-06"
+    }
+   ],
+   "first_deployed": "2026-11-06",
+   "last_deployed": "2026-11-06",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Linux&deployment_date=2026-11-06&id=1547171",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Updates Zscaler Client Connector to exclude compromised TLS intermediate certificates associated with digital certificate provider eMudhra when loading root certificates. To learn more, see the trust post."
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1547004",
+   "entry_id": "1547004",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 4.10.0.496 Enhancements and Fixes",
+   "version": "4.10.0.496",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 4.10.0.496 for Windows",
+   "axis": "os",
+   "targets": [
+    "Windows"
+   ],
+   "deployments": [
+    {
+     "target": "Windows",
+     "target_id": "2891",
+     "date": "2026-11-03"
+    }
+   ],
+   "first_deployed": "2026-11-03",
+   "last_deployed": "2026-11-03",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Windows&deployment_date=2026-11-03&id=1547004",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Updates Zscaler Client Connector to exclude compromised TLS intermediate certificates associated with digital certificate provider eMudhra when loading root certificates. To learn more, see the trust post. Fixes an issue where virtual machines could experience slow network connections when connecte…"
+  },
+  {
+   "id": "/zscaler-client-connector/release-upgrade-summary-2026#1543268",
+   "entry_id": "1543268",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector Service 4.6",
+   "version": "",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available",
+   "axis": "cloud",
+   "targets": [
+    "mobile.zscaler.net",
+    "mobile.zscalerone.net",
+    "mobile.zscalerthree.net",
+    "mobile.zscalertwo.net",
+    "mobile.zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "mobile.zscalerone.net",
+     "target_id": "2426",
+     "date": "2026-09-25"
+    },
+    {
+     "target": "mobile.zscalertwo.net",
+     "target_id": "2431",
+     "date": "2026-10-02"
+    },
+    {
+     "target": "mobile.zscaler.net",
+     "target_id": "2441",
+     "date": "2026-10-09"
+    },
+    {
+     "target": "mobile.zscalerthree.net",
+     "target_id": "2436",
+     "date": "2026-10-16"
+    },
+    {
+     "target": "mobile.zscloud.net",
+     "target_id": "2421",
+     "date": "2026-11-02"
+    }
+   ],
+   "first_deployed": "2026-09-25",
+   "last_deployed": "2026-11-02",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/release-upgrade-summary-2026?applicable_category=mobile.zscloud.net&deployment_date=2026-11-02&id=1543268",
+   "source_page": {
+    "path": "/zscaler-client-connector/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Adds the ability to delay rollouts of the ZDP Module and to download a ZDP Module upgrade package that you can deploy with the Mobile Device Management (MDM) used by your organization. Updates the number of device postures allowed to select when defining an expression on an Internet & SaaS Posture…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1547009",
+   "entry_id": "1547009",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 5.0.0.1135 Enhancements and Fixes",
+   "version": "5.0.0.1135",
+   "kind": "release",
+   "status": "limited",
+   "status_label": "Release in Limited Availability: Client Connector 5.0.0.1135 for Windows",
+   "axis": "os",
+   "targets": [
+    "Windows"
+   ],
+   "deployments": [
+    {
+     "target": "Windows",
+     "target_id": "2891",
+     "date": "2026-11-02"
+    }
+   ],
+   "first_deployed": "2026-11-02",
+   "last_deployed": "2026-11-02",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Windows&deployment_date=2026-11-02&id=1547009",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Updates Zscaler Client Connector to exclude compromised TLS intermediate certificates associated with digital certificate provider eMudhra when loading root certificates. To learn more, see the trust post. Fixes an issue where the ZSATrayManager process could crash during Machine Tunnel enrollment…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1547046",
+   "entry_id": "1547046",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 4.9.0.508 Enhancements and Fixes",
+   "version": "4.9.0.508",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 4.9.0.508 for Windows",
+   "axis": "os",
+   "targets": [
+    "Windows"
+   ],
+   "deployments": [
+    {
+     "target": "Windows",
+     "target_id": "2891",
+     "date": "2026-11-02"
+    }
+   ],
+   "first_deployed": "2026-11-02",
+   "last_deployed": "2026-11-02",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Windows&deployment_date=2026-11-02&id=1547046",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Updates Zscaler Client Connector to exclude compromised TLS intermediate certificates associated with digital certificate provider eMudhra when loading root certificates. To learn more, see the trust post. Fixes an issue where virtual machines could experience slow network connections when connecte…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1547047",
+   "entry_id": "1547047",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 4.8.0.332 Enhancements and Fixes",
+   "version": "4.8.0.332",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 4.8.0.332 for Windows",
+   "axis": "os",
+   "targets": [
+    "Windows"
+   ],
+   "deployments": [
+    {
+     "target": "Windows",
+     "target_id": "2891",
+     "date": "2026-11-02"
+    }
+   ],
+   "first_deployed": "2026-11-02",
+   "last_deployed": "2026-11-02",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Windows&deployment_date=2026-11-02&id=1547047",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Updates Zscaler Client Connector to exclude compromised TLS intermediate certificates associated with digital certificate provider eMudhra when loading root certificates. To learn more, see the trust post. Fixes an issue where virtual machines could experience slow network connections when connecte…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1546857",
+   "entry_id": "1546857",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 5.0.0.963 Enhancements and Fixes",
+   "version": "5.0.0.963",
+   "kind": "release",
+   "status": "limited",
+   "status_label": "Release in Limited Availability: Client Connector 5.0.0.963 for macOS",
+   "axis": "os",
+   "targets": [
+    "macOS"
+   ],
+   "deployments": [
+    {
+     "target": "macOS",
+     "target_id": "2896",
+     "date": "2026-10-30"
+    }
+   ],
+   "first_deployed": "2026-10-30",
+   "last_deployed": "2026-10-30",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=macOS&deployment_date=2026-10-30&id=1546857",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Updates Zscaler Client Connector to exclude compromised TLS intermediate certificates associated with digital certificate provider eMudhra when loading root certificates. To learn more, see the trust post. Supports always allowing IPv6 in dual stack networks in Transparent Proxy-based Interception…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1546855",
+   "entry_id": "1546855",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 4.8.0.295 Enhancements and Fixes",
+   "version": "4.8.0.295",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 4.8.0.295 for macOS",
+   "axis": "os",
+   "targets": [
+    "macOS"
+   ],
+   "deployments": [
+    {
+     "target": "macOS",
+     "target_id": "2896",
+     "date": "2026-10-30"
+    }
+   ],
+   "first_deployed": "2026-10-30",
+   "last_deployed": "2026-10-30",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=macOS&deployment_date=2026-10-30&id=1546855",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Updates Zscaler Client Connector to exclude compromised TLS intermediate certificates associated with digital certificate provider eMudhra when loading root certificates. To learn more, see the trust post. Supports always allowing IPv6 in dual stack networks in Transparent Proxy-based Interception…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1547049",
+   "entry_id": "1547049",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 4.7.0.394 Enhancements and Fixes",
+   "version": "4.7.0.394",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 4.7.0.394 for Windows",
+   "axis": "os",
+   "targets": [
+    "Windows"
+   ],
+   "deployments": [
+    {
+     "target": "Windows",
+     "target_id": "2891",
+     "date": "2026-10-30"
+    }
+   ],
+   "first_deployed": "2026-10-30",
+   "last_deployed": "2026-10-30",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Windows&deployment_date=2026-10-30&id=1547049",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Updates Zscaler Client Connector to exclude compromised TLS intermediate certificates associated with digital certificate provider eMudhra when loading root certificates. To learn more, see the trust post. Fixes an issue where the ZSATrayManager process could crash during Machine Tunnel enrollment…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1546854",
+   "entry_id": "1546854",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 4.7.0.393 Enhancements and Fixes",
+   "version": "4.7.0.393",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 4.7.0.393 for macOS",
+   "axis": "os",
+   "targets": [
+    "macOS"
+   ],
+   "deployments": [
+    {
+     "target": "macOS",
+     "target_id": "2896",
+     "date": "2026-10-30"
+    }
+   ],
+   "first_deployed": "2026-10-30",
+   "last_deployed": "2026-10-30",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=macOS&deployment_date=2026-10-30&id=1546854",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Updates Zscaler Client Connector to exclude compromised TLS intermediate certificates associated with digital certificate provider eMudhra when loading root certificates. To learn more, see the trust post. Supports always allowing IPv6 in dual stack networks in Transparent Proxy-based Interception…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1546853",
+   "entry_id": "1546853",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 4.5.2.386 Enhancements and Fixes",
+   "version": "4.5.2.386",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 4.5.2.386 for macOS",
+   "axis": "os",
+   "targets": [
+    "macOS"
+   ],
+   "deployments": [
+    {
+     "target": "macOS",
+     "target_id": "2896",
+     "date": "2026-10-30"
+    }
+   ],
+   "first_deployed": "2026-10-30",
+   "last_deployed": "2026-10-30",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=macOS&deployment_date=2026-10-30&id=1546853",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Updates Zscaler Client Connector to exclude compromised TLS intermediate certificates associated with digital certificate provider eMudhra when loading root certificates. To learn more, see the trust post. Supports always allowing IPv6 in dual stack networks in Transparent Proxy-based Interception…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1547066",
+   "entry_id": "1547066",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 4.2.2.154 Enhancements and Fixes",
+   "version": "4.2.2.154",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 4.2.2.154 for Linux",
+   "axis": "os",
+   "targets": [
+    "Linux"
+   ],
+   "deployments": [
+    {
+     "target": "Linux",
+     "target_id": "3336",
+     "date": "2026-10-30"
+    }
+   ],
+   "first_deployed": "2026-10-30",
+   "last_deployed": "2026-10-30",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Linux&deployment_date=2026-10-30&id=1547066",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Updates Zscaler Client Connector to exclude compromised TLS intermediate certificates associated with digital certificate provider eMudhra when loading root certificates. To learn more, see the trust post. Fixes an issue where the posture check for disk encryption incorrectly failed for Ubuntu 22.0…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1546856",
+   "entry_id": "1546856",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 4.10.0.54 Enhancements and Fixes",
+   "version": "4.10.0.54",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 4.10.0.54 for macOS",
+   "axis": "os",
+   "targets": [
+    "macOS"
+   ],
+   "deployments": [
+    {
+     "target": "macOS",
+     "target_id": "2896",
+     "date": "2026-10-30"
+    }
+   ],
+   "first_deployed": "2026-10-30",
+   "last_deployed": "2026-10-30",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=macOS&deployment_date=2026-10-30&id=1546856",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Updates Zscaler Client Connector to exclude compromised TLS intermediate certificates associated with digital certificate provider eMudhra when loading root certificates. To learn more, see the trust post. Supports always allowing IPv6 in dual stack networks in Transparent Proxy-based Interception…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1546760",
+   "entry_id": "1546760",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 5.0 Enhancements and Fixes",
+   "version": "5.0",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 5.0 for Android",
+   "axis": "os",
+   "targets": [
+    "Android"
+   ],
+   "deployments": [
+    {
+     "target": "Android",
+     "target_id": "2906",
+     "date": "2026-10-15"
+    }
+   ],
+   "first_deployed": "2026-10-15",
+   "last_deployed": "2026-10-15",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Android&deployment_date=2026-10-15&id=1546760",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "This version of Zscaler Client Connector has a known issue where, after an Android 17 OS upgrade and reboot, the Local Network permission prompt might not appear, which may affect network connectivity. For workarounds, see Local Network Permission Prompt Not Shown After Android 17 OS Upgrade and Re…"
+  },
+  {
+   "id": "/zscaler-client-connector/client-connector-app-release-summary-2026#1546851",
+   "entry_id": "1546851",
+   "product": "zscaler-client-connector",
+   "product_name": "ZCC (Client Connector)",
+   "title": "Zscaler Client Connector 5.0 Enhancements and Fixes",
+   "version": "5.0",
+   "kind": "release",
+   "status": "available",
+   "status_label": "Release Available: Client Connector 5.0 for ChromeOS",
+   "axis": "os",
+   "targets": [
+    "ChromeOS"
+   ],
+   "deployments": [
+    {
+     "target": "ChromeOS",
+     "target_id": "4901",
+     "date": "2026-10-15"
+    }
+   ],
+   "first_deployed": "2026-10-15",
+   "last_deployed": "2026-10-15",
+   "late": true,
+   "url": "https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=ChromeOS&deployment_date=2026-10-15&id=1546851",
+   "source_page": {
+    "path": "/zscaler-client-connector/client-connector-app-release-summary-2026",
+    "title": "Client Connector App Release Summary (2026)"
+   },
+   "summary": "Modernizes Zscaler Client Connector to provide users with clear status and actionable, natural-language guidance, while keeping technical details within easy reach if they need to engage Zscaler Support. Adds support for French and German languages based on localization settings on the device. Supp…"
+  }
+ ]
+}

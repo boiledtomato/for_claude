@@ -1,0 +1,167 @@
+{
+ "api_version": "1.0",
+ "product": {
+  "id": "authentication-service",
+  "name": "Authentication Service (ZIdentity)"
+ },
+ "total": 5,
+ "returned": 5,
+ "last_deployed": "2026-12-04",
+ "entries": [
+  {
+   "id": "/authentication-service/release-upgrade-summary-2026#1547865",
+   "entry_id": "1547865",
+   "product": "authentication-service",
+   "product_name": "Authentication Service (ZIdentity)",
+   "title": "Zero Trust Browser Integration with Authentication Service",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zslogin.net"
+   ],
+   "deployments": [
+    {
+     "target": "zslogin.net",
+     "target_id": "5186",
+     "date": "2026-12-04"
+    }
+   ],
+   "first_deployed": "2026-12-04",
+   "last_deployed": "2026-12-04",
+   "late": true,
+   "url": "https://help.zscaler.com/authentication-service/release-upgrade-summary-2026?applicable_category=zslogin.net&deployment_date=2026-12-04&id=1547865",
+   "source_page": {
+    "path": "/authentication-service/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The Zero Trust Browser is now integrated with the Authentication Service. Admins can enable single sign-on (SSO) to the Zero Trust Browser via Authentication Service and assign roles to users migrated to Authentication Service from the Administrative Entitlements page. See image. To learn more, see…"
+  },
+  {
+   "id": "/authentication-service/release-upgrade-summary-2026#1547220",
+   "entry_id": "1547220",
+   "product": "authentication-service",
+   "product_name": "Authentication Service (ZIdentity)",
+   "title": "Support for Source IP Addresses and CIDR Ranges in API Client Access Policy",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zslogin.net"
+   ],
+   "deployments": [
+    {
+     "target": "zslogin.net",
+     "target_id": "5186",
+     "date": "2026-11-06"
+    }
+   ],
+   "first_deployed": "2026-11-06",
+   "last_deployed": "2026-11-06",
+   "late": true,
+   "url": "https://help.zscaler.com/authentication-service/release-upgrade-summary-2026?applicable_category=zslogin.net&deployment_date=2026-11-06&id=1547220",
+   "source_page": {
+    "path": "/authentication-service/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The OneAPI API client access policy framework is extended to support source IP addresses and Classless Inter-Domain Routing (CIDR) ranges as policy criteria. Administrators can select pre-configured trusted IP locations or trusted IP location groups as criteria while configuring the API client acce…"
+  },
+  {
+   "id": "/authentication-service/release-upgrade-summary-2026#1547217",
+   "entry_id": "1547217",
+   "product": "authentication-service",
+   "product_name": "Authentication Service (ZIdentity)",
+   "title": "Enhancements to Authentication Service Pages",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zslogin.net"
+   ],
+   "deployments": [
+    {
+     "target": "zslogin.net",
+     "target_id": "5186",
+     "date": "2026-11-06"
+    }
+   ],
+   "first_deployed": "2026-11-06",
+   "last_deployed": "2026-11-06",
+   "late": true,
+   "url": "https://help.zscaler.com/authentication-service/release-upgrade-summary-2026?applicable_category=zslogin.net&deployment_date=2026-11-06&id=1547217",
+   "source_page": {
+    "path": "/authentication-service/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The Authentication Service pages in the Zscaler Admin Console are updated. The pages are intuitive and visually appealing to improve usability, navigation, and overall user experience. To learn more, see What is Authentication Service?"
+  },
+  {
+   "id": "/authentication-service/release-upgrade-summary-2026#1547112",
+   "entry_id": "1547112",
+   "product": "authentication-service",
+   "product_name": "Authentication Service (ZIdentity)",
+   "title": "API Client Enhancements",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zslogin.net"
+   ],
+   "deployments": [
+    {
+     "target": "zslogin.net",
+     "target_id": "5186",
+     "date": "2026-11-06"
+    }
+   ],
+   "first_deployed": "2026-11-06",
+   "last_deployed": "2026-11-06",
+   "late": true,
+   "url": "https://help.zscaler.com/authentication-service/release-upgrade-summary-2026?applicable_category=zslogin.net&deployment_date=2026-11-06&id=1547112",
+   "source_page": {
+    "path": "/authentication-service/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Authentication Service includes the following enhancements: Support for Authorization Code Flow API clients now support the OAuth 2.1 Authorization Code flow and grant type, enabling applications to securely access Zscaler APIs on behalf of authenticated admins. This enhancement includes: Support f…"
+  },
+  {
+   "id": "/authentication-service/release-upgrade-summary-2026#1547333",
+   "entry_id": "1547333",
+   "product": "authentication-service",
+   "product_name": "Authentication Service (ZIdentity)",
+   "title": "Access Multiple Experience Center Tenants",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zslogin.net"
+   ],
+   "deployments": [
+    {
+     "target": "zslogin.net",
+     "target_id": "5186",
+     "date": "2026-11-04"
+    }
+   ],
+   "first_deployed": "2026-11-04",
+   "last_deployed": "2026-11-04",
+   "late": true,
+   "url": "https://help.zscaler.com/authentication-service/release-upgrade-summary-2026?applicable_category=zslogin.net&deployment_date=2026-11-04&id=1547333",
+   "source_page": {
+    "path": "/authentication-service/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Admins can now launch Experience Center tenants for multiple customers from the Multi-Tenant Portal for Partners without logging out from the previously accessed tenant. Experience Center automatically opens the next tenant and maintains only one active browser session for all the accessed tenants.…"
+  }
+ ]
+}

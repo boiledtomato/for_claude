@@ -1,0 +1,136 @@
+{
+ "api_version": "1.0",
+ "product": {
+  "id": "secure-ai-users",
+  "name": "Secure Access to AI Apps"
+ },
+ "total": 4,
+ "returned": 4,
+ "last_deployed": "2026-12-14",
+ "entries": [
+  {
+   "id": "/secure-ai-users/release-upgrade-summary-2026#1548195",
+   "entry_id": "1548195",
+   "product": "secure-ai-users",
+   "product_name": "Secure Access to AI Apps",
+   "title": "Maximum Prompt Size",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "Secure Access to AI Apps"
+   ],
+   "deployments": [
+    {
+     "target": "Secure Access to AI Apps",
+     "target_id": "12326",
+     "date": "2026-12-14"
+    }
+   ],
+   "first_deployed": "2026-12-14",
+   "last_deployed": "2026-12-14",
+   "late": true,
+   "url": "https://help.zscaler.com/secure-ai-users/release-upgrade-summary-2026?applicable_category=Secure Access to AI Apps&deployment_date=2026-12-14&id=1548195",
+   "source_page": {
+    "path": "/secure-ai-users/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "AI Guard now has the ability to block any prompt with more characters than the maximum prompt size. This stops very large prompts, such as pasted documents or code dumps, without needing a detector or policy to catch them. To learn more, see Managing Tenant Settings."
+  },
+  {
+   "id": "/secure-ai-users/release-upgrade-summary-2026#1548308",
+   "entry_id": "1548308",
+   "product": "secure-ai-users",
+   "product_name": "Secure Access to AI Apps",
+   "title": "Enhancements & Bug Fixes",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "Secure Access to AI Apps"
+   ],
+   "deployments": [
+    {
+     "target": "Secure Access to AI Apps",
+     "target_id": "12326",
+     "date": "2026-12-14"
+    }
+   ],
+   "first_deployed": "2026-12-14",
+   "last_deployed": "2026-12-14",
+   "late": true,
+   "url": "https://help.zscaler.com/secure-ai-users/release-upgrade-summary-2026?applicable_category=Secure Access to AI Apps&deployment_date=2026-12-14&id=1548308",
+   "source_page": {
+    "path": "/secure-ai-users/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The following AI Guard endpoints have been updated: proxy.zseclipse.net has been updated to proxy.prod.zsaiguard.net api.zseclipse.net has been updated to api.prod.zsaiguard.net forward.zseclipse.net has been updated to forward.prod.zsaiguard.net The zseclipse endpoints still work, but Zscaler reco…"
+  },
+  {
+   "id": "/secure-ai-users/release-upgrade-summary-2026#1548309",
+   "entry_id": "1548309",
+   "product": "secure-ai-users",
+   "product_name": "Secure Access to AI Apps",
+   "title": "Additional Inbound Integrations",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "Secure Access to AI Apps"
+   ],
+   "deployments": [
+    {
+     "target": "Secure Access to AI Apps",
+     "target_id": "12326",
+     "date": "2026-12-14"
+    }
+   ],
+   "first_deployed": "2026-12-14",
+   "last_deployed": "2026-12-14",
+   "late": true,
+   "url": "https://help.zscaler.com/secure-ai-users/release-upgrade-summary-2026?applicable_category=Secure Access to AI Apps&deployment_date=2026-12-14&id=1548309",
+   "source_page": {
+    "path": "/secure-ai-users/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "In addition to the current Anthropic and Databricks inbound integration options, the following are now available: AWS Agentcore OpenAI Inference Hooks TrueFoundry To learn more, see Managing Inbound Integrations."
+  },
+  {
+   "id": "/secure-ai-users/release-upgrade-summary-2026#1546884",
+   "entry_id": "1546884",
+   "product": "secure-ai-users",
+   "product_name": "Secure Access to AI Apps",
+   "title": "Inbound Integrations",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "Secure Access to AI Apps"
+   ],
+   "deployments": [
+    {
+     "target": "Secure Access to AI Apps",
+     "target_id": "12326",
+     "date": "2026-10-16"
+    }
+   ],
+   "first_deployed": "2026-10-16",
+   "last_deployed": "2026-10-16",
+   "late": true,
+   "url": "https://help.zscaler.com/secure-ai-users/release-upgrade-summary-2026?applicable_category=Secure Access to AI Apps&deployment_date=2026-10-16&id=1546884",
+   "source_page": {
+    "path": "/secure-ai-users/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "AI Guard now has a new Inbound Integrations page that allows third-party AI platforms to call AI Guard for a policy decision on every prompt and response. See image. The two integrations currently available are: Anthropic: Claude sends each prompt and response to AI Guard through inference hooks. T…"
+  }
+ ]
+}

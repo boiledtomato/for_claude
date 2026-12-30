@@ -1,0 +1,3304 @@
+{
+ "api_version": "1.0",
+ "product": {
+  "id": "zia",
+  "name": "ZIA (Internet & SaaS)"
+ },
+ "total": 64,
+ "returned": 64,
+ "last_deployed": "2026-12-18",
+ "entries": [
+  {
+   "id": "/zia/release-upgrade-summary-2026#1548261",
+   "entry_id": "1548261",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "PQC Readiness Visibility in Shadow IT Report",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-12-11"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-12-11"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-12-11"
+    },
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-12-18"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-12-18"
+    }
+   ],
+   "first_deployed": "2026-12-11",
+   "last_deployed": "2026-12-18",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscloud.net&deployment_date=2026-12-18&id=1548261",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The Shadow IT Report shows the Post-Quantum Cryptography (PQC) readiness of each application under the PQC Ready column. See image. To learn more, see About the Shadow IT Report."
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1546721",
+   "entry_id": "1546721",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "DLP and Malware Support for Claude",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-11-20"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-11-20"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-12-18"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-12-18"
+    }
+   ],
+   "first_deployed": "2026-11-20",
+   "last_deployed": "2026-12-18",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscalerthree.net&deployment_date=2026-12-18&id=1546721",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "You can create DLP and Malware Scanning policies for Claude under the Gen AI category. To onboard your Claude application, go to Data Security > DSPM > SaaS Application Tenants, then click Add and choose Claude as a tenant. See image. To create DLP policies, go to Data Security > DSPM > SaaS DLP >…"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1547830",
+   "entry_id": "1547830",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Advanced SaaS Security Posture Management Support for Zoho",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-11-20"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-11-20"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-12-18"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-12-18"
+    }
+   ],
+   "first_deployed": "2026-11-20",
+   "last_deployed": "2026-12-18",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscalerthree.net&deployment_date=2026-12-18&id=1547830",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "You can configure Advanced SaaS Security Posture Management (SSPM) for Zoho tenants. Select the SSPM Scan checkbox when onboarding a tenant to enable the Advanced SSPM scan capability for the specific tenant. See image. The SSPM Scan checkbox is available only when you have Advanced SSPM enabled fo…"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1547977",
+   "entry_id": "1547977",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Support for User Offboarding",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-12-02"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-12-02"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-12-16"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-12-16"
+    }
+   ],
+   "first_deployed": "2026-12-02",
+   "last_deployed": "2026-12-16",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscalerthree.net&deployment_date=2026-12-16&id=1547977",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The User Offboarding feature helps reduce the risk of losing important documents or exposing sensitive information when an employee leaves the organization. It provides a structured process to manage shared access and transfer ownership of the departing employee’s documents. Currently, this feature…"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1542900",
+   "entry_id": "1542900",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Support for Browser Extensions in Isolation for Internet & SaaS",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-12-16"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-12-16"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-12-16"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-12-16"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-12-16"
+    }
+   ],
+   "first_deployed": "2026-12-16",
+   "last_deployed": "2026-12-16",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscloud.net&deployment_date=2026-12-16&id=1542900",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Zero Trust Browser supports the use of browser extensions, such as Okta Browser Plugin, 1Password, and Grammarly, during an isolation session. Administrators can enable browser extensions for users when configuring isolation profiles for Internet & SaaS (ZIA) in the Zscaler Admin Console. Admins ca…"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1547804",
+   "entry_id": "1547804",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Password-Protected File Types in DLP Policies",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-12-08"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-12-08"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-12-16"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-12-16"
+    }
+   ],
+   "first_deployed": "2026-12-08",
+   "last_deployed": "2026-12-16",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscalerthree.net&deployment_date=2026-12-16&id=1547804",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The Data Loss Prevention (DLP) policies for Inline, Email, and Data at Rest Scanning now support the Password-Protected/Encrypted criterion for file types. DLP Policies The Password-Protected/Encrypted criterion is applicable for the following file types: 7-Zip (.7z) RAR (.rar) ZIP (.zip) Zipx File…"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1547835",
+   "entry_id": "1547835",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Metered API Labeling Support for Microsoft OneDrive and SharePoint",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-11-20"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-11-20"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-11-20"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-12-16"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-12-16"
+    }
+   ],
+   "first_deployed": "2026-11-20",
+   "last_deployed": "2026-12-16",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscalerthree.net&deployment_date=2026-12-16&id=1547835",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "You can override an existing lower-priority MIP label to a higher-priority MIP label or vice versa with the Metered APIs for Labeling support. To enable this, onboard your OneDrive and SharePoint tenants with the Metered APIs for Labeling option. See image. Further, create policies with the action,…"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1547831",
+   "entry_id": "1547831",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Filter SaaS Security Insights Logs for Deleted Activity",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-11-20"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-11-20"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-11-20"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-12-16"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-12-16"
+    }
+   ],
+   "first_deployed": "2026-11-20",
+   "last_deployed": "2026-12-16",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscalerthree.net&deployment_date=2026-12-16&id=1547831",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The Is Deleted filter is added to SaaS Security Insights Logs to help filter transactions associated with the Delete activity. See image. To learn more, see Understanding the Assets Report: Assets with Incidents, About the Activities Report, and About SaaS Security Insights Logs."
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1547799",
+   "entry_id": "1547799",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Expanded File Type Support for File Type Control & Data Loss Prevention (DLP)",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-11-20"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-11-20"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-11-20"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-12-16"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-12-16"
+    }
+   ],
+   "first_deployed": "2026-11-20",
+   "last_deployed": "2026-12-16",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscalerthree.net&deployment_date=2026-12-16&id=1547799",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The following predefined file types have been added to File Type Control and Data Loss Prevention (DLP) policies for Inline, Endpoint, Outbound Email, and Data at Rest Scanning: ABAP Behavior Definition Language (.abdl) ABAP Core Data Services (CDS) (.acds) ABAP Source Code (.abap) ASP.NET Web Sour…"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1547077",
+   "entry_id": "1547077",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Enhancement to EUN Templates for End User Notifications",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-12-02"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-12-02"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-12-02"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-12-16"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-12-16"
+    }
+   ],
+   "first_deployed": "2026-12-02",
+   "last_deployed": "2026-12-16",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscalerthree.net&deployment_date=2026-12-16&id=1547077",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Zscaler provides multiple language support for customized end user notification (EUN) messages. You can customize the Block and Caution notification messages that appear when an end user's activity triggers a Cloud App Control policy, URL Filtering rule, or File Type Control policy. English is the…"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1548096",
+   "entry_id": "1548096",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Delivery Diagnostics and Alerting for Email DLP Insights & NSS",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-12-09"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-12-09"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-12-09"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-12-16"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-12-16"
+    }
+   ],
+   "first_deployed": "2026-12-09",
+   "last_deployed": "2026-12-16",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscalerthree.net&deployment_date=2026-12-16&id=1548096",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Email DLP Insights is enhanced to provide monitoring and data about email error and failure events from the next-hop email gateway for Outbound Email DLP (e.g., Mimecast, Proofpoint). The following new filters and columns are added to the Email DLP Insights Logs to detect and alert for next-hop del…"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1548094",
+   "entry_id": "1548094",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Bulk Update of Locations Using API",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-12-16"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-12-16"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-12-16"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-12-16"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-12-16"
+    }
+   ],
+   "first_deployed": "2026-12-16",
+   "last_deployed": "2026-12-16",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscloud.net&deployment_date=2026-12-16&id=1548094",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Internet & SaaS (ZIA) API includes a new PATCH /locations/bulkUpdate endpoint that allows you to perform partial updates on up to 1,000 locations in a single request. It updates only the fields specified in the request for the specified location IDs, and all other fields remain unchanged. This endp…"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1547903",
+   "entry_id": "1547903",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Support for Custom File Types in Endpoint DLP",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-12-15"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-12-15"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-12-15"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-12-15"
+    }
+   ],
+   "first_deployed": "2026-12-15",
+   "last_deployed": "2026-12-15",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscloud.net&deployment_date=2026-12-15&id=1547903",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "You can now add user-defined file types (i.e., custom file types) when configuring the Endpoint Data Loss Prevention (DLP) policies. These custom file types are available under the User-Defined option in the File Type menu when adding or editing Endpoint DLP policies. See image. To learn more, see…"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1547347",
+   "entry_id": "1547347",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Virtual Service Edge Support for KVM",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-12-14"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-12-14"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-12-14"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-12-14"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-12-14"
+    }
+   ],
+   "first_deployed": "2026-12-14",
+   "last_deployed": "2026-12-14",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscloud.net&deployment_date=2026-12-14&id=1547347",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Zscaler Virtual Service Edge support is extended to KVM-based hypervisors. You can deploy Virtual Service Edges on KVM, including Red Hat OpenShift and Proxmox VE in both cluster and standalone modes. As part of this update, you can download the KVM VM image from the Virtual Service Edges page. To…"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1548162",
+   "entry_id": "1548162",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Support for AI Agent Skill Files in File Type Control Policy",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-12-14"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-12-14"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-12-14"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-12-14"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-12-14"
+    }
+   ],
+   "first_deployed": "2026-12-14",
+   "last_deployed": "2026-12-14",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscloud.net&deployment_date=2026-12-14&id=1548162",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The Zscaler service now supports AI agent skill files (.md) in the Other Documents category when creating rules for the File Type Control policy. See image. To learn more, see About File Type Control."
+  },
+  {
+   "id": "/zia/zscaler-endpoint-dlp-release-summary-2026#1548092",
+   "entry_id": "1548092",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Endpoint DLP 26.11.0.43 Windows Enhancements and Fixes",
+   "version": "26.11.0.43",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available: Endpoint DLP 26.11.0.43 for Windows",
+   "axis": "os",
+   "targets": [
+    "Windows"
+   ],
+   "deployments": [
+    {
+     "target": "Windows",
+     "target_id": "11697",
+     "date": "2026-12-14"
+    }
+   ],
+   "first_deployed": "2026-12-14",
+   "last_deployed": "2026-12-14",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/zscaler-endpoint-dlp-release-summary-2026?applicable_category=Windows&deployment_date=2026-12-14&id=1548092",
+   "source_page": {
+    "path": "/zia/zscaler-endpoint-dlp-release-summary-2026",
+    "title": "Zscaler Endpoint DLP Release Summary (2026)"
+   },
+   "summary": "Support in Endpoint DLP for VDI multisession environments, which means that the DLP policy is enforced in shared virtual desktop deployments with multiple active users on the same host. This functionality requires Zscaler Client Connector for VDI 1.8.0.2. Support for custom file types in Endpoint D…"
+  },
+  {
+   "id": "/zia/zscaler-endpoint-dlp-release-summary-2026#1548093",
+   "entry_id": "1548093",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Endpoint DLP 26.11.0.1607 macOS Enhancements and Fixes",
+   "version": "26.11.0.1607",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available: Endpoint DLP 26.11.0.1607 for macOS",
+   "axis": "os",
+   "targets": [
+    "macOS"
+   ],
+   "deployments": [
+    {
+     "target": "macOS",
+     "target_id": "11698",
+     "date": "2026-12-14"
+    }
+   ],
+   "first_deployed": "2026-12-14",
+   "last_deployed": "2026-12-14",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/zscaler-endpoint-dlp-release-summary-2026?applicable_category=macOS&deployment_date=2026-12-14&id=1548093",
+   "source_page": {
+    "path": "/zia/zscaler-endpoint-dlp-release-summary-2026",
+    "title": "Zscaler Endpoint DLP Release Summary (2026)"
+   },
+   "summary": "Support for custom file types in Endpoint DLP policies, enabling administrators to define and use organization-specific file type criteria. Support for OCR inspection of images embedded in Microsoft Office documents, enabling detection of sensitive text in screenshots, scanned content, and other im…"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1539536",
+   "entry_id": "1539536",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Support for SSL/TLS Inspection on PQC KEM Algorithms",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-11-12"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-11-12"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-12-11"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-12-11"
+    }
+   ],
+   "first_deployed": "2026-11-12",
+   "last_deployed": "2026-12-11",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscalerthree.net&deployment_date=2026-12-11&id=1539536",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Zscaler supports real-time inline inspection for Post-Quantum Cryptography (PQC) traffic. Zscaler's cloud-native solution ensures full visibility and threat protection for quantum-safe algorithms without performance impact. It supports hybrid PQC Key Encapsulation Mechanism (KEM) algorithms for ful…"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1547050",
+   "entry_id": "1547050",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Support for New Predefined DLP Dictionaries",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-11-20"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-11-20"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-11-20"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-12-11"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-12-11"
+    }
+   ],
+   "first_deployed": "2026-11-20",
+   "last_deployed": "2026-12-11",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscalerthree.net&deployment_date=2026-12-11&id=1547050",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The following predefined Data Loss Prevention (DLP) dictionaries are supported for use in DLP policy rules: Argentina National Identity Document (DNI) Czech Republic Personal Identification Number Kenya Passport Number KRA Tax Registration PIN (Kenya) Latvia Personal Identification Number National…"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1541618",
+   "entry_id": "1541618",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "New Advanced Threat Protection Controls for MCP Servers and Agentic AI Communication",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-11-27"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-11-27"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-11-27"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-12-11"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-12-11"
+    }
+   ],
+   "first_deployed": "2026-11-27",
+   "last_deployed": "2026-12-11",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscalerthree.net&deployment_date=2026-12-11&id=1541618",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "You can now detect and block outbound requests when configuring Advanced Threat Protection policies in the Unauthorized Communication Protection section using the following fields: Rogue or Vulnerable MCP Servers Agentic AI Downloads To block MCP servers and the use of Agentic AI tools, go to Cyber…"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1547355",
+   "entry_id": "1547355",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Google Cloud Platform Destinations for Advanced Traffic Capture",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-12-04"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-12-04"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-12-11"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-12-11"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-12-11"
+    }
+   ],
+   "first_deployed": "2026-12-04",
+   "last_deployed": "2026-12-11",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscloud.net&deployment_date=2026-12-11&id=1547355",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "With Zscaler Traffic Capture Advanced, you can configure Google Cloud Platform (GCP) destinations for the Traffic Capture policy. See image. To learn more, see Configuring Settings for the Traffic Capture Policy."
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1547812",
+   "entry_id": "1547812",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "DLP Support for QR Code Dictionary",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-11-20"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-11-20"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-11-20"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-12-11"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-12-11"
+    }
+   ],
+   "first_deployed": "2026-11-20",
+   "last_deployed": "2026-12-11",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscalerthree.net&deployment_date=2026-12-11&id=1547812",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "DLP supports the QR Code predefined dictionary, which detects images of QR codes in supported file types such as JPEG and PNG. See image. To learn more, see Understanding Predefined DLP Dictionaries."
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1548002",
+   "entry_id": "1548002",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Configure Alerts for Suspicious Detections",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-11-27"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-11-27"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-11-27"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-12-11"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-12-11"
+    }
+   ],
+   "first_deployed": "2026-11-27",
+   "last_deployed": "2026-12-11",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscalerthree.net&deployment_date=2026-12-11&id=1548002",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "You can enable alerts for traffic that is identified as suspicious. When a detection occurs, the service generates a detection event and records the configured action. A suspicious detection alert does not mean that the traffic is confirmed malicious. To learn more, see Configuring the Advanced Thr…"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1547148",
+   "entry_id": "1547148",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Support for New SSPM Controls for Docusign",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-11-17"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-11-17"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-12-10"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-12-10"
+    }
+   ],
+   "first_deployed": "2026-11-17",
+   "last_deployed": "2026-12-10",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscalerthree.net&deployment_date=2026-12-10&id=1547148",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The number of SaaS Security Posture Management (SSPM) controls for Docusign in Advanced SSPM has been increased. There are 17 new SSPM controls supported for Docusign. Existing tenants must reauthenticate the connector for these additional posture controls."
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1548009",
+   "entry_id": "1548009",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Advanced SSPM Support for PingOne",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-12-08"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-12-08"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-12-08"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-12-08"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-12-08"
+    }
+   ],
+   "first_deployed": "2026-12-08",
+   "last_deployed": "2026-12-08",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscloud.net&deployment_date=2026-12-08&id=1548009",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Advanced SSPM supports a new platform, PingOne. You can onboard a PingOne tenant from the 3rd-Party App Governance Admin Portal. See image. To learn more, see Integrating with PingOne and Connecting Your Platforms to Advanced SSPM."
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1547974",
+   "entry_id": "1547974",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Support for Unknown File Type in Email DLP",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-12-02"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-12-02"
+    }
+   ],
+   "first_deployed": "2026-12-02",
+   "last_deployed": "2026-12-02",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscalerone.net&deployment_date=2026-12-02&id=1547974",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The Outbound Email Data Loss Prevention (DLP) policy supports the Unknown file type as a value in the File Type criterion when you configure DLP rules. This option allows you to identify email attachments whose file type Zscaler cannot recognize and prevent those files from bypassing the configured…"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1547152",
+   "entry_id": "1547152",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Support for New SSPM Controls for Microsoft 365",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-12-01"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-12-01"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-12-01"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-12-01"
+    }
+   ],
+   "first_deployed": "2026-12-01",
+   "last_deployed": "2026-12-01",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscloud.net&deployment_date=2026-12-01&id=1547152",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The number of SaaS Security Posture Management (SSPM) controls for Microsoft 365 in Advanced SSPM has been increased. There are 44 new SSPM controls supported for Microsoft 365. You must add additional scopes for the new controls. Reauthorize the Zscaler defined or custom connector, so the scopes t…"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1529358",
+   "entry_id": "1529358",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Support for Dedicated Geolocalized IP",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-12-01"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-12-01"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-12-01"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-12-01"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-12-01"
+    }
+   ],
+   "first_deployed": "2026-12-01",
+   "last_deployed": "2026-12-01",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscloud.net&deployment_date=2026-12-01&id=1529358",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The Dedicated Geolocalized IP feature allows global organizations to subscribe to dedicated geo IP addresses that are unique to the organization as well as mapped to the country of their choice. This feature enables users to forward traffic via dedicated source IP addresses to destinations that req…"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1542174",
+   "entry_id": "1542174",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Enhancements to Non-RFC Compliant HTTP Traffic",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-11-18"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-11-18"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-11-18"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-12-01"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-12-01"
+    }
+   ],
+   "first_deployed": "2026-11-18",
+   "last_deployed": "2026-12-01",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscalerthree.net&deployment_date=2026-12-01&id=1542174",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "You can exempt URL categories, cloud applications, or cloud application categories from being blocked when traffic is not compliant with RFC HTTP protocol standards using the URL Category Exemptions for Non-RFC HTTP and Exempted Cloud Applications for Non-RFC HTTP fields respectively, on the Advanc…"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1546916",
+   "entry_id": "1546916",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Direct Traffic Forwarding to Internet & SaaS from Zero Trust Browser",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-11-30"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-11-30"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-11-30"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-11-30"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-11-30"
+    }
+   ],
+   "first_deployed": "2026-11-30",
+   "last_deployed": "2026-11-30",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscloud.net&deployment_date=2026-11-30&id=1546916",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Zero Trust Browser supports direct traffic forwarding to Internet & SaaS (ZIA) from the Enterprise Browser and Browser Extension, securing endpoints and closing security gaps in cases where traditional kernel agents cannot be deployed (e.g., unmanaged bring-your-own devices, contractors, and third-…"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1541958",
+   "entry_id": "1541958",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "MTLS Inspection Policy Enhancement",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-11-26"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-11-26"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-11-26"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-11-26"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-11-26"
+    }
+   ],
+   "first_deployed": "2026-11-26",
+   "last_deployed": "2026-11-26",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscloud.net&deployment_date=2026-11-26&id=1541958",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "When configuring advanced settings, you can enable the mTLS Inspection policy and select the URL categories to which the mTLS Inspection policy applies. See image. To learn more, see Configuring Advanced Settings."
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1546835",
+   "entry_id": "1546835",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Zscaler Data Security Add-in for Outlook",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-11-09"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-11-20"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-11-20"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-11-20"
+    }
+   ],
+   "first_deployed": "2026-11-09",
+   "last_deployed": "2026-11-20",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscloud.net&deployment_date=2026-11-20&id=1546835",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "To enable this feature for your organization, contact Zscaler Support. The Zscaler Data Security Add-in for Outlook (aka Zscaler Outlook Add-in) protects outbound email content before messages ever leave a user's inbox. By identifying sensitive content and enforcing Outbound Email Data Loss Prevent…"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1547783",
+   "entry_id": "1547783",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Zero Trust Exchange Agentic Operations",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-11-19"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-11-19"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-11-19"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-11-19"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-11-19"
+    }
+   ],
+   "first_deployed": "2026-11-19",
+   "last_deployed": "2026-11-19",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscloud.net&deployment_date=2026-11-19&id=1547783",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Zscaler introduces Zero Trust Exchange Agentic Operations, which exposes a Model Context Protocol (MCP) server over streamable HTTP to connect AI assistants with Zscaler services and perform various operations. Admins can inspect, troubleshoot, and manage Internet & SaaS (ZIA) policies and configur…"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1546911",
+   "entry_id": "1546911",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Canada Isolation Region Updated to Montreal",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-11-19"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-11-19"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-11-19"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-11-19"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-11-19"
+    }
+   ],
+   "first_deployed": "2026-11-19",
+   "last_deployed": "2026-11-19",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscloud.net&deployment_date=2026-11-19&id=1546911",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The Canada region, available when configuring Internet & SaaS (ZIA) isolation profiles, was updated to Montreal. See image. To learn more, see Creating Isolation Profiles for Internet & SaaS."
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1547377",
+   "entry_id": "1547377",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Zscaler Default Intermediate CA Certificate: EC-256 Hybrid Support",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-11-13"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-11-13"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-11-13"
+    },
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-11-17"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-11-17"
+    }
+   ],
+   "first_deployed": "2026-11-13",
+   "last_deployed": "2026-11-17",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscloud.net&deployment_date=2026-11-17&id=1547377",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The Zscaler Default Intermediate CA Certificate chain now supports EC-256 for SSL/TLS Inspection. The short-lived issuing CA and server certificate have been migrated to EC-256, while the Zscaler root certificate and Zscaler Default Intermediate CA Certificate remain RSA 2K and are unchanged. Durin…"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1541799",
+   "entry_id": "1541799",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Partial Configuration Handling Mechanism",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscalerthree.net",
+    "zscalertwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-11-13"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-11-13"
+    }
+   ],
+   "first_deployed": "2026-11-13",
+   "last_deployed": "2026-11-13",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscalerthree.net&deployment_date=2026-11-13&id=1541799",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "In Advanced Settings, a new Behavior When Partial Configuration Available setting is added to define how security policies are enforced during transient network disruptions that can rarely result in a Service Edge for Internet & SaaS (ZIA) operating with incomplete or cached tenant, user, or locati…"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1545421",
+   "entry_id": "1545421",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Enhancements for End User Isolation Experience",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-11-06"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-11-06"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-11-06"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-11-06"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-11-06"
+    }
+   ],
+   "first_deployed": "2026-11-06",
+   "last_deployed": "2026-11-06",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscloud.net&deployment_date=2026-11-06&id=1545421",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Enhancements have been made to several features of the end user isolation experience. Depending on your isolation profile settings, you can explore the following features and functionalities in the Zero Trust Mode menu during an isolated session: Clipboard: Use clipboard functions (e.g., copy and p…"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1546956",
+   "entry_id": "1546956",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Advanced SSPM Support for Kintone",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-11-04"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-11-04"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-11-04"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-11-04"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-11-04"
+    }
+   ],
+   "first_deployed": "2026-11-04",
+   "last_deployed": "2026-11-04",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscloud.net&deployment_date=2026-11-04&id=1546956",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Advanced SSPM supports a new platform, Kintone. You can onboard a Kintone tenant from the 3rd-Party App Governance Admin Portal. See image. To learn more, see Integrating with Kintone and Connecting Your Platforms to Advanced SSPM."
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1547034",
+   "entry_id": "1547034",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Advanced SSPM Support for Adobe Acrobat Sign",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-11-04"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-11-04"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-11-04"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-11-04"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-11-04"
+    }
+   ],
+   "first_deployed": "2026-11-04",
+   "last_deployed": "2026-11-04",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscloud.net&deployment_date=2026-11-04&id=1547034",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Advanced SSPM supports a new platform, Adobe Acrobat Sign. You can onboard an Adobe Acrobat Sign tenant from the 3rd-Party App Governance Admin Portal. See image. To learn more, see Integrating with Adobe Acrobat Sign and Connecting Your Platforms to Advanced SSPM."
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1542660",
+   "entry_id": "1542660",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Configuring Outbound Email DLP Policy Rules to Match Only Specified Engines",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-10-21"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-10-21"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-10-21"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-11-03"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-11-03"
+    }
+   ],
+   "first_deployed": "2026-10-21",
+   "last_deployed": "2026-11-03",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscalerthree.net&deployment_date=2026-11-03&id=1542660",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The Zscaler Outbound Email Data Loss Prevention (DLP) policy supports the Match Only option to specify whether the Zscaler service takes action on sensitive content based on the engines associated with a single rule or on multiple overlapping rules. When you enable this option, the Zscaler service…"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1543001",
+   "entry_id": "1543001",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Increased Archive Scan Depth with Advanced Sandbox",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-10-30"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-10-30"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-10-30"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-10-30"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-10-30"
+    }
+   ],
+   "first_deployed": "2026-10-30",
+   "last_deployed": "2026-10-30",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscloud.net&deployment_date=2026-10-30&id=1543001",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "With Advanced Sandbox, you can scan archive files with up to 10 nested archives for threats. To increase the archive scan depth, contact your Zscaler Account team. To learn more, see About Sandbox."
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1545626",
+   "entry_id": "1545626",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Enterprise Browser for Mobile",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-10-30"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-10-30"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-10-30"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-10-30"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-10-30"
+    }
+   ],
+   "first_deployed": "2026-10-30",
+   "last_deployed": "2026-10-30",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscloud.net&deployment_date=2026-10-30&id=1545626",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Enterprise Browser for Zero Trust Browser is available as a native mobile application for iOS, iPadOS, and Android. On a personal or corporate phone or tablet, the Enterprise Browser mobile app provides a governed workspace that enforces policy, prevents data loss, and protects users from everyday…"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1546973",
+   "entry_id": "1546973",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Test Domains for DNS Control Policy Validation",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-10-28"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-10-28"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-10-28"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-10-28"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-10-28"
+    }
+   ],
+   "first_deployed": "2026-10-28",
+   "last_deployed": "2026-10-28",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscloud.net&deployment_date=2026-10-28&id=1546973",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Zscaler provides a set of standardized, immutable test FQDNs to validate DNS Control policies. These FQDNs maintain persistent categorization, allowing users to verify that DNS Control policies are applied as intended. To learn more, see DNS Test Domains."
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1533617",
+   "entry_id": "1533617",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Enhancement to Key Length for Custom Certificate",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-10-27"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-10-27"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-10-27"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-10-27"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-10-27"
+    }
+   ],
+   "first_deployed": "2026-10-27",
+   "last_deployed": "2026-10-27",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscloud.net&deployment_date=2026-10-27&id=1533617",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "On the Intermediate CA Certificates page (Internet Access > Resources > SSL Intermediate Certificate), you can configure the Software Protection Intermediate CA Certificate and Cloud HSM Intermediate CA Certificate with the key sizes RSA 2048 and EC P-256. See image. To learn more, see Configuring…"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1546840",
+   "entry_id": "1546840",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Support for Docusign in Tenant Profile",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-10-14"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-10-14"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-10-14"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-10-21"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-10-21"
+    }
+   ],
+   "first_deployed": "2026-10-14",
+   "last_deployed": "2026-10-21",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscalerthree.net&deployment_date=2026-10-21&id=1546840",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The Tenant Profiles feature is extended to the Docusign application. This allows you to provide access to specific application IDs for Docusign. See image. To learn more, see Adding Tenant Profiles. Docusign Application Support to Tenancy Restriction Profile APIs A new enum, DOCUSIGN, is added to t…"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1546867",
+   "entry_id": "1546867",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Software Upgrade for Viewing Files in Isolation",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-10-21"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-10-21"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-10-21"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-10-21"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-10-21"
+    }
+   ],
+   "first_deployed": "2026-10-21",
+   "last_deployed": "2026-10-21",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscloud.net&deployment_date=2026-10-21&id=1546867",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The software used to render and view files in isolation was upgraded to Apryse WebViewer 12.1.1. To learn more, see Transferring and Viewing Files in Isolation."
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1546625",
+   "entry_id": "1546625",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Outbound Email DLP Support for Scanning Email Headers",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-10-14"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-10-14"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-10-14"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-10-21"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-10-21"
+    }
+   ],
+   "first_deployed": "2026-10-14",
+   "last_deployed": "2026-10-21",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscalerthree.net&deployment_date=2026-10-21&id=1546625",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Zscaler Outbound Email Data Loss Prevention (DLP) supports scanning email headers to look for sensitive data. As part of your outbound email DLP policy rules, you can specify Email Headers as one of the Content Locations scanned by the Zscaler service. See image. To learn more, see Configuring Outb…"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1546804",
+   "entry_id": "1546804",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "SaaS Authenticated Username and Email Recipients Information in Logs",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-10-14"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-10-14"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-10-14"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-10-20"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-10-20"
+    }
+   ],
+   "first_deployed": "2026-10-14",
+   "last_deployed": "2026-10-20",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscalerthree.net&deployment_date=2026-10-20&id=1546804",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Two new columns, SaaS Authenticated Username and Email Recipients, are available on the Web Insights Logs page. See image. To learn more, see Web Insights Logs: Columns."
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1543110",
+   "entry_id": "1543110",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Granular Action for Cloud Applications",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-10-14"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-10-14"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-10-14"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-10-20"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-10-20"
+    }
+   ],
+   "first_deployed": "2026-10-14",
+   "last_deployed": "2026-10-20",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscalerthree.net&deployment_date=2026-10-20&id=1543110",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "You can granularly control login access for specific cloud applications. The Login granular action has been added to the following Cloud App Control policy rules: AI & ML Applications: Controls ChatGPT login for either all domains or specific domains (using domain profiles). Collaboration and Onlin…"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1546746",
+   "entry_id": "1546746",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Traffic Capture Settings Endpoints",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-10-16"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-10-16"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-10-16"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-10-16"
+    },
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-10-19"
+    }
+   ],
+   "first_deployed": "2026-10-16",
+   "last_deployed": "2026-10-19",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscaler.net&deployment_date=2026-10-19&id=1546746",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "You can create, update, and retrieve Traffic Capture settings for an organization, and validate connectivity to a cloud storage provider before creating or updating your organization's Traffic Capture settings using the following endpoints: GET /pcapSettings POST /pcapSettings PUT /pcapSettings/{id…"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1542939",
+   "entry_id": "1542939",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Azure Cloud Storage Destinations for Traffic Capture for NDR",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-10-16"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-10-16"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-10-16"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-10-16"
+    },
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-10-19"
+    }
+   ],
+   "first_deployed": "2026-10-16",
+   "last_deployed": "2026-10-19",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscaler.net&deployment_date=2026-10-19&id=1542939",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "With Zscaler Traffic Capture for Network Detection and Response (NDR), you can configure Microsoft Azure cloud storage destinations for the Traffic Capture policy. See image. To learn more, see Configuring Settings for the Traffic Capture Policy."
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1545480",
+   "entry_id": "1545480",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Support for New Predefined DLP Dictionaries",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-10-14"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-10-14"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-10-14"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-10-16"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-10-16"
+    }
+   ],
+   "first_deployed": "2026-10-14",
+   "last_deployed": "2026-10-16",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscalerthree.net&deployment_date=2026-10-16&id=1545480",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The following predefined Data Loss Prevention (DLP) dictionaries are now supported for use in Endpoint DLP policy rules: National Identification Number (Turkey) Permanent Account Number (India) United Kingdom Tax Identification Number To learn more, see Understanding Predefined DLP Dictionaries."
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1546871",
+   "entry_id": "1546871",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Support for Israel National ID Endpoint DLP Dictionary",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-10-14"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-10-14"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-10-14"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-10-16"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-10-16"
+    }
+   ],
+   "first_deployed": "2026-10-14",
+   "last_deployed": "2026-10-16",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscalerthree.net&deployment_date=2026-10-16&id=1546871",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The Israel National Identification Number predefined Data Loss Prevention (DLP) dictionary is now supported for use in Endpoint DLP policy rules. To learn more, see Understanding Predefined DLP Dictionaries."
+  },
+  {
+   "id": "/zia/zscaler-endpoint-dlp-release-summary-2026#1546200",
+   "entry_id": "1546200",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Endpoint DLP 26.08 MacOS Enhancements and Fixes",
+   "version": "26.08",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available: Endpoint DLP 26.08 for macOS",
+   "axis": "os",
+   "targets": [
+    "macOS"
+   ],
+   "deployments": [
+    {
+     "target": "macOS",
+     "target_id": "11698",
+     "date": "2026-10-14"
+    }
+   ],
+   "first_deployed": "2026-10-14",
+   "last_deployed": "2026-10-14",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/zscaler-endpoint-dlp-release-summary-2026?applicable_category=macOS&deployment_date=2026-10-14&id=1546200",
+   "source_page": {
+    "path": "/zia/zscaler-endpoint-dlp-release-summary-2026",
+    "title": "Zscaler Endpoint DLP Release Summary (2026)"
+   },
+   "summary": "Expanded Device Control Support for Portable Devices and CD/DVD DLP Intent Visibility Into Suspicious User Behavior Inbound Visibility for Sensitive Files Entering Endpoints DLP Operational Visibility for macOS Full Disk Access Gaps IDM Enhancements for DLP Engine Selection and Full-Folder Indexing…"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1545354",
+   "entry_id": "1545354",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Transaction Message in SaaS Insights Logs",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-10-09"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-10-09"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-10-09"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-10-09"
+    }
+   ],
+   "first_deployed": "2026-10-09",
+   "last_deployed": "2026-10-09",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscloud.net&deployment_date=2026-10-09&id=1545354",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "A new filter and column, Transaction Message, is available on the SaaS Insights Logs page for File application category to view and filter failed SaaS application transactions based on error type. See image. To learn more, see About SaaS Security Insights Logs."
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1546977",
+   "entry_id": "1546977",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Enhancement to Filters in 3rd-Party App Governance and Advanced SSPM",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-10-07"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-10-07"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-10-07"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-10-07"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-10-07"
+    }
+   ],
+   "first_deployed": "2026-10-07",
+   "last_deployed": "2026-10-07",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscloud.net&deployment_date=2026-10-07&id=1546977",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The Notes filter is added to the Posture and Apps pages. You can use this filter option to filter the controls and apps displayed on these pages based on whether they have notes added to them. See image. To learn more, see About Posture and About the App Inventory."
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1547111",
+   "entry_id": "1547111",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Enhancements to Shadow IT Report",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-10-05"
+    },
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-10-06"
+    }
+   ],
+   "first_deployed": "2026-10-05",
+   "last_deployed": "2026-10-06",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscaler.net&deployment_date=2026-10-06&id=1547111",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The Shadow IT Report shows information about the application's hostname and when it was first and last accessed under three new columns: Hostnames First Accessed Last Accessed See image. To learn more, see About the Shadow IT Report."
+  },
+  {
+   "id": "/zia/zscaler-endpoint-dlp-release-summary-2026#1546199",
+   "entry_id": "1546199",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Endpoint DLP 26.08.1.16 Windows Enhancements and Fixes",
+   "version": "26.08.1.16",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available: Endpoint DLP 26.08.1.16 for Windows",
+   "axis": "os",
+   "targets": [
+    "Windows"
+   ],
+   "deployments": [
+    {
+     "target": "Windows",
+     "target_id": "11697",
+     "date": "2026-10-06"
+    }
+   ],
+   "first_deployed": "2026-10-06",
+   "last_deployed": "2026-10-06",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/zscaler-endpoint-dlp-release-summary-2026?applicable_category=Windows&deployment_date=2026-10-06&id=1546199",
+   "source_page": {
+    "path": "/zia/zscaler-endpoint-dlp-release-summary-2026",
+    "title": "Zscaler Endpoint DLP Release Summary (2026)"
+   },
+   "summary": "Expanded Device Control Support for Portable Devices, CD/DVD, and Floppy Disks Support for Windows on ARM DLP Intent Visibility Into Suspicious User Behavior Inbound Visibility for Sensitive Files Entering Endpoints IDM Enhancements for DLP Engine Selection and Full-Folder Indexing Configuration Op…"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1543223",
+   "entry_id": "1543223",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Endpoint DLP 26.08 Enhancements and Fixes",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-10-06"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-10-06"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-10-06"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-10-06"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-10-06"
+    }
+   ],
+   "first_deployed": "2026-10-06",
+   "last_deployed": "2026-10-06",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscloud.net&deployment_date=2026-10-06&id=1543223",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Expanded Device Control Support for Portable Devices, CD/DVD, and Floppy Disks DLP Intent Visibility Into Suspicious User Behavior Inbound Visibility for Sensitive Files Entering Endpoints Refreshed User Investigation Overview CSV Export for Application Inventory DLP Operational Visibility for macO…"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1541017",
+   "entry_id": "1541017",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Increased Sublocations Limit for a Location",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-09-24"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-09-24"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-09-24"
+    }
+   ],
+   "first_deployed": "2026-09-24",
+   "last_deployed": "2026-09-24",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscloud.net&deployment_date=2026-09-24&id=1541017",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "You can add up to 16K sublocations per location. To learn more, see Configuring Sublocations and Ranges and Limitations."
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1546132",
+   "entry_id": "1546132",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Configure DLP Cloud-to-Cloud Incident Forwarding for Microsoft Azure with Private Key",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-08-14"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-08-21"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-08-26"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-08-31"
+    }
+   ],
+   "first_deployed": "2026-08-14",
+   "last_deployed": "2026-08-31",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscalertwo.net&deployment_date=2026-08-31&id=1546132",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "You can now authenticate Microsoft Azure using a private key when configuring DLP Cloud-to-Cloud Incident Forwarding. Private key authentication uses an Azure app registration certificate to authenticate without storing a client secret. See image. To learn more, see Configuring DLP Cloud-to-Cloud I…"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1540769",
+   "entry_id": "1540769",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "MacOS Support for Advanced Detections",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-06-27"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-06-27"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-06-27"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-06-27"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-06-27"
+    }
+   ],
+   "first_deployed": "2026-06-27",
+   "last_deployed": "2026-06-27",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscloud.net&deployment_date=2026-06-27&id=1540769",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "With the Advanced Detections package for Advanced Sandbox, you can analyze macOS DMG disk image files. To learn more, see About Sandbox."
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1532595",
+   "entry_id": "1532595",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "Support for End User Migration",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-05-25"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-05-25"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-05-25"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-05-25"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-05-25"
+    }
+   ],
+   "first_deployed": "2026-05-25",
+   "last_deployed": "2026-05-25",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscloud.net&deployment_date=2026-05-25&id=1532595",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Authentication Service is the global and centralized identity management platform for all the Zscaler products. You can now migrate all the users from your external IdPs to Authentication Service. This streamlines the identity management process and eliminates the need to configure the IdP for each…"
+  },
+  {
+   "id": "/zia/release-upgrade-summary-2026#1547260",
+   "entry_id": "1547260",
+   "product": "zia",
+   "product_name": "ZIA (Internet & SaaS)",
+   "title": "New User Type for Unauthenticated Traffic",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscaler.net",
+    "zscalerone.net",
+    "zscalerthree.net",
+    "zscalertwo.net",
+    "zscloud.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscaler.net",
+     "target_id": "2346",
+     "date": "2026-01-30"
+    },
+    {
+     "target": "zscalerone.net",
+     "target_id": "2351",
+     "date": "2026-01-30"
+    },
+    {
+     "target": "zscalerthree.net",
+     "target_id": "2361",
+     "date": "2026-01-30"
+    },
+    {
+     "target": "zscalertwo.net",
+     "target_id": "2356",
+     "date": "2026-01-30"
+    },
+    {
+     "target": "zscloud.net",
+     "target_id": "2366",
+     "date": "2026-01-30"
+    }
+   ],
+   "first_deployed": "2026-01-30",
+   "last_deployed": "2026-01-30",
+   "late": true,
+   "url": "https://help.zscaler.com/zia/release-upgrade-summary-2026?applicable_category=zscloud.net&deployment_date=2026-01-30&id=1547260",
+   "source_page": {
+    "path": "/zia/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "When configuring policies for unauthenticated traffic, a new special user type is available: Fallback User. The Fallback User type denotes traffic from Source IP Anchoring -enabled organizations that is unable to be authenticated. To learn more, see Configuring Policies for Unauthenticated Traffic."
+  }
+ ]
+}

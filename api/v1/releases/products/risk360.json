@@ -1,0 +1,43 @@
+{
+ "api_version": "1.0",
+ "product": {
+  "id": "risk360",
+  "name": "Risk360"
+ },
+ "total": 1,
+ "returned": 1,
+ "last_deployed": "2026-11-05",
+ "entries": [
+  {
+   "id": "/risk360/release-upgrade-summary-2026#1547216",
+   "entry_id": "1547216",
+   "product": "risk360",
+   "product_name": "Risk360",
+   "title": "API Support for Risk360 Reports",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "zscalerrisk.net"
+   ],
+   "deployments": [
+    {
+     "target": "zscalerrisk.net",
+     "target_id": "6821",
+     "date": "2026-11-05"
+    }
+   ],
+   "first_deployed": "2026-11-05",
+   "last_deployed": "2026-11-05",
+   "late": true,
+   "url": "https://help.zscaler.com/risk360/release-upgrade-summary-2026?applicable_category=zscalerrisk.net&deployment_date=2026-11-05&id=1547216",
+   "source_page": {
+    "path": "/risk360/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Risk360 supports the following report APIs to list, generate, check status of, and download reports, all accessible programmatically via the unified OneAPI gateway: GraphQL API risk_historical_reports risk_generate_report risk_report_status REST API download-report To learn more, refer to Risk360 A…"
+  }
+ ]
+}

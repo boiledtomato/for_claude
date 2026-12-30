@@ -1,0 +1,167 @@
+{
+ "api_version": "1.0",
+ "product": {
+  "id": "uvm",
+  "name": "Unified Vulnerability Management"
+ },
+ "total": 5,
+ "returned": 5,
+ "last_deployed": "2026-12-22",
+ "entries": [
+  {
+   "id": "/uvm/release-upgrade-summary-2026#1548118",
+   "entry_id": "1548118",
+   "product": "uvm",
+   "product_name": "Unified Vulnerability Management",
+   "title": "Enhancement to Filter Validation",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "app.avalor.io"
+   ],
+   "deployments": [
+    {
+     "target": "app.avalor.io",
+     "target_id": "11549",
+     "date": "2026-12-22"
+    }
+   ],
+   "first_deployed": "2026-12-22",
+   "last_deployed": "2026-12-22",
+   "late": false,
+   "url": "https://help.zscaler.com/uvm/release-upgrade-summary-2026?applicable_category=app.avalor.io&deployment_date=2026-12-22&id=1548118",
+   "source_page": {
+    "path": "/uvm/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The Agentic Security Operations Platform validates that filters and content permissions can be applied to displayed data (e.g., a report, dashboard widget, or entity page). If a filter or content permission can't be applied, an error message is displayed that identifies the cause and indicates how…"
+  },
+  {
+   "id": "/uvm/release-upgrade-summary-2026#1547940",
+   "entry_id": "1547940",
+   "product": "uvm",
+   "product_name": "Unified Vulnerability Management",
+   "title": "AI Summary for Tickets",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "app.avalor.io"
+   ],
+   "deployments": [
+    {
+     "target": "app.avalor.io",
+     "target_id": "11549",
+     "date": "2026-10-31"
+    }
+   ],
+   "first_deployed": "2026-10-31",
+   "last_deployed": "2026-10-31",
+   "late": true,
+   "url": "https://help.zscaler.com/uvm/release-upgrade-summary-2026?applicable_category=app.avalor.io&deployment_date=2026-10-31&id=1547940",
+   "source_page": {
+    "path": "/uvm/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "You can generate an AI summary for tickets in Unified Vulnerability Management (UVM) to quickly view impacted assets and identity finding details. See image. To learn more, see Viewing & Managing Tickets in UVM."
+  },
+  {
+   "id": "/uvm/release-upgrade-summary-2026#1547924",
+   "entry_id": "1547924",
+   "product": "uvm",
+   "product_name": "Unified Vulnerability Management",
+   "title": "Checkmarx One Connector Available",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "app.avalor.io"
+   ],
+   "deployments": [
+    {
+     "target": "app.avalor.io",
+     "target_id": "11549",
+     "date": "2026-09-30"
+    }
+   ],
+   "first_deployed": "2026-09-30",
+   "last_deployed": "2026-09-30",
+   "late": true,
+   "url": "https://help.zscaler.com/uvm/release-upgrade-summary-2026?applicable_category=app.avalor.io&deployment_date=2026-09-30&id=1547924",
+   "source_page": {
+    "path": "/uvm/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The Checkmarx One connector enables organizations to retrieve application security testing data from the Checkmarx One platform across three streams: Checkmarx One Assets: Retrieves Checkmarx One project inventory (including metadata such as name, groups, tags, repository URL, and criticality), the…"
+  },
+  {
+   "id": "/uvm/release-upgrade-summary-2026#1539787",
+   "entry_id": "1539787",
+   "product": "uvm",
+   "product_name": "Unified Vulnerability Management",
+   "title": "Qualys Global AssetView Connector Available",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "app.avalor.io"
+   ],
+   "deployments": [
+    {
+     "target": "app.avalor.io",
+     "target_id": "11549",
+     "date": "2026-07-31"
+    }
+   ],
+   "first_deployed": "2026-07-31",
+   "last_deployed": "2026-07-31",
+   "late": true,
+   "url": "https://help.zscaler.com/uvm/release-upgrade-summary-2026?applicable_category=app.avalor.io&deployment_date=2026-07-31&id=1539787",
+   "source_page": {
+    "path": "/uvm/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The Qualys Global AssetView (GAV) connector gives you a broad view of discovered and inventoried assets in your environment, regardless of whether they have been scanned for vulnerabilities. It uses sensors, such as cloud agents or passive sensors, to continuously track all assets. See image. To le…"
+  },
+  {
+   "id": "/uvm/release-upgrade-summary-2026#1540049",
+   "entry_id": "1540049",
+   "product": "uvm",
+   "product_name": "Unified Vulnerability Management",
+   "title": "Pipeline Monitoring Dashboards",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "app.avalor.io"
+   ],
+   "deployments": [
+    {
+     "target": "app.avalor.io",
+     "target_id": "11549",
+     "date": "2026-05-14"
+    }
+   ],
+   "first_deployed": "2026-05-14",
+   "last_deployed": "2026-05-14",
+   "late": true,
+   "url": "https://help.zscaler.com/uvm/release-upgrade-summary-2026?applicable_category=app.avalor.io&deployment_date=2026-05-14&id=1540049",
+   "source_page": {
+    "path": "/uvm/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The Pipeline Monitoring dashboards, including Status and Trends, provide visibility into the Agentic Security Operations Platform (Agentic SecOps Platform) data pipeline lifecycle health. The dashboards correlate technical performance with data integrity to verify the reliability of the data within…"
+  }
+ ]
+}

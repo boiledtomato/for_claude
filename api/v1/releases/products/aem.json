@@ -1,0 +1,136 @@
+{
+ "api_version": "1.0",
+ "product": {
+  "id": "aem",
+  "name": "Asset Exposure Management"
+ },
+ "total": 4,
+ "returned": 4,
+ "last_deployed": "2026-12-22",
+ "entries": [
+  {
+   "id": "/aem/release-upgrade-summary-2026#1548119",
+   "entry_id": "1548119",
+   "product": "aem",
+   "product_name": "Asset Exposure Management",
+   "title": "Enhancement to Filter Validation",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "app.avalor.io"
+   ],
+   "deployments": [
+    {
+     "target": "app.avalor.io",
+     "target_id": "11550",
+     "date": "2026-12-22"
+    }
+   ],
+   "first_deployed": "2026-12-22",
+   "last_deployed": "2026-12-22",
+   "late": false,
+   "url": "https://help.zscaler.com/aem/release-upgrade-summary-2026?applicable_category=app.avalor.io&deployment_date=2026-12-22&id=1548119",
+   "source_page": {
+    "path": "/aem/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The Agentic Security Operations Platform validates that filters and content permissions can be applied to displayed data (e.g., a report, dashboard widget, or entity page). If a filter or content permission can't be applied, an error message is displayed that identifies the cause and indicates how…"
+  },
+  {
+   "id": "/aem/release-upgrade-summary-2026#1547925",
+   "entry_id": "1547925",
+   "product": "aem",
+   "product_name": "Asset Exposure Management",
+   "title": "Checkmarx One Connector Available",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "app.avalor.io"
+   ],
+   "deployments": [
+    {
+     "target": "app.avalor.io",
+     "target_id": "11550",
+     "date": "2026-09-30"
+    }
+   ],
+   "first_deployed": "2026-09-30",
+   "last_deployed": "2026-09-30",
+   "late": true,
+   "url": "https://help.zscaler.com/aem/release-upgrade-summary-2026?applicable_category=app.avalor.io&deployment_date=2026-09-30&id=1547925",
+   "source_page": {
+    "path": "/aem/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The Checkmarx One connector enables organizations to retrieve application security testing data from the Checkmarx One platform across three streams: Checkmarx One Assets: Retrieves Checkmarx One project inventory (including metadata such as name, groups, tags, repository URL, and criticality), the…"
+  },
+  {
+   "id": "/aem/release-upgrade-summary-2026#1547299",
+   "entry_id": "1547299",
+   "product": "aem",
+   "product_name": "Asset Exposure Management",
+   "title": "AI Summary for Violation Tickets",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "app.avalor.io"
+   ],
+   "deployments": [
+    {
+     "target": "app.avalor.io",
+     "target_id": "11550",
+     "date": "2026-08-18"
+    }
+   ],
+   "first_deployed": "2026-08-18",
+   "last_deployed": "2026-08-18",
+   "late": true,
+   "url": "https://help.zscaler.com/aem/release-upgrade-summary-2026?applicable_category=app.avalor.io&deployment_date=2026-08-18&id=1547299",
+   "source_page": {
+    "path": "/aem/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "You can generate an AI summary for violation tickets in Asset Exposure Management (AEM) to quickly view impacted assets. See image. To learn more, see Viewing Violation Tickets in AEM."
+  },
+  {
+   "id": "/aem/release-upgrade-summary-2026#1547271",
+   "entry_id": "1547271",
+   "product": "aem",
+   "product_name": "Asset Exposure Management",
+   "title": "Pipeline Monitoring Dashboards",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "app.avalor.io"
+   ],
+   "deployments": [
+    {
+     "target": "app.avalor.io",
+     "target_id": "11550",
+     "date": "2026-05-14"
+    }
+   ],
+   "first_deployed": "2026-05-14",
+   "last_deployed": "2026-05-14",
+   "late": true,
+   "url": "https://help.zscaler.com/aem/release-upgrade-summary-2026?applicable_category=app.avalor.io&deployment_date=2026-05-14&id=1547271",
+   "source_page": {
+    "path": "/aem/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The Pipeline Monitoring dashboards, including Status and Trends, provide visibility into the Agentic Security Operations Platform (Agentic SecOps Platform) data pipeline lifecycle health. The dashboards correlate technical performance with data integrity to verify the reliability of the data within…"
+  }
+ ]
+}

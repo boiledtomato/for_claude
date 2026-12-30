@@ -1,0 +1,415 @@
+{
+ "api_version": "1.0",
+ "product": {
+  "id": "workflow-automation",
+  "name": "Workflow Automation"
+ },
+ "total": 13,
+ "returned": 13,
+ "last_deployed": "2026-12-09",
+ "entries": [
+  {
+   "id": "/workflow-automation/release-upgrade-summary-2026#1548049",
+   "entry_id": "1548049",
+   "product": "workflow-automation",
+   "product_name": "Workflow Automation",
+   "title": "Enhancements to the API",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "Zscaler Automation"
+   ],
+   "deployments": [
+    {
+     "target": "Zscaler Automation",
+     "target_id": "7166",
+     "date": "2026-12-09"
+    }
+   ],
+   "first_deployed": "2026-12-09",
+   "last_deployed": "2026-12-09",
+   "late": true,
+   "url": "https://help.zscaler.com/workflow-automation/release-upgrade-summary-2026?applicable_category=Zscaler Automation&deployment_date=2026-12-09&id=1548049",
+   "source_page": {
+    "path": "/workflow-automation/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "A new property, aiAnalysis, is added to the ZSDLPIncident model for DLP incidents. The property provides the AI-analysis summary for the DLP incident. To learn more, see the API Reference."
+  },
+  {
+   "id": "/workflow-automation/release-upgrade-summary-2026#1547882",
+   "entry_id": "1547882",
+   "product": "workflow-automation",
+   "product_name": "Workflow Automation",
+   "title": "Enhancements to Audit Logs",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "Zscaler Automation"
+   ],
+   "deployments": [
+    {
+     "target": "Zscaler Automation",
+     "target_id": "7166",
+     "date": "2026-11-25"
+    }
+   ],
+   "first_deployed": "2026-11-25",
+   "last_deployed": "2026-11-25",
+   "late": true,
+   "url": "https://help.zscaler.com/workflow-automation/release-upgrade-summary-2026?applicable_category=Zscaler Automation&deployment_date=2026-11-25&id=1547882",
+   "source_page": {
+    "path": "/workflow-automation/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "On the Audit Logs page (Data Explorer > Audit Logs > Workflow Automation), the Admin column records the actions performed by the Zscaler service as System. For example, product updates performed by the Zscaler service are marked as System. See image. To learn more, see About Audit Logs."
+  },
+  {
+   "id": "/workflow-automation/release-upgrade-summary-2026#1547884",
+   "entry_id": "1547884",
+   "product": "workflow-automation",
+   "product_name": "Workflow Automation",
+   "title": "Enhancements to API: Close Incidents Endpoint",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "Zscaler Automation"
+   ],
+   "deployments": [
+    {
+     "target": "Zscaler Automation",
+     "target_id": "7166",
+     "date": "2026-11-25"
+    }
+   ],
+   "first_deployed": "2026-11-25",
+   "last_deployed": "2026-11-25",
+   "late": true,
+   "url": "https://help.zscaler.com/workflow-automation/release-upgrade-summary-2026?applicable_category=Zscaler Automation&deployment_date=2026-11-25&id=1547884",
+   "source_page": {
+    "path": "/workflow-automation/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "In Workflow Automation API, the POST /dlp/v1/incidents/{dlpIncidentId}/close endpoint is enhanced to include additional error response codes and error messages. The following error codes are added: 403 - Access forbidden. The admin does not have access to perform action on the DLP incident. 409 - C…"
+  },
+  {
+   "id": "/workflow-automation/release-upgrade-summary-2026#1542719",
+   "entry_id": "1542719",
+   "product": "workflow-automation",
+   "product_name": "Workflow Automation",
+   "title": "Support for Multiple Notification Channels in Custom Workflows",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "Zscaler Automation"
+   ],
+   "deployments": [
+    {
+     "target": "Zscaler Automation",
+     "target_id": "7166",
+     "date": "2026-11-18"
+    }
+   ],
+   "first_deployed": "2026-11-18",
+   "last_deployed": "2026-11-18",
+   "late": true,
+   "url": "https://help.zscaler.com/workflow-automation/release-upgrade-summary-2026?applicable_category=Zscaler Automation&deployment_date=2026-11-18&id=1542719",
+   "source_page": {
+    "path": "/workflow-automation/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "On the custom email builder page, when configuring a Notify tile for a user notification or an escalation notification, you can specify one or more channels (i.e., Email, Slack, or Teams) by which the user, manager, or approver receives the notifications. If you select multiple channels, for each c…"
+  },
+  {
+   "id": "/workflow-automation/release-upgrade-summary-2026#1548137",
+   "entry_id": "1548137",
+   "product": "workflow-automation",
+   "product_name": "Workflow Automation",
+   "title": "Stitching Window for Email DLP Incidents",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "Zscaler Automation"
+   ],
+   "deployments": [
+    {
+     "target": "Zscaler Automation",
+     "target_id": "7166",
+     "date": "2026-11-18"
+    }
+   ],
+   "first_deployed": "2026-11-18",
+   "last_deployed": "2026-11-18",
+   "late": true,
+   "url": "https://help.zscaler.com/workflow-automation/release-upgrade-summary-2026?applicable_category=Zscaler Automation&deployment_date=2026-11-18&id=1548137",
+   "source_page": {
+    "path": "/workflow-automation/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Workflow Automation introduces stitching windows to relate email violations based on their message ID. The stitching window depends on the source of the email: Exchange: 5 minutes (only when the source action is set to Quarantine) Gmail: 15 minutes Secure Email Gateway (SEG): 5 minutes This window…"
+  },
+  {
+   "id": "/workflow-automation/release-upgrade-summary-2026#1547920",
+   "entry_id": "1547920",
+   "product": "workflow-automation",
+   "product_name": "Workflow Automation",
+   "title": "Remediating SaaS Security Incidents from Google Drive File Sharing",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "Zscaler Automation"
+   ],
+   "deployments": [
+    {
+     "target": "Zscaler Automation",
+     "target_id": "7166",
+     "date": "2026-11-18"
+    }
+   ],
+   "first_deployed": "2026-11-18",
+   "last_deployed": "2026-11-18",
+   "late": true,
+   "url": "https://help.zscaler.com/workflow-automation/release-upgrade-summary-2026?applicable_category=Zscaler Automation&deployment_date=2026-11-18&id=1547920",
+   "source_page": {
+    "path": "/workflow-automation/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Workflow Automation now includes two custom predefined workflow templates, Direct Duration Notification and Two-Step Share Authorization, in the Workflow Templates page. You can use these templates to create incident workflows that automatically send end-user notifications for SaaS Security Google…"
+  },
+  {
+   "id": "/workflow-automation/release-upgrade-summary-2026#1546115",
+   "entry_id": "1546115",
+   "product": "workflow-automation",
+   "product_name": "Workflow Automation",
+   "title": "Overriding Privacy Settings for Users, Managers, and Approvers",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "Zscaler Automation"
+   ],
+   "deployments": [
+    {
+     "target": "Zscaler Automation",
+     "target_id": "7166",
+     "date": "2026-11-18"
+    }
+   ],
+   "first_deployed": "2026-11-18",
+   "last_deployed": "2026-11-18",
+   "late": true,
+   "url": "https://help.zscaler.com/workflow-automation/release-upgrade-summary-2026?applicable_category=Zscaler Automation&deployment_date=2026-11-18&id=1546115",
+   "source_page": {
+    "path": "/workflow-automation/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "A new User Portal page is added. On the User Portal page, you can override the privacy settings for the different data types for the end users, as well as the managers and approvers that were set during the configuration of all the DLP application integrations for your organization. These privacy s…"
+  },
+  {
+   "id": "/workflow-automation/release-upgrade-summary-2026#1547392",
+   "entry_id": "1547392",
+   "product": "workflow-automation",
+   "product_name": "Workflow Automation",
+   "title": "Enhancements to the Account Settings Notifications Page",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "Zscaler Automation"
+   ],
+   "deployments": [
+    {
+     "target": "Zscaler Automation",
+     "target_id": "7166",
+     "date": "2026-11-18"
+    }
+   ],
+   "first_deployed": "2026-11-18",
+   "last_deployed": "2026-11-18",
+   "late": true,
+   "url": "https://help.zscaler.com/workflow-automation/release-upgrade-summary-2026?applicable_category=Zscaler Automation&deployment_date=2026-11-18&id=1547392",
+   "source_page": {
+    "path": "/workflow-automation/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The following enhancements are available in the Notifications section on the Account settings page in Workflow Automation: The Notifications tab is renamed as User Notifications, and it has three sub-tabs, End User, Manager, and Approver. Admins can now configure the expiration periods for justific…"
+  },
+  {
+   "id": "/workflow-automation/release-upgrade-summary-2026#1547170",
+   "entry_id": "1547170",
+   "product": "workflow-automation",
+   "product_name": "Workflow Automation",
+   "title": "Enhancement to Incident Filters and Search",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "Zscaler Automation"
+   ],
+   "deployments": [
+    {
+     "target": "Zscaler Automation",
+     "target_id": "7166",
+     "date": "2026-11-18"
+    }
+   ],
+   "first_deployed": "2026-11-18",
+   "last_deployed": "2026-11-18",
+   "late": true,
+   "url": "https://help.zscaler.com/workflow-automation/release-upgrade-summary-2026?applicable_category=Zscaler Automation&deployment_date=2026-11-18&id=1547170",
+   "source_page": {
+    "path": "/workflow-automation/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "On the Incidents page, the Incident Summary page, and the Incident Analytics dashboard, you can use the Filters window to refine the incidents that are displayed. The Filters window now supports entering partial values for text-based filters (e.g., File Source Location and File Name). The following…"
+  },
+  {
+   "id": "/workflow-automation/release-upgrade-summary-2026#1546913",
+   "entry_id": "1546913",
+   "product": "workflow-automation",
+   "product_name": "Workflow Automation",
+   "title": "Enhancements to the Incidents Page",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "Zscaler Automation"
+   ],
+   "deployments": [
+    {
+     "target": "Zscaler Automation",
+     "target_id": "7166",
+     "date": "2026-10-28"
+    }
+   ],
+   "first_deployed": "2026-10-28",
+   "last_deployed": "2026-10-28",
+   "late": true,
+   "url": "https://help.zscaler.com/workflow-automation/release-upgrade-summary-2026?applicable_category=Zscaler Automation&deployment_date=2026-10-28&id=1546913",
+   "source_page": {
+    "path": "/workflow-automation/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The following enhancements were made to the Incidents page: In the incidents table, the following columns are added: Triggered Dictionary Matches: The aggregate match count for all triggered DLP dictionaries for the incident. Total Dictionary Matches: The aggregate match count for all triggered and…"
+  },
+  {
+   "id": "/workflow-automation/release-upgrade-summary-2026#1546979",
+   "entry_id": "1546979",
+   "product": "workflow-automation",
+   "product_name": "Workflow Automation",
+   "title": "Enhancement to Incident Template Mapping",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "Zscaler Automation"
+   ],
+   "deployments": [
+    {
+     "target": "Zscaler Automation",
+     "target_id": "7166",
+     "date": "2026-10-28"
+    }
+   ],
+   "first_deployed": "2026-10-28",
+   "last_deployed": "2026-10-28",
+   "late": true,
+   "url": "https://help.zscaler.com/workflow-automation/release-upgrade-summary-2026?applicable_category=Zscaler Automation&deployment_date=2026-10-28&id=1546979",
+   "source_page": {
+    "path": "/workflow-automation/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "In the Add Template Mapping window, additional source actions are available when adding a template mapping for incidents of source type Email. The following source actions are added: Quarantine Allow Block Custom Header Insertion Justify Caution See image. To learn more, see Managing Incident and D…"
+  },
+  {
+   "id": "/workflow-automation/release-upgrade-summary-2026#1546066",
+   "entry_id": "1546066",
+   "product": "workflow-automation",
+   "product_name": "Workflow Automation",
+   "title": "Enhancements to the Incidents Page",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "Zscaler Automation"
+   ],
+   "deployments": [
+    {
+     "target": "Zscaler Automation",
+     "target_id": "7166",
+     "date": "2026-10-16"
+    }
+   ],
+   "first_deployed": "2026-10-16",
+   "last_deployed": "2026-10-16",
+   "late": true,
+   "url": "https://help.zscaler.com/workflow-automation/release-upgrade-summary-2026?applicable_category=Zscaler Automation&deployment_date=2026-10-16&id=1546066",
+   "source_page": {
+    "path": "/workflow-automation/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "On the Incidents page, two new actions are added to the Actions drop-down menu, and you can perform these actions against multiple incidents. These actions are: Delete: You can use this action to delete incidents in any status. Email Release Quarantine: You can use this action to release quarantine…"
+  },
+  {
+   "id": "/workflow-automation/release-upgrade-summary-2026#1546815",
+   "entry_id": "1546815",
+   "product": "workflow-automation",
+   "product_name": "Workflow Automation",
+   "title": "Enhancement to Notification Templates",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "Zscaler Automation"
+   ],
+   "deployments": [
+    {
+     "target": "Zscaler Automation",
+     "target_id": "7166",
+     "date": "2026-10-16"
+    }
+   ],
+   "first_deployed": "2026-10-16",
+   "last_deployed": "2026-10-16",
+   "late": true,
+   "url": "https://help.zscaler.com/workflow-automation/release-upgrade-summary-2026?applicable_category=Zscaler Automation&deployment_date=2026-10-16&id=1546815",
+   "source_page": {
+    "path": "/workflow-automation/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "On the Notification Template page, you can create custom email, Slack, and Microsoft Teams notification templates that your organization can use. When creating these different types of templates, you can use the merge tags that Workflow Automation provides to include incident attribute values in th…"
+  }
+ ]
+}

@@ -1,0 +1,260 @@
+{
+ "api_version": "1.0",
+ "product": {
+  "id": "deception",
+  "name": "Deception"
+ },
+ "total": 8,
+ "returned": 8,
+ "last_deployed": "2026-11-18",
+ "entries": [
+  {
+   "id": "/deception/release-upgrade-summary-2026#1546744",
+   "entry_id": "1546744",
+   "product": "deception",
+   "product_name": "Deception",
+   "title": "Tags for Azure Resources",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "illusionblack.com"
+   ],
+   "deployments": [
+    {
+     "target": "illusionblack.com",
+     "target_id": "5771",
+     "date": "2026-11-18"
+    }
+   ],
+   "first_deployed": "2026-11-18",
+   "last_deployed": "2026-11-18",
+   "late": true,
+   "url": "https://help.zscaler.com/deception/release-upgrade-summary-2026?applicable_category=illusionblack.com&deployment_date=2026-11-18&id=1546744",
+   "source_page": {
+    "path": "/deception/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "You can add tags to decoys and other resources deployed on the Microsoft Azure cloud directly from the Zscaler Deception Admin Portal. Tags allow you to identify resources deployed by Zscaler Deception. Tags are available while adding or editing the Azure account on the Cloud Deception - Azure page…"
+  },
+  {
+   "id": "/deception/release-upgrade-summary-2026#1546719",
+   "entry_id": "1546719",
+   "product": "deception",
+   "product_name": "Deception",
+   "title": "Obsolete ThreatParse Rules",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "illusionblack.com"
+   ],
+   "deployments": [
+    {
+     "target": "illusionblack.com",
+     "target_id": "5771",
+     "date": "2026-11-18"
+    }
+   ],
+   "first_deployed": "2026-11-18",
+   "last_deployed": "2026-11-18",
+   "late": true,
+   "url": "https://help.zscaler.com/deception/release-upgrade-summary-2026?applicable_category=illusionblack.com&deployment_date=2026-11-18&id=1546719",
+   "source_page": {
+    "path": "/deception/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Some outdated ThreatParse rules were removed from Zscaler Deception. To learn more, see About ThreatParse Rules."
+  },
+  {
+   "id": "/deception/release-upgrade-summary-2026#1546792",
+   "entry_id": "1546792",
+   "product": "deception",
+   "product_name": "Deception",
+   "title": "New ThreatParse Rules",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "illusionblack.com"
+   ],
+   "deployments": [
+    {
+     "target": "illusionblack.com",
+     "target_id": "5771",
+     "date": "2026-11-18"
+    }
+   ],
+   "first_deployed": "2026-11-18",
+   "last_deployed": "2026-11-18",
+   "late": true,
+   "url": "https://help.zscaler.com/deception/release-upgrade-summary-2026?applicable_category=illusionblack.com&deployment_date=2026-11-18&id=1546792",
+   "source_page": {
+    "path": "/deception/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The following ThreatParse rules that detect exploits of different application vulnerabilities were added: Application CVE Description of the Vulnerability Citrix NetScaler CVE-2026-88771 Improper input validation vulnerability in Citrix NetScaler ADC and Gateway allows unauthenticated attackers to…"
+  },
+  {
+   "id": "/deception/release-upgrade-summary-2026#1546791",
+   "entry_id": "1546791",
+   "product": "deception",
+   "product_name": "Deception",
+   "title": "New Datasets",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "illusionblack.com"
+   ],
+   "deployments": [
+    {
+     "target": "illusionblack.com",
+     "target_id": "5771",
+     "date": "2026-11-18"
+    }
+   ],
+   "first_deployed": "2026-11-18",
+   "last_deployed": "2026-11-18",
+   "late": true,
+   "url": "https://help.zscaler.com/deception/release-upgrade-summary-2026?applicable_category=illusionblack.com&deployment_date=2026-11-18&id=1546791",
+   "source_page": {
+    "path": "/deception/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The following new high-interaction datasets were added: Dataset Description Cisco Firepower Device Manager Cisco Firepower Device Manager (FDM) is a web‑based management tool built into Cisco Firepower Threat Defense (FTD) devices, designed for simplified local configuration and monitoring without…"
+  },
+  {
+   "id": "/deception/release-upgrade-summary-2026#1548024",
+   "entry_id": "1548024",
+   "product": "deception",
+   "product_name": "Deception",
+   "title": "Known Issue: Chrome Browser Lures on macOS 27",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "illusionblack.com"
+   ],
+   "deployments": [
+    {
+     "target": "illusionblack.com",
+     "target_id": "5771",
+     "date": "2026-11-18"
+    }
+   ],
+   "first_deployed": "2026-11-18",
+   "last_deployed": "2026-11-18",
+   "late": true,
+   "url": "https://help.zscaler.com/deception/release-upgrade-summary-2026?applicable_category=illusionblack.com&deployment_date=2026-11-18&id=1548024",
+   "source_page": {
+    "path": "/deception/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Chrome browser lures currently do not function on endpoints running macOS 27 due to changes introduced by Apple. This issue affects both Landmine Agent and Agentless deployments. A fix is planned to address this limitation. When the fix is available, you must grant additional permissions to the Lan…"
+  },
+  {
+   "id": "/deception/release-upgrade-summary-2026#1546743",
+   "entry_id": "1546743",
+   "product": "deception",
+   "product_name": "Deception",
+   "title": "Enhanced Security for VM Credentials and Registration Tokens",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "illusionblack.com"
+   ],
+   "deployments": [
+    {
+     "target": "illusionblack.com",
+     "target_id": "5771",
+     "date": "2026-11-18"
+    }
+   ],
+   "first_deployed": "2026-11-18",
+   "last_deployed": "2026-11-18",
+   "late": true,
+   "url": "https://help.zscaler.com/deception/release-upgrade-summary-2026?applicable_category=illusionblack.com&deployment_date=2026-11-18&id=1546743",
+   "source_page": {
+    "path": "/deception/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The Read:VirtualMachines:Credentials permission was added for enhanced security. This permission restricts super admins, admins, or users with custom roles from accessing VM credentials and registration tokens. To learn more, see Configuring Credentials for a Windows High-Interaction Virtual Machin…"
+  },
+  {
+   "id": "/deception/release-upgrade-summary-2026#1546716",
+   "entry_id": "1546716",
+   "product": "deception",
+   "product_name": "Deception",
+   "title": "Deployment Script Enhancements for Cloud Deception with Azure",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "illusionblack.com"
+   ],
+   "deployments": [
+    {
+     "target": "illusionblack.com",
+     "target_id": "5771",
+     "date": "2026-11-18"
+    }
+   ],
+   "first_deployed": "2026-11-18",
+   "last_deployed": "2026-11-18",
+   "late": true,
+   "url": "https://help.zscaler.com/deception/release-upgrade-summary-2026?applicable_category=illusionblack.com&deployment_date=2026-11-18&id=1546716",
+   "source_page": {
+    "path": "/deception/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The Azure deployment script was updated to use a Node.js implementation while retaining PowerShell as the entry point. For improved security, WebShell is served from the back end instead of being hardcoded in the script. See image. To learn more, see: About Cloud Deception with Azure Understanding…"
+  },
+  {
+   "id": "/deception/release-upgrade-summary-2026#1547863",
+   "entry_id": "1547863",
+   "product": "deception",
+   "product_name": "Deception",
+   "title": "Deception Component Upgrades",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "illusionblack.com"
+   ],
+   "deployments": [
+    {
+     "target": "illusionblack.com",
+     "target_id": "5771",
+     "date": "2026-11-18"
+    }
+   ],
+   "first_deployed": "2026-11-18",
+   "last_deployed": "2026-11-18",
+   "late": true,
+   "url": "https://help.zscaler.com/deception/release-upgrade-summary-2026?applicable_category=illusionblack.com&deployment_date=2026-11-18&id=1547863",
+   "source_page": {
+    "path": "/deception/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The following Deception components were upgraded: The Standalone Deception agent was upgraded to version 9.0.0.31472. The Zscaler Client Connector-integrated Deception agent was upgraded to version 9.0.0.31472. The Deception database was upgraded to 53a15fd3bd80."
+  }
+ ]
+}

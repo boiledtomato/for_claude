@@ -1,0 +1,167 @@
+{
+ "api_version": "1.0",
+ "product": {
+  "id": "agentic-soc",
+  "name": "Agentic SOC"
+ },
+ "total": 5,
+ "returned": 5,
+ "last_deployed": "2026-12-09",
+ "entries": [
+  {
+   "id": "/agentic-soc/release-upgrade-summary-2026#1547908",
+   "entry_id": "1547908",
+   "product": "agentic-soc",
+   "product_name": "Agentic SOC",
+   "title": "Added SQL Support for Advanced Search",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "Agentic SOC"
+   ],
+   "deployments": [
+    {
+     "target": "Agentic SOC",
+     "target_id": "11636",
+     "date": "2026-12-09"
+    }
+   ],
+   "first_deployed": "2026-12-09",
+   "last_deployed": "2026-12-09",
+   "late": true,
+   "url": "https://help.zscaler.com/agentic-soc/release-upgrade-summary-2026?applicable_category=Agentic SOC&deployment_date=2026-12-09&id=1547908",
+   "source_page": {
+    "path": "/agentic-soc/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "You can use the advanced query builder on the Logs page to write queries using PostgreSQL syntax. See image. Support includes: Perform complex analysis of critical information by using joins, nested queries, Common Table Expressions (CTEs), and aggregations, allowing you to have more granular contr…"
+  },
+  {
+   "id": "/agentic-soc/release-upgrade-summary-2026#1547888",
+   "entry_id": "1547888",
+   "product": "agentic-soc",
+   "product_name": "Agentic SOC",
+   "title": "Triage Agent Review Summary for Alerts",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "Agentic SOC"
+   ],
+   "deployments": [
+    {
+     "target": "Agentic SOC",
+     "target_id": "11636",
+     "date": "2026-12-08"
+    }
+   ],
+   "first_deployed": "2026-12-08",
+   "last_deployed": "2026-12-08",
+   "late": true,
+   "url": "https://help.zscaler.com/agentic-soc/release-upgrade-summary-2026?applicable_category=Agentic SOC&deployment_date=2026-12-08&id=1547888",
+   "source_page": {
+    "path": "/agentic-soc/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The Triage Agent in Agentic SOC summarizes how the agent evaluated artifacts and activities associated with an alert. This helps SOC analysts investigate findings and take action to remediate the issue. See image. To learn more, see Viewing Alert Details."
+  },
+  {
+   "id": "/agentic-soc/release-upgrade-summary-2026#1547372",
+   "entry_id": "1547372",
+   "product": "agentic-soc",
+   "product_name": "Agentic SOC",
+   "title": "Attack Path of Incidents",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "Agentic SOC"
+   ],
+   "deployments": [
+    {
+     "target": "Agentic SOC",
+     "target_id": "11636",
+     "date": "2026-12-08"
+    }
+   ],
+   "first_deployed": "2026-12-08",
+   "last_deployed": "2026-12-08",
+   "late": true,
+   "url": "https://help.zscaler.com/agentic-soc/release-upgrade-summary-2026?applicable_category=Agentic SOC&deployment_date=2026-12-08&id=1547372",
+   "source_page": {
+    "path": "/agentic-soc/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "You can view the attack path of an incident in a graphical format. Columns in the graph represent MITRE ATT&CK tactics, and color-coded nodes represent MITRE ATT&CK techniques. This helps SOC analysts investigate the incident and take action to remediate the issue. See image. To learn more, see Vie…"
+  },
+  {
+   "id": "/agentic-soc/release-upgrade-summary-2026#1547912",
+   "entry_id": "1547912",
+   "product": "agentic-soc",
+   "product_name": "Agentic SOC",
+   "title": "Improved Detections for Deception",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "Agentic SOC"
+   ],
+   "deployments": [
+    {
+     "target": "Agentic SOC",
+     "target_id": "11636",
+     "date": "2026-11-16"
+    }
+   ],
+   "first_deployed": "2026-11-16",
+   "last_deployed": "2026-11-16",
+   "late": true,
+   "url": "https://help.zscaler.com/agentic-soc/release-upgrade-summary-2026?applicable_category=Agentic SOC&deployment_date=2026-11-16&id=1547912",
+   "source_page": {
+    "path": "/agentic-soc/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Agentic SOC now automatically correlates and groups Deception alerts with alerts from related EDR, network, identity, and cloud signals. Incidents sourced and correlated from Deception alerts display additional source-related context, including triggered decoy assets, decoy interaction timelines, a…"
+  },
+  {
+   "id": "/agentic-soc/release-upgrade-summary-2026#1547772",
+   "entry_id": "1547772",
+   "product": "agentic-soc",
+   "product_name": "Agentic SOC",
+   "title": "Mapping Multiple Artifact Instances",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "Agentic SOC"
+   ],
+   "deployments": [
+    {
+     "target": "Agentic SOC",
+     "target_id": "11636",
+     "date": "2026-09-06"
+    }
+   ],
+   "first_deployed": "2026-09-06",
+   "last_deployed": "2026-09-06",
+   "late": true,
+   "url": "https://help.zscaler.com/agentic-soc/release-upgrade-summary-2026?applicable_category=Agentic SOC&deployment_date=2026-09-06&id=1547772",
+   "source_page": {
+    "path": "/agentic-soc/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "You can map multiple instances of the same Artifact type within a single source mapping. When ingesting alert data for Agentic SOC, a single source record can reference more than one instance of the same type of alert evidence (e.g., multiple files within one event). Using Instance Mode, each insta…"
+  }
+ ]
+}

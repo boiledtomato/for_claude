@@ -1,0 +1,229 @@
+{
+ "api_version": "1.0",
+ "product": {
+  "id": "microsegmentation",
+  "name": "Microsegmentation"
+ },
+ "total": 7,
+ "returned": 7,
+ "last_deployed": "2026-12-18",
+ "entries": [
+  {
+   "id": "/microsegmentation/release-upgrade-summary-2026#1547964",
+   "entry_id": "1547964",
+   "product": "microsegmentation",
+   "product_name": "Microsegmentation",
+   "title": "Microsegmentation Agent Health Reporting",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "Microsegmentation"
+   ],
+   "deployments": [
+    {
+     "target": "Microsegmentation",
+     "target_id": "12660",
+     "date": "2026-12-18"
+    }
+   ],
+   "first_deployed": "2026-12-18",
+   "last_deployed": "2026-12-18",
+   "late": true,
+   "url": "https://help.zscaler.com/microsegmentation/release-upgrade-summary-2026?applicable_category=Microsegmentation&deployment_date=2026-12-18&id=1547964",
+   "source_page": {
+    "path": "/microsegmentation/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Microsegmentation has added agent health reporting to the Agents page in the Zscaler Admin Console, enabling you to identify unhealthy agents and troubleshoot issues (e.g., a connection to the Agent Controller is down, or a subsystem is degraded). As part of the reporting, the following components…"
+  },
+  {
+   "id": "/microsegmentation/release-upgrade-summary-2026#1547872",
+   "entry_id": "1547872",
+   "product": "microsegmentation",
+   "product_name": "Microsegmentation",
+   "title": "ML Tag Recommendations for Clients",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "Microsegmentation"
+   ],
+   "deployments": [
+    {
+     "target": "Microsegmentation",
+     "target_id": "12660",
+     "date": "2026-12-18"
+    }
+   ],
+   "first_deployed": "2026-12-18",
+   "last_deployed": "2026-12-18",
+   "late": true,
+   "url": "https://help.zscaler.com/microsegmentation/release-upgrade-summary-2026?applicable_category=Microsegmentation&deployment_date=2026-12-18&id=1547872",
+   "source_page": {
+    "path": "/microsegmentation/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Microsegmentation supports machine learning (ML) tag recommendations for clients, derived from the existing server-side recommendations. The ML Tag Recommendations page shows which applications from the Application Catalog have been detected running on resources (i.e., servers) and which resources…"
+  },
+  {
+   "id": "/microsegmentation/release-upgrade-summary-2026#1547335",
+   "entry_id": "1547335",
+   "product": "microsegmentation",
+   "product_name": "Microsegmentation",
+   "title": "Link-Local and Service Discovery Multicast Traffic Handling",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "Microsegmentation"
+   ],
+   "deployments": [
+    {
+     "target": "Microsegmentation",
+     "target_id": "12660",
+     "date": "2026-12-18"
+    }
+   ],
+   "first_deployed": "2026-12-18",
+   "last_deployed": "2026-12-18",
+   "late": true,
+   "url": "https://help.zscaler.com/microsegmentation/release-upgrade-summary-2026?applicable_category=Microsegmentation&deployment_date=2026-12-18&id=1547335",
+   "source_page": {
+    "path": "/microsegmentation/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "System resource groups in Microsegmentation have been updated to include IPv6 addresses. With this update, IPv6 traffic is subject to perimeter policy enforcement (i.e., Inbound Block, Outbound Block, and Internal Allow), reaching parity with IPv4 traffic. Additionally, the Microsegmentation agent…"
+  },
+  {
+   "id": "/microsegmentation/release-upgrade-summary-2026#1547225",
+   "entry_id": "1547225",
+   "product": "microsegmentation",
+   "product_name": "Microsegmentation",
+   "title": "Improvement to Multi-Admin Policy Workflows in Microsegmentation",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "Microsegmentation"
+   ],
+   "deployments": [
+    {
+     "target": "Microsegmentation",
+     "target_id": "12660",
+     "date": "2026-11-19"
+    }
+   ],
+   "first_deployed": "2026-11-19",
+   "last_deployed": "2026-11-19",
+   "late": true,
+   "url": "https://help.zscaler.com/microsegmentation/release-upgrade-summary-2026?applicable_category=Microsegmentation&deployment_date=2026-11-19&id=1547225",
+   "source_page": {
+    "path": "/microsegmentation/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Microsegmentation policy workflows support concurrent updates from multiple admins, preventing accidental overwrites and lost changes. The system detects configuration conflicts (e.g., multiple admins are editing the same policy) and notifies admins accordingly when they submit changes. See image.…"
+  },
+  {
+   "id": "/microsegmentation/release-upgrade-summary-2026#1547226",
+   "entry_id": "1547226",
+   "product": "microsegmentation",
+   "product_name": "Microsegmentation",
+   "title": "SLES 12 Support for Microsegmentation",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "Microsegmentation"
+   ],
+   "deployments": [
+    {
+     "target": "Microsegmentation",
+     "target_id": "12660",
+     "date": "2026-11-16"
+    }
+   ],
+   "first_deployed": "2026-11-16",
+   "last_deployed": "2026-11-16",
+   "late": true,
+   "url": "https://help.zscaler.com/microsegmentation/release-upgrade-summary-2026?applicable_category=Microsegmentation&deployment_date=2026-11-16&id=1547226",
+   "source_page": {
+    "path": "/microsegmentation/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Microsegmentation supports SUSE Linux Enterprise Server (SLES) 12 SP5 kernel version 4.12.14-122.296.1 and later. To learn more, see Supported Versions & OS Compatibility for Microsegmentation."
+  },
+  {
+   "id": "/microsegmentation/release-upgrade-summary-2026#1547232",
+   "entry_id": "1547232",
+   "product": "microsegmentation",
+   "product_name": "Microsegmentation",
+   "title": "Microsegmentation Application Map Enhancements",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "Microsegmentation"
+   ],
+   "deployments": [
+    {
+     "target": "Microsegmentation",
+     "target_id": "12660",
+     "date": "2026-11-16"
+    }
+   ],
+   "first_deployed": "2026-11-16",
+   "last_deployed": "2026-11-16",
+   "late": true,
+   "url": "https://help.zscaler.com/microsegmentation/release-upgrade-summary-2026?applicable_category=Microsegmentation&deployment_date=2026-11-16&id=1547232",
+   "source_page": {
+    "path": "/microsegmentation/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "The Microsegmentation Application Map has been updated with various performance and usability enhancements, including dark mode support and keyboard shortcuts. You can access the shortcuts by clicking the Question icon. The updated Application Map is shown by default in the Zscaler Admin Console. Y…"
+  },
+  {
+   "id": "/microsegmentation/release-upgrade-summary-2026#1547136",
+   "entry_id": "1547136",
+   "product": "microsegmentation",
+   "product_name": "Microsegmentation",
+   "title": "Filter Flow Logs by Source and Destination Resource Group",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "Microsegmentation"
+   ],
+   "deployments": [
+    {
+     "target": "Microsegmentation",
+     "target_id": "12660",
+     "date": "2026-11-16"
+    }
+   ],
+   "first_deployed": "2026-11-16",
+   "last_deployed": "2026-11-16",
+   "late": true,
+   "url": "https://help.zscaler.com/microsegmentation/release-upgrade-summary-2026?applicable_category=Microsegmentation&deployment_date=2026-11-16&id=1547136",
+   "source_page": {
+    "path": "/microsegmentation/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "You can filter and view your network and agent flows in Microsegmentation by Source Resource Group and Destination Resource Group on the Flow Logs page in the Zscaler Admin Console. With the addition of these filters, the Resource Group Name filter has been removed. See image. To learn more, see Ab…"
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "api_version": "1.0",
+ "product": {
+  "id": "secure-ai-apps-infra",
+  "name": "Secure AI Apps & Infrastructure"
+ },
+ "total": 2,
+ "returned": 2,
+ "last_deployed": "2026-12-16",
+ "entries": [
+  {
+   "id": "/secure-ai-apps-infra/release-upgrade-summary-2026#1548269",
+   "entry_id": "1548269",
+   "product": "secure-ai-apps-infra",
+   "product_name": "Secure AI Apps & Infrastructure",
+   "title": "AI Guard for Apps 12/14/2026",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "Secure AI Apps & Infrastructure"
+   ],
+   "deployments": [
+    {
+     "target": "Secure AI Apps & Infrastructure",
+     "target_id": "12327",
+     "date": "2026-12-16"
+    }
+   ],
+   "first_deployed": "2026-12-16",
+   "last_deployed": "2026-12-16",
+   "late": true,
+   "url": "https://help.zscaler.com/secure-ai-apps-infra/release-upgrade-summary-2026?applicable_category=Secure AI Apps & Infrastructure&deployment_date=2026-12-16&id=1548269",
+   "source_page": {
+    "path": "/secure-ai-apps-infra/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Maximum Prompt Size AI Guard now has the ability to block any prompt with more characters than the maximum prompt size. This stops very large prompts, such as pasted documents or code dumps, without needing a detector or policy to catch them. To learn more, see Managing Tenant Settings. Additional…"
+  },
+  {
+   "id": "/secure-ai-apps-infra/release-upgrade-summary-2026#1547228",
+   "entry_id": "1547228",
+   "product": "secure-ai-apps-infra",
+   "product_name": "Secure AI Apps & Infrastructure",
+   "title": "AI Guard for Apps 10/16/2026",
+   "version": "",
+   "kind": "feature",
+   "status": "available",
+   "status_label": "Feature Available",
+   "axis": "cloud",
+   "targets": [
+    "Secure AI Apps & Infrastructure"
+   ],
+   "deployments": [
+    {
+     "target": "Secure AI Apps & Infrastructure",
+     "target_id": "12327",
+     "date": "2026-10-16"
+    }
+   ],
+   "first_deployed": "2026-10-16",
+   "last_deployed": "2026-10-16",
+   "late": true,
+   "url": "https://help.zscaler.com/secure-ai-apps-infra/release-upgrade-summary-2026?applicable_category=Secure AI Apps & Infrastructure&deployment_date=2026-10-16&id=1547228",
+   "source_page": {
+    "path": "/secure-ai-apps-infra/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "Inbound Integrations AI Guard now has a new Inbound Integrations page that allows third-party AI platforms to call AI Guard for a policy decision on every prompt and response. See image. The two integrations currently available are: Anthropic: Claude sends each prompt and response to AI Guard throu…"
+  }
+ ]
+}

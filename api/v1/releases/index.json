@@ -1,0 +1,159 @@
+{
+ "api_version": "1.0",
+ "generated": "2026-12-30T16:15:48Z",
+ "title": "Zscaler Release Notes API",
+ "description": "Machine-readable Zscaler release notes, per product and per cloud, built from help.zscaler.com. Metadata and excerpts only — follow each entry's url for the full text.",
+ "source": "https://help.zscaler.com",
+ "license": "Entry text is excerpted from Zscaler documentation and remains theirs; this index is a derived work for personal use.",
+ "endpoints": {
+  "index": "index.json",
+  "feed": "feed.json",
+  "week": "weeks/{YYYY-MM-DD}.json",
+  "product": "products/{product}.json"
+ },
+ "total_entries": 289,
+ "weeks": [
+  {
+   "id": "2026-12-25",
+   "start": "2026-12-19",
+   "end": "2026-12-25",
+   "total": 289,
+   "path": "weeks/2026-12-25.json"
+  }
+ ],
+ "products": [
+  {
+   "id": "zia",
+   "name": "ZIA (Internet & SaaS)",
+   "total": 64,
+   "last_deployed": "2026-12-18",
+   "path": "products/zia.json"
+  },
+  {
+   "id": "zpa",
+   "name": "ZPA (Private Access)",
+   "total": 67,
+   "last_deployed": "2026-12-17",
+   "path": "products/zpa.json"
+  },
+  {
+   "id": "zdx",
+   "name": "ZDX (Digital Experience)",
+   "total": 6,
+   "last_deployed": "2026-12-01",
+   "path": "products/zdx.json"
+  },
+  {
+   "id": "zscaler-client-connector",
+   "name": "ZCC (Client Connector)",
+   "total": 56,
+   "last_deployed": "2026-12-21",
+   "path": "products/zscaler-client-connector.json"
+  },
+  {
+   "id": "agentic-soc",
+   "name": "Agentic SOC",
+   "total": 5,
+   "last_deployed": "2026-12-09",
+   "path": "products/agentic-soc.json"
+  },
+  {
+   "id": "ai-asset-mgmt",
+   "name": "AI Asset Management",
+   "total": 1,
+   "last_deployed": "2026-10-16",
+   "path": "products/ai-asset-mgmt.json"
+  },
+  {
+   "id": "aem",
+   "name": "Asset Exposure Management",
+   "total": 4,
+   "last_deployed": "2026-12-22",
+   "path": "products/aem.json"
+  },
+  {
+   "id": "authentication-service",
+   "name": "Authentication Service (ZIdentity)",
+   "total": 5,
+   "last_deployed": "2026-12-04",
+   "path": "products/authentication-service.json"
+  },
+  {
+   "id": "deception",
+   "name": "Deception",
+   "total": 8,
+   "last_deployed": "2026-11-18",
+   "path": "products/deception.json"
+  },
+  {
+   "id": "identity-protection",
+   "name": "Identity Protection",
+   "total": 2,
+   "last_deployed": "2026-11-02",
+   "path": "products/identity-protection.json"
+  },
+  {
+   "id": "microsegmentation",
+   "name": "Microsegmentation",
+   "total": 7,
+   "last_deployed": "2026-12-18",
+   "path": "products/microsegmentation.json"
+  },
+  {
+   "id": "risk360",
+   "name": "Risk360",
+   "total": 1,
+   "last_deployed": "2026-11-05",
+   "path": "products/risk360.json"
+  },
+  {
+   "id": "secure-ai-users",
+   "name": "Secure Access to AI Apps",
+   "total": 4,
+   "last_deployed": "2026-12-14",
+   "path": "products/secure-ai-users.json"
+  },
+  {
+   "id": "secure-ai-apps-infra",
+   "name": "Secure AI Apps & Infrastructure",
+   "total": 2,
+   "last_deployed": "2026-12-16",
+   "path": "products/secure-ai-apps-infra.json"
+  },
+  {
+   "id": "uvm",
+   "name": "Unified Vulnerability Management",
+   "total": 5,
+   "last_deployed": "2026-12-22",
+   "path": "products/uvm.json"
+  },
+  {
+   "id": "workflow-automation",
+   "name": "Workflow Automation",
+   "total": 13,
+   "last_deployed": "2026-12-09",
+   "path": "products/workflow-automation.json"
+  },
+  {
+   "id": "zero-trust-branch",
+   "name": "Zero Trust Branch",
+   "total": 3,
+   "last_deployed": "2026-12-03",
+   "path": "products/zero-trust-branch.json"
+  },
+  {
+   "id": "zero-trust-cloud",
+   "name": "Zero Trust Cloud",
+   "total": 35,
+   "last_deployed": "2026-12-08",
+   "path": "products/zero-trust-cloud.json"
+  },
+  {
+   "id": "zscaler-cellular",
+   "name": "Zscaler Cellular",
+   "total": 1,
+   "last_deployed": "2026-06-01",
+   "path": "products/zscaler-cellular.json"
+  }
+ ]
+}
