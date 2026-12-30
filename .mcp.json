@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "zscaler-docs": {
+      "command": "python3",
+      "args": ["scripts/mcp_zscaler_docs.py"]
+    }
+  }
+}

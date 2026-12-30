@@ -28,7 +28,10 @@ for_claude/
 │   ├── build_release_api.py          # Release notes → static JSON API (api/v1/releases/)
 │   ├── build_mslearn_docs.py         # learn.microsoft.com → NotebookLM Markdown builder
 │   ├── notify_mslearn_update.py      # Monthly MS Learn result mail (always sent)
+│   ├── corpus_search.py              # Full-text search over the collected Markdown
+│   ├── mcp_zscaler_docs.py           # MCP server exposing corpus_search over stdio
 │   ├── test_release_api.py           # unittest for build_release_api.py
+│   ├── test_corpus_search.py         # unittest for corpus_search.py
 │   └── validate_repo.py              # Static checks run by pr-checks.yml
 ├── data/
 │   ├── articles.json                 # Generated output — do not hand-edit
@@ -59,7 +62,9 @@ for_claude/
 │   ├── app/src/main/java/com/example/zlauncher/
 │   └── tools/palette_check.py        # カテゴリー配色の検証（ΔE2000・CVD・コントラスト）
 ├── docs/
-│   └── notebooklm-setup.md           # One-time auth setup for the sync
+│   ├── notebooklm-setup.md           # One-time auth setup for the sync
+│   └── mcp-corpus-setup.md           # Registering the MCP docs server
+├── .mcp.json                         # Project-scoped MCP server (zscaler-docs)
 ├── .github/
 │   └── workflows/
 │       ├── android-build.yml         # Debug APK build + rolling pre-release
@@ -549,6 +554,52 @@ Japanese `ja-jp`, ~4,800 pages) and refreshes it **monthly** (`cron: "30 4 1 * *
 - `--limit N` runs mark the index `partial`, so the first full run after a test is
   still reported as 初回登録.
 
+### `scripts/corpus_search.py` / `scripts/mcp_zscaler_docs.py`
+
+The **second exit** for the collected Markdown. NotebookLM has no public API, so until
+these existed the only way to use `notebooklm_docs/`, `community_docs/` and
+`mslearn_docs/` — about 12,700 documents, 110 MB — was uploading them by hand, capped at
+50 sources per notebook on the free plan. `corpus_search.py` searches them directly;
+`mcp_zscaler_docs.py` exposes that over MCP so Claude can search and cite them in a
+session. See `docs/mcp-corpus-setup.md`.
+
+| | |
+|---|---|
+| Tools | `search_docs(query, source?, category?, limit?)`, `get_document(id)`, `corpus_inventory()` |
+| Sources | `help` (4,131), `community` (3,855, **not official**), `mslearn` (4,766) |
+| Dependency | `corpus_search.py` has **none**; `mcp_zscaler_docs.py` needs `mcp>=2`, imported inside `_build_server()` so `py_compile` and the tests run without it |
+| Check | `python scripts/mcp_zscaler_docs.py --self-test` |
+| Tests | `scripts/test_corpus_search.py` (36 cases) against a fake corpus in a temp dir |
+
+- **No index, on purpose.** Every query re-scans the part files: measured 1.33 s for a
+  common English term, 1.26 s for Japanese, 1.36 s worst case over all 134 files — a
+  cheap per-file substring prefilter skips most files before any parsing. SQLite FTS5
+  would be faster but (1) the corpus is part Japanese, so `unicode61` is useless and
+  `trigram` means a few hundred MB of index, and (2) the weekly builds rewrite part
+  files, so a stale index returns old results **without erroring**. Do not switch to an
+  index without measuring first; the numbers are recorded in both files.
+- **Japanese is matched as a substring, never tokenized** — 「条件付きアクセス」 has no
+  spaces, and any tokenizer in the path makes it unfindable.
+- **Term coverage dominates term frequency.** A document matching all three words of
+  `zpa app connector` always outranks one that repeats `app` fifty times
+  (`COVERAGE_WEIGHT = 100` versus a log-damped frequency). Both weights are pinned by
+  tests that were *verified to fail* when the weight is zeroed — the first versions of
+  both tests passed against a zeroed weight, because the fixture had no competing
+  document for them to outrank.
+- **`community` results carry `official: false`, the "not an official Zscaler statement"
+  note and the post date**, for the same reason the NotebookLM notebooks are kept
+  separate: mixed in, an unvetted answer from years ago gets cited as authoritative.
+  The server's `instructions` say to prefer `help` on any conflict.
+- **A misspelled `source` or `category` raises, listing the valid names** rather than
+  returning zero hits — an empty result reads as "there is nothing on this", which is a
+  different and wrong answer.
+- **`SearchError` is translated to the SDK's `ToolError`** in the adapter. Anything else
+  is wrapped as `UnexpectedToolError`, and the client then sees only
+  "Error executing tool search_docs" — with no way to learn what `source` accepts.
+- Keep `mcp_zscaler_docs.py` a thin adapter. The SDK renames things between majors
+  (1.x's `FastMCP` became 2.x's `MCPServer`), so everything worth keeping lives in the
+  dependency-free module next to it.
+
 ### `.github/workflows/pr-checks.yml`
 
 The only `pull_request`-triggered workflow, and the repository's single required
@@ -566,7 +617,7 @@ minute:
 | `py_compile` on `scripts/**/*.py` | Syntax errors |
 | `json.load` on `data/*.json` and `api/**/*.json` | A truncated or corrupt state file |
 | No `body_markdown` in `api/**/*.json` | A `--full-text` API payload committed by mistake |
-| `python -m unittest` over `scripts/test_*.py` | A broken pure function (currently `build_release_api`) |
+| `python -m unittest` over `scripts/test_*.py` | A broken pure function (`build_release_api`, `corpus_search`) |
 
 `${{ … }}` expressions are substituted out before `bash -n`, since they are not valid
 shell. Generated directories (`notebooklm_docs/`, `community_docs/`) are deliberately
